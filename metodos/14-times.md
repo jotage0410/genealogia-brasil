@@ -1,6 +1,6 @@
 # Regras dos times
 
-Vale para todo agente que pesquisa em paralelo. Comando: `/times`.
+Vale para todo agente que pesquisa em paralelo.
 
 ## Nunca
 - Criar, editar, juntar, anexar ou apagar na árvore. Achado vira proposta no arquivo do time.

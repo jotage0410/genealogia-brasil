@@ -21,4 +21,4 @@ Responda em uma tela:
 - **Você pergunta**: duas ou três perguntas para o parente mais velho de cada lado. Diga quem ainda não foi ouvido.
 - **Você pede**: certidão ou processo, com livro e folha, e quanto custa se souber.
 - **Espera o seu sim**: quantos itens em `PENDENTE-DE-OK.md`.
-- **Dá para dividir**: o que `python3 ferramentas/novidades.py` mostra como novo. Ofereça `/contribuir`.
+- **Dá para dividir**: o que `python3 ferramentas/novidades.py` mostra como novo. Pergunte se pode mandar (roteiro `contribuir`).

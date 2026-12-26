@@ -27,7 +27,7 @@ Isso vale também para issue, comentário e imagem. O que entra no GitHub fica n
 
 ## Como mandar
 
-Pelo Claude, que é o mais fácil: escreva `/contribuir`, ou "manda o que a gente descobriu para o repositório". Ele junta, tira o que é da família, mostra o texto e só manda com o seu sim.
+Pelo Claude, que é o mais fácil: ele percebe o que é novo durante a conversa e pergunta se pode mandar. Quer adiantar? Diga "manda o que a gente descobriu para o repositório". Ele tira o que é da família, mostra o texto e abre o pull request com o seu sim.
 
 Sem saber git:
 1. Abra uma [issue](https://github.com/jotage0410/genealogia-brasil/issues/new/choose) e conte. Já ajuda.

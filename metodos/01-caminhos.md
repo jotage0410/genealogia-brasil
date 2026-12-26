@@ -92,7 +92,7 @@ Tudo aqui foi usado numa pesquisa real.
 
 ## J. Fechar bem
 69. Deixar pronto o pedido ao arquivo ou à igreja, com livro, folha e texto. Quem for lá só copia.
-70. Rechear a ficha de quem já está na árvore (`/rechear-ficha`). Ficha forte segura o ramo.
+70. Rechear a ficha de quem já está na árvore com fontes, eventos e história. Ficha forte segura o ramo.
 71. Escrever o que não deu certo, para ninguém repetir.
 
 ## K. Acrescentados depois
@@ -105,4 +105,4 @@ Tudo aqui foi usado numa pesquisa real.
 78. Pôr na história da ficha o nome e a origem das pessoas que a família escravizou, com o papel de onde veio. Para os descendentes delas pode ser a única pista.
 79. Pedido por e-mail a um arquivo: curto, com número do índice, ano, nomes e a localização. Dizer qual papel é o mais importante e perguntar logo por cópia digital, preço, prazo e se outra pessoa pode ir no lugar.
 
-Descobriu outro? Entra aqui, com o próximo número (`/contribuir`).
+Descobriu outro? Entra aqui, com o próximo número.

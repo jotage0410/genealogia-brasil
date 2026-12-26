@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Confere o repositório antes de publicar: dado pessoal, links e comandos.
+"""Confere o repositório antes de publicar: dado pessoal, links e roteiros.
 
   1. Dado pessoal: CPF, telefone, e-mail, matrícula de certidão, código de ficha
      ou de registro do FamilySearch, foto, PDF, áudio e GEDCOM.
   2. Links internos quebrados nos textos.
-  3. Comandos do Claude com nome e descrição.
+  3. Roteiros do Claude com nome e descrição.
 
 Só avisa, não apaga nada. Uso: python3 ferramentas/confere.py
 O script não conhece os nomes da sua família: leia o que vai publicar.
@@ -99,7 +99,7 @@ def conferir(raiz=RAIZ):
             cabeca = re.match(r"---\n(.*?)\n---\n", texto, re.S)
             campos = dict(re.findall(r"(?m)^([\w-]+):\s*(.+)$", cabeca.group(1))) if cabeca else {}
             if campos.get("name") != p.parent.name or len(campos.get("description", "")) < 40:
-                problemas.append(f"{nome}: o comando precisa de name igual ao da pasta e de uma description")
+                problemas.append(f"{nome}: o roteiro precisa de name igual ao da pasta e de uma description")
     return problemas
 
 
@@ -107,7 +107,7 @@ def main():
     problemas = conferir()
     for p in problemas:
         print(p)
-    print(f"\n{len(problemas)} para olhar" if problemas else "Tudo certo: nenhum dado pessoal, link quebrado ou comando sem descrição")
+    print(f"\n{len(problemas)} para olhar" if problemas else "Tudo certo: nenhum dado pessoal, link quebrado ou roteiro sem descrição")
     sys.exit(1 if problemas else 0)
 
 

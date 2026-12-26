@@ -18,7 +18,7 @@ Uso:
   python3 ferramentas/novidades.py texto fontes/lista.md metodos/01-caminhos.md
   python3 ferramentas/novidades.py mandada "Livros da filarmônica" --link https://...
 
-Não manda nada para lugar nenhum. Quem manda é o /contribuir, com o seu sim.
+Não manda nada para lugar nenhum. Quem manda é o Claude, com o seu sim (roteiro contribuir).
 """
 import argparse
 import re
@@ -186,7 +186,7 @@ def main():
         sys.exit(cmd_mandada(args))
     lista = nomes.ler(args.lista) if args.lista.exists() else []
     if not lista:
-        print("Aviso: sem minha-familia/nomes.csv, não consigo procurar os nomes da sua família. Rode /nomes.")
+        print("Aviso: sem minha-familia/nomes.csv, não consigo procurar os nomes da sua família. Monte a lista antes (roteiro nomes).")
     pares = pares_da_lista(lista)
     sys.exit(cmd_texto(args, pares) if args.cmd == "texto" else cmd_ver(args, pares))
 

@@ -60,4 +60,4 @@ Em `minha-familia/FONTES-NOVAS.md`, uma ficha por fonte, com o modelo que está 
 
 ## 6. Devolva para a galera
 
-Fonte que serve a outras famílias e não está em `fontes/`: escreva a ficha em `minha-familia/PARA-O-REPOSITORIO.md`, sem nome de ninguém, e peça para mandar com `/contribuir`. Só vai com o sim.
+Fonte que serve a outras famílias e não está em `fontes/`: escreva a ficha em `minha-familia/PARA-O-REPOSITORIO.md`, sem nome de ninguém, e pergunte se pode mandar (roteiro `contribuir`). Só vai com o sim.

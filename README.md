@@ -6,7 +6,7 @@
 
 Você manda o link deste repositório no Claude e conta o que sabe. Ele procura em livro de igreja, cartório, inventário, jornal e lista de navio, lê a letra antiga, compara, mostra a prova e o que pesa contra. Com o seu sim, põe na árvore do FamilySearch.
 
-Nasceu de uma pesquisa real, feita em dezembro de 2026. Tudo que deu certo virou comando. Tudo que deu errado virou regra. Nenhum dado daquela família está aqui.
+Nasceu de uma pesquisa real, feita em dezembro de 2026. Tudo que deu certo virou roteiro para o Claude. Tudo que deu errado virou regra. Nenhum dado daquela família está aqui.
 
 ![Árvore em leque de uma família inventada. Cada ramo tem uma cor, e o tom mostra se o parentesco está provado, é provável ou é só pista.](docs/arvore.png)
 
@@ -49,8 +49,24 @@ Para quem usa e para o Claude que está lendo. Quem manda este link quer pesquis
    - **Avós:** nome dos quatro, apelido, nome de solteira das avós, cidade. E dos bisavós, se souber.
    - **Lembranças:** que histórias contavam? Profissão, mudança de cidade, parente famoso, briga, sobrenome que mudou.
    - **O mais velho da família:** quem é a pessoa mais velha com quem dá para conversar? Avó, tia, primo, vizinho antigo.
-2. Com as respostas, ele monta as perguntas para esse parente e o primeiro plano de busca. O roteiro está em [comecar](.claude/skills/comecar/SKILL.md), e as regras em [CLAUDE.md](CLAUDE.md).
+2. Com as respostas, ele monta as perguntas para esse parente e o primeiro plano de busca. Daí em diante ele conduz. O roteiro está em [comecar](.claude/skills/comecar/SKILL.md), e o que fazer em cada situação, em [CLAUDE.md](CLAUDE.md).
 3. No Claude Code, ele baixa o kit para uma pasta nova e guarda tudo lá. No chat, entrega os textos prontos para você guardar.
+
+## Depois é só conversar
+
+Não tem comando para decorar nem menu. Você fala do seu jeito, e o Claude decide o que fazer, pesquisa, organiza e diz qual é o próximo passo.
+
+| Você | Ele |
+|---|---|
+| Manda foto de uma certidão | Lê, guarda com nome e data, põe todo mundo na lista e procura os pais que aparecem ali |
+| "Minha avó falava de um tio que era padre" | Anota como lembrança e vai atrás do processo de ordenação, que costuma trazer os avós |
+| "Quem eram os pais da minha bisavó?" | Procura por mais de 70 caminhos já testados, até acabar, e mostra a prova |
+| Manda o áudio da tia | Escreve o que ela disse, cruza com os papéis e prepara a próxima pergunta |
+| "Domingo tem almoço de família" | Entrega as perguntas para o mais velho da mesa |
+| "Isso está certo mesmo?" | Reabre o documento e tenta derrubar a própria conclusão |
+| "Pode pôr na árvore" | Vê se outro parente já fez a ficha, lança no FamilySearch o que você aprovou e anota como desfazer |
+| "Quero mostrar para a família" | Conta a história e monta a página da árvore |
+| Some por um mês e volta com "e aí?" | Lembra onde parou e continua |
 
 ## Como ele trabalha
 
@@ -60,7 +76,7 @@ Para quem usa e para o Claude que está lendo. Quem manda este link quer pesquis
 - **A tia vale mais que o arquivo.** Ele pergunta quem é o mais velho da família, prepara as perguntas e [cruza cada lembrança com papel](metodos/16-parente-mais-velho.md).
 - **Ficha cheia segura o ramo.** Achar gente nova é metade. A outra metade é encher de fonte quem já está lá.
 
-Quatro coisas ele não faz, em nenhum comando:
+Quatro coisas ele não faz nunca:
 
 1. Pesquisar gente viva.
 2. Resolver código de verificação, furar bloqueio, fazer login ou pagar por você.
@@ -99,33 +115,9 @@ Dá para usar sem IA: os guias são para gente.
 
 Este repositório cresce com o que cada família descobre. Arquivo, livro, jornal, índice, truque de busca, jeito de ler um papel: tudo entra na lista, com o crédito de quem mandou.
 
-O Claude faz isso por você. Enquanto pesquisa, ele anota o que descobriu e ainda não está aqui. No fim, tira tudo o que é da sua família, mostra o texto e pergunta se pode mandar. Com o seu sim, abre o pull request. Também dá para pedir a qualquer hora: "manda o que a gente descobriu para o repositório".
+O Claude cuida disso. Enquanto vocês conversam, ele percebe o que é novo e anota. Depois tira tudo o que é da sua família, mostra o texto e pergunta: "posso mandar para a lista?". Você diz sim e ele abre o pull request.
 
 O que mais falta é **guia de estado**. Veja [CONTRIBUTING.md](CONTRIBUTING.md). Toda mudança passa por aprovação antes de entrar.
-
-## Comandos
-
-Você não precisa deles para usar: peça com as suas palavras que ele escolhe. A lista é para quem gosta de atalho.
-
-| Comando | O que faz |
-|---|---|
-| `/comecar` | Conversa inicial, retrato da sua árvore e o primeiro plano |
-| `/pesquisar-ramo` | Sobe um ramo com mais de 70 caminhos testados, até a fila acabar |
-| `/times` | Vários agentes ao mesmo tempo, um por ramo |
-| `/fontes-novas` | Caça arquivos, livros e bases que ninguém listou ainda, e testa |
-| `/ja-existe` | Vê se um parente desconhecido já fez essa ficha, e propõe juntar |
-| `/rechear-ficha` | Enche a ficha com fontes, eventos e história, para o ramo ficar firme |
-| `/lancar` | Escreve no FamilySearch o que você aprovou, com diário para desfazer |
-| `/conferir` | Reabre a prova e tenta derrubar |
-| `/ler-documento` | Lê papel antigo, certidão ou áudio da tia |
-| `/jornais` | Varre jornais, diários oficiais e almanaques |
-| `/perguntar-familia` | Perguntas prontas para o parente mais velho, e onde cruzar cada resposta |
-| `/historia` | Transforma achado em história para a família ler |
-| `/arvore-html` | Monta uma página da árvore que abre sem internet |
-| `/nomes` | Faz a lista de nomes da família, com as variações, e avisa quando um parente aparece num papel sem ninguém procurar |
-| `/organizar` | Dá nome, pasta e índice às fotos, PDFs e áudios soltos |
-| `/proxima-rodada` | Diz o que vale fazer agora |
-| `/contribuir` | Junta os métodos e as fontes que você descobriu e, com o seu sim, abre o pull request |
 
 ## Obrigado
 

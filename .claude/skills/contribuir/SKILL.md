@@ -1,6 +1,6 @@
 ---
 name: contribuir
-description: Manda para o repositório público os métodos, arquivos, livros, jornais e fontes novas que esta pesquisa descobriu. Junta, compara com a lista, tira dado de família, mostra o texto e, com o sim, abre o pull request. Use em "manda isso para o repositório", "contribuir", "abre um PR com o que a gente achou", e ofereça no fim de toda rodada que descobriu algo novo.
+description: Manda para o repositório público os métodos, arquivos, livros, jornais e fontes novas que esta pesquisa descobriu. Junta, compara com a lista, tira dado de família, mostra o texto e, com o sim, abre o pull request. Use em "manda isso para o repositório", "contribuir", "abre um PR com o que a gente achou", e, por conta própria, sempre que a pesquisa descobrir algo que ainda não está na lista: anote na hora e pergunte se pode mandar em uma pausa boa da conversa.
 argument-hint: "[o que mandar, ou vazio para tudo o que é novo]"
 ---
 
@@ -41,7 +41,7 @@ Ele diz o que falta preencher, o que já existe no repositório e se escapou nom
 Já existe? Complete a linha. Não repita.
 
 ## 4. Peça o sim
-Mostre à pessoa, em uma tela: o que vai, onde entra e o texto exato. Diga que é público, que fica no histórico, e que sai com o nome da conta dela do GitHub. Pergunte: **posso mandar?**
+Mostre à pessoa, em uma tela: o que vai e o texto exato. Diga que é público, que não vai nada da família dela, e que sai com o nome da conta dela do GitHub. Pergunte: **posso mandar?** Ela não precisa saber o que é pull request.
 
 Sem o sim, fica guardado como **nova** e você não insiste nesta conversa.
 
@@ -67,6 +67,11 @@ E, da pasta da pesquisa, passe os arquivos mudados pela lista da família: `pyth
 6. `gh pr create`, com o modelo preenchido: o que muda, como testou, o dia.
 7. Dê o link à pessoa e marque: `python3 ferramentas/novidades.py mandada "TÍTULO" --link LINK`.
 
-**Sem conta, sem git ou só na conversa?** Entregue o texto pronto para ela colar em uma [issue](https://github.com/jotage0410/genealogia-brasil/issues/new/choose), e diga qual formulário usar. Também vale.
+**Sem git, sem conta aberta ou só na conversa?** Não peça para ela instalar nada. Monte um link com o formulário já preenchido, e ela só entra na conta e clica em enviar:
+
+- fonte, livro ou jornal: `https://github.com/jotage0410/genealogia-brasil/issues/new?template=1-fonte.yml&title=TÍTULO&endereco=...&cobre=...&como=...`
+- método: `https://github.com/jotage0410/genealogia-brasil/issues/new?template=2-metodo.yml&title=TÍTULO&metodo=...&quando=...`
+
+O texto vai codificado para endereço e sem dado de ninguém. Marque a ficha como mandada com o link da issue. Quem mantém o projeto passa para a lista.
 
 Quem mantém o projeto aprova. Pode demorar uns dias.

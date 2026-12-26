@@ -1,6 +1,6 @@
 # Ceará
 
-Guia curto, montado com o comando `/fontes-novas` em 26/12/2026 e conferido nas páginas oficiais. **Ninguém pesquisou nome nele ainda.** Se você usou alguma destas fontes, conte como foi.
+Guia curto, montado pelo Claude em 26/12/2026 e conferido nas páginas oficiais. **Ninguém pesquisou nome nele ainda.** Se você usou alguma destas fontes, conte como foi.
 
 ## Pela internet
 

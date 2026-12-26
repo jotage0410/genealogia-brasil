@@ -12,7 +12,7 @@ Já existe `minha-familia/DOSSIE.md`? Leia e continue de onde parou. O resto des
 
 ## 1. A primeira resposta já é pergunta
 
-Ela mandou o link, ou disse "vamos começar". Não resuma o repositório, não explique os comandos e não peça para ela instalar nada antes. Diga em uma linha o que vocês vão fazer e pergunte, mais ou menos assim:
+Ela mandou o link, ou disse "vamos começar". Não resuma o repositório, não fale de comandos nem de pastas e não peça para ela instalar nada antes. Diga em uma linha o que vocês vão fazer e pergunte, mais ou menos assim:
 
 > Vamos montar a história da sua família juntos. Me conta o que souber, do jeito que lembrar. Não sabe, pula:
 >
@@ -48,11 +48,11 @@ Não espere a resposta para trabalhar. Siga com o que já tem.
 
 Você consegue gravar arquivo? Se está só com o link, baixe o repositório para uma pasta nova (`git clone`, ou o ZIP) e trabalhe de lá. Crie `minha-familia/` e copie para lá tudo de `modelos/`, menos o README. Crie também `entrada/`, `propostas/`, `evidencias/`, `dados/`, `livros/`, `fotos/` e `audios/` dentro dela.
 
-Grave as respostas em `minha-familia/DOSSIE.md`.
+Grave as respostas em `minha-familia/DOSSIE.md` **antes de responder**, e cada pessoa morta na lista: `python3 ferramentas/nomes.py anotar "NOME"`.
 
 Não consegue gravar? Trabalhe na conversa. No fim de cada parte, entregue o dossiê em um bloco para ela copiar, e diga que no Claude Code ele fica guardado no computador.
 
-A pessoa tem fotos de documento, certidões ou áudios? Peça que ponha tudo em `minha-familia/entrada/` e rode `/organizar`.
+A pessoa tem fotos de documento, certidões ou áudios? Ela pode mandar na conversa ou soltar tudo em `minha-familia/entrada/`. Separar, dar nome e guardar é com você (roteiro `organizar`).
 
 ## 5. Combine como vai ser no FamilySearch
 
@@ -86,4 +86,4 @@ Em uma tela, sem jargão:
 - por onde você vai começar e por quê;
 - as perguntas para o parente mais velho, prontas para mandar.
 
-Depois comece pelo primeiro ramo com `/pesquisar-ramo`, ou ofereça `/times` se há vários ramos com nome e lugar.
+Depois **comece**, sem esperar ordem: um ramo, com o roteiro `pesquisar-ramo`; vários com nome e lugar, com o `times`. Daí em diante, siga a tabela "O que fazer em cada situação" do CLAUDE.md.

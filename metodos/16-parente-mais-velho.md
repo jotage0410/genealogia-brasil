@@ -1,7 +1,5 @@
 # O parente mais velho: perguntar e cruzar
 
-Comando: `/perguntar-familia`.
-
 O arquivo só responde sobre um nome que você já tem. Quem dá o nome é a avó, a tia, o primo mais velho. Na pesquisa que deu origem a este kit, foi o passo que mais fez a árvore crescer. Faça primeiro, e faça logo.
 
 ## Como foi com a gente

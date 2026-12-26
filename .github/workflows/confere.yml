@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - name: Dado pessoal, links e comandos
+      - name: Dado pessoal, links e roteiros
         run: python3 ferramentas/confere.py
       - name: Testes das ferramentas
         run: python3 -m unittest discover -s testes -p "teste_*.py"

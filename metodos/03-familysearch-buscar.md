@@ -11,7 +11,7 @@ Lido em 26/12/2026 ([termos](https://www.familysearch.org/en/legal/terms), vers�
 
 O [robots.txt](https://www.familysearch.org/robots.txt) pede que robôs não abram páginas de registro nem fichas de pessoa.
 
-Por isso o kit tem dois modos (veja `/comecar`). Nos dois: uma página por vez, sem baixar em massa, parar em qualquer aviso, não contornar bloqueio nem código. O risco é da conta de quem usa.
+Por isso o kit tem dois modos (a pessoa escolhe na primeira conversa). Nos dois: uma página por vez, sem baixar em massa, parar em qualquer aviso, não contornar bloqueio nem código. O risco é da conta de quem usa.
 
 ## As quatro buscas
 

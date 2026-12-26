@@ -1,6 +1,6 @@
 # Lista de nomes e arquivos em ordem
 
-Comandos: `/nomes` e `/organizar`.
+O Claude cuida disto sozinho, enquanto vocês conversam.
 
 ## Por que ter a lista
 Boa parte dos achados vem sem querer. Você procura o casamento de um e acha a tia de outro como madrinha. Baixa um livro por causa de um ramo e lá está o inventário de um antepassado de outro. Quem tem a lista na mão percebe. Quem só tem o nome que procurava passa reto.

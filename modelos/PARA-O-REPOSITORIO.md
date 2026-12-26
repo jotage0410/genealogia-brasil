@@ -1,6 +1,6 @@
 # Para dividir com a galera
 
-Todo método, arquivo, livro, jornal ou dica que serve para qualquer família e **ainda não está no repositório** entra aqui, na hora. No fim da rodada o Claude mostra e pergunta se pode mandar (`/contribuir`).
+Todo método, arquivo, livro, jornal ou dica que serve para qualquer família e **ainda não está no repositório** entra aqui, na hora. O Claude mostra e pergunta se pode mandar.
 
 **Sem nome, código, imagem, link de registro ou história de ninguém.**
 

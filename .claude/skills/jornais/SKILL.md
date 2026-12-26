@@ -24,4 +24,4 @@ Zero não prova nada: teste a busca com um nome que você já viu na página.
 
 Cada menção vai para `minha-familia/MENCOES-EM-JORNAIS.md`: jornal, data, página, frase, nível, recorte. Anote também **quem não é parente**, para não pesquisar de novo. Edital recente cita gente viva: guarde só a parte dos pais.
 
-Achado com história boa: ofereça `/historia`.
+Achado com história boa: conte a história para a pessoa (roteiro `historia`).

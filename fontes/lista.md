@@ -2,7 +2,7 @@
 
 Arquivos, bases, livros, almanaques e jornais que abrimos na pesquisa que deu origem a este kit. A família é da Bahia, com gente vinda do Pará e de Portugal. Por isso a lista pesa para esse lado. A sua pesquisa completa o resto.
 
-**Descobriu uma fonte que não está aqui? Ela entra.** O Claude anota e pede o seu sim para mandar (`/contribuir`), ou siga o [CONTRIBUTING](../CONTRIBUTING.md).
+**Descobriu uma fonte que não está aqui? Ela entra.** O Claude anota e pede o seu sim para mandar. Sem ele, siga o [CONTRIBUTING](../CONTRIBUTING.md).
 
 Situação de cada uma:
 - **pesquisado**: procuramos nomes ali dentro, por índice, por palavra ou lendo a página;

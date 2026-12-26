@@ -1,6 +1,6 @@
 # Achar e testar fonte nova
 
-O FamilySearch é o começo, não o fim. Comando: `/fontes-novas`.
+O FamilySearch é o começo, não o fim.
 
 ## A pergunta que abre portas
 **Quem tinha motivo para escrever o nome dessa pessoa, naquele lugar e naquela época?** Vigário, tabelião, juiz, coletor de impostos, delegado, capitão do porto, mestre-escola, dono de jornal, patrão, coveiro. Cada um deixou um livro. Descubra onde o livro foi parar.

@@ -1,6 +1,6 @@
 ## O que muda
 
-Tipo: fonte / livro ou jornal / método / guia de estado / comando ou script / correção
+Tipo: fonte / livro ou jornal / método / guia de estado / roteiro ou script / correção
 
 ## Como testei
 (fonte: que busca de controle fiz e o que voltou; script: que teste rodei; ou "só li, não testei")

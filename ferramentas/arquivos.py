@@ -89,7 +89,7 @@ def iguais(caminhos):
 def cmd_ver(args):
     casa = Path(args.casa)
     if not casa.is_dir():
-        sys.exit(f"Não achei {casa}. Comece por /comecar.")
+        sys.exit(f"Não achei {casa}. Crie minha-familia/ primeiro (roteiro comecar).")
     indice = {x["arquivo"]: x for x in ler(casa)}
     arquivos = list(todos(casa, GUARDADAS))
     entrada = list(todos(casa, ["entrada"]))
