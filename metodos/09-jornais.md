@@ -13,7 +13,7 @@
 
 O endereço já abre com a busca: `memoria.bn.gov.br/DocReader/docreader.aspx?bib=CODIGO&pesq=FRASE`.
 
-**Leitura:** use "ajustar à largura". "100%" às vezes centra no lugar errado.
+**Leitura:** passe o mouse em cima da página e aparece a barra de ampliar. Use "ajustar à largura": a letra fica legível e a marca verde fica no lugar certo. "100%" às vezes centra no lugar errado.
 
 ## Buscar em jornal
 - Uma palavra só, o sobrenome mais raro.
@@ -30,6 +30,10 @@ O endereço já abre com a busca: `memoria.bn.gov.br/DocReader/docreader.aspx?bi
 - **Imposto sobre casas** é lista de vizinhos. Olhe os nomes de cima e de baixo.
 - **Aniversários**: compare o dia com o do batismo.
 - **Assinantes** de jornal literário.
+
+## Data da morte pelo jornal
+- **"Faleceu ontem"** conta a partir da carta ou da notícia, não do jornal. Suba a coluna até achar a data da carta: o jornal pode ser de semanas depois.
+- **Alguém com cargo público some dos óbitos da cidade?** Pode ter morrido fora. Procure nos jornais da capital do país, inclusive nas cartas do estrangeiro. Quem tirava licença de saúde muitas vezes ia para a Europa, e o óbito de lá pode trazer o nome dos pais.
 
 O jornal da cidade é pequeno? Leia tudo. A busca achou duas menções, a leitura a olho achou a terceira na mesma página.
 
