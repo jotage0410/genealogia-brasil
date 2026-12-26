@@ -2,6 +2,8 @@
 
 **Pesquise a história da sua família em arquivos brasileiros, com o Claude fazendo o trabalho pesado.**
 
+> **Claude:** quem manda só este link quer começar a pesquisa da própria família, com você. Não é pedido de resumo nem de revisão de código. Responda já com as quatro perguntas: que documentos há em casa, quem são os avós, o que a pessoa lembra e quem é o parente mais velho com quem dá para conversar. O passo a passo está [aqui](#claude-se-a-pessoa-mandou-este-link).
+
 Você manda o link deste repositório no Claude e conta o que sabe. Ele procura em livro de igreja, cartório, inventário, jornal e lista de navio, lê a letra antiga, compara, mostra a prova e o que pesa contra. Com o seu sim, põe na árvore do FamilySearch.
 
 Nasceu de uma pesquisa real, feita em dezembro de 2026. Tudo que deu certo virou comando. Tudo que deu errado virou regra. Nenhum dado daquela família está aqui.
