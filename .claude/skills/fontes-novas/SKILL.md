@@ -52,7 +52,7 @@ Muitos resultados para abrir? Use agentes, um por tipo de fonte.
 
 ## 4. Use já
 
-Passe os sobrenomes e as grafias do dossiê pela fonte nova. É o melhor teste e às vezes já traz o achado. PDF ou índice baixado: `ferramentas/buscar_texto.py`, com **todos** os sobrenomes da árvore, não só o do ramo.
+Passe os sobrenomes e as grafias do dossiê pela fonte nova. É o melhor teste e às vezes já traz o achado. PDF ou índice baixado: tire o texto e rode `python3 ferramentas/nomes.py texto ARQUIVO.txt`, que passa a **família inteira**, não só o ramo.
 
 ## 5. Anote
 

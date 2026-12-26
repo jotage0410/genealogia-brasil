@@ -10,7 +10,7 @@ O que a pessoa já contou: $ARGUMENTS
 
 ## 1. Prepare a pasta
 
-Se `minha-familia/` não existe, crie e copie para lá tudo de `modelos/`, menos o README. Crie também `propostas/`, `evidencias/`, `dados/` e `livros/` dentro dela. Se já existe, leia o `DOSSIE.md` e continue de onde parou.
+Se `minha-familia/` não existe, crie e copie para lá tudo de `modelos/`, menos o README. Crie também `entrada/`, `propostas/`, `evidencias/`, `dados/`, `livros/`, `fotos/` e `audios/` dentro dela. Se já existe, leia o `DOSSIE.md` e continue de onde parou.
 
 ## 2. Converse antes de abrir qualquer site
 
@@ -48,6 +48,10 @@ Depois procure o que está estranho:
 - casal repetido.
 
 Grave em `minha-familia/DOSSIE.md`.
+
+**Faça a lista de nomes agora**, com `/nomes`: todos os mortos da árvore e da conversa, com cônjuge, pais, anos e apelido. É ela que vai avisar quando um parente aparecer num papel aberto por outro motivo.
+
+A pessoa já tem fotos de documento, certidões ou áudios? Peça que ponha tudo em `minha-familia/entrada/` e rode `/organizar`.
 
 ## 5. Mostre o plano
 

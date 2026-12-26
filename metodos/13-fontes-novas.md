@@ -39,7 +39,7 @@ Livro sobre a cidade tem lista de prefeitos, vigários, professores, eleitores. 
 ## Livro e índice em PDF
 1. Baixe na página do item. O botão falhou? Copie o endereço do link "Visualizar/Abrir".
 2. Tire o texto (`ferramentas/README.md`).
-3. Busque todos os sobrenomes de uma vez com `ferramentas/buscar_texto.py`.
+3. Passe a família inteira de uma vez com `ferramentas/nomes.py texto`. Para uma frase ou expressão, `ferramentas/buscar_texto.py`.
 4. PDF antigo troca acentos por símbolos e separa letras ("M A R I A"). O script já tenta juntar.
 5. Achou? Abra a imagem da página antes de usar.
 

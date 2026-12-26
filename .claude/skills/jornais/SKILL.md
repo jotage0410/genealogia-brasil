@@ -18,6 +18,8 @@ Leia `metodos/09-jornais.md`.
 6. **Almanaque, relatório de província, anais da assembleia**: profissão, endereço, patente, escola.
 7. Achou o nome num discurso ou briga de jornal? Leia as páginas seguintes até o fim da história.
 
+Texto da página na mão? Passe pela lista (`python3 ferramentas/nomes.py texto`). A coluna que fala de um costuma citar outro, e o aviso de missa lista a família.
+
 Zero não prova nada: teste a busca com um nome que você já viu na página.
 
 Cada menção vai para `minha-familia/MENCOES-EM-JORNAIS.md`: jornal, data, página, frase, nível, recorte. Anote também **quem não é parente**, para não pesquisar de novo. Edital recente cita gente viva: guarde só a parte dos pais.

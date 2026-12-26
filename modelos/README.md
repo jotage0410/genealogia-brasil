@@ -1,3 +1,3 @@
 # Fichas vazias
 
-O comando `/comecar` copia estas fichas para `minha-familia/`. Preencha lá. Aqui elas ficam sempre vazias, porque esta pasta é pública.
+O comando `/comecar` copia estas fichas para `minha-familia/`. Preencha lá. `nomes.csv` e `arquivos.csv` são preenchidos pelos scripts de `ferramentas/` e abrem no Excel. Aqui elas ficam sempre vazias, porque esta pasta é pública.

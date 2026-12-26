@@ -82,7 +82,7 @@ Tudo aqui foi usado numa pesquisa real.
 
 ## I. Livros
 61. Procurar nesta ordem: biblioteca digital pública, arquivo do estado, universidade, Google Livros. Depois sebo e biblioteca física.
-62. Baixou o PDF, tirar o texto inteiro e buscar **todos** os sobrenomes da árvore de uma vez, sem acento e nas grafias velhas (`ferramentas/buscar_texto.py`). Achou, abrir a imagem da página.
+62. Baixou o PDF, tirar o texto inteiro e passar **a família inteira** de uma vez, nas grafias velhas (`ferramentas/nomes.py texto`). Achou, abrir a imagem da página.
 63. A página do PDF quase nunca é a página do livro. Anotar as duas.
 64. Livro com direito autoral que só abre em pedacinhos: buscar dentro dele pelo nome, pela cidade, pelo ano e pelos **colegas** da pessoa.
 65. Livro de tutela de órfãos é resumo de inventário: dia da morte, viúva, filhos com idade e tutor.

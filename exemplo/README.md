@@ -10,6 +10,24 @@ python3 ferramentas/arvore/monta.py exemplo/arvore/dados exemplo/arvore/fotos mi
 
 Abra `minha-familia/exemplo.html` com dois cliques. (Crie a pasta `minha-familia` antes, se ainda não existe.)
 
+## Quem aparece sem ser procurado
+
+Clara foi atrás do casamento de Gaspar Jatobá. O papel, inventado, dizia:
+
+> recebi em matrimonio a Gaspar Jatubá, natural de Guimarães, e Carolina de tal, filha de Thomé Cambuci. Foram testemunhas M.el Jiquitibá, casado, e Ign.co Gequitibá.
+
+A lista de nomes mostrou mais do que ela procurava:
+
+> **Apareceu sem procurar:** Manuel Jequitibá, de outro lado da família, e o pai dele, Inácio. As duas famílias já se conheciam uma geração antes do casamento que as juntou.
+>
+> **Sobrenome da família, primeiro nome fora da lista:** Tomé Cambuci. Deve ser o pai de Carolina, que faltava na árvore.
+
+Para montar a lista do exemplo:
+
+```bash
+python3 ferramentas/nomes.py montar exemplo/arvore/dados --lista minha-familia/exemplo-nomes.csv
+```
+
 ## Como um passo é escrito na proposta
 
 > ### 1. Bento Jatobá para Simão Jatobá

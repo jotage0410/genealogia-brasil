@@ -40,6 +40,8 @@ Se `minha-familia/` não existe, comece por `/comecar`, qualquer que seja o pedi
 | `/perguntar-familia` | Perguntas para tias, avós e primos |
 | `/historia` | Transformar achado em história para a família ler |
 | `/arvore-html` | Montar a página da árvore, que abre sem internet |
+| `/nomes` | Lista de nomes com todas as formas, e quem dela aparece em cada papel |
+| `/organizar` | Dar nome, pasta e índice aos arquivos soltos |
 | `/proxima-rodada` | Dizer o que vale fazer agora |
 
 A pessoa não precisa saber os nomes. Se ela pedir com as palavras dela, use o comando que serve.
@@ -51,6 +53,17 @@ A pessoa não precisa saber os nomes. Se ela pedir com as palavras dela, use o c
 - Um caminho falhou? Passe para o próximo de `metodos/01-caminhos.md`. "Não achei" só vale depois de tentar a lista e de testar o zero.
 - Grave a cada achado, não só no fim.
 - Pare e chame a pessoa só quando: o site mostrar aviso ou bloqueio, aparecer uma das travas abaixo, ou a decisão for dela.
+
+## Olhe a página inteira, não só quem você procura
+
+`minha-familia/nomes.csv` é a lista de todos os nomes da família, com as formas já vistas. Ela é a sua memória entre uma conversa e outra.
+
+- **Todo papel, livro ou índice que você abrir passa pela lista inteira**, não só pelo nome da busca: `python3 ferramentas/nomes.py texto ARQUIVO.txt --procurava "NOME"`. Leu só a imagem, sem texto? Confira cada nome com `nomes.py quem "NOME"`.
+- Apareceu outro parente, ou alguém com sobrenome raro da família? Anote em `minha-familia/ACHADOS-DE-PASSAGEM.md` e continue o que estava fazendo. Conte no fim.
+- Nome escrito de um jeito novo, pessoa nova, padrinho, testemunha: entra na lista na hora.
+- Pessoa nova na lista? Passe o nome nos papéis que já foram lidos.
+
+Não há lista ainda? Monte com `/nomes` antes da primeira busca.
 
 ## As quatro travas
 
@@ -85,7 +98,7 @@ Sempre diga:
 ## Todo dia
 
 - Achado vai para a proposta do ramo, com link, palavras exatas e nível.
-- Imagem da prova vai para `minha-familia/evidencias/`, com nome `ANO_o-que-e_de-quem.jpg`.
+- Imagem da prova vai para `minha-familia/evidencias/`, com nome `ANO_o-que-e_de-quem.jpg`, o texto ao lado e a linha no índice. `python3 ferramentas/arquivos.py guardar` faz os três.
 - Busca sem resultado também se anota, com palavras, anos e grafias.
 - Mudança salva na árvore vai para `minha-familia/LANCAMENTOS.md`, com o valor de antes.
 - Método ou fonte nova que serve para qualquer família vai para `minha-familia/PARA-O-REPOSITORIO.md`, sem nome de ninguém. No fim, ofereça mandar como contribuição.

@@ -19,9 +19,10 @@ Vale para todo agente que pesquisa em paralelo. Comando: `/times`.
 1. Leia o dossiê. Do mais novo para o mais antigo.
 2. Siga `01-caminhos.md` e diga que linhas fez, quais falharam e quais não se aplicam.
 3. Pergunte: o escrivão dessa cidade errava muito? Se sim, refaça os zeros com grafias.
-4. Grave a cada achado. Se a sessão cair, nada se perde.
-5. Dê o nível de cada passo e o que pesa contra. Liste os homônimos.
-6. Diga o que foi lido: imagem, transcrição, índice ou livro.
+4. Passe todo papel pela lista inteira (`nomes.csv`). Parente de outro ramo vai para "Apareceu sem procurar" na sua proposta. Não largue o seu ramo por causa dele.
+5. Grave a cada achado. Se a sessão cair, nada se perde.
+6. Dê o nível de cada passo e o que pesa contra. Liste os homônimos.
+7. Diga o que foi lido: imagem, transcrição, índice ou livro.
 
 ## O arquivo do time
 Resumo curto no topo. Depois: achados com link e citação curta, propostas com nível, o que pesa contra, onde ainda procurar, buscas sem resultado, portas que a pessoa abre, dicas de método sem nome de ninguém.
@@ -29,6 +30,7 @@ Resumo curto no topo. Depois: achados com link e citação curta, propostas com 
 ## Quem coordena
 - Não acredita, confere: abre a imagem de tudo que muda a árvore.
 - Não refaz o que delegou.
+- Só ele escreve em `nomes.csv` e em `ACHADOS-DE-PASSAGEM.md`, com o que os times trouxeram.
 - Escreve na árvore sozinho, e só o que a pessoa aprovou.
 - Conta à pessoa em quatro listas: provado, provável, desligar, não entra.
 

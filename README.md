@@ -41,6 +41,8 @@ Usa outra IA? Peça: "Leia o AGENTS.md e me ajude a começar".
 | `/perguntar-familia` | Perguntas prontas para mandar às tias |
 | `/historia` | Transforma achado em história para a família ler |
 | `/arvore-html` | Monta uma página da árvore que abre sem internet |
+| `/nomes` | Faz a lista de nomes da família, com as variações, e avisa quando um parente aparece num papel sem ninguém procurar |
+| `/organizar` | Dá nome, pasta e índice às fotos, PDFs e áudios soltos |
 | `/proxima-rodada` | Diz o que vale fazer agora |
 
 Não precisa decorar. "Quem eram os pais da minha bisavó?" também funciona.
@@ -49,6 +51,7 @@ Não precisa decorar. "Quem eram os pais da minha bisavó?" também funciona.
 
 - **Sem teto.** Não para em 40 páginas nem pede licença a cada passo. Só para quando a fila acaba, o site avisa ou a decisão é sua.
 - **Cada passo tem nota**: provado, certo, provável, memória da família ou pista. O que liga você a um antepassado é cada passo de filho para pai. Um passo fraco derruba tudo o que está acima.
+- **Ninguém passa batido.** Todo papel é conferido com a lista inteira da família, nas grafias antigas. Você procura o bisavô e ele avisa que a madrinha é a sua outra trisavó.
 - **A tia vale mais que o arquivo.** O passo que mais fez a nossa árvore crescer foi perguntar.
 - **Ficha cheia segura o ramo.** Achar gente nova é metade. A outra metade é encher de fonte quem já está lá.
 
@@ -79,10 +82,10 @@ Achou dado de alguém neste repositório? [Avise em particular](https://github.c
 
 | Pasta | Conteúdo |
 |---|---|
-| [`metodos/`](metodos/) | 14 guias: [o roteiro](metodos/01-caminhos.md), [prova](metodos/02-prova.md), [FamilySearch](metodos/03-familysearch-buscar.md), [letra antiga](metodos/06-leitura-de-documentos.md), [certidões](metodos/07-certidoes.md), [inventários](metodos/08-inventarios-e-escrituras.md), [jornais](metodos/09-jornais.md), [escravidão](metodos/10-escravidao.md), [imigrantes](metodos/11-imigrantes.md) e mais |
+| [`metodos/`](metodos/) | 15 guias: [o roteiro](metodos/01-caminhos.md), [prova](metodos/02-prova.md), [FamilySearch](metodos/03-familysearch-buscar.md), [letra antiga](metodos/06-leitura-de-documentos.md), [certidões](metodos/07-certidoes.md), [inventários](metodos/08-inventarios-e-escrituras.md), [jornais](metodos/09-jornais.md), [escravidão](metodos/10-escravidao.md), [imigrantes](metodos/11-imigrantes.md), [lista de nomes e arquivos](metodos/15-nomes-e-arquivos.md) e mais |
 | [`fontes/`](fontes/) | Onde procurar, [no país](fontes/nacional.md) e [por estado](fontes/estados.md). O da [Bahia](fontes/bahia.md) é o mais completo |
-| [`modelos/`](modelos/) | Dossiê, proposta, diário, pedido de certidão, mensagem para primo |
-| [`ferramentas/`](ferramentas/) | Scripts em Python, sem instalar nada: grafias antigas, busca em livros, leitura de matrícula, árvore em HTML |
+| [`modelos/`](modelos/) | Dossiê, lista de nomes, proposta, diário, pedido de certidão, mensagem para primo |
+| [`ferramentas/`](ferramentas/) | Scripts em Python, sem instalar nada: grafias antigas, quem da família aparece num texto, índice de arquivos, busca em livros, leitura de matrícula, árvore em HTML |
 | [`exemplo/`](exemplo/) | Uma família inventada, para ver como fica |
 
 Dá para usar sem IA: os guias são para gente.

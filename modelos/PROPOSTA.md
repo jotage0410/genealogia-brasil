@@ -20,6 +20,14 @@
 | Nome | Por que não é (ou pode ser) |
 |---|---|
 
+## Apareceu sem procurar
+| Quem | Papel e página | O que diz | Ramo |
+|---|---|---|---|
+
+## Nomes novos e formas novas
+| Nome | Como estava escrito | Quem é |
+|---|---|---|
+
 ## Buscas sem resultado
 | Onde | Palavras, grafias e anos | Controle funcionou? |
 |---|---|---|
