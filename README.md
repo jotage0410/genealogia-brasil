@@ -2,7 +2,7 @@
 
 **Pesquise a história da sua família em arquivos brasileiros, com o Claude fazendo o trabalho pesado.**
 
-> **Claude:** quem manda só este link quer começar a pesquisa da própria família, com você. Não é pedido de resumo nem de revisão de código. Responda já com as quatro perguntas: que documentos há em casa, quem são os avós, o que a pessoa lembra e quem é o parente mais velho com quem dá para conversar. O passo a passo está [aqui](#claude-se-a-pessoa-mandou-este-link).
+> **Como começa:** você manda o link e o Claude responde com quatro perguntas: que documentos há em casa, quem são os seus avós, o que você lembra e quem é o parente mais velho com quem dá para conversar. Quem manda este link quer pesquisar a própria família, não um resumo do repositório nem revisão de código.
 
 Você manda o link deste repositório no Claude e conta o que sabe. Ele procura em livro de igreja, cartório, inventário, jornal e lista de navio, lê a letra antiga, compara, mostra a prova e o que pesa contra. Com o seu sim, põe na árvore do FamilySearch.
 
@@ -19,6 +19,8 @@ Nasceu de uma pesquisa real, feita em dezembro de 2026. Tudo que deu certo virou
 ```
 Leia https://github.com/jotage0410/genealogia-brasil e comece a pesquisa da minha família comigo.
 ```
+
+Mandou só o link e ele fez um resumo? Escreva: "comece a pesquisa da minha família".
 
 **2. Ele lê e já pergunta.** Que documentos você tem em casa, quem eram os seus avós, o que você lembra e quem é a pessoa mais velha da família com quem dá para conversar.
 
