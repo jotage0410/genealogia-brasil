@@ -17,7 +17,8 @@ Nasceu de uma pesquisa real, feita em dezembro de 2026. Tudo que deu certo virou
 **1. Copie e mande isto no Claude:**
 
 ```
-Leia https://github.com/jotage0410/genealogia-brasil e comece a pesquisa da minha família comigo.
+https://github.com/jotage0410/genealogia-brasil
+Leia e comece a pesquisa da minha família comigo. Me pergunte sobre os documentos que tenho, meus avós, o que eu lembro e o parente mais velho que pode ajudar.
 ```
 
 Mandou só o link e ele fez um resumo? Escreva: "comece a pesquisa da minha família".
@@ -39,18 +40,17 @@ Para ele pesquisar sozinho no FamilySearch, deixe a sua conta aberta no navegado
 
 Prefere baixar você? [Pegue o ZIP](https://github.com/jotage0410/genealogia-brasil/archive/refs/heads/main.zip), descompacte, abra a pasta no Claude Code e escreva "vamos começar". Usa outra IA? Peça: "Leia o AGENTS.md e me ajude a começar".
 
-### Claude, se a pessoa mandou este link
+### Como a conversa começa
 
-Ela quer começar a pesquisa da família dela, não um resumo do repositório. Então:
+Para quem usa e para o Claude que está lendo. Quem manda este link quer pesquisar a própria família.
 
-1. Leia o [CLAUDE.md](CLAUDE.md) e o [começo da conversa](.claude/skills/comecar/SKILL.md).
-2. Consegue gravar arquivo e rodar comando? Baixe o repositório para uma pasta nova e trabalhe de lá. Não consegue? Siga pela conversa e entregue os textos prontos para ela guardar.
-3. **A sua primeira resposta já são as quatro perguntas**, em poucas linhas:
+1. A primeira resposta do Claude são quatro perguntas, em poucas linhas:
    - **Documentos:** que papéis há em casa? Certidão, foto com data, santinho de missa, carteira de trabalho, passaporte. Pode mandar foto.
    - **Avós:** nome dos quatro, apelido, nome de solteira das avós, cidade. E dos bisavós, se souber.
    - **Lembranças:** que histórias contavam? Profissão, mudança de cidade, parente famoso, briga, sobrenome que mudou.
    - **O mais velho da família:** quem é a pessoa mais velha com quem dá para conversar? Avó, tia, primo, vizinho antigo.
-4. Com as respostas, monte as perguntas para esse parente e o primeiro plano de busca.
+2. Com as respostas, ele monta as perguntas para esse parente e o primeiro plano de busca. O roteiro está em [comecar](.claude/skills/comecar/SKILL.md), e as regras em [CLAUDE.md](CLAUDE.md).
+3. No Claude Code, ele baixa o kit para uma pasta nova e guarda tudo lá. No chat, entrega os textos prontos para você guardar.
 
 ## Como ele trabalha
 
