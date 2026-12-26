@@ -1,5 +1,7 @@
 # Perguntas para a família
 
+Comece pela pessoa mais velha de cada lado. Quem é? Como você costuma falar com ela?
+
 Mande três a cinco por vez. Áudio ajuda. Não lembrar também é resposta.
 
 > Oi, tia! Estou montando a história da família e só você pode me ajudar com umas coisas. Pode responder por áudio, do jeito que lembrar:
@@ -14,5 +16,7 @@ Mande três a cinco por vez. Áudio ajuda. Não lembrar também é resposta.
 
 Pergunte sem dar a resposta. O nome que você já tem fica para o fim.
 
-| Dia | Quem | O que disse | O que procurar com isso |
-|---|---|---|---|
+Cada frase vira uma busca. Onde cruzar: `metodos/16-parente-mais-velho.md`.
+
+| Dia | Quem | O que disse, com as palavras dela | Onde cruzar | Resultado: confirmado, não bate ou sem papel ainda |
+|---|---|---|---|---|

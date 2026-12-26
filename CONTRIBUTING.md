@@ -1,6 +1,8 @@
 # Como contribuir
 
-Toda ajuda vale: guia de um estado, fonte que você testou, erro num texto, método novo, script.
+Toda ajuda vale: arquivo, livro, jornal ou índice que você usou, método novo, guia de um estado, erro num texto, script.
+
+**Descobriu algo que não está na [lista](fontes/lista.md) nem nos [caminhos](metodos/01-caminhos.md)? É para entrar.** Pode ser uma linha só.
 
 ## A regra de ouro
 **Nenhum dado de família.** Nem da sua, nem de outra, nem de gente que morreu há 200 anos. Sem nome, código de ficha, link de registro, foto de documento, matrícula de certidão. Exemplo é sempre inventado, e tem que parecer inventado: por aqui usamos árvores e passarinhos (Bento Jatobá, Rita Curió).
@@ -13,7 +15,19 @@ Isso vale também para issue, comentário e imagem. O que entra no GitHub fica n
 3. **Imigrantes** da Espanha, Alemanha, Japão, Líbano, Síria, Polônia e Ucrânia.
 4. **Índices de outros arquivos** no formato de `ferramentas/indice_apeb.py`.
 
+## Onde cada coisa entra
+
+| Novidade | Lugar |
+|---|---|
+| Arquivo ou base de um estado | o guia do estado, em `fontes/` |
+| Livro, tese, almanaque, jornal, índice | [fontes/lista.md](fontes/lista.md) |
+| Fonte do país todo | [fontes/nacional.md](fontes/nacional.md) |
+| Jeito de procurar | [metodos/01-caminhos.md](metodos/01-caminhos.md), com o próximo número |
+| Jeito de ler, provar ou organizar | o guia do assunto, em `metodos/` |
+
 ## Como mandar
+
+Pelo Claude, que é o mais fácil: escreva `/contribuir`, ou "manda o que a gente descobriu para o repositório". Ele junta, tira o que é da família, mostra o texto e só manda com o seu sim.
 
 Sem saber git:
 1. Abra uma [issue](https://github.com/jotage0410/genealogia-brasil/issues/new/choose) e conte. Já ajuda.
@@ -33,8 +47,6 @@ python3 -m unittest discover -s testes -p "teste_*.py"
 ```
 
 4. Abra o pull request e preencha a lista.
-
-Usando o Claude: "li o CONTRIBUTING, quero mandar o que está em `minha-familia/PARA-O-REPOSITORIO.md`". Leia o texto antes de mandar.
 
 ## Como é aprovado
 Ninguém escreve direto na `main`. Cada pull request passa pela conferência automática e precisa da aprovação de quem mantém o projeto. Pode demorar uns dias.

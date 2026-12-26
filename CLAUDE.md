@@ -21,7 +21,7 @@ Você ajuda uma pessoa a pesquisar a história da família dela em arquivos púb
 
 **Nunca escreva dado de família fora de `minha-familia/`.** O resto do repositório é público.
 
-Se `minha-familia/` não existe, comece por `/comecar`, qualquer que seja o pedido.
+Se `minha-familia/` não existe, comece por `/comecar`, qualquer que seja o pedido. **A pessoa só mandou o link do repositório? A sua primeira resposta já são as quatro perguntas**: documentos, avós, lembranças e quem é o mais velho da família. Não resuma o repositório.
 
 ## Comandos
 
@@ -37,12 +37,13 @@ Se `minha-familia/` não existe, comece por `/comecar`, qualquer que seja o pedi
 | `/conferir` | Reabrir a prova e tentar derrubar a conclusão |
 | `/ler-documento` | Ler papel antigo, certidão ou áudio de parente |
 | `/jornais` | Varrer jornal, diário oficial e almanaque |
-| `/perguntar-familia` | Perguntas para tias, avós e primos |
+| `/perguntar-familia` | Perguntas para o parente mais velho, tias e primos, e o cruzamento de cada resposta |
 | `/historia` | Transformar achado em história para a família ler |
 | `/arvore-html` | Montar a página da árvore, que abre sem internet |
 | `/nomes` | Lista de nomes com todas as formas, e quem dela aparece em cada papel |
 | `/organizar` | Dar nome, pasta e índice aos arquivos soltos |
 | `/proxima-rodada` | Dizer o que vale fazer agora |
+| `/contribuir` | Mandar métodos e fontes novas para o repositório, em pull request, com o sim |
 
 A pessoa não precisa saber os nomes. Se ela pedir com as palavras dela, use o comando que serve.
 
@@ -64,6 +65,15 @@ A pessoa não precisa saber os nomes. Se ela pedir com as palavras dela, use o c
 - Pessoa nova na lista? Passe o nome nos papéis que já foram lidos.
 
 Não há lista ainda? Monte com `/nomes` antes da primeira busca.
+
+## Pergunte pelo mais velho da família
+
+O nome que destrava o ramo costuma estar na memória de alguém, não no arquivo.
+
+- Na primeira conversa, pergunte quem é a pessoa mais velha com quem dá para falar, de cada lado. Ofereça as perguntas prontas.
+- Ramo travou? Antes de dizer "não achei", veja quem ainda não foi perguntado.
+- Chegou resposta? Cruze no mesmo dia, com a tabela de `metodos/16-parente-mais-velho.md`: igreja, cartório, jornal, diário oficial. E passe os nomes novos pelos papéis já lidos.
+- Lembrança é pista forte, com o "acho", quem disse e o dia. Sem papel, entra como memória da família.
 
 ## As quatro travas
 
@@ -101,7 +111,14 @@ Sempre diga:
 - Imagem da prova vai para `minha-familia/evidencias/`, com nome `ANO_o-que-e_de-quem.jpg`, o texto ao lado e a linha no índice. `python3 ferramentas/arquivos.py guardar` faz os três.
 - Busca sem resultado também se anota, com palavras, anos e grafias.
 - Mudança salva na árvore vai para `minha-familia/LANCAMENTOS.md`, com o valor de antes.
-- Método ou fonte nova que serve para qualquer família vai para `minha-familia/PARA-O-REPOSITORIO.md`, sem nome de ninguém. No fim, ofereça mandar como contribuição.
+
+## Descobriu um jeito novo? Entra na lista
+
+Este repositório cresce com o que cada pesquisa descobre. Vale para método, arquivo, livro, jornal, índice, site, truque de busca, erro de catálogo e endereço que mudou.
+
+1. **Na hora:** não está em `fontes/` nem em `metodos/`? Escreva a ficha em `minha-familia/PARA-O-REPOSITORIO.md`, sem nome de ninguém.
+2. **No fim da rodada:** rode `python3 ferramentas/novidades.py`. Há ficha nova? Mostre à pessoa e peça para mandar: "descobrimos isto, que ainda não está na lista. Posso abrir um pull request?".
+3. **Com o sim:** `/contribuir`. Sem o sim, fica guardado. Pergunte uma vez por rodada, não a cada achado.
 
 ## Se você está mexendo no repositório, e não pesquisando
 

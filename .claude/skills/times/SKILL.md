@@ -58,4 +58,4 @@ Não refaça o que delegou. Responda à pessoa, prepare as perguntas para as tia
 3. Junte as seções "Apareceu sem procurar" e "Nomes novos" de todos em `ACHADOS-DE-PASSAGEM.md` e `nomes.csv`. Só você escreve nesses dois. Depois passe os nomes novos pelas propostas dos outros: `python3 ferramentas/nomes.py texto minha-familia --so "NOME"`. O padrinho de um pode ser o tio do outro.
 4. Reaproveite o mesmo time na rodada seguinte: ele já sabe o que tentou.
 5. Junte em quatro listas: **provado**, **provável**, **desligar**, **não entra**. É assim que a pessoa aprova.
-6. Mande as "Dicas" que servem para todos para `minha-familia/PARA-O-REPOSITORIO.md`.
+6. Mande as "Dicas" que servem para todos para `minha-familia/PARA-O-REPOSITORIO.md`, uma ficha para cada. No fim, ofereça `/contribuir`.

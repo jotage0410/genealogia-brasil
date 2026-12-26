@@ -18,6 +18,7 @@ Responda em uma tela:
 
 - **Eu faço agora**: até três, em ordem, com o motivo. Comece pela primeira se a pessoa disse "continua".
 - **Você abre**: códigos, imagens em centro FamilySearch, com endereço e o que procurar.
-- **Você pergunta**: duas ou três perguntas para um parente.
+- **Você pergunta**: duas ou três perguntas para o parente mais velho de cada lado. Diga quem ainda não foi ouvido.
 - **Você pede**: certidão ou processo, com livro e folha, e quanto custa se souber.
 - **Espera o seu sim**: quantos itens em `PENDENTE-DE-OK.md`.
+- **Dá para dividir**: o que `python3 ferramentas/novidades.py` mostra como novo. Ofereça `/contribuir`.

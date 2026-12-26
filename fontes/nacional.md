@@ -2,6 +2,8 @@
 
 Legenda: **usado** = pesquisamos nela. **conferido** = o endereço abriu em 26/12/2026, mas ainda não pesquisamos a fundo. **não testado** = conhecida, falta conferir.
 
+Livros, almanaques, jornais e índices, um por um: [lista.md](lista.md).
+
 ## Base de tudo
 
 | Fonte | Para quê | Acesso | Situação |
@@ -19,8 +21,10 @@ Legenda: **usado** = pesquisamos nela. **conferido** = o endereço abriu em 26/1
 | [Outras bases do Arquivo Nacional](https://www.gov.br/arquivonacional/pt-br/servicos/bases-de-dados/bases) | Acervo judiciário do Rio (casamentos, inventários, "Escravos"), ofícios de notas do Rio, portugueses de 1808 a 1842 | página conferida; algumas bases fora do ar no dia |
 | [Projeto Resgate](https://resgate.bn.gov.br) | Papéis do Brasil colônia guardados em Lisboa, por capitania | conferido |
 | [Biblioteca Digital do Senado](https://www2.senado.leg.br/bdsf) | Livros raros em PDF | usado. Pode pedir verificação: a pessoa baixa |
+| [Biblioteca Digital da Câmara](https://bd.camara.leg.br) | Annaes dos deputados, com eleição contestada e nomes do interior | usado |
 | [Brasiliana, USP](https://digital.bbm.usp.br) | Livros raros, dicionário de Sacramento Blake | usado |
 | [SciELO Livros](https://books.scielo.org) | Livros acadêmicos abertos | usado |
+| [Memória Estatística do Brasil](https://archive.org/details/memoriaestatisticadobrasil) | Relatórios de presidente de província, ministérios e censos, de todos os estados | usado |
 | [Obras raras, UFRJ](https://bdor.sibi.ufrj.br/) | Viajantes, história regional | conferido |
 | [Internet Archive](https://archive.org) | Relatórios de província, almanaques, índices de arquivo | usado |
 | [Endangered Archives, Biblioteca Britânica](https://eap.bl.uk) | Arquivos brasileiros fotografados: cartórios, paróquias | usado. Pede verificação humana |
@@ -32,6 +36,7 @@ Legenda: **usado** = pesquisamos nela. **conferido** = o endereço abriu em 26/1
 | Fonte | Para quê | Situação |
 |---|---|---|
 | [Slave Societies Digital Archive](https://archive.slavesocieties.org/?collection=brazil) | Livros de igreja fotografados | conferido |
+| [Cartas de alforria da Bahia](https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/LIIZXU) | Planilha, 1800 a 1850 | não testado: o site pediu verificação |
 | [Slave Voyages](https://www.slavevoyages.org) | Viagens do tráfico | conferido |
 
 Veja também [metodos/10-escravidao.md](../metodos/10-escravidao.md).

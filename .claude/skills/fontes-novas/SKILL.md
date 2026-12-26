@@ -8,7 +8,7 @@ argument-hint: "[cidade ou estado, época e assunto]"
 
 Alvo: $ARGUMENTS
 
-Leia `metodos/13-fontes-novas.md`, `fontes/nacional.md` e o arquivo do estado. O que já está lá não é novo.
+Leia `metodos/13-fontes-novas.md`, `fontes/lista.md`, `fontes/nacional.md` e o arquivo do estado. O que já está lá não é novo.
 
 ## 1. Pense em quem escreveu sobre essa gente
 
@@ -60,4 +60,4 @@ Em `minha-familia/FONTES-NOVAS.md`, uma ficha por fonte, com o modelo que está 
 
 ## 6. Devolva para a galera
 
-Fonte testada que serve a outras famílias: escreva a ficha sem nome de ninguém, no formato de `fontes/MODELO-ESTADO.md`, em `minha-familia/PARA-O-REPOSITORIO.md`. Ofereça mandar como contribuição (veja `CONTRIBUTING.md`). Só mande com o sim.
+Fonte que serve a outras famílias e não está em `fontes/`: escreva a ficha em `minha-familia/PARA-O-REPOSITORIO.md`, sem nome de ninguém, e peça para mandar com `/contribuir`. Só vai com o sim.

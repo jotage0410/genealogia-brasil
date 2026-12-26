@@ -13,6 +13,7 @@ Python 3.9 ou mais novo, sem instalar nada. No Windows, troque `python3` por `py
 | `matricula.py` | Lê os 32 números da certidão e diz livro, folha e termo |
 | `processo.py` | Monta o número novo de um processo antigo |
 | [`arvore/`](arvore/README.md) | Monta a página da árvore em HTML |
+| `novidades.py` | Diz o que você descobriu e ainda não está aqui, e se escapou nome da sua família no texto que vai mandar |
 | `confere.py` | Procura dado pessoal e link quebrado antes de publicar aqui |
 
 ## Um livro em PDF, do começo ao fim

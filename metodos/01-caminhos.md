@@ -94,3 +94,15 @@ Tudo aqui foi usado numa pesquisa real.
 69. Deixar pronto o pedido ao arquivo ou à igreja, com livro, folha e texto. Quem for lá só copia.
 70. Rechear a ficha de quem já está na árvore (`/rechear-ficha`). Ficha forte segura o ramo.
 71. Escrever o que não deu certo, para ninguém repetir.
+
+## K. Acrescentados depois
+72. Travou numa geração: listar os anos que faltam em cada livro da freguesia e comparar com os anos em que a pessoa nasceu, casou e morreu. Se tudo cai no buraco, não adianta buscar mais na internet. O próximo passo é a cúria.
+73. Neto ou sobrinho padre é um atalho. O processo de ordenação investigava a família. Procurar o nome dele no catálogo da cúria, em "Genere" e "Patrimônio".
+74. Antes de folhear um livro, ler a primeira folha ou um assento inteiro e ver que freguesia o padre escreve. Anotar o nome certo ao lado do nome do site.
+75. Imagem que não abre não é "não achei". Testar outra que já abriu antes: se ela também falhar, é o site. Anotar onde parou e voltar.
+76. Morreu fora e o óbito não aparece? Procurar o livro de entrada de doentes do hospital. Costuma dar idade, terra de origem, navio, pais e os dias da entrada e da morte. Os do Hospital de São José, em Lisboa, estão no Digitarq.
+77. Antes de tirar da ficha uma fonte posta por outra pessoa, abrir, ler de quem ela fala e guardar o endereço nas notas. Assim dá para desfazer.
+78. Pôr na história da ficha o nome e a origem das pessoas que a família escravizou, com o papel de onde veio. Para os descendentes delas pode ser a única pista.
+79. Pedido por e-mail a um arquivo: curto, com número do índice, ano, nomes e a localização. Dizer qual papel é o mais importante e perguntar logo por cópia digital, preço, prazo e se outra pessoa pode ir no lugar.
+
+Descobriu outro? Entra aqui, com o próximo número (`/contribuir`).
