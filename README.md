@@ -1,56 +1,49 @@
 # Genealogia Brasil
 
-**Pesquise a história da sua família em arquivos brasileiros, com o Claude fazendo o trabalho pesado.**
+**Métodos, listas de arquivos e ajuda para pesquisar a história da sua família no Brasil, com o Claude fazendo o trabalho pesado.**
 
-> **Como começa:** você manda o link e o Claude responde com quatro perguntas: que documentos há em casa, quem são os seus avós, o que você lembra e quem é o parente mais velho com quem dá para conversar. Quem manda este link quer pesquisar a própria família, não um resumo do repositório nem revisão de código.
+Muito projeto de árvore genealógica cuida do desenho. Este cuida da pesquisa: onde procurar, como ler o papel antigo e como saber se aquela pessoa é mesmo da sua família.
 
-Você manda o link deste repositório no Claude e conta o que sabe. Ele procura em livro de igreja, cartório, inventário, jornal e lista de navio, lê a letra antiga, compara, mostra a prova e o que pesa contra. Com o seu sim, põe na árvore do FamilySearch.
+- **Métodos.** [Mais de 70 caminhos](metodos/01-caminhos.md) para achar alguém e sair do lugar quando trava, com guias de [prova](metodos/02-prova.md), [letra antiga](metodos/06-leitura-de-documentos.md), [inventário](metodos/08-inventarios-e-escrituras.md) e [jornal](metodos/09-jornais.md).
+- **Listas.** [Arquivos, livros, almanaques e jornais](fontes/lista.md), e o que dá para achar em cada um. E guias [por estado](fontes/estados.md).
+- **Ajuda.** Você conversa, e o Claude procura, lê, compara e mostra a prova e o que pesa contra. Com o seu sim, põe na árvore do FamilySearch.
 
-Nasceu de uma pesquisa real, feita em dezembro de 2026. Tudo que deu certo virou roteiro para o Claude. Tudo que deu errado virou regra. Nenhum dado daquela família está aqui.
+**O repositório cresce com quem usa.** Toda pesquisa descobre um arquivo, um livro ou um jeito novo de procurar. Quando isso volta para cá, os métodos melhoram e a próxima família já começa mais na frente. O [guia do Paraná](fontes/parana.md) e o [do Pará](fontes/para.md) nasceram assim, com gente que mandou o que sabia. Usou e descobriu alguma coisa? [Mande também](#achou-um-jeito-novo-mande-para-a-lista). O Claude prepara tudo, e nada da sua família vai junto.
 
-![Árvore em leque de uma família inventada. Cada ramo tem uma cor, e o tom mostra se o parentesco está provado, é provável ou é só pista.](docs/arvore.png)
-
-*Exemplo com uma família inventada. A sua sai igual, em um arquivo que abre sem internet.*
+Tudo começou numa pesquisa real, em dezembro de 2026. O que deu certo virou roteiro. O que deu errado virou regra. Nenhum dado daquela família está aqui.
 
 ## Como usar: mande o link no Claude
 
-**1. Copie e mande isto no Claude:**
+Copie e mande isto:
 
 ```
 https://github.com/jotage0410/genealogia-brasil
 Leia e comece a pesquisa da minha família comigo. Me pergunte sobre os documentos que tenho, meus avós, o que eu lembro e o parente mais velho que pode ajudar.
 ```
 
-Mandou só o link e ele fez um resumo? Escreva: "comece a pesquisa da minha família".
+Quem manda este link quer pesquisar a própria família, não um resumo do repositório. Por isso a primeira resposta do Claude são quatro perguntas:
 
-**2. Ele lê e já pergunta.** Que documentos você tem em casa, quem eram os seus avós, o que você lembra e quem é a pessoa mais velha da família com quem dá para conversar.
+1. **Documentos:** que papéis há em casa? Certidão, foto com data, santinho de missa, carteira de trabalho, passaporte. Pode mandar foto.
+2. **Avós:** nome dos quatro, apelido, nome de solteira das avós, cidade. E dos bisavós, se souber.
+3. **Lembranças:** que histórias contavam? Profissão, mudança de cidade, parente famoso, briga, sobrenome que mudou.
+4. **O mais velho da família:** com quem dá para conversar? Avó, tia, primo, vizinho antigo.
 
-**3. Responda do seu jeito.** Vale "acho que era do interior de Minas". Vale foto de certidão. Não sabe, pula.
+Responda do seu jeito. Vale "acho que era do interior de Minas". Não sabe, pula. Se ele fizer um resumo em vez de perguntar, escreva: "comece a pesquisa da minha família".
 
-**4. Ele prepara as perguntas para a sua avó, tia ou primo mais velho.** Você manda, traz a resposta, e ele cruza com igreja, cartório e jornal. Foi o que mais fez a nossa árvore crescer.
+Com as respostas, ele monta o plano de busca e prepara as perguntas para esse parente mais velho. Você manda, traz o que ele contou, e o Claude cruza com igreja, cartório e jornal. Foi o que mais fez a nossa árvore crescer.
 
 Onde mandar:
 
 | Onde | O que dá para fazer |
 |---|---|
-| [Claude Code](https://claude.com/claude-code), no aplicativo (aba Code) ou no terminal | Tudo. Ele baixa este kit sozinho, pesquisa, guarda as provas e monta a árvore no seu computador |
-| Claude comum, no site ou no celular | A conversa, a leitura de foto de documento, as perguntas para a família e a lista de onde procurar. Não guarda arquivo no seu computador |
+| [Claude Code](https://claude.com/claude-code), no aplicativo (aba Code) ou no terminal | Tudo. Ele baixa este kit sozinho para uma pasta nova, pesquisa, guarda as provas e monta a árvore no seu computador |
+| Claude comum, no site ou no celular | A conversa, a leitura de foto de documento, as perguntas para a família e a lista de onde procurar. Não guarda arquivo no seu computador: entrega os textos prontos para você guardar |
 
 Para ele pesquisar sozinho no FamilySearch, deixe a sua conta aberta no navegador que o Claude usa. A conta é grátis.
 
 Prefere baixar você? [Pegue o ZIP](https://github.com/jotage0410/genealogia-brasil/archive/refs/heads/main.zip), descompacte, abra a pasta no Claude Code e escreva "vamos começar". Usa outra IA? Peça: "Leia o AGENTS.md e me ajude a começar".
 
-### Como a conversa começa
-
-Para quem usa e para o Claude que está lendo. Quem manda este link quer pesquisar a própria família.
-
-1. A primeira resposta do Claude são quatro perguntas, em poucas linhas:
-   - **Documentos:** que papéis há em casa? Certidão, foto com data, santinho de missa, carteira de trabalho, passaporte. Pode mandar foto.
-   - **Avós:** nome dos quatro, apelido, nome de solteira das avós, cidade. E dos bisavós, se souber.
-   - **Lembranças:** que histórias contavam? Profissão, mudança de cidade, parente famoso, briga, sobrenome que mudou.
-   - **O mais velho da família:** quem é a pessoa mais velha com quem dá para conversar? Avó, tia, primo, vizinho antigo.
-2. Com as respostas, ele monta as perguntas para esse parente e o primeiro plano de busca. Daí em diante ele conduz. O roteiro está em [comecar](.claude/skills/comecar/SKILL.md), e o que fazer em cada situação, em [CLAUDE.md](CLAUDE.md).
-3. No Claude Code, ele baixa o kit para uma pasta nova e guarda tudo lá. No chat, entrega os textos prontos para você guardar.
+*Para o Claude que está lendo: o roteiro da primeira conversa está em [comecar](.claude/skills/comecar/SKILL.md), e o que fazer em cada situação, em [CLAUDE.md](CLAUDE.md).*
 
 ## Depois é só conversar
 
@@ -67,6 +60,10 @@ Não tem comando para decorar nem menu. Você fala do seu jeito, e o Claude deci
 | "Pode pôr na árvore" | Vê se outro parente já fez a ficha, lança no FamilySearch o que você aprovou e anota como desfazer |
 | "Quero mostrar para a família" | Conta a história e monta a página da árvore |
 | Some por um mês e volta com "e aí?" | Lembra onde parou e continua |
+
+E o visual? Também tem. No fim, a árvore sai em um arquivo que abre sem internet. Esta é de uma família inventada:
+
+![Árvore em leque de uma família inventada. Cada ramo tem uma cor, e o tom mostra se o parentesco está provado, é provável ou é só pista.](docs/arvore.png)
 
 ## Como ele trabalha
 
@@ -113,9 +110,9 @@ Dá para usar sem IA: os guias são para gente.
 
 ## Achou um jeito novo? Mande para a lista
 
-Este repositório cresce com o que cada família descobre. Arquivo, livro, jornal, índice, truque de busca, jeito de ler um papel: tudo entra na lista, com o crédito de quem mandou.
+Vale arquivo, livro, jornal, índice, truque de busca, jeito de ler um papel. Vale também contar o que não funcionou, para ninguém perder a mesma tarde. Entra com o crédito de quem mandou.
 
-O Claude cuida disso. Enquanto vocês conversam, ele percebe o que é novo e anota. Depois tira tudo o que é da sua família, mostra o texto e pergunta: "posso mandar para a lista?". Você diz sim e ele abre o pull request.
+Você não precisa saber mexer no GitHub. Enquanto vocês conversam, o Claude percebe o que é novo e anota. Depois tira tudo o que é da sua família, mostra o texto e pergunta: "posso mandar para a lista?". Você diz sim e ele abre o pull request.
 
 **Fez um fork?** Ótimo, use e mude à vontade. Só não deixe a novidade parada lá: fonte, método, guia ou conserto que serve para qualquer família volta para cá em pull request. No seu fork ajuda você. Aqui ajuda todo mundo, e você recebe o que os outros descobriram.
 
