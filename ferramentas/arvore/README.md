@@ -149,6 +149,7 @@ O que cada campo quer dizer:
 - `pares`: outras pessoas com quem o antepassado teve filhos. Campos: `nome`, `sexo`, `anos`, `nivel`, `por_que`, `contra`, `falta` e `historia`.
 - `irmaos_e_filhos`: outros parentes que só aparecem na ficha. Campos: `nome`, `relacao` e `nota`.
 - `alerta`: um recado curto que aparece no alto da ficha.
+- `mesmo_que`: número da posição canônica quando a mesma pessoa aparece em dois ramos (implexo, como casamento entre primos). A ascendência fica na posição canônica, sem precisar duplicar os pais nem as gerações acima, e cada posição mantém a prova do seu próprio `passo`.
 - `descartados`: quem já foi procurado e não era da família. Evita refazer a mesma busca.
 
 ### documentos.json
@@ -259,7 +260,11 @@ Opcional. Sem ele, valem os padrões.
 
 ## Tamanho do arquivo
 
-As fotos vão dentro da página. Se o arquivo passar de 15 MB, o programa encolhe as fotos com o `sips`, que já vem no macOS. Em outros sistemas ele avisa e deixa as fotos como estão. Nesse caso, encolha as fotos antes.
+As fotos vão dentro da página. Se o arquivo passar de 15 MB, o programa tenta encolher as fotos usando o que estiver instalado no computador: `sips` (no macOS), `magick` ou `convert` (ImageMagick) ou `ffmpeg`. Se nenhum deles estiver disponível, ele avisa e deixa as fotos no tamanho original. Nesse caso, encolha as fotos antes.
+
+## Impressão e PDF
+
+A página traz folhas de estilo de impressão (`@media print`) e botões "Imprimir" na ficha da pessoa, no documento aberto e nas abas Histórias, Dúvidas e Resumo. Para gerar um caderno em PDF para a família, abra o que deseja imprimir e use o imprimir do navegador escolhendo "Salvar como PDF".
 
 ## Testes
 

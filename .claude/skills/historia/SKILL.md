@@ -31,5 +31,5 @@ Leia cada frase contra o papel. Erros comuns: trocar quem fez a ação, dizer "f
 ## Entregue
 
 - **Ficha do FamilySearch**, em "Breve história de vida": dois ou três parágrafos e as fontes. Via `/lancar`. Lembre que qualquer um lê.
-- **Caderno para a família**: uma página HTML com o recorte, a transcrição, a explicação e a fonte, impressa em PDF pelo navegador. Transcrição e explicação com aparência diferente.
+- **Caderno para a família**: abra a história ou a ficha na página da árvore (`/arvore-html`) e use o botão "Imprimir" (a página já formata o recorte, a transcrição na pauta e a explicação para salvar em PDF pelo navegador).
 - **Página da árvore**: em `historias.json`, e aparece na aba Histórias (`/arvore-html`).

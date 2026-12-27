@@ -15,7 +15,7 @@ O seu trabalho aqui é tentar derrubar. Se não cair, é bom. Leia `metodos/02-p
 1. **Leia a imagem às cegas.** Transcreva antes de olhar o que a proposta dizia. Conclusão importante? Peça a um agente que leia a mesma imagem sem saber a resposta e compare.
 2. **Papel de cada um.** É mesmo o pai, ou é o padrinho? O registro é dela, do filho ou do neto?
 3. **Um assento só?** Veja se o pai é de um batismo e a mãe é do batismo de baixo.
-4. **A conta fecha?** Idade dos pais no nascimento, filhos com menos de nove meses entre si, mortos que assinam.
+4. **A conta fecha?** Idade dos pais no nascimento, filhos com menos de nove meses entre si, mortos que assinam. Se os dados já estão em `minha-familia/arvore/dados/`, rode `python3 ferramentas/auditar.py minha-familia/arvore/dados` para conferir tudo de uma vez.
 5. **Homônimo.** Quantos com esse nome havia ali, nessa época? Faça a linha do tempo de cada um, com o estado civil.
 6. **O que pesa contra?** Escreva, mesmo que pequeno.
 7. **De que natureza é a prova?** Duas árvores que copiaram a mesma fonte são uma prova só.

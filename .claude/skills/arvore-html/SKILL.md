@@ -15,12 +15,18 @@ Leia `ferramentas/arvore/README.md`: ele tem o formato de cada arquivo.
 3. Cada pessoa leva o nível do passo, por que se acredita nele, o que pesa contra e o que falta. A página mostra a dúvida, não esconde.
 4. Nada inventado. Sem dado, `null`.
 5. Quem está vivo leva `"vivo": true` e mais nada além do nome.
-6. **Monte**:
+6. **Audite datas e contradições** antes de publicar:
+
+```bash
+python3 ferramentas/auditar.py minha-familia/arvore/dados
+```
+
+7. **Monte**:
 
 ```bash
 python3 ferramentas/arvore/monta.py minha-familia/arvore/dados minha-familia/arvore/fotos minha-familia/arvore/arvore.html
 ```
 
-7. Leia os avisos e corrija. Abra no navegador e olhe cada visão, no computador e no celular.
+8. Leia os avisos e corrija. Abra no navegador e olhe cada visão, no computador e no celular. Quando a mesma pessoa aparecer em dois ramos (casamento entre primos), use `"mesmo_que": POSICAO` na segunda ocorrência para evitar duplicar a ascendência. Se a pessoa quiser salvar em PDF ou levar no papel, use os botões "Imprimir" dentro da própria página. Para exportar para outros programas, rode `python3 ferramentas/gedcom.py exportar`.
 
 **Para mandar a parentes**, monte com `--sem-vivos` e outro nome de arquivo. Mesmo assim, avise: a página tem dados da família e não deve ir para site aberto.
