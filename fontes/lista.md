@@ -81,6 +81,14 @@ Todos em PDF, sem cadastro, na página de [bases de dados](https://www.ba.gov.br
 | [Arquivos dos Açores](https://arquivos.azores.gov.pt) | Igreja e passaportes | pesquisado em parte |
 | [Cultura Açores, fontes](http://www.culturacores.azores.gov.pt/ig/Fontes.aspx) | Passaportes da Horta, 1836 a 1850 | a abrir |
 
+## Espanha
+
+| Fonte | O que tem | Situação |
+|---|---|---|
+| [AGMG — Archivo General Militar de Guadalajara](https://patrimoniocultural.defensa.gob.es) | Índices em PDF das *Zonas de Reclutamiento* (expedientes regulamentários de tropa, séc. XIX–XX) — lista quem foi convocado ou declarado prófugo por província | pesquisado |
+| [PARES — Portal de Archivos Españoles](https://pares.cultura.gob.es) | *Catastro de Ensenada* (1752–1762, AGS Simancas), *Real Chancillería de Valladolid* e fundos históricos digitalizados | pesquisado |
+| Boletín Oficial de la Provincia (BOP) | Editais provinciais de convocação militar (*quintas*), prófugos, heranças e citações | pesquisado |
+
 ## Livros
 
 | Livro | Para que serve | Situação |
