@@ -56,7 +56,9 @@ Número baixo não quer dizer que não há livro: ele pode estar indexado só co
 ## Deu zero? Ainda não acabou
 O zero pode ser da busca, e não do livro. Quando você tem motivo para achar que a pessoa está naquele livro, faça nesta ordem:
 
-1. **Tire o ano.** O filtro de ano junto com o número do filme esconde resultado. O motivo mais provável é o site datar o livro errado, ou não datar. Num filme nosso, um sobrenome deu 0 com o ano e 56 sem ele. Sete eram do livro e da época que interessavam.
+1. **Acerte o ano.** Depende de onde você está buscando:
+   - **Dentro de um livro só** (pelo número do filme): tire o ano. Os dois filtros juntos escondem resultado. O motivo mais provável é o site datar o livro errado, ou não datar. Num filme nosso, um sobrenome deu 0 com o ano e 56 sem ele. Sete eram do livro e da época que interessavam.
+   - **Na busca aberta**, sem filme: não tire. Sem o ano podem vir 40 mil resultados. Vá por períodos de 10 anos, um de cada vez, e anote quantos vieram em cada um. Ainda é muito? Períodos de 5 anos, ou junte o lugar ou o nome da mãe. Veja na tela se o site aceitou o período.
 2. **Busque só o primeiro sobrenome**, dentro do filme, e leia a lista toda. O segundo é o que mais sai errado.
 3. **Troque de pessoa.** A máquina pode ter destruído o nome do pai e lido bem o da mãe. No casamento, tente o outro noivo.
 4. **Sobrenome raro?** Faça a lista de como ele pode sair errado, a partir do primeiro achado: letra trocada, letra a mais, palavra partida no fim da linha.
@@ -64,7 +66,7 @@ O zero pode ser da busca, e não do livro. Quando você tem motivo para achar qu
 
 **Exemplo inventado:** você procura um filho de Simão Jatobá Curió por volta de 1850. Com o ano, zero. Sem o ano, só "Jatobá" no mesmo filme traz doze. Um deles é "Simão Jatobá Cario", casado com a mesma Rita. É ele.
 
-**Quando engana:** sem o ano aparece gente de outra época, então confira a data na página. Sobrenome comum só rende dentro de um filme. E zero que você teve com filtro de ano, no passado, precisa ser refeito.
+**Quando engana:** sem o ano aparece gente de outra época, então confira a data na página. Por período, fica de fora o registro que o site não datou: para esse, só dentro do filme. Sobrenome comum só rende dentro de um filme. E zero que você teve com filtro de ano, no passado, precisa ser refeito.
 
 ## Folhear um livro
 1. Abra uma imagem do começo, uma do meio e uma do fim. Anote o ano de cada uma.
