@@ -74,6 +74,19 @@ O zero pode ser da busca, e não do livro. Quando você tem motivo para achar qu
 3. Leia a margem: ela traz os nomes.
 4. O assento começa ou acaba no corte da página? Abra a imagem vizinha.
 
+### O índice no fim do livro
+Livro de cartório pode ter, nas últimas imagens, um índice por letra, com o número do registro e a folha. Serve para saber em minutos se um nome está no livro, quando a transcrição automática erra muito.
+
+1. Abra o livro e pule para as últimas 40 imagens.
+2. Procure a letra do **primeiro nome**. As abas na borda da página ajudam.
+3. Leia na imagem. A transcrição mistura as colunas de número, nome e folha.
+4. Com o número, volte ao registro. A numeração é seguida: abra uma página qualquer e calcule quantas pular.
+5. Teste com alguém que você já viu naquele livro. Está no índice? Então o índice merece mais confiança.
+
+**Exemplo inventado:** Rita Curió pode estar no livro de óbitos de 1991 a 2007. Em vez de ler 600 imagens, você abre a página do R. Ela está lá: registro 2.345, folha 75.
+
+**Quando engana:** nem todo livro tem índice. Quem fez pode ter pulado gente, e alguma página pode estar com cadeado. Nome igual não basta: abra o registro. Nome com duas grafias, como Luísa e Luzia, pede ler a letra inteira. Testado em 27/12/2026, em um livro de óbitos de 636 imagens.
+
 ## Porta fechada
 Imagem com cadeado ou aviso de acesso limitado se vê num [centro FamilySearch](https://www.familysearch.org/pt/centers/locator), de graça. Anote filme, item e número da imagem, junte várias e ligue antes de ir. Não tente adivinhar o texto testando palavras na busca.
 
