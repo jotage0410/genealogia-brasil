@@ -117,6 +117,8 @@ Este repositório cresce com o que cada família descobre. Arquivo, livro, jorna
 
 O Claude cuida disso. Enquanto vocês conversam, ele percebe o que é novo e anota. Depois tira tudo o que é da sua família, mostra o texto e pergunta: "posso mandar para a lista?". Você diz sim e ele abre o pull request.
 
+**Fez um fork?** Ótimo, use e mude à vontade. Só não deixe a novidade parada lá: fonte, método, guia ou conserto que serve para qualquer família volta para cá em pull request. No seu fork ajuda você. Aqui ajuda todo mundo, e você recebe o que os outros descobriram.
+
 O que mais falta é **guia de estado**. Veja [CONTRIBUTING.md](CONTRIBUTING.md). Toda mudança passa por aprovação antes de entrar.
 
 ## Obrigado

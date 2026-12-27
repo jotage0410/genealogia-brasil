@@ -1,6 +1,6 @@
 ---
 name: contribuir
-description: Manda para o repositório público os métodos, arquivos, livros, jornais e fontes novas que esta pesquisa descobriu. Junta, compara com a lista, tira dado de família, mostra o texto e, com o sim, abre o pull request. Use em "manda isso para o repositório", "contribuir", "abre um PR com o que a gente achou", e, por conta própria, sempre que a pesquisa descobrir algo que ainda não está na lista: anote na hora e pergunte se pode mandar em uma pausa boa da conversa.
+description: Manda para o repositório público os métodos, arquivos, livros, jornais e fontes novas que esta pesquisa descobriu. Junta, compara com a lista, tira dado de família, mostra o texto e, com o sim, abre o pull request. Use em "manda isso para o repositório", "contribuir", "abre um PR com o que a gente achou", e, por conta própria, sempre que a pesquisa descobrir algo que ainda não está na lista: anote na hora e pergunte se pode mandar em uma pausa boa da conversa. Use também quando a pessoa trabalha num fork e melhorou algo que serve a todos.
 argument-hint: "[o que mandar, ou vazio para tudo o que é novo]"
 ---
 
@@ -68,6 +68,7 @@ Trabalhe em uma cópia limpa, fora da pasta da pesquisa. Assim nada de `minha-fa
 
 1. Confira se há `git` e `gh`, e se a conta está aberta (`gh auth status`). O login é a pessoa que faz.
 2. `gh repo fork jotage0410/genealogia-brasil --clone`, em uma pasta nova. Quem mantém o projeto clona direto.
+   **Já trabalha num fork?** Use o fork dela, com um ramo tirado da `main` daqui, para o que é só dela não ir junto: `git fetch https://github.com/jotage0410/genealogia-brasil main`, depois `git switch -c RAMO FETCH_HEAD`. A mudança já está salva no fork? Traga só os commits que servem a todos, com `git cherry-pick`.
 3. Crie um ramo e faça só as mudanças aprovadas. Um assunto por pull request.
 4. Use no commit o e-mail privado do GitHub (`NUMERO+USUARIO@users.noreply.github.com`), só nessa cópia.
 5. Confira, nesta ordem:
@@ -82,11 +83,11 @@ python3 -m unittest discover -s testes -p "teste_*.py"
 
 E, da pasta da pesquisa, passe os arquivos mudados pela lista da família: `python3 ferramentas/novidades.py texto CAMINHO-DA-COPIA/fontes/lista.md`.
 
-6. Escreva a descrição em um arquivo, com o modelo de pull request e tudo o que está no passo 3, e mande com `gh pr create --title "TÍTULO" --body-file ARQUIVO`.
-7. **Abra o que mandou e veja se o texto chegou:** `gh pr view NUMERO --json title,body`. Veio vazio ou cortado? Arrume na hora, com `gh pr edit NUMERO --body-file ARQUIVO`.
+6. Escreva a descrição em um arquivo, com o modelo de pull request e tudo o que está no passo 3, e mande para cá, não para o fork: `gh pr create -R jotage0410/genealogia-brasil --base main --head USUARIO:RAMO --title "TÍTULO" --body-file ARQUIVO`.
+7. **Abra o que mandou e veja se o texto chegou:** `gh pr view NUMERO -R jotage0410/genealogia-brasil --json title,body`. Veio vazio ou cortado? Arrume na hora, com `gh pr edit NUMERO -R jotage0410/genealogia-brasil --body-file ARQUIVO`.
 8. Dê o link à pessoa e marque: `python3 ferramentas/novidades.py mandada "TÍTULO" --link LINK`.
 
-**É só uma ideia, sem arquivo para mudar?** Vai como issue, com a mesma descrição: `gh issue create --title "Método: TÍTULO" --body-file ARQUIVO`. Por esse caminho o formulário do site não aparece e o GitHub aceita texto vazio. Por isso confira depois: `gh issue view NUMERO --json title,body`.
+**É só uma ideia, sem arquivo para mudar?** Vai como issue, com a mesma descrição: `gh issue create -R jotage0410/genealogia-brasil --title "Método: TÍTULO" --body-file ARQUIVO`. Por esse caminho o formulário do site não aparece e o GitHub aceita texto vazio. Por isso confira depois: `gh issue view NUMERO -R jotage0410/genealogia-brasil --json title,body`.
 
 **Sem git, sem conta aberta ou só na conversa?** Não peça para ela instalar nada. Monte um link com o formulário já preenchido, e ela só entra na conta e clica em enviar:
 

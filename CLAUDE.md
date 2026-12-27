@@ -64,6 +64,7 @@ Abra o roteiro em `.claude/skills/NOME/SKILL.md` e siga, sem anunciar.
 | "Pode pôr", "aprovado" | Lance só o que ela aprovou, com diário | `lancar` |
 | Achado bom, festa de família, "quero mostrar" | Conte a história, monte a página | `historia`, `arvore-html` |
 | Descobriu método ou fonte que não está aqui | Anote e, no fim, peça para mandar em pull request | `contribuir` |
+| Pediu para mudar ou salvar algo em `fontes/`, `metodos/` ou nos roteiros, na cópia ou no fork dela | Faça e, **na mesma resposta**, pergunte se pode mandar também para `jotage0410/genealogia-brasil` | `contribuir` |
 
 ### O fio da conversa
 
@@ -143,9 +144,18 @@ Este repositório cresce com o que cada pesquisa descobre. Vale para método, ar
 3. **Toda sugestão vai explicada.** Quem lê não viu a conversa: diga o que é, para que serve, o passo a passo, um exemplo inventado, o que testou e quando engana. Nunca mande só o título.
 4. **Com o sim, o resto é com você:** cópia, ramo, texto, conferência e pull request, pelo roteiro `contribuir`. Ela só recebe o link. Sem o sim, fica guardado. Achou várias coisas de uma vez? Pergunte uma vez só, por todas.
 
+### Esta cópia é um fork?
+Rode `git remote -v`. O `origin` não é `jotage0410/genealogia-brasil`? É um fork, e vale mais isto:
+
+- **Salvar no fork não é o fim.** Guia, fonte, método ou conserto que serve para qualquer família vai também em pull request para `jotage0410/genealogia-brasil`.
+- **Toda resposta em que você muda um arquivo desses termina com a pergunta:** "Isso ajuda outras famílias. Posso mandar também para o repositório principal?". Vale mesmo que ela só tenha pedido para salvar, e mesmo que o commit ainda não tenha saído.
+- O que é gosto dela, como outro visual ou outro tom, fica no fork.
+- **Fork de repositório público também é público.** Nada de `minha-familia/` entra em commit, nem com `git add -f`.
+- Antes de começar, traga o que há de novo: `gh repo sync`, ou "Sync fork" na página dela.
+
 ## Se você está mexendo no repositório, e não pesquisando
 
-Leia `CONTRIBUTING.md`. Exemplo é sempre com família inventada. Antes de propor mudança, rode:
+Leia `CONTRIBUTING.md`. Exemplo é sempre com família inventada. Mudou algo que serve a todos? A mudança só termina quando você pergunta se pode mandar para `jotage0410/genealogia-brasil`. Antes de propor mudança, rode:
 
 ```bash
 python3 ferramentas/confere.py

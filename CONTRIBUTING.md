@@ -23,6 +23,14 @@ Só o título não dá para usar. Conte, em poucas frases:
 - **o que você testou** e o que voltou, ou "não testei";
 - **quando engana** ou não funciona.
 
+## Fez um fork?
+Não esqueça da volta. O que você melhorou e serve para qualquer família vem para cá em pull request, mesmo que seja pequeno: uma fonte, um link consertado, uma linha num guia. Se ficar só no seu fork, ninguém mais acha.
+
+- Um assunto por pull request, num ramo tirado da `main` daqui. Assim o que é só seu não vem junto.
+- O que é gosto seu pode ficar no fork.
+- Fork de repositório público é público. Não suba `minha-familia/`.
+- Use "Sync fork" de vez em quando para receber o que os outros mandaram.
+
 ## Onde cada coisa entra
 
 | Novidade | Lugar |
@@ -54,7 +62,7 @@ python3 ferramentas/confere.py
 python3 -m unittest discover -s testes -p "teste_*.py"
 ```
 
-4. Abra o pull request e preencha a lista.
+4. Abra o pull request **para `jotage0410/genealogia-brasil`**, não para o seu fork, e preencha a lista.
 
 ## Como é aprovado
 Ninguém escreve direto na `main`. Cada pull request passa pela conferência automática e precisa da aprovação de quem mantém o projeto. Pode demorar uns dias.
