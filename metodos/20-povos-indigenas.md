@@ -1,0 +1,42 @@
+# Pesquisar antepassados indígenas
+
+Muita família brasileira tem memória de avó ou bisavó indígena ("pega no laço", "da aldeia", "cabocla") ou antepassados que viveram em antigos aldeamentos coloniais e imperiais. A pesquisa é possível, mas exige fontes diferentes das usuais e cuidado redobrado com palavras de época e com povos vivos.
+
+## Como os papéis antigos escrevem
+
+Os escrivães e padres raramente anotavam o nome do povo com precisão. Para achar uma pessoa nos índices e nos livros, procure também pelos termos usados na época (sempre transcritos entre aspas quando você citar o documento):
+
+- **séculos 16 a 18:** "gentio da terra", "índio", "índia", "índio forro", "administrado" (indígena submetido a tutela ou trabalho compulsório em fazenda), "neófito", "aldeado";
+- **século 19 em diante:** "índio domesticado", "índio manso", "caboclo", "bugre" (termo pejorativo comum no Sul e Sudeste do século 19), "natural da aldeia de...".
+
+No século 18, após o **Diretório dos Índios (1757)**, muitos antigos aldeamentos foram transformados em vilas com nomes portugueses, e moradores indígenas passaram a receber sobrenomes portugueses (muitas vezes o sobrenome do padrinho, do diretor do aldeamento ou nomes de devoção como dos Santos, da Silva, de Jesus e Pereira). Um sobrenome português comum não descarta origem indígena.
+
+## Onde procurar
+
+| Fonte | O que costuma trazer | Como usar e situação |
+|---|---|---|
+| **Livros de igreja de antigos aldeamentos e missões** | Batismos, casamentos e óbitos com nome de batismo, pais (às vezes só a mãe), padrinhos, condição e nome do aldeamento | Procure no Catálogo e em Imagens do FamilySearch pelo nome da **antiga freguesia ou aldeia** (que muitas vezes virou cidade com outro nome; veja [toponímia e desmembramentos](19-toponimia-e-desmembramentos.md)) |
+| [Portal de Pesquisa do Museu Nacional dos Povos Indígenas](https://pesquisa.museudoindio.gov.br/) ([página institucional](https://www.gov.br/museudoindio/pt-br)), antigo Museu do Índio / Funai | Acervo arquivístico do **Serviço de Proteção aos Índios (SPI, 1910 a 1967)**: relatórios de postos indígenas, listas de moradores, correspondências, fotografias e diários de campo | Grátis. Busque pelo nome do posto indígena, do município ou do povo. Endereços abertos em 27/12/2026; falta busca de controle com nome |
+| [Catálogos temáticos de História dos Povos Indígenas](https://www.gov.br/bn/pt-br/central-de-conteudos/projeto-resgate/catalogos-tematicos/historia-dos-povos-indigenas), Projeto Resgate (BN / AHU) | Índices por capitania com resumo de documentos coloniais sobre aldeamentos, sesmarias de aldeias, capitães-mores de índios e conflitos, com índices de povos e lugares | Grátis. Endereço abriu em 27/12/2026; falta busca de controle. Ajuda a localizar em que aldeia e ano havia registros |
+| **Arquivos públicos estaduais e [SIAN](https://sian.an.gov.br)** | Diretoria Geral dos Índios da província (século 19), listas de aldeados, registros paroquiais de terras (1854 em diante), processos de extinção de aldeamentos e ofícios de juízes de órfãos | Procure nos catálogos do arquivo do estado por "índios", "aldeamento", "catequese", "diretoria de índios" e pelo nome do município |
+| **Maços de população e listas nominativas (séculos 18 e 19)** | Em São Paulo (APESP) e Minas Gerais (listas da década de 1830), listas de moradores indicam fogo por fogo a condição e a naturalidade dos agregados e administrados | Veja [fontes/sao-paulo.md](../fontes/sao-paulo.md) e [fontes/minas-gerais.md](../fontes/minas-gerais.md) |
+| **Inventários e testamentos** | No período colonial (especialmente em São Paulo e no Norte), indígenas "administrados" apareciam listados nos inventários de fazendeiros ao lado de bens e herdeiros | Busque nos inventários da comarca onde a família vivia ([inventários e escrituras](08-inventarios-e-escrituras.md)) |
+| **Relatórios de presidentes de província**, na [Memória Estatística do Brasil](https://archive.org/details/memoriaestatisticadobrasil) | Seção "Catequese e civilização dos índios": lista diretores de aldeia, nomes de aldeamentos ativos, população aproximada e mudanças de local | Grátis em PDF; rode `ferramentas/pdf_texto.py` e `ferramentas/buscar_texto.py` pelo nome da região |
+
+## Caminho prático
+
+1. **Suba com os papéis comuns** (certidões civis, casamentos, óbitos e batismos) até chegar à geração mencionada pela família. Nunca pule gerações para ligar direto a um aldeamento famoso.
+2. **Anote o lugar exato.** Descubra se havia aldeamento colonial, missão jesuíta/capuchinha ou posto do SPI perto daquele município.
+3. **Olhe os padrinhos, vizinhos e a profissão.** Indígenas aldeados costumavam casar e apadrinhar dentro da mesma rede de famílias ou no entorno da mesma fazenda.
+4. **Confira o nome de solteira e o primeiro nome sozinho.** Assim como nos registros de pessoas escravizadas, mães indígenas muitas vezes aparecem só com o primeiro nome ou com sobrenome de devoção ("Rita de Jesus, índia").
+5. **Cruze memória oral com a história local.** Teses de história e antropologia sobre a comarca quase sempre listam os fundos exatos do arquivo estadual e do SPI onde estão os nomes daquela aldeia.
+
+## Exemplo inventado
+
+A família de Rita Curió lembra que a bisavó era "cabocla da serra perto de Vila do Ipê". No casamento civil do filho (1918), o sobrenome dela é "dos Santos", sem menção a povo indígena. Subindo um passo no batismo de 1882 da antiga freguesia de São Bento do Ribeirão, aparece "Rita, filha natural de Jacinta, índia aldeada em Santa Cruz do Ribeirão". A partir do nome da aldeia, os relatórios da província mostram que o aldeamento foi extinto em 1885 e seus papéis foram recolhidos ao arquivo público estadual.
+
+## Cuidados e limites
+
+- **"Caboclo" nem sempre identifica povo indígena.** Em certas regiões e épocas, escrivães usavam "caboclo" para pessoas mestiças ou moradores rurais pobres sem vínculo com aldeamento. Só atribua etnia ou povo específico se o documento disser com clareza.
+- **Lenda familiar da "bisavó pega no laço":** é uma narrativa muito difundida no Brasil. Registre quem contou e quando como **memória da família**, mas teste a hipótese nos papéis de época. Em alguns casos os registros confirmam origem indígena; em outros, revelam origem africana, liberta ou migração de outra província.
+- **Respeito e privacidade:** pessoas indígenas vivas e comunidades atuais não entram em pesquisa nem em páginas públicas (trava 1 do `CLAUDE.md`). Se encontrar violência ou trabalho forçado nos documentos, converse com a família antes de colocar o relato em ficha pública.

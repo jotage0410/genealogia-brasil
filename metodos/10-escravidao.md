@@ -41,4 +41,4 @@ Bases abertas: [Slave Societies Digital Archive](https://archive.slavesocieties.
 - Achou o nome de pessoas escravizadas nos papéis da sua família? Guarde e cite. Alguém pode estar procurando por elas.
 
 ## Povos indígenas
-Este guia ainda não cobre. Se você já pesquisou em livros de aldeamento, missões ou no acervo do antigo Serviço de Proteção aos Índios, contribua.
+Veja o guia dedicado em [metodos/20-povos-indigenas.md](20-povos-indigenas.md), com fontes de aldeamentos, missões, acervo do antigo SPI (Museu Nacional dos Povos Indígenas) e Projeto Resgate.

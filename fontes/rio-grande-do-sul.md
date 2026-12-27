@@ -1,0 +1,47 @@
+# Rio Grande do Sul
+
+Quem conferiu e quando: brunomartinsmv, dezembro de 2026. Endereços abertos conferidos via HTTP em 27/12/2026; fontes que pedem login ou atendimento à distância estão marcadas honestamente na coluna Controle.
+
+## Pela internet
+
+| Fonte | O que tem e que anos cobre | Como usar | Controle |
+|---|---|---|---|
+| [Pesquisa no Acervo do APERS](https://www.apers.rs.gov.br/pesquisa-no-acervo), Arquivo Público do Estado do RS | Inventários, testamentos, processos cíveis e criminais, escrituras de tabelionatos, cartas de alforria e livros de registro civil de dezenas de municípios | Grátis para consultar guias e pedir pesquisas. A página informa que boa parte do [acervo de registro civil](https://apers.rs.gov.br/acervo-registro-civil) não está digitalizada; cópias se pedem pelo serviço do arquivo | endereços abriram em 27/12/2026; falta busca de controle |
+| [Arquivo Histórico do Rio Grande do Sul (AHRS)](https://cultura.rs.gov.br/arquivo-historico-do-rs) | Registros de imigração (alemã, italiana, polonesa e outras), livros de entrada de colonos, sesmarias, terras públicas, códices militares e documentos da Revolução Farroupilha | Grátis para consultar inventários e orientações de pesquisa. Parte dos catálogos de imigração foi publicada e indexada; pedidos seguem pela página do arquivo | endereço abriu em 27/12/2026; falta busca de controle |
+| [Acervo da DRT-RS na UFPel](https://wp.ufpel.edu.br/acervosdocumentaisndh/delegacia-regional-do-trabalho/) | Cerca de 630 mil fichas de pedido de carteira de trabalho no RS (1933 a 1968), com pais, data e lugar de nascimento, estado civil, filhos, profissão, firma e foto | Parte (1933 a 1944, cerca de 46 mil fichas) está em banco de dados no Núcleo de Documentação Histórica da UFPel (Pelotas). Confirme se há atendimento à distância na página de contato | endereço abriu em 27/12/2026; não testado com pedido |
+| FamilySearch, Igreja Católica (1738 a 1952), Registro Civil (1810 a 2022) e Registros Diversos do RS (1748 a 1998) | Batismos, casamentos e óbitos católicos, livros civis (incluindo cópias de cartórios no APERS), escrituras e registros de escravizados | Conta grátis no navegador ([Pesquisar no FamilySearch](https://www.familysearch.org/pt/search/)). O RS tem cobertura forte tanto no civil quanto no paroquial; para colônias alemãs, procure também livros de igrejas evangélicas/luteranas no Catálogo | exige login no navegador; não testado aqui |
+| [Portal do TJRS](https://www.tjrs.jus.br) | Consulta processual, Diário da Justiça Eletrônico e informações do Memorial do Judiciário | Grátis no navegador para processos recentes e busca de editais | endereço abriu em 27/12/2026; falta busca de controle |
+| [Hemeroteca Digital Brasileira](https://memoria.bn.gov.br/hdb/uf.aspx), Biblioteca Nacional | Jornais históricos gaúchos (Porto Alegre, Rio Grande, Pelotas, Bagé, Santa Maria e interior, séculos 19 e 20) | Grátis no navegador; pede código de verificação ao abrir páginas | exige navegador e código; não testado aqui |
+
+## Presencial
+
+**Arquivo Público do Estado do Rio Grande do Sul (APERS)**, em Porto Alegre ([apers.rs.gov.br/pesquisa-no-acervo](https://www.apers.rs.gov.br/pesquisa-no-acervo)). Reúne livros originais de tabelionatos, inventários judiciais e grande acervo de registro civil antigo recolhido de cartórios do estado.
+
+**Arquivo Histórico do Rio Grande do Sul (AHRS)**, em Porto Alegre ([cultura.rs.gov.br/arquivo-historico-do-rs](https://cultura.rs.gov.br/arquivo-historico-do-rs)). É instituição separada do APERS: enquanto o APERS concentra Judiciário, tabelionatos e registro civil, o AHRS guarda imigração, terras, colônias e administração provincial.
+
+## Igreja
+
+A Diocese de São Pedro do Rio Grande do Sul (Porto Alegre) foi criada em **1848** (antes, o território dependia da Diocese do Rio de Janeiro). Em **1910** foram criadas as dioceses de Pelotas, Santa Maria e Uruguaiana; depois vieram Caxias do Sul (**1934**), Passo Fundo (**1951**) e outras. A página da Arquidiocese de Porto Alegre fica em [arquipoa.com](https://www.arquipoa.com/) (redirecionamento de `arquidiocesepoa.org.br`, conferido em 27/12/2026).
+
+Para famílias de origem **alemã e pomerana**, grande parte dos registros do século 19 e início do 20 está nas comunidades da **Igreja Evangélica de Confissão Luterana (IECLB)** ou da **Igreja Evangélica Luterana do Brasil (IELB)**, e não nos livros católicos. Muitos assentos antigos estão escritos em alemão (às vezes em caligrafia gótica *Kurrent*).
+
+## Cuidados daqui
+
+- **Dois arquivos diferentes em Porto Alegre:** não confunda APERS (inventários, escrituras e cartórios) com AHRS (imigração, colônias e terras). Quase toda pesquisa no RS precisa dos dois.
+- **Colônias que viraram dezenas de municípios:** São Leopoldo (1824) deu origem a boa parte do Vale dos Sinos, Caí e Taquari; Caxias do Sul, Bento Gonçalves e Garibaldi originaram dezenas de cidades da Serra Gaúcha; Santo Ângelo, Cruz Alta, Passo Fundo e Santa Maria cobriam quase todo o Planalto e as Missões. Sempre confira em que município a linha ou travessão ficava no ano do registro ([toponímia e desmembramentos](../metodos/19-toponimia-e-desmembramentos.md)).
+- **Migração para Santa Catarina e Paraná (1910 a 1960):** muitas famílias gaúchas subiram para o Oeste de SC e Sudoeste/Centro-Oeste do PR. Se a família "veio do Paraná" ou "de Santa Catarina" nos anos 1940, o casamento ou batismo dos pais frequentemente está na Serra ou no Norte do RS.
+- **Sobrenomes italianos e alemães aportuguesados:** os escrivães de colônia mudavam letras com frequência (`Schmitt`/`Ximite`, `Bauer`/`Pauer`, `Zanetti`/`Zanete`, `Bianchi`/`Bianqui`). Teste todas as formas com `ferramentas/grafias.py`.
+- **Fronteira com o Uruguai e a Argentina:** na Campanha e nas Missões, famílias cruzavam a fronteira para batizar, casar ou trabalhar; se o registro some no lado brasileiro, confira paróquias de Rivera, Artigas, Salto, Cerro Largo ou Corrientes no FamilySearch.
+
+## Não serviu
+
+- Ainda sem fontes registradas como fora do ar neste guia. Se algum catálogo ou formulário estadual deixar de abrir, anote aqui com a data.
+
+## Falta escrever
+
+- Controle prático nas coleções gaúchas do FamilySearch (IDs diretos e municípios com cadeado).
+- Arquivos históricos municipais de Caxias do Sul (João Spadari Adami), Bento Gonçalves, São Leopoldo (Museu Histórico Visconde de São Leopoldo), Rio Grande e Pelotas.
+- Caminho prático para pesquisa em livros luteranos (IECLB/IELB) no RS.
+
+---
+Não ponha nome de família, código de ficha nem imagem de documento.

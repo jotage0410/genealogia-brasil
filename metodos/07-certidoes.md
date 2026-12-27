@@ -47,7 +47,7 @@ A certidão nova traz 32 números. Eles são o endereço do registro:
 | 31 e 32 | dígito verificador |
 
 ```bash
-python3 ferramentas/matricula.py "000000 01 55 1935 1 00012 034 0000567 00"
+python3 ferramentas/matricula.py "000000 01 55 1935 1 00012 034 0000567 17"
 ```
 
 Cuidado: matrícula de pessoa viva é dado pessoal. Não ponha em lugar público.

@@ -1,0 +1,40 @@
+# Toponímia histórica e desmembramentos
+
+Uma das causas mais comuns de zero falso no Brasil é procurar um registro de 1905 pelo nome do município que existe hoje. Um povoado pode ter mudado de nome duas vezes, pertencido a três municípios diferentes e mudado de comarca e de diocese ao longo de um século.
+
+Antes de concluir que o livro sumiu, monte a **árvore do lugar**.
+
+## Por que o registro está em outra cidade
+
+- **Município novo:** o distrito onde a família morava só se emancipou depois do evento. O registro civil ficou no cartório do município-mãe (ou num cartório distrital que só abriu anos depois).
+- **Comarca diferente:** inventários, testamentos e processos judiciais ficam na sede da comarca da época, que muitas vezes atendia vários municípios vizinhos.
+- **Freguesia e diocese da época:** a paróquia antiga cobria dezenas de quilômetros, e os livros podem ter ido para a cúria da diocese a que a paróquia pertencia naquele ano, não a diocese atual.
+- **Mudança de nome:** vilas e cidades mudaram de nome na passagem do Império para a República e na reforma toponímica de 1943 (Decreto-Lei 5.901/1943, que eliminou nomes repetidos no país).
+- **Mudança de estado ou território:** o Paraná foi parte de São Paulo até 1853; o Tocantins era Goiás até 1988; Mato Grosso do Sul era Mato Grosso até 1977; Alagoas era Pernambuco até 1817; o Triângulo Mineiro era Goiás até 1816; e entre 1943 e 1946 existiram os territórios federais do Iguaçu e de Ponta Porã.
+
+## Passo a passo para montar a árvore do lugar
+
+1. **Formação administrativa (IBGE).** Abra o portal [IBGE Cidades](https://cidades.ibge.gov.br) ou a [Biblioteca do IBGE](https://biblioteca.ibge.gov.br) (no navegador; ambos costumam recusar acesso automatizado), procure o município atual e abra a aba **História**. Anote:
+   - todos os nomes antigos do lugar;
+   - de qual município ele foi desmembrado, e em que ano;
+   - de qual município veio esse município-mãe, até chegar antes do ano que você pesquisa.
+2. **Sede da comarca.** Para inventários e escrituras, veja em que ano a comarca foi instalada. Tudo o que ocorreu antes fica na comarca anterior (ou no arquivo público do estado).
+3. **Paróquia e diocese da época.** Veja a data de criação da paróquia (no site da diocese ou nos livros do FamilySearch) e confira a sucessão de dioceses em [Catholic Hierarchy](https://catholic-hierarchy.org/country/dbr.html) ou [GCatholic](https://gcatholic.org/dioceses/country/BR).
+4. **Cartórios incorporados.** Se um distrito ou cartório antigo fechou, confira no [Justiça Aberta do CNJ](https://www.cnj.jus.br/corregedoriacnj/justica-aberta/) e no [Portal da Transparência do Registro Civil](https://transparencia.registrocivil.org.br/cartorios) qual serventia ficou com o acervo.
+5. **FamilySearch: Catálogo e Imagens.** Busque primeiro pelo nome do **município-mãe** e pelos **nomes antigos** do lugar. Em Imagens, use "Lugares ao redor" no painel "Refinar pesquisa" (caminho 80 de [01-caminhos.md](01-caminhos.md)).
+
+## Exemplo inventado
+
+A família conta que Bento Jatobá nasceu em **Vila Nova do Ipê** por volta de 1912. A busca em "Vila Nova do Ipê" dá zero. Na aba História do IBGE aparece a sequência:
+
+- até 1898: povoado da **Freguesia de São Bento do Ribeirão**;
+- 1898 a 1938: distrito de **Ipê Velho**, pertencente ao município de **Serra Azul**;
+- 1938: virou município de **Vila Nova do Ipê**.
+
+Resultado: para um nascimento de 1912, o batismo pode estar nos livros paroquiais de **São Bento do Ribeirão** ou **Serra Azul**, e o registro civil no cartório distrital de **Ipê Velho** ou na sede de **Serra Azul**. O inventário do pai, morto em 1930, está na comarca de **Serra Azul**.
+
+## Quando engana
+
+- **Município homônimo em outro estado:** antes da reforma de 1943 havia várias "Vila Nova", "Boa Vista", "Santa Cruz" e "São José" no país. Confira sempre o estado e as freguesias vizinhas na primeira folha do livro.
+- **Lembrança usa o nome novo para evento antigo:** a certidão de óbito de 1975 diz "natural de Vila Nova do Ipê", mas em 1912 esse nome ainda não existia. O papel de época traz o nome velho.
+- **Cartório distrital aberto antes da emancipação:** muitos distritos já tinham cartório próprio décadas antes de virarem município (por exemplo, cartório em 1921 e município só em 1947). Procure tanto no distrito quanto na sede do município-mãe.

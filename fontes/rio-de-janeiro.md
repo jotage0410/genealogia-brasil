@@ -1,0 +1,52 @@
+# Rio de Janeiro
+
+Quem conferiu e quando: brunomartinsmv, dezembro de 2026. Endereços verificados via HTTP em 27/12/2026; fontes com login, verificação humana ou busca interativa estão marcadas honestamente na coluna Controle.
+
+## Pela internet
+
+| Fonte | O que tem e que anos cobre | Como usar | Controle |
+|---|---|---|---|
+| [Arquivo Público do Estado do Rio de Janeiro (APERJ)](https://www.aperj.rj.gov.br) | Acervos do governo estadual/provincial (Niterói e interior fluminense), polícias políticas, terras e fundos privados | Grátis. Lembre que o APERJ cobre a antiga Província/Estado do Rio; papéis da antiga Corte e Distrito Federal costumam estar no Arquivo Nacional ou no AGCRJ | endereço abriu em 27/12/2026; falta busca de controle |
+| [SIAN, Arquivo Nacional](https://sian.an.gov.br) | Entrada de estrangeiros (1875 a 1987), processos de naturalização, patentes, sesmarias e fundos federais e da Corte | Grátis, exige cadastro simples no site. Veja também o guia [imigrantes](../metodos/11-imigrantes.md) | endereço abriu em 27/12/2026; pede cadastro/verificação |
+| [Bases de Dados do Arquivo Nacional](https://www.gov.br/arquivonacional/pt-br/servicos/bases-de-dados/bases) | Acervo Judiciário do Rio (inventários, casamentos, coleção "Escravos"), Ofícios de Notas do Rio e "Movimentação de Portugueses no Brasil" (1808 a 1842, 64 mil registros) | Grátis, mas algumas bases ficam intermitentemente fora do ar. Se uma base não abrir, volte outro dia e anote no diário de buscas | página de lista abriu em 27/12/2026; falta controle individual nas bases |
+| FamilySearch, Igreja Católica (1616 a 2017) e Registro Civil do Rio de Janeiro (1804 a 2013) | Batismos, casamentos, óbitos paroquiais e livros de cartório da capital e de municípios fluminenses | Conta grátis no navegador ([Pesquisar no FamilySearch](https://www.familysearch.org/pt/search/)). Na capital, muitos cartórios antigos foram divididos em circunscrições (1ª a 14ª); busque também por freguesia (Candelária, Sacramento, Santana, São José, Glória, Engenho Velho, Inhaúma, Campo Grande) | exige login no navegador; não testado aqui |
+| [Hemeroteca Digital Brasileira](https://memoria.bn.gov.br/hdb/uf.aspx), Biblioteca Nacional | A maior coleção de jornais do país: *Jornal do Commercio*, *Gazeta de Notícias*, *Correio da Manhã*, *O Paiz*, *Diário do Rio de Janeiro* e folhas do interior (Campos, Niterói, Petrópolis, Vassouras, Barra Mansa) | Grátis no navegador; pede código de verificação ao abrir páginas. Jornais do Rio publicavam atos do governo imperial e federal para o Brasil inteiro | usado em pesquisas anteriores; exige navegador e código |
+| [Almanak Laemmert](https://memoria.bn.gov.br/DocReader/docreader.aspx?bib=313394), na Hemeroteca | Endereços, profissões, firmas, médicos, militares, fazendeiros e cargos públicos da Corte, da Província do Rio e de todo o Império (1844 em diante) | Grátis no navegador, com código de verificação. Excelente para achar rua, profissão e vizinhos na capital e no Vale do Paraíba | usado em pesquisas anteriores (1908 a 1911) |
+| *Primeiras famílias do Rio de Janeiro*, Carlos Rheingantz ([vol. I](https://archive.org/details/primeiras-familias-do-rj-volume-i)), Internet Archive | Famílias da cidade do Rio nos séculos 16 e 17 | Grátis, PDF baixável. Obra genealógica clássica: use como pista e confirme nos livros de igreja | pesquisado em [lista.md](lista.md) |
+| [Projeto Resgate (Capitania do Rio de Janeiro)](https://resgate.bn.gov.br), BN / AHU | Correspondência colonial, patentes, sesmarias e requerimentos no Arquivo Histórico Ultramarino | Grátis no navegador; pode pedir verificação humana | conferido em 26/12/2026; falta controle |
+
+## Presencial
+
+**Arquivo Nacional**, na Praça da República, Rio de Janeiro ([gov.br/arquivonacional/pt-br](https://www.gov.br/arquivonacional/pt-br), página abriu em 27/12/2026). Guarda inventários antigos da Corte, livros de notas da capital, processos de estrangeiros e registros de entrada no porto do Rio.
+
+**Arquivo Geral da Cidade do Rio de Janeiro (AGCRJ)** ([ficha no CONARQ](https://www.gov.br/conarq/pt-br/servicos-1/consulta-as-entidades-custodiadoras-de-acervos-arquivisticos-cadastradas/entidades-custodiadoras-no-estado-do-rio-de-janeiro/arquivo-geral-da-cidade-do-rio-de-janeiro), abriu em 27/12/2026). Guarda papéis municipais da cidade do Rio: licenças, impostos prediais, cemitérios municipais antigos, obras e escolas da capital.
+
+**Arquivo Público do Estado do Rio de Janeiro (APERJ)**, em Botafogo, Rio de Janeiro ([aperj.rj.gov.br](https://www.aperj.rj.gov.br)). Para documentos da antiga Província do Rio de Janeiro (cuja capital era Niterói até a fusão de 1975).
+
+## Igreja
+
+A Diocese de São Sebastião do Rio de Janeiro foi criada em **1676** (Arquidiocese em 1892). A página institucional fica em [arqrio.org.br](https://arqrio.org.br) (abriu em 27/12/2026). No interior, surgiram depois as dioceses de Niterói (**1892**), Campos (**1922**), Barra do Piraí (**1922**), Valença (**1925**) e Petrópolis (**1946**).
+
+Na capital, a **Cúria Metropolitana do Rio de Janeiro** concentra livros antigos e processos matrimoniais de muitas freguesias históricas. Antes de procurar no cartório, identifique a **freguesia** onde a família morava: na cidade do Rio do século 19, o bairro costuma corresponder a uma freguesia específica (Sacramento, Candelária, Santa Rita, São José, Santana, Santo Antônio, Glória, Lagoa, Engenho Velho, São Cristóvão, Inhaúma, Irajá, Jacarepaguá, Campo Grande, Guaratiba ou Ilha do Governador).
+
+## Cuidados daqui
+
+- **Corte/Distrito Federal/Guanabara vs. Província/Estado do Rio:** de 1834 a 1975 a cidade do Rio e o estado do Rio tiveram governos separados (Município Neutro, depois Distrito Federal, depois Estado da Guanabara até 1975). Um processo da capital raramente está no APERJ; procure no Arquivo Nacional, no AGCRJ ou no TJRJ.
+- **Cartões de imigração do Rio (1900 a 1980) no FamilySearch** estão com restrição de imagem e resultados ocultos (veja [imigrantes](../metodos/11-imigrantes.md)). Não confie em zero ali; vá pelas listas de passageiros no SIAN e pela relação de vapores.
+- **Circunscrições de cartório na capital:** registros civis da cidade do Rio eram divididos em pretorias/circunscrições que mudaram de número e limites ao longo do século 20. Um nascimento "no Rio de Janeiro" pode estar em qualquer uma delas; o endereço no óbito ou no almanaque ajuda a descobrir qual circunscrição atendia aquela rua.
+- **Vale do Paraíba e Baixada:** muitos municípios antigos do café (Vassouras, Valença, Barra Mansa, Paraíba do Sul, Campos, Cantagalo, Nova Friburgo) tiveram intensa imigração suíça, alemã, portuguesa e italiana, além de grande população escravizada nos inventários locais.
+
+## Não serviu
+
+- **Portal web do AGCRJ (`www.rio.rj.gov.br/web/agcrj` e `/web/arquivogeral`)**: deu tempo esgotado em 27/12/2026. Use a ficha no CONARQ acima para endereço e contatos atualizados.
+- **Domínio antigo `www.arquivonacional.gov.br`**: retornou HTTP 404 em 27/12/2026. O endereço oficial atual é [gov.br/arquivonacional/pt-br](https://www.gov.br/arquivonacional/pt-br).
+- **Portal `www.tjrj.jus.br`**: apresentou erro de certificado SSL no teste automatizado em 27/12/2026; testar no navegador humano.
+
+## Falta escrever
+
+- Mapeamento das circunscrições de Registro Civil da capital e correspondência com freguesias antigas.
+- Contatos e regras atualizadas do Arquivo da Cúria Metropolitana do Rio e da Cúria de Niterói.
+- Fontes específicas de Petrópolis, Nova Friburgo, Campos dos Goytacazes e Vale do Paraíba.
+
+---
+Não ponha nome de família, código de ficha nem imagem de documento.
