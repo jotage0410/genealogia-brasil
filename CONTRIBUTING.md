@@ -12,7 +12,7 @@ Isso vale também para issue, comentário e imagem. O que entra no GitHub fica n
 ## O que mais falta
 1. **Guia do seu estado.** Copie [fontes/MODELO-ESTADO.md](fontes/MODELO-ESTADO.md). Pode ser curto. Dois arquivos testados valem mais que vinte links copiados.
 2. **Povos indígenas**, em [metodos/10-escravidao.md](metodos/10-escravidao.md) ou num guia próprio.
-3. **Imigrantes** da Espanha, Alemanha, Japão, Líbano, Síria, Polônia e Ucrânia.
+3. **Imigrantes** da Alemanha, Japão, Líbano, Síria, Polônia e Ucrânia.
 4. **Índices de outros arquivos** no formato de `ferramentas/indice_apeb.py`.
 
 ## Explique a sua sugestão

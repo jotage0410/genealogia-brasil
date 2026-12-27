@@ -8,8 +8,8 @@ argument-hint: "[ramo, ou vazio para a árvore toda]"
 
 Escopo: $ARGUMENTS
 
-1. Leia `DOSSIE.md`, as propostas, `CONFERIDOS.md`, `PENDENTE-DE-OK.md`, `LANCAMENTOS.md`, `FONTES-NOVAS.md` e `ACHADOS-DE-PASSAGEM.md` em `minha-familia/`. Rode `python3 ferramentas/arquivos.py ver`: há papel na entrada que ninguém leu?
-2. Ache o **passo fraco com mais gente pendurada**. Um passo provável entre a avó e o bisavô vale mais que um trisavô novo.
+1. Leia `DOSSIE.md`, as propostas, `CONFERIDOS.md`, `PENDENTE-DE-OK.md`, `LANCAMENTOS.md`, `FONTES-NOVAS.md` e `ACHADOS-DE-PASSAGEM.md` em `minha-familia/`. Rode `python3 ferramentas/arquivos.py ver`: há papel na entrada que ninguém leu? E `python3 ferramentas/buscas.py faltando`: que livro ficou pela metade?
+2. Ache o **passo fraco com mais gente pendurada**. Um passo provável entre a avó e o bisavô vale mais que um trisavô novo. É dica de por onde ir, não trava: provável continua valendo, e o resto do ramo segue.
 3. Reabra os descartados: algum dado novo muda a conta?
 4. Passe os nomes novos pelos papéis antigos: `python3 ferramentas/nomes.py texto minha-familia --so "NOME"`. Achado de passagem que está em "ver" é trabalho quase pronto.
 5. Veja que linhas de `metodos/01-caminhos.md` ainda não foram feitas em cada ramo.
