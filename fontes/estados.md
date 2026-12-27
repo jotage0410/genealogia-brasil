@@ -14,7 +14,7 @@ Endereços abertos em 26/12/2026. **Guia** diz se já existe um arquivo só do e
 | MT | [Arquivo Público de Mato Grosso](https://www.apmt.mt.gov.br) | falta escrever | não |
 | PA | [Ficha no CONARQ](https://www.gov.br/conarq/pt-br/servicos-1/consulta-as-entidades-custodiadoras-de-acervos-arquivisticos-cadastradas/entidades-custodiadoras-no-estado-do-para/arquivo-publico-do-estado-do-para) | Papéis da administração da Amazônia antiga. Para livros de igreja, veja a Arquidiocese de Belém no guia | [curto](para.md) |
 | PE | [Arquivo Público Jordão Emerenciano](https://www.arquivopublico.pe.gov.br) | falta escrever | não |
-| PR | [Arquivo Público do Paraná](https://www.administracao.pr.gov.br/ArquivoPublico) | [Registro de Imigrantes](https://www.administracao.pr.gov.br/ArquivoPublico/Pagina/Registro-de-Imigrantes) e catálogos de 1854 a 1984 | não |
+| PR | [Arquivo Público do Paraná](https://www.administracao.pr.gov.br/ArquivoPublico) | [Registro de Imigrantes](https://www.administracao.pr.gov.br/ArquivoPublico/Pagina/Registro-de-Imigrantes) e catálogos de 1854 a 1984 | [sim](parana.md) |
 | RJ | [Arquivo Público do Rio de Janeiro](https://www.aperj.rj.gov.br) | Para a cidade do Rio, veja também as bases do Arquivo Nacional | não |
 | RS | [Arquivo Público do RS](https://www.apers.rs.gov.br/pesquisa-no-acervo) | Guarda [registro civil](https://apers.rs.gov.br/acervo-registro-civil) de muitas cidades (pela página deles, ainda sem digitalizar) e processos. O [Arquivo Histórico](https://cultura.rs.gov.br/arquivo-historico-do-rs) é outro, com imigração | não |
 | SC | [Arquivo Público de Santa Catarina](https://acervo.arquivopublico.sc.gov.br) | Índice de nomes de imigrantes, de 1820 a 1933; Diário Oficial de 1934 a 2011 | não |
