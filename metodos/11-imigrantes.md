@@ -41,10 +41,13 @@ Serve quando você sabe a **freguesia**, que é a paróquia de lá, e o FamilySe
 2. A página lista os livros, com o tipo e os anos: batismos, casamentos, óbitos.
 3. Toque no livro. O link abre as fotos no site do arquivo, quase sempre o [Digitarq](https://digitarq.arquivos.pt), grátis e sem login.
 4. Folheie olhando a margem, onde o padre escrevia o nome e o lugar. Não há busca por nome.
+5. Livro grande? Não folheie do começo. Na caixa **Navegar**, escreva um número de foto do meio e aperte Enter. Veja a data, faça o mesmo com outra foto e calcule quantas fotos há por ano. Exemplo: a foto 50 é de 1695 e a 78 é de 1698; um batismo de 1696 está perto da 60.
 
-*Engana* quando os anos do livro têm buraco, ou quando a freguesia mudou de concelho. Alguns lugares, como Guimarães, Lamego, Açores e Madeira, usam o site deles, e o link leva para lá.
+*Engana* quando dois livros cobrem o mesmo ano: não achou em um, abra o outro. O título também erra: um livro de "1687 a 1699" parecia acabar perto de 1692. E a foto demora: antes de ler, confira se o número no fim do nome do arquivo, embaixo, é o que você pediu.
 
-Testado em 27/12/2026: [imptrck](https://github.com/imptrck) leu batismos e casamentos de uma freguesia de Aveiro. Nós abrimos livros de uma freguesia do distrito do Porto e de uma do distrito de Lisboa. Os sites de Guimarães e Lamego não carregaram na hora, e o de Coimbra estava em manutenção.
+*Engana* também quando os anos do livro têm buraco, ou quando a freguesia mudou de concelho. Alguns lugares, como Guimarães, Lamego, Açores e Madeira, usam o site deles, e o link leva para lá.
+
+Testado em 27/12/2026: [imptrck](https://github.com/imptrck) leu batismos e casamentos de uma freguesia de Aveiro. Nós abrimos livros de uma freguesia do distrito do Porto e de uma do distrito de Lisboa. Os sites de Guimarães e Lamego não carregaram na hora, e o de Coimbra estava em manutenção. [EmanuelLucas10](https://github.com/EmanuelLucas10) achou e leu na foto um batismo do fim do século 17 em São Nicolau, na cidade do Porto, pulando de foto em foto.
 
 ### Açores: a família já montada e o passaporte
 Serve quando o papel do Brasil diz só a ilha, ou quando a foto do livro não abre.
