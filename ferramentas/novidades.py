@@ -26,6 +26,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import grafias  # noqa: E402
 import nomes  # noqa: E402
 from confere import dados_pessoais  # noqa: E402
 
@@ -96,10 +97,88 @@ def pares_da_lista(lista):
     return pares
 
 
+def _tokens_com_linha(texto):
+    """Extrai tokens (palavra_normalizada, numero_da_linha), juntando hifenização e preservando M.el."""
+    limpo = texto.replace("º", "o").replace("ª", "a").replace("°", "o").replace("’", "'").replace("ʼ", "'")
+    linhas = limpo.splitlines()
+    # Junta palavra partida por hífen no fim da linha (ex.: "Jato-\nbá" -> "Jatobá") mantendo a linha inicial
+    # e devolvendo o resto da linha seguinte para ser lido no número dela.
+    juntadas = []
+    idx = 0
+    while idx < len(linhas):
+        atual = linhas[idx]
+        num = idx + 1
+        while idx + 1 < len(linhas) and re.search(r"\w-\s*$", atual):
+            prox = linhas[idx + 1]
+            m_prox = re.match(r"^\s*(\w+(?:-\w+)*-?)(.*)$", prox)
+            if not m_prox:
+                break
+            pedaco, resto = m_prox.group(1), m_prox.group(2)
+            if pedaco[0].isupper():
+                break
+            atual = re.sub(r"-\s*$", "", atual) + pedaco
+            linhas[idx + 1] = resto
+            if resto.strip():
+                break
+            idx += 1
+        juntadas.append((num, atual))
+        idx += 1
+
+    saida = []
+    for num, ln in juntadas:
+        sem = "".join(c for c in nomes.unicodedata.normalize("NFD", ln) if not nomes.unicodedata.combining(c))
+        sem = re.sub(r"\b([dD])'(?=\w)", r"\1 ", sem)
+        sem = re.sub(r"\b([Ss])ant[ao]?[ ']+[Aa]nn?a\b", r"\1antana", sem)
+        sem = re.sub(r"(?<=\w)['-](?=\w)", "", sem)
+        for m in nomes.PEDACO.finditer(sem):
+            w = m.group().lower()
+            if re.match(r"[a-z0-9]", w) and w not in nomes.PARTICULAS:
+                saida.append((w, num))
+    return saida
+
+
+def _casa_palavra(palavra_texto, palavra_lista, prenome=False, rx_cache=None):
+    if palavra_texto == palavra_lista:
+        return True
+    if prenome and palavra_lista in nomes.GRUPO:
+        if palavra_texto in nomes.PRENOMES[nomes.GRUPO[palavra_lista]]:
+            return True
+        if palavra_texto in nomes.GRUPO and nomes.GRUPO[palavra_texto] != nomes.GRUPO[palavra_lista]:
+            return False
+    if len(palavra_lista) > 3 and palavra_lista.isalpha() and palavra_texto.isalpha():
+        rx = rx_cache.get(palavra_lista)
+        if rx is None:
+            rx = re.compile(grafias.expressao(palavra_lista))
+            rx_cache[palavra_lista] = rx
+        if rx.fullmatch(palavra_texto):
+            return True
+    return False
+
+
+def ocorrencias_da_familia(texto, pares):
+    """Devolve [(linha, pessoa)] para pares adjacentes (inclusive com grafia, abreviação ou quebra de linha)."""
+    if not pares:
+        return []
+    tokens = _tokens_com_linha(texto)
+    rx_cache = {}
+    achados = []
+    # Índice rápido por pares exatos + checagem com grafias e abreviações
+    for idx in range(len(tokens) - 1):
+        w1, ln1 = tokens[idx]
+        w2, _ = tokens[idx + 1]
+        if (w1, w2) in pares:
+            achados.append((ln1, pares[(w1, w2)]))
+            continue
+        for (a, b), pessoa in pares.items():
+            if _casa_palavra(w1, a, prenome=True, rx_cache=rx_cache) and _casa_palavra(w2, b, prenome=False, rx_cache=rx_cache):
+                achados.append((ln1, pessoa))
+                break
+    return achados
+
+
 def nomes_da_familia(texto, pares):
     """Quem da lista aparece com nome e sobrenome, ou com os dois últimos sobrenomes."""
-    p = [x for x in chave(texto).split() if x not in nomes.PARTICULAS]
-    return [pares[par] for par in zip(p, p[1:]) if par in pares]
+    return [pessoa for _, pessoa in ocorrencias_da_familia(texto, pares)]
 
 
 def alertas(texto, pares):
@@ -141,8 +220,15 @@ def cmd_ver(args, pares):
 def cmd_texto(args, pares):
     ruim = 0
     for caminho in args.arquivos:
-        for i, linha in enumerate(Path(caminho).read_text("utf-8").split("\n"), 1):
-            for a in alertas(linha, pares):
+        conteudo = Path(caminho).read_text("utf-8")
+        por_linha = {}
+        for i, linha in enumerate(conteudo.split("\n"), 1):
+            for t in dados_pessoais(linha):
+                por_linha.setdefault(i, []).append(f"parece {t}")
+        for i, nome in ocorrencias_da_familia(conteudo, pares):
+            por_linha.setdefault(i, []).append(f"pode ser da sua família: {nome}")
+        for i in sorted(por_linha):
+            for a in dict.fromkeys(por_linha[i]):
                 print(f"{caminho}:{i}: {a}")
                 ruim += 1
     print(f"\n{ruim} para olhar" if ruim else "Nenhum nome da sua lista nem dado pessoal")

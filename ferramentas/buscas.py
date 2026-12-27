@@ -30,6 +30,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from nomes import GRUPO, PARTICULAS, limpo  # noqa: E402
+from tabela_csv import detectar, em_texto, trava  # noqa: E402
 
 DIARIO = Path(__file__).resolve().parent.parent / "minha-familia" / "buscas.csv"
 COLUNAS = ["dia", "onde", "lugar", "anos", "procurei", "como", "li", "falta", "teste", "resultado", "link", "quem"]
@@ -37,22 +38,27 @@ COMO = ("imagem", "transcrição", "busca", "índice", "livro")
 ZERO = re.compile(r"(nada|zero|0+(?!\d)|nao (ha|achei|achou|achado|encontr|aparece|consta|tem)|nenhum|ninguem|sem resultado)")
 FALHA = re.compile(r"\b(erro|falh|nao abri|nao carreg|fora do ar|nao pesquisad)")
 SOLTAS = PARTICULAS | {"n", "s", "nossa", "senhora"}  # "N. S. do Monte" e "Nossa Senhora do Monte"
+SITES_CONHECIDOS = {
+    "familysearch": "familysearch", "fs": "familysearch",
+    "digitarq": "digitarq", "antt": "digitarq",
+    "hemeroteca": "hemeroteca", "bn": "hemeroteca", "hdb": "hemeroteca",
+    "sian": "arquivonacional", "arquivonacional": "arquivonacional",
+    "apeb": "apeb", "apesp": "apesp", "deap": "deap", "apers": "apers", "ahrs": "ahrs",
+    "siaapm": "apm", "apm": "apm", "aperj": "aperj", "apeje": "apeje", "apesc": "apesc",
+    "archive": "archive", "antenati": "antenati", "porgener": "porgener", "pares": "pares",
+    "myheritage": "myheritage", "ancestry": "ancestry", "eap": "eap",
+    "tjba": "tjba", "tjpr": "tjpr", "tjsp": "tjsp", "tjmg": "tjmg", "tjrs": "tjrs", "tjrj": "tjrj", "tjpe": "tjpe",
+}
 SOM = [(r"ph", "f"), (r"th", "t"), (r"ch", "x"), (r"qu(?=[eiy])", "k"), (r"c(?=[eiy])|ss|z", "s"), (r"g(?=[eiy])", "j"), (r"[cq]", "k"), (r"h", ""),
        (r"[ye]", "i"), (r"u", "o"), (r"w", "v"), (r"(ao|am|an)$", "an"), (r"(.)\1+", r"\1")]
 
 
 def abrir(caminho):
     """Texto, separador e formato das letras. O Excel e o Numbers às vezes trocam os dois ao salvar."""
-    dados = caminho.read_bytes()
-    try:
-        texto, formato = dados.decode("utf-8-sig"), "utf-8"
-    except UnicodeDecodeError:
-        texto, formato = dados.decode("cp1252", errors="replace"), "cp1252"
-    cabecalho = texto.split("\n", 1)[0].replace('"', "").strip()
-    for sinal in ";,\t":
-        if {"onde", "procurei", "resultado"} <= set(cabecalho.split(sinal)):
-            return texto, sinal, formato, cabecalho.split(sinal)
-    sys.exit(f"Não entendi o cabeçalho de {caminho}. A primeira linha precisa ser: {';'.join(COLUNAS)}")
+    achado = detectar(caminho, ("onde", "procurei", "resultado"))
+    if achado is None:
+        sys.exit(f"Não entendi o cabeçalho de {caminho}. A primeira linha precisa ser: {';'.join(COLUNAS)}")
+    return achado
 
 
 def ler(caminho):
@@ -62,23 +68,17 @@ def ler(caminho):
     return [{c: (x.get(c) or "").strip() for c in COLUNAS} for x in csv.DictReader(io.StringIO(texto, newline=""), delimiter=sinal) if x.get("onde")]
 
 
-def em_texto(valores, sinal=";"):
-    s = io.StringIO()
-    # O espaço na frente impede a planilha de ler "+Bento" como conta
-    csv.writer(s, delimiter=sinal, lineterminator="\n").writerow([" " + v if v[:1] in tuple("=+-@") else v for v in valores])
-    return s.getvalue()
-
-
 def acrescentar(caminho, linha):
-    try:
-        with open(caminho, "x", encoding="utf-8-sig", newline="") as f:
-            f.write(em_texto(COLUNAS))
-    except FileExistsError:
-        pass
-    texto, sinal, formato, colunas = abrir(caminho)
-    comeco = "" if texto.endswith("\n") else "\n"
-    with open(caminho, "a", encoding=formato, errors="replace", newline="") as f:
-        f.write(comeco + em_texto([linha.get(c, "") for c in colunas], sinal))
+    with trava(caminho):
+        try:
+            with open(caminho, "x", encoding="utf-8-sig", newline="") as f:
+                f.write(em_texto(COLUNAS))
+        except FileExistsError:
+            pass
+        texto, sinal, formato, colunas = abrir(caminho)
+        comeco = "" if texto.endswith("\n") else "\n"
+        with open(caminho, "a", encoding=formato, errors="replace", newline="") as f:
+            f.write(comeco + em_texto([linha.get(c, "") for c in colunas], sinal))
 
 
 def pedacos(texto):
@@ -123,14 +123,57 @@ def falhou(x):
     return bool(FALHA.search(limpo(x["resultado"] + " " + x["falta"])))
 
 
+def site_de(onde):
+    """Identifica o site ou arquivo conhecido em 'onde', reconhecendo apelidos como FS -> familysearch."""
+    texto = limpo(onde)
+    achados = set()
+    for token in re.findall(r"[a-z0-9]+", texto):
+        if token in SITES_CONHECIDOS:
+            achados.add(SITES_CONHECIDOS[token])
+    if "arquivo nacional" in texto:
+        achados.add("arquivonacional")
+    if "internet archive" in texto:
+        achados.add("archive")
+    return tuple(sorted(achados))
+
+
 def chave(x):
     """Mesmo livro, mesmo nome, mesmos anos, mesmo modo: a linha mais nova vale."""
     onde = [p for p in pedacos(x["onde"]) if p.isdigit() and len(p) > 4] or pedacos(x["onde"])
     return tuple(tuple(sorted(map(som, p))) for p in (onde, pedacos(x["procurei"]))) + (periodo(x["anos"]), limpo(x["como"]))
 
 
+def mesmo_alvo(a, b):
+    """Mesma chave, separando apenas quando ambos citam sites conhecidos e diferentes."""
+    if chave(a) != chave(b):
+        return False
+    sa, sb = site_de(a["onde"]), site_de(b["onde"])
+    return not sa or not sb or bool(set(sa) & set(sb))
+
+
+def dia_ordenavel(texto):
+    """Converte YYYY-MM-DD ou DD/MM/YYYY (Excel) para tupla comparável."""
+    s = (texto or "").strip()
+    m_iso = re.match(r"^(\d{4})-(\d{1,2})-(\d{1,2})$", s)
+    if m_iso:
+        return (int(m_iso.group(1)), int(m_iso.group(2)), int(m_iso.group(3)))
+    m_br = re.match(r"^(\d{1,2})/(\d{1,2})/(\d{4})$", s)
+    if m_br:
+        return (int(m_br.group(3)), int(m_br.group(2)), int(m_br.group(1)))
+    return (0, 0, 0)
+
+
 def ultimas(linhas):
-    return list({chave(x): x for x in linhas}.values())
+    """Mantém a anotação mais recente de cada busca (respeitando o campo dia em ISO ou DD/MM/AAAA)."""
+    grupos = []
+    for ordem, x in enumerate(linhas):
+        tempo = (dia_ordenavel(x.get("dia")), ordem)
+        achou = next((g for g in grupos if mesmo_alvo(g[1], x)), None)
+        if achou is None:
+            grupos.append([tempo, x])
+        elif tempo >= achou[0]:
+            achou[0], achou[1] = tempo, x
+    return [x for _, x in grupos]
 
 
 def mostrar(x):
@@ -165,7 +208,7 @@ def cmd_anotar(args):
         sys.exit("Diga até onde leu, com --li (por exemplo: \"imagens 1 a 30\"). Aberto não é lido.")
     if linha["anos"] and not periodo(linha["anos"]):
         sys.exit("Escreva os anos com quatro números, como 1880-1885.")
-    antes = [x for x in ultimas(ler(args.diario)) if chave(x) == chave(linha) and (x["falta"] or sem_teste(x) or falhou(x))]
+    antes = [x for x in ultimas(ler(args.diario)) if mesmo_alvo(x, linha) and (x["falta"] or sem_teste(x) or falhou(x))]
     acrescentar(args.diario, linha)
     print("Anotado.")
     if antes and not linha["falta"] and not sem_teste(linha) and not falhou(linha):

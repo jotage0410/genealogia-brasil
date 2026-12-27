@@ -1,0 +1,29 @@
+name: Links externos
+
+on:
+  schedule:
+    - cron: '0 9 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Conferir links em fontes e métodos
+        run: python3 ferramentas/verificar_links.py --markdown --timeout 8 --saida relatorio-links.md --falhar-se-quebrado
+      - name: Publicar relatório de links
+        if: always()
+        run: |
+          if [ -f relatorio-links.md ]; then
+            cat relatorio-links.md >> "$GITHUB_STEP_SUMMARY"
+            cat relatorio-links.md
+          else
+            echo "Nenhum relatório parcial foi gravado antes da interrupção." >> "$GITHUB_STEP_SUMMARY"
+          fi

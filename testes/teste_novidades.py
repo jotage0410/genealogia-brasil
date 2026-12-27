@@ -99,11 +99,54 @@ class Novidades(unittest.TestCase):
         self.assertIn("já está em fontes/bahia.md (mesmo título)", self.roda()[1])
 
     def test_pega_nome_da_familia(self):
-        for frase in ("achei Bento Jatobá ali", "o cap. Bento Jathobá", "BENTO DE SOUZA assinou", "família Souza Jatobá", "Rita  Curio"):
+        for frase in (
+            "achei Bento Jatobá ali",
+            "o cap. Bento Jathobá",
+            "BENTO DE SOUZA assinou",
+            "família Souza Jatobá",
+            "Rita  Curio",
+            "o padre B.to Jatubá",
+            "Rita\nCurió apareceu",
+        ):
             self.fichas.write_text(FICHAS.replace("sócios, 1890", frase + ", 1890"), "utf-8")
             codigo, s = self.roda()
             self.assertEqual(codigo, 1, frase)
             self.assertIn("OLHE ANTES: pode ser da sua família", s, frase)
+
+    def test_texto_pega_quebra_de_linha_e_grafia(self):
+        self.guia.write_text("# Bahia\n\nVimos Rita\nCurio e B.to Jatubá\n", "utf-8")
+        codigo, s = self.roda("texto", self.guia)
+        self.assertEqual(codigo, 1)
+        self.assertIn("bahia.md:3: pode ser da sua família: Rita Curió", s)
+        self.assertIn("bahia.md:4: pode ser da sua família: Capitão Bento de Souza Jatobá", s)
+
+    def test_texto_pega_nome_partido_por_hifen(self):
+        self.guia.write_text("# Bahia\n\nNa lista estava Bento Jato-\nbá e Rita Curió no livro 2.\n", "utf-8")
+        codigo, s = self.roda("texto", self.guia)
+        self.assertEqual(codigo, 1)
+        self.assertIn("bahia.md:3: pode ser da sua família: Capitão Bento de Souza Jatobá", s)
+        self.assertIn("bahia.md:4: pode ser da sua família: Rita Curió", s)
+
+    def test_hifen_nao_descarta_resto_da_linha_seguinte(self):
+        self.guia.write_text("Vinha de lon-\nge, a senhora Rita Curió morava ali.\n", "utf-8")
+        codigo, s = self.roda("texto", self.guia)
+        self.assertEqual(codigo, 1)
+        self.assertIn("bahia.md:2: pode ser da sua família: Rita Curió", s)
+
+    def test_hifen_como_traco_e_sobrenome_composto_partido(self):
+        nomes.gravar([
+            nomes.linha("Ana Imbuia"),
+            nomes.linha("Firmina Bem-te-vi"),
+        ], self.lista)
+        for texto, linha_esp, quem in (
+            ("Livro de 1850-\nAna Imbuia, batizada\n", 2, "Ana Imbuia"),
+            ("Madrinha-\nAna Imbuia\n", 2, "Ana Imbuia"),
+            ("Aparece Firmina Bem-\nte-vi no livro.\n", 1, "Firmina Bem-te-vi"),
+        ):
+            self.guia.write_text(texto, "utf-8")
+            codigo, s = self.roda("texto", self.guia)
+            self.assertEqual(codigo, 1, texto)
+            self.assertIn(f"bahia.md:{linha_esp}: pode ser da sua família: {quem}", s, texto)
 
     def test_nome_solto_nao_alarma(self):
         self.fichas.write_text(FICHAS.replace("sócios, 1890", "rua São Bento, Santa Rita, árvore jatobá, 1890"), "utf-8")

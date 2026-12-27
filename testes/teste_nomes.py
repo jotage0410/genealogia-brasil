@@ -1,5 +1,7 @@
 import contextlib
 import io
+import json
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -45,8 +47,24 @@ class Lista(Base):
         for vivo in ("Clara", "Renato", "Lúcia"):
             self.assertNotIn(vivo, antes)
         self.assertIn("Olívia Embuia", antes)
+        self.assertIn("Sílvia Andiroba", antes, "sobrinha falecida em irmaos[].filhos deve entrar")
+        self.assertNotIn("Marcos Andiroba", antes, "sobrinho vivo em irmaos[].filhos não deve entrar")
         self.nomes("montar", DADOS)
         self.assertEqual(antes, self.lista.read_text("utf-8-sig"))
+
+    def test_excel_virgula_cp1252_e_formula_em_nomes(self):
+        self.nomes("anotar", "Bento Jatobá", "--quem", "=nota")
+        cru = self.lista.read_text("utf-8-sig")
+        self.assertIn("; =nota;", cru)
+        virg = cru.replace(";", ",")
+        self.lista.write_bytes(virg.encode("cp1252"))
+        self.assertEqual(nomes.ler(self.lista)[0]["nome"], "Bento Jatobá")
+
+    def test_sobrenome_de_casada_ignora_sufixo_filho(self):
+        self.nomes("anotar", "Rita Curió", "--sexo", "F", "--conjuge", "Bento Jatobá Filho")
+        p = nomes.Pessoa(nomes.ler(self.lista)[0])
+        self.assertIn(["rita", "jatoba"], p.formas)
+        self.assertNotIn(["rita", "filho"], p.formas)
 
     def test_montar_guarda_o_que_a_pessoa_escreveu(self):
         self.nomes("montar", DADOS)
@@ -66,6 +84,62 @@ class Lista(Base):
         self.nomes("anotar", "Bento Jatobá", "--nasceu", "1870", "--novo")
         self.assertEqual(len(nomes.ler(self.lista)), 2)
         self.assertIn("mais de uma", self.nomes("anotar", "Bento Jatobá", "--forma", "Bento Jatubá"))
+
+    def test_anotar_concorrente_nao_perde_nomes(self):
+        script = RAIZ / "ferramentas" / "nomes.py"
+        procs = [
+            subprocess.Popen(
+                [sys.executable, str(script), "anotar", f"Pessoa{i} Jatobá", "--nasceu", "1850", "--lista", str(self.lista)],
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                text=True,
+            )
+            for i in range(8)
+        ]
+        for p in procs:
+            _, err = p.communicate(timeout=20)
+            self.assertEqual(p.returncode, 0, err)
+        gravados = {x["nome"] for x in nomes.ler(self.lista)}
+        self.assertEqual(len(gravados), 8)
+
+    def test_sobrinho_antigo_sem_data_entra_e_mesmo_que_invalido_nao_some(self):
+        dados = self.casa / "dados"
+        dados.mkdir()
+        (dados / "pessoas.json").write_text(json.dumps({"pessoas": [
+            {"pos": 1, "nome": "Clara Sabiá", "vivo": True},
+            {"pos": 4, "nome": "Avô Jequitibá", "anos": "1900 a 1970", "nivel": "certo",
+             "irmaos": [{"nome": "Tio Recente", "anos": "1905 a 1980", "filhos": [{"nome": "Primo Sem Data"}]}]},
+            {"pos": 16, "nome": "Bento Jatobá", "anos": "1700 a 1760", "nivel": "provado",
+             "irmaos": [{"nome": "Tio Antigo", "filhos": [{"nome": "Sobrinho Antigo"}]}]},
+            {"pos": 17, "nome": "Rita Curió", "anos": "1705 a 1770", "nivel": "provado", "mesmo_que": 999},
+        ]}, ensure_ascii=False), "utf-8")
+        self.nomes("montar", dados)
+        presentes = {x["nome"] for x in nomes.ler(self.lista)}
+        self.assertIn("Sobrinho Antigo", presentes)
+        self.assertNotIn("Primo Sem Data", presentes)
+        self.assertIn("Rita Curió", presentes)
+
+    def test_da_arvore_protege_vivo_por_implexo_e_nao_descarta_ciclo(self):
+        dados = self.casa / "dados_imp"
+        dados.mkdir()
+        (dados / "familia.json").write_text(json.dumps({"fora": [7]}), "utf-8")
+        (dados / "pessoas.json").write_text(json.dumps({"pessoas": [
+            {"pos": 1, "nome": "Clara Sabiá", "vivo": True},
+            {"pos": 5, "nome": "Vanda Ipê", "mesmo_que": 10},
+            {"pos": 6, "nome": "Jurema Sabiá", "vivo": True, "mesmo_que": 9},
+            {"pos": 7, "nome": "Leda Aroeira", "vivo": True},
+            {"pos": 9, "nome": "Jurema Sabiá"},
+            {"pos": 10, "nome": "Vanda Ipê"},
+            {"pos": 12, "nome": "Leda Aroeira", "mesmo_que": 7},
+            {"pos": 16, "nome": "Ciclo Um Jatobá", "anos": "1800 a 1870", "mesmo_que": 18},
+            {"pos": 18, "nome": "Ciclo Dois Curió", "anos": "1805 a 1875", "mesmo_que": 16},
+        ]}, ensure_ascii=False), "utf-8")
+        self.nomes("montar", dados)
+        presentes = {x["nome"] for x in nomes.ler(self.lista)}
+        for vivo in ("Clara Sabiá", "Jurema Sabiá", "Vanda Ipê", "Leda Aroeira"):
+            self.assertNotIn(vivo, presentes)
+        self.assertIn("Ciclo Um Jatobá", presentes)
+        self.assertIn("Ciclo Dois Curió", presentes)
 
 
 class Aparece(Base):
@@ -171,6 +245,8 @@ class Arquivos(Base):
         self.assertIn("já está guardado", self.guarda(copia))
         self.assertTrue(copia.exists())
         self.assertIn("REPETIDOS", self.arquivos("ver"))
+        # Mesmo se tentar guardar em outra pasta (fotos vs evidencias), barra duplicata
+        self.assertIn("já está guardado", self.arquivos("guardar", copia, "--ano", "1871", "--tipo", "foto", "--de", "Bento Jatobá"))
 
     def test_de_fora_so_copia(self):
         fora = Path(self.pasta.name) / "baixado.jpg"

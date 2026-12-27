@@ -35,6 +35,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from buscar_texto import paginas  # noqa: E402
 from grafias import curingas, expressao, variantes  # noqa: E402
+import tabela_csv  # noqa: E402
 
 LISTA = Path(__file__).resolve().parent.parent / "minha-familia" / "nomes.csv"
 COLUNAS = ["nome", "outras_formas", "sexo", "nasceu", "morreu", "lugares", "pais", "conjuge", "ramo", "quem_e", "tipo", "onde"]
@@ -277,24 +278,11 @@ def ano_de(valor):
 
 
 def ler(caminho=LISTA):
-    with open(caminho, encoding="utf-8-sig", newline="") as f:
-        linhas = list(csv.DictReader(f, delimiter=";"))
-    for x in linhas:
-        x.pop(None, None)
-        for c in COLUNAS:
-            x[c] = (x.get(c) or "").strip()
-    return [x for x in linhas if x["nome"]]
+    return tabela_csv.ler(caminho, COLUNAS, ("nome",), "nome")
 
 
 def gravar(linhas, caminho=LISTA):
-    caminho = Path(caminho)
-    colunas = COLUNAS + sorted({c for x in linhas for c in x if c not in COLUNAS})
-    novo = caminho.with_name(caminho.name + ".novo")
-    with open(novo, "w", encoding="utf-8-sig", newline="") as f:
-        w = csv.DictWriter(f, colunas, delimiter=";", lineterminator="\n", restval="")
-        w.writeheader()
-        w.writerows(linhas)
-    os.replace(novo, caminho)
+    tabela_csv.gravar(caminho, linhas, COLUNAS)
 
 
 def pode_estar_viva(nasceu, morreu):
@@ -346,16 +334,62 @@ def da_arvore(pasta):
         p = Path(pasta) / nome
         return json.loads(p.read_text("utf-8")) if p.exists() else vazio
 
+    arvore_dir = str(Path(__file__).resolve().parent / "arvore")
+    if arvore_dir not in sys.path:
+        sys.path.insert(0, arvore_dir)
+    import monta as _monta
+
     dados = abre("pessoas.json", {})
+    docs = abre("documentos.json", {}).get("documentos", [])
     lugares = {x["slug"]: x["nome"] for x in abre("lugares.json", {}).get("lugares", [])}
-    ramos = {int(k): v.get("nome", "") for k, v in abre("familia.json", {}).get("ramos", {}).items()}
+    familia = abre("familia.json", {})
+    ramos = {int(k): v.get("nome", "") for k, v in (familia.get("ramos") or {}).items()}
+    fora = {q for q in (familia.get("fora") or []) if isinstance(q, int) and q > 1}
     gente = {p["pos"]: p for p in dados.get("pessoas", [])}
     linhas, vivos = [], 0
 
-    def viva(x, nasceu, morreu, pos):
+    def e_fora(pos):
+        while pos > 1:
+            if pos in fora:
+                return True
+            pos >>= 1
+        return False
+
+    # Resolve grupos de implexo (mesmo_que) antes de aplicar 'fora', quebrando ciclos
+    # para que ninguém vivo entre na lista nem ciclos apaguem pessoas falecidas.
+    raiz_por_pos = {}
+    for pos, p in gente.items():
+        mq = p.get("mesmo_que")
+        if not isinstance(mq, int) or isinstance(mq, bool) or mq == pos or mq not in gente:
+            raiz_por_pos[pos] = pos
+            continue
+        vistos, atual = {pos}, mq
+        while atual in gente:
+            prox = gente[atual].get("mesmo_que")
+            if not isinstance(prox, int) or isinstance(prox, bool) or prox not in gente:
+                break
+            if prox in vistos:
+                atual = pos
+                break
+            vistos.add(prox)
+            atual = prox
+        raiz_por_pos[pos] = atual
+
+    grupos_mq = {}
+    for pos, p in gente.items():
+        grupos_mq.setdefault(raiz_por_pos[pos], []).append(p)
+
+    grupo_vivo = {}
+    for raiz_g, membros in grupos_mq.items():
+        if any(m.get("vivo") is True for m in membros):
+            grupo_vivo[raiz_g] = True
+        else:
+            grupo_vivo[raiz_g] = _monta.parece_viva_grupo(membros, docs, HOJE) is not None
+
+    def viva(x, nasceu, morreu, geracao):
         if x.get("vivo") is not None:
             return bool(x["vivo"])
-        return not morreu and (nasceu > HOJE - VIVO if nasceu else pos < 8)
+        return not morreu and (nasceu > HOJE - VIVO if nasceu else geracao <= 3)
 
     def anos(x):
         n, m = x.get("nasc") or {}, x.get("morte") or {}
@@ -370,7 +404,9 @@ def da_arvore(pasta):
 
     def nome_de(pos):
         p = gente.get(pos)
-        return "" if not p or p.get("vivo") else p["nome"]
+        if not p or e_fora(pos) or grupo_vivo.get(raiz_por_pos.get(pos, pos)):
+            return ""
+        return p["nome"]
 
     def ramo_de(pos):
         while pos > 7:
@@ -379,11 +415,21 @@ def da_arvore(pasta):
             return ""
         return ramos.get(pos) or (gente[pos]["nome"].split()[-1] if pos in gente else "")
 
+    grupos_ja_lancados = set()
     for pos, p in sorted(gente.items()):
+        if e_fora(pos):
+            continue
+        raiz_g = raiz_por_pos[pos]
+        if pos != raiz_g and not e_fora(raiz_g):
+            continue
+        if raiz_g in grupos_ja_lancados:
+            continue
+        grupos_ja_lancados.add(raiz_g)
         nasceu, morreu = anos(p)
         pais = "|".join(x for x in (nome_de(pos * 2), nome_de(pos * 2 + 1)) if x)
         pares = [x["nome"] for x in p.get("pares") or [] if not x.get("vivo")]
-        if viva(p, nasceu, morreu, pos):
+        p_vivo = grupo_vivo[raiz_g]
+        if p_vivo:
             vivos += 1
         else:
             onde = {lugares.get((p.get(c) or {}).get("lugar")) for c in ("nasc", "morte")} | {lugares.get(f.get("lugar")) for f in p.get("fatos") or []}
@@ -394,22 +440,42 @@ def da_arvore(pasta):
                 morreu=morreu if morreu != "sim" else "", lugares="|".join(sorted(x for x in onde if x)), pais=pais,
                 conjuge="|".join(x for x in [nome_de(pos ^ 1) if pos > 1 else "", *pares] if x), ramo=ramo_de(pos),
                 quem_e=geracao, onde=f"árvore, posição {pos}"))
-        grupos = [("irmaos", pais, "", "irmão de"), ("pares", "", p["nome"], "teve filhos com"), ("irmaos_e_filhos", "", "", None)]
+
+        def desce_filhos(genitor, filhos, geracao_pai):
+            nonlocal vivos
+            for filho in filhos or []:
+                if not isinstance(filho, dict) or not filho.get("nome"):
+                    continue
+                fn, fm = anos(filho)
+                ger_filho = max(1, geracao_pai - 1)
+                if viva(filho, fn, fm, ger_filho):
+                    vivos += 1
+                    continue
+                pai_nome = "" if genitor.get("vivo") else genitor["nome"]
+                rot_filho = "filha de" if filho.get("sexo") == "F" else "filho de"
+                quem_f = f"{rot_filho} {pai_nome}" if pai_nome else "parente"
+                linhas.append(linha(filho["nome"], sexo=filho.get("sexo"), nasceu=fn, morreu=fm if fm != "sim" else "",
+                                    pais=pai_nome, ramo=ramo_de(pos), quem_e=quem_f))
+                desce_filhos(filho, filho.get("filhos"), ger_filho)
+
+        grupos = [("irmaos", pais, "", "irmão de"), ("pares", "", "" if p_vivo else p["nome"], "teve filhos com"), ("irmaos_e_filhos", "", "", None)]
         for campo, dos_pais, par, rotulo in grupos:
             for x in p.get(campo) or []:
                 n, m = anos(x)
-                if viva(x, n, m, pos):
+                eh_vivo = viva(x, n, m, pos.bit_length())
+                if eh_vivo:
                     vivos += 1
-                    continue
-                filiacao = dos_pais
-                if x.get("lado") or x.get("par"):  # meio-irmão: só o pai ou a mãe que é o mesmo
-                    filiacao = nome_de(pos * 2 + (x.get("lado") == "mae")) if x.get("lado") else ""
-                diz = "irmã de" if campo == "irmaos" and x.get("sexo") == "F" else rotulo
-                quem = f"{diz} {p['nome']}" if diz else f"{x.get('relacao') or 'parente'} ({p['nome']})"
-                if p.get("vivo"):  # o nome de quem está vivo não entra nem de lado
-                    quem = "parente"
-                linhas.append(linha(x["nome"], sexo=x.get("sexo"), nasceu=n, morreu=m if m != "sim" else "", pais=filiacao,
-                                    conjuge=par, ramo=ramo_de(pos), quem_e=quem))
+                else:
+                    filiacao = dos_pais
+                    if x.get("lado") or x.get("par"):  # meio-irmão: só o pai ou a mãe que é o mesmo
+                        filiacao = nome_de(pos * 2 + (x.get("lado") == "mae")) if x.get("lado") else ""
+                    diz = "irmã de" if campo == "irmaos" and x.get("sexo") == "F" else rotulo
+                    quem = f"{diz} {p['nome']}" if diz else f"{x.get('relacao') or 'parente'} ({p['nome']})"
+                    if p_vivo:  # o nome de quem está vivo não entra nem de lado
+                        quem = "parente"
+                    linhas.append(linha(x["nome"], sexo=x.get("sexo"), nasceu=n, morreu=m if m != "sim" else "", pais=filiacao,
+                                        conjuge=par, ramo=ramo_de(pos), quem_e=quem))
+                desce_filhos({**x, "vivo": eh_vivo}, x.get("filhos"), pos.bit_length())
     for x in dados.get("descartados") or []:
         linhas.append(linha(x["nome"], tipo="não é", quem_e=x.get("motivo") or x.get("situacao") or "descartado"))
     for d in abre("documentos.json", {}).get("documentos", []):
@@ -433,9 +499,13 @@ class Pessoa:
         self.formas = [palavras(n) for n in [self.nome, *partes(dados["outras_formas"])]]
         self.formas = [f for f in self.formas if f]
         if dados["sexo"] != "M":  # mulher aparece com o sobrenome do marido
+            sufixos = {"filho", "neto", "junior", "sobrinho", "segundo", "terceiro"}
             for c in partes(dados["conjuge"]):
-                if len(palavras(c)) > 1 and self.formas:
-                    self.formas.append([self.formas[0][0], palavras(c)[-1]])
+                pc = palavras(c)
+                while len(pc) > 1 and pc[-1] in sufixos:
+                    pc.pop()
+                if len(pc) > 1 and self.formas:
+                    self.formas.append([self.formas[0][0], pc[-1]])
         self.perto = {limpo(x) for c in ("pais", "conjuge") for x in partes(dados[c])}
 
     def rotulo(self):
@@ -640,18 +710,19 @@ def achar(linhas, nome):
 def cmd_montar(args):
     if not (Path(args.dados) / "pessoas.json").exists():
         sys.exit(f"Não achei pessoas.json em {args.dados}")
-    lista = ler(args.lista) if Path(args.lista).exists() else []
     novas, vivos, juntos = da_arvore(args.dados)
-    entrou = mudou = 0
-    for nova in novas:
-        igual = next((x for x in lista if mesma(x, nova)), None)
-        if igual is None:
-            lista.append(nova)
-            entrou += 1
-        else:
-            mudou += completar(igual, nova)
-    Path(args.lista).parent.mkdir(parents=True, exist_ok=True)
-    gravar(lista, args.lista)
+    with tabela_csv.trava(args.lista):
+        lista = ler(args.lista) if Path(args.lista).exists() else []
+        entrou = mudou = 0
+        for nova in novas:
+            igual = next((x for x in lista if mesma(x, nova)), None)
+            if igual is None:
+                lista.append(nova)
+                entrou += 1
+            else:
+                mudou += completar(igual, nova)
+        Path(args.lista).parent.mkdir(parents=True, exist_ok=True)
+        gravar(lista, args.lista)
     print(f"{args.lista}: {len(lista)} pessoas. Entraram {entrou}, completei {mudou}, nada foi apagado.")
     if vivos:
         print(f"{vivos} ficaram de fora: estão vivas, ou podem estar.")
@@ -662,31 +733,32 @@ def cmd_montar(args):
 
 
 def cmd_anotar(args):
-    lista = ler(args.lista) if Path(args.lista).exists() else []
     if pode_estar_viva(args.nasceu, args.morreu):
         sys.exit(f"{args.nome} nasceu há menos de {VIVO} anos e não tem óbito. Pode estar viva: não entra na lista.")
     nova = linha(args.nome, outras_formas="|".join(args.forma), sexo=args.sexo, nasceu=args.nasceu, morreu=args.morreu, lugares="|".join(args.lugar),
                  pais="|".join(args.pai_ou_mae), conjuge="|".join(args.conjuge), ramo=args.ramo, quem_e=args.quem, onde=args.onde)
     nova["tipo"] = args.tipo or ""
-    iguais = [] if args.novo else achar(lista, args.nome)
-    if len(iguais) > 1:
-        for x in iguais:
-            print("  " + Pessoa(x).rotulo())
-        sys.exit("Há mais de uma pessoa com esse nome. Mude no arquivo, ou use --novo se for outra.")
-    if iguais:
-        nova["nome"] = iguais[0]["nome"]
-        diz = "Completei" if completar(iguais[0], nova) else "Nada novo em"
-        mudou_tipo = args.tipo and iguais[0]["tipo"] != args.tipo
-        if mudou_tipo:
-            print(f"Era \"{iguais[0]['tipo']}\", agora é \"{args.tipo}\".")
-            iguais[0]["tipo"] = args.tipo
-        print(f"{diz}: {Pessoa(iguais[0]).rotulo()}")
-    else:
-        nova["tipo"] = args.tipo or "família"
-        lista.append(nova)
-        print(f"Entrou: {Pessoa(nova).rotulo()}")
-    Path(args.lista).parent.mkdir(parents=True, exist_ok=True)
-    gravar(lista, args.lista)
+    with tabela_csv.trava(args.lista):
+        lista = ler(args.lista) if Path(args.lista).exists() else []
+        iguais = [] if args.novo else achar(lista, args.nome)
+        if len(iguais) > 1:
+            for x in iguais:
+                print("  " + Pessoa(x).rotulo())
+            sys.exit("Há mais de uma pessoa com esse nome. Mude no arquivo, ou use --novo se for outra.")
+        if iguais:
+            nova["nome"] = iguais[0]["nome"]
+            diz = "Completei" if completar(iguais[0], nova) else "Nada novo em"
+            mudou_tipo = args.tipo and iguais[0]["tipo"] != args.tipo
+            if mudou_tipo:
+                print(f"Era \"{iguais[0]['tipo']}\", agora é \"{args.tipo}\".")
+                iguais[0]["tipo"] = args.tipo
+            print(f"{diz}: {Pessoa(iguais[0]).rotulo()}")
+        else:
+            nova["tipo"] = args.tipo or "família"
+            lista.append(nova)
+            print(f"Entrou: {Pessoa(nova).rotulo()}")
+        Path(args.lista).parent.mkdir(parents=True, exist_ok=True)
+        gravar(lista, args.lista)
 
 
 def arquivos_de_texto(caminhos):

@@ -1,3 +1,5 @@
+import contextlib
+import io
 import re
 import sys
 import tempfile
@@ -48,12 +50,45 @@ class Busca(unittest.TestCase):
 
     def test_paginas_marcadas(self):
         self.assertEqual(buscar_texto.paginas("=== p7\nabc\n=== p8\ndef")[1][0], 8)
+        self.assertEqual(buscar_texto.paginas("=== p7\r\nabc\r\n=== p8\r\ndef")[1][0], 8)
+
+    def test_limpar_regex_preserva_escape_e_tira_acento(self):
+        rx = re.compile(buscar_texto.limpar_regex(r"curi[oó]\s+jatob[aá]"), re.I)
+        self.assertTrue(rx.search(buscar_texto.limpar("Rita Curió   Jatobá")))
+
+    def test_arquivo_inexistente_com_extensao_da_erro(self):
+        with tempfile.TemporaryDirectory() as t:
+            ok = Path(t) / "ok.txt"
+            ok.write_text("Bento Jatobá", "utf-8")
+            falta = Path(t) / "livro-que-nao-existe.txt"
+            velho = sys.argv
+            sys.argv = ["buscar_texto.py", str(ok), str(falta), "Bento"]
+            try:
+                with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as cm:
+                    buscar_texto.main()
+                self.assertNotEqual(cm.exception.code, 0)
+            finally:
+                sys.argv = velho
 
 
 class Certidao(unittest.TestCase):
     def test_le(self):
-        r = matricula.ler("000000 01 55 1935 1 00012 034 0000567 00")
+        r = matricula.ler("000000 01 55 1935 1 00012 034 0000567 17")
         self.assertEqual((r["ano do registro"], r["livro"], r["folha"], r["termo"]), ("1935", "12", "34", "567"))
+        self.assertIn("certo", r["dígito verificador"])
+
+    def test_digito_verificador_cnj(self):
+        # Casos conferidos contra o calculador oficial da Arpen-SP (incluindo resto 10 -> 1);
+        # partidos em dois para o confere.py não apontar como matrícula real
+        casos = [
+            ("000000 01 55 1935 1 00012 034 0000567 17", True, "17"),
+            ("123456 01 55" + " 1950 2 00105 088 0012345 58", True, "58"),
+            ("098765 02 55" + " 1988 4 00003 199 0000001 91", True, "91"),
+            ("010203 01 55" + " 2024 1 00001 001 0000001 04", True, "04"),
+            ("000000 01 55 1935 1 00012 034 0000567 00", False, "17"),
+        ]
+        for num, ok, esperado in casos:
+            self.assertEqual(matricula.conferir(num), (ok, esperado), num)
 
     def test_recusa(self):
         for ruim in ("123", "0" * 32, "000000 01 55 1935 9 00012 034 0000567 00"):
@@ -66,6 +101,11 @@ class Processo(unittest.TestCase):
         self.assertEqual(processo.montar(3741, 2019, 2, 0, 0), "0003741-14.2019.2.00.0000")
         self.assertTrue(processo.conferir("0003741-14.2019.2.00.0000")[0])
         self.assertFalse(processo.conferir("0003741-15.2019.2.00.0000")[0])
+
+    def test_recusa_campo_fora_da_faixa(self):
+        for ruim in ((99999999, 2019, 2, 0, 0), (1, 2019, 10, 0, 0), (1, 2019, 8, 100, 0), (1, 2019, 8, 5, 10000)):
+            with self.assertRaises(ValueError):
+                processo.montar(*ruim)
 
 
 class Indice(unittest.TestCase):
@@ -91,19 +131,46 @@ class Confere(unittest.TestCase):
         }
         for tipo, linha in casos.items():
             self.assertIn(tipo, confere.dados_pessoais(linha), linha)
+        # E-mail pessoal em .edu.br, .org.br, em itálico ou precedido de pontuação também deve ser apontado
+        self.assertIn("e-mail", confere.dados_pessoais("joao.silva" + "@universidade.edu.br"))
+        self.assertIn("e-mail", confere.dados_pessoais("maria" + "@instituto.org.br"))
+        self.assertIn("e-mail", confere.dados_pessoais("_joao.silva" + "@provedor.com_"))
+        self.assertIn("e-mail", confere.dados_pessoais("__ana" + "@provedor.com__"))
+        self.assertIn("e-mail", confere.dados_pessoais("-joao" + "@provedor.com"))
+        self.assertIn("e-mail", confere.dados_pessoais("+joao" + "@provedor.com"))
+        self.assertIn("e-mail", confere.dados_pessoais("E-mail:.joao" + "@provedor.com"))
 
     def test_nao_reclama_a_toa(self):
-        for linha in ("de 1851 a 1891 e de 1897-1902", "0003741-14.2019.2.00.0000", "atendimento@arquivo.sp.gov.br", "EAP703", "000000 01 55 1935 1 00012 034 0000567 00"):
+        for linha in (
+            "de 1851 a 1891 e de 1897-1902",
+            "0003741-14.2019.2.00.0000",
+            "atendimento@arquivo.sp.gov.br",
+            "acervo@universidade.edu.br",
+            "_acervo@universidade.edu.br_",
+            "contato@curia.org.br",
+            "consulta@dglab.gov.pt",
+            "playwright@1.61.1",
+            "EAP703",
+            "000000 01 55 1935 1 00012 034 0000567 00",
+        ):
             self.assertEqual(confere.dados_pessoais(linha), [], linha)
 
-    def test_pega_foto_e_link_quebrado(self):
+    def test_pega_foto_link_e_ancora_quebrada(self):
         with tempfile.TemporaryDirectory() as t:
             raiz = Path(t)
             (raiz / "certidao.jpg").write_bytes(b"\xff\xd8\xff")
-            (raiz / "a.md").write_text("[b](nao-existe.md)", "utf-8")
+            (raiz / "alvo.md").write_text("# Título Real\n\n## Seção Válida\n\n## Pasta minha_familia e _itálico_\n", "utf-8")
+            (raiz / "a.md").write_text(
+                "[b](nao-existe.md) [ok](alvo.md#seção-válida) [und](alvo.md#pasta-minha_familia-e-itálico) [ruim](alvo.md#nao-existe) `[falso](ignorar.md)`",
+                "utf-8",
+            )
             r = " ".join(confere.conferir(raiz))
             self.assertIn("certidao.jpg", r)
             self.assertIn("nao-existe.md", r)
+            self.assertIn("alvo.md#nao-existe", r)
+            self.assertNotIn("alvo.md#seção-válida", r)
+            self.assertNotIn("alvo.md#pasta-minha_familia-e-itálico", r)
+            self.assertNotIn("ignorar.md", r)
 
     def test_pasta_da_familia_fica_fora_do_git(self):
         self.assertIn("minha-familia/", (RAIZ / ".gitignore").read_text("utf-8").split())

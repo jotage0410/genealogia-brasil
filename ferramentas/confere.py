@@ -16,10 +16,14 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 TEXTO = {".md", ".py", ".js", ".mjs", ".json", ".yml", ".yaml", ".html", ".css", ".txt", ".swift", ".tsv", ".csv", ""}
-IMAGEM_OK = ("docs/",)  # só capturas da família inventada
+IMAGEM_OK = ("docs/", "exemplo/arvore/fotos/")  # só capturas e documentos sintéticos da família inventada
 # Desenho do mapa: letras e números que parecem código de ficha.
 SEM_CODIGO = ("ferramentas/arvore/js/1a-geo.js",)
-EMAIL_OK = re.compile(r"@(users\.noreply\.github\.com|anthropic\.com|exemplo\.com|[\w.-]+\.gov\.br)$", re.I)
+EMAIL_OK = re.compile(
+    r"(?:@(?:users\.noreply\.github\.com|anthropic\.com|exemplo\.com|[\w.-]+\.(?:gov|leg|jus)\.br|[\w.-]+\.gov\.pt|arquivos\.pt)$"
+    r"|^(?:acervo|arquivo|arquivos|atendimento|biblioteca|centro|certidoes|consulta|consultas|contato|curia|documentacao|faleconosco|historia|info|memoria|museu|ndh|pesquisa|secretaria)@[\w.-]+\.(?:edu\.br|org\.br|edu\.pt)$)",
+    re.I,
+)
 
 
 def arquivos(raiz):
@@ -53,7 +57,7 @@ def dados_pessoais(linha, codigo=True):
             fora.append("CPF")
     if re.search(r"(?<!\d)\(?\d{2}\)?\s?9?\d{4}-\d{4}(?!\d)", linha):
         fora.append("telefone")
-    for m in re.finditer(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+", linha):
+    for m in re.finditer(r"(?<![a-z0-9])[a-z0-9][\w.+-]*@[\w-]+(?:\.[\w-]+)*\.[a-z]{2,}(?![a-z0-9])", linha, re.I):
         if not EMAIL_OK.search(m.group()):
             fora.append("e-mail")
     for m in re.finditer(r"(?<!\d)\d{6}[ .]?\d{2}[ .]?55[ .]?\d{4}[ .]?[1-7][ .]?\d{5}[ .]?\d{3}[ .]?\d{7}[ .]?\d{2}(?!\d)", linha):
@@ -68,17 +72,51 @@ def dados_pessoais(linha, codigo=True):
     return fora
 
 
-def links_quebrados(nome, texto, raiz):
+def slug_github(titulo):
+    """Gera a âncora de um título Markdown como o GitHub faz."""
+    t = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", titulo)
+    t = re.sub(r"[*`~]", "", t)
+    t = re.sub(r"(?<!\w)_+|_+(?!\w)", "", t).strip().lower()
+    t = re.sub(r"[^\w\s-]", "", t)
+    return re.sub(r"\s", "-", t)
+
+
+def ancoras_do_arquivo(caminho, cache):
+    if caminho not in cache:
+        texto = re.sub(r"```.*?```", "", caminho.read_text("utf-8"), flags=re.S)
+        vistas, saida = {}, set()
+        for m in re.finditer(r"(?m)^#{1,6}\s+(.+?)\s*#*$", texto):
+            base = slug_github(m.group(1))
+            if not base:
+                continue
+            n = vistas.get(base, 0)
+            vistas[base] = n + 1
+            saida.add(base if n == 0 else f"{base}-{n}")
+        cache[caminho] = saida
+    return cache[caminho]
+
+
+def links_quebrados(nome, texto, raiz, cache_ancoras=None):
+    cache = cache_ancoras if cache_ancoras is not None else {}
     sem_codigo = re.sub(r"```.*?```", "", texto, flags=re.S)
+    sem_codigo = re.sub(r"`[^`\n]+`", "", sem_codigo)
     for alvo in re.findall(r"\]\(([^)\s]+)\)", sem_codigo):
-        if re.match(r"[a-z]+:|#", alvo) or alvo == "endereço":
+        if re.match(r"[a-z]+:", alvo) or alvo == "endereço":
             continue
-        if not ((raiz / nome).parent / alvo.split("#")[0]).exists():
+        caminho_str, _, ancora = alvo.partition("#")
+        destino = (raiz / nome) if not caminho_str else ((raiz / nome).parent / caminho_str)
+        if not destino.exists():
             yield alvo
+            continue
+        if ancora and destino.is_file() and destino.suffix.lower() == ".md":
+            from urllib.parse import unquote
+            anc = unquote(ancora).lower()
+            if anc not in ancoras_do_arquivo(destino.resolve(), cache):
+                yield alvo
 
 
 def conferir(raiz=RAIZ):
-    problemas = []
+    problemas, cache_ancoras = [], {}
     for nome in arquivos(raiz):
         p = raiz / nome
         if p.suffix.lower() not in TEXTO:
@@ -94,7 +132,7 @@ def conferir(raiz=RAIZ):
             for tipo in dados_pessoais(linha, nome not in SEM_CODIGO):
                 problemas.append(f"{nome}:{i}: parece {tipo}")
         if p.suffix == ".md":
-            problemas += [f"{nome}: link quebrado: {a}" for a in links_quebrados(nome, texto, raiz)]
+            problemas += [f"{nome}: link quebrado: {a}" for a in links_quebrados(nome, texto, raiz, cache_ancoras)]
         if p.name == "SKILL.md":
             cabeca = re.match(r"---\n(.*?)\n---\n", texto, re.S)
             campos = dict(re.findall(r"(?m)^([\w-]+):\s*(.+)$", cabeca.group(1))) if cabeca else {}

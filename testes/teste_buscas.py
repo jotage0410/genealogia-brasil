@@ -114,6 +114,33 @@ class Diario(unittest.TestCase):
         cabecalho = (RAIZ / "modelos" / "buscas.csv").read_text("utf-8-sig").strip()
         self.assertEqual(cabecalho.split(";"), buscas.COLUNAS)
 
+    def test_sites_diferentes_com_mesmo_numero_nao_colidem(self):
+        self.anotar(onde="FamilySearch, filme 4700000", li="imagens 1 a 10", falta="11 a 20")
+        self.anotar(onde="Digitarq, livro 4700000", li="imagens 1 a 20")
+        self.assertIn("FICOU PELA METADE: 1", self.roda("faltando"))
+
+    def test_apelido_e_titulo_fecham_mesmo_filme(self):
+        self.anotar(onde="FamilySearch, filme 4700000", li="imagens 1 a 10", falta="11 a 20")
+        self.assertIn("Fechou", self.anotar(onde="FS, filme 4700000", li="imagens 11 a 20"))
+        self.assertIn("Nada pela metade", self.roda("faltando"))
+
+        self.anotar(onde="FamilySearch, filme 4800000", li="imagens 1 a 10", falta="11 a 20")
+        self.assertIn("Fechou", self.anotar(onde="Batismos de Vila Rica, filme 4800000", li="imagens 11 a 20"))
+        self.assertIn("Nada pela metade", self.roda("faltando"))
+
+        # "Livro de tombo" é livro paroquial, não o site Digitarq
+        self.anotar(onde="Livro de tombo, filme 4900000", li="imagens 1 a 10", falta="11 a 20")
+        self.assertIn("Fechou", self.anotar(onde="FamilySearch, filme 4900000", li="imagens 11 a 20"))
+        self.assertIn("Nada pela metade", self.roda("faltando"))
+
+    def test_dia_retroativo_nao_reabre_busca_mais_recente(self):
+        self.anotar(dia="2026-12-20", li="imagens 1 a 50")
+        self.anotar(dia="2026-12-10", li="imagens 1 a 20", falta="21 a 50")
+        self.assertIn("Nada pela metade", self.roda("faltando"))
+        # Mesmo se o Excel regravar em DD/MM/AAAA, novembro não vence dezembro
+        self.anotar(dia="27/11/2026", li="imagens 1 a 20", falta="21 a 50")
+        self.assertIn("Nada pela metade", self.roda("faltando"))
+
 
 if __name__ == "__main__":
     unittest.main()

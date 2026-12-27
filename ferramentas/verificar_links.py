@@ -1,0 +1,280 @@
+#!/usr/bin/env python3
+"""Confere se os links externos dos guias (fontes/ e metodos/) ainda abrem.
+
+Faz uma requisição por endereço único, respeitando pausa entre chamadas ao
+mesmo domínio, e separa o que está quebrado (404, 410, DNS) do que apenas
+recusa robô ou pede verificação humana (403, 429, WAF) ou está instável
+(tempo esgotado, erro de certificado SSL, 5xx).
+
+Uso:
+  python3 ferramentas/verificar_links.py
+  python3 ferramentas/verificar_links.py fontes/bahia.md fontes/parana.md
+  python3 ferramentas/verificar_links.py --markdown --saida relatorio-links.md --falhar-se-quebrado
+"""
+import argparse
+import concurrent.futures
+import json
+import re
+import socket
+import ssl
+import sys
+import threading
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parent.parent
+PADRAO_PASTAS = ("fontes", "metodos")
+PADRAO_ARQUIVOS = ("README.md", "CONTRIBUTING.md")
+IGNORAR_DOMINIOS = ("exemplo.com", "exemplo.test", "example.com", "localhost", "127.0.0.1")
+WAF_MARCAS = ("pardon our interruption", "incapsula", "cloudflare", "captcha", "access denied", "verify you are human")
+UA = "Mozilla/5.0 (compatible; GenealogiaBrasilLinkCheck/1.0; +https://github.com/jotage0410/genealogia-brasil)"
+
+
+def extrair_urls(arquivos, raiz=RAIZ):
+    """Retorna {url: [lista de arquivos que a citam]} fora de blocos de código."""
+    por_url = {}
+    for arq in arquivos:
+        p = Path(arq)
+        texto = p.read_text("utf-8", errors="replace")
+        sem_codigo = re.sub(r"```.*?```", "", texto, flags=re.S)
+        sem_codigo = re.sub(r"`[^`\n]+`", "", sem_codigo)
+        rel = p.resolve().relative_to(Path(raiz).resolve()).as_posix() if Path(raiz).resolve() in p.resolve().parents else p.name
+        for m in re.finditer(r"https?://[^\s<>\]\"'`]+", sem_codigo):
+            url = m.group()
+            while url:
+                if url[-1] in ".,;:":
+                    url = url[:-1]
+                elif url[-1] == ")" and url.count(")") > url.count("("):
+                    url = url[:-1]
+                else:
+                    break
+            parsed = urllib.parse.urlparse(url)
+            host = (parsed.hostname or "").lower()
+            if not host or any(host == d or host.endswith("." + d) for d in IGNORAR_DOMINIOS):
+                continue
+            if any(ph in url for ph in ("CODIGO", "FRASE", "NOME", "SOBRENOME", "LUGAR", "<ID>", "USUARIO", "TÍTULO", "LINK", "...")):
+                continue
+            por_url.setdefault(url, [])
+            if rel not in por_url[url]:
+                por_url[url].append(rel)
+    return por_url
+
+
+def _preparar_url(url):
+    """Converte domínio internacional (IDNA) e acentos em caminho/query para ASCII."""
+    p = urllib.parse.urlsplit(url)
+    host = p.hostname or ""
+    try:
+        host_ascii = host.encode("idna").decode("ascii")
+    except UnicodeError:
+        host_ascii = host
+    netloc = host_ascii
+    if p.username:
+        auth = urllib.parse.quote(p.username, safe="")
+        if p.password:
+            auth += ":" + urllib.parse.quote(p.password, safe="")
+        netloc = f"{auth}@{netloc}"
+    if p.port:
+        netloc = f"{netloc}:{p.port}"
+    path = urllib.parse.quote(p.path, safe="/:@!$&'()*+,;=-._~%")
+    query = urllib.parse.quote(p.query, safe="=&/:@!$'()*+,;?-._~%")
+    fragment = urllib.parse.quote(p.fragment, safe="/:@!$&'()*+,;=-._~%")
+    return urllib.parse.urlunsplit((p.scheme, netloc, path, query, fragment))
+
+
+def testar_url(url, timeout=12):
+    """Testa uma URL e devolve (situacao, detalhe): ok, bloqueado, quebrado ou instavel."""
+    ctx = ssl.create_default_context()
+    headers = {"User-Agent": UA, "Accept": "text/html,application/xhtml+xml,*/*;q=0.8"}
+    url_req = _preparar_url(url)
+
+    def tentar(metodo):
+        req = urllib.request.Request(url_req, headers=headers, method=metodo)
+        with urllib.request.urlopen(req, timeout=timeout, context=ctx) as r:
+            status = getattr(r, "status", 200)
+            corpo = r.read(2048).decode("utf-8", errors="ignore").lower() if metodo == "GET" else ""
+            if any(m in corpo for m in WAF_MARCAS):
+                return "bloqueado", f"HTTP {status} (verificação humana ou WAF)"
+            return "ok", f"HTTP {status}"
+
+    try:
+        return tentar("HEAD")
+    except urllib.error.HTTPError as e:
+        code = e.code
+        e.close()
+        if code == 429:
+            return "bloqueado", "HTTP 429 (limite de pedidos)"
+        # Muitos servidores devolvem 400/403/404/405/501 para HEAD mas respondem normalmente ao GET
+        try:
+            return tentar("GET")
+        except urllib.error.HTTPError as e2:
+            code2 = e2.code
+            e2.close()
+            if code2 in (403, 429):
+                return "bloqueado", f"HTTP {code2} (recusa programa ou limite)"
+            if code2 in (404, 410):
+                return "quebrado", f"HTTP {code2}"
+            return "instavel", f"HTTP {code2}"
+        except Exception as e2:
+            return _classificar_erro(e2)
+    except Exception:
+        # Alguns servidores derrubam HEAD; tenta GET uma vez antes de condenar
+        try:
+            return tentar("GET")
+        except urllib.error.HTTPError as e2:
+            code2 = e2.code
+            e2.close()
+            if code2 in (403, 429):
+                return "bloqueado", f"HTTP {code2} (recusa programa ou limite)"
+            if code2 in (404, 410):
+                return "quebrado", f"HTTP {code2}"
+            return "instavel", f"HTTP {code2}"
+        except Exception as e2:
+            return _classificar_erro(e2)
+
+
+def _classificar_erro(erro):
+    if isinstance(erro, ssl.SSLError):
+        return "instavel", f"SSL: {str(erro)[:80]}"
+    if isinstance(erro, urllib.error.URLError):
+        motivo = erro.reason
+        if isinstance(motivo, ssl.SSLError):
+            return "instavel", f"SSL: {str(motivo)[:80]}"
+        if isinstance(motivo, socket.gaierror):
+            # -2/-5: nome não existe; -3: falha temporária de DNS
+            if getattr(motivo, "errno", None) == -3:
+                return "instavel", f"DNS temporário: {motivo}"
+            return "quebrado", f"DNS: {motivo}"
+        if isinstance(motivo, (TimeoutError, socket.timeout)):
+            return "instavel", "tempo esgotado"
+        return "instavel", str(motivo)[:80]
+    if isinstance(erro, (TimeoutError, socket.timeout)):
+        return "instavel", "tempo esgotado"
+    return "instavel", f"{type(erro).__name__}: {str(erro)[:80]}"
+
+
+def arquivos_padrao(raiz=RAIZ):
+    lista = []
+    for d in PADRAO_PASTAS:
+        pasta = Path(raiz) / d
+        if pasta.is_dir():
+            lista.extend(sorted(pasta.rglob("*.md")))
+    for a in PADRAO_ARQUIVOS:
+        p = Path(raiz) / a
+        if p.is_file():
+            lista.append(p)
+    return lista
+
+
+def verificar(arquivos, timeout=12, pausa=0.3, raiz=RAIZ, testador=testar_url, paralelo=8, ao_terminar=None):
+    por_url = extrair_urls(arquivos, raiz=raiz)
+    por_host = {}
+    for url, onde in sorted(por_url.items()):
+        host = (urllib.parse.urlparse(url).hostname or "").lower()
+        por_host.setdefault(host, []).append((url, onde))
+
+    resultados = []
+    lock = threading.Lock()
+
+    def rodar_host(itens):
+        ultimo = None
+        for url, onde in itens:
+            if pausa > 0 and ultimo is not None:
+                espera = pausa - (time.monotonic() - ultimo)
+                if espera > 0:
+                    time.sleep(espera)
+            situacao, detalhe = testador(url, timeout=timeout)
+            ultimo = time.monotonic()
+            item = {"url": url, "situacao": situacao, "detalhe": detalhe, "arquivos": onde}
+            with lock:
+                resultados.append(item)
+                if ao_terminar:
+                    ao_terminar(sorted(resultados, key=lambda r: r["url"]))
+
+    trabalhadores = max(1, min(paralelo, len(por_host) or 1))
+    if trabalhadores == 1:
+        for itens in por_host.values():
+            rodar_host(itens)
+    else:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=trabalhadores) as ex:
+            futs = [ex.submit(rodar_host, itens) for itens in por_host.values()]
+            for fut in concurrent.futures.as_completed(futs):
+                fut.result()
+
+    resultados.sort(key=lambda r: r["url"])
+    return resultados
+
+
+def formatar_markdown(resultados):
+    grupos = {k: [r for r in resultados if r["situacao"] == k] for k in ("quebrado", "instavel", "bloqueado", "ok")}
+    linhas = [
+        "# Conferência de links externos",
+        "",
+        f"Total: {len(resultados)} URLs únicas ({len(grupos['ok'])} abrem, {len(grupos['bloqueado'])} bloqueiam robô/pedem verificação, {len(grupos['instavel'])} instáveis, {len(grupos['quebrado'])} quebradas).",
+        "",
+    ]
+    for chave, titulo in (("quebrado", "Quebrados"), ("instavel", "Instáveis ou lentos"), ("bloqueado", "Bloqueiam programa ou pedem verificação")):
+        if not grupos[chave]:
+            continue
+        linhas.append(f"## {titulo} ({len(grupos[chave])})")
+        linhas.append("")
+        for r in grupos[chave]:
+            linhas.append(f"- {r['url']} ({r['detalhe']}) em {', '.join(r['arquivos'])}")
+        linhas.append("")
+    return "\n".join(linhas)
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("arquivos", nargs="*", help="arquivos Markdown a verificar (padrão: fontes/, metodos/, README.md, CONTRIBUTING.md)")
+    ap.add_argument("--timeout", type=int, default=12, help="tempo limite por endereço, em segundos (padrão: 12)")
+    ap.add_argument("--pausa", type=float, default=0.3, help="pausa entre dois pedidos ao mesmo domínio (padrão: 0.3s)")
+    ap.add_argument("--paralelo", type=int, default=8, help="quantos domínios diferentes testar ao mesmo tempo (padrão: 8)")
+    ap.add_argument("--saida", help="grava o relatório aos poucos neste arquivo")
+    ap.add_argument("--markdown", action="store_true", help="imprime relatório em Markdown")
+    ap.add_argument("--json", action="store_true", help="imprime resultado em JSON")
+    ap.add_argument("--falhar-se-quebrado", action="store_true", help="sai com código 1 se houver link quebrado")
+    args = ap.parse_args(argv)
+
+    alvos = [Path(a) for a in args.arquivos] if args.arquivos else arquivos_padrao(RAIZ)
+    saida = Path(args.saida) if args.saida else None
+
+    def formatar(res):
+        if args.json:
+            return json.dumps(res, ensure_ascii=False, indent=2) + "\n"
+        if args.markdown:
+            return formatar_markdown(res) + "\n"
+        linhas = [
+            f"[{r['situacao'].upper()}] {r['url']}  ({r['detalhe']})  -> {', '.join(r['arquivos'])}"
+            for r in res if r["situacao"] != "ok"
+        ]
+        queb = sum(1 for r in res if r["situacao"] == "quebrado")
+        inst = sum(1 for r in res if r["situacao"] == "instavel")
+        bloq = sum(1 for r in res if r["situacao"] == "bloqueado")
+        ok = sum(1 for r in res if r["situacao"] == "ok")
+        linhas.append(f"\n{len(res)} URLs: {ok} ok, {bloq} bloqueiam robô, {inst} instáveis, {queb} quebradas.")
+        return "\n".join(linhas) + "\n"
+
+    def gravar_parcial(res):
+        if saida:
+            tmp = saida.with_name(saida.name + ".tmp")
+            tmp.write_text(formatar(res), "utf-8")
+            tmp.replace(saida)
+
+    resultados = verificar(alvos, timeout=args.timeout, pausa=args.pausa, raiz=RAIZ, paralelo=args.paralelo, ao_terminar=gravar_parcial if saida else None)
+    texto = formatar(resultados)
+    if saida:
+        tmp = saida.with_name(saida.name + ".tmp")
+        tmp.write_text(texto, "utf-8")
+        tmp.replace(saida)
+    else:
+        print(texto, end="")
+    if args.falhar_se_quebrado and any(r["situacao"] == "quebrado" for r in resultados):
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()

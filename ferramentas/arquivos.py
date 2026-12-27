@@ -28,6 +28,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from nomes import Leitor, limpo, palavras, partes  # noqa: E402
+import tabela_csv  # noqa: E402
 
 CASA = Path(__file__).resolve().parent.parent / "minha-familia"
 COLUNAS = ["arquivo", "ano", "tipo", "pessoas", "lugar", "lido", "resumo", "link", "nome_original", "guardado_em"]
@@ -51,20 +52,11 @@ def impressao(caminho):
 
 
 def ler(casa):
-    p = casa / "arquivos.csv"
-    if not p.exists():
-        return []
-    with open(p, encoding="utf-8-sig", newline="") as f:
-        return [{c: (x.get(c) or "").strip() for c in COLUNAS} for x in csv.DictReader(f, delimiter=";") if x.get("arquivo")]
+    return tabela_csv.ler(casa / "arquivos.csv", COLUNAS, ("arquivo",), "arquivo")
 
 
 def gravar(casa, linhas):
-    novo = casa / "arquivos.csv.novo"
-    with open(novo, "w", encoding="utf-8-sig", newline="") as f:
-        w = csv.DictWriter(f, COLUNAS, delimiter=";", lineterminator="\n")
-        w.writeheader()
-        w.writerows(linhas)
-    os.replace(novo, casa / "arquivos.csv")
+    tabela_csv.gravar(casa / "arquivos.csv", linhas, COLUNAS)
 
 
 def todos(casa, pastas):
@@ -134,34 +126,35 @@ def cmd_guardar(args):
         sys.exit(f"A pasta precisa ser uma destas: {', '.join(GUARDADAS)}")
     destino = casa / pasta
     destino.mkdir(parents=True, exist_ok=True)
-    linhas = ler(casa)
+    with tabela_csv.trava(casa / "arquivos.csv"):
+        linhas = ler(casa)
 
-    marca = impressao(origem)
-    for p in destino.iterdir():
-        if p.is_file() and p != origem and p.stat().st_size == origem.stat().st_size and impressao(p) == marca:
-            sys.exit(f"Este papel já está guardado: {p.relative_to(casa)}. Não mexi em nada.")
+        marca = impressao(origem)
+        for p in todos(casa, GUARDADAS):
+            if p.resolve() != origem and p.stat().st_size == origem.stat().st_size and impressao(p) == marca:
+                sys.exit(f"Este papel já está guardado: {p.relative_to(casa).as_posix()}. Não mexi em nada.")
 
-    base = f"{args.ano}_{tipo}_{apelido(args.titulo or (args.de[0] if args.de else 'sem-nome'))}"
-    novo, n = destino / f"{base}{fim}", 2
-    while (novo.exists() and novo != origem) or (novo != origem and novo.with_suffix(".txt").exists()):
-        novo, n = destino / f"{base}_{n}{fim}", n + 1
+        base = f"{args.ano}_{tipo}_{apelido(args.titulo or (args.de[0] if args.de else 'sem-nome'))}"
+        novo, n = destino / f"{base}{fim}", 2
+        while (novo.exists() and novo != origem) or (novo != origem and novo.with_suffix(".txt").exists()):
+            novo, n = destino / f"{base}_{n}{fim}", n + 1
 
-    dentro = casa in origem.parents
-    antes = origem.relative_to(casa).as_posix() if dentro else origem.name
-    velha = next((x for x in linhas if x["arquivo"] == antes), None)
-    texto = origem.with_suffix(".txt")
-    pares = [(origem, novo)] + ([(texto, novo.with_suffix(".txt"))] if texto != origem and texto.is_file() else [])
-    for de, para in pares:
-        if de != para:
-            shutil.move(de, para) if dentro else shutil.copy2(de, para)
+        dentro = casa in origem.parents
+        antes = origem.relative_to(casa).as_posix() if dentro else origem.name
+        velha = next((x for x in linhas if x["arquivo"] == antes), None)
+        texto = origem.with_suffix(".txt")
+        pares = [(origem, novo)] + ([(texto, novo.with_suffix(".txt"))] if texto != origem and texto.is_file() else [])
+        for de, para in pares:
+            if de != para:
+                shutil.move(de, para) if dentro else shutil.copy2(de, para)
 
-    dados = dict(arquivo=novo.relative_to(casa).as_posix(), ano=args.ano, tipo=args.tipo, pessoas="|".join(args.de), lugar=args.lugar or "", lido=args.lido or "",
-                 resumo=args.resumo or "", link=args.link or "", nome_original=antes, guardado_em=datetime.date.today().isoformat())
-    if velha:  # já estava no índice: mantém o que não foi dito agora e o primeiro nome original
-        velha.update({k: v for k, v in dados.items() if v and k not in ("nome_original", "guardado_em")})
-    else:
-        linhas.append(dados)
-    gravar(casa, linhas)
+        dados = dict(arquivo=novo.relative_to(casa).as_posix(), ano=args.ano, tipo=args.tipo, pessoas="|".join(args.de), lugar=args.lugar or "", lido=args.lido or "",
+                     resumo=args.resumo or "", link=args.link or "", nome_original=antes, guardado_em=datetime.date.today().isoformat())
+        if velha:  # já estava no índice: mantém o que não foi dito agora e o primeiro nome original
+            velha.update({k: v for k, v in dados.items() if v and k not in ("nome_original", "guardado_em")})
+        else:
+            linhas.append(dados)
+        gravar(casa, linhas)
     print(f"{'Guardei' if dentro else 'Copiei'}: {dados['arquivo']}  (era {antes})")
     if dentro and antes != dados["arquivo"]:
         citam = [p.relative_to(casa).as_posix() for p in sorted(casa.rglob("*")) if p.suffix.lower() in (".md", ".json") and origem.name in p.read_text("utf-8", errors="replace")]
