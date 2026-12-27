@@ -23,6 +23,20 @@ O endereço já abre com a busca: `memoria.bn.gov.br/DocReader/docreader.aspx?bi
 - Sobrenome que é palavra comum traz anúncio de loja.
 - Descobriu a profissão? Mude a busca. O jornal da categoria noticia luto e casamento dos colegas.
 
+## Homônimo de outro lugar: conte antes de abrir
+Serve quando a frase aparece num jornal ou almanaque que cobre o país todo e você não sabe se é a sua gente ou um homônimo de longe. O número de ocorrências aparece no alto da tela antes de pedir o código. Dá para saber de onde é a ocorrência sem abrir nenhuma página.
+
+1. Abra o título com a frase entre aspas no endereço: `memoria.bn.gov.br/DocReader/docreader.aspx?bib=CODIGO&pesq="Simão Jatobá"`. No alto aparece "Ocorrências 1/12": são 12 páginas.
+2. No mesmo endereço, ponha uma palavra solta depois das aspas: `pesq="Simão Jatobá" Pernambuco`. Agora só contam as páginas que têm a frase **e** a palavra.
+3. Repita com outras palavras: cada estado possível, a cidade, o que a família plantava ou vendia. Anote o número de cada uma.
+4. Compare. Quase tudo com um estado e zero com o seu? O homônimo é de lá.
+
+Exemplo: "Simão Jatobá" dá 12 páginas num almanaque nacional. Com `Pernambuco`, 10. Com `Minas`, zero. Com o nome da cidade da família, zero. Esse Simão é de Pernambuco.
+
+Testado em 27/12/2026 no Almanak Laemmert: uma frase com 12 ocorrências caiu para 10 com o nome de um estado, para 2 com o nome de um produto, e para zero com o outro estado e com a cidade procurada.
+
+Engana quando a página não repete o nome do lugar: a lista de uma cidade pode continuar da página anterior. Zero com uma palavra só não descarta. Teste duas ou três, e a grafia antiga do lugar. Deu ocorrência com o seu lugar? Aí vale abrir e ler.
+
 ## Opcional: pela rua ou pelo trabalho
 Gasta muito. Só use quando a busca pelo nome falhou **e** você já sabe, por um papel, a rua com número, a loja ou a fábrica. Com "lavrador" e nome de cidade não adianta.
 
