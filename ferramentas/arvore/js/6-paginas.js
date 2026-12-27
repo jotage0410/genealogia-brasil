@@ -9,7 +9,7 @@ const chipsRamo = (at, qual) => `<div class="chips" role="group" aria-label="Fil
 function listaDuvidas() {
   const it = [];
   for (const [f] of PES) {
-    if (ePista(f)) continue;
+    if (ePista(f) || ePonteiro(f) || acimaDePonteiro(f)) continue;
     const ps = [2 * f, 2 * f + 1].filter(q => PES.has(q) && !VIVOS.has(q) && !firme(q));
     if (!ps.length) continue;
     const pista = ps.some(ePista), dep = ps.filter(q => !ePista(q)).reduce((a, q) => a + 1 + pendurados(q), 0);
@@ -21,7 +21,7 @@ const doc1 = (slug, txt) => DOCS.has(slug) ? `<a href="#" class="lk" data-doc="$
 const semTitulo = q => { const t = PES.get(q)?.titulo, n = nome(q); return t && n.startsWith(t + ' ') ? n.slice(t.length + 1) : n; };
 const tituloDuv = x => x.pista ? `Quem ${x.ps.length > 1 ? 'são os pais' : x.ps[0] % 2 ? 'é a mãe' : 'é o pai'} de ${T(semTitulo(x.f))}?` : `${x.ps.length > 1 ? 'Os pais' : x.ps[0] % 2 ? 'A mãe' : 'O pai'} de ${T(semTitulo(x.f))}`;
 function htmlGuardar() {
-  const l = [...PES.keys()].filter(q => !VIVOS.has(q) && nivel(q) === 'certo' && passoDe(q).falta).sort((a, b) => a - b), g = new Map();
+  const l = [...PES.keys()].filter(q => !VIVOS.has(q) && !acimaDePonteiro(q) && nivel(q) === 'certo' && passoDe(q).falta).sort((a, b) => a - b), g = new Map();
   for (const q of l) { const k = passoDe(q).falta; if (!g.has(k)) g.set(k, []); g.get(k).push(q); }
   return l.length ? `<section class="ln extra"><b class="mg">Papéis</b><article><h3>Certos para a família, sem a foto do papel</h3><p>Aqui não há dúvida de parentesco. O papel serve para guardar e para abrir a geração de cima.</p>${[...g].map(([k, qs]) => `<div class="guardar"><p class="quem">${qs.map(q => chipPessoa(q)).join('')}</p><p>${T(k)}</p></div>`).join('')}</article></section>` : '';
 }
@@ -33,6 +33,7 @@ function pagDuvidas() {
     return `<h4>${t}</h4>${l.map(q => `<p>${l.length > 1 ? `<b>${T(primeiro(q))}.</b> ` : ''}${T(passoDe(q)[k])}</p>`).join('')}`;
   };
   $('#aba-duvidas').innerHTML = `<div class="folha">${cabeca('Dúvidas', 'O que ainda não está firme na árvore, em ordem do que mais vale resolver. Primeiro, os passos que seguram mais gente. No fim, quem a família já conhece e só falta guardar a foto do papel.')}
+  <p class="acoesP"><button type="button" class="bt impr" data-imprimir>Imprimir esta lista</button></p>
   ${it.length ? `<details class="guia guiaD"${largo.matches ? ' open' : ''}><summary>${it.length > 1 ? `A lista das ${it.length} dúvidas` : 'A lista de dúvidas'}</summary><ol>${it.map((x, i) => `<li><b>${i + 1}</b><a href="#" class="lk" data-duvida="${x.f}">${tituloDuv(x)}</a></li>`).join('')}</ol></details>` : '<p class="vazio">Nenhum passo em aberto por enquanto.</p>'}
   <ol class="duvidas">${it.map((x, i) => `<li class="ln" id="duv-${x.f}"><b class="mg">${i + 1}</b><article>
     <h3>${tituloDuv(x)}</h3>
@@ -79,7 +80,7 @@ document.addEventListener('load', e => { if (e.target.matches?.('.ft img,.selo i
 
 const plu = (n, um, mais) => `${n} ${n === 1 ? um : mais}`;
 const decada = a => Math.floor(a / 10) * 10;
-const comPapel = [...PES.keys()].filter(q => docsDe(q).length);
+const comPapel = [...PES.keys()].filter(q => !acimaDePonteiro(q) && docsDe(q).length);
 function pagDocumentos() {
   if (filtro.pessoa && filtro.ramo && ramo(filtro.pessoa) !== filtro.ramo) filtro.pessoa = 0;
   const dela = filtro.pessoa ? new Set(docsDe(filtro.pessoa).map(d => d.slug)) : null, todos = ordemDocs();
@@ -107,10 +108,10 @@ document.addEventListener('change', e => {
 /* ---------- Ano a ano ---------- */
 function eventos() {
   const ev = [];
-  for (const d of DOCS.values()) if (d.ano) ev.push({ ano: d.ano, data: d.data, doc: d, titulo: d.titulo, gente: [...new Set((d.papeis || []).map(x => x.pos))].filter(q => PES.has(q) && !FORA.has(q)), lugar: d.lugar });
+  for (const d of DOCS.values()) if (d.ano) ev.push({ ano: d.ano, data: d.data, doc: d, titulo: d.titulo, gente: [...new Set((d.papeis || []).map(x => x.pos))].filter(q => PES.has(q) && !FORA.has(q) && !acimaDePonteiro(q)), lugar: d.lugar });
   const vistos = new Map();
   for (const p of D.pessoas) {
-    if (VIVOS.has(p.pos)) continue;
+    if (VIVOS.has(p.pos) || ePonteiro(p.pos) || acimaDePonteiro(p.pos)) continue;
     const temDoc = (ano, r) => [...DOCS.values()].some(d => d.ano === ano && (d.papeis || []).some(x => x.pos === p.pos && r.test(x.papel)));
     for (const f of p.fatos || []) if (f.ano && !(f.docs || []).some(k => DOCS.has(k))) {
       const k = f.ano + '|' + f.texto; if (vistos.has(k)) { vistos.get(k).gente.push(p.pos); continue; }
@@ -127,7 +128,7 @@ function eventos() {
 }
 function pagTempo() {
   const todos = eventos(); if (!todos.length) { $('#aba-tempo').innerHTML = `<div class="folha">${cabeca('Ano a ano', 'Nenhum fato com ano anotado ainda.')}</div>`; return; }
-  const ev = todos.filter(e => !filtro.tramo || e.gente.some(q => ramo(q) === filtro.tramo));
+  const ev = todos.filter(e => !filtro.tramo || e.gente.some(q => ramo(q) === filtro.tramo || outrosLugares(q).some(o => ramo(o) === filtro.tramo)));
   const dec = new Map(), ano = new Map(), por = (m, k, e) => { if (!m.has(k)) m.set(k, []); m.get(k).push(e); };
   for (const e of ev) { por(dec, decada(e.ano), e); por(ano, e.ano, e); }
   const d0 = decada(todos[0].ano), d1 = decada(todos[todos.length - 1].ano), alto = Math.max(...[...dec.values()].map(l => l.length));
@@ -165,17 +166,20 @@ $('#aba-tempo').addEventListener('pointermove', e => {
 
 /* ---------- Resumo ---------- */
 function pagResumo() {
-  const gente = [...PES.keys()].filter(q => !ePista(q)), pistas = [...PES.keys()].filter(ePista), passos = gente.filter(q => q > 1 && !VIVOS.has(q));
+  const gente = [...PES.keys()].filter(q => !ePista(q) && !acimaDePonteiro(q)), pistas = [...PES.keys()].filter(q => ePista(q) && !acimaDePonteiro(q)), passos = gente.filter(q => q > 1 && !VIVOS.has(q));
+  const repetidas = gente.filter(ePonteiro);
+  const unicas = gente.length - repetidas.length;
   const nv = ['provado', 'certo', 'provavel', 'familia'].map(n => [n, passos.filter(q => nivel(q) === n).length]), firmes = nv[0][1] + nv[1][1];
   const anoDe = q => { const p = PES.get(q), l = [p.nasc?.ano, p.morte?.ano, ...(p.fatos || []).map(f => f.ano)].filter(Boolean); return l.length ? Math.min(...l) : null; };
   const longe = r => { const l = gente.filter(q => ramo(q) === r), g = Math.max(...l.map(ger)); return { g, q: l.filter(x => ger(x) === g), n: l.length }; };
   const antigo = s => { const l = gente.filter(q => ger(q) > 2 && (q >> (ger(q) - 2)) === s).map(q => [anoDe(q), q]).filter(x => x[0]).sort((a, b) => a[0] - b[0]); if (!l.length) return null; const a = l[0][0]; return [a, l.filter(x => x[0] === a).map(x => x[1])]; };
   const ap = antigo(2), am = antigo(3), ev = eventos(), oq = (a, qs) => ev.find(e => e.ano === a && qs.some(q => e.gente.includes(q)))?.titulo || '';
-  const cs = [...casas(MAXG, false).values()].filter(c => c.tipo !== 'vazia'), pontas = gente.filter(q => [2 * q, 2 * q + 1].some(x => !FORA.has(x) && (!PES.has(x) || ePista(x)))).length;
+  const cs = [...casas(MAXG, false).values()].filter(c => c.tipo !== 'vazia'), pontas = gente.filter(q => !ePonteiro(q) && [2 * q, 2 * q + 1].some(x => !FORA.has(x) && (!PES.has(x) || ePista(x)))).length;
   const fila = g => { const l = cs.filter(c => ger(c.pos) === g).sort((a, b) => a.pos - b.pos), sim = l.filter(c => c.tipo === 'pessoa'), nao = l.filter(c => c.tipo === 'falta'), rot = g === 1 ? (semRaiz() ? ESCONDIDO : esc(primeiro(1))) : maiuscula(GRUPO[g - 1] || `${g - 1} gerações acima`);
     return `<li class="ln"><span class="mg">${rot}</span><div class="casasR" role="img" aria-label="${rot}: ${plu(sim.length, 'pessoa', 'pessoas')}${nao.length ? `, ${plu(nao.length, 'lugar', 'lugares')} por descobrir` : ''}">${sim.map(c => `<span class="cs" data-abre="${c.pos}" data-t="pessoa" data-p="${c.pos}">${amostra(c.pos === 1 ? 'raiz' : nivel(c.pos), ramo(c.pos))}</span>`).join('')}${nao.map(c => `<span class="cs" data-abre="${c.pos >> 1}" data-t="falta" data-p="${c.pos}">${amostra('falta')}</span>`).join('')}</div></li>`; };
   const duv = listaDuvidas(), chave = (n, k) => `<li>${amostra(n)}<div><b class="nu">${k}</b><h4>${NIVEIS[n].rot}</h4><p>${NIVEIS[n].diz}</p></div></li>`;
-  $('#aba-resumo').innerHTML = `<div class="folha">${cabeca(`${plu(gente.length, 'pessoa', 'pessoas')} em ${plu(MAXG, 'geração', 'gerações')}`, `${semRaiz() ? 'Uma pessoa e os antepassados dela' : `${esc(primeiro(1))} e os antepassados ${eMulher(1) ? 'dela' : 'dele'}`}${ev.length ? `. O fato mais antigo é de ${ev[0].ano}` : ''}.${pistas.length ? ` Fora essas, ${pistas.length > 1 ? `${pistas.length} pessoas são` : 'uma pessoa é'} só pista.` : ''}`)}
+  $('#aba-resumo').innerHTML = `<div class="folha">${cabeca(`${plu(unicas, 'pessoa', 'pessoas')} em ${plu(MAXG, 'geração', 'gerações')}`, `${semRaiz() ? 'Uma pessoa e os antepassados dela' : `${esc(primeiro(1))} e os antepassados ${eMulher(1) ? 'dela' : 'dele'}`}${ev.length ? `. O fato mais antigo é de ${ev[0].ano}` : ''}.${repetidas.length ? ` ${plu(repetidas.length, 'posição repete', 'posições repetem')} alguém que aparece em mais de um ramo.` : ''}${pistas.length ? ` Fora essas, ${pistas.length > 1 ? `${pistas.length} pessoas são` : 'uma pessoa é'} só pista.` : ''}`)}
+    <p class="acoesP"><button type="button" class="bt impr" data-imprimir>Imprimir resumo</button></p>
     <ol class="tamanho">${Array.from({ length: MAXG }, (_, i) => fila(i + 1)).join('')}</ol>
     <ul class="tint tintR">${RAMOS_SIM.map(r => `<li class="t${r}"><i></i>${esc(RAMOS[r].nome)}</li>`).join('')}<li>${amostra('falta')}Falta descobrir</li></ul>
     <section class="ln"><b class="mg">Firmeza</b><div><h3>${passos.length ? `${firmes} de ${passos.length} passos ${firmes === 1 ? 'está firme' : 'estão firmes'}` : 'Ainda não há passos para contar'}</h3><p>Um passo é a ligação entre um filho e o pai ou a mãe, sem contar os de quem está vivo. Firme é o que tem registro lido ou é certeza da família.</p>

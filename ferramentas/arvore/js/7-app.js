@@ -84,8 +84,9 @@ function vaiLugar(slugs) { if (visor.open) visor.close(); if (estado.aba !== 'ar
 
 /* Cliques que valem na página inteira */
 document.addEventListener('click', e => {
-  const b = e.target.closest('[data-abre],[data-irm],[data-doc],[data-lugar],[data-fecha],[data-fr],[data-dec]'); if (!b) return;
+  const b = e.target.closest('[data-abre],[data-irm],[data-doc],[data-lugar],[data-fecha],[data-fr],[data-dec],[data-imprimir]'); if (!b) return;
   if (b.matches('a')) e.preventDefault();
+  if (b.dataset.imprimir !== undefined) { window.print(); return; }
   if (b.dataset.abre) { if (visor.open) visor.close(); if (estado.aba !== 'arvore' && !b.closest('#painel')) aba('arvore'); else if (estado.aba !== 'arvore') aba('arvore'); abrePessoa(+b.dataset.abre, { perto: true }); }
   else if (b.dataset.irm) { if (visor.open) visor.close(); if (estado.aba !== 'arvore') aba('arvore'); abreIrmao(b.dataset.irm); }
   else if (b.dataset.doc) vaiDoc(b.dataset.doc, b.closest('#painel') && estado.sel ? docsDe(estado.sel).map(d => d.slug) : b.closest('#aba-documentos') ? $$('#aba-documentos [data-doc]').map(x => x.dataset.doc) : null);

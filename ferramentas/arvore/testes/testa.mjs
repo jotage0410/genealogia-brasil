@@ -13,7 +13,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-const AQUI = path.dirname(fileURLToPath(import.meta.url)), FERRA = path.dirname(AQUI), EXEMPLO = path.join(FERRA, '..', '..', 'exemplo', 'arvore', 'dados');
+const AQUI = path.dirname(fileURLToPath(import.meta.url)), FERRA = path.dirname(AQUI), EXEMPLO = path.join(FERRA, '..', '..', 'exemplo', 'arvore', 'dados'), EXEMPLO_FOTOS = path.join(FERRA, '..', '..', 'exemplo', 'arvore', 'fotos');
 const pw = process.env.PLAYWRIGHT_DIR ? createRequire(path.join(path.resolve(process.env.PLAYWRIGHT_DIR), 'x.js'))('playwright') : await import('playwright');
 const { chromium } = pw.chromium ? pw : pw.default;
 
@@ -24,8 +24,9 @@ let paginas = args.map(a => path.resolve(a));
 if (!paginas.length) {
   const cru = JSON.parse(fs.readFileSync(path.join(EXEMPLO, 'pessoas.json'), 'utf8')).pessoas, nomes = [];
   const junta = x => { if (x.vivo) nomes.push(x.nome); for (const k of ['irmaos', 'pares', 'filhos', 'irmaos_e_filhos']) (x[k] || []).forEach(junta); }; cru.forEach(junta);
+  const fotosDir = fs.existsSync(EXEMPLO_FOTOS) ? EXEMPLO_FOTOS : path.join(tmp, 'fotos');
   for (const [n, op] of [['exemplo', []], ['sem-vivos', ['--sem-vivos']]]) {
-    const f = path.join(tmp, n + '.html'); execFileSync(process.env.PYTHON || 'python3', ['-B', path.join(FERRA, 'monta.py'), EXEMPLO, path.join(tmp, 'fotos'), f, ...op], { stdio: ['ignore', 'ignore', 'inherit'] });
+    const f = path.join(tmp, n + '.html'); execFileSync(process.env.PYTHON || 'python3', ['-B', path.join(FERRA, 'monta.py'), EXEMPLO, fotosDir, f, ...op], { stdio: ['ignore', 'ignore', 'inherit'] });
     paginas.push(f); vivosDe[f] = nomes;
   }
 }
@@ -98,6 +99,15 @@ async function testa(b, arq, [tela, width, height]) {
       const s = $('#fTipo'); if (s) { s.value = ''; s.dispatchEvent(new Event('change', { bubbles: true })); } return r; });
     ok(!f.length, `filtro de documentos errado: ${f}`);
     ok(await p.evaluate(() => { const r = D.documentos.every(d => { vaiDoc(d.slug); return visor.open && visor.innerText.includes(d.titulo.split(' ')[0]); }); visor.close(); return r; }), 'um documento não abriu');
+    // documentos com foto carregam imagem na galeria e ativam zoom no visor
+    const comFoto = await p.evaluate(() => D.documentos.filter(d => foto(d)).map(d => d.slug));
+    if (comFoto.length) {
+      await p.evaluate(() => aba('documentos')); await esp(150);
+      ok(await p.evaluate(() => { const imgs = $$('#aba-documentos .galeria img'); return imgs.length > 0 && imgs.every(i => i.complete && i.naturalWidth > 0); }), 'miniaturas de fotos não carregaram na galeria');
+      await p.evaluate(s => vaiDoc(s), comFoto[0]); await esp(150);
+      ok(await p.evaluate(() => visor.open && !!$('#imgFoto')?.naturalWidth && vfoto !== null && !!$('[data-imprimir]', visor)), 'visor de documento com foto não carregou imagem ou botão imprimir');
+      await p.evaluate(() => visor.close());
+    }
   }
 
   // letra pequena demais (o desenho da árvore cresce com o zoom e fica de fora)

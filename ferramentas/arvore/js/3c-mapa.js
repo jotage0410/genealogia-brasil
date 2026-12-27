@@ -48,7 +48,7 @@ const mapa = (() => {
     for (const [s, l] of LUG) { const r = reg(regDe(l)), o = { slug: s, nome: l.nome, l, reg: r, X: l.lon, Y: my(l.lat), aprox: aprox(l), gente: [], papeis: papeis.get(s) || 0, v: 0, alvo: 0, par: null, juntos: [] }; lugs.set(s, o); r.lugs.push(o); }
     anoMin = 9999; anoMax = 0;
     for (const p of D.pessoas) {
-      if (VIVOS.has(p.pos) || (ePista(p.pos) && !estado.pistas)) continue;
+      if (VIVOS.has(p.pos) || ePonteiro(p.pos) || acimaDePonteiro(p.pos) || (ePista(p.pos) && !estado.pistas)) continue;
       const m = new Map(), paradas = [], par = lug => { if (!m.has(lug)) m.set(lug, { pos: p.pos, lug, reg: lug.reg, nasceu: null, morreu: null, viveu: [], citada: [], ano: null }); return m.get(lug); };
       const vida = (z, c) => {
         const lug = z?.lugar && lugs.get(z.lugar), s = String(z?.texto || ''); if (!lug) return;

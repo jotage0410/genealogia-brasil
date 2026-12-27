@@ -21,7 +21,7 @@ function htmlCaminho(pos) {
 }
 
 function htmlFamilia(pos) {
-  const p = PES.get(pos), r = [], usa = q => PES.has(q) && !FORA.has(q) && (estado.pistas || !ePista(q));
+  const p = PES.get(pos), r = [], usa = q => PES.has(q) && !FORA.has(q) && !acimaDePonteiro(q) && (estado.pistas || !ePista(q));
   const pai = 2 * pos, mae = pai + 1, lin = [];
   if (usa(pai)) lin.push(['Pai', chipPessoa(pai)]); if (usa(mae)) lin.push(['Mãe', chipPessoa(mae)]);
   if (pos > 1) {
@@ -43,6 +43,15 @@ const plural = k => k.replace(/^Filho(?=,|$)/, 'Filhos').replace(/^Filha(?=,|$)/
 
 /* Atalhos no alto da ficha: as mais compridas passam de dez telas */
 const atalhosP = html => { const l = [...html.matchAll(/<section class="bl[^"]*"><h3>([^<]+)<\/h3>/g)].map(m => m[1]).filter(t => !/^Caminho/.test(t)); return l.length > 2 ? `<nav class="irP" aria-label="Partes desta ficha">${l.map(t => `<button type="button" class="lk" data-secao="${t}">${t === 'Fatos por data' ? 'Fatos' : t}</button>`).join('')}</nav>` : ''; };
+function htmlImplexo(pos) {
+  const p = PES.get(pos), outros = outrosLugares(pos);
+  if (!outros.length) return '';
+  if (p.mesmo_que && PES.has(p.mesmo_que)) {
+    return bloco('Mesma pessoa em outro ramo', `<p>Esta pessoa aparece mais de uma vez na árvore. Os pais e a ficha completa ficam aqui:</p><p class="quem">${chipPessoa(p.mesmo_que, maiuscula(grau(p.mesmo_que)))}</p>`);
+  }
+  return bloco('Mesma pessoa em outro ramo', `<p>Os ramos se cruzam aqui. Esta mesma pessoa também aparece como:</p><p class="quem">${outros.map(q => chipPessoa(q, maiuscula(grau(q)))).join('')}</p>`);
+}
+
 function htmlPessoa(pos) {
   const p = PES.get(pos), vivo = VIVOS.has(pos), n = nivel(pos), ps = passoDe(pos), tr = ramo(pos);
   const cab = `<header class="pcab t${tr}">
@@ -50,7 +59,7 @@ function htmlPessoa(pos) {
     <h2 tabindex="-1">${T(vivo && estado.esconder ? ESCONDIDO : p.nome)}</h2>
     ${vivo ? `<p class="anosP">${eMulher(pos) ? 'Viva' : 'Vivo'}</p>` : p.anos ? `<p class="anosP">${T(maiuscula(p.anos))}</p>` : ''}
     <p class="par">${esc(parentesco(pos))}.</p></header>`;
-  if (vivo) return cab + `<div class="corpo"><p class="nota">De quem está vivo a página só mostra o nome.</p>${htmlFamilia(pos)}</div>`;
+  if (vivo) return cab + `<div class="corpo"><p class="nota">De quem está vivo a página só mostra o nome.</p>${htmlImplexo(pos)}${htmlFamilia(pos)}</div>`;
   const nivelBox = `<div class="nivel">${amostra(n, tr)}<div><h3>${NIVEIS[n].rot}</h3>
       <p>${T(ps.por_que || NIVEIS[n].diz)}</p>
       ${ps.contra ? `<h4>O que pesa contra</h4><p>${T(ps.contra)}</p>` : ''}${ps.falta ? `<h4>${n === 'certo' ? 'Papel para guardar' : 'O que falta'}</h4><p>${T(ps.falta)}</p>` : ''}
@@ -64,6 +73,7 @@ function htmlPessoa(pos) {
   const docs = docsDe(pos);
   const corpo = `<div class="corpo">${nivelBox}
     ${p.alerta ? `<p class="alerta">${T(p.alerta)}</p>` : ''}
+    ${htmlImplexo(pos)}
     ${htmlCaminho(pos)}
     ${bloco('História', paras(p.historia) + histDe(pos).map(h => `<p><a href="#" class="lk" data-hist="${esc(h.slug)}">Ler a história inteira: ${T(h.titulo)}</a></p>`).join(''))}
     ${nasc || outros ? `<dl class="fam curtas">${nasc}${outros}</dl>` : ''}
@@ -71,7 +81,7 @@ function htmlPessoa(pos) {
     ${htmlFamilia(pos)}
     ${bloco('Documentos', docs.map(miniDoc).join(''), 'docs')}
     ${bloco('Dúvidas', (p.duvidas || []).length ? `<ul>${p.duvidas.map(x => `<li>${T(x)}</li>`).join('')}</ul>` : '')}
-    <p class="ficha">${p.id ? `<a href="https://www.familysearch.org/pt/tree/person/details/${encodeURIComponent(p.id)}" target="_blank" rel="noopener noreferrer">Abrir a ficha no FamilySearch</a>` : 'Sem ficha do FamilySearch anotada.'}</p></div>`;
+    <p class="ficha">${p.id ? `<a href="https://www.familysearch.org/pt/tree/person/details/${encodeURIComponent(p.id)}" target="_blank" rel="noopener noreferrer">Abrir a ficha no FamilySearch</a>` : 'Sem ficha do FamilySearch anotada.'} <button type="button" class="lk impr" data-imprimir>Imprimir esta ficha</button></p></div>`;
   return cab + atalhosP(corpo) + corpo;
 }
 
@@ -135,7 +145,7 @@ function abreDoc(slug, fila) {
   const papeis = (d.papeis || []).filter(x => x.nome || (PES.has(x.pos) && !FORA.has(x.pos)));
   const trans = d.transcricao ? `<section class="trans"><h3>O que está escrito</h3><div class="pautado">${T(d.transcricao).split(/\n+/).map(x => `<p>${x}</p>`).join('')}</div></section>` : '';
   visor.innerHTML = `<div class="vcab"><div><h2 tabindex="-1">${T(d.titulo)}</h2><p>${T([tipoNome(d.tipo), dataBonita(d.data), lugarNome(d.lugar)].filter(Boolean).join(', '))}</p></div>
-      <div class="vbt"><button type="button" data-vai="-1" ${i > 0 ? '' : 'disabled'}>Anterior</button><button type="button" data-vai="1" ${i < filaDocs.length - 1 ? '' : 'disabled'}>Próximo</button><button type="button" data-vfecha>Fechar</button></div></div>
+      <div class="vbt"><button type="button" data-vai="-1" ${i > 0 ? '' : 'disabled'}>Anterior</button><button type="button" data-vai="1" ${i < filaDocs.length - 1 ? '' : 'disabled'}>Próximo</button><button type="button" class="impr" data-imprimir>Imprimir</button><button type="button" data-vfecha>Fechar</button></div></div>
     <div class="vcorpo${src ? '' : ' semf'}${trans ? '' : ' semt'}">
       ${src ? `<div class="vfoto"><div class="palco" id="palcoFoto"><img id="imgFoto" src="${src}" alt="Foto do papel: ${T(d.titulo)}" draggable="false"></div><div class="zoomF" role="group" aria-label="Zoom da foto"><button type="button" data-z="-1" aria-label="Diminuir">&minus;</button><button type="button" data-z="1" aria-label="Aumentar">+</button><button type="button" data-z="0">Tudo</button></div></div>` : ''}
       <div class="vtexto">${trans}

@@ -1,0 +1,42 @@
+/* Botão de impressão na tela e folha limpa para papel ou PDF */
+.acoesP{margin:-12px 0 22px}
+.ficha .impr{margin-left:14px}
+
+@media print{
+  @page{margin:16mm 14mm}
+  *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  html,body{height:auto!important;overflow:visible!important;background:#fff!important}
+  .topo-acoes,.faixa,.controles,.zoom,.mapinha,.legenda,.filtros,.reguaC,.indiceH,.partesH,.irP,.vbt,.zoomF,.proxH,.fecha,.impr,.acoesP,#dica,#lequeAbre,#lequeVolta,#lequeCartao,#busca{display:none!important}
+  .topo{position:static!important;padding:0 0 12px!important;border-bottom:1.4px solid var(--azul);margin-bottom:16px}
+  .topo h1{width:auto!important;font-size:24px!important}
+  main{position:static!important;inset:auto!important}
+  main>section{position:static!important;inset:auto!important}
+  .pagina{overflow:visible!important;padding:0!important}
+  .folha{--m:96px;max-width:none!important;padding-left:calc(var(--m) + 22px)!important}
+  .folha::before{top:0!important;bottom:0!important}
+  .mg,.mgA{font-size:16px!important}
+  .mgA>*{position:static!important;margin-top:0!important;padding-top:0!important}
+  .histA,.tempoF{display:block!important}
+  .dtx,.tres{grid-template-columns:1fr 1fr!important}
+  .duvidas>li,.anoG,.desc,.citaH,.saibaH,.contaH,.epoca{break-inside:avoid}
+  .quadro{position:static!important;height:82vh!important}
+
+  /* Quando uma ficha está aberta no painel, imprime só a ficha */
+  body.com-painel .topo,body.com-painel main{display:none!important}
+  body.com-painel #painel{display:block!important;position:static!important;width:auto!important;height:auto!important;border:0!important;box-shadow:none!important}
+  body.com-painel .ptopo{display:none!important}
+  body.com-painel .rolo{height:auto!important;overflow:visible!important;padding:0 0 0 72px!important;background-position:56px 0!important}
+  body.com-painel .pcab{padding-right:0!important}
+
+  /* Quando um documento está aberto no visor, imprime só o documento */
+  body:has(#visor[open]) .topo,body:has(#visor[open]) main,body:has(#visor[open]) #painel{display:none!important}
+  #visor[open]{display:block!important;position:static!important;width:auto!important;height:auto!important;background:#fff!important;color:var(--texto)!important;overflow:visible!important}
+  #visor[open] .vcab{color:var(--azul)!important;padding:0 0 10px!important;border-bottom:1.4px solid var(--azul);margin-bottom:14px}
+  #visor[open] .vcab h2{color:var(--azul)!important;font-size:22px!important}
+  #visor[open] .vcorpo{display:block!important}
+  #visor[open] .vfoto{background:#fff!important;height:auto!important;margin-bottom:16px}
+  #visor[open] .palco{position:static!important;overflow:visible!important}
+  #visor[open] .palco img{position:static!important;transform:none!important;max-width:100%!important;height:auto!important;border:1px solid #b9c2d2}
+  #visor[open] .vtexto{display:block!important;overflow:visible!important;padding:0!important}
+  #visor[open] .trans{border:0!important;padding:0!important;margin-bottom:18px}
+}

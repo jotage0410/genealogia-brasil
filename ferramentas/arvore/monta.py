@@ -101,33 +101,43 @@ def tem_morte(texto):
 
 def parece_viva(p, docs, hoje):
     """Sem notícia de morte e nova o bastante para estar viva. Devolve o motivo, ou None."""
-    m = p.get('morte')
-    if isinstance(m, (str, int)) and not isinstance(m, bool):
-        m = {'texto': str(m)}
-    if isinstance(m, dict) and (ano_de(m.get('ano')) or tem_morte(m.get('texto')) or (ano_de(m.get('texto')) and not SEM_NOTICIA.search(str(m['texto'])))):
-        return None
-    if tem_morte(p.get('anos')):
-        return None
-    pos, anos = p['pos'], []
-    for f in lista(p.get('fatos')):
-        if isinstance(f, dict):
-            if re.match(r'(?:Morre|Morreu|Falece|Faleceu)\b(?! (?:o|a) )', str(f.get('texto') or '')):
-                return None
-            anos.append(ano_de(f.get('ano')))
+    return parece_viva_grupo([p], docs, hoje)
+
+
+def parece_viva_grupo(membros, docs, hoje):
+    """Decide vivo/morto para uma pessoa e seus ponteiros mesmo_que como um grupo único."""
+    posicoes = {m['pos'] for m in membros}
+    anos, nascs = [], []
+    for p in membros:
+        m = p.get('morte')
+        if isinstance(m, (str, int)) and not isinstance(m, bool):
+            m = {'texto': str(m)}
+        if isinstance(m, dict) and (ano_de(m.get('ano')) or tem_morte(m.get('texto')) or (ano_de(m.get('texto')) and not SEM_NOTICIA.search(str(m['texto'])))):
+            return None
+        if tem_morte(p.get('anos')):
+            return None
+        for f in lista(p.get('fatos')):
+            if isinstance(f, dict):
+                if re.match(r'(?:Morre|Morreu|Falece|Faleceu)\b(?! (?:o|a) )', str(f.get('texto') or '')):
+                    return None
+                anos.append(ano_de(f.get('ano')))
+        n = p.get('nasc') if isinstance(p.get('nasc'), dict) else {'texto': p.get('nasc')}
+        nasc = ano_de(n.get('ano')) or ano_de(n.get('texto')) or ano_de(p.get('anos'))
+        if nasc:
+            nascs.append(nasc)
     for d in docs:
         for x in lista(d.get('papeis')):
-            if isinstance(x, dict) and x.get('pos') == pos:
+            if isinstance(x, dict) and x.get('pos') in posicoes:
                 if re.search('óbito', str(d.get('tipo'))) and re.match(r'(?:[oa] )?falecid', str(x.get('papel') or ''), re.I) or re.search(r'já falecid', str(x.get('papel') or ''), re.I):
                     return None
                 anos.append(ano_de(d.get('ano')))
-    n = p.get('nasc') if isinstance(p.get('nasc'), dict) else {'texto': p.get('nasc')}
-    nasc = ano_de(n.get('ano')) or ano_de(n.get('texto')) or ano_de(p.get('anos'))
-    if nasc:
+    if nascs:
+        nasc = max(nascs)
         return f'nascimento em {nasc} e nenhuma notícia da morte' if nasc > hoje - IDADE else None
     anos = [a for a in anos if a]
     if anos:
         return f'primeira notícia em {min(anos)} e nenhuma da morte' if min(anos) > hoje - IDADE else None
-    return 'nenhuma data, e é de uma geração recente' if ger(pos) <= 3 else None
+    return 'nenhuma data, e é de uma geração recente' if min(ger(pos) for pos in posicoes) <= 3 else None
 
 
 def parente(x, geracao, hoje, tratados):
@@ -256,8 +266,99 @@ def monta(dados, fotos, sem_vivos=False, hoje=None):
             pos >>= 1
         return False
 
-    # pessoas
+    # pessoas: primeiro resolve grupos de implexo (mesmo_que) e decide vivo/morto por grupo
+    # ANTES de aplicar 'fora', para que uma canônica viva em 'fora' continue protegendo seus ponteiros.
+    brutos_p = fichas(bp, 'pessoas', 'pessoas.json', avisos)
     brutos = fichas(bd, 'documentos', 'documentos.json', avisos)
+
+    todas_validas = []
+    por_pos_todos = {}
+    for raw in brutos_p:
+        pos = raw.get('pos')
+        if not isinstance(pos, int) or isinstance(pos, bool) or pos < 1 or not raw.get('nome') or pos in por_pos_todos:
+            avisos.append(f'pessoa pulada (sem posição, sem nome ou repetida): {pos} {raw.get("nome")}')
+            continue
+        p = dict(raw)
+        p['nome'] = ' '.join(str(p['nome']).split())
+        por_pos_todos[pos] = p
+        todas_validas.append(p)
+
+    # Resolve mesmo_que em cada ficha (sem ciclos nem alvos inexistentes) considerando também quem está em 'fora'
+    raiz_grupo = {}
+    for p in todas_validas:
+        pos = p['pos']
+        mq = p.get('mesmo_que')
+        if mq is None:
+            raiz_grupo[pos] = pos
+            continue
+        if not isinstance(mq, int) or isinstance(mq, bool) or mq < 1 or mq == pos:
+            if not e_fora(pos):
+                avisos.append(f'{pos} {p["nome"]}: mesmo_que inválido ({mq}), ignorado')
+            p.pop('mesmo_que', None)
+            raiz_grupo[pos] = pos
+        elif mq not in por_pos_todos:
+            if not e_fora(pos):
+                avisos.append(f'{pos} {p["nome"]}: mesmo_que aponta para posição que não existe ({mq}), ignorado')
+            p.pop('mesmo_que', None)
+            raiz_grupo[pos] = pos
+        else:
+            vistos_mq, atual = {pos}, mq
+            while atual in por_pos_todos and por_pos_todos[atual].get('mesmo_que') is not None:
+                prox = por_pos_todos[atual].get('mesmo_que')
+                if not isinstance(prox, int) or isinstance(prox, bool) or prox < 1 or prox in vistos_mq or prox not in por_pos_todos:
+                    atual = None
+                    break
+                vistos_mq.add(prox)
+                atual = prox
+            if atual is None:
+                if not e_fora(pos):
+                    avisos.append(f'{pos} {p["nome"]}: ciclo em mesmo_que, ignorado')
+                p.pop('mesmo_que', None)
+                raiz_grupo[pos] = pos
+            else:
+                p['mesmo_que'] = atual
+                raiz_grupo[pos] = atual
+
+    # Agrupa canônica + ponteiros (incluindo quem está em 'fora') e decide vivo/morto antes de chamar anota()
+    grupos = {}
+    for p in todas_validas:
+        grupos.setdefault(raiz_grupo[p['pos']], []).append(p)
+
+    grupo_vivo = {}
+    motivo_por_grupo = {}
+    for raiz_g, membros in grupos.items():
+        if any(m.get('vivo') is True for m in membros):
+            grupo_vivo[raiz_g] = True
+            continue
+        m_grupo = parece_viva_grupo(membros, brutos, hoje)
+        if m_grupo:
+            grupo_vivo[raiz_g] = True
+            motivo_por_grupo[raiz_g] = m_grupo
+        else:
+            grupo_vivo[raiz_g] = False
+
+    # Agora aplica 'fora'; ponteiros cuja canônica saiu herdam dados e proteções do grupo
+    validas = []
+    por_pos_bruto = {}
+    for p in todas_validas:
+        pos = p['pos']
+        if e_fora(pos):
+            avisos.append(f'posição {pos} fora por escolha da família: não entrou')
+            continue
+        por_pos_bruto[pos] = p
+        validas.append(p)
+
+    # Se a canônica de um grupo saiu por 'fora', promove o primeiro membro visível (ou limpa mesmo_que)
+    nova_canon = {}
+    for p in validas:
+        raiz_g = raiz_grupo[p['pos']]
+        if p.get('mesmo_que') and p['mesmo_que'] not in por_pos_bruto:
+            if raiz_g not in nova_canon:
+                nova_canon[raiz_g] = p['pos']
+                p.pop('mesmo_que', None)
+            else:
+                p['mesmo_que'] = nova_canon[raiz_g]
+
     pessoas, vistos, vivos, nomes_vivos, nomes_mortos = [], set(), set(), {}, set()
 
     def anota(x):
@@ -271,23 +372,33 @@ def monta(dados, fotos, sem_vivos=False, hoje=None):
         for y in x.get('irmaos') or []:
             anota(y)
 
-    for p in fichas(bp, 'pessoas', 'pessoas.json', avisos):
-        pos = p.get('pos')
-        if not isinstance(pos, int) or isinstance(pos, bool) or pos < 1 or not p.get('nome') or pos in vistos:
-            avisos.append(f'pessoa pulada (sem posição, sem nome ou repetida): {pos} {p.get("nome")}')
-            continue
-        if e_fora(pos):
-            avisos.append(f'posição {pos} fora por escolha da família: não entrou')
-            continue
+    motivo_avisado = set()
+    for p in validas:
+        pos = p['pos']
         vistos.add(pos)
-        p['nome'] = ' '.join(str(p['nome']).split())
-        motivo = None if p.get('vivo') is True else parece_viva(p, brutos, hoje)
-        if motivo:
+        raiz_g = raiz_grupo[pos]
+        canon = por_pos_todos[raiz_g]
+        if pos != raiz_g and not grupo_vivo[raiz_g]:
+            for k in ('sexo', 'anos', 'nasc', 'morte', 'titulo', 'id'):
+                if not p.get(k) and canon.get(k):
+                    p[k] = canon[k]
+            if not p.get('outros_nomes') and canon.get('outros_nomes'):
+                p['outros_nomes'] = list(canon['outros_nomes'])
+        motivo = motivo_por_grupo.get(raiz_g)
+        if motivo and raiz_g not in motivo_avisado:
+            motivo_avisado.add(raiz_g)
             avisos.append(f'{pos} {p["nome"]}: {motivo}. Foi tratada como viva. Se já morreu, preencha "morte" (sem data, escreva "Já morreu")')
-        if p.get('vivo') is True or motivo:  # de quem está vivo só entram o nome e o sexo
+        if grupo_vivo[raiz_g]:  # de quem está vivo só entram o nome e o sexo
             vivos.add(pos)
-            nomes_vivos.update({n: p.get('sexo') for n in [p['nome'], *map(str, lista(p.get('outros_nomes')))]})
-            pessoas.append({'pos': pos, 'nome': p['nome'], 'sexo': p.get('sexo'), 'vivo': True, 'nivel': 'certo'})
+            nomes_grupo = []
+            for m in grupos[raiz_g]:
+                nomes_grupo.append(m['nome'])
+                nomes_grupo.extend(map(str, lista(m.get('outros_nomes'))))
+            nomes_vivos.update({n: p.get('sexo') or canon.get('sexo') for n in nomes_grupo})
+            ficha_viva = {'pos': pos, 'nome': p['nome'], 'sexo': p.get('sexo') or canon.get('sexo'), 'vivo': True, 'nivel': 'certo'}
+            if p.get('mesmo_que'):
+                ficha_viva['mesmo_que'] = p['mesmo_que']
+            pessoas.append(ficha_viva)
             continue
         p['vivo'] = False
         if p.get('nivel') not in NIVEIS:
@@ -331,6 +442,16 @@ def monta(dados, fotos, sem_vivos=False, hoje=None):
     for pos in sorted(vistos):
         if pos > 1 and pos >> 1 not in vistos:
             avisos.append(f'{pos}: o filho dela ou dele ({pos >> 1}) não está na lista')
+
+    # avisa se há antepassados pendurados acima de um ponteiro mesmo_que (eles ficam fora do desenho)
+    ponteiros = {p['pos']: p['mesmo_que'] for p in pessoas if p.get('mesmo_que')}
+    for pos in sorted(vistos):
+        anc = pos >> 1
+        while anc >= 1:
+            if anc in ponteiros:
+                avisos.append(f'{pos}: está acima de um ponteiro mesmo_que (posição {anc}); mova os pais para a posição canônica {ponteiros[anc]}')
+                break
+            anc >>= 1
 
     # documentos
     docs, slugs = [], set()
@@ -480,14 +601,23 @@ def monta(dados, fotos, sem_vivos=False, hoje=None):
 
     pagina = junta(embute(arqs))
     if arqs and len(pagina.encode()) > TETO * .97:
-        if not shutil.which('sips'):
-            avisos.append('o arquivo ficou grande. O programa que encolhe as fotos (sips) só existe no macOS: elas ficaram no tamanho original. Se quiser um arquivo menor, encolha as fotos antes')
+        prog = redimensionador()
+        if not prog:
+            avisos.append('o arquivo ficou grande. Nenhum programa para encolher fotos foi encontrado (sips no macOS, ImageMagick ou ffmpeg): elas ficaram no tamanho original. Se quiser um arquivo menor, encolha as fotos antes')
         else:
+            tamanho_antes = len(pagina.encode())
+            reduziu = False
             for lado, q in ((2000, 72), (1700, 66), (1400, 60), (1200, 55)):
-                avisos.append(f'passou do tamanho: fotos encolhidas para {lado} pontos')
-                pagina = junta(embute(arqs, lado, q))
+                tentativa = junta(embute(arqs, lado, q, prog))
+                if len(tentativa.encode()) < tamanho_antes:
+                    pagina = tentativa
+                    tamanho_antes = len(pagina.encode())
+                    reduziu = True
+                    avisos.append(f'passou do tamanho: fotos encolhidas para {lado} pontos ({prog})')
                 if len(pagina.encode()) <= TETO * .97:
                     break
+            if not reduziu:
+                avisos.append(f'o arquivo ficou grande e {prog} não conseguiu diminuir as fotos; encolha antes se quiser um arquivo menor')
 
     if esc:  # última conferência, no arquivo já pronto. Se sobrou algum nome, nada é gravado.
         sobrou = esc.restos(json.dumps(pacote, ensure_ascii=False), True) + esc.restos(junta({}), False)
@@ -573,15 +703,33 @@ def mime(b):
     return 'image/png' if b[:4] == b'\x89PNG' else 'image/webp' if b[8:12] == b'WEBP' else 'image/jpeg' if b[:2] == b'\xff\xd8' else None
 
 
-def embute(arqs, lado=None, q=None):
-    """As fotos viram texto dentro da página. Com lado e q, encolhe antes (só no macOS)."""
+def redimensionador():
+    """Primeiro programa disponível para reduzir fotos: sips (Mac), magick/convert (ImageMagick) ou ffmpeg."""
+    # No Windows, "convert" no PATH costuma ser o utilitário de disco System32\convert.exe.
+    candidatos = ('sips', 'magick', 'ffmpeg') if sys.platform == 'win32' else ('sips', 'magick', 'convert', 'ffmpeg')
+    for nome in candidatos:
+        if shutil.which(nome):
+            return nome
+    return None
+
+
+def embute(arqs, lado=None, q=None, programa=None):
+    """As fotos viram texto dentro da página. Com lado e q, encolhe antes."""
     out = {}
+    prog = programa or (redimensionador() if lado else None)
     with tempfile.TemporaryDirectory() as t:
         for i, (nome, f) in enumerate(sorted(arqs.items())):
             b = f.read_bytes()
-            if lado:
+            if lado and prog:
                 s = pathlib.Path(t) / f'{i}.jpg'
-                r = subprocess.run(['sips', '-Z', str(lado), '-s', 'format', 'jpeg', '-s', 'formatOptions', str(q), str(f), '--out', str(s)], capture_output=True)
+                if prog == 'sips':
+                    cmd = ['sips', '-Z', str(lado), '-s', 'format', 'jpeg', '-s', 'formatOptions', str(q), str(f), '--out', str(s)]
+                elif prog in ('magick', 'convert'):
+                    cmd = [prog, str(f), '-resize', f'{lado}x{lado}>', '-quality', str(q), str(s)]
+                else:
+                    qv = str(max(2, round((100 - q) / 3)))
+                    cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-i', str(f), '-vf', f"scale='min({lado},iw)':'min({lado},ih)':force_original_aspect_ratio=decrease", '-q:v', qv, str(s)]
+                r = subprocess.run(cmd, capture_output=True)
                 if r.returncode == 0 and s.is_file() and s.stat().st_size < len(b):
                     b = s.read_bytes()
             out[nome] = f'data:{mime(b)};base64,' + base64.b64encode(b).decode()

@@ -24,7 +24,7 @@ function pagHistorias() {
       <div class="textoH">${h.blocos.map(b => BLOCO[b.t]?.(b) || '').join('')}</div>
       <footer class="fimH"><div class="tres">${col('O que está firme', h.firme)}${col('O que é versão ou lembrança', h.lado)}${col('O que falta achar', h.falta)}</div>
         <h4>De onde veio</h4>${h.fontes.map(x => `<p>${T(x)}</p>`).join('')}
-        <p class="proxH">${prox !== h ? `<button type="button" class="bt" data-hist="${esc(prox.slug)}">Próxima: ${T(prox.titulo)}</button>` : ''}<button type="button" class="bt" data-indice>Todas as histórias</button></p></footer></article></div>`;
+        <p class="proxH">${prox !== h ? `<button type="button" class="bt" data-hist="${esc(prox.slug)}">Próxima: ${T(prox.titulo)}</button>` : ''}<button type="button" class="bt" data-indice>Todas as histórias</button><button type="button" class="bt impr" data-imprimir>Imprimir esta história</button></p></footer></article></div>`;
   segue($('#aba-historias'), '.capH', e => { const n = $$('#hist .capH').indexOf(e); marcaUm($$('.partesH [data-parte]'), b => +b.dataset.parte === n); });
 }
 PAGINAS.historias = pagHistorias;

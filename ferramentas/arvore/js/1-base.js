@@ -27,12 +27,14 @@ const estado = {
 
 const maiuscula = s => s.charAt(0).toUpperCase() + s.slice(1);
 const ger = pos => 32 - Math.clz32(pos);
-const MAXG = Math.max(...[...PES.keys()].map(ger));
+const ePonteiro = pos => { const p = PES.get(pos); return !!(p && p.mesmo_que && PES.has(p.mesmo_que)); };
+const acimaDePonteiro = pos => { for (let q = pos >> 1; q >= 1; q >>= 1) if (ePonteiro(q)) return true; return false; };
+const MAXG = Math.max(1, ...[...PES.keys()].filter(q => !FORA.has(q) && !acimaDePonteiro(q)).map(ger));
 const ramo = pos => ger(pos) < 3 ? 0 : pos >> (ger(pos) - 3);
 const eMulher = pos => { const p = PES.get(pos); return p && p.sexo ? p.sexo === 'F' : pos % 2 === 1; };
 /* Um ramo por avô ou avó. O nome vem do familia.json ou dos sobrenomes. */
 const RAMOS = Object.fromEntries([[4, 'avô, pai do pai'], [5, 'avó, mãe do pai'], [6, 'avô, pai da mãe'], [7, 'avó, mãe da mãe']].map(([r, de]) => [r, { nome: FAM.ramos[r]?.nome || maiuscula(de), de }]));
-const RAMOS_SIM = [4, 5, 6, 7].filter(r => D.pessoas.some(p => ramo(p.pos) === r)); // só os que têm gente
+const RAMOS_SIM = [4, 5, 6, 7].filter(r => D.pessoas.some(p => !acimaDePonteiro(p.pos) && ramo(p.pos) === r)); // só os que têm gente
 const NIVEIS = {
   provado: { rot: 'Provado', diz: 'Um registro de época, que nós lemos, diz o parentesco ou não deixa outra saída.' },
   certo: { rot: 'Certeza da família', diz: 'É pai, mãe ou avô de alguém vivo, ou está numa certidão de casa. A família conhece, mesmo sem a foto do papel aqui.' },
@@ -115,7 +117,7 @@ function eloFraco(pos) {
   return { pos: c.find(q => FORCA[nivel(q)] === m), todos: c };
 }
 const passoDe = pos => { const p = PES.get(pos); return (p && p.passo) || {}; };
-const pendurados = pos => [...PES.keys()].filter(q => !ePista(q) && q > pos && (q >> (ger(q) - ger(pos))) === pos).length;
+const pendurados = pos => [...PES.keys()].filter(q => !ePista(q) && !acimaDePonteiro(q) && q > pos && (q >> (ger(q) - ger(pos))) === pos).length;
 
 /* Documentos de uma pessoa: os que a citam e os que os fatos dela citam */
 function docsDe(pos) {
@@ -146,6 +148,13 @@ function diaMes(s) {
   return '';
 }
 
+/* Implexo: outras posições da árvore que são a mesma pessoa */
+const canonDe = pos => { const p = PES.get(pos); return p && p.mesmo_que && PES.has(p.mesmo_que) ? p.mesmo_que : pos; };
+function outrosLugares(pos) {
+  const c = canonDe(pos);
+  return [...PES.keys()].filter(q => q !== pos && !FORA.has(q) && !acimaDePonteiro(q) && canonDe(q) === c).sort((a, b) => a - b);
+}
+
 /* Quem aparece: pessoa, pista, casa vazia ou "?" */
 function casas(maxG, pistas) {
   const m = new Map();
@@ -156,6 +165,7 @@ function casas(maxG, pistas) {
     const p = PES.get(pos), ok = p && (pistas || !ePista(pos));
     if (!ok) { m.set(pos, { pos, tipo: 'falta', nivel: 'falta' }); return; }
     m.set(pos, { pos, tipo: 'pessoa', nivel: pos === 1 ? 'raiz' : nivel(pos) });
+    if (p.mesmo_que && PES.has(p.mesmo_que)) return; // a ascendência já está na posição canônica
     if (nivel(pos) === 'pista' && !PES.has(2 * pos) && !PES.has(2 * pos + 1)) return; // não se procura além de uma pista
     anda(2 * pos); anda(2 * pos + 1);
   };

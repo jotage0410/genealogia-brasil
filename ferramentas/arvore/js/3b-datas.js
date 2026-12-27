@@ -157,7 +157,7 @@ const datas = (() => {
   /* ---------- 4. As linhas, em ordem ----------
      Cada casal fica junto, e logo abaixo vêm os pais dele e depois os pais dela: quem desce a página volta no tempo. */
   const op = { ramo: 0, irmaos: false };
-  const usa = q => PES.has(q) && !FORA.has(q) && (estado.pistas || !ePista(q));
+  const usa = q => PES.has(q) && !FORA.has(q) && !acimaDePonteiro(q) && (estado.pistas || !ePista(q));
   function casais(r) {
     if (!r) return [[1], [2, 3].filter(usa)].filter(c => c.length);
     const l = [[r].filter(usa)], anda = a => { const c = [2 * a, 2 * a + 1].filter(usa); if (c.length) { l.push(c); c.forEach(anda); } };

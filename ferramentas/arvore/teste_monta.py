@@ -11,6 +11,7 @@ sys.dont_write_bytecode = True
 import monta  # noqa: E402
 
 EXEMPLO = AQUI.parent.parent / 'exemplo' / 'arvore' / 'dados'
+EXEMPLO_FOTOS = AQUI.parent.parent / 'exemplo' / 'arvore' / 'fotos'
 HOJE = 2026
 PNG = b'\x89PNG\r\n\x1a\n' + b'\0' * 40
 
@@ -41,6 +42,10 @@ class Exemplo(Base):
     def setUp(self):
         super().setUp()
         shutil.copytree(EXEMPLO, self.dados)
+        if EXEMPLO_FOTOS.is_dir():
+            for arq in EXEMPLO_FOTOS.iterdir():
+                if arq.is_file():
+                    shutil.copy2(arq, self.fotos / arq.name)
         self.cru = json.loads((EXEMPLO / 'pessoas.json').read_text('utf-8'))['pessoas']
         self.vivos = [p['nome'] for p in self.cru if p.get('vivo')]
         self.vivos += [f['nome'] for p in self.cru for x in p.get('irmaos', []) for f in x.get('filhos', []) if f.get('vivo')]
@@ -249,6 +254,144 @@ class DadosRuins(Base):
         _, d, avisos, _ = self.monta()
         self.assertEqual(len(d['fotos']), 1)
         self.assertTrue(any('sips' in a for a in avisos))
+
+    def test_implexo_herda_dados_e_recusa_ciclo(self):
+        self.grava(pessoas={'pessoas': [
+            {'pos': 1, 'nome': 'Clara Sabiá', 'vivo': True},
+            {'pos': 2, 'nome': 'Pai Sabiá', 'anos': '1900 a 1970', 'nivel': 'certo'},
+            {'pos': 3, 'nome': 'Mãe Sabiá', 'anos': '1902 a 1980', 'nivel': 'certo'},
+            {'pos': 4, 'nome': 'Bento Jatobá', 'sexo': 'M', 'anos': '1870 a 1940', 'nivel': 'provado', 'outros_nomes': ['Bento Jatubá']},
+            {'pos': 6, 'nome': 'Bento Jatobá', 'nivel': 'provavel', 'mesmo_que': 4, 'passo': {'por_que': 'Casamento da filha.'}},
+            {'pos': 7, 'nome': 'Ciclo Ruim', 'anos': '1870 a 1940', 'nivel': 'familia', 'mesmo_que': 99},
+        ]})
+        _, d, avisos, _ = self.monta()
+        por_pos = {p['pos']: p for p in d['pessoas']}
+        self.assertEqual(por_pos[6]['mesmo_que'], 4)
+        self.assertEqual(por_pos[6]['anos'], '1870 a 1940')
+        self.assertEqual(por_pos[6]['outros_nomes'], ['Bento Jatubá'])
+        self.assertNotIn('mesmo_que', por_pos[7])
+        self.assertTrue(any('mesmo_que aponta para posição que não existe' in a for a in avisos))
+
+    def test_implexo_de_pessoa_viva_protege_as_duas_posicoes(self):
+        self.grava(pessoas={'pessoas': [
+            {'pos': 1, 'nome': 'Clara Sabiá', 'vivo': True},
+            {'pos': 2, 'nome': 'Renato Jequitibá', 'sexo': 'M', 'vivo': True},
+            {'pos': 3, 'nome': 'Renato Jequitibá', 'mesmo_que': 2},
+        ]})
+        _, d, _, _ = self.monta(sem_vivos=True)
+        self.assertEqual({p['nome'] for p in d['pessoas']}, {'Pessoa viva'})
+
+    def test_implexo_vivo_por_geracao_nao_vaza_primeiro_nome(self):
+        # A1: canônica na geração 3 sem datas (tratada como viva) e ponteiro na geração 4
+        self.grava(pessoas={'pessoas': [
+            {'pos': 1, 'nome': 'Clara Sabiá', 'vivo': True},
+            {'pos': 2, 'nome': 'Pai Sabiá', 'anos': '1900 a 1970', 'nivel': 'certo'},
+            {'pos': 3, 'nome': 'Mãe Sabiá', 'anos': '1902 a 1980', 'nivel': 'certo'},
+            {'pos': 4, 'nome': 'Bento Jatobá', 'anos': '1870 a 1940', 'nivel': 'provado',
+             'historia': ['Jurema contou isto em casa.']},
+            {'pos': 5, 'nome': 'Jurema Curió', 'sexo': 'F', 'nivel': 'certo'},
+            {'pos': 6, 'nome': 'Simão Ipê', 'anos': '1875 a 1945', 'nivel': 'certo'},
+            {'pos': 12, 'nome': 'Jurema Curió', 'mesmo_que': 5, 'nivel': 'provavel'},
+        ]})
+        pagina, d, _, _ = self.monta(sem_vivos=True)
+        self.assertNotIn('Jurema', pagina)
+        por_pos = {p['pos']: p for p in d['pessoas']}
+        self.assertTrue(por_pos[5]['vivo'])
+        self.assertTrue(por_pos[12]['vivo'])
+        self.assertEqual(por_pos[4]['historia'][0], 'Pessoa viva contou isto em casa.')
+
+    def test_implexo_inverso_ponteiro_vivo_esconde_canonica_em_geracao_alta(self):
+        # A1 inverso: ponteiro vivo (ou em geração <= 3 sem datas) apontando para canônica em geração >= 4 sem datas
+        for vivo_flag in (True, False):
+            ponteiro = {'pos': 5, 'nome': 'Jurema Curió', 'mesmo_que': 12, 'nivel': 'certo'}
+            if vivo_flag:
+                ponteiro['vivo'] = True
+            self.grava(pessoas={'pessoas': [
+                {'pos': 1, 'nome': 'Clara Sabiá', 'vivo': True},
+                {'pos': 2, 'nome': 'Pai Sabiá', 'anos': '1900 a 1970', 'nivel': 'certo'},
+                {'pos': 3, 'nome': 'Mãe Sabiá', 'anos': '1902 a 1980', 'nivel': 'certo'},
+                {'pos': 6, 'nome': 'Simão Ipê', 'anos': '1875 a 1945', 'nivel': 'certo'},
+                {'pos': 12, 'nome': 'Jurema Curió', 'sexo': 'F', 'nivel': 'provavel', 'historia': ['Morou perto do rio.']},
+                ponteiro,
+            ]})
+            pagina, d, _, _ = self.monta(sem_vivos=True)
+            self.assertNotIn('Jurema', pagina)
+            self.assertNotIn('Morou perto do rio', pagina)
+            por_pos = {p['pos']: p for p in d['pessoas']}
+            self.assertTrue(por_pos[5]['vivo'])
+            self.assertTrue(por_pos[12]['vivo'])
+
+    def test_implexo_canonica_com_morte_so_em_fatos_mantem_ponteiro_falecido(self):
+        self.grava(pessoas={'pessoas': [
+            {'pos': 1, 'nome': 'Clara Sabiá', 'vivo': True},
+            {'pos': 2, 'nome': 'Pai Sabiá', 'anos': '1900 a 1970', 'nivel': 'certo'},
+            {'pos': 3, 'nome': 'Mãe Sabiá', 'anos': '1902 a 1980', 'nivel': 'certo'},
+            {'pos': 4, 'nome': 'Bento Jatobá', 'sexo': 'M', 'anos': 'nasceu em 1940', 'nivel': 'provado',
+             'fatos': [{'ano': 2005, 'texto': 'Morre em Vila do Ipê.'}]},
+            {'pos': 6, 'nome': 'Bento Jatobá', 'mesmo_que': 4, 'nivel': 'provavel'},
+        ]})
+        _, d, _, _ = self.monta()
+        por_pos = {p['pos']: p for p in d['pessoas']}
+        self.assertFalse(por_pos[4]['vivo'])
+        self.assertFalse(por_pos[6]['vivo'])
+
+    def test_canonica_viva_em_fora_ainda_protege_ponteiro(self):
+        self.grava(
+            familia={'fora': [5]},
+            pessoas={'pessoas': [
+                {'pos': 1, 'nome': 'Clara Sabiá', 'vivo': True},
+                {'pos': 2, 'nome': 'Pai Sabiá', 'anos': '1900 a 1970', 'nivel': 'certo'},
+                {'pos': 3, 'nome': 'Mãe Sabiá', 'anos': '1902 a 1980', 'nivel': 'certo'},
+                {'pos': 5, 'nome': 'Jurema Curió', 'sexo': 'F', 'vivo': True},
+                {'pos': 6, 'nome': 'Simão Ipê', 'anos': '1875 a 1945', 'nivel': 'certo'},
+                {'pos': 12, 'nome': 'Jurema Curió', 'mesmo_que': 5, 'nivel': 'provavel'},
+            ]},
+        )
+        pagina, d, _, _ = self.monta(sem_vivos=True)
+        self.assertNotIn('Jurema', pagina)
+        por_pos = {p['pos']: p for p in d['pessoas']}
+        self.assertNotIn(5, por_pos)
+        self.assertTrue(por_pos[12]['vivo'])
+
+    def test_avisa_antepassado_acima_de_ponteiro(self):
+        self.grava(pessoas={'pessoas': [
+            {'pos': 1, 'nome': 'Clara Sabiá', 'vivo': True},
+            {'pos': 2, 'nome': 'Pai Sabiá', 'anos': '1900 a 1970', 'nivel': 'certo'},
+            {'pos': 3, 'nome': 'Mãe Sabiá', 'anos': '1902 a 1980', 'nivel': 'certo'},
+            {'pos': 4, 'nome': 'Bento Jatobá', 'anos': '1870 a 1940', 'nivel': 'provado'},
+            {'pos': 6, 'nome': 'Bento Jatobá', 'mesmo_que': 4, 'nivel': 'provavel'},
+            {'pos': 12, 'nome': 'Pai Esquecido', 'anos': '1840 a 1910', 'nivel': 'familia'},
+        ]})
+        _, _, avisos, _ = self.monta()
+        self.assertTrue(any('12: está acima de um ponteiro mesmo_que (posição 6)' in a for a in avisos))
+
+    def test_redimensionador_escolhe_fallback_e_ignora_convert_no_windows(self):
+        guarda = monta.shutil.which, monta.sys.platform
+        self.addCleanup(lambda: (setattr(monta.shutil, 'which', guarda[0]), setattr(monta.sys, 'platform', guarda[1])))
+        monta.sys.platform = 'linux'
+        monta.shutil.which = lambda nome: '/usr/bin/magick' if nome == 'magick' else None
+        self.assertEqual(monta.redimensionador(), 'magick')
+        monta.shutil.which = lambda nome: '/usr/bin/ffmpeg' if nome == 'ffmpeg' else None
+        self.assertEqual(monta.redimensionador(), 'ffmpeg')
+        monta.shutil.which = lambda _: None
+        self.assertIsNone(monta.redimensionador())
+        # No Windows, System32\convert.exe é outro programa: pula convert e cai em ffmpeg
+        monta.sys.platform = 'win32'
+        monta.shutil.which = lambda nome: f'C:\\{nome}.exe' if nome in ('convert', 'ffmpeg') else None
+        self.assertEqual(monta.redimensionador(), 'ffmpeg')
+
+    def test_nao_avisa_fotos_encolhidas_quando_tamanho_nao_diminuiu(self):
+        (self.fotos / 'a.png').write_bytes(PNG)
+        self.grava(pessoas={'pessoas': [{'pos': 1, 'nome': 'Clara Sabiá', 'vivo': True}]},
+                   documentos={'documentos': [{'slug': 'a', 'titulo': 'A', 'foto': 'a.png'}]})
+        guarda = monta.TETO, monta.redimensionador, monta.embute
+        self.addCleanup(lambda: (setattr(monta, 'TETO', guarda[0]), setattr(monta, 'redimensionador', guarda[1]), setattr(monta, 'embute', guarda[2])))
+        monta.TETO = 1000
+        monta.redimensionador = lambda: 'ffmpeg'
+        monta.embute = lambda arqs, lado=None, q=None, prog=None: {'a.png': 'data:image/png;base64,' + 'A' * 400}
+        _, _, avisos, _ = self.monta()
+        self.assertFalse(any('fotos encolhidas' in a for a in avisos))
+        self.assertTrue(any('não conseguiu diminuir' in a for a in avisos))
 
 
 if __name__ == '__main__':
