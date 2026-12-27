@@ -190,6 +190,7 @@ Onde achar mais: [SciELO Livros](https://books.scielo.org), repositórios da [UN
 |---|---|---|
 | Relatórios e fallas dos presidentes da província da Bahia, na [Memória Estatística](https://archive.org/details/memoriaestatisticadobrasil) | 1823 a 1883. Os mapas de professores têm nome, escola, data e número de alunos | pesquisado |
 | [Recenseamento de 1920, proprietários rurais da Bahia](https://archive.org/details/recenseamento1920ba2) | Dono e nome do sítio, por município | pesquisado |
+| Recenseamento de 1920, proprietários rurais de Minas Gerais, no IBGE: volumes [1](https://biblioteca.ibge.gov.br/visualizacao/livros/liv16312_v1.pdf), [2](https://biblioteca.ibge.gov.br/visualizacao/livros/liv16312_v2.pdf), [3](https://biblioteca.ibge.gov.br/visualizacao/livros/liv16312_v3.pdf) e [4](https://biblioteca.ibge.gov.br/visualizacao/livros/liv16312_v4.pdf) | Dono e nome do sítio ou do bairro, por município. PDF com texto pesquisável | pesquisado |
 | [Relatório do Ministério da Guerra de 1838](https://archive.org/details/minguerra1837a) | Lista dos oficiais reformados, com o soldo | pesquisado |
 | Annaes da Câmara dos Deputados, 1861 | Eleição contestada, com nomes do interior | pesquisado |
 | [Annaes da Assembléa Provincial da Bahia](https://memoria.bn.gov.br/DocReader/docreader.aspx?bib=238961), 1883 | Professores, pensões, obras | pesquisado |
