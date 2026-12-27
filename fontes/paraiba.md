@@ -1,20 +1,23 @@
 # Paraíba
 
-Quem testou e quando: @ednancosta, dezembro de 2026.
+Quem testou e quando: [ednancosta](https://github.com/ednancosta), dezembro de 2026. As coleções da Biblioteca Britânica e os links do FamilySearch entraram depois, em 27/12/2026.
 
 ## Pela internet
 
 | Fonte | O que tem e que anos cobre | Como usar | Controle |
 |---|---|---|---|
-| [FamilySearch — Registro Civil e Igreja da Paraíba](https://www.familysearch.org/pt/) | Batismos, casamentos e óbitos do litoral e do sertão paraibano (séculos XIX e XX), com buracos em cidades do interior. | Conta grátis. Buscar por índice, filme específico e texto completo; sempre abrir a imagem original, pois o índice erra localidade e grafia. | testado: registros civis e paroquiais do sertão voltaram com imagem original |
-| [Internet Archive — *Apontamentos para a História Territorial da Parahyba* (vol. 1)](https://archive.org/details/tavares-joao-de-lyra-1909-apontamentos-para-a-historia-territorial-da-parahyba-vol-1) | João de Lyra Tavares, 1909. Sesmarias e concessões de terras coloniais e imperiais na Paraíba. | Baixar o texto (`_djvu.txt`) ou PDF sem código de verificação e varrer com `ferramentas/nomes.py texto`. | testado: busca por nome e município devolveu sesmarias datadas |
+| FamilySearch, [igreja, 1731 a 2016](https://www.familysearch.org/search/collection/2177286) e [registro civil, 1879 a 2021](https://www.familysearch.org/search/collection/2015754) | Batismos, casamentos e óbitos do litoral e do sertão paraibano (séculos XIX e XX), com buracos em cidades do interior. | Conta grátis. Buscar por índice, filme específico e texto completo; sempre abrir a imagem original, pois o índice erra localidade e grafia. | testado: registros civis e paroquiais do sertão voltaram com imagem original |
+| [Internet Archive — *Apontamentos para a História Territorial da Parahyba* (vol. 1)](https://archive.org/details/tavares-joao-de-lyra-1909-apontamentos-para-a-historia-territorial-da-parahyba-vol-1) | João de Lyra Tavares, 1909 no site e 1910 na folha de rosto. Sesmarias e concessões de terras coloniais e imperiais na Paraíba. | Baixar o texto (`_djvu.txt`) ou PDF sem código de verificação e varrer com `ferramentas/nomes.py texto`. | testado: busca por nome e município devolveu sesmarias datadas |
 | [Internet Archive — *Apontamentos para a História Territorial da Parahyba* (vol. 2)](https://archive.org/details/tavares-joao-de-lyra-1909-apontamentos-para-a-historia-territorial-da-parahyba-vol-2) | João de Lyra Tavares, 1909. Levantamento municipal de sítios, açudes, bolandeiras e proprietários no início do século XX. | Baixar o texto (`_djvu.txt`) ou PDF e cruzar proprietários e vizinhos imediatos com a lista da família. | testado: lista proprietários e propriedades por município |
 | [Memória Estatística do Brasil (Relatórios dos Presidentes da Província)](https://archive.org/details/memoriaestatisticadobrasil) | Relatórios provinciais da Paraíba no século XIX (obras públicas, comarcas, nomeações, censos e ocorrências policiais). | Filtrar pelo título da província da Paraíba no Internet Archive e baixar o texto/PDF para busca local. | testado: relatórios de 1844, 1853, 1869 e 1882 |
+| Biblioteca Britânica, projeto EAP627: [igreja de São João do Cariri](https://eap.bl.uk/collection/EAP627-1) | 54 volumes fotografados: batismo (1752 a 1928), casamento e óbito (1752 a 1931), crisma (1778 a 1816) e parentesco (1891 a 1917). Gente livre, liberta e escravizada | Grátis, sem conta; pode pedir verificação humana, e quem faz é você. Abra o livro pelo ano e folheie. A página é em inglês, os livros em português. Não há busca pelo nome de quem está no livro | abri um livro: a foto apareceu. Não procurei nome |
+| Biblioteca Britânica, projeto EAP627: [sesmarias](https://eap.bl.uk/collection/EAP627-3-1), do arquivo de João Pessoa | 11 volumes, de 1704 a 1824, com buracos | A ficha de cada volume cita alguns dos que pediram terra: leia antes de folhear. Compare com o Lyra Tavares, acima | abri um volume: 320 fotos. Não procurei nome |
+| Biblioteca Britânica, projeto EAP627: [Instituto Histórico da Paraíba](https://eap.bl.uk/collection/EAP627-2) | Livros de notas (1799 a 1862), cartas de liberdade (1660 a 1665), libertações (1881 a 1884), papéis de tribunal (1816 a 1876) | Igual às outras | só li o catálogo |
 | [Hemeroteca Digital da Biblioteca Nacional (PB)](https://memoria.bn.gov.br/hdb/uf.aspx) | Jornais antigos da Paraíba (*A União*, *O Publicador*, *O Despertador*, *A Imprensa*). | Grátis, pode exibir código de verificação. | não testei a fundo nesta rodada |
 | [Cartórios do Brasil / Registro Civil](https://transparencia.registrocivil.org.br/cartorios) | Localiza a serventia responsável por cada município da Paraíba para pedido de 2ª via. | Grátis para consultar; certidão é paga. | conferido |
 
 ## Presencial
-- **Arquivo Histórico Waldemar Bispo Duarte (FUNESC, João Pessoa):** acervo provincial, sesmarias, ofícios de câmaras municipais e jornais antigos. A ficha institucional está no [CONARQ](https://www.gov.br/conarq/pt-br/servicos-1/consulta-as-entidades-custodiadoras-de-acervos-arquivisticos-cadastradas/entidades-custodiadoras-no-estado-da-paraiba). Não fui presencialmente.
+- **Arquivo Histórico Waldemar Bispo Duarte (FUNESC, João Pessoa):** acervo provincial, sesmarias, ofícios de câmaras municipais e jornais antigos. A ficha institucional está no [CONARQ](https://www.gov.br/conarq/pt-br/servicos-1/consulta-as-entidades-custodiadoras-de-acervos-arquivisticos-cadastradas/entidades-custodiadoras-no-estado-da-paraiba). As sesmarias dele estão fotografadas na internet (veja acima). Não fui presencialmente.
 - **Fóruns e arquivos do TJPB (comarcas do sertão e brejo):** inventários, testamentos e processos cíveis/criminais antigos. Não testei online.
 - **Cartórios de Registro Civil do interior:** necessários para nascimentos e casamentos pós-1931 e óbitos recentes ainda não digitalizados no FamilySearch.
 
@@ -32,7 +35,7 @@ Quem testou e quando: @ednancosta, dezembro de 2026.
 - **Sobrenomes devocionais e variações:** alternância frequente entre sobrenomes religiosos (como *de Jesus*, *da Conceição*, *da Assunção*) para a mesma mulher em assentos diferentes; trocas *Luiza/Luisa*, *Manoel/Manuel*, *Sousa/Souza*, *d'Andrade/de Andrade*.
 
 ## Não serviu
-- Navegação por URL direta no FamilySearch com filtros de pais ou cônjuge frequentemente ignora os parâmetros; use busca por filme específico, API/sessão autenticada ou leitura da imagem.
+- Navegação por URL direta no FamilySearch com filtros de pais ou cônjuge frequentemente ignora os parâmetros; use a busca dentro de um filme ou abra a imagem.
 - OCR/LLM local em manuscritos cursivos antigos do século XIX/XX tende a inventar nomes e datas. Use leitura visual cuidadosa do original e reserve OCR local apenas para livros impressos e relatórios digitais.
 
 ## Falta escrever

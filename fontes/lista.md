@@ -32,6 +32,7 @@ Endereços vistos em 26/12/2026. Alguns sites recusam programa e abrem normal pa
 | [Biblioteca Digital da Câmara](https://bd.camara.leg.br) | Annaes da Câmara dos Deputados | pesquisado |
 | [Brasiliana, USP](https://digital.bbm.usp.br) | Livros raros, almanaques | pesquisado |
 | [Escrituras da Bahia, EAP703](https://eap.bl.uk/project/EAP703), Biblioteca Britânica | 1.329 livros de notas, 1664 a 1911 | pesquisado |
+| Paraíba, [EAP627](https://eap.bl.uk/project/EAP627), Biblioteca Britânica | Igreja de São João do Cariri (1752 a 1931), sesmarias (1704 a 1824) e livros de notas. Detalhes no [guia da Paraíba](paraiba.md) | a abrir: só vimos as primeiras fotos |
 | [Diário Oficial da Bahia](https://www.ba.gov.br/egba/diario-oficial-do-estado) | Na internet desde 30/06/2007. Coleção em papel desde 1915 | a abrir. O antigo está no acervo do tribunal, na linha de cima |
 | [TRT da 5ª Região, arquivo](https://www.trt5.jus.br/arquivo) | Processo trabalhista antigo da Bahia | a abrir: a vista do processo é por pedido |
 | [Cartas de alforria da Bahia](https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/LIIZXU), Harvard Dataverse | Planilha, 1800 a 1850, mais de 5 mil casos | a abrir |
