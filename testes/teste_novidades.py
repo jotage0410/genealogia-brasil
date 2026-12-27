@@ -20,14 +20,21 @@ FICHAS = """# Para dividir
 - Tipo: arquivo
 - Endereço: https://exemplo.com/filarmonica
 - O que tem, lugar e anos: sócios, 1890 a 1940
+- Para que serve: achar a profissão
+- Como usar: pedir ao secretário
 - Testei: procurei um nome que estava lá
 - Dia: 26/12/2026
 - Situação: nova
 
 ## Ler a margem primeiro
 - Tipo: método
-- Como fazer: ler só o nome na margem
+- Para que serve: andar depressa no livro
+- Como fazer:
+  1. Abrir a folha.
+  2. Ler só o nome na margem.
+- Exemplo: Bento, 1850
 - Testei:
+- Quando engana: margem cortada
 - Dia: 26/12/2026
 
 ## Coisa antiga
@@ -74,6 +81,13 @@ class Novidades(unittest.TestCase):
         self.assertNotIn("Coisa antiga", s)
         self.assertRegex(s, r"Livros da filarmônica  \[arquivo\]\n  pronta")
         self.assertRegex(s, r"Ler a margem primeiro  \[método\]\n  falta: Testei")
+
+    def test_so_o_titulo_nao_basta(self):
+        for tipo, campos in (("método", novidades.CAMPOS["método"]), ("arquivo", novidades.CAMPOS[""])):
+            self.fichas.write_text(f"## Filtrar por lugar\n- Tipo: {tipo}\n", "utf-8")
+            s = self.roda()[1]
+            self.assertIn("falta: " + ", ".join(campos), s)
+            self.assertNotIn("pronta", s)
 
     def test_sem_comando_mostra(self):
         self.assertIn("2 para mandar", self.roda()[1])
@@ -123,6 +137,8 @@ class Novidades(unittest.TestCase):
     def test_modelo_nao_conta_como_novidade(self):
         modelo = (RAIZ / "modelos" / "PARA-O-REPOSITORIO.md").read_text("utf-8")
         self.assertEqual(novidades.fichas(modelo), [])
+        for _, campos, _ in novidades.fichas(modelo.replace("## exemplo: ", "## ")):
+            self.assertEqual(novidades.faltam(campos), [])
 
 
 if __name__ == "__main__":

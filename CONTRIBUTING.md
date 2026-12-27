@@ -2,7 +2,7 @@
 
 Toda ajuda vale: arquivo, livro, jornal ou índice que você usou, método novo, guia de um estado, erro num texto, script.
 
-**Descobriu algo que não está na [lista](fontes/lista.md) nem nos [caminhos](metodos/01-caminhos.md)? É para entrar.** Pode ser uma linha só.
+**Descobriu algo que não está na [lista](fontes/lista.md) nem nos [caminhos](metodos/01-caminhos.md)? É para entrar.** Pode ser curto, mas explique: quem lê não viu a sua pesquisa.
 
 ## A regra de ouro
 **Nenhum dado de família.** Nem da sua, nem de outra, nem de gente que morreu há 200 anos. Sem nome, código de ficha, link de registro, foto de documento, matrícula de certidão. Exemplo é sempre inventado, e tem que parecer inventado: por aqui usamos árvores e passarinhos (Bento Jatobá, Rita Curió).
@@ -14,6 +14,14 @@ Isso vale também para issue, comentário e imagem. O que entra no GitHub fica n
 2. **Povos indígenas**, em [metodos/10-escravidao.md](metodos/10-escravidao.md) ou num guia próprio.
 3. **Imigrantes** da Espanha, Alemanha, Japão, Líbano, Síria, Polônia e Ucrânia.
 4. **Índices de outros arquivos** no formato de `ferramentas/indice_apeb.py`.
+
+## Explique a sua sugestão
+Só o título não dá para usar. Conte, em poucas frases:
+- **o que é** e **para que serve**;
+- **como fazer**, passo a passo, com o endereço e o nome do botão;
+- **um exemplo** inventado;
+- **o que você testou** e o que voltou, ou "não testei";
+- **quando engana** ou não funciona.
 
 ## Onde cada coisa entra
 
@@ -30,7 +38,7 @@ Isso vale também para issue, comentário e imagem. O que entra no GitHub fica n
 Pelo Claude, que é o mais fácil: ele percebe o que é novo durante a conversa e pergunta se pode mandar. Quer adiantar? Diga "manda o que a gente descobriu para o repositório". Ele tira o que é da família, mostra o texto e abre o pull request com o seu sim.
 
 Sem saber git:
-1. Abra uma [issue](https://github.com/jotage0410/genealogia-brasil/issues/new/choose) e conte. Já ajuda.
+1. Abra uma [issue](https://github.com/jotage0410/genealogia-brasil/issues/new/choose) e preencha o formulário. Já ajuda.
 2. Ou abra o arquivo aqui no site, clique no lápis e proponha a mudança. O GitHub cria a cópia e o pull request.
 
 Com git:

@@ -10,6 +10,10 @@ body:
     id: endereco
     attributes: { label: Nome e endereço }
     validations: { required: true }
+  - type: textarea
+    id: serve
+    attributes: { label: Para que serve, description: "O que dá para achar ali e em que caso ajuda. Se o link quebrou, diga o que aparece." }
+    validations: { required: true }
   - type: input
     id: cobre
     attributes: { label: Lugar e anos que cobre }
@@ -20,3 +24,6 @@ body:
     id: testou
     attributes: { label: Você testou?, options: ["Sim, pesquisei nela", "Só abri", "Só ouvi falar", "O link do guia quebrou"] }
     validations: { required: true }
+  - type: textarea
+    id: resultado
+    attributes: { label: O que você procurou e o que voltou, description: "Sem o nome da pessoa: \"procurei um nome que sei que está lá e voltou\"." }

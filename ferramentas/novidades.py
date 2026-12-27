@@ -33,8 +33,8 @@ RAIZ = Path(__file__).resolve().parent.parent
 FICHAS = RAIZ / "minha-familia" / "PARA-O-REPOSITORIO.md"
 ONDE = ("fontes", "metodos", ".claude/skills")
 CAMPOS = {
-    "método": ["Como fazer", "Testei", "Dia"],
-    "": ["Endereço", "O que tem", "Testei", "Dia"],
+    "método": ["Para que serve", "Como fazer", "Exemplo", "Testei", "Quando engana", "Dia"],
+    "": ["Endereço", "O que tem", "Para que serve", "Como usar", "Testei", "Dia"],
 }
 
 
@@ -46,7 +46,7 @@ def fichas(texto):
         if titulo.lower().startswith("exemplo"):
             continue
         campos = {}
-        for m in re.finditer(r"(?m)^- ([^:\n]+):[ \t]*(.*)$", corpo):
+        for m in re.finditer(r"(?ms)^- ([^:\n]+):(.*?)(?=^- [^:\n]+:|\Z)", corpo):
             campos[m.group(1).split(",")[0].strip().lower()] = m.group(2).strip()
         saida.append((titulo.strip(), campos, bloco))
     return saida

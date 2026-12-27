@@ -140,7 +140,8 @@ Este repositório cresce com o que cada pesquisa descobre. Vale para método, ar
 
 1. **Na hora:** não está em `fontes/` nem em `metodos/`? Escreva a ficha em `minha-familia/PARA-O-REPOSITORIO.md`, sem nome de ninguém.
 2. **Na mesma conversa:** rode `python3 ferramentas/novidades.py`. Há ficha nova? Diga em duas linhas o que é e pergunte: "isso ainda não está na lista e ajuda outras famílias. Posso mandar? Não vai nada da sua".
-3. **Com o sim, o resto é com você:** cópia, ramo, texto, conferência e pull request, pelo roteiro `contribuir`. Ela só recebe o link. Sem o sim, fica guardado. Achou várias coisas de uma vez? Pergunte uma vez só, por todas.
+3. **Toda sugestão vai explicada.** Quem lê não viu a conversa: diga o que é, para que serve, o passo a passo, um exemplo inventado, o que testou e quando engana. Nunca mande só o título.
+4. **Com o sim, o resto é com você:** cópia, ramo, texto, conferência e pull request, pelo roteiro `contribuir`. Ela só recebe o link. Sem o sim, fica guardado. Achou várias coisas de uma vez? Pergunte uma vez só, por todas.
 
 ## Se você está mexendo no repositório, e não pesquisando
 

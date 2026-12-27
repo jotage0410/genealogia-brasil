@@ -27,7 +27,25 @@ Ele diz o que falta preencher, o que já existe no repositório e se escapou nom
 - Exemplo é inventado, com árvore e passarinho: Bento Jatobá, Rita Curió.
 - Diga a verdade sobre o teste: pesquisei, só vi trecho, só li que existe.
 
-## 3. Ponha no lugar certo
+## 3. Explique: toda sugestão vai com descrição
+Quem lê não viu a conversa de vocês. **Título sozinho não vale**, nem em pull request, nem em issue. Escreva em frases curtas, nesta ordem:
+
+1. **O que é**, em uma frase que qualquer pessoa entende.
+2. **Para que serve:** que problema resolve e em que hora da pesquisa.
+3. **Como fazer:** passo a passo, com o endereço e o nome exato do botão ou do campo.
+4. **Exemplo** inventado, do começo ao fim.
+5. **O que testei:** o que procurei, o que voltou e o dia. Não testou? Diga "não testei".
+6. **Quando engana:** onde falha, o que não cobre, o que parece zero e não é.
+
+Fonte leva também o lugar e os anos que cobre, se é grátis e se pede código. Correção: o que estava errado, o certo e de onde veio.
+
+| Não basta | Explica |
+|---|---|
+| "Método: procurar o irmão pelo padrinho" | "Acha irmão quando o índice não traz os pais. Anote os dois padrinhos do batismo que você já tem, busque o nome deles no mesmo livro, dez anos para cada lado, e compare os pais de cada criança. Testei em dois livros em 26/12/2026: veio um irmão em cada. Engana quando o padrinho é padre ou gente importante, que batizava a cidade inteira." |
+
+Antes de mostrar à pessoa, releia só a descrição. Alguém que nunca viu isso conseguiria repetir amanhã, sem perguntar nada? Se não, falta um passo.
+
+## 4. Ponha no lugar certo
 
 | Novidade | Onde entra |
 |---|---|
@@ -40,12 +58,12 @@ Ele diz o que falta preencher, o que já existe no repositório e se escapou nom
 
 Já existe? Complete a linha. Não repita.
 
-## 4. Peça o sim
+## 5. Peça o sim
 Mostre à pessoa, em uma tela: o que vai e o texto exato. Diga que é público, que não vai nada da família dela, e que sai com o nome da conta dela do GitHub. Pergunte: **posso mandar?** Ela não precisa saber o que é pull request.
 
 Sem o sim, fica guardado como **nova** e você não insiste nesta conversa.
 
-## 5. Abra o pull request
+## 6. Abra o pull request
 Trabalhe em uma cópia limpa, fora da pasta da pesquisa. Assim nada de `minha-familia/` vai junto.
 
 1. Confira se há `git` e `gh`, e se a conta está aberta (`gh auth status`). O login é a pessoa que faz.
@@ -64,14 +82,19 @@ python3 -m unittest discover -s testes -p "teste_*.py"
 
 E, da pasta da pesquisa, passe os arquivos mudados pela lista da família: `python3 ferramentas/novidades.py texto CAMINHO-DA-COPIA/fontes/lista.md`.
 
-6. `gh pr create`, com o modelo preenchido: o que muda, como testou, o dia.
-7. Dê o link à pessoa e marque: `python3 ferramentas/novidades.py mandada "TÍTULO" --link LINK`.
+6. Escreva a descrição em um arquivo, com o modelo de pull request e tudo o que está no passo 3, e mande com `gh pr create --title "TÍTULO" --body-file ARQUIVO`.
+7. **Abra o que mandou e veja se o texto chegou:** `gh pr view NUMERO --json title,body`. Veio vazio ou cortado? Arrume na hora, com `gh pr edit NUMERO --body-file ARQUIVO`.
+8. Dê o link à pessoa e marque: `python3 ferramentas/novidades.py mandada "TÍTULO" --link LINK`.
+
+**É só uma ideia, sem arquivo para mudar?** Vai como issue, com a mesma descrição: `gh issue create --title "Método: TÍTULO" --body-file ARQUIVO`. Por esse caminho o formulário do site não aparece e o GitHub aceita texto vazio. Por isso confira depois: `gh issue view NUMERO --json title,body`.
 
 **Sem git, sem conta aberta ou só na conversa?** Não peça para ela instalar nada. Monte um link com o formulário já preenchido, e ela só entra na conta e clica em enviar:
 
-- fonte, livro ou jornal: `https://github.com/jotage0410/genealogia-brasil/issues/new?template=1-fonte.yml&title=TÍTULO&endereco=...&cobre=...&como=...`
-- método: `https://github.com/jotage0410/genealogia-brasil/issues/new?template=2-metodo.yml&title=TÍTULO&metodo=...&quando=...`
+- fonte, livro ou jornal: `https://github.com/jotage0410/genealogia-brasil/issues/new?template=1-fonte.yml&title=TÍTULO&endereco=...&serve=...&cobre=...&como=...&resultado=...`
+- método: `https://github.com/jotage0410/genealogia-brasil/issues/new?template=2-metodo.yml&title=TÍTULO&serve=...&metodo=...&exemplo=...&resultado=...&quando=...`
 
-O texto vai codificado para endereço e sem dado de ninguém. Marque a ficha como mandada com o link da issue. Quem mantém o projeto passa para a lista.
+Preencha todos os campos. O texto vai codificado para endereço e sem dado de ninguém.
+
+Junto com o link, mostre a descrição inteira na conversa e avise: "se abrir em branco, só com o título, cole este texto antes de enviar". Depois que ela enviar, abra a issue e veja se o texto chegou. Marque a ficha como mandada com o link da issue. Quem mantém o projeto passa para a lista.
 
 Quem mantém o projeto aprova. Pode demorar uns dias.
