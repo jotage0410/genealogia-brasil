@@ -51,6 +51,23 @@ Trocar um pelo outro transforma um irmão em filho. Desenhe antes de concluir.
 
 A máquina troca "sessenta" por "setenta". Toda data que pesa numa conclusão se lê na foto.
 
+## Ano borrado: confira pelo dia da semana
+Serve quando o ano está manchado, ou quando a cópia datilografada e o manuscrito discordam. Só funciona se o papel diz o dia da semana.
+
+1. Anote o dia, o mês e o dia da semana: "segunda feira, doze de fevereiro".
+2. Liste os anos possíveis: o da cópia, o que a letra parece dizer e os vizinhos.
+3. Calcule o dia da semana em cada ano: `python3 -c "import datetime; print(datetime.date(1787, 2, 12).weekday())"`. O 0 é segunda e o 6 é domingo.
+4. Fica o ano que bate. Depois confira pelos vizinhos da folha.
+
+Exemplo inventado: o casamento de Bento Jatobá e Rita Curió foi numa segunda, 12 de fevereiro. A cópia diz 1789, e a letra pode ser 1787. Em 1789 o dia 12 caiu numa quinta. Em 1787, numa segunda. O ano é 1787.
+
+*Engana* de três jeitos:
+- **O mesmo dia volta.** 12 de fevereiro também foi segunda em 1781 e em 1798. A conta escolhe entre anos próximos, não acha o ano sozinha.
+- **O escrivão errava.** Nenhum ano bateu? Releia o dia e o mês. Não invente um ano.
+- **O calendário era outro.** A conta vale para Brasil, Portugal e Espanha depois de outubro de 1582. A Inglaterra só mudou em 1752 e a Rússia, em 1918.
+
+Dica de [gustafonciuu](https://github.com/gustafonciuu), na [issue 20](https://github.com/jotage0410/genealogia-brasil/issues/20), testada em duas datas do mesmo casal. Nós refizemos a conta do exemplo.
+
 ## Tabelas
 Nunca confie no texto automático de uma tabela: ele lê por coluna e embaralha as linhas. Abra a imagem.
 

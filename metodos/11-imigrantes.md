@@ -31,7 +31,8 @@ A [certidão de naturalização](https://www.gov.br/pt-br/servicos/obter-certida
 |---|---|
 | Portugal | [Digitarq](https://digitarq.arquivos.pt), [tombo.pt](https://tombo.pt) (acha os livros de cada freguesia), [Nós, Portugueses](https://nosportugueses.pt/pt/paroquiais), [Repositório Genealógico Nacional](https://porgener.csarmento.uminho.pt/) (famílias já montadas, em poucas regiões). Passaportes nos arquivos distritais |
 | Itália | [Antenati](https://antenati.cultura.gov.it), registro civil por província |
-| Espanha, Alemanha, Japão, Líbano, Síria, Polônia, Ucrânia | falta escrever. Contribua |
+| Espanha | Registro civil da vila, de 1871 em diante, e o arquivo da diocese. [Passo a passo](#espanha-por-onde-começar) |
+| Alemanha, Japão, Líbano, Síria, Polônia, Ucrânia | falta escrever. Contribua |
 
 ### Portugal: chegar na foto do livro da igreja
 Serve quando você sabe a **freguesia**, que é a paróquia de lá, e o FamilySearch só mostra o índice.
@@ -66,6 +67,35 @@ Três cuidados:
 **2. O passaporte.** O [índice da São Jorge Genealogical Society](https://saojorgegenealogy.org/resources/passports/) tem 36.575 passaportes: Horta, 1836 a 1908, e Angra, 1832 a 1839 e 1860 a 1869. Traz idade, terra, destino e às vezes o navio. Alguns de Angra dão os pais. Procure um pedaço seguido do nome, como `Bento Jatobá`: ali o `%` deu zero até para nome que existe. Os primeiros costumam dizer só a ilha e "Brasil". Não achou? Pode ter saído antes, com outro nome ou sem passaporte.
 
 Testado em 27/12/2026. No mesmo dia o site do governo dos Açores, onde ficam as fotos, barrou a nossa conexão, e os filmes de lá que tentamos no FamilySearch só abrem em centro parceiro. Se acontecer com você, não tente contornar: anote o livro e peça ao arquivo.
+
+### Madeira: o livro de igreja com foto
+Serve quando você sabe a **freguesia** da Madeira e quer ver o livro.
+
+1. Abra o [Arquivo e Biblioteca da Madeira](https://arquivo-abm.madeira.gov.pt) e escreva a freguesia e o tipo de livro: `Estreito de Câmara de Lobos casamentos`.
+2. **Não ponha o ano.** Essa busca deu 372 resultados. Com "1760" junto, deu zero. Use a barra de datas ao lado.
+3. Marque **Com objetos digitais** para ver só o que tem foto.
+4. Toque na foto da capa. O livro abre grátis e sem login. Folheie até a data.
+
+Exemplo inventado: Bento Jatobá e Rita Curió casaram por volta de 1760. Procure um livro de casamentos da freguesia que inclua esse ano e leia os pais dos dois na foto.
+
+*Engana* porque nem todo livro tem foto: naquela busca, 161 de 372. O site também aceita nome de pessoa, mas zero ali não quer dizer que ela não está no livro.
+
+Dica de [gabriel-arnon](https://github.com/gabriel-arnon), na [issue 22](https://github.com/jotage0410/genealogia-brasil/issues/22). Testado em 27/12/2026: ele abriu um livro de 1760, e nós, um de 1905.
+
+### Espanha: por onde começar
+Serve quando você já sabe a **vila** de onde a pessoa saiu e procura os pais dela. Não sabe a vila? Volte aos papéis do Brasil.
+
+1. **Nasceu de 1871 em diante? Registro civil.** Começou em 1º de janeiro de 1871, e cada município tem o seu. Peça a certidão *literal* de nascimento, que traz pais e avós. Ela é [grátis, segundo o Ministério da Justiça](https://www.mjusticia.gob.es/es/ciudadania/estado-civil/registro-civil): site que cobra é intermediário. Em vila pequena, quem atende é o *juzgado de paz*, que [desde 2025](https://www.boe.es/eli/es/rd/2025/06/24/530/con) passou a se chamar *Oficina de Justicia*. Papel antigo pode não sair pela internet: escreva para a vila.
+2. **Nasceu antes? Igreja.** O livro pode estar na paróquia ou no arquivo da diocese. Pergunte aos dois onde está o livro daquele ano, e peça preço e prazo antes de mandar pesquisar.
+3. **Arquivo municipal.** Procure o *padrón de habitantes*, que lista os moradores casa por casa, e os *expedientes de quintas*, o alistamento dos rapazes, com o nome dos pais. A lista do que cada arquivo guarda costuma estar em PDF no site da *diputación provincial*.
+4. **FamilySearch.** Tem coleções por província, muitas só com imagem. Veja quais cidades entram antes de acreditar no zero: a [de Cádiz](https://www.familysearch.org/pt/search/collection/2015325) cita 14 lugares, não a província toda.
+5. **[PARES](https://pares.cultura.gob.es)** reúne os arquivos do governo. No dia do teste ele não carregou para nós.
+
+Exemplo inventado: o casamento de Simão Curió, no Brasil, diz que ele nasceu em 1880 na Vila do Cedro, na Espanha. O pedido vai para o registro civil da vila, e a certidão deve dar os pais e os avós.
+
+*Engana* o sobrenome. Lá a pessoa usa dois, o do pai e o da mãe, e no Brasil um deles costuma sumir. Procure pelos dois.
+
+Dica de [gustafonciuu](https://github.com/gustafonciuu), na [issue 19](https://github.com/jotage0410/genealogia-brasil/issues/19). Em 27/12/2026 ele achou, para uma vila de Cádiz, o arquivo da diocese, o contato do registro civil e a lista do arquivo municipal. Nós conferimos o preço da certidão e a coleção de Cádiz. Ainda não sabemos quanto demora a resposta.
 
 ## Antes de 1822
 Português no Brasil colonial: [Projeto Resgate](https://resgate.bn.gov.br), com papéis do Arquivo Histórico Ultramarino por capitania. A base "Movimentação de Portugueses no Brasil", do [Arquivo Nacional](https://www.gov.br/arquivonacional/pt-br/servicos/bases-de-dados/bases), tem 64 mil registros de 1808 a 1842, com idade, profissão e até descrição física.
