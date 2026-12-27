@@ -35,6 +35,17 @@ Na busca de registros também existem `q.fatherGivenName`, `q.fatherSurname`, `q
 - **Partículas contam:** com "dos" e sem "dos" dão listas diferentes.
 - **Lugar:** o registro pode estar indexado só como "Brasil". Deu zero? Tire o lugar.
 
+## Imagens: os lugares ao redor
+O livro da sua cidade pode estar guardado com o nome de um distrito ou da cidade ao lado. Conferido em 27/12/2026:
+
+1. Em Imagens, escreva a cidade e **escolha na lista** que abre. O site separa município, distrito e povoado com o mesmo nome, e troca de um para outro muda tudo.
+2. No painel "Refinar pesquisa", veja "Lugares ao redor". Cada lugar vem com o número de livros. Toque em um para ver só os dele.
+3. Deu zero? Suba um nível, pelo caminho em cima do nome (estado, município, distrito).
+4. Para ver no mapa: "Opções", depois "Mostrar mapa em Refinar pesquisa".
+5. No mesmo painel dá para filtrar por data e por tipo, como casamento ou falecimento.
+
+Número baixo não quer dizer que não há livro: ele pode estar indexado só como "Brasil" ou no nome antigo do lugar.
+
 ## Não se engane
 - Espere a página carregar: 6 a 10 segundos no registro, até 30 no texto completo. Ler cedo dá zero falso.
 - "Faça sua busca novamente" é erro do site. Repita uma vez e anote como não pesquisado.

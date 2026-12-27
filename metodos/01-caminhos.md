@@ -104,5 +104,6 @@ Tudo aqui foi usado numa pesquisa real.
 77. Antes de tirar da ficha uma fonte posta por outra pessoa, abrir, ler de quem ela fala e guardar o endereço nas notas. Assim dá para desfazer.
 78. Pôr na história da ficha o nome e a origem das pessoas que a família escravizou, com o papel de onde veio. Para os descendentes delas pode ser a única pista.
 79. Pedido por e-mail a um arquivo: curto, com número do índice, ano, nomes e a localização. Dizer qual papel é o mais importante e perguntar logo por cópia digital, preço, prazo e se outra pessoa pode ir no lugar.
+80. Em Imagens, a cidade deu pouco livro ou nenhum? Olhar "Lugares ao redor", no painel "Refinar pesquisa": cada lugar ligado à cidade aparece com o número de livros, e um toque mostra só os dele. Depois subir um nível, pelo caminho em cima do nome, e ver o mapa. Ideia de [paraguassuu](https://github.com/paraguassuu), na [issue 6](https://github.com/jotage0410/genealogia-brasil/issues/6).
 
 Descobriu outro? Entra aqui, com o próximo número.
