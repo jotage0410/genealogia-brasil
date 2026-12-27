@@ -19,6 +19,7 @@ Leia o dossiê e divida com fronteira clara, para ninguém pesquisar a mesma pes
 - um só com a lista de nomes: passa `nomes.csv` por todos os livros, índices e papéis já guardados, de todos os ramos;
 - um para jornais, se há gente com cargo, loja ou farda;
 - um para fichas repetidas na árvore coletiva;
+- no Google Livros, e em site que já deu aviso, um time de cada vez;
 - para um antepassado com patente ou cargo, dois times: um nos livros de igreja, outro em patente, almanaque, inventário e jornal.
 
 Diga à pessoa quantos times vai lançar e avise, uma vez, que time grande gasta mais do plano dela. Ela já pediu? Lance.
@@ -42,8 +43,9 @@ Só leitura em qualquer site. Sem teto de páginas: pare quando a fila acabar
 ou o site avisar. Uma aba só sua; feche no fim.
 Todo papel que abrir passa pela lista inteira (ferramentas/nomes.py texto ou quem).
 Parente de outro ramo: anote em "Apareceu sem procurar", na sua proposta, e siga.
-Escreva apenas em minha-familia/propostas/{ARQUIVO}.md e em minha-familia/evidencias/,
-a cada achado. Diga que linhas de 01-caminhos.md fez, quais falharam
+Antes de abrir um livro: ferramentas/buscas.py ver. Depois: anotar --quem "{RAMO}".
+Escreva apenas em minha-familia/propostas/{ARQUIVO}.md, em minha-familia/evidencias/
+e no diário, pelo script, a cada achado. Diga que linhas de 01-caminhos.md fez, quais falharam
 e quais não se aplicam. No fim, uma seção "Dicas" sem nome de ninguém.
 ```
 

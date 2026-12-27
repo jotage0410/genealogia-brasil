@@ -8,6 +8,7 @@ Python 3.9 ou mais novo, sem instalar nada. No Windows, troque `python3` por `py
 | `pdf_texto.py` | Tira o texto de um PDF, página por página. Com `--ocr`, lê PDF que é foto |
 | `nomes.py` | A lista de nomes da família: monta, anota formas novas e diz **quem dela aparece** em um papel, livro ou índice |
 | `arquivos.py` | Dá nome e pasta aos papéis, faz o índice, acha repetidos e mostra os papéis de cada pessoa |
+| `buscas.py` | O diário de buscas: diz se alguém já passou por um livro e até que página |
 | `buscar_texto.py` | Procura uma palavra, frase ou expressão em livros já em texto |
 | `indice_apeb.py` | Junta em uma linha cada processo do índice de inventários da Bahia. Base para outros arquivos |
 | `matricula.py` | Lê os 32 números da certidão e diz livro, folha e termo |

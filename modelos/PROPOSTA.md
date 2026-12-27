@@ -29,8 +29,7 @@
 |---|---|---|
 
 ## Buscas sem resultado
-| Onde | Palavras, grafias e anos | Controle funcionou? |
-|---|---|---|
+Vão para o diário: `python3 ferramentas/buscas.py anotar`. Aqui, só o que muda a conclusão.
 
 ## Roteiro (metodos/01-caminhos.md)
 Feitas: 

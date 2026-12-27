@@ -28,6 +28,7 @@ Livros, almanaques, jornais e índices, um por um: [lista.md](lista.md).
 | [Obras raras, UFRJ](https://bdor.sibi.ufrj.br/) | Viajantes, história regional | conferido |
 | [Internet Archive](https://archive.org) | Relatórios de província, almanaques, índices de arquivo | usado |
 | [Endangered Archives, Biblioteca Britânica](https://eap.bl.uk) | Arquivos brasileiros fotografados: cartórios, paróquias | usado. Pede verificação humana |
+| Ficha da carteira de trabalho, [acervo da DRT-RS na UFPel](https://wp.ufpel.edu.br/acervosdocumentaisndh/delegacia-regional-do-trabalho/) | Só Rio Grande do Sul, [1933 a 1968](https://anais-siiepe.ufpel.edu.br/2024/CH_05150.pdf): cerca de 630 mil fichas, com pais, data e lugar de nascimento, estado civil, número de filhos, endereço, profissão, firma e foto. Umas 46 mil, de 1933 a 1944, estão num banco de dados | página conferida. Pergunte ao [núcleo, em Pelotas](https://wp.ufpel.edu.br/ndh/contato/): não sabemos se atende à distância |
 | [Diário Oficial da União](https://pesquisa.in.gov.br/imprensa/core/start.action) | Nomeação, aposentadoria, naturalização | conferido |
 | [Justiça Aberta, CNJ](https://www.cnj.jus.br/corregedoriacnj/justica-aberta/) | Que cartório ficou com o acervo de outro | conferido |
 

@@ -78,3 +78,14 @@ O zero pode ser da busca, e não do livro. Quando você tem motivo para achar qu
 Imagem com cadeado ou aviso de acesso limitado se vê num [centro FamilySearch](https://www.familysearch.org/pt/centers/locator), de graça. Anote filme, item e número da imagem, junte várias e ligue antes de ir. Não tente adivinhar o texto testando palavras na busca.
 
 O índice aberto da mesma página pode ser usado, marcado como "só índice".
+
+### Livro que parece aberto
+Um livro pode abrir só em parte, e a busca não avisa. O zero dele vale só para a parte aberta.
+1. Procure o lugar no **Catálogo**, e não só em Imagens. O Catálogo mostra também livros fechados, mas nem sempre põe o cadeado.
+2. Abra o livro e compare dois números: quantas imagens a lista oferece e quantas o visor diz que o filme tem.
+3. São diferentes? Abra a última imagem livre e anote em que ano ela para.
+4. Escreva na busca o que ficou de fora: "aberto só até 1950".
+
+Exemplo: a lista oferece 90 imagens e o visor diz 360. A parte livre acaba em 1950. O casamento de Rita Curió, de 1955, pode estar no resto.
+
+Engana porque um filme pode juntar vários livros: a diferença nem sempre é cadeado. Abra uma imagem de fora da lista para ver o aviso.

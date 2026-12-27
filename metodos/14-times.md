@@ -13,6 +13,10 @@ Vale para todo agente que pesquisa em paralelo.
 - Uma aba por time, criada por você. Não mexa em aba dos outros. Feche no fim.
 - Uma página por vez, com espera. Sem baixar em massa.
 - Sem teto de páginas. Pare com a fila vazia ou se o site avisar.
+- Sites diferentes ao mesmo tempo, tudo bem.
+- No FamilySearch, vários times podem trabalhar juntos: cada um com a sua aba, uma página por vez, e consultando o diário antes. Cinco times em dois dias não tiveram aviso, mas isso não é garantia, e o risco é da conta da pessoa.
+- No Google Livros, e em site que já deu aviso, um time de cada vez. Lá mais de um time foi recusado por excesso de pedidos.
+- Um recebeu aviso? Todos param naquele site.
 - No FamilySearch, deixe desligada a opção de incluir conteúdo com acesso limitado: ela fica salva na conta e muda as contagens dos outros.
 
 ## Como trabalhar
@@ -30,7 +34,7 @@ Resumo curto no topo. Depois: achados com link e citação curta, propostas com 
 ## Quem coordena
 - Não acredita, confere: abre a imagem de tudo que muda a árvore.
 - Não refaz o que delegou.
-- Só ele escreve em `nomes.csv` e em `ACHADOS-DE-PASSAGEM.md`, com o que os times trouxeram.
+- Só ele escreve em `nomes.csv` e em `ACHADOS-DE-PASSAGEM.md`, com o que os times trouxeram. No diário, `buscas.csv`, todos anotam, sempre pelo script.
 - Escreve na árvore sozinho, e só o que a pessoa aprovou.
 - Conta à pessoa em quatro listas: provado, provável, desligar, não entra.
 

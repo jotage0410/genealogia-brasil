@@ -55,7 +55,7 @@ Não tem comando para decorar nem menu. Você fala do seu jeito, e o Claude deci
 |---|---|
 | Manda foto de uma certidão | Lê, guarda com nome e data, põe todo mundo na lista e procura os pais que aparecem ali |
 | "Minha avó falava de um tio que era padre" | Anota como lembrança e vai atrás do processo de ordenação, que costuma trazer os avós |
-| "Quem eram os pais da minha bisavó?" | Procura por mais de 80 caminhos já testados, até acabar, e mostra a prova |
+| "Quem eram os pais da minha bisavó?" | Procura por mais de 90 caminhos já testados, até acabar, e mostra a prova |
 | Manda o áudio da tia | Escreve o que ela disse, cruza com os papéis e prepara a próxima pergunta |
 | "Domingo tem almoço de família" | Entrega as perguntas para o mais velho da mesa |
 | "Isso está certo mesmo?" | Reabre o documento e tenta derrubar a própria conclusão |
@@ -90,6 +90,8 @@ Por isso, no começo da conversa, você escolhe:
 - **modo navegador**: o Claude usa o seu navegador, uma página por vez, sem baixar em massa. O risco, se houver, é da sua conta;
 - **modo links**: ele diz exatamente o que abrir, você abre e ele lê.
 
+**O Claude disse que não pode responder?** Às vezes ele confunde pesquisa de família com outro assunto e para. Abra uma conversa nova e diga que é história da família, em documentos antigos. Se parar de novo, troque o modelo.
+
 Este projeto não tem ligação com o FamilySearch, a Biblioteca Nacional nem com a Anthropic.
 
 ## Sua família fica no seu computador
@@ -102,7 +104,7 @@ Achou dado de alguém neste repositório? [Avise em particular](https://github.c
 
 | Pasta | Conteúdo |
 |---|---|
-| [`metodos/`](metodos/) | 16 guias: [o roteiro](metodos/01-caminhos.md), [prova](metodos/02-prova.md), [FamilySearch](metodos/03-familysearch-buscar.md), [letra antiga](metodos/06-leitura-de-documentos.md), [certidões](metodos/07-certidoes.md), [inventários](metodos/08-inventarios-e-escrituras.md), [jornais](metodos/09-jornais.md), [escravidão](metodos/10-escravidao.md), [imigrantes](metodos/11-imigrantes.md), [lista de nomes e arquivos](metodos/15-nomes-e-arquivos.md), [o parente mais velho](metodos/16-parente-mais-velho.md) e mais |
+| [`metodos/`](metodos/) | 18 guias: [o roteiro](metodos/01-caminhos.md), [prova](metodos/02-prova.md), [FamilySearch](metodos/03-familysearch-buscar.md), [letra antiga](metodos/06-leitura-de-documentos.md), [certidões](metodos/07-certidoes.md), [inventários](metodos/08-inventarios-e-escrituras.md), [jornais](metodos/09-jornais.md), [escravidão](metodos/10-escravidao.md), [imigrantes](metodos/11-imigrantes.md), [lista de nomes e arquivos](metodos/15-nomes-e-arquivos.md), [o parente mais velho](metodos/16-parente-mais-velho.md), [Inquisição](metodos/18-inquisicao.md) e mais |
 | [`fontes/`](fontes/) | Onde procurar, [no país](fontes/nacional.md) e [por estado](fontes/estados.md). O da [Bahia](fontes/bahia.md) é o mais completo. E a [lista de tudo o que usamos](fontes/lista.md): arquivos, livros, almanaques e jornais |
 | [`modelos/`](modelos/) | Dossiê, lista de nomes, proposta, diário, pedido de certidão, mensagem para primo |
 | [`ferramentas/`](ferramentas/) | Scripts em Python, sem instalar nada: grafias antigas, quem da família aparece num texto, índice de arquivos, busca em livros, leitura de matrícula, árvore em HTML |
@@ -124,6 +126,8 @@ O que mais falta é **guia de estado**. Veja [CONTRIBUTING.md](CONTRIBUTING.md).
 
 - [mattprusak/autoresearch-genealogy](https://github.com/mattprusak/autoresearch-genealogy) (MIT), de onde vieram a ideia de dar nota a cada passo e a de "muitos leem, um escreve". Para outros países, comece por lá.
 - [ddelmoli/autoresearch-genealogy](https://github.com/ddelmoli/autoresearch-genealogy), pelo trabalho com o FamilySearch.
+- [Nacho Iacovino](https://x.com/nachoiacovino/status/2136905712924336186), pelo artigo que compara kits de árvore: dele vieram o diário de buscas, "aberto não é lido" e a ideia das fotos. O kit dele é o [paper-trail](https://github.com/nachoiacovino/skills/tree/main/skills/paper-trail) (MIT).
+- [Cuth](https://x.com/ItsCuthulhu/status/2136583701379338464), pela busca no jornal por rua e firma e pelas dicas de cemitério e sociedade de ajuda mútua. O kit é o [genealogy-agent-skills](https://github.com/ItIsCuthNotCup/genealogy-agent-skills) (Apache-2.0).
 - [Colégio Brasileiro de Genealogia](https://cbg.org.br), pela lista de links.
 - Quem cuida dos arquivos e digitaliza livro por livro.
 

@@ -3,7 +3,7 @@
 ## Hemeroteca Digital Brasileira
 [memoria.bn.gov.br/hdb](https://memoria.bn.gov.br/hdb/periodico.aspx), da Biblioteca Nacional. Grátis. Em 14/12/2026 a Biblioteca avisava que o acervo voltou ao ar e ainda está sendo completado aos poucos: zero hoje pode virar achado no mês que vem.
 
-**Começo certo:** a [busca por local](https://memoria.bn.gov.br/hdb/uf.aspx). Escolha o estado, todos os períodos, todos os jornais, e a frase entre aspas. Volta a contagem por jornal, sem pedir código. "Lista de ocorrências" dá ano e edição: já é uma linha do tempo.
+**Começo certo:** a [busca por local](https://memoria.bn.gov.br/hdb/uf.aspx). Se abrir na aba "Periódico", clique em "Local". Escolha o estado, todos os períodos, todos os jornais, e a frase entre aspas. Volta a contagem por jornal, sem pedir código. "Lista de ocorrências" dá ano e edição: já é uma linha do tempo.
 
 **O código de verificação** aparece ao abrir a página e volta depois de umas 15 ou 20. Quem digita é a pessoa.
 - Abra uma aba por jornal, a pessoa digita todos de uma vez, e só depois comece a ler.
@@ -23,6 +23,17 @@ O endereço já abre com a busca: `memoria.bn.gov.br/DocReader/docreader.aspx?bi
 - Sobrenome que é palavra comum traz anúncio de loja.
 - Descobriu a profissão? Mude a busca. O jornal da categoria noticia luto e casamento dos colegas.
 
+## Opcional: pela rua ou pelo trabalho
+Gasta muito. Só use quando a busca pelo nome falhou **e** você já sabe, por um papel, a rua com número, a loja ou a fábrica. Com "lavrador" e nome de cidade não adianta.
+
+**Antes, esgote o nome.** Procure só os dois sobrenomes, entre aspas: `"Jatobá Curió"`. Sem o primeiro nome aparece mais, e também aparece outra gente: confira a época.
+
+Depois procure `"rua do Ipê, 23"` ou a firma. Firma também sai errada: tente `"Sabiá & Filhos"` e `"Sabia & Filhos"`. O filtro de local é o estado, não a cidade. O de tempo é a década, como 1940 a 1949. Escolha os dois **antes** de contar. Passou de umas 50 ocorrências na década? Junte a cidade à frase ou desista.
+
+Espere a contagem terminar. Enquanto carrega, a tela mostra 0 em tudo, e isso não é zero.
+
+Achou? Confirme com um segundo dado, porque a casa e a firma tinham mais gente.
+
 ## Onde está a gente comum
 - **Agradecimentos, missas e convites de enterro** rendem mais que notícia: data da morte, apelido, nome de casada.
 - **Páginas 2 e 3**: editais, jurados, eleitores, dívidas, anúncios.
@@ -38,6 +49,18 @@ O endereço já abre com a busca: `memoria.bn.gov.br/DocReader/docreader.aspx?bi
 O jornal da cidade é pequeno? Leia tudo. A busca achou duas menções, a leitura a olho achou a terceira na mesma página.
 
 O jornal sumiu? Os vizinhos falam dele. Procure o título e a pessoa nos jornais grandes e nos anais da assembleia do mesmo ano. O nome do jornal nem sempre traz o da cidade: ache a lista no catálogo de microfilmes do arquivo do estado.
+
+## Jornal da diocese: que paróquia atendia o povoado
+Serve quando você sabe o povoado, mas não sabe em que igreja pedir o batismo ou o casamento. Ajuda ainda mais se o povoado mudou de nome ou não existe mais.
+1. Descubra a diocese da cidade na época. Ela pode ter mudado.
+2. Procure o jornal dela na biblioteca da universidade, no arquivo do estado e na Hemeroteca.
+3. Busque o nome do **povoado**, não o da pessoa. Teste a grafia antiga.
+4. Anote a paróquia, o padre e o ano. Confira na imagem da página.
+5. Peça o registro a essa paróquia. O livro costuma ficar na sede, não na capela.
+
+Exemplo: o povoado do Ipê não existe mais. O jornal de 1964 põe o Ipê na lista da paróquia do Cedro. O batismo de Bento Jatobá se pede no Cedro.
+
+Engana porque o limite da paróquia muda com o tempo: use uma edição perto da data. E gente pobre raramente aparece pelo nome: zero aqui não diz nada sobre a pessoa. Um acervo para começar é [Jornais de Sergipe](https://jornaisdesergipe.ufs.br).
 
 ## Diário oficial e da justiça
 Alguns tribunais e estados têm o acervo com busca por palavra. Procure:

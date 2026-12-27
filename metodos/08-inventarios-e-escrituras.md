@@ -16,6 +16,18 @@
 
 **Era rico?** Compare com os outros inventários do mesmo livro. A parte de cada filho, vezes o número de filhos, vezes dois, dá perto do total do casal.
 
+## Portugal e Angola, o que veio junto com a herança
+
+Se a família tinha vínculos com Portugal, vale procurar um **processo de imposto sucessório** em Lisboa, mesmo que a morte tenha ocorrido em Angola. Para provar quem herdava, a família podia juntar traslados, cópias de assentos feitas a partir dos livros.
+
+1. No [catálogo das Finanças](https://badigital.sgmf.pt/tree.jsp), procure o nome de quem morreu. Na árvore do arquivo, procure também a Direcção-Geral dos Impostos, o serviço de finanças de Lisboa e a série **Imposto Sucessório**. Anote o código de referência completo.
+2. Confira no resumo onde a pessoa morreu. A repartição de Lisboa identifica quem cuidou do imposto. A data do processo pode ser posterior ao óbito.
+3. Leia os anexos até o fim. Em cada traslado, separe a data do ato da data da cópia. Procure a freguesia, os pais, os avós e as notas à margem. Guarde a referência do livro citado.
+
+Exemplo inventado. Bento Jatobá morreu em Angola. No processo de Lisboa, a cópia do batismo da filha Rita indica a freguesia da mãe. É por essa freguesia que começa a busca do casamento dos pais.
+
+Em pesquisa do século XX, encontramos traslados de Angola num processo de Lisboa 3. A [notícia do arquivo de 2015](https://publicacoes.sgmf.gov.pt/Arquivo/Newsletters/Newsletter_37_Jul-Set_15.htm) registra a digitalização de Lisboa 9A e Lisboa 13. A cobertura varia por serviço. Em 27/12/2026 o catálogo não respondeu ao novo teste. Se só achar a descrição, confira os [serviços e preços do arquivo](https://www.sgmf.gov.pt/conhecer-o-arquivo/) antes de pedir cópias.
+
 ## Testamento
 O índice costuma dar livro e folha. A data final é, muitas vezes, a da morte: separa homônimos. Leia quem é testamenteiro e quem ganha lembrança. Afilhado e sobrinho aparecem ali.
 

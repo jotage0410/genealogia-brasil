@@ -49,6 +49,19 @@ Anote em `ACHADOS-DE-PASSAGEM.md` e volte ao que estava fazendo. O que não vira
 ## A lista anda para trás também
 Entrou nome novo? Passe nos papéis que você já leu. O "Tomé" que assinou de testemunha há três semanas pode ser o cunhado que você acabou de descobrir.
 
+## O diário de buscas
+Uma lista só do que já foi procurado, por todos. Sem ela, outro agente abre o mesmo livro de novo.
+
+- **Antes de abrir um livro**, consulte pelo lugar e pelo número do filme: `python3 ferramentas/buscas.py ver "Vila do Ipê" --anos 1880-1885` e `python3 ferramentas/buscas.py ver 4700000`. Ele aceita grafia antiga e número com ou sem zeros na frente.
+- **Depois:** `python3 ferramentas/buscas.py anotar`, com o livro, os nomes, como leu e o resultado.
+- **Aberto não é lido.** Abriu 50 páginas e leu 30? Anote "li 1 a 30, falta 31 a 50". Só escreva "não está no livro" se leu tudo.
+- **Uma linha por livro ou por busca**, não uma por página.
+- Já procuraram ali outra pessoa? O livro continua valendo para a sua.
+- Já procuraram a mesma? Só volte se tiver grafia nova, se o site falhou, se a folha estava ilegível ou se faltou página. "Bento Jatobá" deu 9 ontem? Vai dar 9 hoje.
+- **O site falhou? Isso não é zero.** Escreva "erro do site" no resultado, e ele fica na lista para refazer.
+- **Leu o resto?** Anote de novo com o mesmo livro, nome, anos e modo. A linha nova fecha a velha.
+- `python3 ferramentas/buscas.py faltando` mostra o que ficou pela metade, o que o site não abriu e os zeros sem teste.
+
 ## Arquivos
 
 ```
@@ -61,6 +74,7 @@ minha-familia/
   propostas/      uma por ramo
   nomes.csv       a lista de nomes
   arquivos.csv    o índice dos papéis
+  buscas.csv      o diário de buscas
 ```
 
 - **Nome:** `ANO_o-que-e_de-quem.jpg`. Em ordem de nome, a pasta vira linha do tempo.

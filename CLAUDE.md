@@ -132,7 +132,7 @@ Sempre diga:
 
 - Achado vai para a proposta do ramo, com link, palavras exatas e nível.
 - Imagem da prova vai para `minha-familia/evidencias/`, com nome `ANO_o-que-e_de-quem.jpg`, o texto ao lado e a linha no índice. `python3 ferramentas/arquivos.py guardar` faz os três.
-- Busca sem resultado também se anota, com palavras, anos e grafias.
+- **Diário de buscas.** Antes de abrir um livro, `python3 ferramentas/buscas.py ver "LUGAR OU FILME"`. Depois, `anotar`, também quando não achou, com o que leu e o que faltou ler.
 - Mudança salva na árvore vai para `minha-familia/LANCAMENTOS.md`, com o valor de antes.
 
 ## Descobriu um jeito novo? Entra na lista
