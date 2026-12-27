@@ -80,6 +80,8 @@ Todos em PDF, sem cadastro, na página de [bases de dados](https://www.ba.gov.br
 | [Projeto Resgate](https://resgate.bn.gov.br), Arquivo Histórico Ultramarino | Papéis da Bahia: Avulsos, e Castro e Almeida | catálogos pesquisados; documentos a abrir, pede verificação |
 | [Arquivos dos Açores](https://arquivos.azores.gov.pt) | Igreja e passaportes | pesquisado em parte |
 | [Cultura Açores, fontes](http://www.culturacores.azores.gov.pt/ig/Fontes.aspx) | Passaportes da Horta, 1836 a 1850 | a abrir |
+| [Tombo.pt](https://tombo.pt) | Índice de livros paroquiais digitalizados de Portugal por distrito, concelho e freguesia (links diretos para o DigitArq) | pesquisado |
+| [ADPRT — Arquivo Distrital do Porto](https://pesquisa.adporto.arquivos.pt) | Livros paroquiais (batismo, casamento e óbito) e registos de passaportes do distrito do Porto | pesquisado |
 
 ## Livros
 
