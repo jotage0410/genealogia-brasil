@@ -68,6 +68,18 @@ O zero pode ser da busca, e não do livro. Quando você tem motivo para achar qu
 
 **Quando engana:** sem o ano aparece gente de outra época, então confira a data na página. Por período, fica de fora o registro que o site não datou: para esse, só dentro do filme. Sobrenome comum só rende dentro de um filme. E zero que você teve com filtro de ano, no passado, precisa ser refeito.
 
+### O livro que a busca nunca leu
+Há livro aberto, com foto, que não tem transcrição. A busca de texto completo não passa por ele e não avisa. O zero dela não vale para esse livro.
+
+1. Em **Imagens**, escolha o lugar e veja a lista de livros. Repita com o nome antigo do município: a lista pode ser outra.
+2. Abra o livro e veja o painel **Transcrição** em três ou quatro páginas escritas, longe uma da outra.
+3. Vazio em todas? Anote "sem transcrição" e leia na imagem. Em processo de casamento, comece pela capa, que costuma ter o nome dos noivos.
+4. Antes disso, procure na lista um livro de **proclamas**, os avisos de casamento. Pode estar com o rótulo "Registro de casamento". Ele junta noivos, pais e lugar onde moravam.
+
+**Exemplo inventado:** a busca por "Jatobá" dá zero numa cidade. O volume de casamentos de 1943 nunca foi transcrito. Na capa de um processo está Bento Jatobá, e dentro, os pais dele.
+
+**Quando engana:** página em branco também mostra o painel vazio. E, se a foto não abrir, o problema é do site naquela hora: pare e volte depois. Testado em 27/12/2026, por amostra, nos livros de uma cidade: quase todos os de casamento estavam sem transcrição, e o de proclamas tinha.
+
 ## Folhear um livro
 1. Abra uma imagem do começo, uma do meio e uma do fim. Anote o ano de cada uma.
 2. Calcule a posição pela data e pule direto.
