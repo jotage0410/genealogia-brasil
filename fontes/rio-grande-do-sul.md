@@ -1,6 +1,6 @@
 # Rio Grande do Sul
 
-Quem conferiu e quando: brunomartinsmv, dezembro de 2026. Endereços abertos conferidos via HTTP em 27/12/2026; fontes que pedem login ou atendimento à distância estão marcadas honestamente na coluna Controle.
+Quem conferiu e quando: brunomartinsmv, dezembro de 2026. Endereços abertos conferidos via HTTP em 27/12/2026; fontes que pedem login ou atendimento à distância estão marcadas na coluna Controle.
 
 ## Pela internet
 

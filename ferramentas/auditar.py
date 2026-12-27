@@ -22,8 +22,10 @@ import sys
 from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
+sys.path.insert(0, str(AQUI))
 sys.path.insert(0, str(AQUI / "arvore"))
 import monta  # noqa: E402
+import nomes  # noqa: E402
 
 POS_MORTE_OK = re.compile(r"(morr|falec|óbito|obito|enterr|sepult|invent[áa]ri|testament|heran[çc]a|vi[úu]v|missa|exequi|já falec)", re.I)
 TITULAR_NASC = re.compile(r"^(?:[oa]\s+)?(?:registrad|batizad|nascid|rec[ée]m|beb[êe]|crian[çc]a)", re.I)
@@ -56,12 +58,8 @@ def _ano_e_aprox(bloco, texto_anos="", tipo="nasc"):
     if ano is not None:
         return ano, aprox, dt
     t = str(texto_anos or "")
-    todos = [int(a) for a in re.findall(r"\b1[4-9]\d\d\b|\b20\d\d\b", t)]
-    if tipo == "nasc" and todos and not re.match(r"morreu|citad|casad", t, re.I):
-        return todos[0], bool(APROX.search(t)), None
-    if tipo == "morte" and (len(todos) > 1 or re.search(r"morreu", t, re.I)):
-        return todos[-1], bool(APROX.search(t)), None
-    return None, False, None
+    ano = nomes.anos_do_resumo(t)[tipo == "morte"]
+    return (ano, bool(APROX.search(t)), None) if ano else (None, False, None)
 
 
 def auditar(pasta_dados, hoje=None):

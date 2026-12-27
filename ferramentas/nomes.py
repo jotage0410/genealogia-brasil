@@ -328,6 +328,28 @@ def uma_pessoa(nome):
     return nome.count(",") < 2 and not re.search(r"\se\s+[A-ZÀ-Ý]", nome) and bool(palavras(nome))
 
 
+def anos_do_resumo(texto):
+    """(nasceu, morreu) do campo "anos". Só acredita na morte com "morreu" ou em "1901 a 1980".
+
+    "nasceu em 1850, casou em 1875" não diz quando a pessoa morreu, e "citada de 1860 a 1870" não diz nada dos dois."""
+    t = str(texto or "")
+    ano = r"\b(?:1[4-9]\d\d|20\d\d)\b"
+    todos = [int(a) for a in re.findall(ano, t)]
+    if not todos:
+        return None, None
+    fim = re.search(r"\b(?:morr|falec)\w*[^,;.]*", t, re.I)
+    outro = re.match(r"\W*(?:(?:já )?(?:morr|falec)|citad|casad|casou|viveu|vivia)", t, re.I)
+    faixa = re.search(rf"({ano})\??\s*(?:a|até|-|\u2013)\s*(?:(?:por volta|cerca|antes|depois) de |após |c\. ?)?({ano})", t)
+    no_fim = [int(a) for a in re.findall(ano, fim.group())] if fim else []
+    if no_fim:
+        morreu = no_fim[-1]
+    elif fim and re.search(r"beb[êe]", fim.group(), re.I):
+        morreu = todos[-1]
+    else:
+        morreu = int(faixa.group(2)) if faixa and not outro and not re.search(r"\bentre\s*$", t[:faixa.start()], re.I) else None
+    return None if outro else todos[0], morreu
+
+
 def da_arvore(pasta):
     """Lê pessoas.json, documentos.json, lugares.json e familia.json. Devolve (linhas, vivos, juntos)."""
     def abre(nome, vazio):
@@ -379,8 +401,18 @@ def da_arvore(pasta):
     for pos, p in gente.items():
         grupos_mq.setdefault(raiz_por_pos[pos], []).append(p)
 
+    # Duas fichas que apontam uma para a outra não têm raiz comum, mas são a mesma pessoa: se uma está viva, as duas estão.
+    ligadas = {pos: {pos} for pos in gente}
+    for pos, p in gente.items():
+        mq = p.get("mesmo_que")
+        if isinstance(mq, int) and not isinstance(mq, bool) and mq in gente and ligadas[mq] is not ligadas[pos]:
+            ligadas[pos] |= ligadas[mq]
+            for q in ligadas[mq]:
+                ligadas[q] = ligadas[pos]
+
     grupo_vivo = {}
-    for raiz_g, membros in grupos_mq.items():
+    for raiz_g in grupos_mq:
+        membros = [gente[q] for q in sorted(ligadas[raiz_g])]
         if any(m.get("vivo") is True for m in membros):
             grupo_vivo[raiz_g] = True
         else:
@@ -395,12 +427,8 @@ def da_arvore(pasta):
         n, m = x.get("nasc") or {}, x.get("morte") or {}
         nasceu, morreu = n.get("ano"), m.get("ano") or ("sim" if m.get("texto") else None)
         texto = x.get("anos") or ""
-        todos = [int(a) for a in re.findall(r"\b1[4-9]\d\d\b|\b20\d\d\b", texto)]
-        if todos and not nasceu and not re.match(r"morreu|citad|casad", texto):
-            nasceu = todos[0]
-        if todos and not morreu and (len(todos) > 1 or re.search(r"morreu", texto)):
-            morreu = todos[-1]
-        return nasceu, morreu
+        n_resumo, m_resumo = anos_do_resumo(texto)
+        return nasceu or n_resumo, morreu or m_resumo or ("sim" if _monta.tem_morte(texto) else None)
 
     def nome_de(pos):
         p = gente.get(pos)
@@ -427,7 +455,7 @@ def da_arvore(pasta):
         grupos_ja_lancados.add(raiz_g)
         nasceu, morreu = anos(p)
         pais = "|".join(x for x in (nome_de(pos * 2), nome_de(pos * 2 + 1)) if x)
-        pares = [x["nome"] for x in p.get("pares") or [] if not x.get("vivo")]
+        pares = [x["nome"] for x in p.get("pares") or [] if not viva(x, *anos(x), pos.bit_length())]
         p_vivo = grupo_vivo[raiz_g]
         if p_vivo:
             vivos += 1

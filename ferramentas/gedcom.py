@@ -12,6 +12,7 @@ Uso:
 
 Gente viva (sem óbito e nascida há menos de 110 anos) não entra em nomes.csv
 e, na árvore, só guarda nome e sexo. Com --sem-vivos, nem o nome sai no GEDCOM.
+Nota ou fonte de falecido que cita alguém vivo do arquivo não é importada.
 """
 import argparse
 import datetime
@@ -55,7 +56,9 @@ ANSEL_COMB = {
 
 
 def decodificar_gedcom(bruto):
-    """Lê bytes de GEDCOM em UTF-8, UTF-8-SIG, CP1252 ou ANSEL básico."""
+    """Lê bytes de GEDCOM em UTF-8, UTF-8-SIG, UTF-16, CP1252 ou ANSEL básico."""
+    if bruto[:2] in (b"\xff\xfe", b"\xfe\xff"):
+        return bruto.decode("utf-16", errors="replace")
     if bruto.startswith(b"\xef\xbb\xbf"):
         return bruto.decode("utf-8-sig")
     try:
@@ -420,9 +423,18 @@ def _pessoa_viva(p, pessoas, familias, hoje):
     return True
 
 
+def _verbo_evento(ev, sexo):
+    """Batismo não é nascimento e enterro não é morte: diz qual dos dois o arquivo traz."""
+    verbo = {"CHR": "batizad", "BAPM": "batizad", "BURI": "foi sepultad"}.get(ev.get("tag"))
+    return verbo and verbo + ("a" if sexo == "F" else "o")
+
+
 def _anos_resumo(p):
     n = p["nasc"]["ano"] if p.get("nasc") else None
     m = p["morte"]["ano"] if _tem_obito_confirmado(p.get("morte")) else None
+    if n and p["nasc"]["tag"] in ("CHR", "BAPM"):
+        batizado = f"{_verbo_evento(p['nasc'], p['sexo'])} em {n}"
+        return f"{batizado}, morreu em {m}" if m else batizado
     if n and m:
         return f"{n} a {m}"
     if n:
@@ -432,7 +444,7 @@ def _anos_resumo(p):
     return None
 
 
-def _texto_evento(ev):
+def _texto_evento(ev, sexo=""):
     if not ev:
         return None
     if ev.get("tag") in ("DEAT", "BURI") and not _tem_obito_confirmado(ev):
@@ -442,7 +454,54 @@ def _texto_evento(ev):
         return {"texto": "Já morreu", "ano": None, "lugar": None}
     if not partes:
         return None
-    return {"texto": ", ".join(partes), "ano": ev.get("ano"), "lugar": None}
+    texto, verbo = ", ".join(partes), _verbo_evento(ev, sexo)
+    if verbo:
+        liga = "em " if ev.get("texto") and not re.match(r"(?:entre|antes|depois|por volta)\b", texto) else ""
+        texto = f"{verbo} {liga}{texto}"
+    return {"texto": texto, "ano": ev.get("ano"), "lugar": None}
+
+
+def _cita_vivo(pessoas, vivos_ids):
+    """Devolve uma função que diz se um texto cita alguém vivo do arquivo.
+
+    Vale o nome inteiro, o primeiro nome com um sobrenome e o primeiro nome sozinho quando nenhum falecido
+    tem o mesmo. Na dúvida diz que sim: a nota continua no GEDCOM original."""
+    def partes(nome):
+        return [w for w in re.split(r"[\W_]+", monta.dobra(nome).lower()) if w]
+
+    mortos = {tuple(partes(n)) for i, p in pessoas.items() if i not in vivos_ids for n in (p["nome"], *p["outros_nomes"])}
+    primeiros_mortos = {m[0] for m in mortos if m}
+    vivos = {}
+    for i in vivos_ids:
+        for n in (pessoas[i]["nome"], *pessoas[i]["outros_nomes"]):
+            t = tuple(partes(n))
+            if t:
+                vivos.setdefault(t[0], set()).add(t)
+    por_inicio = {}
+    for m in mortos:
+        if m:
+            por_inicio.setdefault(m[0], set()).add(m)
+
+    def cita(texto):
+        achados = [(w.group().lower(), w.group()[0].isupper()) for w in re.finditer(r"[^\W_]+", monta.dobra(str(texto or "")))]
+        w = [a for a, _ in achados]
+        for i, (palavra, maiuscula) in enumerate(achados):
+            candidatos = vivos.get(palavra)
+            if not candidatos:
+                continue
+            cabe = lambda t: tuple(w[i:i + len(t)]) == t
+            do_morto = max((len(m) for m in por_inicio.get(palavra, ()) if len(m) > 1 and cabe(m)), default=0)
+            if any(len(t) > 1 and cabe(t) and len(t) > do_morto for t in candidatos):
+                return True
+            if do_morto:
+                continue
+            perto = {x for x in w[i + 1:i + 5] if len(x) > 1 and x not in monta.LIGACAO}
+            if any(perto & set(t[1:]) for t in candidatos):
+                return True
+            if maiuscula and palavra not in primeiros_mortos:
+                return True
+        return False
+    return cita
 
 
 def _escolher_raiz(pessoas, familias):
@@ -470,7 +529,25 @@ def importar(caminho_ged, para_nomes=None, para_arvore=None, raiz_id=None, subst
         "implexos": 0,
         "lugares_encontrados": set(),
         "backup": None,
+        "textos_retirados": 0,
     }
+
+    # A nota de um falecido pode falar de quem está vivo, até com data e endereço. Ela sai inteira aqui,
+    # porque depois só os antepassados diretos ficam na árvore e ninguém mais saberia que aquele nome é de um vivo.
+    cita = _cita_vivo(pessoas, vivos_ids)
+    aviso_nota = "Texto não importado: cita uma pessoa viva. Está no arquivo GEDCOM original."
+    for pid, p in pessoas.items():
+        if pid not in vivos_ids:
+            limpas = [n for n in p["notas"] if not cita(n)]
+            resumo["textos_retirados"] += len(p["notas"]) - len(limpas)
+            p["notas"] = limpas
+    for f in fontes.values():
+        if cita(f["titulo"]):
+            f["titulo"], f["nota"] = f"Fonte {f['id'].strip('@')}", aviso_nota
+            resumo["textos_retirados"] += 1
+        elif cita(f["nota"]):
+            f["nota"] = aviso_nota
+            resumo["textos_retirados"] += 1
 
     for p in pessoas.values():
         if p["id"] in vivos_ids:
@@ -498,6 +575,9 @@ def importar(caminho_ged, para_nomes=None, para_arvore=None, raiz_id=None, subst
         with tabela_csv.trava(caminho_csv):
             lista = nomes.ler(caminho_csv) if caminho_csv.exists() else []
             entrou = mudou = 0
+            por_nome, usadas = {}, set()
+            for x in lista:
+                por_nome.setdefault(nomes.limpo(x["nome"]), []).append(x)
             for pid, p in pessoas.items():
                 if pid in vivos_ids:
                     continue
@@ -528,12 +608,20 @@ def importar(caminho_ged, para_nomes=None, para_arvore=None, raiz_id=None, subst
                     conjuge="|".join(dict.fromkeys(conj_nomes)),
                     onde=f"GEDCOM {pid}",
                 )
-                igual = next((x for x in lista if nomes.mesma(x, nova)), None)
+                # Dois códigos do arquivo são duas pessoas, mesmo com o nome igual: uma linha só serve para um código.
+                xaras = por_nome.setdefault(nomes.limpo(nova["nome"]), [])
+                livres = [x for x in xaras if id(x) not in usadas and nomes.mesma(x, nova)]
+                igual = next((x for x in livres if x["onde"] == nova["onde"]), None)
+                igual = igual or next((x for x in livres if not x["onde"].startswith("GEDCOM ")), None)
+                igual = igual or next(iter(livres), None)
                 if igual is None:
+                    igual = nova
                     lista.append(nova)
+                    xaras.append(nova)
                     entrou += 1
                 else:
                     mudou += nomes.completar(igual, nova)
+                usadas.add(id(igual))
             nomes.gravar(lista, caminho_csv)
             resumo["nomes_novos"] = entrou
             resumo["nomes_completados"] = mudou
@@ -581,7 +669,7 @@ def importar(caminho_ged, para_nomes=None, para_arvore=None, raiz_id=None, subst
             else:
                 fatos = []
                 if p.get("nasc") and p["nasc"]["ano"]:
-                    verbo = "É batizado" if p["nasc"]["tag"] in ("CHR", "BAPM") else "Nasce"
+                    verbo = ("É batizada" if p["sexo"] == "F" else "É batizado") if p["nasc"]["tag"] in ("CHR", "BAPM") else "Nasce"
                     onde = f" em {p['nasc']['lugar']}" if p["nasc"]["lugar"] else ""
                     fatos.append({"ano": p["nasc"]["ano"], "data": p["nasc"]["data"], "texto": f"{verbo}{onde}.", "lugar": None, "docs": []})
                 for fid in p["fams"]:
@@ -593,7 +681,8 @@ def importar(caminho_ged, para_nomes=None, para_arvore=None, raiz_id=None, subst
                             fatos.append({"ano": fam["casamento"]["ano"], "data": fam["casamento"]["data"], "texto": f"Casa com {outro['nome']}.", "lugar": None, "docs": []})
                 if _tem_obito_confirmado(p.get("morte")) and p["morte"].get("ano"):
                     onde = f" em {p['morte']['lugar']}" if p["morte"]["lugar"] else ""
-                    fatos.append({"ano": p["morte"]["ano"], "data": p["morte"]["data"], "texto": f"Morre{onde}.", "lugar": None, "docs": []})
+                    verbo = ("É sepultada" if p["sexo"] == "F" else "É sepultado") if p["morte"]["tag"] == "BURI" else "Morre"
+                    fatos.append({"ano": p["morte"]["ano"], "data": p["morte"]["data"], "texto": f"{verbo}{onde}.", "lugar": None, "docs": []})
                 irmaos = []
                 if p["famc"]:
                     fam_pais = familias.get(p["famc"][0])
@@ -634,8 +723,8 @@ def importar(caminho_ged, para_nomes=None, para_arvore=None, raiz_id=None, subst
                     "sexo": p["sexo"] or ("F" if pos % 2 else "M"),
                     "vivo": False,
                     "outros_nomes": p["outros_nomes"],
-                    "nasc": _texto_evento(p.get("nasc")),
-                    "morte": _texto_evento(p.get("morte")),
+                    "nasc": _texto_evento(p.get("nasc"), p["sexo"]),
+                    "morte": _texto_evento(p.get("morte"), p["sexo"]),
                     "anos": _anos_resumo(p),
                     "nivel": "familia",
                     "passo": {
@@ -927,7 +1016,10 @@ def exportar(pasta_dados, saida_ged, sem_vivos=False, hoje=None):
             if morte.get("ano") or morte.get("texto") or morte.get("lugar"):
                 dg = para_data_ged(None, morte.get("ano"), morte.get("texto"))
                 lg = nome_lugar(morte.get("lugar"))
-                out.append("1 DEAT" + (" Y" if not (dg or lg) else ""))
+                if re.match(r"(?:foi )?(?:sepultad|enterrad)", str(morte.get("texto") or ""), re.I):
+                    out += ["1 DEAT Y", "1 BURI"]
+                else:
+                    out.append("1 DEAT" + (" Y" if not (dg or lg) else ""))
                 if dg:
                     out.append(f"2 DATE {dg}")
                 if lg:
@@ -1048,6 +1140,8 @@ def main(argv=None):
             if r["backup"]:
                 print(f"  cópia antiga guardada em: {r['backup']}")
             print(f"  árvore: {r['arvore_pessoas']} posições gravadas em {args.para_arvore}" + (f" ({r['implexos']} com implexo)." if r["implexos"] else "."))
+        if r["textos_retirados"]:
+            print(f"  {r['textos_retirados']} nota(s) ou fonte(s) não entraram porque citam gente viva. Elas continuam no arquivo original.")
         if r["lugares_encontrados"]:
             print(f"  lugares citados ({len(r['lugares_encontrados'])}): ponha coordenadas em lugares.json se quiser o mapa.")
     else:

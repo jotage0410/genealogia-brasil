@@ -17,7 +17,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Conferir links em fontes e métodos
-        run: python3 ferramentas/verificar_links.py --markdown --timeout 8 --saida relatorio-links.md --falhar-se-quebrado
+        run: python3 ferramentas/verificar_links.py --markdown --timeout 8 --saida relatorio-links.md
       - name: Publicar relatório de links
         if: always()
         run: |

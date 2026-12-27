@@ -139,6 +139,9 @@ class Confere(unittest.TestCase):
         self.assertIn("e-mail", confere.dados_pessoais("-joao" + "@provedor.com"))
         self.assertIn("e-mail", confere.dados_pessoais("+joao" + "@provedor.com"))
         self.assertIn("e-mail", confere.dados_pessoais("E-mail:.joao" + "@provedor.com"))
+        # Gente que trabalha em tribunal, câmara ou arquivo, e domínio de família
+        for quem, onde in (("joao.silva", "tjsp.jus.br"), ("ana", "camara.leg.br"), ("rita", "arquivos.pt"), ("contato", "familiajatoba.org.br")):
+            self.assertIn("e-mail", confere.dados_pessoais(f"{quem}@{onde}"), onde)
 
     def test_nao_reclama_a_toa(self):
         for linha in (
@@ -159,6 +162,10 @@ class Confere(unittest.TestCase):
         with tempfile.TemporaryDirectory() as t:
             raiz = Path(t)
             (raiz / "certidao.jpg").write_bytes(b"\xff\xd8\xff")
+            fotos = raiz / "exemplo" / "arvore" / "fotos"
+            fotos.mkdir(parents=True)
+            (fotos / "certidao-de-verdade.png").write_bytes(b"\x89PNG")
+            (fotos / "1868_batismo_manuel-jequitiba.png").write_bytes(b"\x89PNG")
             (raiz / "alvo.md").write_text("# Título Real\n\n## Seção Válida\n\n## Pasta minha_familia e _itálico_\n", "utf-8")
             (raiz / "a.md").write_text(
                 "[b](nao-existe.md) [ok](alvo.md#seção-válida) [und](alvo.md#pasta-minha_familia-e-itálico) [ruim](alvo.md#nao-existe) `[falso](ignorar.md)`",
@@ -166,6 +173,8 @@ class Confere(unittest.TestCase):
             )
             r = " ".join(confere.conferir(raiz))
             self.assertIn("certidao.jpg", r)
+            self.assertIn("certidao-de-verdade.png", r)
+            self.assertNotIn("1868_batismo", r)
             self.assertIn("nao-existe.md", r)
             self.assertIn("alvo.md#nao-existe", r)
             self.assertNotIn("alvo.md#seção-válida", r)

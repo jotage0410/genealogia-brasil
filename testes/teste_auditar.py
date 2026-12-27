@@ -107,5 +107,17 @@ class Auditar(unittest.TestCase):
         self.assertTrue(any("Rita Sem Ano" in e and "morte (1910) antes do nascimento (1920)" in e for e in r["erros"]))
 
 
+    def test_casamento_e_citacao_nao_viram_morte(self):
+        self.grava(pessoas={"pessoas": [
+            {"pos": 1, "nome": "Clara Sabiá", "vivo": True},
+            {"pos": 2, "nome": "Bento Jatobá", "anos": "1890 a 1950", "nivel": "certo"},
+            {"pos": 3, "nome": "Rita Curió", "anos": "1892 a 1960", "nivel": "certo"},
+            {"pos": 4, "nome": "Simão Jatobá", "anos": "nasceu em 1850, casou em 1875", "nivel": "certo"},
+            {"pos": 5, "nome": "Ana Ipê", "sexo": "F", "anos": "citada de 1860 a 1870", "nivel": "certo"},
+        ]})
+        r = auditar.auditar(self.dados, hoje=2026)
+        self.assertEqual(r["erros"], [])
+
+
 if __name__ == "__main__":
     unittest.main()

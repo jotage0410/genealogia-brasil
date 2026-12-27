@@ -142,7 +142,7 @@ O que cada campo quer dizer:
 - `titulo`: vem antes do nome, como "Padre" ou "Capitão".
 - `id`: o código da pessoa no FamilySearch, se houver. Vira um link na ficha.
 - `lugar` e `docs`: usam o `slug` do lugar e do documento. Slug é um apelido curto, sem espaço e sem acento.
-- `anos`: o resumo que aparece embaixo do nome. Formas que a página entende: `1901 a 1980`, `cerca de 1901 a 1980`, `nasceu em 1901`, `morreu em 1950`, `batizado em 1890`, `citado em 1900`, `1901, morreu bebê`.
+- `anos`: o resumo que aparece embaixo do nome. Formas que a página entende: `1901 a 1980`, `cerca de 1901 a 1980`, `nasceu em 1901`, `morreu em 1950`, `batizado em 1890`, `batizado em 1868, morreu em 1940`, `citado em 1900`, `1901, morreu bebê`.
 - `passo`: a prova da ligação entre a pessoa e o filho ou a filha. `por_que` diz como se sabe. `contra` diz o que pesa contra. `falta` diz o que procurar.
 - `fatos`: escreva no presente e comece pelo verbo, como "Nasce em", "É batizado em", "Casa com", "Mora em", "Vai para", "Morre em". As Datas e o Mapa usam essas palavras.
 - `irmaos`: os irmãos da pessoa. Campos: `nome`, `sexo`, `vivo`, `anos`, `nivel`, `nota` e `filhos`. Meio-irmão leva `"lado": "pai"` ou `"lado": "mae"`. Em `par`, ponha o nome da outra mãe ou do outro pai, igual ao que está em `pares`.

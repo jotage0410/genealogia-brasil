@@ -1,6 +1,6 @@
 # Rio de Janeiro
 
-Quem conferiu e quando: brunomartinsmv, dezembro de 2026. Endereços verificados via HTTP em 27/12/2026; fontes com login, verificação humana ou busca interativa estão marcadas honestamente na coluna Controle.
+Quem conferiu e quando: brunomartinsmv, dezembro de 2026. Endereços verificados via HTTP em 27/12/2026; fontes com login, verificação humana ou busca interativa estão marcadas na coluna Controle.
 
 ## Pela internet
 
@@ -40,7 +40,7 @@ Na capital, a **Cúria Metropolitana do Rio de Janeiro** concentra livros antigo
 
 - **Portal web do AGCRJ (`www.rio.rj.gov.br/web/agcrj` e `/web/arquivogeral`)**: deu tempo esgotado em 27/12/2026. Use a ficha no CONARQ acima para endereço e contatos atualizados.
 - **Domínio antigo `www.arquivonacional.gov.br`**: retornou HTTP 404 em 27/12/2026. O endereço oficial atual é [gov.br/arquivonacional/pt-br](https://www.gov.br/arquivonacional/pt-br).
-- **Portal `www.tjrj.jus.br`**: apresentou erro de certificado SSL no teste automatizado em 27/12/2026; testar no navegador humano.
+- **Portal `www.tjrj.jus.br`**: apresentou erro de certificado SSL no teste automatizado em 27/12/2026; testar no navegador.
 
 ## Falta escrever
 

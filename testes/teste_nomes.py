@@ -141,6 +141,30 @@ class Lista(Base):
         self.assertIn("Ciclo Um Jatobá", presentes)
         self.assertIn("Ciclo Dois Curió", presentes)
 
+    def test_da_arvore_protege_vivo_que_aponta_nos_dois_sentidos(self):
+        dados = self.casa / "dados_volta"
+        dados.mkdir()
+        (dados / "pessoas.json").write_text(json.dumps({"pessoas": [
+            {"pos": 1, "nome": "Clara Sabiá", "vivo": True},
+            {"pos": 4, "nome": "Bento Jatobá", "sexo": "M", "anos": "1900 a 1970", "pares": [{"nome": "Dora Imbuia", "anos": "nasceu em 1950"}]},
+            {"pos": 5, "nome": "Vanda Ipê", "vivo": True, "mesmo_que": 9},
+            {"pos": 9, "nome": "Vanda Ipê", "anos": "1890 a 1960", "mesmo_que": 5},
+        ]}, ensure_ascii=False), "utf-8")
+        self.nomes("montar", dados)
+        texto = self.lista.read_text("utf-8")
+        self.assertIn("Bento Jatobá", texto)
+        self.assertNotIn("Vanda Ipê", texto)
+        self.assertNotIn("Dora Imbuia", texto)  # nasceu em 1950 e ninguém disse que morreu
+
+    def test_anos_do_resumo(self):
+        for texto, esperado in {
+            "1901 a 1980": (1901, 1980), "cerca de 1901 a 1980": (1901, 1980), "nasceu em 1901": (1901, None),
+            "morreu em 1950": (None, 1950), "batizado em 1890": (1890, None), "citado em 1900": (None, None),
+            "1901, morreu bebê": (1901, 1901), "nasceu em 1850, casou em 1875": (1850, None),
+            "citada de 1860 a 1870": (None, None), "batizada em 1868, morreu em 1940": (1868, 1940), "": (None, None),
+        }.items():
+            self.assertEqual(nomes.anos_do_resumo(texto), esperado, texto)
+
 
 class Aparece(Base):
     def setUp(self):

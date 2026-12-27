@@ -480,5 +480,111 @@ class Gedcom(unittest.TestCase):
             self.assertNotIn("1 MARR", out_v.read_text("utf-8"))
 
 
+GED_VIVOS = """0 HEAD
+0 @I1@ INDI
+1 NAME Clara /Sabiá/
+1 SEX F
+1 FAMC @F1@
+0 @I2@ INDI
+1 NAME Otávio /Sabiá/
+1 SEX M
+1 CHR
+2 DATE 20 SEP 1868
+1 BURI
+2 DATE 3 MAR 1940
+2 PLAC Vila do Ipê
+1 NOTE Morava com a neta Marina Imbuia, nascida em 12/05/1985, na rua do Cedro 40.
+1 NOTE Era ferreiro na Vila do Ipê.
+1 NOTE Quem conta é a Marina.
+1 NOTE O pai se chamava Bento Jatobá.
+1 SOUR @S1@
+1 SOUR @S2@
+1 FAMS @F1@
+0 @I3@ INDI
+1 NAME Rita /Curió/
+1 SEX F
+1 DEAT Y
+1 FAMS @F1@
+0 @I4@ INDI
+1 NAME Marina /Imbuia/
+1 SEX F
+1 BIRT
+2 DATE 12 MAY 1985
+0 @I5@ INDI
+1 NAME Bento /Jatobá/ Neto
+1 SEX M
+1 BIRT
+2 DATE 1990
+0 @I6@ INDI
+1 NAME Bento /Jatobá/
+1 SEX M
+1 DEAT
+2 DATE 1901
+0 @F1@ FAM
+1 HUSB @I2@
+1 WIFE @I3@
+1 CHIL @I1@
+0 @S1@ SOUR
+1 TITL Certidão de nascimento de Marina Imbuia
+0 @S2@ SOUR
+1 TITL Livro de batismos
+1 NOTE Achado por Bento Jatobá Neto.
+0 TRLR
+"""
+
+
+class Privacidade(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.pasta = Path(self.tmp.name)
+
+    def importa(self, ged, **kw):
+        arq = self.pasta / "x.ged"
+        arq.write_bytes(ged if isinstance(ged, bytes) else ged.encode("utf-8"))
+        return gedcom.importar(arq, hoje=HOJE, **kw)
+
+    def test_nota_que_cita_vivo_fora_da_linha_direta_nao_vaza(self):
+        dados = self.pasta / "arvore" / "dados"
+        r = self.importa(GED_VIVOS, para_arvore=dados, raiz_id="@I1@")
+        self.assertEqual(r["textos_retirados"], 4)
+        gravado = "".join(a.read_text("utf-8") for a in dados.glob("*.json"))
+        gedcom.exportar(dados, self.pasta / "p.ged", sem_vivos=True, hoje=HOJE)
+        publico = (self.pasta / "p.ged").read_text("utf-8")
+        pagina = gedcom.monta.monta(dados, self.pasta, sem_vivos=True, hoje=HOJE)[0]
+        for texto in (gravado, publico, pagina):
+            for segredo in ("Marina", "12/05/1985", "rua do Cedro", "Jatobá Neto"):
+                self.assertNotIn(segredo, texto)
+            # o que não fala de gente viva continua
+            self.assertIn("Era ferreiro", texto)
+            self.assertIn("O pai se chamava Bento Jatobá", texto)
+
+    def test_batismo_e_enterro_nao_viram_nascimento_e_morte(self):
+        dados = self.pasta / "arvore" / "dados"
+        self.importa(GED_VIVOS, para_arvore=dados, raiz_id="@I1@")
+        ficha = next(p for p in json.loads((dados / "pessoas.json").read_text("utf-8"))["pessoas"] if p["pos"] == 2)
+        self.assertEqual(ficha["nasc"]["texto"], "batizado em 20/09/1868")
+        self.assertEqual(ficha["morte"]["texto"], "foi sepultado em 03/03/1940, em Vila do Ipê")
+        self.assertEqual(ficha["anos"], "batizado em 1868, morreu em 1940")
+        gedcom.exportar(dados, self.pasta / "v.ged", hoje=HOJE)
+        bloco = (self.pasta / "v.ged").read_text("utf-8").split("0 @I2@ INDI")[1].split("\n0 @")[0]
+        self.assertIn("1 CHR\n2 DATE 20 SEP 1868", bloco)
+        self.assertNotIn("1 BIRT", bloco)
+        self.assertIn("1 DEAT Y\n1 BURI\n2 DATE 3 MAR 1940", bloco)
+
+    def test_xaras_com_codigos_diferentes_sao_duas_linhas(self):
+        ged = "0 HEAD\n" + "".join(f"0 @I{i}@ INDI\n1 NAME Maria /Jatobá/\n1 SEX F\n1 DEAT Y\n" for i in (1, 2)) + "0 TRLR\n"
+        csv = self.pasta / "nomes.csv"
+        self.importa(ged, para_nomes=csv)
+        self.assertEqual([x["onde"] for x in nomes.ler(csv)], ["GEDCOM @I1@", "GEDCOM @I2@"])
+        self.importa(ged, para_nomes=csv)  # de novo: não dobra
+        self.assertEqual(len(nomes.ler(csv)), 2)
+
+    def test_le_utf16(self):
+        csv = self.pasta / "nomes.csv"
+        self.importa("0 HEAD\n0 @I1@ INDI\n1 NAME Inácio /Curió/\n1 DEAT Y\n0 TRLR\n".encode("utf-16"), para_nomes=csv)
+        self.assertEqual(nomes.ler(csv)[0]["nome"], "Inácio Curió")
+
+
 if __name__ == "__main__":
     unittest.main()

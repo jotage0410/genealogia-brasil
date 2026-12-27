@@ -16,12 +16,17 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 TEXTO = {".md", ".py", ".js", ".mjs", ".json", ".yml", ".yaml", ".html", ".css", ".txt", ".swift", ".tsv", ".csv", ""}
-IMAGEM_OK = ("docs/", "exemplo/arvore/fotos/")  # só capturas e documentos sintéticos da família inventada
+# Só capturas de tela e os dois papéis desenhados da família inventada. Imagem nova entra aqui pelo nome, uma a uma.
+IMAGEM_OK = ("docs/",)
+IMAGENS_OK = {"exemplo/arvore/fotos/1868_batismo_manuel-jequitiba.png", "exemplo/arvore/fotos/1934_jornal_oficina-jequitiba.png"}
 # Desenho do mapa: letras e números que parecem código de ficha.
 SEM_CODIGO = ("ferramentas/arvore/js/1a-geo.js",)
+# E-mail de setor passa; e-mail de gente, não. Fora do governo, a parte antes do @ precisa ser nome de setor.
+SETOR = r"(?:acervo|arquivo|arquivos|atendimento|biblioteca|centro|certidoes|consulta|consultas|contato|curia|documentacao|faleconosco|historia|info|memoria|museu|ndh|pesquisa|secretaria)"
+INSTITUICAO = r"(?:arqui|biblioteca|curia|diocese|fundacao|igreja|instituto|memorial|mitra|museu|paroquia|santacasa|universidade)"
 EMAIL_OK = re.compile(
-    r"(?:@(?:users\.noreply\.github\.com|anthropic\.com|exemplo\.com|[\w.-]+\.(?:gov|leg|jus)\.br|[\w.-]+\.gov\.pt|arquivos\.pt)$"
-    r"|^(?:acervo|arquivo|arquivos|atendimento|biblioteca|centro|certidoes|consulta|consultas|contato|curia|documentacao|faleconosco|historia|info|memoria|museu|ndh|pesquisa|secretaria)@[\w.-]+\.(?:edu\.br|org\.br|edu\.pt)$)",
+    r"(?:@(?:users\.noreply\.github\.com|anthropic\.com|exemplo\.com|[\w.-]+\.gov\.br)"
+    rf"|^{SETOR}@(?:[\w.-]+\.(?:edu\.br|leg\.br|jus\.br|edu\.pt|gov\.pt)|arquivos\.pt|(?:[\w-]+\.)*{INSTITUICAO}[\w-]*\.org\.br))$",
     re.I,
 )
 
@@ -120,7 +125,7 @@ def conferir(raiz=RAIZ):
     for nome in arquivos(raiz):
         p = raiz / nome
         if p.suffix.lower() not in TEXTO:
-            if not nome.startswith(IMAGEM_OK):
+            if not nome.startswith(IMAGEM_OK) and nome not in IMAGENS_OK:
                 problemas.append(f"{nome}: arquivo que não é texto. Documento e foto de família não entram aqui")
             continue
         try:

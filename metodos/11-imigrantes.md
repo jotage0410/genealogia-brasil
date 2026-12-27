@@ -30,12 +30,13 @@ A [certidão de naturalização](https://www.gov.br/pt-br/servicos/obter-certida
 | País | Comece por |
 |---|---|
 | Portugal | [Digitarq](https://digitarq.arquivos.pt), [tombo.pt](https://tombo.pt) (acha os livros de cada freguesia), [Nós, Portugueses](https://nosportugueses.pt/pt/paroquiais), [Repositório Genealógico Nacional](https://porgener.csarmento.uminho.pt/) (famílias já montadas, em poucas regiões). Passaportes nos arquivos distritais |
-| Itália | [Portale Antenati](https://antenati.cultura.gov.it) (registro civil por província e comune, grátis e sem login), [FamilySearch](https://www.familysearch.org/pt/search/) e arquivos diocesanos para antes do registro civil |
-| Espanha | Registro civil da vila, de 1871 em diante, arquivo da diocese e [PARES](https://pares.cultura.gob.es). [Passo a passo](#espanha-por-onde-começar) |
-| Alemanha | [Archion](https://www.archion.de) (livros evangélicos/luteranos, pago), [Matricula Online](https://data.matricula-online.eu) (livros católicos, grátis), [Passagierlisten Bremen](https://www.passagierlisten.de) (listas de embarque), listas de Hamburgo e [Instituto Martius-Staden](https://acervo.martiusstaden.org.br/Default.aspx) |
-| Polônia e Ucrânia | [Geneteka](https://geneteka.genealodzy.pl) (índices voluntários grátis), [Szukaj w Archiwach](https://www.szukajwarchiwach.gov.pl) (imagens dos arquivos estatais poloneses) e [Matricula Online](https://data.matricula-online.eu) para partes da antiga Galícia |
-| Japão | [Museu Histórico da Imigração Japonesa (Bunkyo)](https://www.bunkyo.org.br/br/museu-historico/), Hospedaria de São Paulo e pedido do *koseki* (registro familiar) na prefeitura de origem (*honseki-chi*) |
-| Síria e Líbano | Naturalizações e entradas no [SIAN](https://sian.an.gov.br), Hospedaria de São Paulo, jornais da colônia e livros das igrejas maronita, melquita e ortodoxa no Brasil |
+| Itália | [Portale Antenati](https://antenati.cultura.gov.it), registro civil por província, grátis e sem login. [Passo a passo](#itália-descobrir-o-comune-e-usar-o-portale-antenati) |
+| Espanha | Registro civil da vila, de 1871 em diante, e o arquivo da diocese. [Passo a passo](#espanha-por-onde-começar) |
+| Alemanha | [Renânia do Norte-Vestfália](#alemanha-renânia-do-norte-vestfália), registro civil com foto. Para o resto, [comece pela religião da família](#alemanha-o-resto-do-país) |
+| Polônia | [Geneteka e GenBaza](#polônia-do-índice-ao-livro), índices e livros da Mazóvia. Outras regiões: [três impérios, três arquivos](#polônia-e-ucrânia-que-império-era) |
+| Ucrânia | [Que império era](#polônia-e-ucrânia-que-império-era). Achou dois livros do mesmo ato? [Veja a diferença](06-leitura-de-documentos.md) |
+| Japão | Hospedaria de São Paulo, museu da Bunkyo e o [*koseki*](#japão), o registro de família |
+| Síria e Líbano | [SIAN, hospedaria e as igrejas daqui](#síria-e-líbano) |
 
 ### Portugal: chegar na foto do livro da igreja
 Serve quando você sabe a **freguesia**, que é a paróquia de lá, e o FamilySearch só mostra o índice.
@@ -92,7 +93,13 @@ Serve quando você já sabe a **vila** de onde a pessoa saiu e procura os pais d
 2. **Nasceu antes? Igreja.** O livro pode estar na paróquia ou no arquivo da diocese. Pergunte aos dois onde está o livro daquele ano, e peça preço e prazo antes de mandar pesquisar.
 3. **Arquivo municipal.** Procure o *padrón de habitantes*, que lista os moradores casa por casa, e os *expedientes de quintas*, o alistamento dos rapazes, com o nome dos pais. A lista do que cada arquivo guarda costuma estar em PDF no site da *diputación provincial*.
 4. **FamilySearch.** Tem coleções por província, muitas só com imagem. Veja quais cidades entram antes de acreditar no zero: a [de Cádiz](https://www.familysearch.org/pt/search/collection/2015325) cita 14 lugares, não a província toda.
-5. **[PARES](https://pares.cultura.gob.es)** reúne os arquivos do governo (inclusive o *Portal de Movimientos Migratorios Iberoamericanos*). No dia do teste ele não carregou para nós (e retornou HTTP 403 para programa; abrir no navegador humano).
+5. **[PARES](https://pares.cultura.gob.es)** reúne os arquivos do governo, inclusive o *Portal de Movimientos Migratorios Iberoamericanos*. No dia do teste ele não carregou para nós. Abra no navegador.
+
+**Na Galícia, só sabe a aldeia?** No [Nomenclátor da Xunta](https://www.xunta.gal/nomenclator), digite pelo menos três letras em **Lugar**. Confira a paróquia (*Parroquia*) e o município (*Concello*). Se o nome se repetir, use a província e outras pistas da família para separar os lugares.
+
+Exemplo inventado. O papel de Rita Curió diz só “Quenxe”. Na [planilha oficial](https://abertos.xunta.gal/catalogo/territorio-vivienda-transporte/-/dataset/0270/nomenclator-galicia), abra o CSV com ponto e vírgula como separador. Filtre **Nome Lugar NG2025** pelo valor exato Quenxe. Há duas linhas em A Coruña. Redonda (San Pedro) fica no município de Corcubión e Lemaio (Santa Mariña) em A Laracha. A província sozinha não resolve. Se o casamento de Rita indicar Corcubión, comece pelos batismos de San Pedro de Redonda. Se faltar essa pista, confira as duas paróquias.
+
+O [CSV disponível em 27/12/2026](https://abertos.xunta.gal/catalogo/territorio-vivienda-transporte/-/dataset/0270/nomenclator-galicia/001/descarga-directa-ficheiro.csv) é gratuito, sem cadastro. A edição aprovada em 2026 conserva os cabeçalhos NG2003 e NG2025. Compare as grafias e confirme no livro a divisão paroquial da época.
 
 Exemplo inventado: o casamento de Simão Curió, no Brasil, diz que ele nasceu em 1880 na Vila do Cedro, na Espanha. O pedido vai para o registro civil da vila, e a certidão deve dar os pais e os avós.
 
@@ -103,37 +110,70 @@ Dica de [gustafonciuu](https://github.com/gustafonciuu), na [issue 19](https://g
 ### Itália: descobrir o comune e usar o Portale Antenati
 Quase nada anda na Itália sem o nome do **comune** (município) ou da **frazione** (distrito/aldeia). No Brasil, procure primeiro na matrícula da Hospedaria de São Paulo, no casamento religioso (onde o padre costumava escrever a diocese ou a terra), no óbito e na certidão de naturalização.
 
-1. Abra o [Portale Antenati](https://antenati.cultura.gov.it) (grátis, sem login; endereço abriu em 27/12/2026; falta busca de controle neste guia).
+1. Abra o [Portale Antenati](https://antenati.cultura.gov.it) (grátis, sem login).
 2. Tente primeiro **Cerca nei nomi** (busca por nome, cobre só os livros já indexados).
 3. Deu zero? Use **Esplora gli archivi**, depois escolha o **Archivio di Stato** da província, abra o **comune** e escolha o tipo (*Nati*, *Matrimoni*, *Morti*) e o ano.
 4. Quase todo livro anual italiano tem um **índice alfabético no começo ou no fim** (*indice annuale* ou *indice decennale*). Vá direto às últimas imagens do livro antes de folhear página por página.
-5. **Anos cobertos:** no sul (Reino das Duas Sicílias) o registro civil começa por volta de **1809**; no Vêneto e no Norte, o registro civil unificado começa em **1871** (com registros napoleônicos em 1806 a 1815 em várias províncias). Antes disso, procure os livros paroquiais na diocese ou no FamilySearch.
+5. **Anos cobertos:** no sul (Reino das Duas Sicílias) o registro civil começa por volta de **1809**; no país inteiro, em **1866**. No Vêneto e no Friuli, que entraram depois, em **1871**. No Trentino, que era da Áustria, só depois da Primeira Guerra. É o que dizem as [perguntas do próprio portal](https://antenati.cultura.gov.it/the-site/faq/?lang=en). Várias províncias têm ainda livros da época de Napoleão, de 1806 a 1815. Antes disso, procure os livros paroquiais na diocese ou no FamilySearch.
 6. **Listas militares (*liste di leva* e *ruoli matricolari*):** os arquivos de Estado italianos guardam listas de alistamento de homens nascidos no século 19, com pais, data, profissão, altura e anotação de quem emigrou para o Brasil.
 
 *Engana* quando o sobrenome veio aportuguesado (`Bianqui` para `Bianchi`, `Rosi` para `Rossi`) ou quando a família informou no Brasil o nome da província ou do porto de embarque (Gênova) no lugar do comune de nascimento.
 
-### Alemanha e Europa Central
+Escrito por [brunomartinsmv](https://github.com/brunomartinsmv), no [PR 27](https://github.com/jotage0410/genealogia-brasil/pull/27). Em 27/12/2026 ele viu quais endereços abrem. **Ninguém fez ainda uma busca com nome aqui.** Se você fizer, conte o que deu.
+
+### Alemanha: Renânia do Norte-Vestfália
+Serve quando a busca pelo nome não achou nada. O arquivo estadual tem **duas listas**: a dos livros com foto e a dos livros com índice de nomes. A segunda é menor.
+
+1. Abra a [lista dos livros com foto](https://www.archive.nrw.de/landesarchiv-nrw/geschichte-erfahren/familienforschung/familienforschung-digital) e procure o distrito com Ctrl+F. Na parte de Westfalen-Lippe, **H** é casamento e **S** é óbito. Há óbitos de 1874 a 1938 e casamentos até 1899.
+2. Procure o mesmo código na [lista dos índices](https://www.archive.nrw.de/landesarchiv-nrw/geschichte-erfahren/familienforschung/familienforschung-digital/indexdaten-zu-den). A letra só aparece na primeira? O livro tem foto, mas não tem busca por nome. Abra o catálogo pelo código e procure o cartório (*Standesamt*), o tipo de livro e o ano.
+3. No óbito com índice, veja o campo **Rolle**. *Verstorbene Person* é quem morreu. *Anzeigende Person* é quem declarou.
+
+Exemplo inventado: Rita Curió procura o casamento dos avós, de 1890, no distrito de Lüdinghausen. Na série [P 9/9](https://www.archive.nrw.de/archivsuche?link=FINDBUCH-Fb_0D49B657-0EFA-4E78-974C-34661E8F6CD7), a lista de fotos tem H e S, e a de índices só tem S. O nome dá zero, mas vale folhear o livro de casamentos.
+
+*Engana* quando a série tem falha: confira se o livro do seu cartório e do seu ano está lá.
+
+Dica de [carloshbcabral](https://github.com/carloshbcabral), no [PR 40](https://github.com/jotage0410/genealogia-brasil/pull/40). Em 27/12/2026 ele viu essa diferença nas duas listas, e nós conferimos. Grátis e sem cadastro.
+
+### Alemanha: o resto do país
 Antes da unificação alemã (1871), o registro no Brasil frequentemente diz apenas "Prússia", "Hesse", "Baviera", "Pomerânia", "Hannover" ou "Alemanha". O registro civil alemão (*Standesamt*) começou em **1874** na Prússia e em **1876** no Império Alemão inteiro; antes disso, a fonte principal é a igreja.
 
-- **Religião muda o arquivo:** famílias evangélicas/luteranas têm livros digitalizados no [Archion](https://www.archion.de) (pago; endereço abriu em 27/12/2026); famílias católicas têm grande acervo gratuito no [Matricula Online](https://data.matricula-online.eu) (endereço abriu em 27/12/2026).
-- **Portos de embarque:** grande parte saiu por **Hamburgo** (listas preservadas desde 1850, disponíveis em bases indexadas como Ancestry e microfilmes no FamilySearch) ou por **Bremen** (parte destruída na guerra; índices sobreviventes e reconstruídos em [passagierlisten.de](https://www.passagierlisten.de), endereço abriu em 27/12/2026).
+- **Religião muda o arquivo:** famílias evangélicas/luteranas têm livros digitalizados no [Archion](https://www.archion.de) (pago); famílias católicas têm grande acervo gratuito no [Matricula Online](https://data.matricula-online.eu).
+- **Portos de embarque:** grande parte saiu por **Hamburgo** (listas preservadas desde 1850, disponíveis em bases indexadas como Ancestry e microfilmes no FamilySearch) ou por **Bremen** (parte destruída na guerra; índices sobreviventes e reconstruídos em [passagierlisten.de](https://www.passagierlisten.de)).
 - **No Brasil:** cruze com o [Instituto Martius-Staden](https://acervo.martiusstaden.org.br/Default.aspx), o AHRS (Rio Grande do Sul), o APESC (Santa Catarina), o DEAP (Paraná) e os livros das igrejas evangélicas (IECLB/IELB) das colônias.
 - **Mudança de fronteira:** parte da antiga Prússia, Pomerânia e Silésia hoje fica na **Polônia** ou na Rússia. Os livros antigos dessas regiões costumam estar nos arquivos estatais poloneses.
 
-### Polônia e Ucrânia
+Escrito por [brunomartinsmv](https://github.com/brunomartinsmv), no [PR 27](https://github.com/jotage0410/genealogia-brasil/pull/27). Em 27/12/2026 ele viu quais endereços abrem. **Ninguém fez ainda uma busca com nome aqui.** Se você fizer, conte o que deu.
+
+### Polônia: do índice ao livro
+Se a busca pelo nome não trouxer nada, procure a paróquia. O índice de nomes pode cobrir menos anos que as imagens. Para a mesma vila, confira a religião e a época antes de escolher o livro.
+
+1. Na [busca da Geneteka](https://geneteka.genealodzy.pl/index.php?rid=9680&w=07mz&op=gt), escolha a paróquia e a aba do ato: Urodzenia (nascimentos), Małżeństwa (casamentos) ou Zgony (óbitos). Confira o ano nos [registros indexados](https://geneteka.genealodzy.pl/rejestry.php?lang=pol&w=07mz). Nos [planos da Mazóvia](https://geneteka.genealodzy.pl/plany.php?wo=MZ), use Ctrl+F para localizar o arquivo pela paróquia. As datas dos planos podem estar desatualizadas.
+2. No [catálogo da GenBaza](https://genbaza.pl/metryki), escolha o arquivo, procure a paróquia e confira a religião. Para Nowy Secymin, abra **AP_Grodzisk Mazowiecki-73** e [Secymin ewangelickie](https://genbaza.pl/metryki/zecrak9w41/ap-grodzisk-mazowiecki-73/secymin-ew), a paróquia evangélica. Escolha o intervalo e o ano. U indica nascimentos, M casamentos e Z óbitos.
+3. Procure a lista alfabética no fim da seção de nascimentos (`SkU`), casamentos (`SkM`) ou óbitos. Ela pode começar na imagem do último registro. Anote o número do **ato**, que pode ser diferente da posição na lista e do número da imagem. Se não houver lista, folheie os atos daquele tipo no ano escolhido.
+4. Se as miniaturas indicarem intervalos de atos, abra o que inclui o seu. Se mostrarem só números de imagens, avance ou volte pelos números dos atos na margem. Confira o nome da pessoa ou do casal e compare os dados disponíveis, como data, aldeia e nomes dos pais, quando constarem. Se o nascimento foi em dezembro, veja também o livro do ano seguinte.
+
+Exemplo inventado. Rita Curió procura o casamento dos bisavós. A lista remete ao ato 5. Ela abre a miniatura `05-06` e confere os dois cônjuges antes de anotar os pais.
+
+**Controle em 27/12/2026.** Para Nowy Secymin, os planos citavam nascimentos a partir de 1868, mas a relação de registros indexados indicava 1857 a 1920. Confira o ano desejado mesmo dentro do intervalo. Na GenBaza, abrimos grátis e sem login o índice de 1864 em polonês e atos de 1874 em russo. Se atingir o limite diário de imagens para visitantes, anote onde parou e volte outro dia. Isso não indica uma lacuna no livro. Respeite as [regras de consulta](https://genbaza.pl/en/regulamin).
+
+### Polônia e Ucrânia: que império era
 Entre 1795 e 1918 a Polônia não existia como país independente: seu território estava dividido entre os impérios **Austro-Húngaro (Galícia)**, **Russo** e **Prussiano**. Por isso, imigrantes poloneses e ucranianos que entraram no Paraná, em Santa Catarina e no Rio Grande do Sul frequentemente aparecem nas listas de navio e certidões como **"austríacos"**, **"russos"** ou **"alemães"**.
 
-- **Índices gratuitos:** [Geneteka](https://geneteka.genealodzy.pl) (mantido pela Sociedade Genealógica Polonesa; endereço abriu em 27/12/2026, falta busca de controle). Filtre pela província (*województwo*) e teste o sobrenome sem sufixo feminino (`-ska` / `-ski`, `-owa` / `-ic`).
+- **Índices gratuitos:** [Geneteka](https://geneteka.genealodzy.pl) (mantido pela Sociedade Genealógica Polonesa). Filtre pela província (*województwo*) e teste o sobrenome sem sufixo feminino (`-ska` / `-ski`, `-owa` / `-ic`).
 - **Imagens oficiais:** [Szukaj w Archiwach](https://www.szukajwarchiwach.gov.pl), dos Arquivos Estatais da Polônia (retornou HTTP 403 para programa em 27/12/2026; abrir no navegador). Para partes da antiga Galícia e áreas católicas, confira também o [Matricula Online](https://data.matricula-online.eu).
 - **Igrejas no Brasil e na origem:** poloneses costumavam ser católicos latinos; ucranianos, greco-católicos ou ortodoxos. Em assentos antigos, a letra pode estar em latim, alemão, polonês ou cirílico (russo/ucraniano).
 - **No Brasil:** comece pelos PDFs da *Coleção Pontos de Acesso* do DEAP ([fontes/parana.md](../fontes/parana.md)), pelo índice do APESC (Santa Catarina) e pelo AHRS ([fontes/rio-grande-do-sul.md](../fontes/rio-grande-do-sul.md)).
 
+Escrito por [brunomartinsmv](https://github.com/brunomartinsmv), no [PR 27](https://github.com/jotage0410/genealogia-brasil/pull/27). Em 27/12/2026 ele viu quais endereços abrem. **Ninguém fez ainda uma busca com nome aqui.** Se você fizer, conte o que deu.
+
 ### Japão
 A imigração japonesa começou oficialmente em **1908** (navio *Kasato Maru*, porto de Santos) e deixou documentação detalhada tanto no Brasil quanto no Japão.
 
-- **No Brasil:** procure primeiro na [matrícula da Hospedaria de São Paulo](https://www.museudaimigracao.org.br/acervo/registro-de-matricula) e no acervo do [Museu Histórico da Imigração Japonesa no Brasil (Bunkyo)](https://www.bunkyo.org.br/br/museu-historico/) em São Paulo (endereço abriu em 27/12/2026; guarda listas de passageiros e fichas de imigrantes).
+- **No Brasil:** procure primeiro na [matrícula da Hospedaria de São Paulo](https://www.museudaimigracao.org.br/acervo/registro-de-matricula) e no acervo do [Museu Histórico da Imigração Japonesa no Brasil (Bunkyo)](https://www.bunkyo.org.br/br/museu-historico/) em São Paulo (guarda listas de passageiros e fichas de imigrantes).
 - **No Japão (*koseki*):** o registro familiar japonês (*koseki tohon* e *joseki*) reúne várias gerações da mesma família com datas, casamentos e filiação. Para pedir cópia na prefeitura japonesa (diretamente ou por despachante/consulado), você precisa saber a província (*ken*) e o endereço de domicílio familiar original (*honseki-chi*), além do nome escrito em **kanji**.
 - **Cuidado com a grafia:** o mesmo nome japonês aparece romanizado de jeitos bem diferentes nos cartórios brasileiros (`Takahashi`/`Tacahachi`, `Watanabe`/`Vatanabe`, `Kobayashi`/`Cobaiaxi`). Busque nos papéis da família um passaporte antigo, cartão de estrangeiro ou bilhete em japonês que traga os caracteres originais.
+
+Escrito por [brunomartinsmv](https://github.com/brunomartinsmv), no [PR 27](https://github.com/jotage0410/genealogia-brasil/pull/27). Em 27/12/2026 ele viu quais endereços abrem. **Ninguém fez ainda uma busca com nome aqui.** Se você fizer, conte o que deu.
 
 ### Síria e Líbano
 Até o fim da Primeira Guerra Mundial (1918), o território da Síria e do Líbano fazia parte do **Império Otomano**. Por isso, nos registros brasileiros do fim do século 19 e início do 20, quase todo imigrante sírio ou libanês aparece como **"turco"**, **"turco-asiático"** ou **"otomano"**.
@@ -141,6 +181,8 @@ Até o fim da Primeira Guerra Mundial (1918), o território da Síria e do Líba
 - **Nome e sobrenome mudam muito na transliteração:** nomes árabes foram escritos de ouvido pelos escrivães brasileiros (`Haddad`/`Hadad`/`Adade`, `Khoury`/`Cury`/`Kuri`, `Mansour`/`Mansur`, `Farah`/`Fara`). Além disso, muitos adotaram no Brasil o nome do pai ou da aldeia de origem como sobrenome da família.
 - **Onde procurar no Brasil:** processos de naturalização e registros de entrada no [SIAN](https://sian.an.gov.br), matrículas da Hospedaria de São Paulo, editais e anúncios comerciais na Hemeroteca Digital (muitos trabalhavam como mascates e comerciantes registrados em almanaques), e livros de batismo/casamento das igrejas **maronita**, **melquita** e **ortodoxa antioquina** no Brasil, que costumam anotar a aldeia de origem no Líbano ou na Síria.
 - **Lá fora:** há poucos registros digitalizados abertos em comparação à Europa. Depois de descobrir a aldeia (*qarya*) e a confissão religiosa nos papéis brasileiros, o caminho costuma ser a paróquia local, os registros civis (*ikhraj qayd* no Líbano) via consulado ou pesquisador local.
+
+Escrito por [brunomartinsmv](https://github.com/brunomartinsmv), no [PR 27](https://github.com/jotage0410/genealogia-brasil/pull/27). Em 27/12/2026 ele viu quais endereços abrem. **Ninguém fez ainda uma busca com nome aqui.** Se você fizer, conte o que deu.
 
 ## Antes de 1822
 Português no Brasil colonial: [Projeto Resgate](https://resgate.bn.gov.br), com papéis do Arquivo Histórico Ultramarino por capitania. A base "Movimentação de Portugueses no Brasil", do [Arquivo Nacional](https://www.gov.br/arquivonacional/pt-br/servicos/bases-de-dados/bases), tem 64 mil registros de 1808 a 1842, com idade, profissão e até descrição física.

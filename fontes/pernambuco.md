@@ -1,6 +1,6 @@
 # Pernambuco
 
-Quem conferiu e quando: brunomartinsmv, dezembro de 2026. Endereços verificados via HTTP em 27/12/2026; fontes que dependem de navegador, login ou estavam fora do ar no dia estão registradas honestamente abaixo.
+Quem conferiu e quando: brunomartinsmv, dezembro de 2026. Endereços verificados via HTTP em 27/12/2026; fontes que dependem de navegador, login ou estavam fora do ar no dia estão registradas abaixo.
 
 ## Pela internet
 

@@ -9,7 +9,7 @@ Os escrivães e padres raramente anotavam o nome do povo com precisão. Para ach
 - **séculos 16 a 18:** "gentio da terra", "índio", "índia", "índio forro", "administrado" (indígena submetido a tutela ou trabalho compulsório em fazenda), "neófito", "aldeado";
 - **século 19 em diante:** "índio domesticado", "índio manso", "caboclo", "bugre" (termo pejorativo comum no Sul e Sudeste do século 19), "natural da aldeia de...".
 
-No século 18, após o **Diretório dos Índios (1757)**, muitos antigos aldeamentos foram transformados em vilas com nomes portugueses, e moradores indígenas passaram a receber sobrenomes portugueses (muitas vezes o sobrenome do padrinho, do diretor do aldeamento ou nomes de devoção como dos Santos, da Silva, de Jesus e Pereira). Um sobrenome português comum não descarta origem indígena.
+No século 18, após o **[Diretório dos Índios](https://www2.senado.leg.br/bdsf/handle/id/518740) (1757)**, muitos antigos aldeamentos foram transformados em vilas com nomes portugueses, e moradores indígenas passaram a receber sobrenomes portugueses (muitas vezes o sobrenome do padrinho, do diretor do aldeamento ou nomes de devoção como dos Santos, da Silva, de Jesus e Pereira). Um sobrenome português comum não descarta origem indígena.
 
 ## Onde procurar
 

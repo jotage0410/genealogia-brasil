@@ -96,7 +96,8 @@ def fichas(d, chave, nome, avisos):
 def tem_morte(texto):
     """O texto diz que a pessoa morreu? Vale data, "já falecida", "1901 a 1980"."""
     t = str(texto or '')
-    return not SEM_NOTICIA.search(t) and bool(MORTE.search(t) or re.search(r'\d{4}\s*(?:a|até|-|\u2013)\s*\d{4}', t))
+    faixas = re.sub(r'\bcitad[oa]s?\b[^,;.]*', '', t, flags=re.I)  # "citada de 1950 a 1960" não é nascimento e morte
+    return not SEM_NOTICIA.search(t) and bool(MORTE.search(t) or re.search(r'\d{4}\s*(?:a|até|-|\u2013)\s*\d{4}', faixas))
 
 
 def parece_viva(p, docs, hoje):

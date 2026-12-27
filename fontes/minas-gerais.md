@@ -1,6 +1,6 @@
 # Minas Gerais
 
-Quem conferiu e quando: brunomartinsmv, dezembro de 2026. Endereços abertos verificados via HTTP em 27/12/2026; fontes que pedem login ou busca interativa estão marcadas honestamente na coluna Controle.
+Quem conferiu e quando: brunomartinsmv, dezembro de 2026. Endereços abertos verificados via HTTP em 27/12/2026; fontes que pedem login ou busca interativa estão marcadas na coluna Controle.
 
 ## Pela internet
 

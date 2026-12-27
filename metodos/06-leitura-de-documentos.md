@@ -40,6 +40,12 @@
 
 Trocar um pelo outro transforma um irmão em filho. Desenhe antes de concluir.
 
+**O processo pode provar o que o livro da igreja não diz.** Serve quando a avó troca de sobrenome em cada papel ou o casamento antigo não traz o sobrenome da família.
+1. Procure o processo de qualquer neto ou bisneto do casal, não só o do seu antepassado. A árvore de cima é a mesma.
+2. Leia do começo ao fim: pedido, testemunhas, árvore e cópias dos assentos.
+3. Compare cada cópia com o livro original. A cópia ajuda a ler tinta apagada.
+4. Separe o que é assento copiado do que a testemunha "ouviu dizer aos antigos". O segundo é memória: vale como provável até achar o assento.
+
 ## Como ler
 1. Veja o livro: lugar, ano, o que é. O título no site pode estar errado. A página diz a paróquia dela.
 2. Leia dois ou três assentos vizinhos para aprender a letra e a fórmula do padre.
@@ -50,6 +56,20 @@ Trocar um pelo outro transforma um irmão em filho. Desenhe antes de concluir.
 7. Confira o ano pelos vizinhos da folha. O padre também erra.
 
 A máquina troca "sessenta" por "setenta". Toda data que pesa numa conclusão se lê na foto.
+
+## Quando há dois livros do mesmo ato
+
+Uma cópia enviada a outra repartição pode resumir o registro. Se faltar o nome do pai, procure o livro da própria igreja. Os números dos assentos podem mudar de uma versão para outra.
+
+Exemplo na Ucrânia, na igreja luterana de Santa Maria de Elisavetgrad, hoje Kropyvnytskyi. O Arquivo Regional de Kirovohrad guarda os livros no fundo 834, inventário 1.
+
+1. Escolha [nascimentos de 1858 a 1888](http://archium.krop.archives.gov.ua/file-viewer/4816), [casamentos de 1859 a 1889](http://archium.krop.archives.gov.ua/file-viewer/4817) ou [óbitos de 1859 a 1891](http://archium.krop.archives.gov.ua/file-viewer/4818).
+2. Em **Всі зображення** (todas as imagens), escolha uma imagem e procure o ano. O número da imagem conta também capas e folhas em branco.
+3. Compare data, nomes do casal e lugar. No batismo, confira também os padrinhos. Anote em separado o número e a folha de cada versão.
+
+Exemplo inventado. A cópia do casamento de Bento Jatobá e Rita Curió só dá as idades. No livro da igreja, o mesmo casal, na mesma data, tem o pai do noivo identificado. Cite o livro local para essa filiação. A cópia vem do mesmo ato e não é uma segunda testemunha.
+
+Em 27/12/2026, os três livros abriram grátis, sem cadastro, por HTTP. A comparação mostrou um casamento com o pai no livro local e um batismo com numeração diferente nas duas versões. Os intervalos são os do catálogo e podem ter lacunas.
 
 ## Ano borrado: confira pelo dia da semana
 Serve quando o ano está manchado, ou quando a cópia datilografada e o manuscrito discordam. Só funciona se o papel diz o dia da semana.

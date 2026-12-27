@@ -9,7 +9,7 @@ Antes de concluir que o livro sumiu, monte a **árvore do lugar**.
 - **Município novo:** o distrito onde a família morava só se emancipou depois do evento. O registro civil ficou no cartório do município-mãe (ou num cartório distrital que só abriu anos depois).
 - **Comarca diferente:** inventários, testamentos e processos judiciais ficam na sede da comarca da época, que muitas vezes atendia vários municípios vizinhos.
 - **Freguesia e diocese da época:** a paróquia antiga cobria dezenas de quilômetros, e os livros podem ter ido para a cúria da diocese a que a paróquia pertencia naquele ano, não a diocese atual.
-- **Mudança de nome:** vilas e cidades mudaram de nome na passagem do Império para a República e na reforma toponímica de 1943 (Decreto-Lei 5.901/1943, que eliminou nomes repetidos no país).
+- **Mudança de nome:** vilas e cidades mudaram de nome na passagem do Império para a República e na reforma toponímica de 1943 ([Decreto-Lei 5.901/1943](https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-5901-21-outubro-1943-415891-publicacaooriginal-1-pe.html), que mandou acabar com nomes repetidos no país).
 - **Mudança de estado ou território:** o Paraná foi parte de São Paulo até 1853; o Tocantins era Goiás até 1988; Mato Grosso do Sul era Mato Grosso até 1977; Alagoas era Pernambuco até 1817; o Triângulo Mineiro era Goiás até 1816; e entre 1943 e 1946 existiram os territórios federais do Iguaçu e de Ponta Porã.
 
 ## Passo a passo para montar a árvore do lugar
