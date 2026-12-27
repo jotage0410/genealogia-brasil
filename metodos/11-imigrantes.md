@@ -34,7 +34,8 @@ A [certidão de naturalização](https://www.gov.br/pt-br/servicos/obter-certida
 | Espanha | Registro civil da vila, de 1871 em diante, e o arquivo da diocese. [Passo a passo](#espanha-por-onde-começar) |
 | Alemanha | [Renânia do Norte-Vestfália](#alemanha-renânia-do-norte-vestfália), registro civil com foto. Para o resto, [comece pela religião da família](#alemanha-o-resto-do-país) |
 | Polônia | [Geneteka e GenBaza](#polônia-do-índice-ao-livro), índices e livros da Mazóvia. Outras regiões: [três impérios, três arquivos](#polônia-e-ucrânia-que-império-era) |
-| Ucrânia | [Que império era](#polônia-e-ucrânia-que-império-era). Achou dois livros do mesmo ato? [Veja a diferença](06-leitura-de-documentos.md) |
+| Hungria | [Aldeias alemãs do Bakony](#hungria-aldeias-alemãs-do-bakony-em-veszprém), livros de igreja |
+| Ucrânia | [Que império era](#polônia-e-ucrânia-que-império-era). Achou dois livros do mesmo ato? [Veja a diferença](06-leitura-de-documentos.md#quando-há-dois-livros-do-mesmo-ato) |
 | Japão | Hospedaria de São Paulo, museu da Bunkyo e o [*koseki*](#japão), o registro de família |
 | Síria e Líbano | [SIAN, hospedaria e as igrejas daqui](#síria-e-líbano) |
 
@@ -99,7 +100,7 @@ Serve quando você já sabe a **vila** de onde a pessoa saiu e procura os pais d
 
 Exemplo inventado. O papel de Rita Curió diz só “Quenxe”. Na [planilha oficial](https://abertos.xunta.gal/catalogo/territorio-vivienda-transporte/-/dataset/0270/nomenclator-galicia), abra o CSV com ponto e vírgula como separador. Filtre **Nome Lugar NG2025** pelo valor exato Quenxe. Há duas linhas em A Coruña. Redonda (San Pedro) fica no município de Corcubión e Lemaio (Santa Mariña) em A Laracha. A província sozinha não resolve. Se o casamento de Rita indicar Corcubión, comece pelos batismos de San Pedro de Redonda. Se faltar essa pista, confira as duas paróquias.
 
-O [CSV disponível em 27/12/2026](https://abertos.xunta.gal/catalogo/territorio-vivienda-transporte/-/dataset/0270/nomenclator-galicia/001/descarga-directa-ficheiro.csv) é gratuito, sem cadastro. A edição aprovada em 2026 conserva os cabeçalhos NG2003 e NG2025. Compare as grafias e confirme no livro a divisão paroquial da época.
+O [CSV disponível em 27/12/2026](https://abertos.xunta.gal/catalogo/territorio-vivienda-transporte/-/dataset/0270/nomenclator-galicia/001/descarga-directa-ficheiro.csv) é gratuito, sem cadastro. A edição aprovada em 2026 conserva os cabeçalhos NG2003 e NG2025. Compare as grafias e confirme no livro a divisão paroquial da época. Dica de [carloshbcabral](https://github.com/carloshbcabral), no [PR 41](https://github.com/jotage0410/genealogia-brasil/pull/41).
 
 Exemplo inventado: o casamento de Simão Curió, no Brasil, diz que ele nasceu em 1880 na Vila do Cedro, na Espanha. O pedido vai para o registro civil da vila, e a certidão deve dar os pais e os avós.
 
@@ -154,7 +155,7 @@ Se a busca pelo nome não trouxer nada, procure a paróquia. O índice de nomes 
 
 Exemplo inventado. Rita Curió procura o casamento dos bisavós. A lista remete ao ato 5. Ela abre a miniatura `05-06` e confere os dois cônjuges antes de anotar os pais.
 
-**Controle em 27/12/2026.** Para Nowy Secymin, os planos citavam nascimentos a partir de 1868, mas a relação de registros indexados indicava 1857 a 1920. Confira o ano desejado mesmo dentro do intervalo. Na GenBaza, abrimos grátis e sem login o índice de 1864 em polonês e atos de 1874 em russo. Se atingir o limite diário de imagens para visitantes, anote onde parou e volte outro dia. Isso não indica uma lacuna no livro. Respeite as [regras de consulta](https://genbaza.pl/en/regulamin).
+**Controle em 27/12/2026.** Para Nowy Secymin, os planos citavam nascimentos a partir de 1868, mas a relação de registros indexados indicava 1857 a 1920. Confira o ano desejado mesmo dentro do intervalo. Na GenBaza, abrimos grátis e sem login o índice de 1864 em polonês e atos de 1874 em russo. Se atingir o limite diário de imagens para visitantes, anote onde parou e volte outro dia. Isso não indica uma lacuna no livro. Respeite as [regras de consulta](https://genbaza.pl/en/regulamin). Dica de [carloshbcabral](https://github.com/carloshbcabral), no [PR 36](https://github.com/jotage0410/genealogia-brasil/pull/36).
 
 ### Polônia e Ucrânia: que império era
 Entre 1795 e 1918 a Polônia não existia como país independente: seu território estava dividido entre os impérios **Austro-Húngaro (Galícia)**, **Russo** e **Prussiano**. Por isso, imigrantes poloneses e ucranianos que entraram no Paraná, em Santa Catarina e no Rio Grande do Sul frequentemente aparecem nas listas de navio e certidões como **"austríacos"**, **"russos"** ou **"alemães"**.
@@ -165,6 +166,21 @@ Entre 1795 e 1918 a Polônia não existia como país independente: seu territór
 - **No Brasil:** comece pelos PDFs da *Coleção Pontos de Acesso* do DEAP ([fontes/parana.md](../fontes/parana.md)), pelo índice do APESC (Santa Catarina) e pelo AHRS ([fontes/rio-grande-do-sul.md](../fontes/rio-grande-do-sul.md)).
 
 Escrito por [brunomartinsmv](https://github.com/brunomartinsmv), no [PR 27](https://github.com/jotage0410/genealogia-brasil/pull/27). Em 27/12/2026 ele viu quais endereços abrem. **Ninguém fez ainda uma busca com nome aqui.** Se você fizer, conte o que deu.
+
+### Hungria: aldeias alemãs do Bakony, em Veszprém
+Serve quando o papel do Brasil diz só "natural da Hungria" e você já tem uma pista da aldeia.
+
+1. No FamilySearch, procure o nome nas três línguas: Tamás, Thomas, Tomás. Em húngaro, o sobrenome vem antes.
+2. Procure o casamento na paróquia da **noiva**, e não só na do noivo.
+3. Confira o nome antigo da aldeia. Farkasgyepű aparece como Koplaló nos livros de Jákó.
+4. Compare o número da casa no casamento e no batismo dos filhos. Ele separa famílias com o mesmo nome.
+5. Faça a conta da idade do casamento e procure o batismo naquele ano.
+
+Exemplo inventado: Bento Jatobá, da casa 12, casa em 1850. Em 1853 há o batismo de um filho na casa 12, com os mesmos pais. É o mesmo casal.
+
+*Engana* quando a idade do casamento está errada: já apareceu diferença de quatro anos. E há batismo que não está no índice, só na imagem.
+
+Dica de [BWismek](https://github.com/BWismek), na [issue 29](https://github.com/jotage0410/genealogia-brasil/issues/29), que leu livros de três paróquias, de 1818 a 1892, em 27/12/2026.
 
 ### Japão
 A imigração japonesa começou oficialmente em **1908** (navio *Kasato Maru*, porto de Santos) e deixou documentação detalhada tanto no Brasil quanto no Japão.

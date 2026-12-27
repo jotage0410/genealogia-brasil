@@ -69,7 +69,7 @@ Exemplo na Ucrânia, na igreja luterana de Santa Maria de Elisavetgrad, hoje Kro
 
 Exemplo inventado. A cópia do casamento de Bento Jatobá e Rita Curió só dá as idades. No livro da igreja, o mesmo casal, na mesma data, tem o pai do noivo identificado. Cite o livro local para essa filiação. A cópia vem do mesmo ato e não é uma segunda testemunha.
 
-Em 27/12/2026, os três livros abriram grátis, sem cadastro, por HTTP. A comparação mostrou um casamento com o pai no livro local e um batismo com numeração diferente nas duas versões. Os intervalos são os do catálogo e podem ter lacunas.
+Em 27/12/2026, os três livros abriram grátis, sem cadastro, por HTTP. A comparação mostrou um casamento com o pai no livro local e um batismo com numeração diferente nas duas versões. Os intervalos são os do catálogo e podem ter lacunas. Dica de [carloshbcabral](https://github.com/carloshbcabral), no [PR 38](https://github.com/jotage0410/genealogia-brasil/pull/38).
 
 ## Ano borrado: confira pelo dia da semana
 Serve quando o ano está manchado, ou quando a cópia datilografada e o manuscrito discordam. Só funciona se o papel diz o dia da semana.

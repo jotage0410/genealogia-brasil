@@ -26,7 +26,7 @@ Se a família tinha vínculos com Portugal, vale procurar um **processo de impos
 
 Exemplo inventado. Bento Jatobá morreu em Angola. No processo de Lisboa, a cópia do batismo da filha Rita indica a freguesia da mãe. É por essa freguesia que começa a busca do casamento dos pais.
 
-Em pesquisa do século XX, encontramos traslados de Angola num processo de Lisboa 3. A [notícia do arquivo de 2015](https://publicacoes.sgmf.gov.pt/Arquivo/Newsletters/Newsletter_37_Jul-Set_15.htm) registra a digitalização de Lisboa 9A e Lisboa 13. A cobertura varia por serviço. Em 27/12/2026 o catálogo não respondeu ao novo teste. Se só achar a descrição, confira os [serviços e preços do arquivo](https://www.sgmf.gov.pt/conhecer-o-arquivo/) antes de pedir cópias.
+Em pesquisa do século XX, encontramos traslados de Angola num processo de Lisboa 3. A [notícia do arquivo de 2015](https://publicacoes.sgmf.gov.pt/Arquivo/Newsletters/Newsletter_37_Jul-Set_15.htm) registra a digitalização de Lisboa 9A e Lisboa 13. A cobertura varia por serviço. Em 27/12/2026 o catálogo não respondeu ao novo teste. Se só achar a descrição, confira os [serviços e preços do arquivo](https://www.sgmf.gov.pt/conhecer-o-arquivo/) antes de pedir cópias. Dica de [carloshbcabral](https://github.com/carloshbcabral), no [PR 39](https://github.com/jotage0410/genealogia-brasil/pull/39).
 
 ## Testamento
 O índice costuma dar livro e folha. A data final é, muitas vezes, a da morte: separa homônimos. Leia quem é testamenteiro e quem ganha lembrança. Afilhado e sobrinho aparecem ali.

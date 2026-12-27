@@ -165,6 +165,33 @@ class Vivos(Base):
         self.assertEqual((nina['vivo'], nina['anos']), (False, '1938 a 1990'))
         self.assertTrue(any('Zeca' in a for a in avisos))
 
+    def familia_com_tios(self):
+        self.grava(pessoas={'pessoas': [
+            {'pos': 1, 'nome': 'Clara Sabiá', 'sexo': 'F', 'vivo': True, 'irmaos': [{'nome': 'Breno Sabiá', 'sexo': 'M', 'vivo': True}]},
+            {'pos': 2, 'nome': 'Renato Sabiá', 'sexo': 'M', 'vivo': True, 'nasc': {'ano': 1955}, 'irmaos': [
+                {'nome': 'Rita Curió', 'sexo': 'F', 'anos': 'nasceu em 1950', 'nota': 'Mora na rua do Cedro.', 'filhos': [{'nome': 'Iara Curió', 'sexo': 'F'}]},
+                {'nome': 'Bento Sabiá', 'sexo': 'M', 'anos': '1948 a 1999', 'nota': 'Morava com Rita Curió.', 'lado': 'pai'}]}]})
+
+    def test_irmaos_de_quem_esta_vivo_aparecem(self):
+        self.familia_com_tios()
+        pagina, d, _, _ = self.monta()
+        self.assertEqual([x['nome'] for x in d['pessoas'][0]['irmaos']], ['Breno Sabiá'])
+        rita, bento = d['pessoas'][1]['irmaos']
+        self.assertEqual(rita, {'nome': 'Rita Curió', 'sexo': 'F', 'nivel': 'certo', 'filhos': [{'nome': 'Iara Curió', 'sexo': 'F', 'vivo': True}], 'vivo': True})
+        self.assertEqual((bento['vivo'], bento['anos'], bento['lado']), (False, '1948 a 1999', 'pai'))
+        self.assertNotIn('rua do Cedro', pagina)
+        self.assertNotIn('nasc', d['pessoas'][1])
+
+    def test_irmaos_de_quem_esta_vivo_sem_vivos_nao_vazam(self):
+        self.familia_com_tios()
+        _, d, _, _ = self.monta(sem_vivos=True)
+        escrito = json.dumps(d, ensure_ascii=False)
+        for nome in ('Clara', 'Breno', 'Renato', 'Rita', 'Curió', 'Iara', 'rua do Cedro'):
+            self.assertFalse(nome in escrito, nome)
+        rita, bento = d['pessoas'][1]['irmaos']
+        self.assertEqual((rita['nome'], rita['filhos'][0]['nome']), (monta.ESCONDIDO, monta.ESCONDIDO))
+        self.assertEqual((bento['nome'], bento['nota']), ('Bento Sabiá', 'Morava com uma pessoa viva.'))
+
 
 class SemNomes(Base):
     def troca(self, texto, vivos=None, mortos=('Otávio Jequitibá',), lugares=()):

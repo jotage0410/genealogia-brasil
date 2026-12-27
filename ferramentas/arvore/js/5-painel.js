@@ -30,13 +30,11 @@ function htmlFamilia(pos) {
     if (usa(par)) lin.push([eMulher(f) ? 'Teve a filha com' : 'Teve o filho com', chipPessoa(par)]);
   }
   const op = paresDe(pos); if (op.length) lin.push(['Também teve filhos com', op.map(x => botaoIrm(x, NIVEIS[x.nivel].rot)).join('')]);
-  if (!VIVOS.has(pos)) {
-    const fv = filhosVivos(pos); if (fv.length) lin.push([fv.length > 1 ? 'Outros filhos' : fv[0].sexo === 'F' ? 'Outra filha' : 'Outro filho', fv.map(x => botaoIrm(x)).join('')]);
-    const li = irmaosDe(pos); if (li.length) lin.push([li.length > 1 ? 'Irmãos' : li[0].sexo === 'F' ? 'Irmã' : 'Irmão', listaIrm(pos)]);
-    const g = new Map();
-    for (const x of p.irmaos_e_filhos || []) { const k = maiuscula(x.relacao || 'parente'); if (!g.has(k)) g.set(k, []); g.get(k).push(x); }
-    for (const [k, l] of g) lin.push([esc(l.length > 1 ? plural(k) : k), l.map(x => `<p class="parente">${T(x.nome)}${x.nota ? `<small>${T(x.nota)}</small>` : ''}</p>`).join('')]);
-  }
+  const fv = filhosVivos(pos); if (fv.length) lin.push([fv.length > 1 ? 'Outros filhos' : fv[0].sexo === 'F' ? 'Outra filha' : 'Outro filho', fv.map(x => botaoIrm(x)).join('')]);
+  const li = irmaosDe(pos); if (li.length) lin.push([li.length > 1 ? 'Irmãos' : li[0].sexo === 'F' ? 'Irmã' : 'Irmão', listaIrm(pos)]);
+  const g = new Map();
+  for (const x of p.irmaos_e_filhos || []) { const k = maiuscula(x.relacao || 'parente'); if (!g.has(k)) g.set(k, []); g.get(k).push(x); }
+  for (const [k, l] of g) lin.push([esc(l.length > 1 ? plural(k) : k), l.map(x => `<p class="parente">${T(x.nome)}${x.nota ? `<small>${T(x.nota)}</small>` : ''}</p>`).join('')]);
   return lin.length ? bloco('Família', `<dl class="fam">${lin.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`) : '';
 }
 const plural = k => k.replace(/^Filho(?=,|$)/, 'Filhos').replace(/^Filha(?=,|$)/, 'Filhas').replace(/^Irmão(?=,|$| )/, 'Irmãos').replace(/^Irmã(?=,|$| )/, 'Irmãs').replace(/provável$/, 'prováveis');
@@ -59,7 +57,7 @@ function htmlPessoa(pos) {
     <h2 tabindex="-1">${T(vivo && estado.esconder ? ESCONDIDO : p.nome)}</h2>
     ${vivo ? `<p class="anosP">${eMulher(pos) ? 'Viva' : 'Vivo'}</p>` : p.anos ? `<p class="anosP">${T(maiuscula(p.anos))}</p>` : ''}
     <p class="par">${esc(parentesco(pos))}.</p></header>`;
-  if (vivo) return cab + `<div class="corpo"><p class="nota">De quem está vivo a página só mostra o nome.</p>${htmlImplexo(pos)}${htmlFamilia(pos)}</div>`;
+  if (vivo) return cab + `<div class="corpo"><p class="nota">De quem está vivo a página só mostra o nome e a família.</p>${htmlImplexo(pos)}${htmlFamilia(pos)}</div>`;
   const nivelBox = `<div class="nivel">${amostra(n, tr)}<div><h3>${NIVEIS[n].rot}</h3>
       <p>${T(ps.por_que || NIVEIS[n].diz)}</p>
       ${ps.contra ? `<h4>O que pesa contra</h4><p>${T(ps.contra)}</p>` : ''}${ps.falta ? `<h4>${n === 'certo' ? 'Papel para guardar' : 'O que falta'}</h4><p>${T(ps.falta)}</p>` : ''}

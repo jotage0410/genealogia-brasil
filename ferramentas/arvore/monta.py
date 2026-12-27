@@ -373,6 +373,23 @@ def monta(dados, fotos, sem_vivos=False, hoje=None):
         for y in x.get('irmaos') or []:
             anota(y)
 
+    def dos_lados(p, campos):
+        """Irmãos, pares e outros parentes da ficha, já sem o que não se mostra de quem está vivo."""
+        pos, tratados = p['pos'], []
+        for k in campos:
+            ok = [x for x in lista(p.get(k)) if isinstance(x, dict) and x.get('nome')]
+            if len(ok) < len(lista(p.get(k))):
+                avisos.append(f'{pos}: em "{k}", {len(lista(p.get(k))) - len(ok)} sem nome, pulado')
+            p[k] = [parente(x, ger(pos), hoje, tratados) for x in ok]
+            for x in p[k]:
+                if k != 'irmaos_e_filhos' and x.get('nivel') not in NIVEIS:
+                    if x.get('nivel'):
+                        avisos.append(f'{pos}: nível desconhecido em "{k}": {x["nivel"]}')
+                    x['nivel'] = 'familia' if x.get('nivel') or k == 'pares' else 'certo'
+                anota(x)
+        if tratados:
+            avisos.append(f'{pos} {p["nome"]}: parentes sem notícia de morte, tratados como vivos: {", ".join(tratados)}')
+
     motivo_avisado = set()
     for p in validas:
         pos = p['pos']
@@ -389,7 +406,7 @@ def monta(dados, fotos, sem_vivos=False, hoje=None):
         if motivo and raiz_g not in motivo_avisado:
             motivo_avisado.add(raiz_g)
             avisos.append(f'{pos} {p["nome"]}: {motivo}. Foi tratada como viva. Se já morreu, preencha "morte" (sem data, escreva "Já morreu")')
-        if grupo_vivo[raiz_g]:  # de quem está vivo só entram o nome e o sexo
+        if grupo_vivo[raiz_g]:  # de quem está vivo só entram o nome, o sexo e os irmãos
             vivos.add(pos)
             nomes_grupo = []
             for m in grupos[raiz_g]:
@@ -399,6 +416,9 @@ def monta(dados, fotos, sem_vivos=False, hoje=None):
             ficha_viva = {'pos': pos, 'nome': p['nome'], 'sexo': p.get('sexo') or canon.get('sexo'), 'vivo': True, 'nivel': 'certo'}
             if p.get('mesmo_que'):
                 ficha_viva['mesmo_que'] = p['mesmo_que']
+            elif p.get('irmaos'):
+                ficha_viva['irmaos'] = p['irmaos']
+                dos_lados(ficha_viva, ('irmaos',))
             pessoas.append(ficha_viva)
             continue
         p['vivo'] = False
@@ -422,20 +442,7 @@ def monta(dados, fotos, sem_vivos=False, hoje=None):
         p['fatos'] = fatos
         p['passo'] = p.get('passo') if isinstance(p.get('passo'), dict) else {}
         p['passo']['docs'] = [str(x) for x in lista(p['passo'].get('docs'))]
-        tratados = []
-        for k in ('irmaos', 'pares', 'irmaos_e_filhos'):
-            ok = [x for x in lista(p.get(k)) if isinstance(x, dict) and x.get('nome')]
-            if len(ok) < len(lista(p.get(k))):
-                avisos.append(f'{pos}: em "{k}", {len(lista(p.get(k))) - len(ok)} sem nome, pulado')
-            p[k] = [parente(x, ger(pos), hoje, tratados) for x in ok]
-            for x in p[k]:
-                if k != 'irmaos_e_filhos' and x.get('nivel') not in NIVEIS:
-                    if x.get('nivel'):
-                        avisos.append(f'{pos}: nível desconhecido em "{k}": {x["nivel"]}')
-                    x['nivel'] = 'familia' if x.get('nivel') or k == 'pares' else 'certo'
-                anota(x)
-        if tratados:
-            avisos.append(f'{pos} {p["nome"]}: parentes sem notícia de morte, tratados como vivos: {", ".join(tratados)}')
+        dos_lados(p, ('irmaos', 'pares', 'irmaos_e_filhos'))
         anota(p)
         pessoas.append(p)
     if 1 not in vistos:
@@ -630,24 +637,27 @@ def monta(dados, fotos, sem_vivos=False, hoje=None):
 
 def tira_vivos(esc, pessoas, docs, historias, arqs, avisos):
     """A versão que pode ser mostrada: sem os nomes, e sem as fotos de papéis que citam gente viva."""
+    def parentes(l):
+        r = []
+        for x in l:
+            y = {k: v if k in ('nome', 'outros_nomes', 'filhos', 'irmaos', 'par') else esc.tudo(v, ('docs', 'hist')) for k, v in x.items()}
+            y['nome'] = ESCONDIDO if x['vivo'] else x['nome']
+            if y.get('par') in esc.vivos:
+                y['par'] = ESCONDIDO
+            for k in ('filhos', 'irmaos'):
+                if x.get(k):
+                    y[k] = parentes(x[k])
+            r.append(y)
+        return r
+
     novas = []
     for p in pessoas:
         if p['vivo']:
-            novas.append({**p, 'nome': ESCONDIDO})
+            q = {**p, 'nome': ESCONDIDO}
+            if p.get('irmaos'):
+                q['irmaos'] = parentes(p['irmaos'])
+            novas.append(q)
             continue
-
-        def parentes(l):
-            r = []
-            for x in l:
-                y = {k: v if k in ('nome', 'outros_nomes', 'filhos', 'irmaos', 'par') else esc.tudo(v, ('docs', 'hist')) for k, v in x.items()}
-                y['nome'] = ESCONDIDO if x['vivo'] else x['nome']
-                if y.get('par') in esc.vivos:
-                    y['par'] = ESCONDIDO
-                for k in ('filhos', 'irmaos'):
-                    if x.get(k):
-                        y[k] = parentes(x[k])
-                r.append(y)
-            return r
         q = {k: v if k in ('nome', 'outros_nomes', 'irmaos', 'pares', 'irmaos_e_filhos', 'id') else esc.tudo(v, ('lugar', 'docs')) for k, v in p.items()}
         for k in ('irmaos', 'pares', 'irmaos_e_filhos'):
             q[k] = parentes(p[k])
@@ -752,7 +762,7 @@ def main(argv=None):
     pagina, avisos, n = monta(dados, fotos, o.sem_vivos)
     saida.write_text(pagina, 'utf-8')
     print(f'{saida}  {len(pagina.encode()) / 1048576:.1f} MB. Pessoas: {n["pessoas"]}, documentos: {n["documentos"]}, fotos: {n["fotos"]}, lugares: {n["lugares"]}, histórias: {n["historias"]}.')
-    print(f' {n["vivos"]} {"pessoa viva" if n["vivos"] == 1 else "pessoas vivas"}: ' + ('os nomes não estão no arquivo.' if o.sem_vivos else 'só o nome e o sexo estão no arquivo. Para mostrar a outras pessoas, use --sem-vivos.'))
+    print(f' {n["vivos"]} {"pessoa viva" if n["vivos"] == 1 else "pessoas vivas"}: ' + ('os nomes não estão no arquivo.' if o.sem_vivos else 'só o nome, o sexo e os irmãos estão no arquivo. Para mostrar a outras pessoas, use --sem-vivos.'))
     for x in avisos:
         print(' aviso:', x)
 

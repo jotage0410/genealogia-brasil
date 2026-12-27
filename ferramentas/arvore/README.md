@@ -45,7 +45,7 @@ O programa nunca muda os seus dados. O que estiver fora do formato é pulado, e 
 A página protege quem está vivo:
 
 - Marque a pessoa com `"vivo": true`.
-- De quem está vivo, só o nome e o sexo entram na página. Datas, lugares, fatos e textos da ficha ficam de fora.
+- De quem está vivo, só o nome, o sexo e os irmãos entram na página. Irmão vivo também só leva nome e sexo. Datas, lugares, fatos e textos da ficha ficam de fora.
 - O papel dessa pessoa nos documentos também sai, com um aviso. O documento fica. Se for o registro de nascimento dela, a data continua à vista: o melhor é não incluir esse documento.
 - Se não há notícia da morte e a pessoa nasceu há menos de 110 anos, o programa trata como viva e avisa. Se ela já morreu e você não sabe a data, escreva `"morte": {"texto": "Já morreu"}`.
 - O mesmo vale para irmãos, tios e outros parentes.

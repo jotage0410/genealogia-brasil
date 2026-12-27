@@ -5,7 +5,7 @@ const IL = 86, IH = 42, IC = 8, IVAO = 16, GVAO = 18;
 
 const nomeIrm = x => estado.esconder && x.vivo ? ESCONDIDO : aspas(x.nome);
 const anosIrm = x => x.vivo ? (x.sexo === 'F' ? 'viva' : 'vivo') : x.anos || '';
-const irmaosDe = pos => VIVOS.has(pos) ? [] : (PES.get(pos)?.irmaos || []).map((x, i) => ({ ...x, i, pos })).filter(x => x.nivel !== 'pista' || estado.pistas);
+const irmaosDe = pos => (PES.get(pos)?.irmaos || []).map((x, i) => ({ ...x, i, pos })).filter(x => x.nivel !== 'pista' || estado.pistas);
 /* Irmão só aparece com os pais à mostra: a linha sai do casal */
 const irmAberto = pos => estado.irmaos !== estado.irmX.has(pos) && !estado.fechados.has(pos);
 /* Pares: outras pessoas com quem o antepassado teve filhos. A chave é "12:p0". O irmão com `par` igual ao nome desce dessa pessoa. */
@@ -23,7 +23,7 @@ const tioDe = x => { const g = ger(x.pos), t = x.sexo === 'F' ? 'tia' : 'tio'; r
 /* De que lado do casal a pessoa fica: -1 esquerda, 1 direita. O homem fica à esquerda, menos quando é ele (ou ela) que
    tem outro casamento e os filhos estão do outro lado: aí o casal troca de lugar, para as linhas não se cruzarem. */
 const memoLado = new Map([[1, 1]]);
-const temMeio = (pos, l) => !VIVOS.has(pos) && (PES.get(pos)?.irmaos || []).some(x => x.lado === l);
+const temMeio = (pos, l) => (PES.get(pos)?.irmaos || []).some(x => x.lado === l);
 function ladoDe(pos) {
   if (!memoLado.has(pos)) {
     const f = pos >> 1, s = ladoDe(f), troca = temMeio(f, s > 0 ? 'pai' : 'mae');
@@ -85,14 +85,14 @@ const caixaIrm = (x, cx, y, h, chave, cls = '', L = IL) => {
   g.append(textoCaixa(nomeIrm(x), anosIrm(x), L, h, h > IH + 8 ? 12 : 10.5)); return g;
 };
 
-/* Sobrinhos: descem para a linha de baixo quando há lugar. Se não há, ficam logo embaixo do pai ou da mãe, dentro da mesma linha. */
+/* Sobrinhos: descem para a linha de baixo quando há lugar. Se não há, ou se são da pessoa 1, ficam logo embaixo do pai ou da mãe, dentro da mesma linha. */
 const largFilhos = n => n * (IL + IC) - IC;
 function sobrinhosApertados(geo) {
   const novo = new Set(), postos = [];
   for (const [pos, z] of geo) for (const q of lugaresIrm(pos, z.w)?.r || []) {
     const n = q.x.filhos?.length || 0; if (!n || q.perto) continue;
     const m = largFilhos(n) / 2 + IC, a = z.x + q.cx - m, b = z.x + q.cx + m, g = ger(pos) - 1;
-    const bate = [...geo].some(([p, y]) => ger(p) === g && b > y.x - y.w / 2 - (y.ie || 0) && a < y.x + y.w / 2 + (y.id || 0)) || postos.some(o => o.g === g && b > o.a && a < o.b);
+    const bate = g < 1 || [...geo].some(([p, y]) => ger(p) === g && b > y.x - y.w / 2 - (y.ie || 0) && a < y.x + y.w / 2 + (y.id || 0)) || postos.some(o => o.g === g && b > o.a && a < o.b);
     if (bate) novo.add(`${pos}:${q.x.i}`); else postos.push({ g, a, b });
   }
   return novo;

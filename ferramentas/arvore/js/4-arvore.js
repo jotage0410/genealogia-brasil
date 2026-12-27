@@ -42,7 +42,7 @@ const arvore = {
   /* A pessoa da posição 1, os pais e os quatro avós ficam juntos no meio. Os quatro ramos dos avós abrem daí para cima, cada um no seu lugar. */
   arruma() {
     const out = new Map(), y = g => -(g - 1) * (CY + SOBE), fam = this.fam = new Map(), pessoa = q => this.C.get(q)?.tipo === 'pessoa';
-    out.set(1, { x: 0, y: 0, w: CX + 24 });
+    out.set(1, { x: 0, y: 0, w: CX + 24, id: largLado(1, CX + 24) }); // os irmãos da pessoa 1 ficam à direita dela
     const casal = (r, cx, g) => { out.set(r.e, { x: cx + r.xe, y: y(g), w: r.we, ie: r.ie, id: 0 }); out.set(r.d, { x: cx + r.xd, y: y(g), w: r.wd, ie: 0, id: r.id }); fam.set(r.n, r); };
     const poe = (r, cx, g) => { if (!r) return; casal(r, cx, g); poe(r.re, cx + r.Xe, g + 1); poe(r.rd, cx + r.Xd, g + 1); };
     const junta = (l, sep) => { // posições mais perto do ideal que respeitam as distâncias, da esquerda para a direita
