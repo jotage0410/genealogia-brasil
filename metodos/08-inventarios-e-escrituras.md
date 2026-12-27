@@ -12,7 +12,7 @@
 - Morte recente no interior costuma estar no fórum da comarca, não no arquivo do estado.
 - Antes de mandar alguém ao arquivo, busque os nomes no texto completo do FamilySearch.
 
-Índice em PDF quebra um processo em várias linhas. `ferramentas/indice_apeb.py` mostra como juntar tudo em uma linha e buscar (feito para o índice da Bahia, serve de base para outros).
+Índice em PDF quebra um processo em várias linhas. Achou o nome? Leia as três linhas seguintes antes de dizer quem é: "Bento Jatobá" numa linha pode continuar com "Curió, inventariante" na outra. `ferramentas/indice_apeb.py` mostra como juntar tudo em uma linha e buscar (feito para o índice da Bahia, serve de base para outros).
 
 **Era rico?** Compare com os outros inventários do mesmo livro. A parte de cada filho, vezes o número de filhos, vezes dois, dá perto do total do casal.
 

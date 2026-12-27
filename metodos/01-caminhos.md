@@ -72,7 +72,7 @@ Tudo aqui foi usado numa pesquisa real.
 51. Boletim Eleitoral, 1946 a 1952: "título de eleitor falecido" dá a data da morte.
 52. Processo trabalhista antigo: carteira, certidões e procuração. `ferramentas/processo.py` monta o número novo.
 53. Registro de passaporte da polícia serve para viagem dentro do país. Estudante aparece ali, às vezes com o nome do pai.
-54. Sobrenome raro costuma virar um comum na leitura. Quando um papel mostrar a forma rara, reler com ela na mão todos os papéis antigos e buscar só por ela.
+54. Sobrenome raro costuma virar um comum na leitura. Quando um papel mostrar a forma rara, reler com ela na mão todos os papéis antigos e buscar só por ela. Fazer também a lista de como ela pode sair errada: letra trocada, letra a mais, palavra partida no fim da linha. Buscar cada uma.
 55. A morte sem óbito aparece no inventário de um filho ou da nora. "Terra recebida por óbito de seu pai" dá a data-limite, a filiação e o bem de uma vez.
 56. "Já defunto" num casamento dá a data-limite da morte. Lançar "antes de" com o dia do papel.
 57. Óbito com anos e meses vale como data de nascimento. Fazer a conta e procurar o batismo daquele mês.
@@ -105,5 +105,15 @@ Tudo aqui foi usado numa pesquisa real.
 78. Pôr na história da ficha o nome e a origem das pessoas que a família escravizou, com o papel de onde veio. Para os descendentes delas pode ser a única pista.
 79. Pedido por e-mail a um arquivo: curto, com número do índice, ano, nomes e a localização. Dizer qual papel é o mais importante e perguntar logo por cópia digital, preço, prazo e se outra pessoa pode ir no lugar.
 80. Em Imagens, a cidade deu pouco livro ou nenhum? Olhar "Lugares ao redor", no painel "Refinar pesquisa": cada lugar ligado à cidade aparece com o número de livros, e um toque mostra só os dele. Depois subir um nível, pelo caminho em cima do nome, e ver o mapa. Ideia de [paraguassuu](https://github.com/paraguassuu), na [issue 6](https://github.com/jotage0410/genealogia-brasil/issues/6).
+81. Deu zero com o filtro de ano **e** o número do filme juntos? Pode ser zero falso. Tirar o ano, buscar só pelo filme e refazer os zeros antigos feitos assim. Passo a passo em [deu zero](03-familysearch-buscar.md#deu-zero-ainda-não-acabou).
+82. Dentro de um filme, buscar só pelo primeiro sobrenome e ler a lista toda. O segundo sobrenome é o que mais sai errado.
+83. Zero na busca não fecha um livro. Tentar o nome da mãe, ou do outro noivo, no mesmo filme. Depois, ler folha por folha os anos que importam.
+84. Nome raro que aparece como testemunha na freguesia vizinha: procurar ali os livros de casamento de 30 a 40 anos antes. O casamento da própria pessoa pode estar lá, com a terra de origem. Exemplo: Gaspar Sabiá é testemunha em 1840, e o casamento dele está na mesma igreja, em 1805. Com nome comum não vale: vira caça a homônimo.
+85. Só uma letra separa duas famílias? Ver essa letra na imagem, nos papéis das duas. A máquina põe e tira letra. Exemplos deste e dos três próximos em [não trocar de pessoa](02-prova.md#para-não-trocar-de-pessoa).
+86. Mesmo padrinho e mesmo procurador em dois papéis próximos: dois nomes parecidos podem ser um homem só. Fica como provável.
+87. Dois homens com o mesmo nome na freguesia: procurar o óbito do mais velho. Ele sai da conta de tudo o que vier depois.
+88. Neto com o nome do avô que você imagina: ver quem foi o padrinho do neto. Muitas vezes o nome veio dali.
+89. Pessoa liberta pode usar o sobrenome da casa inteiro num papel e só metade em outro. Quem mostra que é a mesma é o cônjuge e os compadres. Veja em [escravidão](10-escravidao.md#cuidado).
+90. O arquivo da igreja pode ter um inventário antigo dos próprios livros, às vezes já filmado. Ele dá o número e os anos de cada livro. Pedir pelo número poupa a busca de quem atende, e a lista mostra o que já faltava na época. Engana porque é antigo: o livro pode ter mudado de número ou sumido depois.
 
 Descobriu outro? Entra aqui, com o próximo número.

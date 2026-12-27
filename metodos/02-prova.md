@@ -40,10 +40,18 @@ Dois homens com o mesmo nome no mesmo lugar? Faça uma linha para cada registro 
 
 O contrário também: dois casamentos com os mesmos pais mostram que é um homem só, casado duas vezes.
 
+## Para não trocar de pessoa
+Todos com família inventada.
+
+- **O óbito do mais velho.** Há dois Bento Jatobá na freguesia. Procure primeiro o óbito do mais velho. Morreu em 1830? O que vier depois é do outro. *Engana* quando o óbito não diz idade nem cônjuge: pode ser o do mais novo.
+- **O padrinho e o procurador.** Simão Jatobá Curió batiza um filho em 1820. O padrinho é Gaspar Sabiá, representado por Tomé Ipê. Em 1821 aparece só "Simão Jatobá", com os mesmos dois. Deve ser um homem só, mas fica como **provável**. *Engana* quando o padrinho é padre ou gente importante, que batizava a cidade inteira.
+- **Uma letra só.** "Jatobá" e "Jatubá" são duas famílias ou um erro? Abra a imagem dos papéis das duas e veja a letra. *Engana* porque o escrivão também variava. A letra sozinha não decide: olhe pais, cônjuge e lugar.
+- **O nome do neto.** Um neto chamado Simão não prova um avô Simão. Abra o batismo dele: se o padrinho se chama Simão, o nome pode ter vindo dali. *Engana* quando o padrinho é o próprio avô. Procure a palavra "avô" ao lado do nome.
+
 ## O zero
 "Não achei" só vale com a lista do que foi procurado: palavras, grafias, anos e livros. Teste a busca com um registro que você sabe que existe. Conte quantos registros de um sobrenome comum há naquele ano: sem cobertura, a ausência não diz nada.
 
 ## Quando a prova não vem
 - Não ligue. Escreva a pista como alerta na ficha do último antepassado provado, com o motivo da dúvida e onde procurar.
 - Pai não citado fica em branco, mesmo com palpite bom.
-- Releia os descartados quando surgir dado novo.
+- Releia os descartados quando surgir dado novo, e também quando a **pergunta** mudar. Um batismo que você guardou por causa de um nome pode ter, na linha de cima, o sobrenome que hoje você procura.

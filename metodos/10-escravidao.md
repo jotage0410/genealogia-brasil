@@ -34,6 +34,7 @@ Bases abertas: [Slave Societies Digital Archive](https://archive.slavesocieties.
 
 ## Cuidado
 - **Sobrenome do senhor não é parentesco.** Muita gente libertada adotou esse sobrenome. Outras, um nome de devoção: de Jesus, dos Santos, da Conceição.
+- **O sobrenome pode vir inteiro ou pela metade.** Quem saiu da casa dos Jatobá Curió pode ser "Rita Jatobá Curió" num batismo e "Rita Curió" no óbito. Para saber se é a mesma, compare o cônjuge e os compadres. Só o nome não basta: outras pessoas da mesma casa usavam o mesmo sobrenome.
 - Pai em branco no batismo não quer dizer que era o senhor. Só diga se um papel disser.
 - "Nação" (Mina, Angola, Nagô, Jeje) era o nome dado por quem vendia ou batizava. Pode ser o porto, não o povo.
 - Memória da família sobre escravidão é valiosa. Anote quem contou. Só vai para a árvore pública se a família quiser.
