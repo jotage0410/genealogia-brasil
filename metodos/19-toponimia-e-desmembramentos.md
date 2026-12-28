@@ -38,3 +38,26 @@ Resultado: para um nascimento de 1912, o batismo pode estar nos livros paroquiai
 - **Município homônimo em outro estado:** antes da reforma de 1943 havia várias "Vila Nova", "Boa Vista", "Santa Cruz" e "São José" no país. Confira sempre o estado e as freguesias vizinhas na primeira folha do livro.
 - **Lembrança usa o nome novo para evento antigo:** a certidão de óbito de 1975 diz "natural de Vila Nova do Ipê", mas em 1912 esse nome ainda não existia. O papel de época traz o nome velho.
 - **Cartório distrital aberto antes da emancipação:** muitos distritos já tinham cartório próprio décadas antes de virarem município (por exemplo, cartório em 1921 e município só em 1947). Procure tanto no distrito quanto na sede do município-mãe.
+
+## Antes de 1889: leia a lista de rolos e ache os buracos
+
+**O que é.** Antes do registro civil (1889), casamento, batismo e óbito só existem em livro de igreja, e esses livros quase nunca têm índice. A lista de rolos do catálogo diz quais anos foram filmados.
+
+**Para que serve.** Evita procurar em imagem um livro que não existe. Vale quando o índice e a busca de texto deram zero para um evento de antes de 1889.
+
+**Como fazer.**
+1. No catálogo do FamilySearch, busque por **Lugar** o município da época e os vizinhos (veja antes a sede da paróquia, passo 3 acima).
+2. Abra o assunto "Church records" e depois "Registros paroquiais" da paróquia.
+3. Na tabela de rolos, leia a coluna "Nota": ela diz o tipo (batismos, casamentos, óbitos) e os anos de cada livro.
+4. Anote os anos que cada tipo cobre e veja se o seu ano cai **entre dois livros**.
+5. Leia também a descrição: ela diz que outros lugares estão dentro do mesmo livro.
+
+**Exemplo inventado.** Bento Jatobá casou em 1877 na Vila Nova do Ipê. O catálogo da paróquia de Serra Azul lista casamentos "1866-1875" e "1879-1903". Os anos de 1876 a 1878 não foram filmados, então não adianta folhear. Restam o fim do livro de 1866-1875 e o começo do de 1879 (casamento registrado tarde) e os batismos dos filhos, que dizem os pais.
+
+**O que testei.** Em 28/12/2026, em duas paróquias de Pernambuco, só pelas listas do catálogo, sem abrir imagem. Numa a lista tinha um buraco de três anos no meio dos casamentos; na outra, o primeiro livro só começava em 1888, quarenta anos depois do que se procurava.
+
+**Quando engana.**
+- A lista mostra o que foi **filmado**, não tudo o que a igreja escreveu. O livro pode existir no arquivo da diocese.
+- Livros "em mau estado" estão na lista, mas podem ter páginas ilegíveis.
+- Um livro de casamentos pode incluir outros lugares; o município que você procura pode estar dentro do livro da paróquia vizinha.
+- Município criado depois do evento não aparece no catálogo: procure pelo nome da paróquia-mãe.
