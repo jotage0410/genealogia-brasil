@@ -28,11 +28,11 @@ Na busca de registros também existem `q.fatherGivenName`, `q.fatherSurname`, `q
 - **Um filme só.** Buscar pelo número do filme deixa a lista curta e vale mesmo quando o rótulo do livro está errado.
 - **Nome exato no mais raro**, nunca no sobrenome comum.
 - **Curinga:** `?` vale uma letra, `*` várias. No texto completo não funciona como primeira letra.
-- **Texto completo:** uma frase entre aspas e **uma** palavra com `+`. Com três obrigatórias quase sempre dá erro.
+- **Texto completo:** uma frase entre aspas e **uma** palavra, as duas com `+`: `+"Bento da Silva" +Rita`. Sem o `+` na frase, ela não é obrigatória e vem de tudo: numa busca de 27/12/2026, um `+` só trouxe 1,5 milhão de resultados, e os dois trouxeram um punhado. Com três obrigatórias quase sempre dá erro.
 - **Só pelos pais**, sem o nome do filho, acha criança indexada sem sobrenome.
 - **Mulher como titular não veio?** Inverta: o marido como titular, ela como cônjuge.
 - **Avós no nascimento civil** ficam como "outra pessoa citada". Busque no filme do cartório só pelo primeiro nome do avô, com "exato".
-- **Partículas contam:** com "dos" e sem "dos" dão listas diferentes.
+- **Partículas contam:** com "dos" e sem "dos" dão listas diferentes. Com sobrenome **exato**, escreva como está no índice: "Silva" exato deu zero, e "Da Silva" exato trouxe os registros (27/12/2026). Há registro indexado sem a partícula, então tente dos dois jeitos.
 - **Lugar:** o registro pode estar indexado só como "Brasil". Deu zero? Tire o lugar.
 
 ## Imagens: os lugares ao redor
@@ -62,17 +62,45 @@ O zero pode ser da busca, e não do livro. Quando você tem motivo para achar qu
 2. **Busque só o primeiro sobrenome**, dentro do filme, e leia a lista toda. O segundo é o que mais sai errado.
 3. **Troque de pessoa.** A máquina pode ter destruído o nome do pai e lido bem o da mãe. No casamento, tente o outro noivo.
 4. **Sobrenome raro?** Faça a lista de como ele pode sair errado, a partir do primeiro achado: letra trocada, letra a mais, palavra partida no fim da linha.
-5. **Leia folha por folha** os anos que importam. Dois papéis fortes da nossa pesquisa só saíram assim.
+5. **Passe para o texto completo**, com o nome entre aspas e a cidade: `+"Nome Completo" +Cidade`. Um óbito que deu zero na busca por nome com a cidade veio em primeiro lugar assim, em 27/12/2026.
+6. **Leia folha por folha** os anos que importam. Dois papéis fortes da nossa pesquisa só saíram assim.
 
 **Exemplo inventado:** você procura um filho de Simão Jatobá Curió por volta de 1850. Com o ano, zero. Sem o ano, só "Jatobá" no mesmo filme traz doze. Um deles é "Simão Jatobá Cario", casado com a mesma Rita. É ele.
 
 **Quando engana:** sem o ano aparece gente de outra época, então confira a data na página. Por período, fica de fora o registro que o site não datou: para esse, só dentro do filme. Sobrenome comum só rende dentro de um filme. E zero que você teve com filtro de ano, no passado, precisa ser refeito.
+
+## O índice deste livro serve? Faça a conta
+Antes de aceitar um zero, veja quanto do livro está no índice:
+
+1. Abra o livro e leia algumas folhas. A primeira imagem tem cadeado? Digite um número do meio: às vezes só o começo está fechado.
+2. Anote dez nomes, ou dez casais, com o ano.
+3. Procure os dez na busca de registros, com lugar e ano. Procure dois ou três também no texto completo.
+4. Vieram quase todos? O zero pesa. Vieram poucos? O zero não diz nada: folheie.
+
+**Exemplo inventado:** Bento Jatobá e Rita Curió estão na folha 10, mas a busca por Bento Jatobá dá zero. O índice pulou o casal.
+
+**O que voltou no teste, em 27/12/2026:** num livro de casamentos de Viçosa, em Alagoas (filme 005536559), só 4 de 10 casais lidos no papel vieram na busca. No texto completo, nenhum dos 2 testados.
+
+**Quando engana:** a grafia pode ser outra no índice, então a conta pode ser um pouco melhor do que parece. E vale só para aquele livro: o vizinho pode estar bem indexado. Dica de [Slayther13](https://github.com/Slayther13), no [PR 50](https://github.com/jotage0410/genealogia-brasil/pull/50).
 
 ## Folhear um livro
 1. Abra uma imagem do começo, uma do meio e uma do fim. Anote o ano de cada uma.
 2. Calcule a posição pela data e pule direto.
 3. Leia a margem: ela traz os nomes.
 4. O assento começa ou acaba no corte da página? Abra a imagem vizinha.
+
+### O índice no fim do livro
+Livro de cartório pode ter, nas últimas imagens, um índice por letra, com o número do registro e a folha. Serve para saber em minutos se um nome está no livro, quando a transcrição automática erra muito.
+
+1. Abra o livro e pule para as últimas 40 imagens.
+2. Procure a letra do **primeiro nome**. As abas na borda da página ajudam.
+3. Leia na imagem. A transcrição mistura as colunas de número, nome e folha.
+4. Com o número, volte ao registro. A numeração é seguida: abra uma página qualquer e calcule quantas pular.
+5. Teste com alguém que você já viu naquele livro. Está no índice? Então o índice merece mais confiança.
+
+**Exemplo inventado:** Rita Curió pode estar no livro de óbitos de 1991 a 2007. Em vez de ler 600 imagens, você abre a página do R. Ela está lá: registro 2.345, folha 75.
+
+**Quando engana:** nem todo livro tem índice. Quem fez pode ter pulado gente, e alguma página pode estar com cadeado. Nome igual não basta: abra o registro. Nome com duas grafias, como Luísa e Luzia, pede ler a letra inteira. Testado em 27/12/2026, em um livro de óbitos de 636 imagens. Dica de [maronpsi-coder](https://github.com/maronpsi-coder), no [PR 52](https://github.com/jotage0410/genealogia-brasil/pull/52).
 
 ## Porta fechada
 Imagem com cadeado ou aviso de acesso limitado se vê num [centro FamilySearch](https://www.familysearch.org/pt/centers/locator), de graça. Anote filme, item e número da imagem, junte várias e ligue antes de ir. Não tente adivinhar o texto testando palavras na busca.
