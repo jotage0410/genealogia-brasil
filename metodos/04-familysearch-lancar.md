@@ -21,6 +21,19 @@ A árvore é uma só para todo mundo. O que você muda, muda para todos.
 - Anexe também aos outros citados: pais, cônjuge.
 - Papel lido só no índice entra com esse aviso.
 
+### Uma fonte para a família inteira
+Lista de navio, de hospedaria ou de censo nomeia a família toda. Criar a mesma fonte em cada ficha espalha cópias, e um conserto depois teria de ser feito em todas. Crie uma vez e anexe a cada pessoa:
+
+1. Na ficha de um deles, aba Fontes, "Acrescentar fonte", "Acrescentar nova fonte". Preencha e deixe marcado "Acrescentar a fonte à minha caixa de fontes".
+2. Abra a caixa de fontes, em `familysearch.org/pt/tree/sources/`. Na linha da fonte, toque em "Anexar".
+3. Escolha "Pelo número de ID", cole o código da outra pessoa e toque em "Procurar".
+4. **Confira o nome e as datas que o site mostra.** Escreva o motivo, com o que o papel diz daquela pessoa, e toque em "Anexar".
+5. Repita os passos 2 a 4 para cada um.
+
+Exemplo: a lista da hospedaria traz Bento Jatobá, a mulher Rita Curió e quatro filhos. Uma fonte, seis fichas. No motivo de cada uma vai a linha dela: "Rita, mulher, 36 anos".
+
+Testado em 27/12/2026, com uma página de hospedaria e dez pessoas. **Quando engana:** código colado errado anexa à pessoa errada, por isso o passo 4. E a fonte não marca nenhum dado: o evento de chegada continua com "0 fonte" até você marcar em cada ficha. Dica de [almeidafb](https://github.com/almeidafb), no [PR 57](https://github.com/jotage0410/genealogia-brasil/pull/57).
+
 ## Datas, nomes e lugares
 - Todo dado leva **motivo**: o que o papel mostra e o que é dedução.
 - "Antes de", "por volta de" e "entre" só valem se você escolher a opção que aparece na lista. Confira na ficha depois.
