@@ -1,6 +1,6 @@
 # Rio Grande do Sul
 
-Quem conferiu e quando: brunomartinsmv, dezembro de 2026. Endereços abertos conferidos via HTTP em 27/12/2026; fontes que pedem login ou atendimento à distância estão marcadas na coluna Controle.
+Quem conferiu e quando: brunomartinsmv, dezembro de 2026. Os passo a passo com data de 28/12/2026 (APERS, colonos, casamentos da colônia alemã) e os avisos sobre Campestre e São Francisco dos Casais são de [henriquedpl](https://github.com/henriquedpl). Endereços abertos conferidos via HTTP em 27/12/2026; fontes que pedem login ou atendimento à distância estão marcadas na coluna Controle.
 
 ## Pela internet
 
@@ -29,6 +29,7 @@ Para famílias de origem **alemã e pomerana**, grande parte dos registros do s�
 
 - **Dois arquivos diferentes em Porto Alegre:** não confunda APERS (inventários, escrituras e cartórios) com AHRS (imigração, colônias e terras). Quase toda pesquisa no RS precisa dos dois.
 - **Colônias que viraram dezenas de municípios:** São Leopoldo (1824) deu origem a boa parte do Vale dos Sinos, Caí e Taquari; Caxias do Sul, Bento Gonçalves e Garibaldi originaram dezenas de cidades da Serra Gaúcha; Santo Ângelo, Cruz Alta, Passo Fundo e Santa Maria cobriam quase todo o Planalto e as Missões. Sempre confira em que município a linha ou travessão ficava no ano do registro ([toponímia e desmembramentos](../metodos/19-toponimia-e-desmembramentos.md)).
+- **"Nascido em Campestre" pode ser Salvador do Sul:** em 1900, a área era o "districto de Campestre, sexto de Montenegro", como diz o próprio livro de nascimentos que o FamilySearch guarda como Salvador do Sul (filme 004090677, item 8, 1900 a 1901, lido na imagem em 28/12/2026). O site pode ligar o nome a um Campestre de outro estado. Procure pelos nomes dos pais com o lugar Salvador do Sul, veja também os livros de Montenegro e leia o distrito nas primeiras linhas do assento. Há outros lugares chamados Campestre: confirme pelos pais ou irmãos.
 - **Migração para Santa Catarina e Paraná (1910 a 1960):** muitas famílias gaúchas subiram para o Oeste de SC e Sudoeste/Centro-Oeste do PR. Se a família "veio do Paraná" ou "de Santa Catarina" nos anos 1940, o casamento ou batismo dos pais frequentemente está na Serra ou no Norte do RS.
 - **Sobrenomes italianos e alemães aportuguesados:** os escrivães de colônia mudavam letras com frequência (`Schmitt`/`Ximite`, `Bauer`/`Pauer`, `Zanetti`/`Zanete`, `Bianchi`/`Bianqui`). Teste todas as formas com `ferramentas/grafias.py`.
 - **Fronteira com o Uruguai e a Argentina:** na Campanha e nas Missões, famílias cruzavam a fronteira para batizar, casar ou trabalhar; se o registro some no lado brasileiro, confira paróquias de Rivera, Artigas, Salto, Cerro Largo ou Corrientes no FamilySearch.

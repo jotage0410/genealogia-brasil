@@ -12,6 +12,7 @@ Livros, almanaques, jornais e índices, um por um: [lista.md](lista.md).
 | [Hemeroteca Digital](https://memoria.bn.gov.br/hdb/uf.aspx) | Jornais de todo o país | Grátis, com código de verificação | usado |
 | [Registro Civil](https://www.registrocivil.org.br) | Pedir certidão | Pago | usado só para pedido |
 | [Cartórios do Brasil](https://transparencia.registrocivil.org.br/cartorios) | Achar o cartório da cidade | Grátis | conferido |
+| [CNF Brasil](https://www.falecidosnobrasil.org.br/) | Achar o óbito de quem morreu nos últimos anos, quando o FamilySearch ainda não indexou. Devolve cidade e UF do óbito, a data e o **primeiro nome da mãe**: uma geração acima, de graça | Grátis. Pede verificação humana, que é a pessoa quem faz. "Ver Cartório" vem desabilitado. **Só cobre óbito do ano 2000 para cá**, e a cobertura **muda muito de município para município**: antes de concluir algo de uma busca vazia, procure um sobrenome muito comum na mesma cidade e veja quantos voltam | usado |
 
 ## Arquivos e bibliotecas
 

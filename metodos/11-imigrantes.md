@@ -189,7 +189,45 @@ A imigração japonesa começou oficialmente em **1908** (navio *Kasato Maru*, p
 - **No Japão (*koseki*):** o registro familiar japonês (*koseki tohon* e *joseki*) reúne várias gerações da mesma família com datas, casamentos e filiação. Para pedir cópia na prefeitura japonesa (diretamente ou por despachante/consulado), você precisa saber a província (*ken*) e o endereço de domicílio familiar original (*honseki-chi*), além do nome escrito em **kanji**.
 - **Cuidado com a grafia:** o mesmo nome japonês aparece romanizado de jeitos bem diferentes nos cartórios brasileiros (`Takahashi`/`Tacahachi`, `Watanabe`/`Vatanabe`, `Kobayashi`/`Cobaiaxi`). Busque nos papéis da família um passaporte antigo, cartão de estrangeiro ou bilhete em japonês que traga os caracteres originais.
 
-Escrito por [brunomartinsmv](https://github.com/brunomartinsmv), no [PR 27](https://github.com/jotage0410/genealogia-brasil/pull/27). Em 27/12/2026 ele viu quais endereços abrem. **Ninguém fez ainda uma busca com nome aqui.** Se você fizer, conte o que deu.
+Escrito por [brunomartinsmv](https://github.com/brunomartinsmv), no [PR 27](https://github.com/jotage0410/genealogia-brasil/pull/27). Em 27/12/2026 ele viu quais endereços abrem.
+
+#### Achar a família na lista de embarque
+
+**O que é:** a Biblioteca do Parlamento do Japão ([dl.ndl.go.jp](https://dl.ndl.go.jp/)) tem digitalizada a série 伯剌西爾行移民名簿 (lista de emigrantes para o Brasil).
+
+**Para que serve:** ver a família como saiu do Japão: nomes em japonês, parentesco com o chefe da família, data de nascimento e endereço do registro de família (本籍).
+
+**Como fazer:**
+
+1. Ache o ano de chegada e, se puder, o navio. O livro da Hospedaria de São Paulo ([museudaimigracao.org.br](https://museudaimigracao.org.br/)) ajuda.
+2. Em dl.ndl.go.jp, busque 伯剌西爾行移民名簿 e abra o volume da época da saída.
+3. Procure o sobrenome em ideogramas na coluna dos nomes. Comece pelo chefe da família.
+4. Copie o endereço inteiro (県, 郡, 村, número), a data de nascimento e quem viajou junto.
+5. Se a aldeia não existe mais, procure com que cidade ela se juntou.
+
+**Exemplo inventado:** 佐藤花子 (Sato Hanako), filha do chefe da família, numa aldeia que hoje faz parte de outra cidade.
+
+#### Pedir o koseki
+
+Com o endereço da lista, o pedido vai à prefeitura da cidade atual. Para registros antigos, peça o 除籍謄本 (registro encerrado). Confira na prefeitura quem pode pedir e que documentos exige.
+
+#### Outras fontes
+
+A busca da mesma biblioteca também acha diretórios e álbuns antigos de japoneses no Brasil, que podem dizer a cidade, o ofício e quem morava junto. Alguns itens mostram só trechos do texto lido por máquina. Quando for assim, diga que não viu a imagem.
+
+No Brasil:
+
+- **Óbito no registro civil** (FamilySearch): pode dar a província (ken) e o nome dos pais que ficaram no Japão.
+- **Casamento no registro civil**: pode dar o nome dos pais e onde moravam.
+- **Arquivo Público de São Paulo**, registro de estrangeiros: o índice traz o nome dos pais.
+
+#### Quando engana
+
+- O nome romanizado varia muito entre documentos, e o índice pode ler errado um nome japonês inteiro. Busque também pelos pais ou pelo cônjuge.
+- A data de nascimento da lista pode diferir da usada no Brasil. Anote as duas.
+- Mesmo sobrenome e mesma aldeia não provam parentesco.
+
+*Testado em dezembro de 2026: listas de embarque em dl.ndl.go.jp lidas na imagem; óbitos e casamentos lidos no FamilySearch; no Arquivo Público de São Paulo, só o índice; dos diretórios, só o texto automático. O pedido de koseki não foi testado.* Dica de [Takasss](https://github.com/Takasss), no [PR 56](https://github.com/jotage0410/genealogia-brasil/pull/56).
 
 ### Síria e Líbano
 Até o fim da Primeira Guerra Mundial (1918), o território da Síria e do Líbano fazia parte do **Império Otomano**. Por isso, nos registros brasileiros do fim do século 19 e início do 20, quase todo imigrante sírio ou libanês aparece como **"turco"**, **"turco-asiático"** ou **"otomano"**.

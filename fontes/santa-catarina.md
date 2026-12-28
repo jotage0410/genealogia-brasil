@@ -1,0 +1,41 @@
+# Santa Catarina
+
+Quem testou e quando: [Takasss](https://github.com/Takasss), dezembro de 2026. Guia curto.
+
+## Pela internet
+
+| Fonte | O que tem e que anos cobre | Como usar | Controle |
+|---|---|---|---|
+| [FamilySearch: registro civil](https://www.familysearch.org/pt/) (Tubarão, Laguna) | Nascimentos, casamentos e óbitos. Lemos registros do fim do século XIX até os anos 1990. O óbito costuma citar cônjuge e filhos. Casamentos dos anos 1940 podem dar a data de nascimento dos pais dos noivos. | Busque pelo nome e abra a imagem. Vire a página: casamentos e nascimentos muitas vezes continuam na imagem seguinte. Leia as anotações na margem, que podem indicar o livro do óbito. Distritos também aparecem em certidões impressas que copiam o assento ("Certifico que a fls..."). | testado em 12/2026 (logado): voltou |
+| [FamilySearch: igreja em Tubarão](https://www.familysearch.org/pt/) | Casamentos em livro com colunas: noivos, idade, naturalidade, pais e testemunhas. Lemos registros dos anos 1890 e 1900. | Uma linha dá os pais dos dois noivos. O título do rolo pode enganar: confira a imagem. | testado em 12/2026 (logado): voltou |
+| [FamilySearch: óbitos antigos de Tubarão](https://www.familysearch.org/pt/) | Índice de óbitos 1883-1930 e livros 1883-1922. | Imagens restritas pela internet. Na nossa consulta, só o trecho de abril de 1910 a dezembro de 1911 abriu. O resto, só em centro do FamilySearch ou pedindo ao cartório. | testado em 27/12/2026 (logado): restrito |
+| [FamilySearch: igreja em Lages](https://www.familysearch.org/pt/) | Batismos 1767-1818 (169 imagens) e casamentos 1769-1831. | Os batismos abrem e dá para folhear. Os casamentos estavam restritos. | testado em 12/2026 (logado): batismos voltaram, casamentos restritos |
+| [Arquivo Público de SC](https://acervo.arquivopublico.sc.gov.br/): Diário Oficial | Edições do Diário Oficial do Estado (de 1934 a 2011, ver estados.md). Abrimos edições de 1936 a 1972: requerimentos, servidores e outros atos com nome de pessoas. | A busca lê o texto das páginas. Baixe o PDF e confira o nome na imagem. A leitura automática erra, e algumas listas ficam ilegíveis. Um nome num ato não prova parentesco. | testado em 26/12/2026: voltou |
+| [Arquivo Público de SC](https://acervo.arquivopublico.sc.gov.br/): terras, requerimentos e naturalização | Repertórios e índices do século XIX e começo do XX, memoriais de lotes por letra. | Bom para situar alguém num lugar e numa data. Para nós deu só menções, sem filiação. | testado em 12/2026: menções |
+| [Arquivo Público de SC](https://acervo.arquivopublico.sc.gov.br/): imigrantes | Índice de nomes, 1820 a 1933 (ver estados.md). | Procure o nome na grafia original e nas variações. | não feito: só li |
+
+## Presencial
+
+Não testado. Falta levantar endereço, agendamento e regras de fotografia do Arquivo Público de SC.
+
+## Igreja
+
+Usamos o FamilySearch para Tubarão, Lages e Ribeirão da Ilha (Florianópolis). Não pesquisamos a história das dioceses nem como pedir certidão à cúria.
+
+## Cuidados daqui
+
+- O mesmo nome muda de um documento para outro (s e z, Th e T, Ph e F, letra trocada). Exemplo inventado: "Bento Jatobá" pode aparecer como "Bento Jatobâ", "Benedito Jatobá" ou só "Bento".
+- Mulheres podem aparecer com o sobrenome do pai, da mãe, do marido ou um nome religioso. Procure pelo marido ou pelos filhos.
+- A idade no óbito pode estar muito errada. Compare com casamento ou batismo.
+- Quem nasceu num distrito pode estar registrado nos livros da cidade, e o contrário também.
+
+## Não serviu
+
+- Busca no Diário Oficial por nome comum: volta homônimo de outra região. Junte o município.
+
+## Falta escrever
+
+- Dioceses antigas e atuais, e o que o FamilySearch não tem.
+- Atendimento presencial no Arquivo Público.
+- Judiciário (inventários) e cemitérios.
+- Imigração alemã e italiana.

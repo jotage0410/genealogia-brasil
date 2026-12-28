@@ -1,6 +1,6 @@
 # Minas Gerais
 
-Quem conferiu e quando: brunomartinsmv, dezembro de 2026. As linhas do recenseamento de 1920, do registro de terras, do Minhas Origens, da lista de sepultados e o controle da Hemeroteca são de [roquerodrigo](https://github.com/roquerodrigo), com busca de controle em 27/12/2026. Endereços abertos verificados via HTTP em 27/12/2026; fontes que pedem login ou busca interativa estão marcadas na coluna Controle.
+Quem conferiu e quando: brunomartinsmv, dezembro de 2026. As linhas do recenseamento de 1920, do registro de terras, do Minhas Origens, da lista de sepultados e o controle da Hemeroteca são de [roquerodrigo](https://github.com/roquerodrigo), com busca de controle em 27/12/2026. O blog de Dores do Indaiá é de [uaijoaopaulo](https://github.com/uaijoaopaulo), em 28/12/2026. Endereços abertos verificados via HTTP em 27/12/2026; fontes que pedem login ou busca interativa estão marcadas na coluna Controle.
 
 ## Pela internet
 
@@ -55,7 +55,6 @@ O **Arquivo Eclesiástico da Arquidiocese de Mariana (AEAM)** ([arqmariana.com.b
 - Arquivos das arquidioceses de Diamantina, Belo Horizonte, Juiz de Fora, Pouso Alegre, Montes Claros e Uberaba.
 - Acervos municipais de São João del-Rei, Sabará, Tiradentes, Serro e Campanha.
 - Como ver o livro do Registro de Terras a partir do código e da folha do índice.
-- Controle do [CNF Brasil](https://www.falecidosnobrasil.org.br/), busca nacional de falecidos por nome. Só abri a página inicial em 27/12/2026: a busca pede verificação, e quem faz é a pessoa.
 - Que outras prefeituras publicam a lista de sepultados.
 
 ---
