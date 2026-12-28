@@ -31,9 +31,9 @@ Serve quando a frase aparece num jornal ou almanaque que cobre o país todo e vo
 3. Repita com outras palavras: cada estado possível, a cidade, o que a família plantava ou vendia. Anote o número de cada uma.
 4. Compare. Quase tudo com um estado e zero com o seu? O homônimo é de lá.
 
-Exemplo: "Simão Jatobá" dá 12 páginas num almanaque nacional. Com `Pernambuco`, 10. Com `Minas`, zero. Com o nome da cidade da família, zero. Esse Simão é de Pernambuco.
+Exemplo inventado: "Simão Jatobá" dá 12 páginas num almanaque nacional. Com `Pernambuco`, 10. Com `Minas`, zero. Com o nome da cidade da família, zero. Esse Simão é de Pernambuco.
 
-Testado em 27/12/2026 no Almanak Laemmert: uma frase com 12 ocorrências caiu para 10 com o nome de um estado, para 2 com o nome de um produto, e para zero com o outro estado e com a cidade procurada.
+Testado em 27/12/2026 no Almanak Laemmert: uma frase com 12 ocorrências caiu para 10 com o nome de um estado, para 2 com o nome de um produto, e para zero com o outro estado e com a cidade procurada. Repetimos no mesmo dia com um nome comum: de 625 para 31, só com o nome de um estado.
 
 Engana quando a página não repete o nome do lugar: a lista de uma cidade pode continuar da página anterior. Zero com uma palavra só não descarta. Teste duas ou três, e a grafia antiga do lugar. Deu ocorrência com o seu lugar? Aí vale abrir e ler.
 
