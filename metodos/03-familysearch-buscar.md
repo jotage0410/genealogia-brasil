@@ -103,6 +103,15 @@ O zero pode ser da busca, e não do livro. Quando você tem motivo para achar qu
 5. **Passe para o texto completo**, com o nome entre aspas e a cidade: `+"Nome Completo" +Cidade`. Um óbito que deu zero na busca por nome com a cidade veio em primeiro lugar assim, em 27/12/2026.
 6. **Leia folha por folha** os anos que importam. Dois papéis fortes da nossa pesquisa só saíram assim.
 
+**No texto completo, dentro de um filme, teste também o contrário.** Ali já vimos o zero sumir quando se *põe* o ano:
+1. Busque o sobrenome com o número do filme, sem ano.
+2. Deu zero? Ponha um período que cubra o filme inteiro e refaça.
+3. Ainda zero? Troque o campo: só o sobrenome, depois o nome completo.
+4. Se usar o lugar, escreva só o município, sem província nem país.
+5. Busque um sobrenome que você já viu naquele livro. Também deu zero? O problema é da busca. Vá ao índice do ano, que em livro de cartório costuma ficar no fim.
+
+Exemplo inventado: "Jatobá" no filme dá zero. Com o período de 1866 a 1890, traz catorze. Testado em 28/12/2026, em filmes de registro civil do sul da Itália: um sobrenome deu 0 sem o ano e 14 com ele. *Engana* quando o site está falhando e devolve vazio para tudo: refaça mais tarde.
+
 **Exemplo inventado:** você procura um filho de Simão Jatobá Curió por volta de 1850. Com o ano, zero. Sem o ano, só "Jatobá" no mesmo filme traz doze. Um deles é "Simão Jatobá Cario", casado com a mesma Rita. É ele.
 
 **Quando engana:** sem o ano aparece gente de outra época, então confira a data na página. Por período, fica de fora o registro que o site não datou: para esse, só dentro do filme. Sobrenome comum só rende dentro de um filme. E zero que você teve com filtro de ano, no passado, precisa ser refeito.
