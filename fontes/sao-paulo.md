@@ -1,6 +1,6 @@
 # São Paulo
 
-Quem conferiu e quando: brunomartinsmv, dezembro de 2026. Os endereços abertos foram testados via HTTP em 27/12/2026; fontes que pedem login, CAPTCHA ou busca interativa no navegador estão marcadas como não testadas na coluna Controle.
+Quem conferiu e quando: brunomartinsmv, dezembro de 2026. O aviso sobre nomes de sítio no ABC é de [araujogbs](https://github.com/araujogbs), em 28/12/2026. Os endereços abertos foram testados via HTTP em 27/12/2026; fontes que pedem login, CAPTCHA ou busca interativa no navegador estão marcadas como não testadas na coluna Controle.
 
 ## Pela internet
 
@@ -37,6 +37,7 @@ Por isso, um livro do século 19 de uma cidade do interior pode estar no arquivo
 - **Declarações de óbito do Serviço Funerário da capital** (caminho 103) citam gente viva, endereço e documento. Guarde apenas os dados de pessoas já falecidas.
 - **Oeste paulista e fronteira do café (1890 a 1950):** muitos municípios da Alta Paulista, Alta Sorocabana e Noroeste se desmembraram rápido. Se não achar o registro na cidade lembrada pela família, suba para o município-mãe da década do evento.
 - **Livros anteriores a 1853:** incluem vilas que hoje pertencem ao Paraná (veja [parana.md](parana.md)).
+- **No ABC, sobrenome que também é nome de sítio.** Nos livros de batismo da região de Ribeirão Pires e do Alto da Serra, de 1914 a 1921, o escrivão anota onde a família morava, e muitos sítios têm nome que também é sobrenome comum. A busca de texto completo conta essas linhas como se fossem pessoas. Leia a frase em volta antes de contar o resultado: "morador no Alto do Jatobá" é lugar; "José do Jatobá, filho de" é sobrenome. Conferido um a um na imagem em 28/12/2026, num sobrenome em que **todas** as ocorrências daqueles livros eram topônimo, nenhuma era gente. Vale para Serra, Campo, Pinheiro, Olaria, Barreiro e outros.
 
 ## Não serviu
 

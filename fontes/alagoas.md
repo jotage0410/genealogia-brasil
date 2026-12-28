@@ -1,6 +1,6 @@
 # Alagoas
 
-Quem testou e quando: [Slayther13](https://github.com/Slayther13), dezembro de 2026. Guia curto: cobre os livros de igreja de Viçosa e de Capela. Outras fontes do estado, mandadas por outras pessoas, estão na [lista](lista.md#acrescentadas-por-quem-usa): cartórios de Água Branca e de Pão de Açúcar e o catálogo do Arquivo Público.
+Quem testou e quando: [Slayther13](https://github.com/Slayther13), dezembro de 2026. Guia curto: cobre os livros de igreja de Viçosa e de Capela. A parte de Quebrangulo é de [Lucasilva999](https://github.com/Lucasilva999), dezembro de 2026. Outras fontes do estado, mandadas por outras pessoas, estão na [lista](lista.md#acrescentadas-por-quem-usa): cartórios de Água Branca e de Pão de Açúcar e o catálogo do Arquivo Público.
 
 ## Pela internet
 
@@ -20,6 +20,20 @@ Quem testou e quando: [Slayther13](https://github.com/Slayther13), dezembro de 2
 
 No livro 14, o número do casamento pula de 116 para 197 em 1926. Não falta folha: é erro de quem numerou.
 
+### Quebrangulo, que já se chamou Vitória
+
+De 27/09/1890 a 20/06/1928 o município se chamou **Vitória** (nos papéis, Victoria), segundo a [ficha do IBGE](https://biblioteca.ibge.gov.br/visualizacao/dtb/alagoas/quebrangulo.pdf). Era de Viçosa, a antiga Assembléia, até 1872 e de novo por alguns meses em 1890. Paulo Jacinto foi distrito dele até 1953.
+
+| Fonte | O que tem | Repare |
+|---|---|---|
+| FamilySearch, [cartório de Quebrangulo](https://www.familysearch.org/pt/search/catalog/koha:448750) | Nascimentos de 1877 a 1880 (filme 4090384, item 4) e de 1892 a 1920 (4090387); casamentos de 1904 a 1911 e de 1911 a 1917 (4090394, itens 1 e 2) e de 1918 a 1921 (4090395); óbitos de 1895 em diante (4090396) | Abre de casa, com conta grátis. O catálogo para em 1921. Muita gente se registrou adulta: procure também anos depois do nascimento. Li ou busquei por amostra, de 23 a 26/12/2026 |
+| [Catálogo do Arquivo Público de Alagoas](https://www.arquivopublico.al.gov.br/documentos?task=download.send&id=128&catid=9&m=0) | Caixas de Quebrangulo, quase todas de anos que o FamilySearch não tem: nascimentos de 1910 e 1933 (caixa 5129), 1933 (4173), 1936 e 1937 (4160), 1940 (2979), 1944 (2814); casamentos dos anos 1930 (2996); óbitos de 1939 a 1941 (2781) | Só li a lista, em 28/12/2026. A caixa 2996 está com os anos invertidos ("1939-1934"). Consulta em Maceió, com agendamento |
+| [Recenseamento de 1920, volume de Alagoas](https://archive.org/details/recenseamento1920al) | Donos de terra, com o nome do sítio | O município está como **Victoria**, págs. 163 a 170. Li na imagem em 26/12/2026 |
+
+**Exemplo inventado:** Bento Jatobá nasceu em Quebrangulo em 1910. No papel está "Victoria", ou "cidade da Victoria, Estado das Alagoas". Procure com os dois nomes.
+
+**Quando engana:** existe Vitória de Santo Antão, em Pernambuco, e a capital do Espírito Santo. "Victoria" sozinha não basta: confira o estado na abertura do livro. Bom Conselho e Correntes, em Pernambuco, ficam perto, e a mesma família pode aparecer nos dois estados: veja [Pernambuco](pernambuco.md).
+
 ## Como usar
 
 **Ver se o índice de um livro serve**
@@ -35,7 +49,7 @@ O batismo está nos livros com aviso de restrição, mas o casamento dos pais po
 
 ## Cuidados daqui
 - **O índice de Viçosa é incompleto.** De 10 casais lidos no papel do livro 12, só 4 vieram na busca de registros. O texto completo não trouxe nenhum dos 2 que testei. A grafia pode ser outra no índice, então a conta pode ser um pouco melhor.
-- **Viçosa pode aparecer como Assembléia**, nome antigo da cidade.
+- **Viçosa pode aparecer como Assembléia**, nome antigo da cidade, e **Quebrangulo como Vitória ou Victoria**.
 - **Há outra Capela, em Sergipe**, e a busca mistura as duas. Também há Viçosa em Minas Gerais e no Ceará. Escolha o lugar na lista que o site abre.
 - **"Sem aviso" no catálogo não garante tudo.** O livro pode ter imagens com cadeado dentro.
 
