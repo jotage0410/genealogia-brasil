@@ -1,6 +1,6 @@
 # Minas Gerais
 
-Quem conferiu e quando: brunomartinsmv, dezembro de 2026. Endereços abertos verificados via HTTP em 27/12/2026; fontes que pedem login ou busca interativa estão marcadas na coluna Controle.
+Quem conferiu e quando: brunomartinsmv, dezembro de 2026. As linhas do recenseamento de 1920, do registro de terras, do Minhas Origens, da lista de sepultados e o controle da Hemeroteca são de [roquerodrigo](https://github.com/roquerodrigo), com busca de controle em 27/12/2026. Endereços abertos verificados via HTTP em 27/12/2026; fontes que pedem login ou busca interativa estão marcadas na coluna Controle.
 
 ## Pela internet
 
@@ -13,7 +13,11 @@ Quem conferiu e quando: brunomartinsmv, dezembro de 2026. Endereços abertos ver
 | [Projeto Compartilhar](http://www.projetocompartilhar.org/) | Inventários, testamentos e estudos genealógicos do Sul de Minas, Campos das Vertentes e divisa com São Paulo | Grátis, sem login. Fonte secundária e transcrições de pesquisadores: use como pista e confirme no documento original | endereço abriu em 27/12/2026; falta busca de controle |
 | [Projeto Resgate (Capitania de Minas Gerais)](https://resgate.bn.gov.br), BN / AHU | Papéis coloniais guardados em Lisboa (séculos 18 e início do 19): patentes, sesmarias, requerimentos e devassas | Grátis no navegador; pede verificação humana em alguns acessos | conferido em 26/12/2026; falta controle |
 | [Portal do TJMG](https://www.tjmg.jus.br) | Consulta processual, memória do Judiciário e diário judicial eletrônico | Grátis no navegador para processos recentes e referências do Memorial da Memória do Judiciário Mineiro (Mejud) | endereço abriu em 27/12/2026; falta busca de controle |
-| [Hemeroteca Digital Brasileira](https://memoria.bn.gov.br/hdb/uf.aspx), Biblioteca Nacional | Jornais de Ouro Preto, Belo Horizonte, Juiz de Fora, São João del-Rei, Diamantina e interior (séculos 19 e 20) | Grátis no navegador; pede código de verificação ao folhear páginas | exige navegador e código; não testado aqui |
+| [Hemeroteca Digital Brasileira](https://memoria.bn.gov.br/hdb/uf.aspx), Biblioteca Nacional | Jornais de Ouro Preto, Belo Horizonte, Juiz de Fora, São João del-Rei, Diamantina e interior (séculos 19 e 20) | Grátis no navegador; pede código de verificação ao folhear páginas. A contagem por jornal sai sem código | em 27/12/2026 a busca por local, com MG, somava 989 títulos e 362.794 páginas. O nome de um distrito do sul de Minas voltou em mais de 20 títulos, entre eles o diário oficial Minas Geraes (1892 a 1900) e o jornal da Diocese de Pouso Alegre (1927 a 1944). Abrir a página pediu código |
+| Recenseamento de 1920, donos de terra de Minas, na Biblioteca do IBGE: volumes [1](https://biblioteca.ibge.gov.br/visualizacao/livros/liv16312_v1.pdf), [2](https://biblioteca.ibge.gov.br/visualizacao/livros/liv16312_v2.pdf), [3](https://biblioteca.ibge.gov.br/visualizacao/livros/liv16312_v3.pdf) e [4](https://biblioteca.ibge.gov.br/visualizacao/livros/liv16312_v4.pdf) | Nome de cada dono de estabelecimento rural, com o nome do sítio, da fazenda ou do bairro, município por município, em 1º de setembro de 1920 | Grátis, sem login. São quatro PDFs de 70 a 120 MB, com texto pesquisável: baixe e procure o sobrenome. Os municípios seguem a ordem alfabética pelos volumes, e o índice fica nas primeiras páginas de cada um | sobrenome raro de um distrito do sul de Minas voltou, com o bairro, em 27/12/2026 |
+| [Índice geral do Registro de Terras](https://www.arquivopublico.mg.gov.br/wp-content/uploads/2024/06/TP_INDICE_GERAL.pdf), Arquivo Público Mineiro | Quem declarou terra em cada paróquia, com o lugar, o código do livro (TP), a folha e a data. Nas linhas que vi, 1855 e 1856. São 2.814 páginas | Grátis, sem login. PDF de 20 MB com texto pesquisável: procure o nome da vila ou da paróquia da época, ou o sobrenome. Não testei como ver o livro depois de achar a folha | nome de uma vila do sul de Minas voltou com 449 lançamentos em 27/12/2026 |
+| [Minhas Origens](https://minhasorigens.com.br) | Só Minas. [Listas nominativas](https://minhasorigens.com.br/censo) transcritas de 351 lugares, quase todas de 1831/1832: cada morador com idade, cor, estado civil e condição, fogo por fogo. [Índice de inventários](https://minhasorigens.com.br/inventarios) de 27 cidades: inventariado, inventariante e ano | Grátis, sem login para ler. Abra o lugar e use a busca do navegador (Ctrl+F). É transcrição e índice: use como pista e confira no original | um casal do índice de inventários apareceu na lista de 1831 do mesmo lugar, com as idades, em 27/12/2026 |
+| Lista de sepultados no site da prefeitura | Nome, idade, data da morte, sepultura e quem está no mesmo lote. No município que testei, de 2014 em diante | No site da prefeitura, procure "Cemitérios", ou tente o endereço do site seguido de `/portal/cemiterios/`. Dá para buscar por nome e por data. Abra a ficha da pessoa para ver quem mais está no lote | município do sul de Minas, em 27/12/2026: 696 registros, e um sobrenome conhecido voltou. Em três prefeituras vizinhas a página existe e está vazia |
 
 ## Presencial
 
@@ -21,7 +25,7 @@ Quem conferiu e quando: brunomartinsmv, dezembro de 2026. Endereços abertos ver
 
 **Arquivo Histórico da Casa Setecentista de Mariana** e **Arquivo Histórico da Casa do Pilar (Ouro Preto)**, vinculados ao IPHAN. Custodiam inventários, testamentos e livros de notas das comarcas de Mariana e Vila Rica (Ouro Preto).
 
-**Listas nominativas da década de 1830 (Cedeplar/UFMG):** o censo provincial de 1831/1832 e 1838/1840 traz moradores fogo por fogo, com nome, condição (livre/liberto/escravizado), idade e ocupação. Como o endereço antigo da base online ficou fora do ar na conferência nacional, verifique se o município aparece em teses, artigos do Cedeplar ou nos microfilmes do APM.
+**Listas nominativas da década de 1830 (Cedeplar/UFMG):** o censo provincial de 1831/1832 e 1838/1840 traz moradores fogo por fogo, com nome, condição (livre/liberto/escravizado), idade e ocupação. Como o endereço antigo da base online ficou fora do ar na conferência nacional, verifique se o município aparece em teses, artigos do Cedeplar ou nos microfilmes do APM. O Minhas Origens tem a transcrição de 351 lugares: veja a tabela acima.
 
 ## Igreja
 
@@ -35,6 +39,9 @@ O **Arquivo Eclesiástico da Arquidiocese de Mariana (AEAM)** ([arqmariana.com.b
 - **Casamentos entre primos (implexo):** no interior mineiro dos séculos 18 e 19 é muito comum o mesmo casal aparecer em dois ou três ramos da família. Processos de dispensa matrimonial na cúria costumam desenhar a árvore dos dois noivos até o antepassado em comum.
 - **Triângulo Mineiro (até 1816):** pertenceu à Capitania de Goiás antes de passar a Minas Gerais. Registros mais antigos podem estar em acervos goianos ou paulistas.
 - **Escravidão e libertos:** Minas tem grande volume de registros de forros, irmandades do Rosário e matrículas anexadas a inventários. Veja [escravidão](../metodos/10-escravidao.md).
+- **Recenseamento de 1920:** só aparece quem era dono de terra. O distrito está dentro do município da época. No texto do PDF o nome do município no alto da página às vezes sai errado: confirme na imagem.
+- **Lista de sepultados da prefeitura:** a que testei tem buraco de semanas e nome repetido. Não achar não prova que a pessoa foi enterrada em outra cidade.
+- **Minhas Origens:** o sobrenome da mesma pessoa pode sair diferente na lista e no índice de inventários. Confirme pelo cônjuge e pela idade.
 
 ## Não serviu
 
@@ -46,6 +53,9 @@ O **Arquivo Eclesiástico da Arquidiocese de Mariana (AEAM)** ([arqmariana.com.b
 - Controle com nomes de teste no SIAAPM e na Casa Setecentista de Mariana.
 - Arquivos das arquidioceses de Diamantina, Belo Horizonte, Juiz de Fora, Pouso Alegre, Montes Claros e Uberaba.
 - Acervos municipais de São João del-Rei, Sabará, Tiradentes, Serro e Campanha.
+- Como ver o livro do Registro de Terras a partir do código e da folha do índice.
+- Controle do [CNF Brasil](https://www.falecidosnobrasil.org.br/), busca nacional de falecidos por nome. Só abri a página inicial em 27/12/2026: a busca pede verificação, e quem faz é a pessoa.
+- Que outras prefeituras publicam a lista de sepultados.
 
 ---
 Não ponha nome de família, código de ficha nem imagem de documento.

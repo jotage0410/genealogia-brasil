@@ -1,0 +1,48 @@
+# Alagoas
+
+Quem testou e quando: [Slayther13](https://github.com/Slayther13), dezembro de 2026. Guia curto: cobre os livros de igreja de Viçosa e de Capela. Outras fontes do estado, mandadas por outras pessoas, estão na [lista](lista.md#acrescentadas-por-quem-usa): cartórios de Água Branca e de Pão de Açúcar e o catálogo do Arquivo Público.
+
+## Pela internet
+
+| Fonte | O que tem e que anos cobre | Como usar | Controle |
+|---|---|---|---|
+| FamilySearch, [livros de Viçosa](https://www.familysearch.org/pt/records/images/search-results?place=3055320) | Igreja, livros do Arquivo Arquidiocesano de Maceió: casamentos de 1911 a 1927 (livros 9 a 14) e batismos de 1913 a 1926 (livros 30 a 37). Cartório, de 1892 a 1923 | Conta grátis. Folhear a imagem: o índice é incompleto (veja "Cuidados daqui") | li na imagem os livros de casamento 12, 13 e 14, em 27/12/2026. Os de batismo, só vi na lista |
+| FamilySearch, [livros da igreja de Capela](https://www.familysearch.org/pt/search/catalog/olib:2813898), paróquia Nossa Senhora da Conceição | Casamentos de 1912 a 1952 (filmes 5536793 a 5536798) e batismos de 1912 a 1926 (filmes 5536739 a 5536744), sem aviso de restrição. Batismos de 1926 a 1959, com aviso de restrição | Conta grátis. Mudar a lista para 50 por página e clicar no ícone ao lado do livro. O texto completo só aparece ligado aos batismos 1, 3 e 6; nos casamentos é preciso folhear | li a lista de livros e os avisos em 27/12/2026. No livro 3 de casamentos, as imagens 1 e 2 têm cadeado e a 7 abriu. Não folheei os livros |
+| FamilySearch, [registros paroquiais de 1857 a 1898](https://www.familysearch.org/pt/search/catalog/koha:163817), igreja de Atalaia, e [cartório de Capela, de 1893 a 1923](https://www.familysearch.org/pt/search/catalog/koha:448461) | Os anos antes dos livros da paróquia de Capela | Conta grátis | só vi no catálogo |
+
+### Os livros de casamento de Viçosa que foram lidos
+
+| Livro | Filme | Datas | O que falta |
+|---|---|---|---|
+| 12 | 005536559 | janeiro de 1920 a fevereiro de 1922 | Folhas rasgadas. De outubro a dezembro de 1921 falta mais da metade de cada folha. As folhas 84, 122 e 123 não aparecem |
+| 13 | 005536560 | 24/02/1922 a 24/06/1924 | Imagens 1 e 3 com cadeado. A folha 29 não foi fotografada: casamentos 335 a 339, de 25/08 a 28/09/1922. Bordas rasgadas em parte de 1923 e 1924 |
+| 14 | 005536561 | junho de 1924 a 29/01/1927 | Imagens 1 a 3 com cadeado |
+
+No livro 14, o número do casamento pula de 116 para 197 em 1926. Não falta folha: é erro de quem numerou.
+
+## Como usar
+
+**Ver se o índice de um livro serve**
+1. Abra o livro. A primeira imagem diz "Imagem com restrição"? Digite um número do meio no campo da imagem: nesses livros de igreja, o miolo abriu.
+2. Leia algumas folhas e anote dez casais.
+3. Procure os dez na busca de registros, com lugar e ano. Vieram poucos? O zero do índice não vale: folheie.
+
+**Exemplo inventado:** Bento Jatobá e Rita Curió estão na folha 10, mas a busca por Bento Jatobá dá zero. O índice pulou o casal.
+
+**Nasceu em Capela depois de 1926**
+
+O batismo está nos livros com aviso de restrição, mas o casamento dos pais pode ser lido até 1952. Exemplo inventado: Rita Curió nasceu em Capela em 1930. Procure o casamento dos pais, Bento e Ana, no livro 2, de 1922 a 1932.
+
+## Cuidados daqui
+- **O índice de Viçosa é incompleto.** De 10 casais lidos no papel do livro 12, só 4 vieram na busca de registros. O texto completo não trouxe nenhum dos 2 que testei. A grafia pode ser outra no índice, então a conta pode ser um pouco melhor.
+- **Viçosa pode aparecer como Assembléia**, nome antigo da cidade.
+- **Há outra Capela, em Sergipe**, e a busca mistura as duas. Também há Viçosa em Minas Gerais e no Ceará. Escolha o lugar na lista que o site abre.
+- **"Sem aviso" no catálogo não garante tudo.** O livro pode ter imagens com cadeado dentro.
+
+## Não serviu
+- Cartório de Viçosa: abri só a primeira imagem de quatro livros, todas com restrição. Não testei o miolo.
+
+## Falta escrever
+- Batismos de Viçosa e casamentos de Capela, na imagem.
+- Como pedir busca no Arquivo Arquidiocesano de Maceió.
+- As outras cidades do estado.
