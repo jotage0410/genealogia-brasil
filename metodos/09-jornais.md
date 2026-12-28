@@ -15,6 +15,19 @@ O endereço já abre com a busca: `memoria.bn.gov.br/DocReader/docreader.aspx?bi
 
 **Leitura:** passe o mouse em cima da página e aparece a barra de ampliar. Use "ajustar à largura": a letra fica legível e a marca verde fica no lugar certo. "100%" às vezes centra no lugar errado.
 
+### Confira se faltam edições no período
+Um jornal digitalizado na Hemeroteca pode ter buracos de semanas inteiras. Se a busca der zero para uma data certa, como a semana de uma morte, verifique os números de edição no visualizador antes de descartar o jornal.
+
+1. Abra o jornal na década desejada e navegue até a edição mais próxima da data procurada.
+2. Olhe o número da edição no alto da primeira página e avance uma edição por vez.
+3. Um salto na numeração indica que os exemplares daquele intervalo não estão no acervo digitalizado.
+
+**Exemplo inventado:** Bento Jatobá morreu em 10/03/1945 em Salvador e a busca por "Jatobá" em 1945 dá zero. Ao conferir as imagens de março, a edição 11.456 (04/03) pula direto para a 11.473 (24/03): justamente a quinzena do enterro falta no acervo.
+
+**O que testamos:** em dezembro de 2026, ao conferir *A Tarde* de 1945 (`bib=870986`), encontramos lacunas entre as edições 11.457 e 11.472 (05/03 a 23/03/1945), além dos blocos 11.598 a 11.604 e 11.606 a 11.611.
+
+**Quando engana:** nem todo buraco na Hemeroteca significa que o jornal se perdeu para sempre; o exemplar físico ou o microfilme pode existir na biblioteca pública do estado.
+
 ## Buscar em jornal
 - Uma palavra só, o sobrenome mais raro.
 - A grafia muda: "de Almeida" sai como "d'Almeida".
