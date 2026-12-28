@@ -40,7 +40,7 @@ const mapa = (() => {
   const regDe = l => String(l.regiao || '').split(',').pop().trim() || l.nome;
   const aprox = l => /aproximad/i.test(l.nota || '');
   const MESMO = .02; // em graus, uns 2 km: lugares mais juntos que isso dividem o mesmo ponto
-  let pares, lugs, regs, ordem = [], viagens, fora, porPos, anoMin, anoMax, feito = '';
+  let pares = [], lugs, regs = new Map(), ordem = [], viagens, fora, porPos, anoMin, anoMax, feito = '';
   function junta() {
     lugs = new Map(); regs = new Map(); pares = []; viagens = []; fora = []; porPos = new Map();
     const reg = n => { if (!regs.has(n)) regs.set(n, { nome: n, lugs: [], gente: [], v: 0, alvo: 0 }); return regs.get(n); };
