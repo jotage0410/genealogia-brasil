@@ -68,6 +68,8 @@ Testado em 27/12/2026: [imptrck](https://github.com/imptrck) leu batismos e casa
 
 O índice foi testado em 28/12/2026 em uma freguesia do distrito de Setúbal: três batismos e três casamentos achados por ele e lidos na imagem. Dica de [henriquedpl](https://github.com/henriquedpl), no [PR 88](https://github.com/jotage0410/genealogia-brasil/pull/88).
 
+**O mesmo livro em dois arquivos.** Muitas freguesias têm livros num arquivo distrital (código `PT/AD...`) e outros na Torre do Tombo (código `PT/TT/PRQ/...`), com o mesmo final de código e anos diferentes. No Digitarq, busque a freguesia nos dois e junte os anos. Um livro só pode guardar mais de cem anos de casamentos, e o de batismos pode começar muito depois. Exemplo inventado: Vila do Cedro tem no arquivo distrital casamentos de 1706 a 1858 num livro de 448 imagens, e batismos só de 1873 em diante; na Torre do Tombo, o mesmo final de código traz 1753 a 1911. *Engana* porque o site de um arquivo não avisa que o outro tem mais anos. Testado em 28/12/2026 em duas freguesias do Norte: nos casamentos dos anos 1660 já vinham os pais dos noivos.
+
 ### Portugal: o registro de passaporte
 Serve quando você sabe o **concelho** de onde a pessoa saiu e quer os pais, a aldeia ou a família que veio junto. O registro pode trazer pais, terra, idade, ofício, altura, porto e os filhos.
 
@@ -192,6 +194,29 @@ Exemplo inventado: Serafina Imbuia nasceu em 1871 na Vila do Cedro. O endereço 
 Escrito por [brunomartinsmv](https://github.com/brunomartinsmv), no [PR 27](https://github.com/jotage0410/genealogia-brasil/pull/27). Em 27/12/2026 ele viu quais endereços abrem.
 
 No mesmo dia testamos numa pesquisa de verdade, num comune pequeno do sul: nascimentos e casamentos de 1876 a 1909, achados livro por livro e lidos na imagem. Num livro de 29 páginas, abrimos 14 pelo endereço: 9 vieram na primeira vez, 3 na segunda e 2 não abriram. **Falta testar a busca por nome (*Cerca nei nomi*).** Se você fizer, conte o que deu. Dica de [rodrigoleonessa](https://github.com/rodrigoleonessa), no [PR 62](https://github.com/jotage0410/genealogia-brasil/pull/62).
+
+### Itália: Sicília, o que abre e o que fecha
+O mesmo registro civil siciliano está em dois lugares, e cada um fecha uma parte.
+
+- **No FamilySearch**, as coleções "Tribunale" (de 1866 ou de 1900 em diante, conforme a província) abrem para quem está logado. Os filmes do "Archivio di Stato" (1820 a 1865, e em algumas províncias até 1899) e os "Matrimoni, allegati" vêm com "Imagem com restrição": só num [centro FamilySearch](https://www.familysearch.org/pt/centers/locator). O texto completo desses filmes também fica fechado.
+- **O índice pode cobrir só a capital da província.** Vimos uma coleção "Stato Civile (Archivio di Stato) 1820–1865" de uma província siciliana em que só a cidade-sede estava indexada, e nenhuma outra comuna. Zero ali não testa nada: veja no catálogo que comunas o índice tem.
+- **A saída é o [Portale Antenati](https://antenati.cultura.gov.it)**, com as mesmas imagens abertas. Use o endereço `search-registry/?localita=COMUNE&tipologia=Nati&anno=ANO` (veja acima). No visor, a "Galleria" pula de página, e o duplo clique amplia. O índice do ano fica nas últimas páginas do livro.
+- **Igreja:** os livros da Arquidiocese de Siracusa (1768 a 1876) estão indexados no FamilySearch, e os batismos trazem o pai e a mãe.
+
+**Exemplo inventado:** Serafina Imbuia nasceu em 1850 numa comuna siciliana. O índice da província dá zero, o filme do Archivio di Stato tem cadeado, e o livro de 1850 abre no Antenati, com o índice no fim.
+
+**Quando engana:** o Antenati responde "403 Forbidden" depois de muitas páginas seguidas, ou quando é aberto por programa. Espere, volte mais tarde e abra poucas páginas por vez, no navegador. Testado em 12/2026.
+
+### Argentina: italianos que passaram por Buenos Aires antes de São Paulo
+Muita família italiana casou e batizou os primeiros filhos em Buenos Aires, nos anos 1880 e 1890, e só depois veio para São Paulo. Essas famílias não passaram pela Hospedaria, e o rastro da Itália fica na Argentina.
+
+1. **Quando suspeitar:** o índice brasileiro traz "Buenos Ayres" ao lado da mãe ou de um filho, ou a família não aparece na Hospedaria.
+2. **Igreja:** no FamilySearch, a coleção "Argentina, Capital Federal, registros parroquiales, 1640-1978" abre a imagem de casa. Busque o casal com o lugar "Argentina". O casamento dá a idade e os pais dos noivos, e às vezes diz que os pais moravam na Itália.
+3. **Navio:** a [consulta de antecedentes migratórios](https://www.argentina.gob.ar/interior/archivo-general-de-la-nacion/consulta-de-antecedentes-migratorios) do Archivo General de la Nación busca por sobrenome, nome, navio e ano de chegada ao porto de Buenos Aires, de 1882 a 1937, e dá um certificado em PDF. Não pede login nem código. O buscador do CEMLA, que tem a mesma base, pede CAPTCHA.
+
+**Exemplo inventado:** o batismo de Ana Imbuia, em São Paulo, em 1895, diz que a mãe era "natural de Buenos Ayres". Em Buenos Aires está o casamento dos pais, de 1888, com os avós que ficaram na Itália.
+
+**Quando engana:** o índice argentino pode errar o ano (1888 lido como 1880): confira na imagem. O nome pode vir traduzido para o espanhol (Vincenzo vira Vicente). A consulta do Archivo não cobre antes de 1882. Usado em 28/12/2026 numa família italiana: o ano do índice estava errado, e a imagem corrigiu. Na mesma data, a página da consulta do Archivo abriu, mas o servidor da busca não respondeu, nem no navegador. Tente outro dia.
 
 ### França: registro civil da Córsega
 Serve quando o papel do Brasil diz "natural da França", mas o sobrenome soa italiano. A Córsega é uma ilha francesa de língua próxima do italiano, e muita família de lá parece italiana pelo nome.
