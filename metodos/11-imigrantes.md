@@ -83,6 +83,15 @@ Exemplo inventado: Belmiro Curió saiu da Vila do Cedro com a mulher e quatro fi
 
 **Veio do Minho?** O Digitarq tem a [série de passaportes de Viana do Castelo](https://digitarq.arquivos.pt/documentDetails/d5f2921799f540d5bd59958ff03afe5e), de 1835 em diante. Ela não tem ficha por nome: é preciso saber o ano, mais ou menos, e folhear. Só vimos que a página abre, em 28/12/2026. Dica de [danielaraujoadv](https://github.com/danielaraujoadv), no [PR 95](https://github.com/jotage0410/genealogia-brasil/pull/95).
 
+**Veio do distrito de Braga?** (Barcelos, Guimarães, Famalicão e outros.) O [Arquivo Distrital de Braga](https://pesquisa.adb.uminho.pt) tem busca própria, grátis e sem login, com passaportes, processos de padres e livros de igreja.
+
+1. Busque sem acento o sobrenome, a freguesia ou o concelho e a palavra `passaporte`. Exemplo inventado: `jatoba barcelos passaporte`.
+2. Abra a ficha. Ela pode trazer pais, idade e destino.
+3. Para o batismo ou casamento, busque o nome da freguesia, abra o livro e veja as imagens.
+4. A página demora de 10 a 20 segundos. Travou? Recarregue.
+
+*Engana* porque quem viajou antes dos passaportes guardados não aparece. E casal com nome comum pode ser outro: veja se ele ainda batizava filhos lá quando o seu já estava no Brasil. Testado em 28/12/2026: a busca trouxe 44 fichas de passaporte de um sobrenome em uma freguesia, de 1889 em diante, e li na imagem um casamento e batismos, em livros de 1826 a 1833. Dica de [jefterxavier](https://github.com/jefterxavier).
+
 Testado em 27/12/2026, no distrito de Bragança: passaportes de 1908 e 1911 e batismos de 1888 a 1896, lidos na imagem. Uma ou outra folha não abriu. Os outros distritos, não testamos. Dica de [rodrigoleonessa](https://github.com/rodrigoleonessa), no [PR 63](https://github.com/jotage0410/genealogia-brasil/pull/63).
 
 ### Açores: a família já montada e o passaporte
