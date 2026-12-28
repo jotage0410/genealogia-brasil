@@ -93,7 +93,7 @@ Há livro aberto, com foto, que não tem transcrição. A busca de texto complet
 
 **Exemplo inventado:** a busca por "Jatobá" dá zero numa cidade. O volume de casamentos de 1943 nunca foi transcrito. Na capa de um processo está Bento Jatobá, e dentro, os pais dele.
 
-**Quando engana:** página em branco também mostra o painel vazio. E, se a foto não abrir, o problema é do site naquela hora: pare e volte depois. Testado em 27/12/2026, por amostra, nos livros de uma cidade: quase todos os de casamento estavam sem transcrição, e o de proclamas tinha.
+**Quando engana:** página em branco também mostra o painel vazio. E, se a foto não abrir, o problema é do site naquela hora: pare e volte depois. Testado em 27/12/2026, por amostra, nos livros de uma cidade: quase todos os de casamento estavam sem transcrição, e o de proclamas tinha. Dica de [maronpsi-coder](https://github.com/maronpsi-coder), no [PR 51](https://github.com/jotage0410/genealogia-brasil/pull/51).
 
 ## Folhear um livro
 1. Abra uma imagem do começo, uma do meio e uma do fim. Anote o ano de cada uma.

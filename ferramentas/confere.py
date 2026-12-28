@@ -36,7 +36,7 @@ def arquivos(raiz):
     if r.returncode == 0 and r.stdout:
         nomes = [n for n in r.stdout.decode("utf-8").split("\0") if n]
     else:
-        nomes = [str(p.relative_to(raiz)) for p in raiz.rglob("*") if p.is_file()]
+        nomes = [p.relative_to(raiz).as_posix() for p in raiz.rglob("*") if p.is_file()]
     return sorted(
         n for n in nomes
         if (raiz / n).is_file() and not n.startswith((".git/", "minha-familia/")) and "__pycache__" not in n
