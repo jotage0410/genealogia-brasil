@@ -38,7 +38,7 @@ A [certidão de naturalização](https://www.gov.br/pt-br/servicos/obter-certida
 | País | Comece por |
 |---|---|
 | Portugal | [Digitarq](https://digitarq.arquivos.pt), [tombo.pt](https://tombo.pt) (acha os livros de cada freguesia), [Nós, Portugueses](https://nosportugueses.pt/pt/paroquiais), [Repositório Genealógico Nacional](https://porgener.csarmento.uminho.pt/) (famílias já montadas, em poucas regiões). [Passaportes](#portugal-o-registro-de-passaporte) nos arquivos distritais |
-| Itália | [Portale Antenati](https://antenati.cultura.gov.it), registro civil por província, grátis e sem login. [Passo a passo](#itália-descobrir-o-comune-e-usar-o-portale-antenati) |
+| Itália | [Portale Antenati](https://antenati.cultura.gov.it), registro civil por província, grátis e sem login. [Passo a passo](#itália-descobrir-o-comune-e-usar-o-portale-antenati). Não sabe a província? [Mapa de sobrenomes](#itália-em-que-província-começar-pelo-mapa-de-sobrenomes). Província de Pádua: [no FamilySearch](#itália-registro-civil-de-pádua-no-familysearch-com-imagem) |
 | França: Córsega | [Arquivo da ilha](#frança-registro-civil-da-córsega), registro civil por comuna, grátis e sem cadastro |
 | Espanha | Registro civil da vila, de 1871 em diante, e o arquivo da diocese. [Passo a passo](#espanha-por-onde-começar) |
 | Alemanha | [Renânia do Norte-Vestfália](#alemanha-renânia-do-norte-vestfália), registro civil com foto. [Hesse Renano](#alemanha-hesse-renano-da-aldeia-ao-livro-da-igreja), lista de imigrantes e livros de igreja. Para o resto, [comece pela religião da família](#alemanha-o-resto-do-país) |
@@ -179,6 +179,33 @@ Exemplo inventado: Serafina Imbuia nasceu em 1871 na Vila do Cedro. O endereço 
 Escrito por [brunomartinsmv](https://github.com/brunomartinsmv), no [PR 27](https://github.com/jotage0410/genealogia-brasil/pull/27). Em 27/12/2026 ele viu quais endereços abrem.
 
 No mesmo dia testamos numa pesquisa de verdade, num comune pequeno do sul: nascimentos e casamentos de 1876 a 1909, achados livro por livro e lidos na imagem. Num livro de 29 páginas, abrimos 14 pelo endereço: 9 vieram na primeira vez, 3 na segunda e 2 não abriram. **Falta testar a busca por nome (*Cerca nei nomi*).** Se você fizer, conte o que deu. Dica de [rodrigoleonessa](https://github.com/rodrigoleonessa), no [PR 62](https://github.com/jotage0410/genealogia-brasil/pull/62).
+
+### Itália: em que província começar, pelo mapa de sobrenomes
+Serve quando a família só lembra do sobrenome, e para comparar grafias. O [Cognomix](https://www.cognomix.it/mappe-dei-cognomi-italiani/ROSSI) mostra quantas famílias de cada sobrenome há **hoje** em cada região e província.
+
+1. Abra `https://www.cognomix.it/mappe-dei-cognomi-italiani/SOBRENOME`, uma vez para cada grafia.
+2. Clique na região para ver as províncias, ou ponha a região no fim do endereço: `.../SOBRENOME/VENETO`.
+3. Anote os números e comece pela província mais forte.
+
+Exemplo inventado: a família diz "Passarotti", e o mapa quase não mostra ninguém. "Passarotto" se concentra em uma província. Comece por ela.
+
+*Engana* porque são famílias de hoje, não da época da viagem, e não prova parentesco. A página tem muito anúncio. Testado em 28/12/2026 com quatro grafias de um sobrenome: uma não existia, e duas apareciam em regiões bem diferentes. Dica de [rckmath](https://github.com/rckmath). O endereço veio deste [apanhado de Dan Munz](https://gist.github.com/danmunz/85b7725536aed8730d5b7f25018d78c2), que cita mattprusak/autoresearch-genealogy e ItIsCuthNotCup/genealogy-agent-skills.
+
+### Itália: registro civil de Pádua no FamilySearch, com imagem
+Serve para subir gerações sem sair de casa. A coleção "Italia, Padova, Padova, Stato Civile (Tribunale), 1871-1929" tem nascimentos, casamentos e óbitos de comuni da província de Pádua. O óbito italiano diz os pais do morto: o de quem morreu velho leva a gente nascida no século 18.
+
+1. Na [busca de registros](https://www.familysearch.org/pt/search/record/results), procure o óbito de cada avô no comune e nos vizinhos.
+2. Clique na câmera e leia na imagem. O número do registro está na margem.
+3. Repita com os pais que o óbito trouxe.
+4. Busque também só pelos pais, com o sobrenome da mãe. Os óbitos dos irmãos confirmam o casal.
+
+Exemplo inventado: o óbito de Bento Jatobá, em 1902, com 75 anos, diz "del fu Simone e della fu Rita Curió". O de Simone, em 1874, dá os bisavós. *Fu* quer dizer que a pessoa já tinha morrido.
+
+*Engana* de dois jeitos:
+- O título do livro pode ter outro ano ou tipo: um "Birth Records 1879" tinha óbitos de 1882.
+- O índice pode juntar o nome de um registro com o sobrenome do registro ao lado, e criar uma pessoa que não existe. Leia a imagem antes de aceitar ou descartar.
+
+Testado em 28/12/2026, com sete registros lidos na imagem, em livros de 1874 a 1907 de um comune. Na coleção de Verona (Archivio di Stato, 1630-1946), o índice apareceu, mas a imagem tinha cadeado. No mesmo dia o Portale Antenati respondeu "403 Forbidden" para nós: se acontecer com você, não tente contornar, abra depois no seu navegador. Dica de [rckmath](https://github.com/rckmath).
 
 ### França: registro civil da Córsega
 Serve quando o papel do Brasil diz "natural da França", mas o sobrenome soa italiano. A Córsega é uma ilha francesa de língua próxima do italiano, e muita família de lá parece italiana pelo nome.
