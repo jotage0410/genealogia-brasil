@@ -29,7 +29,7 @@ A [certidão de naturalização](https://www.gov.br/pt-br/servicos/obter-certida
 
 | País | Comece por |
 |---|---|
-| Portugal | [Digitarq](https://digitarq.arquivos.pt), [tombo.pt](https://tombo.pt) (acha os livros de cada freguesia), [Nós, Portugueses](https://nosportugueses.pt/pt/paroquiais), [Repositório Genealógico Nacional](https://porgener.csarmento.uminho.pt/) (famílias já montadas, em poucas regiões). Passaportes nos arquivos distritais |
+| Portugal | [Digitarq](https://digitarq.arquivos.pt), [tombo.pt](https://tombo.pt) (acha os livros de cada freguesia), [Nós, Portugueses](https://nosportugueses.pt/pt/paroquiais), [Repositório Genealógico Nacional](https://porgener.csarmento.uminho.pt/) (famílias já montadas, em poucas regiões). [Passaportes](#portugal-o-registro-de-passaporte) nos arquivos distritais |
 | Itália | [Portale Antenati](https://antenati.cultura.gov.it), registro civil por província, grátis e sem login. [Passo a passo](#itália-descobrir-o-comune-e-usar-o-portale-antenati) |
 | Espanha | Registro civil da vila, de 1871 em diante, e o arquivo da diocese. [Passo a passo](#espanha-por-onde-começar) |
 | Alemanha | [Renânia do Norte-Vestfália](#alemanha-renânia-do-norte-vestfália), registro civil com foto. Para o resto, [comece pela religião da família](#alemanha-o-resto-do-país) |
@@ -50,6 +50,21 @@ Serve quando você sabe a **freguesia**, que é a paróquia de lá, e o FamilySe
 *Engana* quando os anos do livro têm buraco, ou quando a freguesia mudou de concelho. Alguns lugares, como Guimarães, Lamego, Açores e Madeira, usam o site deles, e o link leva para lá.
 
 Testado em 27/12/2026: [imptrck](https://github.com/imptrck) leu batismos e casamentos de uma freguesia de Aveiro. Nós abrimos livros de uma freguesia do distrito do Porto e de uma do distrito de Lisboa. Os sites de Guimarães e Lamego não carregaram na hora, e o de Coimbra estava em manutenção.
+
+### Portugal: o registro de passaporte
+Serve quando você sabe o **concelho** de onde a pessoa saiu e quer os pais, a aldeia ou a família que veio junto. O registro pode trazer pais, terra, idade, ofício, altura, porto e os filhos.
+
+1. Abra o [Digitarq](https://digitarq.arquivos.pt) e busque o **nome e o concelho juntos**. Num teste, só o nome trouxe 944 resultados; com o concelho, 14.
+2. Abra a ficha e depois **a imagem**. A descrição é um resumo e pode errar.
+3. Procure a mesma pessoa de novo. Muita gente tirou mais de um passaporte, em viagens diferentes.
+4. Achou a freguesia no passaporte? Vá ao batismo pelo passo a passo [de cima](#portugal-chegar-na-foto-do-livro-da-igreja). Também dá para buscar no Digitarq pela **referência** da freguesia, que está na ficha de qualquer livro dela. No distrito de Bragança ela começa com `PT/ADBGC/PRQ/`. A lista vem livro por livro, com os anos.
+5. O índice do FamilySearch dá um nome de santo que não é freguesia nenhuma? Pode ser o padroeiro da igreja. Descubra de que freguesia ele é e procure o livro dela.
+
+Exemplo inventado: Belmiro Curió saiu da Vila do Cedro com a mulher e quatro filhos. A busca `Belmiro Curió Vila do Cedro` traz dois passaportes: o da família e outro, de seis anos antes, só dele.
+
+*Engana* porque tirar passaporte não prova que a pessoa embarcou, e o registro que vimos não diz o navio. Num deles a descrição dava 9 anos a uma criança, e a imagem diz 9 meses. O site também recusa por um tempo quem abre páginas rápido demais: vá devagar.
+
+Testado em 27/12/2026, no distrito de Bragança: passaportes de 1908 e 1911 e batismos de 1888 a 1896, lidos na imagem. Uma ou outra folha não abriu. Os outros distritos, não testamos.
 
 ### Açores: a família já montada e o passaporte
 Serve quando o papel do Brasil diz só a ilha, ou quando a foto do livro não abre.
