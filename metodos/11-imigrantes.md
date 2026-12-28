@@ -23,6 +23,14 @@ O nome mudou no caminho: Giovanni vira João, Schmidt vira Ximite. Faça a lista
 
 Procure também: carteira de estrangeiro, processo de naturalização (SIAN), habilitação de casamento (às vezes traz a certidão do país de origem), sociedade de socorros mútuos, igreja luterana ou ortodoxa, sinagoga, jornal na língua da colônia.
 
+**Carteira de estrangeiro: "20 de agosto de 1938" não é a chegada.** Na carteira de identidade para estrangeiro dos anos 1940, essa data vem impressa. É a do [Decreto 3.010](https://www2.camara.leg.br/legin/fed/decret/1930-1939/decreto-3010-20-agosto-1938-348850-publicacaooriginal-1-pe.html), que regulou a entrada de estrangeiros. Para achar a chegada:
+1. Na mesma carteira, veja a linha do desembarque. Pode estar riscada ou vazia.
+2. Procure em casa a **carteira profissional** do Ministério do Trabalho e abra a página "Estrangeiros". Ela pergunta "Chegado ao Brasil em", com quem a pessoa casou e quando.
+3. Na página ao lado, veja os pais, o endereço e quem ela sustentava.
+4. Compare com o passaporte ou a lista do navio.
+
+Exemplo inventado: a carteira de Bento Jatobá parecia dizer que ele chegou em 1938, mas ele casou no Brasil em 1919. A carteira profissional trazia 1913. *Engana* porque a chegada era declarada de memória, muitos anos depois. Testado em 27/12/2026 com as duas carteiras de uma pessoa: a data da profissional bateu com o passaporte, tirado semanas antes.
+
 A [certidão de naturalização](https://www.gov.br/pt-br/servicos/obter-certidao-positiva-de-naturalizacao), positiva ou negativa, é do Ministério da Justiça e é grátis.
 
 ## Lá fora
