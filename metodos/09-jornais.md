@@ -56,6 +56,21 @@ Achou? Confirme com um segundo dado, porque a casa e a firma tinham mais gente.
 - **Aniversários**: compare o dia com o do batismo.
 - **Assinantes** de jornal literário.
 
+## Nota de falecimento, missa e agradecimento
+Quando o convite ou o agradecimento traz a lista de quem assina, ele pode dar marido ou mulher, filhos, genros, irmãos e sobrinhos de uma vez. Serve para montar os [lados de quem travou](01-caminhos.md).
+
+1. Comece pela data da morte. Sem data, use o intervalo em que a pessoa some dos papéis.
+2. Leia os dias seguintes e também os de cerca de um mês e de um ano depois: há missa de sétimo dia, de trigésimo e de aniversário.
+3. Busque o sobrenome, o seu e o dos genros. Junte `missa`, `setimo dia`, `convidam`, `agradecem` ou `fallecimento`, na grafia da época.
+4. Anote cada nome com o grau **como está escrito**. "Filhos, genros e netos" sem nomes não prova ninguém.
+5. Anote jornal, data e página.
+
+Exemplo inventado: o convite para a missa de Bento Jatobá é assinado pela viúva Rita, pelo genro Simão Curió e pela irmã Ana. Simão é o marido de uma filha que ninguém conhecia: o próximo passo é o casamento dele.
+
+*Engana* porque a ordem dos nomes não diz o parentesco, nota paga sai mais para quem tinha dinheiro, e quem estava brigado ou longe pode faltar. Recente, a lista traz gente viva: essa não se guarda nem se pesquisa.
+
+**Não testei** o passo a passo inteiro. O que já foi usado neste guia é que agradecimentos, missas e convites rendem mais que notícia.
+
 ## Data da morte pelo jornal
 - **"Faleceu ontem"** conta a partir da carta ou da notícia, não do jornal. Suba a coluna até achar a data da carta: o jornal pode ser de semanas depois.
 - **Alguém com cargo público some dos óbitos da cidade?** Pode ter morrido fora. Procure nos jornais da capital do país, inclusive nas cartas do estrangeiro. Quem tirava licença de saúde muitas vezes ia para a Europa, e o óbito de lá pode trazer o nome dos pais.
