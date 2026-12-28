@@ -189,7 +189,7 @@ A imigração japonesa começou oficialmente em **1908** (navio *Kasato Maru*, p
 - **No Japão (*koseki*):** o registro familiar japonês (*koseki tohon* e *joseki*) reúne várias gerações da mesma família com datas, casamentos e filiação. Para pedir cópia na prefeitura japonesa (diretamente ou por despachante/consulado), você precisa saber a província (*ken*) e o endereço de domicílio familiar original (*honseki-chi*), além do nome escrito em **kanji**.
 - **Cuidado com a grafia:** o mesmo nome japonês aparece romanizado de jeitos bem diferentes nos cartórios brasileiros (`Takahashi`/`Tacahachi`, `Watanabe`/`Vatanabe`, `Kobayashi`/`Cobaiaxi`). Busque nos papéis da família um passaporte antigo, cartão de estrangeiro ou bilhete em japonês que traga os caracteres originais.
 
-Escrito por [brunomartinsmv](https://github.com/brunomartinsmv), no [PR 27](https://github.com/jotage0410/genealogia-brasil/pull/27). Em 27/12/2026 ele viu quais endereços abrem. **Ninguém fez ainda uma busca com nome aqui.** Se você fizer, conte o que deu.
+Escrito por [brunomartinsmv](https://github.com/brunomartinsmv), no [PR 27](https://github.com/jotage0410/genealogia-brasil/pull/27). Em 27/12/2026 ele viu quais endereços abrem.
 
 #### Achar a família na lista de embarque
 
@@ -227,7 +227,7 @@ No Brasil:
 - A data de nascimento da lista pode diferir da usada no Brasil. Anote as duas.
 - Mesmo sobrenome e mesma aldeia não provam parentesco.
 
-*Testado em dezembro de 2026: listas de embarque em dl.ndl.go.jp lidas na imagem; óbitos e casamentos lidos no FamilySearch; no Arquivo Público de São Paulo, só o índice; dos diretórios, só o texto automático. O pedido de koseki não foi testado.*
+*Testado em dezembro de 2026: listas de embarque em dl.ndl.go.jp lidas na imagem; óbitos e casamentos lidos no FamilySearch; no Arquivo Público de São Paulo, só o índice; dos diretórios, só o texto automático. O pedido de koseki não foi testado.* Dica de [Takasss](https://github.com/Takasss), no [PR 56](https://github.com/jotage0410/genealogia-brasil/pull/56).
 
 ### Síria e Líbano
 Até o fim da Primeira Guerra Mundial (1918), o território da Síria e do Líbano fazia parte do **Império Otomano**. Por isso, nos registros brasileiros do fim do século 19 e início do 20, quase todo imigrante sírio ou libanês aparece como **"turco"**, **"turco-asiático"** ou **"otomano"**.
