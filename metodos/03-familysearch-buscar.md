@@ -39,6 +39,12 @@ Achou a folha? Ponha `?view=fullText` no fim do endereço da imagem: a transcri�
 - **Um filme só.** Buscar pelo número do filme deixa a lista curta e vale mesmo quando o rótulo do livro está errado.
 - **Nome exato no mais raro**, nunca no sobrenome comum.
 - **Exato também no lugar e nos pais.** `.exact=on` serve também para o lugar e para o nome do pai e da mãe: `q.anyPlace.exact=on`, `q.fatherGivenName.exact=on`. Sem isso o site mistura outros lugares. Exemplo: filhos de Belmiro e `Ed*rge*` Curió, tudo exato, dá uma lista que cabe na tela. *Engana* porque o que foi indexado errado some: não veio? Tire um "exato" por vez.
+- **Todos de um sobrenome numa cidade só.** Quando a busca comum devolve o estado inteiro, prenda o lugar **do evento**, com "exato", na busca de registros:
+  1. Comece por `familysearch.org/pt/search/record/results?q.surname=SOBRENOME&q.surname.exact=on`.
+  2. Para óbito, junte `&q.deathLikePlace=Cidade, Cidade, Estado, Brasil&q.deathLikePlace.exact=on`. O nome da cidade vai **duas vezes**: distrito e município.
+  3. Para casamento, troque `deathLikePlace` por `marriageLikePlace`. Para nascimento, por `birthLikePlace`.
+
+  Exemplo inventado: sobrenome Curió, com óbito em `Jatobá, Jatobá, São Paulo, Brasil`, traz só os Curió daquela cidade. *Engana* porque o registro com a cidade mal lida pelo índice fica de fora: zero aqui não prova ausência. Testado em 28/12/2026, em várias cidades de São Paulo: de milhares de resultados, a lista caiu para menos de dez. Dica de [rckmath](https://github.com/rckmath).
 - **Curinga:** `?` vale uma letra, `*` várias. No texto completo não funciona como primeira letra.
 - **Texto completo:** uma frase entre aspas e **uma** palavra, as duas com `+`: `+"Bento da Silva" +Rita`. Sem o `+` na frase, ela não é obrigatória e vem de tudo: numa busca de 27/12/2026, um `+` só trouxe 1,5 milhão de resultados, e os dois trouxeram um punhado. Com três obrigatórias quase sempre dá erro.
 - **Só pelos pais**, sem o nome do filho, acha criança indexada sem sobrenome.
@@ -220,6 +226,8 @@ O mesmo livro pode ter sido filmado duas vezes, com números diferentes. A folha
 
 ## Porta fechada
 Imagem com cadeado ou aviso de acesso limitado se vê num [centro FamilySearch](https://www.familysearch.org/pt/centers/locator), de graça. Anote filme, item e número da imagem, junte várias e ligue antes de ir. Não tente adivinhar o texto testando palavras na busca.
+
+**Achar o centro mais perto.** A [lista de centros do Brasil](https://locations.familysearch.org/en/br) está em inglês. Abra o estado e depois a cidade: vem o endereço e, às vezes, o telefone. Use a lista, e não a busca por texto: em 28/12/2026 a busca deu zero numa cidade que tem cinco centros na lista. Antes de ir, ligue e pergunte o horário e se aquele filme abre ali, porque nem todo centro abre todo filme. Testamos a lista, não a visita. Dica de [rckmath](https://github.com/rckmath). O endereço veio deste [apanhado de Dan Munz](https://gist.github.com/danmunz/85b7725536aed8730d5b7f25018d78c2), que cita anihakutin/genealogy-research-skill.
 
 O índice aberto da mesma página pode ser usado, marcado como "só índice".
 
