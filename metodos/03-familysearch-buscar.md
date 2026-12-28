@@ -24,9 +24,21 @@ Por isso o kit tem dois modos (a pessoa escolhe na primeira conversa). Nos dois:
 
 Na busca de registros também existem `q.fatherGivenName`, `q.fatherSurname`, `q.motherGivenName`, `q.motherSurname`, `q.spouseGivenName`, `q.birthLikeDate.from` e `.to`, e `q.filmNumber` para ficar dentro de um livro.
 
+**Filtros do texto completo.** Ele também aceita filtro escrito no endereço, depois de `familysearch.org/pt/search/full-text/results?`. Junte com `&`:
+
+| Filtro | Para quê |
+|---|---|
+| `q.text=` | as palavras, como em `"Belmiro Curió" "Vila do Cedro"` |
+| `q.surname=` | o sobrenome. Sem ele, a página pode responder "Inclua o sobrenome" |
+| `q.anyPlace=Cidade%2C%20Estado%2C%20Brasil` | ficar num lugar só. Com sobrenome comum, a lista cai de milhares para dezenas |
+| `q.groupName=` | ficar num filme só, pelo número |
+
+Achou a folha? Ponha `?view=fullText` no fim do endereço da imagem: a transcrição abre ao lado, e dá para ler o processo folha por folha. Leia sempre a imagem junto, porque a transcrição é automática. Testado em 27/12/2026. Dica de [rodrigoleonessa](https://github.com/rodrigoleonessa), no [PR 64](https://github.com/jotage0410/genealogia-brasil/pull/64).
+
 ## O que mais rende
 - **Um filme só.** Buscar pelo número do filme deixa a lista curta e vale mesmo quando o rótulo do livro está errado.
 - **Nome exato no mais raro**, nunca no sobrenome comum.
+- **Exato também no lugar e nos pais.** `.exact=on` serve também para o lugar e para o nome do pai e da mãe: `q.anyPlace.exact=on`, `q.fatherGivenName.exact=on`. Sem isso o site mistura outros lugares. Exemplo: filhos de Belmiro e `Ed*rge*` Curió, tudo exato, dá uma lista que cabe na tela. *Engana* porque o que foi indexado errado some: não veio? Tire um "exato" por vez.
 - **Curinga:** `?` vale uma letra, `*` várias. No texto completo não funciona como primeira letra.
 - **Texto completo:** uma frase entre aspas e **uma** palavra, as duas com `+`: `+"Bento da Silva" +Rita`. Sem o `+` na frase, ela não é obrigatória e vem de tudo: numa busca de 27/12/2026, um `+` só trouxe 1,5 milhão de resultados, e os dois trouxeram um punhado. Com três obrigatórias quase sempre dá erro.
 - **Só pelos pais**, sem o nome do filho, acha criança indexada sem sobrenome.

@@ -54,7 +54,6 @@ O **Arquivo Eclesiástico da Arquidiocese de Mariana (AEAM)** ([arqmariana.com.b
 - Arquivos das arquidioceses de Diamantina, Belo Horizonte, Juiz de Fora, Pouso Alegre, Montes Claros e Uberaba.
 - Acervos municipais de São João del-Rei, Sabará, Tiradentes, Serro e Campanha.
 - Como ver o livro do Registro de Terras a partir do código e da folha do índice.
-- Controle do [CNF Brasil](https://www.falecidosnobrasil.org.br/), busca nacional de falecidos por nome. Só abri a página inicial em 27/12/2026: a busca pede verificação, e quem faz é a pessoa.
 - Que outras prefeituras publicam a lista de sepultados.
 
 ---

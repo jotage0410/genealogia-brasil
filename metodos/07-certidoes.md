@@ -57,3 +57,26 @@ Quando a certidão de um irmão traz um avô diferente, não troque a árvore na
 
 ## Edital de casamento
 Quem ia casar no cartório tinha o nome publicado. O edital dá idade, profissão, bairro e os pais dos dois. Serve muito para gente do século 20, quando o livro ainda está fechado. Ele anuncia, não prova que casou: procure a mulher com o sobrenome de casada.
+
+## Processo de casamento: os papéis que os noivos entregaram
+Antes de casar, os noivos entregavam documentos. A certidão é só o resumo. O processo, chamado de **habilitação**, pode ter o batismo ou o nascimento de cada um, a autorização dos pais e declarações da própria pessoa.
+
+**No cartório.** Certidão feita sob o Código Civil de 1916 costuma dizer "foram apresentados os documentos a que se refere o art. 180", com os números. Cada número é um papel ([Lei 3.071, de 1916](https://www2.camara.leg.br/legin/fed/lei/1910-1919/lei-3071-1-janeiro-1916-397989-publicacaooriginal-1-pl.html), lida em 27/12/2026):
+
+| Número | O que foi entregue |
+|---|---|
+| 1 | certidão de idade ou prova equivalente |
+| 2 | declaração de estado, domicílio e residência dos noivos e dos pais, "se forem conhecidos" |
+| 3 | **autorização de quem respondia pelo noivo**, ou ordem do juiz no lugar dela |
+| 4 | declaração de duas testemunhas |
+| 5 | óbito do cônjuge anterior, ou anulação do outro casamento |
+
+Apareceu o 3? O processo deve dizer quem autorizou: pai, mãe ou tutor. Peça ao cartório a **cópia integral do processo de habilitação**, e não só a certidão.
+
+**Na igreja.** O casal casou no religioso muitos anos depois do civil? Peça à paróquia o **processo de habilitação matrimonial**, com todas as folhas. Procure ali a certidão de batismo de cada um. Se o batismo não foi achado, procure a certidão negativa: o padre pode ter anotado o que a pessoa contou.
+
+Exemplo inventado: Rita Curió casou em 1931, com 17 anos, e morava com uma tia. A certidão cita "1, 2, 3 e 4", então o processo deve ter a autorização. Bento Jatobá casou no civil em 1928 e na igreja em 1961, e o processo da paróquia traz o batismo dele, com livro, folha e padrinhos.
+
+*Engana* porque o escrivão podia escrever os números por costume, e o cartório pode não ter guardado o processo. Na igreja, a certidão de batismo costuma ser cópia: a data pode não bater com o registro civil.
+
+O que testamos, em 27/12/2026: lemos os números numa certidão de 1955 e comparamos com a lei. O pedido ao cartório **ainda não foi feito**. O processo da igreja foi lido inteiro num caso dos anos 1990: 8 páginas, com o batismo de um, a negativa do outro e a certidão civil completa. Dica de [rodrigoleonessa](https://github.com/rodrigoleonessa), no [PR 65](https://github.com/jotage0410/genealogia-brasil/pull/65).

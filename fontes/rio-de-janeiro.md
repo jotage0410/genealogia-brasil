@@ -1,6 +1,6 @@
 # Rio de Janeiro
 
-Quem conferiu e quando: brunomartinsmv, dezembro de 2026. Endereços verificados via HTTP em 27/12/2026; fontes com login, verificação humana ou busca interativa estão marcadas na coluna Controle.
+Quem conferiu e quando: brunomartinsmv, dezembro de 2026. O recenseamento de 1920, a Genealogia Fluminense e os avisos sobre Itaperuna e Bom Jesus do Itabapoana são de [rodrigoleonessa](https://github.com/rodrigoleonessa), em 27/12/2026. Endereços verificados via HTTP em 27/12/2026; fontes com login, verificação humana ou busca interativa estão marcadas na coluna Controle.
 
 ## Pela internet
 
