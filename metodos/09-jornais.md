@@ -98,6 +98,31 @@ python3 ferramentas/processo.py 0003741 2019 2 00 0000
 
 A consulta do tribunal mostra partes, datas e se os autos foram eliminados. Veja isso antes de pedir vista.
 
+## Jornais paulistas de assinatura: o que a busca grátis já diz
+*O Estado de S. Paulo* e a *Folha* não estão na Hemeroteca. Os dois têm acervo próprio, com busca por palavra lida por máquina. Abrir a página costuma pedir assinatura, mas o resultado da busca já ajuda.
+
+**[Acervo Estadão](https://acervo.estadao.com.br)**, de 1875 até hoje. Serve para a coluna "Falecimentos" (nome, idade, pais, cônjuge, filhos casados com o nome dos genros, cemitério), missas de 7º dia, listas de reservistas, notícias do Fórum e anúncios.
+1. Busque o nome entre aspas, ou o sobrenome raro. O resultado mostra a data e a página, e um gráfico por década diz quantas vezes o nome aparece.
+2. Os resultados vêm 10 por vez. Se a troca de página ou de busca travar, recarregue a página.
+3. Ao abrir a página, a palavra fica marcada em vermelho.
+4. A página inteira passada de uma vez na leitura automática sai quase vazia. Recorte a imagem em faixas e leia cada uma.
+
+**[Acervo Folha](https://acervo.folha.com.br)**, a *Folha de S.Paulo* e as *Folhas da Manhã* e *da Noite*, de 1921 em diante.
+1. Use o campo "Exatamente esta frase", um nome por vez. Dá para limitar o período.
+2. Sem abrir, a lista mostra a data e o número da edição. Cada resultado tem um código de página no link (o parâmetro `anchor`).
+3. Dois nomes buscados em separado deram o mesmo código? Estão na mesma página: bom sinal de nota de falecimento ou de missa da família.
+4. Para ler, vá a uma biblioteca com acesso ou peça a um assinante.
+
+**Exemplo inventado:** "João Jatobá" aparece em três edições logo depois da morte dele. "Maria Imbuia" aparece uma vez só, com o mesmo código de página da segunda. No Estadão, a coluna diz "JOÃO JATOBÁ. Faleceu ontem, aos 80 anos, filho de... casado com d. Maria Imbuia Jatobá. Deixa os filhos...".
+
+**Quando engana:**
+- Depois de algumas buscas, aparece o aviso de assinatura. Pare aí, sem contornar.
+- A busca é por frase exata: nome cortado ou mal lido não aparece. Anúncio de missa em letra enfeitada quase nunca entra na leitura: zero não prova nada.
+- Mesma página não é mesma nota.
+- No Estadão, os resultados de 1940 a 1945 vêm marcados "período de intervenção". A coluna de falecimentos de fim dos anos 1970 pode dizer só "deixa filhos, genros, noras", sem os nomes.
+
+Usado em 28/12/2026, nos dois acervos, com sobrenomes raros.
+
 ## Almanaques e relatórios
 - **Almanaque**: profissão, rua, patente, irmandade. Procure a lista de sinais nas primeiras páginas: pode ser medalha ou título.
 - **Relatório de presidente de província**: mapas de professores, com freguesia, nomeação e número de alunos. Muitos no [Internet Archive](https://archive.org).

@@ -226,6 +226,9 @@ O link abre o jornal na Hemeroteca, que pede um código de verificação. Todos 
 **Pará**
 - [Treze de Maio](https://memoria.bn.gov.br/DocReader/docreader.aspx?bib=700002), [Gazeta Official](https://memoria.bn.gov.br/DocReader/docreader.aspx?bib=720836), [A Epocha](https://memoria.bn.gov.br/DocReader/docreader.aspx?bib=720828), [Jornal do Pará](https://memoria.bn.gov.br/DocReader/docreader.aspx?bib=219339), O Liberal do Pará, Diario de Belém, A Constituição.
 
+**São Paulo, fora da Hemeroteca**
+- [Acervo Estadão](https://acervo.estadao.com.br) (1875 em diante) e [Acervo Folha](https://acervo.folha.com.br) (1921 em diante). Busca grátis; a página costuma pedir assinatura. Como usar: [jornais](../metodos/09-jornais.md#jornais-paulistas-de-assinatura-o-que-a-busca-grátis-já-diz).
+
 **Rio, Pernambuco e Lisboa**
 - [Jornal do Commercio](https://memoria.bn.gov.br/DocReader/docreader.aspx?bib=364568_06), [Sentinella da Monarchia](https://memoria.bn.gov.br/DocReader/docreader.aspx?bib=332780) (1842), [Correio da Manhã](https://archive.org/details/correio-da-manha-newspaper), [Diário Carioca](https://archive.org/details/diario-carioca), Gazeta de Notícias (Rio), Diario de Pernambuco.
 - [Gazeta de Lisboa](https://archive.org/details/gazeta-de-lisboa-jan-julho-1824), janeiro a julho de 1824.

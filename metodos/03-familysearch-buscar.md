@@ -64,6 +64,14 @@ Número baixo não quer dizer que não há livro: ele pode estar indexado só co
 - "Faça sua busca novamente" é erro do site. Repita uma vez e anote como não pesquisado.
 - As palavras com `+` podem ser de pessoas diferentes da mesma folha.
 - A coleção "Brasil, Registros de Cemitérios" pode trazer a mesma pessoa duas vezes, com cidades de estados diferentes. Vimos isso em dois casos, em dezembro de 2026. Não use o lugar dela sem conferir no óbito.
+- **No índice de cemitério, ano e idade podem estar trocados.** Vimos um assento numa pasta rotulada "set.–dez." de um ano dos anos 1930 indexado com o ano de oito anos antes e com a idade errada em quase vinte anos. A imagem dizia o ano da pasta. Se o ano do índice não bate com o rótulo da pasta, releia a imagem. Número por extenso em letra corrida se confunde: "sessenta" e "quarenta" parecem iguais. Testado em 28/12/2026, num livro de cemitério da capital paulista.
+- **Data impossível no índice? Veja os vizinhos da mesma imagem.** Um casamento de "1900" de um noivo nascido em 1891 pode ser datado pelos outros registros da mesma imagem.
+  1. Na ficha do índice, abra "Informações do documento" e anote o número do filme (DGS) e o "Image Number".
+  2. Busque no mesmo filme: `https://www.familysearch.org/search/record/results?q.filmNumber=FILME&q.surname=SOBRENOME`, ou, para casamento, `&q.marriageLikePlace=CIDADE&q.marriageLikeDate.from=ANO&q.marriageLikeDate.to=ANO`. Só o filme não basta: o site pede algum termo a mais.
+  3. Abra os resultados e procure o mesmo Image Number. A data deles é a data daquela folha.
+
+  Exemplo inventado: "Bento Jatobá casou em 1900", com 34 anos e nascido em 1891. Outro casamento da mesma imagem 120 está indexado em 1925. O casamento é de 1925; "1900" era o primeiro ano do livro no catálogo. *Engana:* a imagem pode ter duas folhas, de datas diferentes, e o índice pode trocar gente entre assentos vizinhos. Testado em 28/12/2026, num livro de casamentos de um cartório do interior da Bahia, com imagem de cadeado: deu certo só com o índice.
+- **Lugar de nome parecido cai em outro conjunto.** A busca por lugar no Catálogo pode devolver livros de paróquias de outra região, com nome parecido ou com o mesmo santo. Antes de folhear, leia os "Assuntos de localidade" de cada livro. Vimos isso em 28/12/2026 na Bahia: a busca por um município do sertão trouxe livros de três paróquias perto de Feira de Santana.
 - **O índice pode pôr o registro no estado errado.** Vimos um casamento de São Leopoldo, no Rio Grande do Sul, indexado como do Maranhão e com o ano anterior. A busca com cidade e ano deu zero, e a busca só pelos nomes também não mostrou o casamento na primeira página. O que resolveu foi folhear:
   1. Busque o casal sem lugar e sem ano. Os batismos dos filhos dão a época: comece um ou dois anos antes do mais velho.
   2. Abra o livro de casamentos da paróquia onde eles moravam e [folheie pela data](#folhear-um-livro).
@@ -221,6 +229,8 @@ O índice por letra também pode estar nas primeiras imagens. Vale olhar quando 
 **Exemplo inventado:** a busca por Rita Curió dá zero. No índice está "Rita Curió, 35". A página 1 está na imagem 28, e o registro dela, na 45.
 
 **Quando engana:** nem todo livro tem índice, e as primeiras imagens podem ter cadeado: pule para a terceira ou quarta. Testado em 28/12/2026, em um livro de nascimentos de 1922 a 1926 de Salvador do Sul, no Rio Grande do Sul (filme 004208938, item 5), com índice nas imagens 3 a 27: a busca por nome não trouxe um registro que o índice mostrou. Dica de [henriquedpl](https://github.com/henriquedpl), no [PR 74](https://github.com/jotage0410/genealogia-brasil/pull/74).
+
+**Índice de paróquia feito à parte, de várias décadas?** Pode ser um livro próprio, como "Índice de batismos" de cinquenta ou sessenta anos, com duas páginas por imagem. As páginas da mesma letra podem vir embaralhadas, misturadas com as de outros volumes, e algumas faltam. Leia as duas páginas de cada imagem e anote o livro e a folha que cada uma cobre: assim você sabe o que faltou e não conclui que o nome não está. Testado em 28/12/2026, num índice de batismos de uma paróquia do interior de São Paulo.
 
 ### Folha que falta: procure a outra cópia
 O mesmo livro pode ter sido filmado duas vezes, com números diferentes. A folha pulada ou com cadeado em uma cópia pode estar aberta na outra.
