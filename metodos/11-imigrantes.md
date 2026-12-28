@@ -236,6 +236,20 @@ Antes da unificação alemã (1871), o registro no Brasil frequentemente diz ape
 
 Escrito por [brunomartinsmv](https://github.com/brunomartinsmv), no [PR 27](https://github.com/jotage0410/genealogia-brasil/pull/27). Em 27/12/2026 ele viu quais endereços abrem. **Ninguém fez ainda uma busca com nome aqui.** Se você fizer, conte o que deu.
 
+### Alemanha: ele se inscreveu no consulado?
+O consulado alemão mantinha um livro com os alemães que moravam na região, a **matrícula consular** (*Konsulatsmatrikel*). Serve para achar o imigrante já no Brasil e para quem pensa em cidadania. Pela [página oficial alemã](https://brasil.diplo.de/br-de/service/staatsangehoerigkeit/konsulatsmatrikel/2600664), quem emigrou antes de 1904 perdia a cidadania depois de 10 anos fora, e a inscrição evitava isso.
+
+1. Abra a [página oficial](https://brasil.diplo.de/br-de/service/staatsangehoerigkeit/konsulatsmatrikel/2600664). Ela traz os índices de nomes de Porto Alegre, Joinville, Rio de Janeiro, Santos, São Paulo, Recife, Belém e Juiz de Fora. Grátis e sem login.
+2. Escolha o consulado da região. O de Porto Alegre, de 1873 a 1941, vem em quatro PDFs, por letra: A-F, G-K, L-R e S-Z.
+3. Leia **a letra inteira**. Dentro dela os nomes seguem a ordem dos volumes, não o alfabeto. É letra de mão, e Ctrl+F não funciona.
+4. Achou? Anote o volume (*Bd.*) e a página (*S.*) ou o número (*N.º*). O índice só dá o nome: os dados ficam no livro original.
+
+Exemplo inventado: Bento Jatobá procura o bisavô Karl Kurió e lê toda a letra K, porque Kurió pode vir antes de Kaiser. Acha "Kurió, Karl, Bd. II, S. 40".
+
+*Engana* porque muita gente nunca se inscreveu, e livros de vários consulados se perderam. Não achar não quer dizer que a pessoa não era alemã. E achar não garante cidadania: quem decide é o órgão alemão.
+
+Testado em 28/12/2026: três letras inteiras do índice de Porto Alegre, lidas na imagem. Os nomes procurados não estavam lá. Os outros consulados e o pedido do livro original, não testamos. Dica de [jefterxavier](https://github.com/jefterxavier).
+
 ### Holanda: quem morreu no porto, antes de embarcar
 Muito alemão vinha para o Brasil por um porto holandês. Se alguém morria ali, ou no navio ainda parado, o óbito podia ficar no registro civil holandês. Serve quando a família chega aqui com o pai ou a mãe **sozinho com filhos pequenos** e ninguém sabe o porquê.
 
