@@ -31,7 +31,7 @@ Na busca de registros também existem `q.fatherGivenName`, `q.fatherSurname`, `q
 | `q.text=` | as palavras, como em `"Belmiro Curió" "Vila do Cedro"` |
 | `q.surname=` | o sobrenome. Sem ele, a página pode responder "Inclua o sobrenome" |
 | `q.anyPlace=Cidade%2C%20Estado%2C%20Brasil` | ficar num lugar só. Com sobrenome comum, a lista cai de milhares para dezenas |
-| `q.groupName=` | ficar num filme só, pelo número |
+| `q.groupName=` | ficar num filme só, pelo número de nove algarismos, como `000000000`. O código de um livro só, com letras e hífen (o `groupId=` do endereço da imagem), dá zero |
 
 Achou a folha? Ponha `?view=fullText` no fim do endereço da imagem: a transcrição abre ao lado, e dá para ler o processo folha por folha. Leia sempre a imagem junto, porque a transcrição é automática. Testado em 27/12/2026. Dica de [rodrigoleonessa](https://github.com/rodrigoleonessa), no [PR 64](https://github.com/jotage0410/genealogia-brasil/pull/64).
 
