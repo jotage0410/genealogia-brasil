@@ -1,6 +1,6 @@
 # Minas Gerais
 
-Quem conferiu e quando: brunomartinsmv, dezembro de 2026. As linhas do recenseamento de 1920, do registro de terras, do Minhas Origens, da lista de sepultados e o controle da Hemeroteca são de [roquerodrigo](https://github.com/roquerodrigo), com busca de controle em 27/12/2026. O blog de Dores do Indaiá é de [uaijoaopaulo](https://github.com/uaijoaopaulo), em 28/12/2026. Endereços abertos verificados via HTTP em 27/12/2026; fontes que pedem login ou busca interativa estão marcadas na coluna Controle.
+Quem conferiu e quando: brunomartinsmv, dezembro de 2026. As linhas do recenseamento de 1920, do registro de terras, do Minhas Origens, da lista de sepultados e o controle da Hemeroteca são de [roquerodrigo](https://github.com/roquerodrigo), com busca de controle em 27/12/2026. O blog de Dores do Indaiá é de [uaijoaopaulo](https://github.com/uaijoaopaulo), em 28/12/2026. O que falta no FamilySearch na região de Piranga e Caratinga é de [rafael1717y](https://github.com/rafael1717y), em 28/12/2026. Endereços abertos verificados via HTTP em 27/12/2026; fontes que pedem login ou busca interativa estão marcadas na coluna Controle.
 
 ## Pela internet
 
@@ -48,6 +48,13 @@ O **Arquivo Eclesiástico da Arquidiocese de Mariana (AEAM)** ([arqmariana.com.b
 
 - **Domínio antigo do AEAM (`www.aeam.com.br`)**: retornou HTTP 404 em 27/12/2026. Use a página institucional em [arqmariana.com.br/arquidiocese/arquivo](https://arqmariana.com.br/arquidiocese/arquivo).
 - **Portal do Jornal Minas Gerais (`www.jornalminasgerais.mg.gov.br`)**: apresentou erro de certificado SSL no teste automatizado em 27/12/2026; testar no navegador antes de descartar.
+- **FamilySearch para o século 20 em Piranga, Presidente Bernardes, Guaraciaba, Caratinga e Imbé de Minas**: não há livro digitalizado. Quem nasceu, casou ou morreu nessa região depois de 1900 precisa de certidão no cartório do distrito ou do livro na paróquia (Arquidiocese de Mariana, para Piranga e Presidente Bernardes). Em Imagens, com login, em 28/12/2026:
+  - Piranga: livros da paróquia Nossa Senhora da Conceição só até 1887 (filmes 004531685, 004016016 e 004004965). No distrito de Oliveira, crismas de 1924 a 1928 e óbitos de 1937 a 1957.
+  - Guaraciaba, quando era distrito de Piranga: batismos de 1851 a 1872 e de 1892 a 1906 (filme 004013894). Como município, de 1948 em diante: nada.
+  - Presidente Bernardes, Calambáo (nome de 1874 a 1923), Calambau (de 1923 a 1953), Caratinga e Imbé (distrito de Caratinga, de 1938 a 1995): zero, também em "Lugares ao redor".
+  - Como conferir: em Imagens, escreva o lugar e escolha na lista o nome da época. O site trata cada nome como um lugar separado, com o período ao lado. Deu zero? Abra "Refinar busca" e veja "Lugares ao redor".
+  - Testei também a busca por nome, no índice e no texto completo, de um casal nascido em Calambau por volta de 1890 e do filho nascido em 1916. Não veio nada deles.
+  - Engana porque o livro pode estar catalogado com o nome de outra cidade, ou só como "Brasil", e o acervo do site muda. O Registro Civil de Minas indexado traz alguns casamentos de Caratinga de 1893, então parte do cartório de lá existe no site, mas não aparece em Imagens pelo lugar.
 
 ## Falta escrever
 
