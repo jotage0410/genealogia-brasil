@@ -87,6 +87,29 @@ Livros do cartório que abriram com conta grátis, em **Imagens**, no FamilySear
 
 *Engana* porque, em 1994, as folhas não seguem o dia da morte: avance algumas semanas além da data. No item 6 desse grupo, uma das últimas imagens é restrita. Livro recente cita gente viva: esses dados não se usam. Testado em 28/12/2026: folheando o livro de 1913 a 1920 voltou um óbito esperado, que a busca por nome não tinha mostrado. No grupo de 1992 a 1995 só li o fim do item 6. Dica de [math251](https://github.com/math251), no [PR 113](https://github.com/jotage0410/genealogia-brasil/pull/113).
 
+### Santa Cruz do Sul: batismos que dizem os quatro avós
+Serve para colono alemão que não aparece no livro da aldeia de origem. O batismo do filho, feito aqui, pode dar o nome dos avós que ficaram na Alemanha.
+
+1. No FamilySearch, em **Imagens**, abra o grupo 004634188. O item 4 traz batismos católicos da década de 1860; o item 5 vai de maio de 1868 a agosto de 1877.
+2. Abra o batismo de **cada irmão**, porque um pode citar avós que o outro não cita.
+3. Leia também os padrinhos: costumam ser tios.
+4. Leia a página inteira. Vizinhos e primos eram batizados no mesmo dia, quando o padre passava pela picada.
+
+Exemplo inventado: o batismo de Rita Jatobá só diz os pais; o do irmão Simão diz "neto paterno de Bento Jatobá e Ana Curió".
+
+*Engana* de três jeitos. O título do item 4 no site diz "1800 a 1864", mas há batismos de 1867 nele. Às vezes o padre só põe os avós paternos. E dois irmãos podem trazer nomes diferentes para a mesma avó: compare com outro papel. Lido na imagem em 28/12/2026: quatro páginas, de 1861 a 1871, com avós de sete famílias. Em dois batismos, de 1873 e 1879, o índice não mostra avós; não abri a imagem deles. Dica de [math251](https://github.com/math251), no [PR NUMERO](https://github.com/jotage0410/genealogia-brasil/pull/NUMERO).
+
+### Três Forquilhas: livro luterano com cópia em português
+Serve para família alemã do Litoral Norte e para católico que casou com moça evangélica.
+
+1. No FamilySearch, abra o [filme 008163659](https://www.familysearch.org/search/film/008163659). Ele tem registros da comunidade evangélica de Três Forquilhas e São Pedro de Alcântara.
+2. Procure primeiro na cópia datilografada em português. Os casamentos de 1870 estão na imagem 2065.
+3. Confira no original, em alemão. Os mesmos casamentos estão na imagem 1679.
+
+Exemplo inventado: a cópia diz que Bento Jatobá, católico, casou com Ana Curió, evangélica; o original confirma os pais dos dois.
+
+*Engana* porque a cópia é a leitura de outra pessoa: vale o original. Pelo menos uma imagem de batismo é restrita. Testado em 28/12/2026: comparei um casamento de 1870 nas duas versões. Os outros anos eu não conferi. Dica de [math251](https://github.com/math251), no [PR NUMERO](https://github.com/jotage0410/genealogia-brasil/pull/NUMERO).
+
 ## Presencial
 
 **Arquivo Público do Estado do Rio Grande do Sul (APERS)**, em Porto Alegre ([apers.rs.gov.br/pesquisa-no-acervo](https://www.apers.rs.gov.br/pesquisa-no-acervo)). Reúne livros originais de tabelionatos, inventários judiciais e grande acervo de registro civil antigo recolhido de cartórios do estado.
