@@ -42,6 +42,7 @@ O **Arquivo Eclesiástico da Arquidiocese de Mariana (AEAM)** ([arqmariana.com.b
 - **Escravidão e libertos:** Minas tem grande volume de registros de forros, irmandades do Rosário e matrículas anexadas a inventários. Veja [escravidão](../metodos/10-escravidao.md).
 - **Recenseamento de 1920:** só aparece quem era dono de terra. O distrito está dentro do município da época. No texto do PDF o nome do município no alto da página às vezes sai errado: confirme na imagem.
 - **Lista de sepultados da prefeitura:** a que testei tem buraco de semanas e nome repetido. Não achar não prova que a pessoa foi enterrada em outra cidade.
+- **Grão Mogol aparece como Jequitaí no FamilySearch:** no filme 004531736, livros de óbito e de casamento feitos em Grão Mogol estão no índice como "Nossa Senhora da Conceição, Jequitaí". Quem filtra por Grão Mogol não vê. Busque o nome sem lugar, ou com Jequitaí, e confira na imagem o lugar e o ano: um óbito de 1892 estava no índice como 1890. O item 7, descrito como 1878 a 1888, tem óbitos de 1890 a 1892. No livro de casamentos do item 5, as páginas que abri saltam de 1869 para 1886, com poucos assentos soltos no meio: não achar ali um casamento dessa época não prova que ele não houve. Visto em 28/12/2026; não conferi os outros itens, e algum pode ser mesmo de Jequitaí.
 - **Minhas Origens:** o sobrenome da mesma pessoa pode sair diferente na lista e no índice de inventários. Confirme pelo cônjuge e pela idade.
 
 ## Não serviu
