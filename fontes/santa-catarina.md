@@ -1,6 +1,6 @@
 # Santa Catarina
 
-Testado por: não informado, dezembro de 2026.
+Quem testou e quando: [Takasss](https://github.com/Takasss), dezembro de 2026. Guia curto.
 
 ## Pela internet
 
