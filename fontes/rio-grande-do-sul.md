@@ -74,7 +74,7 @@ Serve quando a busca por nome não acha um casamento no cartório de lá.
 
 Exemplo inventado: o casamento de Bento Jatobá está na letra B.
 
-*Engana* de dois jeitos. Não vi no site livro de casamento da cidade depois de maio de 1958: ali só o cartório responde. E o grupo 107560123, do distrito de Cazuza Ferreira, diz no título ir até abril de 1960, mas a última página que li é de abril de 1950. Lido na imagem em 28/12/2026: duas letras inteiras do índice.
+*Engana* de dois jeitos. Não vi no site livro de casamento da cidade depois de maio de 1958: ali só o cartório responde. E o grupo 107560123, do distrito de Cazuza Ferreira, diz no título ir até abril de 1960, mas a última página que li é de abril de 1950. Quem casou nesses anos pode estar vivo: use só para quem já morreu. Lido na imagem em 28/12/2026: duas letras inteiras do índice. Dica de [math251](https://github.com/math251), no [PR 113](https://github.com/jotage0410/genealogia-brasil/pull/113).
 
 ### Venâncio Aires: óbitos que a busca por nome não mostra
 Livros do cartório que abriram com conta grátis, em **Imagens**, no FamilySearch:
@@ -85,7 +85,7 @@ Livros do cartório que abriram com conta grátis, em **Imagens**, no FamilySear
 | 004211054, item 1 | março de 1920 a fevereiro de 1926 | índice à mão no começo, por primeiro nome |
 | 004211148, itens 5 a 7 | dezembro de 1992 a maio de 1995 | sem índice à vista; um óbito por folha, datilografado |
 
-*Engana* porque, em 1994, as folhas não seguem o dia da morte: avance algumas semanas além da data. No item 6 desse grupo, uma das últimas imagens é restrita. Livro recente cita gente viva: esses dados não se usam. Testado em 28/12/2026: folheando o livro de 1913 a 1920 voltou um óbito esperado, que a busca por nome não tinha mostrado. No grupo de 1992 a 1995 só li o fim do item 6.
+*Engana* porque, em 1994, as folhas não seguem o dia da morte: avance algumas semanas além da data. No item 6 desse grupo, uma das últimas imagens é restrita. Livro recente cita gente viva: esses dados não se usam. Testado em 28/12/2026: folheando o livro de 1913 a 1920 voltou um óbito esperado, que a busca por nome não tinha mostrado. No grupo de 1992 a 1995 só li o fim do item 6. Dica de [math251](https://github.com/math251), no [PR 113](https://github.com/jotage0410/genealogia-brasil/pull/113).
 
 ## Presencial
 
