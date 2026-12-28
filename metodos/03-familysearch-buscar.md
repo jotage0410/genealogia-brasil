@@ -24,9 +24,21 @@ Por isso o kit tem dois modos (a pessoa escolhe na primeira conversa). Nos dois:
 
 Na busca de registros também existem `q.fatherGivenName`, `q.fatherSurname`, `q.motherGivenName`, `q.motherSurname`, `q.spouseGivenName`, `q.birthLikeDate.from` e `.to`, e `q.filmNumber` para ficar dentro de um livro.
 
+**Filtros do texto completo.** Ele também aceita filtro escrito no endereço, depois de `familysearch.org/pt/search/full-text/results?`. Junte com `&`:
+
+| Filtro | Para quê |
+|---|---|
+| `q.text=` | as palavras, como em `"Belmiro Curió" "Vila do Cedro"` |
+| `q.surname=` | o sobrenome. Sem ele, a página pode responder "Inclua o sobrenome" |
+| `q.anyPlace=Cidade%2C%20Estado%2C%20Brasil` | ficar num lugar só. Com sobrenome comum, a lista cai de milhares para dezenas |
+| `q.groupName=` | ficar num filme só, pelo número |
+
+Achou a folha? Ponha `?view=fullText` no fim do endereço da imagem: a transcrição abre ao lado, e dá para ler o processo folha por folha. Leia sempre a imagem junto, porque a transcrição é automática. Testado em 27/12/2026. Dica de [rodrigoleonessa](https://github.com/rodrigoleonessa), no [PR 64](https://github.com/jotage0410/genealogia-brasil/pull/64).
+
 ## O que mais rende
 - **Um filme só.** Buscar pelo número do filme deixa a lista curta e vale mesmo quando o rótulo do livro está errado.
 - **Nome exato no mais raro**, nunca no sobrenome comum.
+- **Exato também no lugar e nos pais.** `.exact=on` serve também para o lugar e para o nome do pai e da mãe: `q.anyPlace.exact=on`, `q.fatherGivenName.exact=on`. Sem isso o site mistura outros lugares. Exemplo: filhos de Belmiro e `Ed*rge*` Curió, tudo exato, dá uma lista que cabe na tela. *Engana* porque o que foi indexado errado some: não veio? Tire um "exato" por vez.
 - **Curinga:** `?` vale uma letra, `*` várias. No texto completo não funciona como primeira letra.
 - **Texto completo:** uma frase entre aspas e **uma** palavra, as duas com `+`: `+"Bento da Silva" +Rita`. Sem o `+` na frase, ela não é obrigatória e vem de tudo: numa busca de 27/12/2026, um `+` só trouxe 1,5 milhão de resultados, e os dois trouxeram um punhado. Com três obrigatórias quase sempre dá erro.
 - **Só pelos pais**, sem o nome do filho, acha criança indexada sem sobrenome.
@@ -113,6 +125,19 @@ Livro de cartório pode ter, nas últimas imagens, um índice por letra, com o n
 **Exemplo inventado:** Rita Curió pode estar no livro de óbitos de 1991 a 2007. Em vez de ler 600 imagens, você abre a página do R. Ela está lá: registro 2.345, folha 75.
 
 **Quando engana:** nem todo livro tem índice. Quem fez pode ter pulado gente, e alguma página pode estar com cadeado. Nome igual não basta: abra o registro. Nome com duas grafias, como Luísa e Luzia, pede ler a letra inteira. Testado em 27/12/2026, em um livro de óbitos de 636 imagens. Dica de [maronpsi-coder](https://github.com/maronpsi-coder), no [PR 52](https://github.com/jotage0410/genealogia-brasil/pull/52).
+
+### O índice no começo do livro
+O índice por letra também pode estar nas primeiras imagens. Vale olhar quando a busca por nome dá zero e você tem o lugar e o ano.
+
+1. Em **Imagens**, escolha o lugar e abra o livro do ano.
+2. Olhe as primeiras 30 imagens em miniatura. Página com uma coluna de nomes e outra de números é índice.
+3. Procure a letra do **primeiro nome**. As letras podem estar fora de ordem, e uma letra pode continuar mais adiante.
+4. O número ao lado pode ser a **página**, e não a imagem nem o registro. Veja em que imagem está a página 1 e calcule: se cada imagem mostra duas páginas, a página 35 fica umas 17 imagens depois.
+5. Abra o registro e confira data e pais.
+
+**Exemplo inventado:** a busca por Rita Curió dá zero. No índice está "Rita Curió, 35". A página 1 está na imagem 28, e o registro dela, na 45.
+
+**Quando engana:** nem todo livro tem índice, e as primeiras imagens podem ter cadeado: pule para a terceira ou quarta. Testado em 28/12/2026, em um livro de nascimentos de 1922 a 1926 de Salvador do Sul, no Rio Grande do Sul (filme 004208938, item 5), com índice nas imagens 3 a 27: a busca por nome não trouxe um registro que o índice mostrou. Dica de [henriquedpl](https://github.com/henriquedpl), no [PR 74](https://github.com/jotage0410/genealogia-brasil/pull/74).
 
 ## Porta fechada
 Imagem com cadeado ou aviso de acesso limitado se vê num [centro FamilySearch](https://www.familysearch.org/pt/centers/locator), de graça. Anote filme, item e número da imagem, junte várias e ligue antes de ir. Não tente adivinhar o texto testando palavras na busca.

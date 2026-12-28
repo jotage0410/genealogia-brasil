@@ -10,6 +10,7 @@
 - [paraiba.md](paraiba.md): guia curto, feito por [ednancosta](https://github.com/ednancosta). Traz livros de terra, relatórios e as igrejas do sertão.
 - [parana.md](parana.md): guia completo, feito por [brunodalarosa](https://github.com/brunodalarosa). Diz o que testou, o que falhou e como cada site se comporta.
 - [piaui.md](piaui.md): guia curto. O que há de registro civil de três cidades do sul no FamilySearch, e o que não há.
+- [santa-catarina.md](santa-catarina.md): guia curto, feito por [Takasss](https://github.com/Takasss). Registro civil e de igreja no FamilySearch e o acervo do Arquivo Público.
 - [MODELO-ESTADO.md](MODELO-ESTADO.md): copie para escrever o guia do seu estado.
 
 **O seu estado não tem guia?** Peça ao Claude: "que arquivos existem no meu estado?". Ele procura, testa e pergunta se pode mandar para cá. É a contribuição que mais ajuda.
