@@ -46,8 +46,23 @@ O site tem dois campos de busca, e eles não se comportam igual:
 | [Internet Archive](https://archive.org) | Relatórios de província, almanaques, índices de arquivo | usado |
 | [Endangered Archives, Biblioteca Britânica](https://eap.bl.uk) | Arquivos brasileiros fotografados: cartórios, paróquias | usado. Pede verificação humana |
 | Ficha da carteira de trabalho, [acervo da DRT-RS na UFPel](https://wp.ufpel.edu.br/acervosdocumentaisndh/delegacia-regional-do-trabalho/) | Só Rio Grande do Sul, [1933 a 1968](https://anais-siiepe.ufpel.edu.br/2024/CH_05150.pdf): cerca de 630 mil fichas, com pais, data e lugar de nascimento, estado civil, número de filhos, endereço, profissão, firma e foto. Umas 46 mil, de 1933 a 1944, estão num banco de dados | página conferida. Pergunte ao [núcleo, em Pelotas](https://wp.ufpel.edu.br/ndh/contato/): não sabemos se atende à distância |
-| [Diário Oficial da União](https://pesquisa.in.gov.br/imprensa/core/start.action) | Nomeação, aposentadoria, naturalização | conferido |
+| [Diário Oficial da União](https://pesquisa.in.gov.br/imprensa/core/start.action) | Nomeação, aposentadoria, naturalização. **A [busca por texto](https://www.in.gov.br/consulta/-/buscar/dou) não acha nada de 1964 a 1990:** esses anos só se leem por data, página a página. Zero ali não quer dizer que a pessoa não saiu no diário | conferido. Em 28/12/2026, um nome de controle que saiu no diário nos anos 1970 deu zero de 1970 a 1990 e achou atos de 2018 a 2024 |
+| [*Brasil: Nunca Mais*](https://www.marxists.org/portugues/tematica/livros/nunca/03.htm), cópia em PDF dos tomos | Presos políticos e processos da Justiça Militar, 1964 a 1979: quadros com os denunciantes, os agentes citados e o número de cada processo ("BNM"), e trechos dos depoimentos. Serve para parente que foi preso, processado ou citado. Passo a passo em [Brasil: Nunca Mais](#brasil-nunca-mais-do-quadro-ao-depoimento) | pesquisado em 28/12/2026, com o site do BNM Digital fora do ar |
 | [Justiça Aberta, CNJ](https://www.cnj.jus.br/corregedoriacnj/justica-aberta/) | Que cartório ficou com o acervo de outro | conferido |
+
+### Brasil: Nunca Mais: do quadro ao depoimento
+Os processos estão resumidos no [BNM Digital](https://bnmdigital.mpf.mp.br), do Ministério Público Federal. Ele estava fora do ar em 28/12/2026. Dá para fazer o caminho sem ele:
+
+1. No Tomo II, vol. 3 ([04.pdf](https://www.marxists.org/portugues/tematica/livros/nunca/04.pdf)), os quadros listam agentes e órgãos citados. Cada linha traz o lugar, o ano, o **número do denunciante** e o **número do processo** (BNM).
+2. O Tomo V tem os trechos dos depoimentos: "A Tortura" e "As Torturas", vols. 1 a 3 ([07.pdf](https://www.marxists.org/portugues/tematica/livros/nunca/07.pdf), [08.pdf](https://www.marxists.org/portugues/tematica/livros/nunca/08.pdf), [09.pdf](https://www.marxists.org/portugues/tematica/livros/nunca/09.pdf)). O vol. 1 tem a lista numerada dos denunciantes: ache ali o nome que corresponde ao número.
+3. Procure esse nome nos vols. 2 e 3. Cada trecho vem com profissão, idade, ano, lugar, número da apelação no Superior Tribunal Militar, volume e folhas.
+4. O resumo do processo ainda pode ser lido no [Internet Archive](https://web.archive.org/web/2020/http://bnmdigital.mpf.mp.br/): no nosso teste, o endereço tinha a forma `bnmdigital.mpf.mp.br/sumarios/PASTA/NUMERO.html`.
+
+Os PDFs são imagem: passe pela leitura automática (`ferramentas/pdf_texto.py`) e procure o número.
+
+**Exemplo inventado:** o quadro cita um agente "Bento", denunciante 9999, processo BNM 123. Na lista do vol. 1, o 9999 é Rita Curió. No vol. 3 está o trecho do depoimento dela, e o resumo do BNM 123 dá a organização, os acusados e as datas.
+
+**Quando engana:** a leitura automática erra número (no teste, trocou um dígito do número da apelação): confira na imagem. Agente aparece muitas vezes por apelido ou codinome, sem sobrenome: nome igual não é a mesma pessoa. Testado em 28/12/2026 com um caso, do quadro até o depoimento, conferido na imagem.
 
 ## Escravidão
 
