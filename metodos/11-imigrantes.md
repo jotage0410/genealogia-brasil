@@ -49,6 +49,8 @@ Serve quando você sabe a **freguesia**, que é a paróquia de lá, e o FamilySe
 
 *Engana* quando os anos do livro têm buraco, ou quando a freguesia mudou de concelho. Alguns lugares, como Guimarães, Lamego, Açores e Madeira, usam o site deles, e o link leva para lá.
 
+Para o Minho, a série de passaportes do Governo Civil de Viana do Castelo, no [Digitarq](https://digitarq.arquivos.pt/documentDetails/d5f2921799f540d5bd59958ff03afe5e), é uma possível fonte para a emigração ao Brasil.
+
 Testado em 27/12/2026: [imptrck](https://github.com/imptrck) leu batismos e casamentos de uma freguesia de Aveiro. Nós abrimos livros de uma freguesia do distrito do Porto e de uma do distrito de Lisboa. Os sites de Guimarães e Lamego não carregaram na hora, e o de Coimbra estava em manutenção.
 
 ### Açores: a família já montada e o passaporte
@@ -113,7 +115,7 @@ Quase nada anda na Itália sem o nome do **comune** (município) ou da **frazion
 
 1. Abra o [Portale Antenati](https://antenati.cultura.gov.it) (grátis, sem login).
 2. Tente primeiro **Cerca nei nomi** (busca por nome, cobre só os livros já indexados).
-3. Deu zero? Use **Esplora gli archivi**, depois escolha o **Archivio di Stato** da província, abra o **comune** e escolha o tipo (*Nati*, *Matrimoni*, *Morti*) e o ano.
+3. Deu zero? Use **Esplora gli archivi**, depois escolha o **Archivio di Stato** da província, abra o **comune** e escolha o tipo (*Nati*, *Matrimoni*, *Morti*) e o ano. Para o sul, verificar os sites dos arquivos de Estado de Salerno ([assa.cultura.gov.it](https://assa.cultura.gov.it/)), Cosenza ([PosterCosenza](https://postercosenza.cultura.gov.it/)) e Messina ([asmessina.cultura.gov.it](https://asmessina.cultura.gov.it/)), todos do Ministério da Cultura.
 4. Quase todo livro anual italiano tem um **índice alfabético no começo ou no fim** (*indice annuale* ou *indice decennale*). Vá direto às últimas imagens do livro antes de folhear página por página.
 5. **Anos cobertos:** no sul (Reino das Duas Sicílias) o registro civil começa por volta de **1809**; no país inteiro, em **1866**. No Vêneto e no Friuli, que entraram depois, em **1871**. No Trentino, que era da Áustria, só depois da Primeira Guerra. É o que dizem as [perguntas do próprio portal](https://antenati.cultura.gov.it/the-site/faq/?lang=en). Várias províncias têm ainda livros da época de Napoleão, de 1806 a 1815. Antes disso, procure os livros paroquiais na diocese ou no FamilySearch.
 6. **Listas militares (*liste di leva* e *ruoli matricolari*):** os arquivos de Estado italianos guardam listas de alistamento de homens nascidos no século 19, com pais, data, profissão, altura e anotação de quem emigrou para o Brasil.
