@@ -17,7 +17,7 @@ O nome mudou no caminho: Giovanni vira João, Schmidt vira Ximite. Faça a lista
 | [Arquivo Público Mineiro](https://www.siaapm.cultura.mg.gov.br/modules/imigrantes/index.php) | imigrantes em Minas |
 | [Bahia, passageiros e imigrantes](https://www.familysearch.org/search/collection/1928179) | coleção do FamilySearch, 1855 a 1964 |
 | [Instituto Martius-Staden](https://acervo.martiusstaden.org.br/Default.aspx) | imigração alemã. Pede cadastro |
-| [Vapores que chegaram ao Rio](https://imigracao.duobox.com.br/) | relação de navios de 1875 a 1964, feita por um pesquisador |
+| [Vapores que chegaram ao Rio](https://imigracao.duobox.com.br/) | relação de navios de 1875 a 1964, feita por um pesquisador. **Em 27 e 28/12/2026 abria uma página vazia**, sem a lista. No lugar dela, procure as listas de passageiros no [SIAN](https://sian.an.gov.br). O Arquivo Nacional também pôs uma [amostra em planilha](https://www.gov.br/arquivonacional/pt-br/acesso-a-informacao/dados-abertos-2/bases-de-dados-abertos-pda-2022-2024/RVBNDS092023.csv/view), mas pequena: 863 linhas de 11 listas |
 
 **Cartões de imigração**, do [Rio, 1900 a 1980](https://www.familysearch.org/search/collection/1932363), e [de São Paulo, 1902 a 1980](https://www.familysearch.org/search/collection/2140223). O cartão traz nascimento, pais e às vezes foto, mas hoje quase não dá para ver. A busca abre e esconde quase todo mundo, e a imagem diz "Imagem com restrição" (visto em 27/12/2026). Segundo a [comunidade do site](https://community.familysearch.org/en/discussion/comment/611531/), é por causa das regras de dados pessoais do Brasil. **Zero ali não quer dizer que Giuseppe Jatobá não veio.** Não gaste tempo: siga pelas listas de passageiros e pela hospedaria.
 
@@ -45,7 +45,7 @@ A [certidão de naturalização](https://www.gov.br/pt-br/servicos/obter-certida
 | Polônia | [Geneteka e GenBaza](#polônia-do-índice-ao-livro), índices e livros da Mazóvia. Outras regiões: [três impérios, três arquivos](#polônia-e-ucrânia-que-império-era) |
 | Hungria | [Aldeias alemãs do Bakony](#hungria-aldeias-alemãs-do-bakony-em-veszprém), livros de igreja |
 | Ucrânia | [Que império era](#polônia-e-ucrânia-que-império-era). Achou dois livros do mesmo ato? [Veja a diferença](06-leitura-de-documentos.md#quando-há-dois-livros-do-mesmo-ato) |
-| Japão | Hospedaria de São Paulo, museu da Bunkyo e o [*koseki*](#japão), o registro de família |
+| Japão | [Busca do museu da Bunkyo](#a-família-no-navio-pela-busca-do-museu), Hospedaria de São Paulo e o [*koseki*](#japão), o registro de família |
 | Síria e Líbano | [SIAN, hospedaria e as igrejas daqui](#síria-e-líbano) |
 
 ### Portugal: chegar na foto do livro da igreja
@@ -280,6 +280,17 @@ A imigração japonesa começou oficialmente em **1908** (navio *Kasato Maru*, p
 - **Cuidado com a grafia:** o mesmo nome japonês aparece romanizado de jeitos bem diferentes nos cartórios brasileiros (`Takahashi`/`Tacahachi`, `Watanabe`/`Vatanabe`, `Kobayashi`/`Cobaiaxi`). Busque nos papéis da família um passaporte antigo, cartão de estrangeiro ou bilhete em japonês que traga os caracteres originais.
 
 Escrito por [brunomartinsmv](https://github.com/brunomartinsmv), no [PR 27](https://github.com/jotage0410/genealogia-brasil/pull/27). Em 27/12/2026 ele viu quais endereços abrem.
+
+#### A família no navio, pela busca do museu
+**Comece por aqui.** O Museu Histórico da Imigração Japonesa tem uma [busca de imigrantes](https://imigrantes.museuimigracaojaponesa.org.br/Busca/ListaFamilias), grátis e sem login. Ela cobre de 1908 em diante e dá navio, datas de partida e chegada, província, fazenda ou estação de destino e o grupo inteiro, com os nomes em ideogramas.
+
+1. Abra a busca e preencha **Sobrenome** e **Nome**. Só com a província, o site pode dar erro.
+2. Clique no nome para ver todos os que viajaram juntos.
+3. Copie os ideogramas. Eles servem para a lista de embarque e para o *koseki*, logo abaixo.
+
+Exemplo inventado: a busca por Sato Hanako traz o navio, a chegada em 1913, a fazenda e os cinco que vieram com ela.
+
+*Engana* porque a tela não diz o parentesco nem a idade. Era comum viajar em família montada para a viagem (*kosei-kazoku*), com noivo ou agregado no meio. Confirme na lista de embarque ou em certidão. Testado em 28/12/2026. Dica de [gabrielts0](https://github.com/gabrielts0), na [issue 89](https://github.com/jotage0410/genealogia-brasil/issues/89).
 
 #### Achar a família na lista de embarque
 

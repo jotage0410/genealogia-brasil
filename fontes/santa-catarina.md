@@ -1,6 +1,6 @@
 # Santa Catarina
 
-Quem testou e quando: [Takasss](https://github.com/Takasss), dezembro de 2026. Guia curto.
+Quem testou e quando: [Takasss](https://github.com/Takasss), dezembro de 2026. Guia curto. O Tribunal de Justiça, o recenseamento de 1920 e a busca no índice de imigrantes são de [pauli-cc](https://github.com/pauli-cc), na [issue 91](https://github.com/jotage0410/genealogia-brasil/issues/91), em 28/12/2026.
 
 ## Pela internet
 
@@ -12,7 +12,9 @@ Quem testou e quando: [Takasss](https://github.com/Takasss), dezembro de 2026. G
 | [FamilySearch: igreja em Lages](https://www.familysearch.org/pt/) | Batismos 1767-1818 (169 imagens) e casamentos 1769-1831. | Os batismos abrem e dá para folhear. Os casamentos estavam restritos. | testado em 12/2026 (logado): batismos voltaram, casamentos restritos |
 | [Arquivo Público de SC](https://acervo.arquivopublico.sc.gov.br/): Diário Oficial | Edições do Diário Oficial do Estado (de 1934 a 2011, ver estados.md). Abrimos edições de 1936 a 1972: requerimentos, servidores e outros atos com nome de pessoas. | A busca lê o texto das páginas. Baixe o PDF e confira o nome na imagem. A leitura automática erra, e algumas listas ficam ilegíveis. Um nome num ato não prova parentesco. | testado em 26/12/2026: voltou |
 | [Arquivo Público de SC](https://acervo.arquivopublico.sc.gov.br/): terras, requerimentos e naturalização | Repertórios e índices do século XIX e começo do XX, memoriais de lotes por letra. | Bom para situar alguém num lugar e numa data. Para nós deu só menções, sem filiação. | testado em 12/2026: menções |
-| [Arquivo Público de SC](https://acervo.arquivopublico.sc.gov.br/): imigrantes | Índice de nomes, 1820 a 1933 (ver estados.md). | Procure o nome na grafia original e nas variações. | não feito: só li |
+| [Arquivo Público de SC](https://acervo.arquivopublico.sc.gov.br/): imigrantes | Índice de nomes em quatro volumes, 1820 a 1933: nome, destino e ano; às vezes idade, origem e navio. São Pedro de Alcântara está no volume 2, em 1832 e 1833 | Grátis, sem login. Abra cada volume e use Ctrl+F com a grafia original e as variações | testado em 28/12/2026: de 20 sobrenomes nos quatro volumes, voltaram três em São Pedro de Alcântara. Muitas linhas só dão nome, colônia e ano |
+| [Acervo histórico do Tribunal de Justiça de SC](https://atom.tjsc.jus.br/index.php/informationobject/browse) | Inventários e outros processos antigos. A descrição costuma trazer partes, herdeiros, resumo, lugares e variações do nome | Grátis, sem login. Escreva só o sobrenome na busca, abra a ficha e leia a descrição. O processo abre em PDF, só imagem. No inventário, as primeiras páginas costumam dar o dia da morte e os filhos com idade | testado em 28/12/2026: sobrenomes de colonos alemães trouxeram inventários do século 19, e um processo de 66 páginas abriu |
+| [Recenseamento de 1920, donos de terra de Santa Catarina](https://biblioteca.ibge.gov.br/visualizacao/livros/liv16381.pdf), na Biblioteca do IBGE | Nome do dono e da localidade, por município | Grátis, sem login. PDF de 600 páginas, com texto. Use Ctrl+F só com o sobrenome, porque a leitura automática parte os nomes ("Ma thias") | testado em 28/12/2026: voltaram os nomes esperados em Biguaçu |
 
 ## Presencial
 
@@ -27,6 +29,9 @@ Usamos o FamilySearch para Tubarão, Lages e Ribeirão da Ilha (Florianópolis).
 - O mesmo nome muda de um documento para outro (s e z, Th e T, Ph e F, letra trocada). Exemplo inventado: "Bento Jatobá" pode aparecer como "Bento Jatobâ", "Benedito Jatobá" ou só "Bento".
 - Mulheres podem aparecer com o sobrenome do pai, da mãe, do marido ou um nome religioso. Procure pelo marido ou pelos filhos.
 - A idade no óbito pode estar muito errada. Compare com casamento ou batismo.
+- **Óbito que não vem na busca por nome:** no [texto completo](../metodos/03-familysearch-buscar.md#as-quatro-buscas), junte o nome com o sobrenome do cônjuge, como `+"Bento Jatobá" +Curió`. Assim apareceram óbitos de Quilombo num filme com o título de outra cidade.
+- **Casamentos de Chapecó:** os livros achados no FamilySearch param em julho de 1952. Depois disso, é com o cartório.
+- O recenseamento de 1920 e o índice de imigrantes não dizem parentesco. Nome igual não prova que é a mesma pessoa.
 - Quem nasceu num distrito pode estar registrado nos livros da cidade, e o contrário também.
 
 ## Não serviu
@@ -37,5 +42,5 @@ Usamos o FamilySearch para Tubarão, Lages e Ribeirão da Ilha (Florianópolis).
 
 - Dioceses antigas e atuais, e o que o FamilySearch não tem.
 - Atendimento presencial no Arquivo Público.
-- Judiciário (inventários) e cemitérios.
-- Imigração alemã e italiana.
+- Cemitérios, Hemeroteca Catarinense e livros luteranos.
+- Imigração alemã e italiana, passo a passo.

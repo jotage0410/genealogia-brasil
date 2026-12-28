@@ -41,6 +41,19 @@ def ano_de(v):
     return int(m[0]) if m else None
 
 
+def outra_arvore(v, sem_vivos, avisos):
+    """O link para a segunda página da família, como a do casal que criou e a do casal de sangue. Só vale arquivo da mesma pasta."""
+    if not v:
+        return None
+    arq, nome = (str(v.get(k) or '').strip() for k in ('arquivo', 'nome')) if isinstance(v, dict) else ('', '')
+    if not nome or not re.fullmatch(r'[\w][\w .-]*\.html', arq):
+        avisos.append('familia.json: "outra_arvore" precisa de "nome" e de "arquivo", que é o nome de um .html da mesma pasta. O botão não entrou')
+        return None
+    if sem_vivos and not arq.endswith('-sem-vivos.html'):  # a página sem os nomes nunca leva para a que tem
+        arq = arq[:-5] + '-sem-vivos.html'
+    return {'arquivo': arq, 'nome': nome}
+
+
 def ger(pos):
     return pos.bit_length()
 
@@ -554,7 +567,7 @@ def monta(dados, fotos, sem_vivos=False, hoje=None):
     curtos = bf.get('nomes_curtos') if isinstance(bf.get('nomes_curtos'), dict) else {}
     familia = {'titulo': str(bf.get('titulo') or 'Nossa família'), 'ramos': {r: {'nome': n} for r, n in ramos.items()}, 'fora': sorted(fora),
                'nomes_curtos': {k: str(v) for k, v in curtos.items() if str(k).isdigit() and int(k) not in vivos},
-               'sem_vivos': bool(sem_vivos), 'feita': datetime.date.today().strftime('%d/%m/%Y')}
+               'outra_arvore': outra_arvore(bf.get('outra_arvore'), sem_vivos, avisos), 'sem_vivos': bool(sem_vivos), 'feita': datetime.date.today().strftime('%d/%m/%Y')}
     descartados = fichas(bp, 'descartados', 'pessoas.json', avisos)
 
     # fotos

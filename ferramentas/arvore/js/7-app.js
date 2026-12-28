@@ -141,6 +141,7 @@ addEventListener('resize', () => { cancelAnimationFrame(rz); rz = requestAnimati
 
 document.body.dataset.aba = 'arvore';
 if (!HIST.length) $('[data-aba=historias]').hidden = true; // sem histórias, a aba não aparece
+if (FAM.outra_arvore) { const a = $('#aOutra'), t = FAM.outra_arvore.nome; a.href = encodeURIComponent(FAM.outra_arvore.arquivo); a.title = 'Abrir a outra árvore: ' + t; a.setAttribute('aria-label', a.title); $('span', a).textContent = t; a.hidden = false; }
 if (FAM.sem_vivos) $('#bVivos').hidden = true; // nesta versão os nomes já não estão no arquivo
 $('#legenda').addEventListener('toggle', () => { if (estado.aba === 'arvore' && atual() === leque && leque.entrou && !leque.vista.tocado && painel.hidden) leque.cabe(); if (estado.aba === 'arvore' && atual() === arvore && arvore.entrou && !arvore.vista.tocado) arvore.cabe(); });
 if (celular()) estado.geracoes = 5;

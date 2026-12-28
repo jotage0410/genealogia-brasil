@@ -74,7 +74,7 @@ Lista própria em [metodos/11-imigrantes.md](../metodos/11-imigrantes.md).
 ## Listas de moradores
 - São Paulo: [Maços de População](https://web.arquivoestado.sp.gov.br/web/digitalizado/textual/macos_populacao), 1765 a 1866, parte digitalizada. Casa por casa, com nome, idade, parentesco, cor e ocupação.
 - Minas Gerais: listas nominativas da década de 1830, estudadas pela UFMG (Cedeplar). O endereço da base não abriu no dia da conferência. Há transcrição de 351 lugares no Minhas Origens: veja o [guia de Minas](minas-gerais.md).
-- Recenseamento de 1920: donos de estabelecimentos rurais, por município. Impresso em volumes por estado. Os quatro de Minas estão em PDF pesquisável no IBGE: veja o [guia de Minas](minas-gerais.md). O do Estado do Rio também está lá, só como imagem: veja o [guia do Rio](rio-de-janeiro.md).
+- Recenseamento de 1920: donos de estabelecimentos rurais, por município. Impresso em volumes por estado. Os quatro de Minas estão em PDF pesquisável no IBGE: veja o [guia de Minas](minas-gerais.md). O do Estado do Rio também está lá, só como imagem: veja o [guia do Rio](rio-de-janeiro.md). Também há os de [Santa Catarina](santa-catarina.md), [Rio Grande do Sul](rio-grande-do-sul.md), [Rio Grande do Norte](rio-grande-do-norte.md), [Paraíba](paraiba.md) e [Alagoas](alagoas.md).
 
 ## Sites pagos
 MyHeritage, Ancestry e Geneall têm árvores de outras famílias e alguns índices. Olhe o catálogo do Brasil antes de pagar: boa parte é cópia do índice de outro site. Trate como pista.

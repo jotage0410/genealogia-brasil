@@ -19,7 +19,7 @@ A lista cresce com o que cada família descobre. O que sai daqui é o **caminho*
 python3 ferramentas/novidades.py
 ```
 
-Ele diz o que falta preencher, o que já existe no repositório e se escapou nome da família.
+Ele diz o que falta preencher, o que já existe no repositório e se escapou nome da família. Com internet, compara com o projeto de hoje. Avisou que a cópia está atrás? Atualize antes de escrever a mudança (`git pull`, ou `gh repo sync` no fork): alguém pode já ter mandado a mesma coisa.
 
 ## 2. Limpe
 - Sem nome, sobrenome, código de ficha, link de registro, foto, matrícula, endereço de casa, nem história que só uma família tem. Vale para morto também.

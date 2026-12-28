@@ -5,7 +5,8 @@ Lê minha-familia/PARA-O-REPOSITORIO.md, uma ficha por novidade, e diz:
 
   - quais ainda não foram mandadas;
   - o que falta preencher;
-  - o que já está no repositório (mesmo endereço ou mesmo título);
+  - o que já está no repositório (mesmo endereço ou mesmo título), olhando o projeto de hoje
+    quando há internet, e não só a sua cópia, que pode estar velha;
   - se escapou dado de família: nome da sua lista, código, link ou documento.
 
   ver       mostra as fichas (é o padrão)
@@ -21,8 +22,12 @@ Uso:
 Não manda nada para lugar nenhum. Quem manda é o Claude, com o seu sim (roteiro contribuir).
 """
 import argparse
+import io
+import os
 import re
+import subprocess
 import sys
+import tarfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -33,6 +38,7 @@ from confere import dados_pessoais  # noqa: E402
 RAIZ = Path(__file__).resolve().parent.parent
 FICHAS = RAIZ / "minha-familia" / "PARA-O-REPOSITORIO.md"
 ONDE = ("fontes", "metodos", ".claude/skills")
+PROJETO = "https://github.com/jotage0410/genealogia-brasil"
 CAMPOS = {
     "método": ["Para que serve", "Como fazer", "Exemplo", "Testei", "Quando engana", "Dia"],
     "": ["Endereço", "O que tem", "Para que serve", "Como usar", "Testei", "Dia"],
@@ -191,6 +197,29 @@ def repositorio(raiz=RAIZ):
     return {p.relative_to(raiz).as_posix(): p.read_text("utf-8") for d in ONDE for p in sorted((raiz / d).rglob("*.md"))}
 
 
+def projeto_de_hoje(raiz=RAIZ, projeto=PROJETO):
+    """({arquivo: texto} do projeto como está hoje, recado). Só lê: não muda nenhum arquivo desta cópia."""
+    if not (raiz / ".git").exists():
+        return {}, "Esta cópia não tem git, então não sei se está em dia. Antes de mandar, baixe o projeto de novo e compare."
+
+    def git(*args):
+        r = subprocess.run(["git", "-C", str(raiz), *args], capture_output=True, timeout=40, env={**os.environ, "GIT_TERMINAL_PROMPT": "0"})
+        if r.returncode:
+            raise OSError(r.stderr.decode("utf-8", "replace"))
+        return r.stdout
+
+    try:
+        git("fetch", "--quiet", "--no-tags", projeto, "main")
+        atras = int(git("rev-list", "--count", "HEAD..FETCH_HEAD"))
+        with tarfile.open(fileobj=io.BytesIO(git("archive", "--format=tar", "FETCH_HEAD"))) as t:
+            hoje = {m.name: t.extractfile(m).read().decode("utf-8") for m in t if m.isfile() and m.name.endswith(".md") and m.name.startswith(tuple(f"{d}/" for d in ONDE))}
+    except (OSError, ValueError, subprocess.SubprocessError, tarfile.TarError):
+        return {}, "Não consegui ver o projeto de hoje. Comparei só com esta cópia, que pode estar velha."
+    if not atras:
+        return hoje, ""
+    return hoje, f"Esta cópia está {atras} {'mudança' if atras == 1 else 'mudanças'} atrás do projeto. Comparei com o projeto de hoje. Atualize a cópia antes de mandar."
+
+
 def cmd_ver(args, pares):
     if not args.fichas.exists():
         print(f"Ainda não há {args.fichas.name}. Copie de modelos/ para minha-familia/.")
@@ -201,6 +230,11 @@ def cmd_ver(args, pares):
         print(f"Nada novo para mandar ({len(todas)} fichas no total)")
         return 0
     repo, parar = repositorio(args.raiz), 0
+    hoje, recado = projeto_de_hoje(args.raiz, args.projeto)
+    for arquivo, texto in hoje.items():
+        repo[arquivo] = f"{repo.get(arquivo, '')}\n{texto}"
+    if recado:
+        print(recado)
     for titulo, campos, bloco in novas:
         print(f"\n{titulo}  [{campos.get('tipo') or 'sem tipo'}]")
         avisos = alertas(bloco, pares)
@@ -260,6 +294,7 @@ def main():
     p.add_argument("--fichas", type=Path, default=FICHAS)
     p.add_argument("--lista", type=Path, default=nomes.LISTA)
     p.add_argument("--raiz", type=Path, default=RAIZ, help=argparse.SUPPRESS)
+    p.add_argument("--projeto", default=PROJETO, help=argparse.SUPPRESS)
     s = p.add_subparsers(dest="cmd")
     s.add_parser("ver")
     t = s.add_parser("texto")

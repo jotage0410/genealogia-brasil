@@ -25,8 +25,12 @@ if (!paginas.length) {
   const cru = JSON.parse(fs.readFileSync(path.join(EXEMPLO, 'pessoas.json'), 'utf8')).pessoas, nomes = [];
   const junta = x => { if (x.vivo) nomes.push(x.nome); for (const k of ['irmaos', 'pares', 'filhos', 'irmaos_e_filhos']) (x[k] || []).forEach(junta); }; cru.forEach(junta);
   const fotosDir = fs.existsSync(EXEMPLO_FOTOS) ? EXEMPLO_FOTOS : path.join(tmp, 'fotos');
+  // o exemplo, mais o botão para uma segunda árvore, que é o caso com mais botões no alto
+  const dados = path.join(tmp, 'dados'), fam = path.join(dados, 'familia.json'); fs.cpSync(EXEMPLO, dados, { recursive: true });
+  fs.writeFileSync(fam, JSON.stringify({ ...JSON.parse(fs.readFileSync(fam, 'utf8')), outra_arvore: { arquivo: 'outra.html', nome: 'Família de sangue' } }));
+  for (const f of ['outra.html', 'outra-sem-vivos.html']) fs.writeFileSync(path.join(tmp, f), '<title>outra</title>');
   for (const [n, op] of [['exemplo', []], ['sem-vivos', ['--sem-vivos']]]) {
-    const f = path.join(tmp, n + '.html'); execFileSync(process.env.PYTHON || 'python3', ['-B', path.join(FERRA, 'monta.py'), EXEMPLO, fotosDir, f, ...op], { stdio: ['ignore', 'ignore', 'inherit'] });
+    const f = path.join(tmp, n + '.html'); execFileSync(process.env.PYTHON || 'python3', ['-B', path.join(FERRA, 'monta.py'), dados, fotosDir, f, ...op], { stdio: ['ignore', 'ignore', 'inherit'] });
     paginas.push(f); vivosDe[f] = nomes;
   }
 }
@@ -53,6 +57,14 @@ async function testa(b, arq, [tela, width, height]) {
   });
   ok(!alto, 'o título encosta nos botões');
   ok(await p.evaluate(() => $$('#abas [data-aba]').filter(b => b.offsetWidth).every(b => { const r = b.getBoundingClientRect(); return r.left >= -1 && r.right <= innerWidth + 1; })), 'uma aba ficou fora da tela');
+
+  // o botão da segunda árvore, só quando a família tem uma
+  const outra = await p.evaluate(() => { const a = $('#aOutra'); return { tem: !!FAM.outra_arvore, aparece: !!a.offsetWidth, leva: a.getAttribute('href'), rotulo: a.getAttribute('aria-label') || '' }; });
+  ok(outra.tem === outra.aparece, 'o botão da outra árvore devia aparecer só quando há outra');
+  if (outra.tem) {
+    ok(outra.leva.endsWith('-sem-vivos.html') === n.sem && outra.rotulo.includes('Família'), 'o botão da outra árvore leva para o lugar errado');
+    await p.click('#aOutra'); await esp(200); ok(/outra(-sem-vivos)?\.html$/.test(p.url()), 'o botão não abriu a outra árvore'); await p.goBack(); await esp(900);
+  }
 
   // as quatro vistas: toda pessoa abre, com o nome certo
   for (const m of MODOS) {

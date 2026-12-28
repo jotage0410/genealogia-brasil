@@ -249,7 +249,8 @@ Opcional. Sem ele, valem os padrões.
   "titulo": "Família Jequitibá",
   "ramos": { "4": { "nome": "Jequitibá e Jatobá" } },
   "fora": [10],
-  "nomes_curtos": { "17": "Firmina" }
+  "nomes_curtos": { "17": "Firmina" },
+  "outra_arvore": { "arquivo": "arvore-de-sangue.html", "nome": "Família de sangue" }
 }
 ```
 
@@ -257,6 +258,27 @@ Opcional. Sem ele, valem os padrões.
 - `ramos`: o nome de cada um dos quatro lados, nas posições 4, 5, 6 e 7. O padrão é o sobrenome.
 - `fora`: posições que a família pediu para não pesquisar. Elas ficam em branco, e quem viria acima delas também não entra.
 - `nomes_curtos`: um nome menor, para quando o espaço é pouco.
+- `outra_arvore`: um botão no alto que abre outra página da mesma pasta. Veja abaixo.
+
+#### Quem tem dois casais de pais
+
+Foi criado por um casal e nasceu de outro? Faça duas páginas, uma para cada família, com um botão que leva de uma para a outra.
+
+1. Copie a pasta `dados` com outro nome, como `dados-de-sangue`.
+2. Na cópia, troque os pais dessa pessoa e todos acima deles. O pai fica na posição 2N e a mãe na 2N+1. Confira os documentos e as histórias: cada lado tem as próprias provas.
+3. No `familia.json` de cada pasta, ponha em `outra_arvore` o nome do arquivo da outra página.
+4. Monte as duas na mesma pasta:
+
+```sh
+python3 ferramentas/arvore/monta.py minha-familia/arvore/dados minha-familia/arvore/fotos minha-familia/arvore/arvore.html
+python3 ferramentas/arvore/monta.py minha-familia/arvore/dados-de-sangue minha-familia/arvore/fotos minha-familia/arvore/arvore-de-sangue.html
+```
+
+Exemplo inventado: Rita Curió nasceu de Serafina Imbuia e foi criada por Bento e Joana Jatobá. Uma página sobe pelos Jatobá, a outra pelos Imbuia.
+
+Com `--sem-vivos`, o botão procura o arquivo com `-sem-vivos` no fim, como `arvore-de-sangue-sem-vivos.html`. Assim a página sem os nomes nunca leva para a que tem. Para o botão funcionar, mande os dois arquivos juntos. Antes de mostrar a alguém, pergunte à família: essa história pode ainda não ter sido contada.
+
+Ideia de [rodrigoleonessa](https://github.com/rodrigoleonessa), na [issue 68](https://github.com/jotage0410/genealogia-brasil/issues/68).
 
 ## Tamanho do arquivo
 

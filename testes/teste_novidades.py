@@ -1,5 +1,6 @@
 import contextlib
 import io
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -97,6 +98,32 @@ class Novidades(unittest.TestCase):
         self.assertIn("já está em fontes/bahia.md (endereço exemplo.com/filarmonica)", self.roda()[1])
         self.guia.write_text("- **Ler a MARGEM primeiro**: sempre.\n", "utf-8")
         self.assertIn("já está em fontes/bahia.md (mesmo título)", self.roda()[1])
+
+    def test_compara_com_o_projeto_de_hoje(self):
+        def git(onde, *args):
+            subprocess.run(["git", "-C", str(onde), "-c", "user.name=x", "-c", "user.email=x@users.noreply.github.com", *args], check=True, capture_output=True)
+
+        projeto = self.casa / "projeto"
+        (projeto / "fontes").mkdir(parents=True)
+        (projeto / "fontes" / "bahia.md").write_text("# Bahia\n", "utf-8")
+        git(projeto, "init", "-q", "-b", "main")
+        git(projeto, "add", ".")
+        git(projeto, "commit", "-qm", "começo")
+        copia = self.casa / "copia"
+        git(self.casa, "clone", "-q", str(projeto), str(copia))
+        em_dia = self.roda("--raiz", copia, "--projeto", projeto)[1]
+        self.assertNotIn("atrás", em_dia)
+        self.assertNotIn("já está em", em_dia)
+
+        (projeto / "fontes" / "bahia.md").write_text("# Bahia\n\nhttps://exemplo.com/filarmonica\n", "utf-8")
+        git(projeto, "commit", "-qam", "outra pessoa mandou antes")
+        velha = self.roda("--raiz", copia, "--projeto", projeto)[1]
+        self.assertIn("1 mudança atrás", velha)
+        self.assertIn("já está em fontes/bahia.md (endereço exemplo.com/filarmonica)", velha)
+        self.assertEqual((copia / "fontes" / "bahia.md").read_text("utf-8"), "# Bahia\n")
+
+        self.assertIn("Comparei só com esta cópia", self.roda("--raiz", copia, "--projeto", self.casa / "sumiu")[1])
+        self.assertIn("não tem git", self.roda()[1])
 
     def test_pega_nome_da_familia(self):
         for frase in (

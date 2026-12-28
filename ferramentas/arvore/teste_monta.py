@@ -38,6 +38,29 @@ class Base(unittest.TestCase):
         return pagina, dados_de(pagina), avisos, conta
 
 
+class OutraArvore(Base):
+    def link(self, v, sem_vivos=False):
+        self.grava(pessoas=[{'pos': 1, 'nome': 'Rita Curió', 'nivel': 'certo', 'morte': {'ano': 1950}}], familia={'outra_arvore': v})
+        _, d, avisos, _ = self.monta(sem_vivos)
+        return d['familia']['outra_arvore'], [a for a in avisos if 'outra_arvore' in a]
+
+    def test_leva_para_a_outra_pagina(self):
+        v = {'arquivo': 'arvore-de-sangue.html', 'nome': 'Família de sangue'}
+        self.assertEqual(self.link(v), (v, []))
+
+    def test_sem_vivos_nunca_leva_para_a_pagina_com_nomes(self):
+        for arq in ('arvore-de-sangue.html', 'arvore-de-sangue-sem-vivos.html'):
+            self.assertEqual(self.link({'arquivo': arq, 'nome': 'Família de sangue'}, True)[0]['arquivo'], 'arvore-de-sangue-sem-vivos.html')
+
+    def test_so_vale_arquivo_da_mesma_pasta(self):
+        for arq in ('https://exemplo.com/a.html', '../a.html', 'pasta/a.html', 'javascript:alert(1)', '.html', '', None):
+            link, avisos = self.link({'arquivo': arq, 'nome': 'Família de sangue'})
+            self.assertIsNone(link, arq)
+            self.assertEqual(len(avisos), 1, arq)
+        self.assertIsNone(self.link('arvore.html')[0])
+        self.assertEqual(self.link(None), (None, []))
+
+
 class Exemplo(Base):
     def setUp(self):
         super().setUp()
