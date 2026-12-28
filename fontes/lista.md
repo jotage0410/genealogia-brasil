@@ -25,6 +25,7 @@ Endereços vistos em 26/12/2026. Alguns sites recusam programa e abrem normal pa
 | FamilySearch, Imagens | Livros por lugar, inclusive os que o Catálogo esconde | pesquisado |
 | [Hemeroteca Digital](https://memoria.bn.gov.br/hdb/uf.aspx) | Jornais. Só da Bahia contamos 367 títulos | pesquisado |
 | [Acervo do Tribunal de Justiça da Bahia](https://acervo.tjba.jus.br/ConsultaWeb) | Diário Oficial de 1915 a 2007, Diário da Justiça e Boletim Eleitoral, com busca por frase | pesquisado |
+| [Arquivo.pt](https://arquivo.pt/) | Cópias de páginas que saíram do ar, inclusive de jornais brasileiros. [Como recuperar um aviso](#quando-o-jornal-tirou-a-página-do-ar) | consulta gratuita testada em 27/12/2026 |
 | [Internet Archive](https://archive.org) | Livros, almanaques, relatórios, índices | pesquisado |
 | [Memória Estatística do Brasil](https://archive.org/details/memoriaestatisticadobrasil), no Internet Archive | Relatórios de presidentes de província, ministérios, censos | pesquisado |
 | [Google Livros](https://books.google.com.br) | Livro livre inteiro; livro novo só em trechos | pesquisado |
@@ -43,6 +44,16 @@ Endereços vistos em 26/12/2026. Alguns sites recusam programa e abrem normal pa
 | [Catholic Hierarchy](https://catholic-hierarchy.org/country/dbr.html) e [GCatholic](https://gcatholic.org/dioceses/country/BR) | Quando cada diocese foi criada, para saber onde o livro antigo ficou | pesquisado |
 | [Arquivo Municipal de São Félix](https://arquivomunicipaldesaofelix.blogspot.com) | Jornais e papéis do Recôncavo | pesquisado |
 | MyHeritage (pago) | Árvores e jornais em trechos. Da Bahia tem pouco | pesquisado |
+
+### Quando o jornal tirou a página do ar
+
+1. No [Arquivo.pt](https://arquivo.pt/), digite o nome de quem faleceu entre aspas no campo **Palavras ou URL** e clique em **Pesquisar**. Repita a busca sem acentos e tente o nome do cônjuge já falecido. Se souber o endereço antigo da notícia, pesquise também pelo endereço.
+2. Abra a cópia guardada e confira o título e a data no próprio jornal. A data da cópia pode ser bem posterior. Guarde o endereço da cópia e o da página original.
+3. Em listas de falecimentos, leia do começo do aviso até o próximo nome. O trecho da busca pode misturar duas famílias. Confira idade, parentes e local.
+
+Exemplo inventado. A busca por `"Rita Curió"` mostra três cópias de uma lista. Todas reproduzem a mesma notícia. Se o jornal anuncia o enterro para amanhã, anote a data prevista e procure o registro do cemitério para confirmar.
+
+Testado em 27/12/2026 pela [busca de texto do Arquivo.pt](https://arquivo.pt/). Uma página de jornal brasileiro de 2019 dava erro 404 no endereço original. A busca pelo nome de uma pessoa falecida recuperou a lista em uma cópia de 2020, sem login. Em outra consulta, a mesma frase com acento deu zero e sem acento trouxe o aviso de 2018 em que a pessoa aparecia como cônjuge. Nem toda página foi preservada. Um resultado vazio não exclui a publicação. Dica de [carloshbcabral](https://github.com/carloshbcabral), no [PR 59](https://github.com/jotage0410/genealogia-brasil/pull/59).
 
 ## Índices do Arquivo Público da Bahia
 
@@ -191,6 +202,7 @@ Onde achar mais: [SciELO Livros](https://books.scielo.org), repositórios da [UN
 | Relatórios e fallas dos presidentes da província da Bahia, na [Memória Estatística](https://archive.org/details/memoriaestatisticadobrasil) | 1823 a 1883. Os mapas de professores têm nome, escola, data e número de alunos | pesquisado |
 | [Recenseamento de 1920, proprietários rurais da Bahia](https://archive.org/details/recenseamento1920ba2) | Dono e nome do sítio, por município | pesquisado |
 | Recenseamento de 1920, proprietários rurais de Minas Gerais, no IBGE: volumes [1](https://biblioteca.ibge.gov.br/visualizacao/livros/liv16312_v1.pdf), [2](https://biblioteca.ibge.gov.br/visualizacao/livros/liv16312_v2.pdf), [3](https://biblioteca.ibge.gov.br/visualizacao/livros/liv16312_v3.pdf) e [4](https://biblioteca.ibge.gov.br/visualizacao/livros/liv16312_v4.pdf) | Dono e nome do sítio ou do bairro, por município. PDF com texto pesquisável | pesquisado |
+| [Recenseamento de 1920, proprietários rurais do Estado do Rio](https://biblioteca.ibge.gov.br/visualizacao/livros/liv17716.pdf), no IBGE | Dono e nome da fazenda ou do lugar, por município. PDF só com imagem, sem busca de palavra | pesquisado |
 | [Relatório do Ministério da Guerra de 1838](https://archive.org/details/minguerra1837a) | Lista dos oficiais reformados, com o soldo | pesquisado |
 | Annaes da Câmara dos Deputados, 1861 | Eleição contestada, com nomes do interior | pesquisado |
 | [Annaes da Assembléa Provincial da Bahia](https://memoria.bn.gov.br/DocReader/docreader.aspx?bib=238961), 1883 | Professores, pensões, obras | pesquisado |
@@ -248,3 +260,5 @@ Fonte de estado que já tem guia vai para o guia. O resto entra aqui, uma linha 
 | [Jornais de Sergipe](https://jornaisdesergipe.ufs.br), da UFS | *A Defesa*, da Diocese de Propriá (1945 a 1987), e *A Cruzada*, de Aracaju (1922 a 1970), em PDF aberto | pesquisado em 27/12/2026, só *A Defesa*, edições dos anos 1960 e 1970. A busca do site só acha o título da edição: é preciso abrir o PDF e procurar nele. Faltam 1973 e 1974 de *A Defesa* | daviramon-1 |
 | [Registros municipais de Cádiz](https://www.familysearch.org/pt/search/collection/2015325), Espanha, no FamilySearch | Papéis municipais de 14 lugares da província, 1784 a 1956. Como seguir na Espanha: [imigrantes](../metodos/11-imigrantes.md#espanha-por-onde-começar) | só vimos que abre, em 27/12/2026. Não cobre a província toda | gustafonciuu |
 | [Arquivo Histórico do Rio Grande do Sul, catálogo de imigração](https://acervos.cultura.rs.gov.br/downloads/br-rs-ahrs-img.pdf#page=31) | Lotes, títulos e dívida colonial. Para a colônia de Erexim, o códice SA-293 cobre 1910 a 1924 e o SA-289, 1918 a 1926. No PDF, procure com Ctrl+F a grafia antiga ou a seção colonial. Anote o código, o lugar e os anos | Em 27/12/2026, o PDF abriu grátis e sem cadastro. `Erechim` não retornou resultado e `Erexim` encontrou os dois códices. Testamos o catálogo, que identifica livros e não comprova a posse de um lote | carloshbcabral |
+| [Recenseamento do Brazil (1920), Rio Grande do Norte](https://archive.org/details/recenseamento1920rn), no Internet Archive | Proprietários dos estabelecimentos rurais recenseados no RN em 1920 (ed. 1924). Útil para pesquisas de fronteira RN/PB (região do Seridó) | pesquisado em 28/12/2026: baixou `_djvu.txt` sem código de verificação | ednancosta |
+| [Repositório Institucional da UFPB](https://repositorio.ufpb.br/jspui/) | Teses e dissertações em acesso aberto sobre história regional, inventários e paróquias da Paraíba | conferido em 28/12/2026: respondeu HTTP 200 sem código de verificação | ednancosta |

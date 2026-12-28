@@ -29,7 +29,7 @@ Procure também: carteira de estrangeiro, processo de naturalização (SIAN), ha
 3. Na página ao lado, veja os pais, o endereço e quem ela sustentava.
 4. Compare com o passaporte ou a lista do navio.
 
-Exemplo inventado: a carteira de Bento Jatobá parecia dizer que ele chegou em 1938, mas ele casou no Brasil em 1919. A carteira profissional trazia 1913. *Engana* porque a chegada era declarada de memória, muitos anos depois. Testado em 27/12/2026 com as duas carteiras de uma pessoa: a data da profissional bateu com o passaporte, tirado semanas antes.
+Exemplo inventado: a carteira de Bento Jatobá parecia dizer que ele chegou em 1938, mas ele casou no Brasil em 1919. A carteira profissional trazia 1913. *Engana* porque a chegada era declarada de memória, muitos anos depois. Testado em 27/12/2026 com as duas carteiras de uma pessoa: a data da profissional bateu com o passaporte, tirado semanas antes. Dica de [rodrigoleonessa](https://github.com/rodrigoleonessa), no [PR 66](https://github.com/jotage0410/genealogia-brasil/pull/66).
 
 A [certidão de naturalização](https://www.gov.br/pt-br/servicos/obter-certidao-positiva-de-naturalizacao), positiva ou negativa, é do Ministério da Justiça e é grátis.
 
@@ -37,7 +37,7 @@ A [certidão de naturalização](https://www.gov.br/pt-br/servicos/obter-certida
 
 | País | Comece por |
 |---|---|
-| Portugal | [Digitarq](https://digitarq.arquivos.pt), [tombo.pt](https://tombo.pt) (acha os livros de cada freguesia), [Nós, Portugueses](https://nosportugueses.pt/pt/paroquiais), [Repositório Genealógico Nacional](https://porgener.csarmento.uminho.pt/) (famílias já montadas, em poucas regiões). Passaportes nos arquivos distritais |
+| Portugal | [Digitarq](https://digitarq.arquivos.pt), [tombo.pt](https://tombo.pt) (acha os livros de cada freguesia), [Nós, Portugueses](https://nosportugueses.pt/pt/paroquiais), [Repositório Genealógico Nacional](https://porgener.csarmento.uminho.pt/) (famílias já montadas, em poucas regiões). [Passaportes](#portugal-o-registro-de-passaporte) nos arquivos distritais |
 | Itália | [Portale Antenati](https://antenati.cultura.gov.it), registro civil por província, grátis e sem login. [Passo a passo](#itália-descobrir-o-comune-e-usar-o-portale-antenati) |
 | Espanha | Registro civil da vila, de 1871 em diante, e o arquivo da diocese. [Passo a passo](#espanha-por-onde-começar) |
 | Alemanha | [Renânia do Norte-Vestfália](#alemanha-renânia-do-norte-vestfália), registro civil com foto. Para o resto, [comece pela religião da família](#alemanha-o-resto-do-país) |
@@ -58,6 +58,21 @@ Serve quando você sabe a **freguesia**, que é a paróquia de lá, e o FamilySe
 *Engana* quando os anos do livro têm buraco, ou quando a freguesia mudou de concelho. Alguns lugares, como Guimarães, Lamego, Açores e Madeira, usam o site deles, e o link leva para lá.
 
 Testado em 27/12/2026: [imptrck](https://github.com/imptrck) leu batismos e casamentos de uma freguesia de Aveiro. Nós abrimos livros de uma freguesia do distrito do Porto e de uma do distrito de Lisboa. Os sites de Guimarães e Lamego não carregaram na hora, e o de Coimbra estava em manutenção.
+
+### Portugal: o registro de passaporte
+Serve quando você sabe o **concelho** de onde a pessoa saiu e quer os pais, a aldeia ou a família que veio junto. O registro pode trazer pais, terra, idade, ofício, altura, porto e os filhos.
+
+1. Abra o [Digitarq](https://digitarq.arquivos.pt) e busque o **nome e o concelho juntos**. Num teste, só o nome trouxe 944 resultados; com o concelho, 14.
+2. Abra a ficha e depois **a imagem**. A descrição é um resumo e pode errar.
+3. Procure a mesma pessoa de novo. Muita gente tirou mais de um passaporte, em viagens diferentes.
+4. Achou a freguesia no passaporte? Vá ao batismo pelo passo a passo [de cima](#portugal-chegar-na-foto-do-livro-da-igreja). Também dá para buscar no Digitarq pela **referência** da freguesia, que está na ficha de qualquer livro dela. No distrito de Bragança ela começa com `PT/ADBGC/PRQ/`. A lista vem livro por livro, com os anos.
+5. O índice do FamilySearch dá um nome de santo que não é freguesia nenhuma? Pode ser o padroeiro da igreja. Descubra de que freguesia ele é e procure o livro dela.
+
+Exemplo inventado: Belmiro Curió saiu da Vila do Cedro com a mulher e quatro filhos. A busca `Belmiro Curió Vila do Cedro` traz dois passaportes: o da família e outro, de seis anos antes, só dele.
+
+*Engana* porque tirar passaporte não prova que a pessoa embarcou, e o registro que vimos não diz o navio. Num deles a descrição dava 9 anos a uma criança, e a imagem diz 9 meses. O site também recusa por um tempo quem abre páginas rápido demais: vá devagar.
+
+Testado em 27/12/2026, no distrito de Bragança: passaportes de 1908 e 1911 e batismos de 1888 a 1896, lidos na imagem. Uma ou outra folha não abriu. Os outros distritos, não testamos. Dica de [rodrigoleonessa](https://github.com/rodrigoleonessa), no [PR 63](https://github.com/jotage0410/genealogia-brasil/pull/63).
 
 ### Açores: a família já montada e o passaporte
 Serve quando o papel do Brasil diz só a ilha, ou quando a foto do livro não abre.
@@ -95,6 +110,14 @@ Exemplo inventado: Bento Jatobá e Rita Curió casaram por volta de 1760. Procur
 
 Dica de [gabriel-arnon](https://github.com/gabriel-arnon), na [issue 22](https://github.com/jotage0410/genealogia-brasil/issues/22). Testado em 27/12/2026: ele abriu um livro de 1760, e nós, um de 1905.
 
+**Para conferir os casais de um ano inteiro**, abra a ficha do livro no Arquivo e Biblioteca da Madeira. Na árvore à esquerda, abaixo do ano, procure as linhas numeradas com os nomes dos noivos. Toque em `+` seguido de dois números para ver mais. Confira se a sequência vai do primeiro ao último assento. Conte só as linhas daquele livro, pois os anos vizinhos podem ficar abertos.
+
+Em [Nós, Portugueses](https://nosportugueses.pt/pt/paroquiais/20/madeira), siga ilha, concelho, freguesia e **Casamentos**. A coluna **Assent.** ajuda a conferir a contagem. Se o número do livro levar a um índice exclusivo para sócios, procure o ícone na coluna **Digitarq**. Ele pode levar à imagem pública no arquivo regional.
+
+Exemplo inventado. Há duas noivas chamadas Rita Curió. Abra a imagem de cada casamento e anote os pais. Se o nascimento de um filho trouxer os quatro avós e a data do casamento, confira qual casal reúne esses dados.
+
+Testado em 27/12/2026 no Monte, Funchal. Os 12 livros de 1885 a 1896 somaram 253 títulos de casamentos. A contagem bateu com a coluna **Assent.** em cada ano. Conferimos duas imagens de casamento e uma de nascimento. O título pode abreviar um nome e omitir testemunhas. Conferir títulos não equivale a ler os manuscritos. Dica de [carloshbcabral](https://github.com/carloshbcabral), no [PR 58](https://github.com/jotage0410/genealogia-brasil/pull/58).
+
 ### Espanha: por onde começar
 Serve quando você já sabe a **vila** de onde a pessoa saiu e procura os pais dela. Não sabe a vila? Volte aos papéis do Brasil.
 
@@ -126,9 +149,25 @@ Quase nada anda na Itália sem o nome do **comune** (município) ou da **frazion
 5. **Anos cobertos:** no sul (Reino das Duas Sicílias) o registro civil começa por volta de **1809**; no país inteiro, em **1866**. No Vêneto e no Friuli, que entraram depois, em **1871**. No Trentino, que era da Áustria, só depois da Primeira Guerra. É o que dizem as [perguntas do próprio portal](https://antenati.cultura.gov.it/the-site/faq/?lang=en). Várias províncias têm ainda livros da época de Napoleão, de 1806 a 1815. Antes disso, procure os livros paroquiais na diocese ou no FamilySearch.
 6. **Listas militares (*liste di leva* e *ruoli matricolari*):** os arquivos de Estado italianos guardam listas de alistamento de homens nascidos no século 19, com pais, data, profissão, altura e anotação de quem emigrou para o Brasil.
 
+**Direto pelo endereço.** Já sabe o comune, o tipo e o ano? Escreva na barra do navegador, trocando o que está em maiúsculas:
+
+`https://antenati.cultura.gov.it/search-registry/?localita=COMUNE&tipologia=Nati&anno=ANO`
+
+Espaço no nome vira `%20`. No teste, com um livro só naquele ano, o site abriu direto nele. Deu moldura vermelha com erro? Abra o mesmo endereço de novo. Confira o ano na capa. Testamos só com `Nati`; `Matrimoni` e `Morti` devem seguir a mesma regra.
+
+**A página veio cinza, ou com "Si è verificato un errore"?** O livro continua lá:
+1. Avance uma página por vez e anote o endereço de cada uma, sem esperar a imagem. Ele muda a cada página.
+2. Abra cada endereço direto, um por vez, e espere uns 25 segundos.
+3. O que falhou fica para o fim. Tente de novo.
+4. Anote quais páginas ficaram sem ler. **Página que não abriu não é página sem o nome.**
+
+Exemplo inventado: Serafina Imbuia nasceu em 1871 na Vila do Cedro. O endereço com `localita=Vila%20do%20Cedro&tipologia=Nati&anno=1871` abre o livro do ano. A página 5 vem cinza no botão, e abre pelo endereço na segunda tentativa. O nome está na margem.
+
 *Engana* quando o sobrenome veio aportuguesado (`Bianqui` para `Bianchi`, `Rosi` para `Rossi`) ou quando a família informou no Brasil o nome da província ou do porto de embarque (Gênova) no lugar do comune de nascimento.
 
-Escrito por [brunomartinsmv](https://github.com/brunomartinsmv), no [PR 27](https://github.com/jotage0410/genealogia-brasil/pull/27). Em 27/12/2026 ele viu quais endereços abrem. **Ninguém fez ainda uma busca com nome aqui.** Se você fizer, conte o que deu.
+Escrito por [brunomartinsmv](https://github.com/brunomartinsmv), no [PR 27](https://github.com/jotage0410/genealogia-brasil/pull/27). Em 27/12/2026 ele viu quais endereços abrem.
+
+No mesmo dia testamos numa pesquisa de verdade, num comune pequeno do sul: nascimentos e casamentos de 1876 a 1909, achados livro por livro e lidos na imagem. Num livro de 29 páginas, abrimos 14 pelo endereço: 9 vieram na primeira vez, 3 na segunda e 2 não abriram. **Falta testar a busca por nome (*Cerca nei nomi*).** Se você fizer, conte o que deu. Dica de [rodrigoleonessa](https://github.com/rodrigoleonessa), no [PR 62](https://github.com/jotage0410/genealogia-brasil/pull/62).
 
 ### Alemanha: Renânia do Norte-Vestfália
 Serve quando a busca pelo nome não achou nada. O arquivo estadual tem **duas listas**: a dos livros com foto e a dos livros com índice de nomes. A segunda é menor.
@@ -197,7 +236,45 @@ A imigração japonesa começou oficialmente em **1908** (navio *Kasato Maru*, p
 - **No Japão (*koseki*):** o registro familiar japonês (*koseki tohon* e *joseki*) reúne várias gerações da mesma família com datas, casamentos e filiação. Para pedir cópia na prefeitura japonesa (diretamente ou por despachante/consulado), você precisa saber a província (*ken*) e o endereço de domicílio familiar original (*honseki-chi*), além do nome escrito em **kanji**.
 - **Cuidado com a grafia:** o mesmo nome japonês aparece romanizado de jeitos bem diferentes nos cartórios brasileiros (`Takahashi`/`Tacahachi`, `Watanabe`/`Vatanabe`, `Kobayashi`/`Cobaiaxi`). Busque nos papéis da família um passaporte antigo, cartão de estrangeiro ou bilhete em japonês que traga os caracteres originais.
 
-Escrito por [brunomartinsmv](https://github.com/brunomartinsmv), no [PR 27](https://github.com/jotage0410/genealogia-brasil/pull/27). Em 27/12/2026 ele viu quais endereços abrem. **Ninguém fez ainda uma busca com nome aqui.** Se você fizer, conte o que deu.
+Escrito por [brunomartinsmv](https://github.com/brunomartinsmv), no [PR 27](https://github.com/jotage0410/genealogia-brasil/pull/27). Em 27/12/2026 ele viu quais endereços abrem.
+
+#### Achar a família na lista de embarque
+
+**O que é:** a Biblioteca do Parlamento do Japão ([dl.ndl.go.jp](https://dl.ndl.go.jp/)) tem digitalizada a série 伯剌西爾行移民名簿 (lista de emigrantes para o Brasil).
+
+**Para que serve:** ver a família como saiu do Japão: nomes em japonês, parentesco com o chefe da família, data de nascimento e endereço do registro de família (本籍).
+
+**Como fazer:**
+
+1. Ache o ano de chegada e, se puder, o navio. O livro da Hospedaria de São Paulo ([museudaimigracao.org.br](https://museudaimigracao.org.br/)) ajuda.
+2. Em dl.ndl.go.jp, busque 伯剌西爾行移民名簿 e abra o volume da época da saída.
+3. Procure o sobrenome em ideogramas na coluna dos nomes. Comece pelo chefe da família.
+4. Copie o endereço inteiro (県, 郡, 村, número), a data de nascimento e quem viajou junto.
+5. Se a aldeia não existe mais, procure com que cidade ela se juntou.
+
+**Exemplo inventado:** 佐藤花子 (Sato Hanako), filha do chefe da família, numa aldeia que hoje faz parte de outra cidade.
+
+#### Pedir o koseki
+
+Com o endereço da lista, o pedido vai à prefeitura da cidade atual. Para registros antigos, peça o 除籍謄本 (registro encerrado). Confira na prefeitura quem pode pedir e que documentos exige.
+
+#### Outras fontes
+
+A busca da mesma biblioteca também acha diretórios e álbuns antigos de japoneses no Brasil, que podem dizer a cidade, o ofício e quem morava junto. Alguns itens mostram só trechos do texto lido por máquina. Quando for assim, diga que não viu a imagem.
+
+No Brasil:
+
+- **Óbito no registro civil** (FamilySearch): pode dar a província (ken) e o nome dos pais que ficaram no Japão.
+- **Casamento no registro civil**: pode dar o nome dos pais e onde moravam.
+- **Arquivo Público de São Paulo**, registro de estrangeiros: o índice traz o nome dos pais.
+
+#### Quando engana
+
+- O nome romanizado varia muito entre documentos, e o índice pode ler errado um nome japonês inteiro. Busque também pelos pais ou pelo cônjuge.
+- A data de nascimento da lista pode diferir da usada no Brasil. Anote as duas.
+- Mesmo sobrenome e mesma aldeia não provam parentesco.
+
+*Testado em dezembro de 2026: listas de embarque em dl.ndl.go.jp lidas na imagem; óbitos e casamentos lidos no FamilySearch; no Arquivo Público de São Paulo, só o índice; dos diretórios, só o texto automático. O pedido de koseki não foi testado.* Dica de [Takasss](https://github.com/Takasss), no [PR 56](https://github.com/jotage0410/genealogia-brasil/pull/56).
 
 ### Síria e Líbano
 Até o fim da Primeira Guerra Mundial (1918), o território da Síria e do Líbano fazia parte do **Império Otomano**. Por isso, nos registros brasileiros do fim do século 19 e início do 20, quase todo imigrante sírio ou libanês aparece como **"turco"**, **"turco-asiático"** ou **"otomano"**.

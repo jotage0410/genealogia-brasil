@@ -16,6 +16,18 @@
 
 **Era rico?** Compare com os outros inventários do mesmo livro. A parte de cada filho, vezes o número de filhos, vezes dois, dá perto do total do casal.
 
+### O tio que morreu solteiro
+Sem filhos e sem pais vivos, os herdeiros costumam ser os irmãos e os **sobrinhos**. O inventário lista cada um, diz de quem é filho e às vezes dá a idade, o lugar onde mora e com quem casou. Serve quando o registro do seu antepassado não diz os pais.
+
+1. Procure no [texto completo](03-familysearch-buscar.md#as-quatro-buscas) o nome dos irmãos do pai ou da mãe, e não só o do antepassado.
+2. Achou o inventário? Vá à lista de herdeiros.
+3. Leia as certidões do oficial de justiça: elas dizem para onde foi quem já não morava na cidade.
+4. Siga até a última folha. Partilha, leilão e briga entre herdeiros vêm depois da lista.
+
+Exemplo inventado: Quirino Jatobá morreu solteiro. O inventário lista cinco sobrinhos, e uma delas é Rita, "filha do finado Simão Jatobá". Nenhum registro civil dela trazia o pai.
+
+*Engana* porque o título e o ano no catálogo podem estar errados: uma divisão de terras de 1900 estava guardada como habilitação de casamento de 1881 a 1899. Testado em 27/12/2026, num inventário de 1913 do interior de Minas. Dica de [rodrigoleonessa](https://github.com/rodrigoleonessa), no [PR 64](https://github.com/jotage0410/genealogia-brasil/pull/64).
+
 ## Portugal e Angola, o que veio junto com a herança
 
 Se a família tinha vínculos com Portugal, vale procurar um **processo de imposto sucessório** em Lisboa, mesmo que a morte tenha ocorrido em Angola. Para provar quem herdava, a família podia juntar traslados, cópias de assentos feitas a partir dos livros.

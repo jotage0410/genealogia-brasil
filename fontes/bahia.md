@@ -1,6 +1,6 @@
 # Bahia
 
-Guia escrito a partir de pesquisa real, em dezembro de 2026.
+Guia escrito a partir de pesquisa real, em dezembro de 2026. O aviso sobre os casamentos de Jiquiriçá é de [ApoloGrecco](https://github.com/ApoloGrecco).
 
 ## Pela internet
 
@@ -41,6 +41,7 @@ A cúria de Salvador guarda também os processos de ordenação, no [Laboratóri
 - **Cachoeira, Nudoc da UFRB:** acervo da comarca de Maragogipe, 1804 a 1980, com inventários, livros de tabelião e habilitações de casamento ([relato da equipe](https://portal.febab.org.br/cbbd2019/article/view/1981)). Não fomos lá.
 - **Xique-Xique e médio São Francisco, século 19:** a tese [Entre vazantes, caatingas e serras](https://repositorio.ufba.br/handle/ri/11248), de Elisangela Oliveira Ferreira (UFBA, 2008), em três PDFs grátis. Conta casamentos, terras e brigas de família. Tire o texto, procure os sobrenomes e leia as notas de rodapé: elas dizem em que maço do Arquivo Público está cada inventário. Vale como livro: falta ver o documento, e há gente com o mesmo nome. Dica de [moreiralud](https://github.com/moreiralud), na [issue 33](https://github.com/jotage0410/genealogia-brasil/issues/33).
 - **Paratinga (já foi Urubu e Rio Branco):** o livreto [Paratinga: História e Tradição](https://www.introvertendo.com.br/wp-content/uploads/2023/06/Paratinga-Historia-e-radicao-1990.pdf), de 1990, tem nas últimas páginas a lista de intendentes e prefeitos do século 20. Serve para conferir a história do parente prefeito. A lista não tem datas, e nome igual não prova que é a mesma pessoa: siga pelo jornal e pelo diário oficial. Dica de [moreiralud](https://github.com/moreiralud), na [issue 32](https://github.com/jotage0410/genealogia-brasil/issues/32).
+- **Jiquiriçá, casamentos de 1899 a 1905:** no FamilySearch, estão no grupo de imagens 4897668 (Livro-10), que a etiqueta diz ser de 1929 a 1932. Pelo catálogo, parece que esses anos faltam entre o Livro-04 (1894 a 1899) e o Livro-06 (1906 a 1916). Na busca de texto completo, preencha o número do grupo de imagens (DGS) com 4897668 e, em palavras-chave, o sobrenome com + na frente. Em 28/12/2026 abrimos assentos de 1899 a 1905. Não folheamos o filme inteiro, e a transcrição automática erra nomes: zero ali não prova que o casamento não existe.
 - **São Félix, [Arquivo Municipal](https://arquivomunicipaldesaofelix.blogspot.com):** jornais e papéis do Recôncavo.
 
 ## Cuidados daqui

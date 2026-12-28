@@ -61,7 +61,8 @@ Quem ia à mesa do visitador, para denunciar ou confessar, dizia primeiro quem e
 
 **Os livros**
 - *Primeira Visitação do Santo Ofício às Partes do Brasil: Denunciações e Confissões de Pernambuco, 1593-1595* (Recife, FUNDARPE, 1984). Reúne em fac-símile as edições de 1929 e de 1970. Cobre também Itamaracá e Paraíba. Há PDF com texto pesquisável no [Internet Archive](https://archive.org/details/primeira-visitacao-do-santo-oficio-as-partes-do-brasil-denunciacoes-de-pernambuco_202212), grátis e sem conta.
-- Bahia, 1591 a 1593: há um volume de confissões e um de denunciações, publicados por Capistrano de Abreu. O de [confissões, na edição de 1922](https://archive.org/details/primeiravisita00sociuoft), está no Internet Archive, também grátis. A leitura automática dele erra muito: "cristão" vira "eristáo". Não pesquisamos nele. O de denunciações não achamos impresso.
+- Bahia, 1591 a 1593: há um volume de confissões e um de denunciações, publicados por Capistrano de Abreu. O de [confissões, na edição de 1922](https://archive.org/details/primeiravisita00sociuoft), está no Internet Archive, também grátis. A leitura automática dele erra muito: "cristão" vira "eristáo". Veja [como procurar nele](#o-livro-da-bahia-a-busca-comum-dá-zero). O de denunciações (São Paulo, Paulo Prado, 1925, 571 páginas) não achamos na internet. A [UFPE tem um exemplar](https://biblioteca.ufpe.br/acervo/303959), no catálogo, na Biblioteca de Ciências Jurídicas, com o número 272.2 M539p 1925. Só lemos a ficha.
+- Família de Pernambuco? O livro da Bahia também interessa: o visitador passou primeiro por lá, e trabalhos publicados citam denúncias feitas na Bahia, em 1591, contra moradores de Pernambuco. Isso nós só vimos em trecho.
 
 **Como fazer**
 1. Procure a pessoa no índice de nomes. No livro de Pernambuco são dois, um no fim das denunciações e outro no fim das confissões.
@@ -73,6 +74,17 @@ Quem ia à mesa do visitador, para denunciar ou confessar, dizia primeiro quem e
 7. Confira na imagem da página, não só no texto copiado.
 
 Exemplo inventado: Rita Curió depõe em 1594, com 30 anos, filha de Simão Jatobá e de Ana Sabiá, já defunta. Um lavrador que comia na casa dela a denuncia no mesmo ano e a chama "filha de Ana Sabiá, filha de Firmina Imbuia". Dois depoimentos, três gerações.
+
+### O livro da Bahia: a busca comum dá zero
+O texto do Internet Archive tem dois espaços entre as palavras. Quem baixa o arquivo e procura "Bento Jatobá" não acha, mesmo que ele esteja lá.
+
+1. Na página do livro, abra **Full Text** e salve o texto.
+2. Rode `python3 ferramentas/buscar_texto.py livro.txt "Bento Jatobá" --grafias`. Ele junta os espaços e as palavras partidas no fim da linha.
+3. Deu zero? Procure só o sobrenome, e depois um pedaço dele, como "atob". A leitura troca letra no meio do nome.
+4. Antes de aceitar o zero, procure um nome que está no índice do livro. Não voltou? O problema é a busca.
+5. Achou? Abra a imagem da página.
+
+*Engana* de três jeitos. Pedaço curto traz gente demais. O texto vem sem divisão de páginas: a ferramenta diz sempre "p. 1", então ache a página pelo leitor do site. E o nome no alto da página se repete: a contagem é de menções, não de pessoas.
 
 **O que dá para tirar além dos pais**
 - **Morte aproximada:** "defunta", ou "haverá quatro anos que é falecida".
@@ -94,3 +106,5 @@ O texto é duro: tem escravidão e denúncia entre parentes. Leia sabendo disso.
 Em 12/2026, [cassianoliveira](https://github.com/cassianoliveira) leu inteiros três processos da Inquisição de Lisboa, de 1543 a 1546, e as fichas de outros quatro, de homônimas, todos com imagem aberta no Digitarq. Não testamos processos dos tribunais de Coimbra e de Évora além da ficha, nem processos do século 17.
 
 Em 27/12/2026, ele baixou o livro de Pernambuco (754 páginas de PDF) e o Claude procurou nele uma família que já conhecia por genealogias. Dois antepassados depunham e declaravam os pais; outros quatro depoimentos falavam da geração de cima. Um dos anos de nascimento da árvore estava errado em 14 anos. As páginas principais foram conferidas na imagem. Busca de controle: dois sobrenomes que as genealogias citavam no livro apareceram, e outros da mesma árvore, de gente mais nova, não. Numa contagem automática, que é aproximada, 216 de 229 aberturas de depoimento diziam de quem a pessoa era filha.
+
+Em 28/12/2026, ele testou o livro de confissões da Bahia. Controle: 40 nomes tirados do índice do próprio livro, procurados só no corpo dele. Do jeito comum, no arquivo baixado, voltaram 0. Com `buscar_texto.py`, voltaram 25. Com `--grafias`, 32. Aceitando letras parecidas no nome e no sobrenome, 39. O exame foi só no texto digital; as páginas não foram conferidas na imagem.
