@@ -26,7 +26,7 @@ Sem filhos e sem pais vivos, os herdeiros costumam ser os irmãos e os **sobrinh
 
 Exemplo inventado: Quirino Jatobá morreu solteiro. O inventário lista cinco sobrinhos, e uma delas é Rita, "filha do finado Simão Jatobá". Nenhum registro civil dela trazia o pai.
 
-*Engana* porque o título e o ano no catálogo podem estar errados: uma divisão de terras de 1900 estava guardada como habilitação de casamento de 1881 a 1899. Testado em 27/12/2026, num inventário de 1913 do interior de Minas.
+*Engana* porque o título e o ano no catálogo podem estar errados: uma divisão de terras de 1900 estava guardada como habilitação de casamento de 1881 a 1899. Testado em 27/12/2026, num inventário de 1913 do interior de Minas. Dica de [rodrigoleonessa](https://github.com/rodrigoleonessa), no [PR 64](https://github.com/jotage0410/genealogia-brasil/pull/64).
 
 ## Portugal e Angola, o que veio junto com a herança
 
