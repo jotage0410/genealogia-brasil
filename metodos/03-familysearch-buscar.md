@@ -55,6 +55,7 @@ O livro da sua cidade pode estar guardado com o nome de um distrito ou da cidade
 3. Deu zero? Suba um nível, pelo caminho em cima do nome (estado, município, distrito).
 4. Para ver no mapa: "Opções", depois "Mostrar mapa em Refinar pesquisa".
 5. No mesmo painel dá para filtrar por data e por tipo, como casamento ou falecimento.
+6. Quer um dia ou um período exato? Escolha o lugar e acrescente ao fim do endereço `&startDate=AAAA-MM-DD&endDate=AAAA-MM-DD`. O endereço fica assim: `familysearch.org/pt/records/images/search-results?place=NÚMERO&startDate=1915-01-01&endDate=1918-12-31`. O número do lugar aparece no endereço depois que você o escolhe na lista. Serve para ver, por bairro ou distrito e por ano, que livros estão on-line, e para achar volumes organizados por dia, como declarações de óbito. Exemplo inventado: Rita Curió morreu em 03/05/2021; com o município e as datas de 03 a 05/05/2021 aparecem os volumes desses dias. Testado em 28/12/2026 em dois bairros de uma capital. *Engana:* livro com cadeado aparece na lista, e a falta de um tipo de livro no período pode ser só a falta de filme, não de registro.
 
 Número baixo não quer dizer que não há livro: ele pode estar indexado só como "Brasil" ou no nome antigo do lugar.
 
@@ -91,6 +92,8 @@ Serve quando o padre escreveu "ignoram-se os avós", ou quando a máquina leu ma
 ## Deu zero? Ainda não acabou
 
 **A página terminou de carregar?** A busca de texto completo mostra (0) enquanto ainda procura, às vezes por mais de 20 segundos. Barras cinzas no lugar da lista querem dizer "espere". O zero de verdade traz uma frase dizendo que não há resultados, na língua da página ("No Results Found", em inglês). Visto em 28/12/2026. Dica de [henriquedpl](https://github.com/henriquedpl), no [PR 85](https://github.com/jotage0410/genealogia-brasil/pull/85).
+
+**Terminou e deu zero, ou "Inclua o sobrenome para evitar esta mensagem" com o sobrenome escrito?** Recarregue a mesma página 5 a 10 segundos depois, sem mudar nada. Na primeira carga isso acontece muitas vezes, e na segunda vêm os resultados. Um zero do texto completo só vale depois de recarregar. Exemplo inventado: `+"Bento Jatobá" +Curió` dá zero; a mesma página, recarregada, traz três folhas. Visto várias vezes em 28/12/2026.
 
 O zero pode ser da busca, e não do livro. Quando você tem motivo para achar que a pessoa está naquele livro, faça nesta ordem:
 
@@ -179,6 +182,19 @@ A conta de cima mede o índice. Esta mede a **transcrição**, o texto que a bus
 2. Calcule a posição pela data e pule direto.
 3. Leia a margem: ela traz os nomes.
 4. O assento começa ou acaba no corte da página? Abra a imagem vizinha.
+
+### Livro "desordenado": mapeie os anos antes de ler
+No catálogo, muitos livros aparecem como "desordenado : falta anos". Antes de ler página por página, descubra que anos o livro tem. Assim você não gasta horas num livro que nem tem o ano procurado.
+
+1. Olhe o painel **Índice de imagens** de uma página. "Não há indexação" quer dizer que a busca por nome nunca vai achar esse livro: vai ser preciso ler a imagem.
+2. Abra o filme na grade de miniaturas e aperte o "−" até ver umas cem de uma vez. Os grupos de duas ou três imagens com cadeado costumam marcar onde cada livro começa e termina.
+3. Abra uma imagem a cada 20 ou 30 e leia só a primeira linha da página ("Aos ... de ... de mil oitocentos e ..."). Monte uma tabela: número da imagem e ano.
+4. Onde dois vizinhos da tabela deixam um buraco de anos, abra as imagens do meio até achar o salto.
+5. Leia linha por linha só o trecho que cobre o ano que você procura.
+
+**Exemplo inventado:** o livro "Batismos 1875-1888" tem 100 imagens. A imagem 20 é de 1877, e a 22 já é de 1887. O livro não tem 1878 a 1886: o batismo de Bento Jatobá, de 1880, não está nele, e não adianta ler o resto.
+
+**Quando engana:** livro desordenado pode ter uma folha solta de outro ano no meio. A amostra diz onde está a maior parte, não garante que o ano falta. Escreva "não achei nas amostras", não "não existe". Testado em 28/12/2026, em 4 livros de uma paróquia, com umas 50 imagens abertas: o buraco de anos apareceu sem ler os livros inteiros.
 
 ### O índice no fim do livro
 Livro de cartório pode ter, nas últimas imagens, um índice por letra, com o número do registro e a folha. Serve para saber em minutos se um nome está no livro, quando a transcrição automática erra muito.

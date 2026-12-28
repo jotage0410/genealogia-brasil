@@ -150,6 +150,19 @@ Exemplo inventado: o casamento de Simão Curió, no Brasil, diz que ele nasceu e
 
 Dica de [gustafonciuu](https://github.com/gustafonciuu), na [issue 19](https://github.com/jotage0410/genealogia-brasil/issues/19). Em 27/12/2026 ele achou, para uma vila de Cádiz, o arquivo da diocese, o contato do registro civil e a lista do arquivo municipal. Nós conferimos o preço da certidão e a coleção de Cádiz. Ainda não sabemos quanto demora a resposta.
 
+### Espanha: a diocese não está no FamilySearch
+Há dioceses inteiras sem livros de igreja no FamilySearch. A de Zamora é uma: por local, o catálogo traz censos e o *Catastro de Ensenada*, mas nenhum "Church records". Mesmo assim, dá para achar gente da vila: muitos casaram em outra cidade cuja diocese foi indexada, como Valladolid, Segóvia ou Ávila, e o índice desses casamentos diz "natural de" a vila e traz os pais.
+
+1. No [catálogo](https://www.familysearch.org/pt/search/catalog), busque por **local**: "Vila, Província, España", e depois só a província. Sem "Church records", não espere achar o batismo pelo nome.
+2. Em [Registros históricos](https://www.familysearch.org/pt/search/), deixe o primeiro nome vazio, ponha só o sobrenome e, em **Qualquer lugar**, o nome da vila, marcado como **exato**.
+3. Leia os resultados: vêm noivos e pais nascidos na vila e casados em outra diocese, e às vezes passaportes. Anote os do sobrenome da família como pista.
+4. Teste as grafias do sobrenome, com e sem *s* no fim e com a primeira letra trocada. A que aparece ligada à vila mostra qual é a certa.
+5. Para o batismo, escreva à diocese da vila e pergunte onde está o livro, o preço e o prazo. A de Zamora atende pelo [Obispado](https://www.diocesisdezamora.es/), que encaminha ao arquivo diocesano.
+
+**Exemplo inventado:** a avó Rita Curió veio da "Vila do Cedro, Zamora". O catálogo não tem livros de Zamora. A busca "Curió" com o lugar "Vila do Cedro" exato traz um Bento Curió nascido lá em 1820, casado em Valladolid em 1848, filho de Simão Curió: pode ser tio dela.
+
+**Quando engana:** o índice só traz o lugar quando o padre escreveu, e quem casou na própria vila não aparece. Nome igual não é a mesma pessoa. Testado em 28/12/2026, com uma vila de Zamora: vieram 10 registros de dois sobrenomes, de casamentos em Valladolid e de passaportes. Uma grafia deu zero e a outra deu 6, o que confirmou a leitura do sobrenome.
+
 ### Itália: descobrir o comune e usar o Portale Antenati
 Quase nada anda na Itália sem o nome do **comune** (município) ou da **frazione** (distrito/aldeia). No Brasil, procure primeiro na matrícula da Hospedaria de São Paulo, no casamento religioso (onde o padre costumava escrever a diocese ou a terra), no óbito e na certidão de naturalização.
 
