@@ -65,6 +65,28 @@ Exemplo inventado: `+"JATOBÁ" +lote` traz Bento Jatobá, 40 anos, a mulher Rita
 
 *Engana* porque sobrenome igual não basta: compare a mulher, os filhos e as idades. Testado em 28/12/2026: duas famílias já conhecidas voltaram, com chegada em 1887, e o lote de uma delas apareceu também no livro de colonização. Dica de [pauli-cc](https://github.com/pauli-cc), na [issue 92](https://github.com/jotage0410/genealogia-brasil/issues/92).
 
+### São Francisco de Paula: índice de casamentos pelo primeiro nome do noivo
+Serve quando a busca por nome não acha um casamento no cartório de lá.
+
+1. No FamilySearch, em **Imagens**, abra o grupo 004201831, item 6. É um índice escrito à mão, com os casamentos civis de julho de 1947 a maio de 1958.
+2. Procure pela letra do **primeiro nome do noivo**, não pelo sobrenome.
+3. Anote o livro e a folha que o índice der, para achar o registro ou pedir a certidão.
+
+Exemplo inventado: o casamento de Bento Jatobá está na letra B.
+
+*Engana* de dois jeitos. Não vi no site livro de casamento da cidade depois de maio de 1958: ali só o cartório responde. E o grupo 107560123, do distrito de Cazuza Ferreira, diz no título ir até abril de 1960, mas a última página que li é de abril de 1950. Lido na imagem em 28/12/2026: duas letras inteiras do índice.
+
+### Venâncio Aires: óbitos que a busca por nome não mostra
+Livros do cartório que abriram com conta grátis, em **Imagens**, no FamilySearch:
+
+| Grupo | Anos | Como achar o nome |
+|---|---|---|
+| 004090687, item 6 | janeiro de 1913 a fevereiro de 1920 | índice à mão no fim, só até perto da folha 62; o resto se folheia |
+| 004211054, item 1 | março de 1920 a fevereiro de 1926 | índice à mão no começo, por primeiro nome |
+| 004211148, itens 5 a 7 | dezembro de 1992 a maio de 1995 | sem índice à vista; um óbito por folha, datilografado |
+
+*Engana* porque, em 1994, as folhas não seguem o dia da morte: avance algumas semanas além da data. No item 6 desse grupo, uma das últimas imagens é restrita. Livro recente cita gente viva: esses dados não se usam. Testado em 28/12/2026: folheando o livro de 1913 a 1920 voltou um óbito esperado, que a busca por nome não tinha mostrado. No grupo de 1992 a 1995 só li o fim do item 6.
+
 ## Presencial
 
 **Arquivo Público do Estado do Rio Grande do Sul (APERS)**, em Porto Alegre ([apers.rs.gov.br/pesquisa-no-acervo](https://www.apers.rs.gov.br/pesquisa-no-acervo)). Reúne livros originais de tabelionatos, inventários judiciais e grande acervo de registro civil antigo recolhido de cartórios do estado.
