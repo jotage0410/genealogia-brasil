@@ -118,9 +118,25 @@ Quase nada anda na Itália sem o nome do **comune** (município) ou da **frazion
 5. **Anos cobertos:** no sul (Reino das Duas Sicílias) o registro civil começa por volta de **1809**; no país inteiro, em **1866**. No Vêneto e no Friuli, que entraram depois, em **1871**. No Trentino, que era da Áustria, só depois da Primeira Guerra. É o que dizem as [perguntas do próprio portal](https://antenati.cultura.gov.it/the-site/faq/?lang=en). Várias províncias têm ainda livros da época de Napoleão, de 1806 a 1815. Antes disso, procure os livros paroquiais na diocese ou no FamilySearch.
 6. **Listas militares (*liste di leva* e *ruoli matricolari*):** os arquivos de Estado italianos guardam listas de alistamento de homens nascidos no século 19, com pais, data, profissão, altura e anotação de quem emigrou para o Brasil.
 
+**Direto pelo endereço.** Já sabe o comune, o tipo e o ano? Escreva na barra do navegador, trocando o que está em maiúsculas:
+
+`https://antenati.cultura.gov.it/search-registry/?localita=COMUNE&tipologia=Nati&anno=ANO`
+
+Espaço no nome vira `%20`. No teste, com um livro só naquele ano, o site abriu direto nele. Deu moldura vermelha com erro? Abra o mesmo endereço de novo. Confira o ano na capa. Testamos só com `Nati`; `Matrimoni` e `Morti` devem seguir a mesma regra.
+
+**A página veio cinza, ou com "Si è verificato un errore"?** O livro continua lá:
+1. Avance uma página por vez e anote o endereço de cada uma, sem esperar a imagem. Ele muda a cada página.
+2. Abra cada endereço direto, um por vez, e espere uns 25 segundos.
+3. O que falhou fica para o fim. Tente de novo.
+4. Anote quais páginas ficaram sem ler. **Página que não abriu não é página sem o nome.**
+
+Exemplo inventado: Serafina Imbuia nasceu em 1871 na Vila do Cedro. O endereço com `localita=Vila%20do%20Cedro&tipologia=Nati&anno=1871` abre o livro do ano. A página 5 vem cinza no botão, e abre pelo endereço na segunda tentativa. O nome está na margem.
+
 *Engana* quando o sobrenome veio aportuguesado (`Bianqui` para `Bianchi`, `Rosi` para `Rossi`) ou quando a família informou no Brasil o nome da província ou do porto de embarque (Gênova) no lugar do comune de nascimento.
 
-Escrito por [brunomartinsmv](https://github.com/brunomartinsmv), no [PR 27](https://github.com/jotage0410/genealogia-brasil/pull/27). Em 27/12/2026 ele viu quais endereços abrem. **Ninguém fez ainda uma busca com nome aqui.** Se você fizer, conte o que deu.
+Escrito por [brunomartinsmv](https://github.com/brunomartinsmv), no [PR 27](https://github.com/jotage0410/genealogia-brasil/pull/27). Em 27/12/2026 ele viu quais endereços abrem.
+
+No mesmo dia testamos numa pesquisa de verdade, num comune pequeno do sul: nascimentos e casamentos de 1876 a 1909, achados livro por livro e lidos na imagem. Num livro de 29 páginas, abrimos 14 pelo endereço: 9 vieram na primeira vez, 3 na segunda e 2 não abriram. **Falta testar a busca por nome (*Cerca nei nomi*).** Se você fizer, conte o que deu.
 
 ### Alemanha: Renânia do Norte-Vestfália
 Serve quando a busca pelo nome não achou nada. O arquivo estadual tem **duas listas**: a dos livros com foto e a dos livros com índice de nomes. A segunda é menor.
