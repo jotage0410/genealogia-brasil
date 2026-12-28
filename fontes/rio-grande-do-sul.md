@@ -14,6 +14,8 @@ Quem conferiu e quando: brunomartinsmv, dezembro de 2026. Os passo a passo com d
 | [Lista de colonos de São Leopoldo, 1848](https://www.familysearch.org/search/film/008162683?cat=1148359), no mesmo filme | Cada casa, por picada e lote: nome, idade, profissão, religião e país de todas as pessoas | Conta grátis. [Passo a passo](#colonos-de-são-leopoldo-em-1848-casa-por-casa) | lido em 28/12/2026: cerca de 25 imagens |
 | Recenseamento de 1920, donos de terra do RS, na Biblioteca do IBGE: volumes [1](https://biblioteca.ibge.gov.br/visualizacao/livros/liv16383_v1.pdf) (Alfredo Chaves, Bento Gonçalves) e [2](https://biblioteca.ibge.gov.br/visualizacao/livros/liv16383_v2.pdf) (Garibaldi, Guaporé, Lagoa Vermelha) | Nome do dono e da localidade, por município | Grátis, sem login. PDF com texto: use Ctrl+F só com o sobrenome. O nome e a localidade podem sair separados no texto, então confira na página | testado em 28/12/2026: voltaram sobrenomes esperados em Guaporé, no volume 2. Os volumes 3 e 4 ninguém testou |
 | FamilySearch, livros das colônias italianas da Serra | Guaporé: "Registros de migração", 1886 a 1888, e "Registros de colonização", de 1891 em diante. Veranópolis: nascimentos de 1889 a 1895 | Conta grátis. [Passo a passo](#colônias-italianas-chegada-lote-e-os-quatro-avós) | testado em 28/12/2026: voltaram duas famílias inteiras já conhecidas |
+| [Catálogos do APERS em PDF](https://www.apers.rs.gov.br/publicacoes): "O escravo deixado como herança" (quatro volumes, inventários) e "Compra e venda de escravos" (dois volumes) | Inventários e vendas do século 19, de todo o estado: nome, ano, localidade e número do processo | Grátis, sem login. Abra o volume no navegador e procure o sobrenome com Ctrl+F. Também ajuda a separar duas pessoas de mesmo nome. Só entra papel que cita pessoas escravizadas: não achar não quer dizer que não existe | testado em 28/12/2026: cinco inventários de um sobrenome, nos volumes 2 e 3 do primeiro. Dica de [jefterxavier](https://github.com/jefterxavier) |
+| FamilySearch, livros de notas de Cachoeira do Sul, 1820 a 1888, com falhas | Vendas de campo, hipotecas e procurações, em livros com o título "Registros de escravidão" | Conta grátis. [Passo a passo](#cachoeira-do-sul-livros-de-notas-com-outro-título) | testado em 28/12/2026 em um livro |
 | [Portal do TJRS](https://www.tjrs.jus.br) | Consulta processual, Diário da Justiça Eletrônico e informações do Memorial do Judiciário | Grátis no navegador para processos recentes e busca de editais | endereço abriu em 27/12/2026; falta busca de controle |
 | [Hemeroteca Digital Brasileira](https://memoria.bn.gov.br/hdb/uf.aspx), Biblioteca Nacional | Jornais históricos gaúchos (Porto Alegre, Rio Grande, Pelotas, Bagé, Santa Maria e interior, séculos 19 e 20) | Grátis no navegador; pede código de verificação ao abrir páginas | exige navegador e código; não testado aqui |
 
@@ -64,6 +66,17 @@ Serve para família da Serra Gaúcha. Tudo no FamilySearch, com conta grátis.
 Exemplo inventado: `+"JATOBÁ" +lote` traz Bento Jatobá, 40 anos, a mulher Rita e cinco filhos, com o dia da chegada e o número do lote.
 
 *Engana* porque sobrenome igual não basta: compare a mulher, os filhos e as idades. Testado em 28/12/2026: duas famílias já conhecidas voltaram, com chegada em 1887, e o lote de uma delas apareceu também no livro de colonização. Dica de [pauli-cc](https://github.com/pauli-cc), na [issue 92](https://github.com/jotage0410/genealogia-brasil/issues/92).
+
+### Cachoeira do Sul: livros de notas com outro título
+No FamilySearch, livros do tabelião de Cachoeira do Sul, de 1820 a 1888, aparecem como "Registros de escravidão". Quem procura escritura não abre. Eles trazem vendas de campo, hipotecas e procurações, e servem para achar parentes, vizinhos e terras de antes do registro civil.
+
+1. Use a busca de texto completo presa ao livro, pelo número de nove algarismos: `https://www.familysearch.org/pt/search/full-text/results?q.groupName=005337626&q.text=JATOBÁ`. Troque Jatobá pelo sobrenome.
+2. Dois números para começar: 005337626 (1860 a 1862) e 005337617 (1866 a 1870). Os outros estão em **Imagens**, no lugar Cachoeira do Sul.
+3. Leia a página inteira, com as testemunhas e quem assina por quem não sabia escrever. Costumam ser parentes ou vizinhos.
+
+Exemplo inventado: Bento Jatobá aparece como testemunha da venda de campo da família Curió, a da mulher dele.
+
+*Engana* porque a busca às vezes responde "We couldn't complete your search". Isso é falha, não zero: tente de novo. A leitura é automática e erra nomes, então confira na imagem. Testado em 28/12/2026: no 005337626 voltaram quatro páginas de um nome já conhecido. Dica de [jefterxavier](https://github.com/jefterxavier).
 
 ### São Francisco de Paula: índice de casamentos pelo primeiro nome do noivo
 Serve quando a busca por nome não acha um casamento no cartório de lá.
