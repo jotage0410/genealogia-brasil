@@ -24,9 +24,21 @@ Por isso o kit tem dois modos (a pessoa escolhe na primeira conversa). Nos dois:
 
 Na busca de registros também existem `q.fatherGivenName`, `q.fatherSurname`, `q.motherGivenName`, `q.motherSurname`, `q.spouseGivenName`, `q.birthLikeDate.from` e `.to`, e `q.filmNumber` para ficar dentro de um livro.
 
+**Filtros do texto completo.** Ele também aceita filtro escrito no endereço, depois de `familysearch.org/pt/search/full-text/results?`. Junte com `&`:
+
+| Filtro | Para quê |
+|---|---|
+| `q.text=` | as palavras, como em `"Belmiro Curió" "Vila do Cedro"` |
+| `q.surname=` | o sobrenome. Sem ele, a página pode responder "Inclua o sobrenome" |
+| `q.anyPlace=Cidade%2C%20Estado%2C%20Brasil` | ficar num lugar só. Com sobrenome comum, a lista cai de milhares para dezenas |
+| `q.groupName=` | ficar num filme só, pelo número |
+
+Achou a folha? Ponha `?view=fullText` no fim do endereço da imagem: a transcrição abre ao lado, e dá para ler o processo folha por folha. Leia sempre a imagem junto, porque a transcrição é automática. Testado em 27/12/2026. Dica de [rodrigoleonessa](https://github.com/rodrigoleonessa), no [PR 64](https://github.com/jotage0410/genealogia-brasil/pull/64).
+
 ## O que mais rende
 - **Um filme só.** Buscar pelo número do filme deixa a lista curta e vale mesmo quando o rótulo do livro está errado.
 - **Nome exato no mais raro**, nunca no sobrenome comum.
+- **Exato também no lugar e nos pais.** `.exact=on` serve também para o lugar e para o nome do pai e da mãe: `q.anyPlace.exact=on`, `q.fatherGivenName.exact=on`. Sem isso o site mistura outros lugares. Exemplo: filhos de Belmiro e `Ed*rge*` Curió, tudo exato, dá uma lista que cabe na tela. *Engana* porque o que foi indexado errado some: não veio? Tire um "exato" por vez.
 - **Curinga:** `?` vale uma letra, `*` várias. No texto completo não funciona como primeira letra.
 - **Texto completo:** uma frase entre aspas e **uma** palavra, as duas com `+`: `+"Bento da Silva" +Rita`. Sem o `+` na frase, ela não é obrigatória e vem de tudo: numa busca de 27/12/2026, um `+` só trouxe 1,5 milhão de resultados, e os dois trouxeram um punhado. Com três obrigatórias quase sempre dá erro.
 - **Só pelos pais**, sem o nome do filho, acha criança indexada sem sobrenome.
@@ -50,6 +62,7 @@ Número baixo não quer dizer que não há livro: ele pode estar indexado só co
 - Espere a página carregar: 6 a 10 segundos no registro, até 30 no texto completo. Ler cedo dá zero falso.
 - "Faça sua busca novamente" é erro do site. Repita uma vez e anote como não pesquisado.
 - As palavras com `+` podem ser de pessoas diferentes da mesma folha.
+- A coleção "Brasil, Registros de Cemitérios" pode trazer a mesma pessoa duas vezes, com cidades de estados diferentes. Vimos isso em dois casos, em dezembro de 2026. Não use o lugar dela sem conferir no óbito.
 - O índice erra a letra: Q vira G, "Ferreira" vira "Ferrei- Ra", mês abreviado vira outro mês.
 - Abra a ficha de cada pessoa do registro indexado. Profissão e idade só aparecem ali.
 
@@ -95,6 +108,29 @@ Há livro aberto, com foto, que não tem transcrição. A busca de texto complet
 
 **Quando engana:** página em branco também mostra o painel vazio. E, se a foto não abrir, o problema é do site naquela hora: pare e volte depois. Testado em 27/12/2026, por amostra, nos livros de uma cidade: quase todos os de casamento estavam sem transcrição, e o de proclamas tinha. Dica de [maronpsi-coder](https://github.com/maronpsi-coder), no [PR 51](https://github.com/jotage0410/genealogia-brasil/pull/51).
 
+### A transcrição deste livro presta? Faça a amostra
+A conta de cima mede o índice. Esta mede a **transcrição**, o texto que a busca de texto completo usa. Serve para saber quanto vale um "não apareceu".
+
+1. Escolha umas dez imagens espalhadas pelo livro, não só do começo.
+2. Leia cada uma **primeiro na foto** e anote os nomes completos. Só depois abra a transcrição. Na ordem contrária, você lê o que a máquina sugeriu.
+3. Conte como perdido o nome que a busca pelo sobrenome não acharia: trocado demais ou ausente.
+4. Anote as formas erradas que viu e refaça a busca com elas.
+5. Perdeu muito, ou o livro é o mais provável para o seu caso? Leia folha por folha.
+
+**O que voltou no teste:** em 27/12/2026, em nove livros de cartório do Agreste de Pernambuco, de 1889 a 1932, a transcrição perdeu 163 de 956 nomes (17%). O melhor livro perdeu 6% e o pior, 27%. Nome de sítio saiu errado cerca de metade das vezes nos quatro livros em que olhei isso. A assinatura de um mesmo funcionário saiu certa em 5 de 19 vezes; o nome dele escrito no texto, em 3 de 3.
+
+**Exemplo inventado:** a busca por "Curió" dá zero. Na amostra, "Curió" virou "Cunó" e "Carió". Com as duas formas, aparece Rita.
+
+**Quando engana:** dez imagens dão uma ideia, não uma medida exata, e uma folha apagada pesa muito na conta. Dica de [Lucasilva999](https://github.com/Lucasilva999), no [PR 84](https://github.com/jotage0410/genealogia-brasil/pull/84).
+
+**Anote até onde você leu**, para não descartar ninguém por engano meses depois:
+
+| Anote | Quando | Descarta alguém? |
+|---|---|---|
+| simples | só busca, índice do site ou transcrição | não |
+| parcial | leu na foto uma parte: alguns anos, só a margem, só os noivos | só dentro do que leu |
+| completa | leu na foto todas as folhas que abrem, com pais e testemunhas | quase: sobram as folhas fechadas |
+
 ## Folhear um livro
 1. Abra uma imagem do começo, uma do meio e uma do fim. Anote o ano de cada uma.
 2. Calcule a posição pela data e pule direto.
@@ -113,6 +149,31 @@ Livro de cartório pode ter, nas últimas imagens, um índice por letra, com o n
 **Exemplo inventado:** Rita Curió pode estar no livro de óbitos de 1991 a 2007. Em vez de ler 600 imagens, você abre a página do R. Ela está lá: registro 2.345, folha 75.
 
 **Quando engana:** nem todo livro tem índice. Quem fez pode ter pulado gente, e alguma página pode estar com cadeado. Nome igual não basta: abra o registro. Nome com duas grafias, como Luísa e Luzia, pede ler a letra inteira. Testado em 27/12/2026, em um livro de óbitos de 636 imagens. Dica de [maronpsi-coder](https://github.com/maronpsi-coder), no [PR 52](https://github.com/jotage0410/genealogia-brasil/pull/52).
+
+### O índice no começo do livro
+O índice por letra também pode estar nas primeiras imagens. Vale olhar quando a busca por nome dá zero e você tem o lugar e o ano.
+
+1. Em **Imagens**, escolha o lugar e abra o livro do ano.
+2. Olhe as primeiras 30 imagens em miniatura. Página com uma coluna de nomes e outra de números é índice.
+3. Procure a letra do **primeiro nome**. As letras podem estar fora de ordem, e uma letra pode continuar mais adiante.
+4. O número ao lado pode ser a **página**, e não a imagem nem o registro. Veja em que imagem está a página 1 e calcule: se cada imagem mostra duas páginas, a página 35 fica umas 17 imagens depois.
+5. Abra o registro e confira data e pais.
+
+**Exemplo inventado:** a busca por Rita Curió dá zero. No índice está "Rita Curió, 35". A página 1 está na imagem 28, e o registro dela, na 45.
+
+**Quando engana:** nem todo livro tem índice, e as primeiras imagens podem ter cadeado: pule para a terceira ou quarta. Testado em 28/12/2026, em um livro de nascimentos de 1922 a 1926 de Salvador do Sul, no Rio Grande do Sul (filme 004208938, item 5), com índice nas imagens 3 a 27: a busca por nome não trouxe um registro que o índice mostrou. Dica de [henriquedpl](https://github.com/henriquedpl), no [PR 74](https://github.com/jotage0410/genealogia-brasil/pull/74).
+
+### Folha que falta: procure a outra cópia
+O mesmo livro pode ter sido filmado duas vezes, com números diferentes. A folha pulada ou com cadeado em uma cópia pode estar aberta na outra.
+
+1. Anote o que falta: número do registro, folha e data dos vizinhos.
+2. No **Catálogo**, veja os outros filmes do mesmo lugar, tipo e ano. O número de imagens pode ser outro: uma cópia mostra uma página por foto, a outra mostra duas.
+3. Compare um registro que você já leu. Mesma letra e mesma folha? É o mesmo livro.
+4. Calcule a posição pela data e abra a folha que faltava.
+
+**Exemplo inventado:** o casamento de Bento Jatobá é o registro 36, e a foto pula do 35 para o 37. Na outra cópia, a folha está lá.
+
+**Quando engana:** a outra cópia também pode ter pulado a folha. Funcionou em dois livros de casamento do Agreste de Pernambuco, em 26 e 27/12/2026; num deles, o fim do livro, fechado numa cópia, abria na outra. Dica de [Lucasilva999](https://github.com/Lucasilva999), no [PR 84](https://github.com/jotage0410/genealogia-brasil/pull/84).
 
 ## Porta fechada
 Imagem com cadeado ou aviso de acesso limitado se vê num [centro FamilySearch](https://www.familysearch.org/pt/centers/locator), de graça. Anote filme, item e número da imagem, junte várias e ligue antes de ir. Não tente adivinhar o texto testando palavras na busca.

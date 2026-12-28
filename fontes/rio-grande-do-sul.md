@@ -1,17 +1,29 @@
 # Rio Grande do Sul
 
-Quem conferiu e quando: brunomartinsmv, dezembro de 2026. Endereços abertos conferidos via HTTP em 27/12/2026; fontes que pedem login ou atendimento à distância estão marcadas na coluna Controle.
+Quem conferiu e quando: brunomartinsmv, dezembro de 2026. Os passo a passo com data de 28/12/2026 (APERS, colonos, casamentos da colônia alemã) e os avisos sobre Campestre e São Francisco dos Casais são de [henriquedpl](https://github.com/henriquedpl). Endereços abertos conferidos via HTTP em 27/12/2026; fontes que pedem login ou atendimento à distância estão marcadas na coluna Controle.
 
 ## Pela internet
 
 | Fonte | O que tem e que anos cobre | Como usar | Controle |
 |---|---|---|---|
-| [Pesquisa no Acervo do APERS](https://www.apers.rs.gov.br/pesquisa-no-acervo), Arquivo Público do Estado do RS | Inventários, testamentos, processos cíveis e criminais, escrituras de tabelionatos, cartas de alforria e livros de registro civil de dezenas de municípios | Grátis para consultar guias e pedir pesquisas. A página informa que boa parte do [acervo de registro civil](https://apers.rs.gov.br/acervo-registro-civil) não está digitalizada; cópias se pedem pelo serviço do arquivo | endereços abriram em 27/12/2026; falta busca de controle |
+| [Pesquisa no Acervo do APERS](https://www.apers.rs.gov.br/pesquisa-no-acervo), Arquivo Público do Estado do RS | Inventários, testamentos, processos cíveis e criminais, escrituras de tabelionatos, cartas de alforria e livros de registro civil de dezenas de municípios | Grátis para consultar guias e pedir pesquisas. A página informa que boa parte do [acervo de registro civil](https://apers.rs.gov.br/acervo-registro-civil) não está digitalizada; cópias se pedem pelo serviço do arquivo. [Passo a passo da busca](#apers-achar-o-inventário-e-o-testamento-pelo-sobrenome) | busca feita em 28/12/2026: um sobrenome raro trouxe inventário, testamento e habilitações de casamento |
 | [Arquivo Histórico do Rio Grande do Sul (AHRS)](https://cultura.rs.gov.br/arquivo-historico-do-rs) | Registros de imigração (alemã, italiana, polonesa e outras), livros de entrada de colonos, sesmarias, terras públicas, códices militares e documentos da Revolução Farroupilha | Grátis para consultar inventários e orientações de pesquisa. Parte dos catálogos de imigração foi publicada e indexada; pedidos seguem pela página do arquivo | endereço abriu em 27/12/2026; falta busca de controle |
 | [Acervo da DRT-RS na UFPel](https://wp.ufpel.edu.br/acervosdocumentaisndh/delegacia-regional-do-trabalho/) | Cerca de 630 mil fichas de pedido de carteira de trabalho no RS (1933 a 1968), com pais, data e lugar de nascimento, estado civil, filhos, profissão, firma e foto | Parte (1933 a 1944, cerca de 46 mil fichas) está em banco de dados no Núcleo de Documentação Histórica da UFPel (Pelotas). Confirme se há atendimento à distância na página de contato | endereço abriu em 27/12/2026; não testado com pedido |
 | FamilySearch, Igreja Católica (1738 a 1952), Registro Civil (1810 a 2022) e Registros Diversos do RS (1748 a 1998) | Batismos, casamentos e óbitos católicos, livros civis (incluindo cópias de cartórios no APERS), escrituras e registros de escravizados | Conta grátis no navegador ([Pesquisar no FamilySearch](https://www.familysearch.org/pt/search/)). O RS tem cobertura forte tanto no civil quanto no paroquial; para colônias alemãs, procure também livros de igrejas evangélicas/luteranas no Catálogo | exige login no navegador; não testado aqui |
 | [Portal do TJRS](https://www.tjrs.jus.br) | Consulta processual, Diário da Justiça Eletrônico e informações do Memorial do Judiciário | Grátis no navegador para processos recentes e busca de editais | endereço abriu em 27/12/2026; falta busca de controle |
 | [Hemeroteca Digital Brasileira](https://memoria.bn.gov.br/hdb/uf.aspx), Biblioteca Nacional | Jornais históricos gaúchos (Porto Alegre, Rio Grande, Pelotas, Bagé, Santa Maria e interior, séculos 19 e 20) | Grátis no navegador; pede código de verificação ao abrir páginas | exige navegador e código; não testado aqui |
+
+### APERS: achar o inventário e o testamento pelo sobrenome
+A [plataforma de busca](https://www.apers.rs.gov.br/pesquisa-acervo-plataforma-aap) é um índice, grátis e sem login. Ela dá o número do processo, a comarca e o município, que é o que se usa para pedir a cópia. Não mostra a imagem.
+
+1. Em **Pesquisa Livre**, escreva só o sobrenome em **Busca por palavra** e deixe os anos em branco.
+2. No resultado, marque à esquerda, em **Espécies de Documentos**, `Processo judicial / Inventário` e `Processo judicial / Testamento`.
+3. Leia as duas colunas de nome: o morto e quem cuidou do processo (*inventariante* ou *testamenteiro*), que costuma ser parente.
+4. Clique na linha para abrir a ficha e anote número, ano, comarca e município.
+
+Exemplo inventado: a busca por `Jatobá` traz o testamento de Bento Jatobá, com Simão Jatobá como testamenteiro. Os dois se conheciam; o parentesco, só o processo diz.
+
+*Engana* de quatro jeitos. A busca é por som e mistura sobrenomes parecidos. A comarca pode ser a da cidade vizinha: olhe também o município. Data `01/01` parece só preenchimento: conte com o ano. E o mesmo nome pode aparecer como morto e como inventariante, o que pode ser erro do índice. Testado em 28/12/2026.
 
 ## Presencial
 
@@ -25,10 +37,25 @@ A Diocese de São Pedro do Rio Grande do Sul (Porto Alegre) foi criada em **1848
 
 Para famílias de origem **alemã e pomerana**, grande parte dos registros do século 19 e início do 20 está nas comunidades da **Igreja Evangélica de Confissão Luterana (IECLB)** ou da **Igreja Evangélica Luterana do Brasil (IELB)**, e não nos livros católicos. Muitos assentos antigos estão escritos em alemão (às vezes em caligrafia gótica *Kurrent*).
 
+### Colônia alemã católica: o casamento pode dizer a aldeia
+O assento traz os pais dos noivos. Quando um deles nasceu na Europa, pode trazer também a aldeia e o bispado. Isso dá o que falta para procurar o batismo lá.
+
+1. No FamilySearch, abra a coleção "Brasil, Rio Grande do Sul, Registros da Igreja Católica, 1738-1952" e escolha o lugar, a paróquia e o livro. Três que abriram com conta grátis:
+   - **São Leopoldo**, Nossa Senhora da Conceição, Matrimônios de maio de 1854 a setembro de 1873 (213 imagens);
+   - **São José do Hortêncio**, São João, Matrimônios de setembro de 1850 a maio de 1876 (164 imagens). Tem casamentos da capela de Bom Princípio;
+   - **Harmonia**, São João de Nepomuceno, Matrimônios de abril de 1888 a dezembro de 1923 (112 imagens). Tem casamentos da capela da Linha Bonita.
+2. Leia a imagem e procure "natural de" e "Bispado de". `Treviris` é Trier.
+3. Se for Trier, procure o batismo na coleção "Deutschland, Rheinland, Bistum Trier, katholische Kirchenbücher, 1543-1958", também no FamilySearch. Use o nome em alemão (Pedro vira Peter), a aldeia e os pais.
+
+Exemplo inventado: o noivo Pedro Jatobá, "natural de Aldeia Tal, Bispado de Treviris", filho de Bento e Rita, é procurado como Peter, na Aldeia Tal, com os mesmos pais.
+
+*Engana* de três jeitos. O índice automático erra muito o sobrenome alemão: se o nome não vier, procure pelo primeiro nome, ano, lugar e pais. A capela fica no livro da paróquia, que pode ter o nome de outra cidade. E o noivo nascido no Brasil costuma vir só como "natural daqui", sem a aldeia dos pais. Lido em 28/12/2026: uma página de cada livro e, em Trier, só um registro do índice, sem a imagem.
+
 ## Cuidados daqui
 
 - **Dois arquivos diferentes em Porto Alegre:** não confunda APERS (inventários, escrituras e cartórios) com AHRS (imigração, colônias e terras). Quase toda pesquisa no RS precisa dos dois.
 - **Colônias que viraram dezenas de municípios:** São Leopoldo (1824) deu origem a boa parte do Vale dos Sinos, Caí e Taquari; Caxias do Sul, Bento Gonçalves e Garibaldi originaram dezenas de cidades da Serra Gaúcha; Santo Ângelo, Cruz Alta, Passo Fundo e Santa Maria cobriam quase todo o Planalto e as Missões. Sempre confira em que município a linha ou travessão ficava no ano do registro ([toponímia e desmembramentos](../metodos/19-toponimia-e-desmembramentos.md)).
+- **"Nascido em Campestre" pode ser Salvador do Sul:** em 1900, a área era o "districto de Campestre, sexto de Montenegro", como diz o próprio livro de nascimentos que o FamilySearch guarda como Salvador do Sul (filme 004090677, item 8, 1900 a 1901, lido na imagem em 28/12/2026). O site pode ligar o nome a um Campestre de outro estado. Procure pelos nomes dos pais com o lugar Salvador do Sul, veja também os livros de Montenegro e leia o distrito nas primeiras linhas do assento. Há outros lugares chamados Campestre: confirme pelos pais ou irmãos.
 - **Migração para Santa Catarina e Paraná (1910 a 1960):** muitas famílias gaúchas subiram para o Oeste de SC e Sudoeste/Centro-Oeste do PR. Se a família "veio do Paraná" ou "de Santa Catarina" nos anos 1940, o casamento ou batismo dos pais frequentemente está na Serra ou no Norte do RS.
 - **Sobrenomes italianos e alemães aportuguesados:** os escrivães de colônia mudavam letras com frequência (`Schmitt`/`Ximite`, `Bauer`/`Pauer`, `Zanetti`/`Zanete`, `Bianchi`/`Bianqui`). Teste todas as formas com `ferramentas/grafias.py`.
 - **Fronteira com o Uruguai e a Argentina:** na Campanha e nas Missões, famílias cruzavam a fronteira para batizar, casar ou trabalhar; se o registro some no lado brasileiro, confira paróquias de Rivera, Artigas, Salto, Cerro Largo ou Corrientes no FamilySearch.
