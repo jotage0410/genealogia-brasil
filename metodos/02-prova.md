@@ -73,6 +73,27 @@ Dois homens com o mesmo nome no mesmo lugar? Faça uma linha para cada registro 
 
 O contrário também: dois casamentos com os mesmos pais mostram que é um homem só, casado duas vezes.
 
+### Um casal ou dois? Ponha os filhos em fila
+Cada batismo dá um nome diferente ao pai. É um homem só, escrito de vários jeitos, ou são dois casais? A fila dos nascimentos ajuda a responder.
+
+1. Junte os batismos dos dois "casais" numa tabela só, com o nascimento, o pai, a mãe, os padrinhos e o lugar, como está no papel.
+2. Ponha em ordem de **nascimento**, não de batismo. O papel só diz a idade? Faça a conta.
+3. Olhe o espaço entre um filho e o seguinte. Menos de nove meses, e não são gêmeos? São duas mães, ou uma das datas está errada. Abra as duas imagens.
+4. Encaixou tudo? Veja o que se repete: a mãe, os padrinhos, o sítio.
+5. Fila que encaixa **e** padrinho ou sítio repetido: trate como um casal só, com nível **provável**, e guarde as outras formas do nome do pai.
+
+Exemplo inventado:
+
+| Nasceu | Pai | Mãe | Padrinhos |
+|---|---|---|---|
+| março de 1821 | Simão Jatobá | Olívia Maria | Gaspar Sabiá e Clara Sabiá |
+| janeiro de 1823 | Simão Curió | Olívia da Luz | Gaspar Sabiá e Clara Sabiá |
+| novembro de 1824 | Simão da Cruz | Olívia Maria | Tomé Ipê e Clara Sabiá |
+
+São três nomes para o pai, mas os filhos cabem numa fila só, e a madrinha é a mesma. Deve ser um casal.
+
+*Engana:* fila que encaixa não prova sozinha, porque dois casais com poucos filhos também cabem nela. E a conta apertada também não prova que são dois: a idade da criança no batismo pode estar errada, ainda mais num livro copiado depois. Testado em dezembro de 2026, na imagem: em seis batismos o pai tinha cinco nomes, e a esposa, os padrinhos e a fila indicaram um casal só. Em outro caso, com duas meninas a menos de seis meses uma da outra, a dúvida continua.
+
 ## Para não trocar de pessoa
 Todos com família inventada.
 
