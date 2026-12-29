@@ -109,6 +109,25 @@ De onde vem o "5": numa família da Bahia, em 18 de 19 casos com dois papéis da
 
 *Engana* ao contrário também: dois irmãos podem ter o mesmo nome, porque o primeiro morreu. A diferença pode ser de 2 anos ou de 10. Procure o óbito do mais velho.
 
+## De-para: conferir a sua árvore contra a coletiva
+A árvore coletiva serve para **corroborar e apontar onde olhar**. Compare pessoa por pessoa, numa tabela.
+
+| Antepassado | Situação | Sua prova | O que difere | Código da ficha |
+|---|---|---|---|---|
+| Bento Jatobá | diverge | provado | ano de nascimento | (só na sua cópia) |
+
+1. Uma linha por antepassado. Situações: **confere**, **diverge**, **só lá**, **só na minha**.
+2. "Confere" não sobe o nível: o nível vem do seu documento.
+3. Diverge: procure o papel. Grafia diferente, anote as duas.
+4. Só lá: é pista. Abra as fontes da ficha antes de trazer.
+5. Sugestão de registro com nome parecido não é prova. Abra e exija pai, mãe, cônjuge ou lugar.
+
+A tabela tem dado de família: fica com você, fora do repositório.
+
+Testado em 29/12/2026, com 55 antepassados: a maioria conferiu, alguns divergiram em grafia ou ano, e houve gente só de um lado.
+
+Quando engana: se você mesmo lançou o dado na árvore coletiva, "confere" é a sua própria cópia. Dica de [virgiliojr94](https://github.com/virgiliojr94).
+
 ## O zero
 "Não achei" só vale com a lista do que foi procurado: palavras, grafias, anos e livros. Teste a busca com um registro que você sabe que existe, **no mesmo livro ou filme**. Número de filme digitado errado também dá zero, e a tela é igual. Conte quantos registros de um sobrenome comum há naquele ano: sem cobertura, a ausência não diz nada.
 
