@@ -4,13 +4,17 @@
   python3 ferramentas/lancar.py                  a fila: quem tem novidade, o que entra e com que certeza
   python3 ferramentas/lancar.py fila --quantos 50
   python3 ferramentas/lancar.py ficha "NOME"     o texto de cada campo de uma pessoa, pronto para copiar e colar
+  python3 ferramentas/lancar.py feito "NOME" D1 F1 --antes "1850"      anota no diário o que entrou, com o valor de antes
+  python3 ferramentas/lancar.py feito "NOME" tudo --codigo CÓDIGO      a ficha era nova: guarda o código que o site deu
 
-Lê minha-familia/arvore/dados/ e o diário minha-familia/LANCAMENTOS.md. Não muda nenhum arquivo, não acessa a internet
-e não escreve no site: quem lança é a pessoa, ou o Claude depois do sim dela (roteiro lancar).
+Lê minha-familia/arvore/dados/ e só escreve no diário, minha-familia/LANCAMENTOS.md. Não acessa a internet e não escreve
+no site: quem lança é a pessoa, ou o Claude depois do sim dela (roteiro lancar).
 
 Gente viva, ou que pode estar viva, não entra, nem dentro dos textos. Pista também não: ela não vai para a árvore.
 """
 import argparse
+import datetime
+import os
 import re
 import sys
 from pathlib import Path
@@ -22,8 +26,10 @@ import faltam  # noqa: E402
 import gedcom  # noqa: E402
 import monta  # noqa: E402
 import nomes  # noqa: E402
+import tabela_csv  # noqa: E402
 
 CASA = AQUI.parent / "minha-familia"
+MODELO = AQUI.parent / "modelos" / "LANCAMENTOS.md"
 FICHA = "https://www.familysearch.org/pt/tree/person/details/"
 CODIGO = re.compile(r"[A-Z0-9]{4}-[A-Z0-9]{2,4}")
 GRUPOS = {"A": "provado", "B": "provável, entra com alerta"}
@@ -36,6 +42,9 @@ EVENTOS = [("Imigração", re.compile(r"\b(?:cheg|desembarc|embarc|emigr|imigr)"
 NASCE, BATIZA, MORRE = (re.compile(x, re.I) for x in (r"(?:nasce|nasceu)\b", r"(?:é |foi )?batizad", r"(?:morre|morreu|falece|faleceu)\b"))
 DO_FILHO = re.compile(r"(?:batiza|registra|enterra|perde|casa a)\b.*\b(?:filh|net)[oa]", re.I)  # é da vida do filho, e não um evento dela
 ORDEM = "PLNDFEAH"
+# O que havia antes, quando não há dúvida. Data, nome, alerta e história podem estar escritos: aí é preciso olhar
+ANTES = {"P": "não existia", "L": "sem ligação", "F": "sem esta fonte", "E": "sem este evento"}
+COLUNAS = ["#", "Dia", "Ficha", "Mudança", "Antes", "Fonte"]
 O_PLURAL = {"dado": "dados", "fonte": "fontes", "evento": "eventos", "ligação": "ligações"}
 
 
@@ -58,13 +67,13 @@ class Fila:
         self.esconde = self._esconde(pasta)
         self.docs = {d["slug"]: d for d in self.a.docs if d.get("slug") and not self._de_gente_viva(d)}
         self.pistas = sum(self._pista(q) for q in self.a.mortos())
-        self.pessoas = {q: self._itens(q) for q in self.a.mortos() if not self._pista(q)}
-        self.feitos = lancados(diario)
-        repetidos = [nomes.limpo(self.a.nome(q)) for q in self.pessoas]
+        levam = [q for q in self.a.mortos() if not self._pista(q)]
+        self.xaras = [nomes.limpo(self.a.nome(q)) for q in levam]
+        self.linhas = {q: [x for x in lancados(diario) if self._e_dela(x["Ficha"], q)] for q in levam}
+        self.pessoas = {q: self._itens(q) for q in levam}
         for q, itens in self.pessoas.items():
-            nome, rotulo = nomes.limpo(self.a.nome(q)), nomes.limpo(self.quem(q))
             for i in itens:
-                i["feito"] = any(o_que == nomes.limpo(i["titulo"]) and (de_quem == rotulo or repetidos.count(nome) == 1 and de_quem.startswith(nome)) for de_quem, o_que in self.feitos)
+                i["feito"] = any(o_mesmo(x["Mudança"], i) for x in self.linhas[q])
 
     # ---------- quem não pode aparecer ----------
 
@@ -116,9 +125,27 @@ class Fila:
         anos, codigo = self.a.p[pos].get("anos"), self.codigo(pos)
         return self.a.nome(pos) + (f", {anos}" if anos else "") + f" ({codigo or 'sem código'})"
 
-    def codigo(self, pos):
+    def _na_arvore(self, pos):
+        """O código do site que está em pessoas.json."""
         r = str((self.a.p.get(pos) or {}).get("id") or "").strip().upper()
         return r if CODIGO.fullmatch(r) else ""
+
+    def codigo(self, pos):
+        """O código do site: o da árvore ou, para ficha criada agora, o que ficou no diário."""
+        do_diario = (CODIGO.search(x["Ficha"].rpartition("(")[2]) for x in reversed(getattr(self, "linhas", {}).get(pos, [])))
+        return self._na_arvore(pos) or next((m.group() for m in do_diario if m), "")
+
+    def _e_dela(self, celula, pos):
+        """A linha do diário é desta pessoa? Vale o código. Sem ele, o nome, e também os anos quando há xará."""
+        if self._na_arvore(pos) and self._na_arvore(pos) in celula.upper():
+            return True
+        nome, _, anos = celula.partition(" (")[0].partition(",")
+        dela = nomes.limpo(self.a.nome(pos))
+        return nomes.limpo(nome) == dela and (self.xaras.count(dela) == 1 or bool(anos.strip()) and nomes.limpo(anos) == nomes.limpo(str(self.a.p[pos].get("anos") or "")))
+
+    def _criada(self, pos):
+        """A ficha foi criada por aqui? Então a ligação e os dados ainda podem faltar, mesmo já tendo código."""
+        return any(nomes.limpo(x["Mudança"]) == nomes.limpo(f"Ficha de {self.a.nome(pos)}") for x in self.linhas.get(pos, []))
 
     def acha(self, texto):
         """A posição de quem a pessoa pediu: pelo nome, por parte dele, pelo código do site ou pelo número da posição."""
@@ -177,11 +204,11 @@ class Fila:
                 item("D", "dado", f"{tipo} de {nome}", [("Data", quando), ("Local", onde), ("Motivo", self._porque(dict.fromkeys(donos)))],
                      "Escolha a data e o lugar na lista que o site abre embaixo do campo. Sem isso, não grava.", grupo if donos else "B")
 
-        if not self.codigo(pos):
+        if not self._na_arvore(pos) or self._criada(pos):
             item("P", "ficha nova", f"Ficha de {nome}", [("Nome", nome), ("Sexo", {"M": "masculino", "F": "feminino"}.get(p.get("sexo"), ""))],
                  "Procure antes se já existe (roteiro ja-existe). Só crie se não houver.")
         filho = self.a.dono(pos >> 1)
-        if pos > 1 and filho in self.a.p and not (self.codigo(pos) and self.codigo(filho)):
+        if pos > 1 and filho in self.a.p and (not (self._na_arvore(pos) and self._na_arvore(filho)) or self._criada(pos) or self._criada(filho)):
             vivo = filho in self.a.vivas
             parentesco = "mãe" if pos % 2 else "pai"
             item("L", "ligação", f"Ligar como {parentesco} de {'uma pessoa viva' if vivo else self.a.nome(filho)}",
@@ -247,14 +274,45 @@ class Fila:
         return [i for i in self.pessoas[pos] if not i["feito"]]
 
 
+# ---------- o diário ----------
+
+def celula(texto):
+    return " ".join(str(texto or "").replace("|", "/").split())
+
+
 def lancados(diario):
-    """[(ficha, mudança)] do diário LANCAMENTOS.md, sem acento nem maiúscula."""
+    """As linhas da tabela de LANCAMENTOS.md, da mais velha para a mais nova."""
     r = []
     for linha in str(diario or "").splitlines():
         celulas = [x.strip() for x in linha.strip().strip("|").split("|")]
         if linha.strip().startswith("|") and len(celulas) >= 4 and celulas[0].isdigit():
-            r.append((nomes.limpo(celulas[2]), nomes.limpo(re.sub(r"^já estava lá\.\s*", "", celulas[3], flags=re.I))))
+            r.append(dict(zip(COLUNAS, [*celulas, "", ""])))
     return r
+
+
+def valor(i):
+    """O que entrou no site, curto o bastante para caber no diário."""
+    return celula(", ".join(v for k, v in i["campos"] if k in ("Data", "Local", "Nome alternativo")))
+
+
+def o_mesmo(mudanca, i):
+    mudanca, titulo = nomes.limpo(mudanca), nomes.limpo(celula(i["titulo"]))
+    return mudanca == titulo or mudanca.startswith(titulo + ": ")
+
+
+def com_linhas(diario, novas):
+    """O texto do diário com as linhas novas no fim da tabela, e a tabela criada se não houver."""
+    linhas = diario.rstrip().splitlines()
+    topo = next((n for n, x in enumerate(linhas) if re.match(r"\|\s*#\s*\|\s*Dia\s*\|\s*Ficha\s*\|\s*Mudan", x, re.I)), None)
+    if topo is None:
+        linhas += ["", f"| {' | '.join(COLUNAS)} |", "|---" * len(COLUNAS) + "|"]
+        topo = len(linhas) - 2
+    fim = topo
+    while fim < len(linhas) and linhas[fim].lstrip().startswith("|"):
+        fim += 1
+    numero = max([int(x["#"]) for x in lancados(diario)], default=0)
+    linhas[fim:fim] = [f"| {numero + n} | {' | '.join(celula(x) for x in campos)} |" for n, campos in enumerate(novas, 1)]
+    return "\n".join(linhas) + "\n"
 
 
 # ---------- o que a pessoa lê ----------
@@ -303,12 +361,18 @@ def mostra_ficha(fila, pos):
             r += [f"    {rotulo}: {valor}"] if len(linhas) == 1 else [f"    {rotulo}:", *(f"      {x}" for x in linhas)]
         if i["dica"]:
             r.append(f"    Atenção: {i['dica']}")
+    if itens:
+        r.append(f"\nEntrou no site? Anote: python3 ferramentas/lancar.py feito \"{fila.a.nome(pos)}\" {itens[0]['codigo']} --antes \"o que havia\"")
     return r + ["", "Nada foi enviado. Só entra no site o que a pessoa aprovar." if itens else "Não falta nada: tudo desta ficha já está no diário."]
 
 
-def abre(o):
+def precisa_da_arvore(o):
     if not (o.dados / "pessoas.json").is_file():
         sys.exit(f"Não achei {o.dados / 'pessoas.json'}. Monte a árvore antes: ferramentas/arvore/README.md")
+
+
+def abre(o):
+    precisa_da_arvore(o)
     return Fila(o.dados, o.diario.read_text("utf-8-sig") if o.diario.is_file() else "")
 
 
@@ -319,6 +383,47 @@ def cmd_fila(o):
 def cmd_ficha(o):
     fila = abre(o)
     print("\n".join(mostra_ficha(fila, fila.acha(o.nome))))
+
+
+def cmd_feito(o):
+    novo = o.codigo.strip().upper()
+    if novo and not CODIGO.fullmatch(novo):
+        sys.exit(f"\"{o.codigo}\" não parece um código do site: são quatro letras ou números, um traço e mais dois a quatro.")
+    precisa_da_arvore(o)
+    with tabela_csv.trava(o.diario):
+        fila = abre(o)
+        pos = fila.acha(o.nome)
+        pedidos = [x.upper() for x in o.itens]
+        faltam_dela = {i["codigo"]: i for i in fila.faltam(pos)}
+        sobra = [x for x in pedidos if x not in faltam_dela and x != "TUDO"]
+        if sobra:
+            sys.exit(f"Na fila de {fila.a.nome(pos)} não há {', '.join(sobra)}. Há: {', '.join(faltam_dela) or 'nada, está tudo no diário'}.")
+        itens = [i for c, i in faltam_dela.items() if c in pedidos or "TUDO" in pedidos]
+        if not itens:
+            sys.exit(f"Não falta nada de {fila.a.nome(pos)}: está tudo no diário.")
+        era_nova = "P" in {i["codigo"] for i in itens} or fila._criada(pos)
+        antes = {i["codigo"]: "já estava assim" if o.ja_estava else ANTES.get(i["letra"]) or o.antes or ("vazio" if era_nova else "") for i in itens}
+        sem = [c for c, x in antes.items() if not x]
+        if sem:
+            sys.exit(f"O que havia antes em {', '.join(sem)}? Repita com --antes \"o valor\", ou --antes vazio. É isso que permite desfazer.")
+        if "P" in antes and not novo and not o.ja_estava:
+            sys.exit("A ficha é nova: diga o código que o site deu, com --codigo.")
+        quem = fila.quem(pos) if not novo else fila.quem(pos).rpartition(" (")[0] + f" ({novo})"
+        linhas = []
+        for i in itens:
+            campos = dict(i["campos"])
+            fonte = campos.get("Título") or re.sub(r"^Está em: ", "", campos.get("Motivo", ""))
+            linhas.append((o.dia, quem, i["titulo"] + (f": {valor(i)}" if valor(i) else ""), antes[i["codigo"]], fonte))
+        diario = o.diario if o.diario.is_file() else MODELO
+        tmp = o.diario.with_name(o.diario.name + ".novo")
+        with open(tmp, "w", encoding="utf-8", newline="\n") as f:
+            f.write(com_linhas(diario.read_text("utf-8-sig"), linhas))
+        os.replace(tmp, o.diario)
+        resta = len(fila.faltam(pos)) - len(itens)
+    print(f"Anotei {len(itens)} {'linha' if len(itens) == 1 else 'linhas'} em {o.diario.name}. " + (f"De {fila.a.nome(pos)} {'falta' if resta == 1 else 'faltam'} {resta}." if resta else f"A ficha de {fila.a.nome(pos)} está completa."))
+    if novo and not fila._na_arvore(pos):
+        print(f"Ponha \"id\": \"{novo}\" na posição {pos} de pessoas.json: a página da árvore passa a abrir a ficha.")
+    print("Reabra a ficha no site e veja se cada item ficou.")
 
 
 def main(argv=None):
@@ -336,6 +441,14 @@ def main(argv=None):
     p = sub.add_parser("ficha", parents=[comum], help="o texto de cada campo de uma pessoa, pronto para colar")
     p.add_argument("nome", help="o nome, o código do site ou o número da posição")
     p.set_defaults(faz=cmd_ficha)
+    p = sub.add_parser("feito", parents=[comum], help="anota no diário o que entrou no site")
+    p.add_argument("nome", help="o nome, o código do site ou o número da posição")
+    p.add_argument("itens", nargs="+", help="os códigos da ficha, como D1 F1, ou tudo")
+    p.add_argument("--antes", default="", help="o que havia no campo, para poder desfazer. Campo vazio? Escreva vazio")
+    p.add_argument("--ja-estava", action="store_true", help="outro parente já tinha posto: sai da fila sem contar como mudança sua")
+    p.add_argument("--codigo", default="", help="o código que o site deu para a ficha nova")
+    p.add_argument("--dia", default=f"{datetime.date.today():%d/%m/%Y}", help="o dia do lançamento (hoje)")
+    p.set_defaults(faz=cmd_feito)
     o = ap.parse_args(argv)
     o.faz(o)
 

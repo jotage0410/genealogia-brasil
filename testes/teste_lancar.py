@@ -193,5 +193,69 @@ class TextoPronto(Base):
             f.acha("Clara Jatobá")  # está viva
 
 
+class NoDiario(Base):
+    def linhas(self):
+        return [x for x in self.diario.read_text("utf-8").splitlines() if x[:3].strip("| ").isdigit()]
+
+    def test_ficha_nova_do_comeco_ao_fim(self):
+        self.grava(CLARA, BENTO, documentos=[BATISMO])
+        with self.assertRaisesRegex(SystemExit, "diga o código"):
+            self.roda("feito", "Bento", "P")
+        self.assertFalse(self.diario.exists())
+        saida = self.roda("feito", "Bento", "P", "D1", "--codigo", CODIGO.lower(), "--dia", "28/12/2026")
+        self.assertIn("Anotei 2 linhas em LANCAMENTOS.md. De Bento Jatobá faltam 3.", saida)
+        self.assertIn('Ponha "id"', saida)
+        self.assertEqual(self.linhas(), [f"| 1 | 28/12/2026 | Bento Jatobá ({CODIGO}) | Ficha de Bento Jatobá | não existia |  |",
+                                         f"| 2 | 28/12/2026 | Bento Jatobá ({CODIGO}) | Nascimento de Bento Jatobá: 12 de maio de 1880, Vila do Ipê, Bahia, Brasil | vazio | Batismo de Bento Jatobá, Vila do Ipê, 20/05/1880. |"])
+        self.assertIn("## Uniões", self.diario.read_text("utf-8"))  # veio de modelos/, com o resto das tabelas
+        self.assertIn(CODIGO, self.roda("ficha", "Bento"))  # o código sai do diário
+        self.grava(CLARA, {**BENTO, "id": CODIGO}, documentos=[BATISMO])
+        self.assertIn("Ligar como pai", self.roda("ficha", "Bento"))  # anotar o código na árvore não apaga a ligação que falta
+        self.assertIn("está completa", self.roda("feito", "Bento", "tudo"))
+        self.assertEqual([x.split("|")[1].strip() for x in self.linhas()], ["1", "2", "3", "4", "5"])
+        self.assertIn("0 pessoas têm novidade", self.roda())
+
+    def test_ficha_que_ja_existia_exige_o_valor_de_antes(self):
+        self.grava(CLARA, {**BENTO, "id": CODIGO}, documentos=[BATISMO])
+        with self.assertRaisesRegex(SystemExit, "O que havia antes em D1. Repita com --antes"):
+            self.roda("feito", "Bento", "D1", "F1")
+        self.assertFalse(self.diario.exists())
+        self.roda("feito", "Bento", "D1", "F1", "--antes", "cerca de 1879 | sem lugar")
+        self.assertIn("| cerca de 1879 / sem lugar |", self.linhas()[0])  # a barra quebraria a tabela
+        self.assertIn("| sem esta fonte |", self.linhas()[1])
+
+    def test_ja_estava_sai_da_fila(self):
+        self.grava(CLARA, {**BENTO, "id": CODIGO})
+        self.roda("feito", "Bento", "d2", "--ja-estava")
+        self.assertIn("já estava assim", self.linhas()[0])
+        self.assertNotIn("[D2]", self.roda("ficha", "Bento"))
+
+    def test_diario_que_a_pessoa_ja_tinha(self):
+        self.grava(CLARA, {**BENTO, "id": CODIGO})
+        antigo = "\ufeff# Meu diário\n\nNão apague.\n\n| # | Dia | Ficha | Mudança | Antes | Fonte |\n|---|---|---|---|---|---|\n| 7 | 01/12/2026 | Rita Curió | Nome | vazio | livro |\n\n## Uniões\n| Dia | Ficou |\n|---|---|\n"
+        self.diario.write_text(antigo, "utf-8")
+        self.roda("feito", "Bento", "D1", "--antes", "vazio")
+        novo = self.diario.read_text("utf-8")
+        self.assertEqual([x.split("|")[1].strip() for x in self.linhas()], ["7", "8"])
+        self.assertLess(novo.index("| 8 |"), novo.index("## Uniões"))
+        self.assertIn("Não apague.", novo)
+        self.diario.write_text("Anotações soltas, sem tabela.\n", "utf-8")
+        self.roda("feito", "Bento", "D1", "--antes", "vazio")
+        self.assertTrue(self.diario.read_text("utf-8").startswith("Anotações soltas, sem tabela.\n\n| # | Dia |"))
+
+    def test_sem_arvore_nao_cria_pasta(self):
+        self.diario = self.casa / "minha-familia" / "LANCAMENTOS.md"
+        with self.assertRaisesRegex(SystemExit, "Monte a árvore antes"):
+            self.roda("feito", "Bento", "D1")
+        self.assertFalse(self.diario.parent.exists())
+
+    def test_pedido_errado_nao_escreve_nada(self):
+        self.grava(CLARA, {**BENTO, "id": CODIGO})
+        for args, recado in ((("Bento", "D9"), "não há D9. Há: "), (("Clara", "D1"), "não está na fila"), (("Bento", "D1", "--antes", "x", "--codigo", "12"), "não parece um código")):
+            with self.subTest(args=args), self.assertRaisesRegex(SystemExit, recado):
+                self.roda("feito", *args)
+        self.assertFalse(self.diario.exists())
+
+
 if __name__ == "__main__":
     unittest.main()
