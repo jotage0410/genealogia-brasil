@@ -67,7 +67,7 @@ Serve quando o distrito não tem nenhum livro de igreja nem de cartório no Fami
 
 *Testado em 29/12/2026* num distrito da Zona da Mata mineira sem nenhum livro no catálogo: a busca do nome do distrito com um sobrenome composto trouxe três processos. Num deles havia uma escritura de 1924 com o casal, os pais e sogros e os compradores. Outra busca achou uma procuração de 1914 de um distrito vizinho, guardada na mesma comarca.
 
-*Engana:* o processo vem catalogado com o nome e o ano do inventário, não da escritura (a de 1924 estava num inventário "de 1919"). Sobrenomes compostos comuns se repetem em famílias diferentes da mesma comarca. "Pais e sogros" não diz qual dos dois é o filho. A transcrição troca letras de nomes raros: o mesmo nome saiu de três jeitos na mesma escritura. Confira na imagem.
+*Engana:* o processo vem catalogado com o nome e o ano do inventário, não da escritura (a de 1924 estava num inventário "de 1919"). Sobrenomes compostos comuns se repetem em famílias diferentes da mesma comarca. "Pais e sogros" não diz qual dos dois é o filho. A transcrição troca letras de nomes raros: o mesmo nome saiu de três jeitos na mesma escritura. Confira na imagem. Dica de [rafael1717y](https://github.com/rafael1717y), no [PR 255](https://github.com/jotage0410/genealogia-brasil/pull/255).
 
 ## Carta de liberdade
 É papel de família dos dois lados. Quem assina costuma dizer que é irmã, filho ou viúva do dono e cita o testamento. Guarde com respeito o nome de quem foi libertado: alguém pode estar procurando por essa pessoa.

@@ -12,7 +12,7 @@ Livros, almanaques, jornais e índices, um por um: [lista.md](lista.md).
 | [Hemeroteca Digital](https://memoria.bn.gov.br/hdb/uf.aspx) | Jornais de todo o país | Grátis, com código de verificação | usado |
 | [Registro Civil](https://www.registrocivil.org.br) | Pedir certidão | Pago | usado só para pedido |
 | [Cartórios do Brasil](https://transparencia.registrocivil.org.br/cartorios) | Achar o cartório da cidade | Grátis | conferido |
-| [CNF Brasil](https://www.falecidosnobrasil.org.br/) | Achar o óbito de quem morreu nos últimos anos, quando o FamilySearch ainda não indexou. Devolve cidade e UF do óbito, a data e o **primeiro nome da mãe**: uma geração acima, de graça | Grátis. Pede verificação humana, que é a pessoa quem faz. "Ver Cartório" vem desabilitado. **Só cobre óbito do ano 2000 para cá**, e a cobertura **muda muito de município para município**: antes de concluir algo de uma busca vazia, procure um sobrenome muito comum na mesma cidade e veja quantos voltam. [Cuidado: são dois formulários](#cnf-brasil-cuidado-ele-tem-dois-formulários) | usado |
+| [CNF Brasil](https://www.falecidosnobrasil.org.br/) | Achar o óbito de quem morreu nos últimos anos, quando o FamilySearch ainda não indexou. Devolve cidade e UF do óbito, a data e o **primeiro nome da mãe**: uma geração acima, de graça | Grátis. Pede verificação humana, que é a pessoa quem faz. "Ver Cartório" vem desabilitado. **Só cobre óbito do ano 2000 para cá**, e a cobertura **muda muito de município para município**: antes de concluir algo de uma busca vazia, procure um primeiro nome muito comum na mesma cidade e veja quantos voltam. [Cuidado: são dois formulários](#cnf-brasil-cuidado-ele-tem-dois-formulários) | usado |
 
 ### CNF Brasil: cuidado, ele tem dois formulários
 O Cadastro Nacional de Falecidos cobre óbitos **de 2000 em diante**, e a cobertura muda de município para município. Quando acha, devolve a cidade, a data do falecimento e **o primeiro nome da mãe**, que costuma ser um nome novo na árvore. O botão "Ver Cartório" é pago e fica desabilitado, mas com a cidade e a data o cartório já localiza a certidão pelo índice.
@@ -28,7 +28,23 @@ O site tem dois campos de busca, e eles não se comportam igual:
 
 **O que voltou no teste, em 28/12/2026:** três nomes, dois existindo na base e um não. O zero falso antes da verificação apareceu em todos os três; a ficha grudada da busca anterior, em um.
 
-**Quando engana:** a contagem no alto pode estar certa enquanto a ficha mostrada está errada, então não confie na contagem sozinha. E, como o site começa em 2000, zero não quer dizer que a pessoa esteja viva: pode ter morrido antes. Antes de concluir, teste o zero com um sobrenome comum na mesma cidade. Dica de [araujogbs](https://github.com/araujogbs), no [PR 97](https://github.com/jotage0410/genealogia-brasil/pull/97).
+**Quando engana:** a contagem no alto pode estar certa enquanto a ficha mostrada está errada, então não confie na contagem sozinha. E, como o site começa em 2000, zero não quer dizer que a pessoa esteja viva: pode ter morrido antes. Antes de concluir, teste o zero com um primeiro nome comum na mesma cidade. Dica de [araujogbs](https://github.com/araujogbs), no [PR 97](https://github.com/jotage0410/genealogia-brasil/pull/97).
+
+### CNF Brasil: ele procura pelo começo do nome
+Esta armadilha faz perder gente na base, e nada na tela avisa.
+
+A busca olha o **começo do nome**. Digitar `SILVA` traz SILVANETE, SILVANA e SILVANO, e **não traz** quem tem "da Silva" no fim. Escreva o nome **desde a primeira palavra**. O mínimo é de três letras: com menos, abre um aviso.
+
+Mais três coisas vistas no mesmo teste:
+- Na página de resultado, **o filtro de estado e cidade funciona**, mas só se o nome for escrito de novo ali. Continue conferindo se a ficha é de quem você pediu.
+- O endereço de uma página de resultado **não abre de novo por link**: volta para a página inicial. Para passar de página, clique.
+- A verificação do Cloudflare na maioria das vezes passa sozinha. Quando aparece a caixinha "Verify you are human", quem marca é a pessoa.
+
+**Exemplo inventado:** você procura **Bento Jatobá**, falecido numa cidade pequena. Nome exato: zero. Então filtra a cidade e busca "MAR", que pega Maria, Mário e Marcos: voltam só 3 registros, todos depois de 2015. Isso não diz que Bento está vivo. Diz que a base tem muito pouco daquela cidade.
+
+**Testei** em 29/12/2026: busquei pela página inicial e pela de resultado, com nome exato e solto, com e sem filtro de cidade. O teste de cobertura com um começo de nome comum devolveu milhares no país e **três** na cidade pequena.
+
+**Quando engana:** a pessoa parece não existir quando só faltou escrever o nome desde o início. E o zero de uma cidade pequena parece prova de que não houve óbito, e não é. Dica de [araujogbs](https://github.com/araujogbs), no [PR 245](https://github.com/jotage0410/genealogia-brasil/pull/245).
 
 ## Arquivos e bibliotecas
 
@@ -37,6 +53,7 @@ O site tem dois campos de busca, e eles não se comportam igual:
 | [SIAN, Arquivo Nacional](https://sian.an.gov.br) | Estrangeiros, naturalização, terras, governo | conferido |
 | [Outras bases do Arquivo Nacional](https://www.gov.br/arquivonacional/pt-br/servicos/bases-de-dados/bases) | Acervo judiciário do Rio (casamentos, inventários, "Escravos"), ofícios de notas do Rio, portugueses de 1808 a 1842 | página conferida; algumas bases fora do ar no dia |
 | [Projeto Resgate](https://resgate.bn.gov.br) | Papéis do Brasil colônia guardados em Lisboa, por capitania | conferido |
+| [DIBRARQ, Arquivo Nacional](https://dibrarq.arquivonacional.gov.br/) | Achar qual arquivo guarda um acervo, por município, instituição ou assunto. É diretório de arquivos, não índice de pessoas | o endereço abriu em 29/12/2026 e pediu código de verificação, que é a pessoa quem digita. Falta testar a busca. Dica de [lulibrbs-lgtm](https://github.com/lulibrbs-lgtm), no [PR 239](https://github.com/jotage0410/genealogia-brasil/pull/239) |
 | [Biblioteca Digital do Senado](https://www2.senado.leg.br/bdsf) | Livros raros em PDF | usado. Pode pedir verificação: a pessoa baixa |
 | [Biblioteca Digital da Câmara](https://bd.camara.leg.br) | Annaes dos deputados, com eleição contestada e nomes do interior | usado |
 | [Brasiliana, USP](https://digital.bbm.usp.br) | Livros raros, dicionário de Sacramento Blake | usado |

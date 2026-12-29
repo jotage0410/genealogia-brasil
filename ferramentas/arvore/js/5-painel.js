@@ -31,6 +31,7 @@ function htmlFamilia(pos) {
   }
   const op = paresDe(pos); if (op.length) lin.push(['Também teve filhos com', op.map(x => botaoIrm(x, NIVEIS[x.nivel].rot)).join('')]);
   const fv = filhosVivos(pos); if (fv.length) lin.push([fv.length > 1 ? 'Outros filhos' : fv[0].sexo === 'F' ? 'Outra filha' : 'Outro filho', fv.map(x => botaoIrm(x)).join('')]);
+  if (pos === 1) for (const x of descendentes()) lin.push([relDesc(x), botaoIrm(x, esc(anosIrm(x)))]);
   const li = irmaosDe(pos); if (li.length) lin.push([li.length > 1 ? 'Irmãos' : li[0].sexo === 'F' ? 'Irmã' : 'Irmão', listaIrm(pos)]);
   const g = new Map();
   for (const x of p.irmaos_e_filhos || []) { const k = maiuscula(x.relacao || 'parente'); if (!g.has(k)) g.set(k, []); g.get(k).push(x); }

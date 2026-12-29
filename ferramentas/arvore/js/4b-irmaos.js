@@ -10,7 +10,29 @@ const irmaosDe = pos => (PES.get(pos)?.irmaos || []).map((x, i) => ({ ...x, i, p
 const irmAberto = pos => estado.irmaos !== estado.irmX.has(pos) && !estado.fechados.has(pos);
 /* Pares: outras pessoas com quem o antepassado teve filhos. A chave é "12:p0". O irmão com `par` igual ao nome desce dessa pessoa. */
 const paresDe = pos => VIVOS.has(pos) ? [] : (PES.get(pos)?.pares || []).map((x, i) => ({ ...x, i: 'p' + i, pos, epar: true })).filter(x => x.nivel !== 'pista' || estado.pistas);
-const doIrm = k => { const [p, i = ''] = String(k).split(':'); return (i[0] === 'p' ? paresDe(+p) : irmaosDe(+p)).find(x => String(x.i) === i); };
+/* Cônjuge e filhos da pessoa 1: ela à direita dos cônjuges, os filhos na linha de baixo */
+const descendentes = () => [['conjuge', 'c'], ['filhos', 'f']].flatMap(([campo, letra]) => (PES.get(1)?.[campo] || []).map((x, n) => ({ ...x, i: letra + n, pos: 1, desc: campo })));
+const relDesc = x => x.desc === 'filhos' ? (x.sexo === 'F' ? 'Filha' : 'Filho') : x.sexo === 'F' ? 'Esposa' : 'Marido';
+function lugaresDesc(w) {
+  const l = descendentes(), c = l.filter(x => x.desc === 'conjuge'), f = l.filter(x => x.desc === 'filhos'), meio = c.length ? -(w / 2 + VAO / 2) : 0;
+  return [...c.map((x, n) => ({ x, cx: -(w / 2 + (n + 1) * VAO + n * CX + CX / 2), y: -CY, h: CY, w: CX })),
+    ...f.map((x, i) => ({ x, cx: meio + (i - (f.length - 1) / 2) * (IL + IC), y: SOBE, h: CY, w: IL }))];
+}
+/* Quanto os cônjuges e os filhos passam do cartão da pessoa 1, para cada lado */
+function sobraDesc(w) {
+  const r = lugaresDesc(w);
+  return { e: Math.max(0, ...r.map(q => -(q.cx - q.w / 2) - w / 2)), d: Math.max(0, ...r.map(q => q.cx + q.w / 2 - w / 2)) };
+}
+function desenhaDesc(g, z) {
+  const r = lugaresDesc(z.w), c = r.filter(q => q.x.desc === 'conjuge'), f = r.filter(q => q.x.desc === 'filhos'), y = -CY / 2;
+  if (c.length) g.append(S('path', { class: 'trave', d: `M${n2(c[c.length - 1].cx + CX / 2)} ${y}H${n2(-z.w / 2)}` }));
+  if (f.length) {
+    const meio = c.length ? -(z.w / 2 + VAO / 2) : 0, ym = SOBE - BARRA, xs = f.map(q => q.cx);
+    g.append(S('path', { class: 'trave', d: `M${n2(meio)} ${c.length ? y : 0}V${ym}M${n2(Math.min(meio, ...xs))} ${ym}H${n2(Math.max(meio, ...xs))}` + xs.map(x => `M${n2(x)} ${ym}V${SOBE}`).join('') }));
+  }
+  for (const q of r) g.append(caixaIrm(q.x, q.cx, q.y, q.h, `1:${q.x.i}`, q.x.desc === 'filhos' ? 'filho' : 'par', q.w));
+}
+const doIrm = k => { const [p, i = ''] = String(k).split(':'); if (i[0] === 'c' || i[0] === 'f') return descendentes().find(x => x.i === i); return (i[0] === 'p' ? paresDe(+p) : irmaosDe(+p)).find(x => String(x.i) === i); };
 const filhosPar = x => irmaosDe(x.pos >> 1).filter(y => y.par === x.nome);
 function relIrm(x, plural) {
   let s = x.rel || (x.sexo === 'F' ? 'irmã' : 'irmão');
@@ -50,9 +72,10 @@ function lugaresIrm(pos, w) {
   const d = ladoDe(pos), r = []; let c = w / 2 + (lugaresPar(pos, w)?.W || 0) + IVAO; const c0 = c;
   for (const g of gs) {
     const l = d < 0 ? [...g.filhos].reverse() : g.filhos; g.xs = [];
+    // L é o espaço reservado para o irmão e os filhos dele; o cartão em si não estica
     for (const x of l) {
-      const n = x.filhos?.length || 0, perto = n && arvore.aperto.has(`${pos}:${x.i}`), L = perto ? Math.max(IL + 30, n * (IL + 4) - 4) : IL;
-      g.xs.push(d * (c + L / 2)); r.push({ x, g, cx: d * (c + L / 2), y: -CY, h: perto ? IH + 4 : CY, w: L, perto }); c += L + IC;
+      const n = x.filhos?.length || 0, perto = n && arvore.aperto.has(`${pos}:${x.i}`), L = perto ? Math.max(IL + 30, n * (IL + 4) - 4) : Math.max(IL, n ? largFilhos(n) : 0);
+      g.xs.push(d * (c + L / 2)); r.push({ x, g, cx: d * (c + L / 2), y: -CY, h: perto ? IH + 4 : CY, w: perto ? L : IL, perto }); c += L + IC;
     }
     c += GVAO - IC;
   }
@@ -65,7 +88,7 @@ function lugaresPar(pos, w) {
   return { d, W: l.length * (CX + VAO), r: l.map((x, n) => { const cx = d * (w / 2 + (n + 1) * VAO + n * CX + CX / 2); return { x, cx, mx: cx - d * (CX + VAO) / 2, y: -CY, h: CY, w: CX }; }) };
 }
 const largLado = (pos, w) => (lugaresIrm(pos, w)?.W || 0) + (lugaresPar(pos, w)?.W || 0);
-const achaLugar = (k, w) => { const p = +String(k).split(':')[0]; return [...(lugaresIrm(p, w)?.r || []), ...(lugaresPar(p, w)?.r || [])].find(r => `${p}:${r.x.i}` === k); };
+const achaLugar = (k, w) => { const p = +String(k).split(':')[0]; return [...(lugaresIrm(p, w)?.r || []), ...(lugaresPar(p, w)?.r || []), ...(p === 1 ? lugaresDesc(w) : [])].find(r => `${p}:${r.x.i}` === k); };
 /* Meio da fila dos filhos do casal: é em cima dele que o casal quer ficar */
 const centroFilhos = (pos, w) => { const g = lugaresIrm(pos, w)?.gs[0]; return g?.tipo === 'casal' ? g.xs[g.xs.length - 1] / 2 : 0; };
 
@@ -88,14 +111,17 @@ const caixaIrm = (x, cx, y, h, chave, cls = '', L = IL) => {
 /* Sobrinhos: descem para a linha de baixo quando há lugar. Se não há, ou se são da pessoa 1, ficam logo embaixo do pai ou da mãe, dentro da mesma linha. */
 const largFilhos = n => n * (IL + IC) - IC;
 function sobrinhosApertados(geo) {
-  const novo = new Set(), postos = [];
+  const sobem = new Set(), grupos = [], postos = [];
   for (const [pos, z] of geo) for (const q of lugaresIrm(pos, z.w)?.r || []) {
-    const n = q.x.filhos?.length || 0; if (!n || q.perto) continue;
-    const m = largFilhos(n) / 2 + IC, a = z.x + q.cx - m, b = z.x + q.cx + m, g = ger(pos) - 1;
-    const bate = g < 1 || [...geo].some(([p, y]) => ger(p) === g && b > y.x - y.w / 2 - (y.ie || 0) && a < y.x + y.w / 2 + (y.id || 0)) || postos.some(o => o.g === g && b > o.a && a < o.b);
-    if (bate) novo.add(`${pos}:${q.x.i}`); else postos.push({ g, a, b });
+    const n = q.x.filhos?.length || 0; if (!n) continue;
+    const g = ger(pos) - 1, k = `${pos}:${q.x.i}`; grupos.push({ g, k }); if (q.perto) continue;
+    // contra cartões, folga de IC de cada lado; entre filhos de irmãos basta um IC, que é o que as caixas deixam
+    const m = largFilhos(n) / 2, a = z.x + q.cx - m, b = z.x + q.cx + m;
+    const bate = g < 1 || [...geo].some(([p, y]) => ger(p) === g && b + IC > y.x - y.w / 2 - (y.ie || 0) && a - IC < y.x + y.w / 2 + (y.id || 0)) || postos.some(o => o.g === g && b + IC > o.a && a < o.b + IC);
+    if (bate) sobem.add(g); else postos.push({ g, a, b });
   }
-  return novo;
+  // primos ficam sempre no mesmo andar: se um grupo não cabe embaixo, a geração inteira fica junto dos pais
+  return new Set(grupos.filter(x => sobem.has(x.g)).map(x => x.k));
 }
 
 /* A altura de cada linha de filhos. Quando duas linhas do mesmo andar passam uma pela outra, a que desce no meio do caminho
@@ -144,8 +170,9 @@ function linhasFamilia(pos, fam) {
 }
 /* Cartões que vão junto com a pessoa: os irmãos, os pares dela e o botão */
 function desenhaIrm(pos, z) {
-  const n = irmaosDe(pos).length, pr = lugaresPar(pos, z.w); if (!n && !pr) return null;
-  const g = S('g', { class: `irmaos t${ramo(pos)}`, 'data-irmaos': pos }), L = lugaresIrm(pos, z.w), d = ladoDe(pos);
+  const n = irmaosDe(pos).length, pr = lugaresPar(pos, z.w), desc = pos === 1 && descendentes().length; if (!n && !pr && !desc) return null;
+  const g = S('g', { class: `irmaos t${ramo(pos)}`, 'data-irmaos': pos }); if (desc) desenhaDesc(g, z);
+  const L = lugaresIrm(pos, z.w), d = ladoDe(pos);
   for (const q of pr?.r || []) g.append(caixaIrm(q.x, q.cx, q.y, q.h, `${pos}:${q.x.i}`, 'par', CX));
   if (!n) return g;
   for (const q of L?.r || []) {
@@ -178,7 +205,7 @@ function alternaIrm(pos) {
   if (!mostraIrm(pos) && !estado.irmX.delete(pos)) estado.irmX.add(pos);
   arvore.desenha('muda', pos); avisa(`Irmãos de ${nome(pos)} ${irmAberto(pos) ? 'abertos' : 'fechados'}`);
 }
-function htmlDicaIrm(x) { return x.epar ? `<b>${esc(nomeIrm(x))}</b><span>${T(`Teve filhos com ${nome(x.pos)}${x.nivel === 'provado' ? '' : ', ' + NIVEIS[x.nivel].rot.toLowerCase()}`)}</span>` : `<b>${esc(nomeIrm(x))}</b><span>${T(maiuscula(relIrm(x)))} de ${T(nome(x.pos))}${anosIrm(x) ? ', ' + esc(anosIrm(x)) : ''}</span>`; }
+function htmlDicaIrm(x) { if (x.desc) return `<b>${esc(nomeIrm(x))}</b><span>${T(relDesc(x))} de ${T(nome(1))}${anosIrm(x) ? ', ' + esc(anosIrm(x)) : ''}</span>`; return x.epar ? `<b>${esc(nomeIrm(x))}</b><span>${T(`Teve filhos com ${nome(x.pos)}${x.nivel === 'provado' ? '' : ', ' + NIVEIS[x.nivel].rot.toLowerCase()}`)}</span>` : `<b>${esc(nomeIrm(x))}</b><span>${T(maiuscula(relIrm(x)))} de ${T(nome(x.pos))}${anosIrm(x) ? ', ' + esc(anosIrm(x)) : ''}</span>`; }
 
 const botaoIrm = (x, sub = '') => `<p class="parente"><button type="button" class="lk" data-irm="${x.pos}:${x.i}">${esc(nomeIrm(x))}</button>${sub ? `<small>${sub}</small>` : ''}</p>`;
 const listaIrm = pos => irmaosDe(pos).map(x => botaoIrm(x, T([x.lado || x.nivel !== 'certo' || x.rel ? maiuscula(relIrm(x)) : '', anosIrm(x)].filter(Boolean).join('. ')))).join('');
@@ -202,6 +229,9 @@ function htmlPar(x) {
 }
 function htmlIrmao(x) {
   if (x.epar) return htmlPar(x);
+  if (x.desc) return `<header class="pcab t0"><h2 tabindex="-1">${esc(nomeIrm(x))}</h2>${anosIrm(x) ? `<p class="anosP">${esc(maiuscula(anosIrm(x)))}</p>` : ''}
+    <p class="par">${T(relDesc(x))} de ${T(nome(1))}.</p></header><div class="corpo">${x.vivo ? '<p class="nota">De quem está vivo a página só mostra o nome.</p>' : ''}
+    ${bloco('Família', `<dl class="fam"><div><dt>${relDesc(x)} de</dt><dd>${chipPessoa(1)}</dd></div></dl>`)}</div>`;
   const p = PES.get(x.pos), usa = q => PES.has(q) && !FORA.has(q) && (estado.pistas || !ePista(q)), lin = [];
   const par = x.par && [2 * x.pos, 2 * x.pos + 1].flatMap(paresDe).find(p => p.nome === x.par);
   if (par) lin.push([par.sexo === 'F' ? 'Mãe' : 'Pai', botaoIrm(par, par.nivel === 'provado' ? '' : NIVEIS[par.nivel].rot)]);
@@ -226,6 +256,6 @@ function abreIrmao(k) {
   if (estado.modo !== 'arvore') { acende(atual(), 0); traz(atual(), x.pos, false); return; }
   let muda = arvore.mostra(x.pos);
   const dono = x.epar ? x.pos >> 1 : x.pos;
-  if (mostraIrm(dono)) muda = true;
+  if (!x.desc && mostraIrm(dono)) muda = true;
   if (muda) { arvore.desenha('muda', x.pos); setTimeout(() => traz(arvore, k, true), 420); } else { acende(arvore, 0); traz(arvore, k, false); }
 }
