@@ -95,6 +95,10 @@ Passo a passo:
 
 *Engana* o site: a busca on-line do [RI Digital](https://ridigital.org.br/CE/DefaultCE.aspx) é só por CPF e só mostra registro de 1976 em diante. A própria página avisa que as transcrições "não serão objeto de busca". Zero ali não diz nada sobre os bisavós.
 
+Preço em São Paulo, em 2026: R$ 7,53 pela informação sem certidão e R$ 75,60 pela certidão, mais o imposto da cidade ([tabela por estado](https://ridigital.org.br/ConsultaTaxas/EmolumentosEstado.aspx), vista em 27/12/2026). Peça primeiro só a informação, com o número e a data. A certidão vem depois, se valer.
+
+Testado em parte: em dezembro de 2026 pedimos essa busca por e-mail a três cartórios paulistas. Até 29/12 um tinha respondido, e o pedido dele se faz pelo RI Digital ou no balcão. Ainda não há achado para contar.
+
 Exemplo inventado: a certidão da casa de Rita Curió aponta um registro anterior, de 1949, em nome de Bento Curió, e diz que ela o recebeu por herança. O próximo passo é o inventário de Bento.
 
 *Engana* porque terra sem papel, posse e venda "de boca" não aparecem. O dono de hoje pode estar vivo: esse dado não se guarda nem se pesquisa.
