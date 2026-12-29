@@ -4,6 +4,7 @@
   ver       antes de abrir um livro, diz se alguém já passou por ele
   anotar    depois de procurar, guarda uma linha
   faltando  lista o que ficou pela metade e os zeros sem teste
+  placar    conta o que rendeu, por jeito de procurar e por site
 
 Uso:
   python3 buscas.py ver "Vila do Ipê" --anos 1880-1885
@@ -12,6 +13,7 @@ Uso:
       --anos 1880-1885 --procurei "Bento Jatobá" --como imagem \\
       --li "imagens 1 a 30" --falta "31 a 50" --resultado "não achei"
   python3 buscas.py faltando
+  python3 buscas.py placar
 
 Leu o resto depois? Anote de novo com o mesmo livro, nome, anos e modo, sem
 --falta. A linha nova fecha a velha.
@@ -231,6 +233,33 @@ def cmd_faltando(args):
         print("Nada pela metade.")
 
 
+def rendeu(x):
+    return not falhou(x) and not ZERO.match(limpo(x["resultado"]))
+
+
+def cmd_placar(args):
+    buscas = ultimas(ler(args.diario))
+    if not buscas:
+        print("Nenhuma busca anotada ainda.")
+        return
+    print(f"O QUE RENDEU ATÉ AQUI: {len(buscas)} busca(s). Vale a última anotação de cada uma.")
+    for titulo, grupo in (("POR JEITO DE PROCURAR", lambda x: modo(x["como"])), ("POR SITE OU ARQUIVO", lambda x: " e ".join(site_de(x["onde"])))):
+        conta = {}
+        for x in buscas:
+            conta.setdefault(grupo(x) or "outros", []).append(x)
+        linhas = []
+        for nome, lista in conta.items():
+            valeram = [x for x in lista if not falhou(x)]  # site fora do ar não é tentativa
+            boas, secos, caiu = sum(map(rendeu, valeram)), sum(map(sem_teste, valeram)), len(lista) - len(valeram)
+            texto = f"achou em {boas} de {len(valeram)}" if valeram else "nenhuma terminou"
+            texto += (f"; zeros sem teste: {secos}" if secos else "") + (f"; o site falhou: {caiu}" if caiu else "")
+            linhas.append((-boas / max(len(valeram), 1), -len(valeram), nome, texto))
+        print(titulo)
+        for _, _, nome, texto in sorted(linhas):
+            print(f"    {nome}: {texto}")
+    print("Menos de dez buscas numa linha é pouco para concluir.")
+
+
 def modo(texto):
     return next((c for c in COMO if limpo(c) == limpo(texto)), texto)
 
@@ -253,6 +282,8 @@ def main():
     a.set_defaults(faz=cmd_anotar)
     f = s.add_parser("faltando", help="o que ficou pela metade")
     f.set_defaults(faz=cmd_faltando)
+    r = s.add_parser("placar", help="o que rendeu até aqui")
+    r.set_defaults(faz=cmd_placar)
     pedido = []
     for x in sys.argv[1:]:  # "-Bento" é nome a excluir da busca, não opção
         if pedido and re.fullmatch(r"--\w+", pedido[-1]) and re.match(r"-[^-]", x):

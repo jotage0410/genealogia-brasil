@@ -141,6 +141,26 @@ class Diario(unittest.TestCase):
         self.anotar(dia="27/11/2026", li="imagens 1 a 20", falta="21 a 50")
         self.assertIn("Nada pela metade", self.roda("faltando"))
 
+    def test_placar_conta_o_que_rendeu(self):
+        self.assertIn("Nenhuma busca anotada", self.roda("placar"))
+        self.anotar(onde="FamilySearch, filme 4700001", resultado="achei o casamento, com os pais")
+        self.anotar(onde="FamilySearch, filme 4700002")
+        self.anotar(onde="FamilySearch, filme 4700003", como="busca", li="", resultado="zero")
+        self.anotar(onde="Hemeroteca", como="busca", li="", resultado="o site deu erro")
+        saida = self.roda("placar")
+        self.assertIn("4 busca(s)", saida)
+        self.assertIn("imagem: achou em 1 de 2\n", saida)
+        self.assertIn("busca: achou em 0 de 1; zeros sem teste: 1; o site falhou: 1", saida)
+        self.assertIn("familysearch: achou em 1 de 3; zeros sem teste: 1", saida)
+        self.assertIn("hemeroteca: nenhuma terminou; o site falhou: 1", saida)
+        self.assertLess(saida.index("imagem:"), saida.index("busca:"), "o que mais rende vem primeiro")
+
+    def test_placar_vale_a_ultima_anotacao(self):
+        self.anotar(li="imagens 1 a 30", falta="31 a 50")
+        self.assertIn("imagem: achou em 0 de 1", self.roda("placar"))
+        self.anotar(li="imagens 31 a 50", resultado="achei na imagem 44")
+        self.assertIn("imagem: achou em 1 de 1", self.roda("placar"), "a mesma busca não conta duas vezes")
+
 
 if __name__ == "__main__":
     unittest.main()
