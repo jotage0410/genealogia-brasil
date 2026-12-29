@@ -54,6 +54,16 @@ Exemplo inventado: o índice põe Bento Jatobá na folha 20. A imagem 40 mostra 
 
 *Engana* porque o índice erra data e folha: vale a imagem. Quem não declarou terra pode aparecer só como vizinho. Testado em 28/12/2026, em dois livros: no TP-1-162, de Pitangui, a folha 14 era a imagem 28; num livro do sul de Minas, a diferença foi de 2 ou 3 imagens. Dica de [felipewilliam2](https://github.com/felipewilliam2), na issue [168](https://github.com/jotage0410/genealogia-brasil/issues/168).
 
+**Três tropeços do índice geral**
+
+- **Tirou o texto do PDF e `TP-1-` não aparece?** O traço do PDF é outro caractere (U+2010). Troque por hífen comum antes de buscar.
+- **O código do livro não bate com o do site?** Não ache o livro só pelo número: busque em Terras Públicas pelo nome da paróquia e confira o título do livro.
+- **O nome não está no índice geral?** Abra o índice que fica nas últimas imagens do próprio livro: há nomes ali que o PDF não traz.
+
+Exemplo inventado: o PDF põe Bento Jatobá no livro TP-1-900, folha 20, e no site a paróquia dele é o TP-1-050.
+
+*Engana* porque só vi um caso de código diferente. Testado em 28/12/2026: num livro o PDF dizia um código e o site outro, e a folha e o nome bateram no livro do site; noutra paróquia, dois declarantes lidos na imagem não aparecem no PDF. Dica de [uaijoaopaulo](https://github.com/uaijoaopaulo), no [PR 241](https://github.com/jotage0410/genealogia-brasil/pull/241).
+
 ## Presencial
 
 **Arquivo Público Mineiro (APM)**, em Belo Horizonte ([arquivopublico.mg.gov.br](https://www.arquivopublico.mg.gov.br), página abriu em 27/12/2026). Guarda os fundos da Secretaria de Governo da Capitania e da Província, listas nominativas, registros de terras e processos criminais. Confira agendamento e regras de consulta na página oficial antes de viajar.
