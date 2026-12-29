@@ -1,12 +1,13 @@
 # Alagoas
 
-Quem testou e quando: [Slayther13](https://github.com/Slayther13), dezembro de 2026. Guia curto: cobre os livros de igreja de Viçosa e de Capela. As partes de Quebrangulo, de Limoeiro de Anadia e do Arquivo Público são de [Lucasilva999](https://github.com/Lucasilva999), dezembro de 2026. Outras fontes do estado, mandadas por outras pessoas, estão na [lista](lista.md#acrescentadas-por-quem-usa): cartórios de Água Branca e de Pão de Açúcar e o catálogo do Arquivo Público.
+Quem testou e quando: [Slayther13](https://github.com/Slayther13), dezembro de 2026. Guia curto: cobre os livros de igreja de Viçosa e de Capela e o cartório de Viçosa. As partes de Quebrangulo, de Limoeiro de Anadia e do Arquivo Público são de [Lucasilva999](https://github.com/Lucasilva999), dezembro de 2026. Outras fontes do estado, mandadas por outras pessoas, estão na [lista](lista.md#acrescentadas-por-quem-usa): cartórios de Água Branca e de Pão de Açúcar e o catálogo do Arquivo Público.
 
 ## Pela internet
 
 | Fonte | O que tem e que anos cobre | Como usar | Controle |
 |---|---|---|---|
-| FamilySearch, [livros de Viçosa](https://www.familysearch.org/pt/records/images/search-results?place=3055320) | Igreja, livros do Arquivo Arquidiocesano de Maceió: casamentos de 1911 a 1927 (livros 9 a 14) e batismos de 1913 a 1926 (livros 30 a 37). Cartório, de 1892 a 1923 | Conta grátis. Folhear a imagem: o índice é incompleto (veja "Cuidados daqui") | li na imagem os livros de casamento 12, 13 e 14, em 27/12/2026. Os de batismo, só vi na lista |
+| FamilySearch, [livros de Viçosa](https://www.familysearch.org/pt/records/images/search-results?place=3055320) | Igreja, 27 livros do Arquivo Arquidiocesano de Maceió. Casamentos de 1911 a 1951, com falhas (livros 9 a 15, 17, 18 e 20 a 27). Batismos de 1913 a 1926 (30 a 37), de 1931 e 1932 (44A) e de 1936 a 1938 (52, com aviso de restrição). Nenhum batismo de 1927 a 1930 | Conta grátis. Folhear a imagem: o índice é incompleto (veja "Cuidados daqui") | li na imagem os livros de casamento 12, 13 e 14, em 27/12/2026. Os outros, só vi na lista |
+| FamilySearch, [cartório de Viçosa](https://www.familysearch.org/pt/search/catalog/koha:639546) | Nascimentos de 1889 a 1921 e de 1924, casamentos de 1889 a 1923, óbitos de 1892 a 1898 | Conta grátis. Clicar em "Ir para a imagem". A primeira tem cadeado? Digite um número mais adiante: o miolo pode abrir | li a lista em 27/12/2026. No filme 004090023, as cinco primeiras imagens têm cadeado e as seguintes abrem. Em 28/12/2026 li inteiro o filme 004090338 (veja abaixo) |
 | FamilySearch, [livros da igreja de Capela](https://www.familysearch.org/pt/search/catalog/olib:2813898), paróquia Nossa Senhora da Conceição | Casamentos de 1912 a 1952 (filmes 5536793 a 5536798) e batismos de 1912 a 1926 (filmes 5536739 a 5536744), sem aviso de restrição. Batismos de 1926 a 1959, com aviso de restrição | Conta grátis. Mudar a lista para 50 por página e clicar no ícone ao lado do livro. O texto completo só aparece ligado aos batismos 1, 3 e 6; nos casamentos é preciso folhear | li a lista de livros e os avisos em 27/12/2026. No livro 3 de casamentos, as imagens 1 e 2 têm cadeado e a 7 abriu. Não folheei os livros |
 | FamilySearch, [registros paroquiais de 1857 a 1898](https://www.familysearch.org/pt/search/catalog/koha:163817), igreja de Atalaia, e [cartório de Capela, de 1893 a 1923](https://www.familysearch.org/pt/search/catalog/koha:448461) | Os anos antes dos livros da paróquia de Capela | Conta grátis | só vi no catálogo |
 
@@ -19,6 +20,10 @@ Quem testou e quando: [Slayther13](https://github.com/Slayther13), dezembro de 2
 | 14 | 005536561 | junho de 1924 a 29/01/1927 | Imagens 1 a 3 com cadeado |
 
 No livro 14, o número do casamento pula de 116 para 197 em 1926. Não falta folha: é erro de quem numerou.
+
+**Cartório, filme 004090338:** casamentos de 28/02/1908 a 27/07/1918, em quatro livros e 639 imagens. Só 23 têm cadeado, todas no começo ou no fim de cada livro. O quarto livro traz também nascimentos registrados com atraso, de gente já adulta.
+
+**Exemplo inventado:** Bento Jatobá e Rita Curió casaram na igreja de Viçosa em 1938. O livro é o 20, de 1937 a 1939.
 
 ### Quebrangulo, que já se chamou Vitória
 
@@ -94,13 +99,10 @@ O batismo está nos livros com aviso de restrição, mas o casamento dos pais po
 - **O índice de Viçosa é incompleto.** De 10 casais lidos no papel do livro 12, só 4 vieram na busca de registros. O texto completo não trouxe nenhum dos 2 que testei. A grafia pode ser outra no índice, então a conta pode ser um pouco melhor.
 - **Viçosa pode aparecer como Assembléia**, nome antigo da cidade, e **Quebrangulo como Vitória ou Victoria**.
 - **Há outra Capela, em Sergipe**, e a busca mistura as duas. Também há Viçosa em Minas Gerais e no Ceará. Escolha o lugar na lista que o site abre.
-- **"Sem aviso" no catálogo não garante tudo.** O livro pode ter imagens com cadeado dentro.
-
-## Não serviu
-- Cartório de Viçosa: abri só a primeira imagem de quatro livros, todas com restrição. Não testei o miolo.
+- **"Sem aviso" no catálogo não garante tudo.** O livro pode ter imagens com cadeado dentro. E cadeado na primeira imagem não quer dizer que o livro todo está fechado.
 
 ## Falta escrever
-- Batismos de Viçosa e casamentos de Capela, na imagem.
+- Batismos de Viçosa, casamentos da igreja de Viçosa fora dos livros 12 a 14 e casamentos de Capela, na imagem.
 - Como pedir busca no Arquivo Arquidiocesano de Maceió.
 - Quanto demora e o que responde o Arquivo Público de Alagoas a um pedido de longe.
 - Limoeiro de Anadia: ler os casamentos na imagem.

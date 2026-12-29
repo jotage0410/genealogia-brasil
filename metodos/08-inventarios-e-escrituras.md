@@ -58,7 +58,7 @@ O índice costuma dar livro e folha. A data final é, muitas vezes, a da morte: 
 É papel de família dos dois lados. Quem assina costuma dizer que é irmã, filho ou viúva do dono e cita o testamento. Guarde com respeito o nome de quem foi libertado: alguém pode estar procurando por essa pessoa.
 
 ## Registro de imóveis
-Serve quando a família teve casa, sítio ou terreno e o inventário não aparece. A história de quem foi dono pode levar ao herdeiro, ao pai que deixou o bem e ao número do registro anterior.
+Serve quando a família teve casa, sítio ou terreno e o inventário não aparece. A história de quem foi dono pode levar ao herdeiro, ao pai que deixou o bem e ao número do registro anterior. **É opcional:** a certidão é paga. Pergunte o preço antes.
 
 A [Lei 6.015, de 1973](https://www.planalto.gov.br/ccivil_03/leis/l6015compilada.htm), lida em 28/12/2026, diz que:
 - ela vale desde 1º de janeiro de 1976 (art. 298). Daí em diante cada imóvel passa a ter uma ficha própria, a **matrícula**, aberta no primeiro registro (arts. 176 e 228);
@@ -76,7 +76,7 @@ Exemplo inventado: a certidão da casa de Rita Curió aponta um registro anterio
 
 *Engana* porque terra sem papel, posse e venda "de boca" não aparecem. O dono de hoje pode estar vivo: esse dado não se guarda nem se pesquisa.
 
-**Não testei** um pedido em cartório. Só li a lei. Quem pedir, conte quanto custou, quanto demorou e o que veio.
+**Não testei** um pedido em cartório. Só li a lei. Quem pedir, conte quanto custou, quanto demorou e o que veio. Dica de [virgiliojr94](https://github.com/virgiliojr94), no [PR 111](https://github.com/jotage0410/genealogia-brasil/pull/111).
 
 ## Terras
 - **Registro paroquial de terras** (a partir de 1854, [Decreto 1.318](https://www.planalto.gov.br/ccivil_03/decreto/historicos/dim/dim1318.htm)): o dono declarava ao vigário o nome da terra e os vizinhos. Costuma estar no arquivo público ou no instituto de terras do estado.
