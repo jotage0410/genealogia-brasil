@@ -37,6 +37,8 @@ COLUNAS = ["dia", "onde", "lugar", "anos", "procurei", "como", "li", "falta", "t
 COMO = ("imagem", "transcrição", "busca", "índice", "livro")
 ZERO = re.compile(r"(nada|zero|0+(?!\d)|nao (ha|achei|achou|achado|encontr|aparece|consta|tem)|nenhum|ninguem|sem resultado)")
 FALHA = re.compile(r"\b(erro|falh|nao abri|nao carreg|fora do ar|nao pesquisad)")
+# "429", "deu 503" e "403, acesso negado" são o site recusando. "403 fichas" é resultado de busca.
+CODIGO_DO_SITE = re.compile(r"(^|\b(http|deu|veio|codigo|resposta) )(401|403|429|50[234])(?=$|[,.;:)]| (do|da|no|na|e|por)\b)")
 SOLTAS = PARTICULAS | {"n", "s", "nossa", "senhora"}  # "N. S. do Monte" e "Nossa Senhora do Monte"
 SITES_CONHECIDOS = {
     "familysearch": "familysearch", "fs": "familysearch",
@@ -120,7 +122,7 @@ def sem_teste(x):
 
 
 def falhou(x):
-    return bool(FALHA.search(limpo(x["resultado"] + " " + x["falta"])))
+    return bool(FALHA.search(limpo(x["resultado"] + " " + x["falta"])) or CODIGO_DO_SITE.search(limpo(x["resultado"])))
 
 
 def site_de(onde):

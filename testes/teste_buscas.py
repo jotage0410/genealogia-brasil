@@ -76,6 +76,14 @@ class Diario(unittest.TestCase):
         self.anotar()
         self.assertIn("Nada pela metade", self.roda("faltando"))
 
+    def test_codigo_de_erro_do_site_nao_e_busca_feita(self):
+        for i, recusa in enumerate(("429", "429, uso passou da licença do site", "deu 503", "HTTP 403")):
+            self.anotar(onde=f"filme 481000{i}", como="busca", li="", resultado=recusa)
+        self.assertIn("O SITE FALHOU: REFAZER: 4", self.roda("faltando"))
+        for i, achou in enumerate(("429 resultados, nenhum é ele", "403 fichas", "achei na página 429")):
+            self.anotar(onde=f"filme 482000{i}", como="busca", li="", resultado=achou)
+        self.assertIn("O SITE FALHOU: REFAZER: 4", self.roda("faltando"), "número de fichas ou de página não é erro")
+
     def test_planilha_que_trocou_o_separador_ou_as_letras(self):
         self.anotar()
         original = self.diario.read_text("utf-8-sig")
