@@ -61,6 +61,20 @@ Cuidado: matrícula de pessoa viva é dado pessoal. Não ponha em lugar público
 | 1917 a 1990 | Por **escritura pública** ([Código Civil de 1916](https://www.planalto.gov.br/ccivil_03/leis/l3071.htm), art. 375) | Livros de notas do tabelião. E na margem do nascimento, desde o [regulamento de 1928](https://www.planalto.gov.br/ccivil_03/decreto/1910-1929/d18542.htm), art. 110 |
 | 1965 em diante, para criança | Também por sentença, em segredo ([Lei 4.655](https://www.planalto.gov.br/ccivil_03/leis/1950-1969/l4655.htm)). Desde o [ECA](https://www.planalto.gov.br/ccivil_03/leis/l8069.htm), de 1990, só assim | Não há o que procurar: o registro antigo é cancelado, e a certidão não conta |
 
+**Adotado que já morreu, de 1917 a 1990:**
+1. Peça o nascimento em breve relato, que qualquer pessoa pode pedir. A adoção por escritura tem de aparecer nas observações ([Provimento 149 do CNJ](https://atos.cnj.jus.br/atos/detalhar/5243), art. 115).
+2. Apareceu? Peça o inteiro teor. A anotação da margem tem de descrever a escritura ([Lei 6.015](https://www.planalto.gov.br/ccivil_03/leis/l6015compilada.htm), art. 99): anote o cartório, o livro, a folha e a data.
+3. Peça a escritura ao cartório de notas. Quem tinha a guarda da criança precisava concordar (art. 372 do Código Civil). Pode ser a mãe, o pai ou o tutor.
+4. Não há anotação, mas a família conta? Procure a escritura pelo nome de quem adotou. Até 1957 só podia adotar quem tinha mais de 50 anos e nenhum filho legítimo (art. 368): isso corta muitos casais e muitos anos.
+
+Exemplo inventado: Rita Curió, nascida em 1921 na Vila do Ipê, foi criada pelos Jatobá. No nascimento há uma anotação de 1940: escritura de adoção no cartório de notas de Cedro. A escritura dá o nome da mãe, que concordou.
+
+*Engana:* o sobrenome. Desde 1957 o adotado podia ficar com o dos pais de sangue, somar o novo ou usar só o novo ([Lei 3.133](https://www.planalto.gov.br/ccivil_03/leis/1950-1969/L3133.htm), art. 2º). Na árvore, guarde os dois casais e diga qual é qual: a adoção por escritura não apagava o parentesco de sangue (art. 378).
+
+**A pessoa adotada ainda vive?** Só ela pede. Depois dos 18 anos tem direito de ver o processo (ECA, art. 48). Na adoção por sentença, o cartório só mostra a origem com ordem do juiz. Não procure por fora, e não conte a quem pode não saber.
+
+Testado em 29/12/2026: li cada lei no site oficial. Ainda não pedi uma escritura dessas.
+
 ## Certidão que dá outro avô
 Quando a certidão de um irmão traz um avô diferente, não troque a árvore na hora. Compare os sobrenomes: se o "avô" tem o sobrenome de solteira da avó, pode ser o pai dela. Aí o papel trocou o avô pelo bisavô.
 
