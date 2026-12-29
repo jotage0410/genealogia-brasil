@@ -63,7 +63,7 @@ Procura um sobrenome no filme 008162683, inclusive no índice datilografado, sem
 
 Exemplo inventado: `%2BJatobá` traz a folha do índice e a folha onde está Bento Jatobá. O vapor aparece algumas folhas antes.
 
-*Engana* porque a leitura automática erra muito em letra de mão: zero não prova ausência. Olhe também o índice datilografado. O vapor anotado é o de Rio Grande a Porto Alegre, não o navio da Europa. Testado em 29/12/2026 com um sobrenome: vieram a folha do índice e a da passageira, conferidas na imagem.
+*Engana* porque a leitura automática erra muito em letra de mão: zero não prova ausência. Olhe também o índice datilografado. O vapor anotado é o de Rio Grande a Porto Alegre, não o navio da Europa. Testado em 29/12/2026 com um sobrenome: vieram a folha do índice e a da passageira, conferidas na imagem. Dica de [mauricioblum](https://github.com/mauricioblum), no [PR 262](https://github.com/jotage0410/genealogia-brasil/pull/262).
 
 **Chegou entre 1854 e 1857?** Pelas datas da [relação de códices do AHRS](https://acervos.cultura.rs.gov.br/downloads/br-rs-ahrs-img.pdf), o registro de São Leopoldo (C-333) vai até 1853, e o de Porto Alegre (C-234) começa em 19/06/1857. Para o meio, peça ao arquivo a busca do sobrenome nestes:
 
