@@ -33,6 +33,12 @@ class Grafias(unittest.TestCase):
             self.assertIn(espera, grafias.variantes(nome)[:8], nome)
             self.assertTrue(re.fullmatch(grafias.expressao(nome), espera), nome)
 
+    def test_ou_vira_o_e_oi(self):
+        for nome, espera in (("Lourenço", "lorenco"), ("Couto", "coito"), ("Sousa", "sosa"), ("Goulart", "gulart")):
+            self.assertIn(espera, grafias.variantes(nome), nome)
+            self.assertTrue(re.fullmatch(grafias.expressao(nome), espera), nome)
+        self.assertTrue(re.fullmatch(grafias.expressao("Sousa"), "soza"))
+
     def test_nao_dobra_a_primeira_letra(self):
         self.assertFalse([v for v in grafias.variantes("Menezes") if v.startswith("mm")])
 
