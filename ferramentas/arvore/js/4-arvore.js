@@ -42,7 +42,8 @@ const arvore = {
   /* A pessoa da posição 1, os pais e os quatro avós ficam juntos no meio. Os quatro ramos dos avós abrem daí para cima, cada um no seu lugar. */
   arruma() {
     const out = new Map(), y = g => -(g - 1) * (CY + SOBE), fam = this.fam = new Map(), pessoa = q => this.C.get(q)?.tipo === 'pessoa';
-    out.set(1, { x: 0, y: 0, w: CX + 24, id: largLado(1, CX + 24) }); // os irmãos da pessoa 1 ficam à direita dela
+    const sobra = sobraDesc(CX + 24); // os irmãos da pessoa 1 ficam à direita dela; o cônjuge, à esquerda
+    out.set(1, { x: 0, y: 0, w: CX + 24, ie: sobra.e, id: Math.max(largLado(1, CX + 24), sobra.d) });
     const casal = (r, cx, g) => { out.set(r.e, { x: cx + r.xe, y: y(g), w: r.we, ie: r.ie, id: 0 }); out.set(r.d, { x: cx + r.xd, y: y(g), w: r.wd, ie: 0, id: r.id }); fam.set(r.n, r); };
     const poe = (r, cx, g) => { if (!r) return; casal(r, cx, g); poe(r.re, cx + r.Xe, g + 1); poe(r.rd, cx + r.Xd, g + 1); };
     const junta = (l, sep) => { // posições mais perto do ideal que respeitam as distâncias, da esquerda para a direita
@@ -172,14 +173,15 @@ const arvore = {
   pautaDesenha() {
     const e = this.pauta; e.replaceChildren();
     const xs = [...this.geo.values()], x0 = Math.min(...xs.map(z => z.x - z.w / 2 - (z.ie || 0))), x1 = Math.max(...xs.map(z => z.x + z.w / 2 + (z.id || 0))), G = Math.max(...[...this.geo.keys()].map(ger));
-    const m = Math.min(x0 - 30, -150);
+    const m = Math.min(x0 - 30, -150), b = PES.get(1)?.filhos?.length ? CY + SOBE : 0; // b: linha dos filhos, abaixo da pessoa 1
+    if (b) e.append(S('path', { class: 'linha', d: `M${m - 104} ${b + 1}H${Math.max(x1 + 30, 150)}` }), S('text', { class: 'geraA', x: m - 12, y: b - 7, 'text-anchor': 'end' }, 'filhos'));
     for (let g = 1; g <= G; g++) {
       const y = -(g - 1) * (CY + SOBE);
       e.append(S('path', { class: 'linha', d: `M${m - 104} ${y + 1}H${Math.max(x1 + 30, 150)}` }));
       if (g > 1) e.append(S('text', { class: 'geraA', x: m - 12, y: y - 7, 'text-anchor': 'end' }, GRUPO[g - 1]));
     }
-    e.append(S('path', { class: 'eixo', d: `M${m} 14V${-(G - 1) * (CY + SOBE) - CY - 34}` }));
-    this.lim = { x0: m - 104, x1: Math.max(x1 + 30, 150), y0: -(G - 1) * (CY + SOBE) - CY - 34, y1: 14 };
+    e.append(S('path', { class: 'eixo', d: `M${m} ${b + 14}V${-(G - 1) * (CY + SOBE) - CY - 34}` }));
+    this.lim = { x0: m - 104, x1: Math.max(x1 + 30, 150), y0: -(G - 1) * (CY + SOBE) - CY - 34, y1: b + 14 };
   },
   caixaCalcula() { this.vista.caixa = { ...this.lim }; },
   margens() { // a legenda aberta fica no canto de baixo, à direita: a árvore cabe ao lado dela
@@ -190,7 +192,7 @@ const arvore = {
     this.margens(); const a = this.vista.alvo(this.vista.caixa, this.vista.margem, 1.5);
     if (a.k >= .4) { this.cabe(ms); return; }
     const { w, h } = this.vista.tamanho(), k = Math.max(.6, Math.min(.84, (w / 2 - 6) / 245)); // cabem os quatro avós
-    this.vista.tocado = true; this.vista.vai(w / 2, h - 92, k, ms);
+    this.vista.tocado = true; this.vista.vai(w / 2, h - 92 - (PES.get(1)?.filhos?.length ? (CY + SOBE) * k : 0), k, ms);
   },
 
   alterna(pos) {
@@ -225,7 +227,7 @@ const arvore = {
     s.setAttribute('width', m.w); s.setAttribute('height', m.h); s.replaceChildren();
     for (const [pos, z] of this.geo) {
       const c = this.C.get(pos); if (c.tipo !== 'pessoa') continue;
-      if (z.ie || z.id) s.append(S('rect', { class: `mp mi t${ramo(pos)}`, x: n1((z.id ? z.x + z.w / 2 + IVAO : z.x - z.w / 2 - z.ie) * m.k + m.ox), y: n1((z.y - CY) * m.k + m.oy), width: n1(((z.ie || z.id) - IVAO) * m.k), height: n1(CY * m.k * .8) }));
+      for (const [lado, x] of [[z.ie, z.x - z.w / 2 - z.ie], [z.id, z.x + z.w / 2 + IVAO]]) if (lado) s.append(S('rect', { class: `mp mi t${ramo(pos)}`, x: n1(x * m.k + m.ox), y: n1((z.y - CY) * m.k + m.oy), width: n1((lado - IVAO) * m.k), height: n1(CY * m.k * .8) }));
       s.append(S('rect', { class: `mp t${ramo(pos)} n-${c.nivel}`, x: n1((z.x - z.w / 2 + 6) * m.k + m.ox), y: n1((z.y - CY) * m.k + m.oy), width: n1(Math.max(2.5, (z.w - 12) * m.k)), height: n1(CY * m.k * .8) }));
     }
     s.append(this.jan = S('rect', { class: 'janela' })); this.mapaVista();
