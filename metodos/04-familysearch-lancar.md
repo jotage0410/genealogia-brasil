@@ -20,6 +20,7 @@ A árvore é uma só para todo mundo. O que você muda, muda para todos.
 - Marque o que ela prova. Sem o marcador, o dado continua com "0 fonte".
 - Anexe também aos outros citados: pais, cônjuge.
 - Papel lido só no índice entra com esse aviso.
+- **A data da fonte só grava se você escolher a sugestão.** Sem data, a lista de fontes e a linha do tempo desarrumam. No campo “Data do evento”, digite a data, clique na sugestão que aparece embaixo e só então em “Salvar”; depois confira a coluna “Data” na aba Fontes. Exemplo inventado: na fonte de Bento Jatobá, digite “1850” e clique na sugestão “1850”. Salvar direto parece dar certo, mas a data não fica. Testado em várias fontes, em 28/12/2026. Dica de [uaijoaopaulo](https://github.com/uaijoaopaulo), no [PR 126](https://github.com/jotage0410/genealogia-brasil/pull/126).
 
 ### Uma fonte para a família inteira
 Lista de navio, de hospedaria ou de censo nomeia a família toda. Criar a mesma fonte em cada ficha espalha cópias, e um conserto depois teria de ser feito em todas. Crie uma vez e anexe a cada pessoa:

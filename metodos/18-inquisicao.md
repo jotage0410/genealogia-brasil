@@ -45,7 +45,7 @@ Peça uma coisa de cada vez. Se vier o erro 429, o site está pedindo para esper
 
 **Exemplo inventado:** a busca "Processo de Bento Jatobá" entre 1700 e 1705 dá um ID. A ficha diz "Pai: Simão Jatobá, sapateiro; Mãe: Rita Curió". Nas imagens 40 a 45, a genealogia diz os irmãos, os filhos e a idade de cada um.
 
-**Quando engana:** buscar pelo nome da aldeia não traz todos os réus de lá, porque a busca não lê a descrição inteira. Busque pelo nome do réu. Há fichas "Documento em falta". Testado em 28/12/2026, em quatro processos de Coimbra do século 18, lidos na imagem.
+**Quando engana:** buscar pelo nome da aldeia não traz todos os réus de lá, porque a busca não lê a descrição inteira. Busque pelo nome do réu. Há fichas "Documento em falta". Testado em 28/12/2026, em quatro processos de Coimbra do século 18, lidos na imagem. Dica de [helommr](https://github.com/helommr), no [PR 165](https://github.com/jotage0410/genealogia-brasil/pull/165).
 
 ### "R.C." e "M.C." não são a sentença
 Nas fichas que vieram da base antiga de 1995 (elas dizem "Este registo foi migrado de uma base de dados Oracle"), o campo "Outros Dados" começa muitas vezes com **R.C.**, **M.C.** ou **M.M.C.** Isso é o **estado de conservação** do processo: razoável, mau, muito mau. Não quer dizer "reconciliado" nem "relaxado em carne".
@@ -56,7 +56,7 @@ Nas fichas que vieram da base antiga de 1995 (elas dizem "Este registo foi migra
 
 **Exemplo inventado:** "Outros Dados: R.C.; termo de soltura em 1660-05-24" quer dizer processo em estado razoável e réu solto no dia seguinte ao auto. Uma ficha só com "R.C." e sem termo de soltura pode ser de um réu relaxado.
 
-**Quando engana:** o Digitarq não explica a sigla em lugar nenhum, e é fácil ler R.C. como "reconciliado". Testado em 28/12/2026: uma ficha antiga só com "R.C." era de um réu relaxado num auto-da-fé, o que a confissão do filho, em outro processo, mostrou.
+**Quando engana:** o Digitarq não explica a sigla em lugar nenhum, e é fácil ler R.C. como "reconciliado". Testado em 28/12/2026: uma ficha antiga só com "R.C." era de um réu relaxado num auto-da-fé, o que a confissão do filho, em outro processo, mostrou. Dica de [helommr](https://github.com/helommr), no [PR 165](https://github.com/jotage0410/genealogia-brasil/pull/165).
 
 ## O que ler
 
