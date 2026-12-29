@@ -17,6 +17,11 @@ import processo  # noqa: E402
 
 
 class Grafias(unittest.TestCase):
+    def test_final_com_til_escrito_com_n(self):
+        for hoje, antiga in (("Guimarães", "guimaraens"), ("Magalhães", "magalhaens"), ("Simões", "simoens"), ("Simoens", "simoes")):
+            self.assertIn(antiga, grafias.variantes(hoje)[:8], hoje)  # nomes.py formas mostra só oito
+            self.assertTrue(re.fullmatch(grafias.expressao(hoje), antiga), hoje)
+
     def test_trocas_conhecidas(self):
         for nome, espera in [("Menezes", "meneses"), ("Moraes", "morais"), ("Sylva", "silva"), ("Philippe", "filippe"), ("Assunção", "asuncao")]:
             self.assertIn(espera, grafias.variantes(nome), nome)
