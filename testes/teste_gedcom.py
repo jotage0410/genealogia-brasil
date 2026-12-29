@@ -313,6 +313,13 @@ class Gedcom(unittest.TestCase):
         self.assertIn("1 MARR\n2 DATE 1890", fam_rita)
         self.assertIn("1 MARR\n2 DATE 1905", fam_ana)
 
+    def test_raiz_no_empate_e_a_primeira_do_arquivo(self):
+        def raiz(*datas):
+            ged = "0 HEAD\n" + "".join(f"0 @I{i}@ INDI\n1 NAME Rita{i} /Curió/\n1 BIRT\n2 DATE {d}\n" for i, d in enumerate(datas, 1)) + "0 TRLR\n"
+            return gedcom._escolher_raiz(*gedcom.parse_gedcom(ged)[:2])
+        self.assertEqual(raiz("", "", ""), "@I1@")
+        self.assertEqual(raiz("1990", "2001", "2001"), "@I2@")
+
     def test_cli_exportar_imprime_avisos_de_privacidade(self):
         dados = self.pasta / "homonimo"
         dados.mkdir()

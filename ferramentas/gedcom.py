@@ -505,12 +505,12 @@ def _cita_vivo(pessoas, vivos_ids):
 
 
 def _escolher_raiz(pessoas, familias):
-    """Escolhe a pessoa mais jovem sem filhos cadastrados; empate pelo primeiro ID."""
+    """Escolhe a pessoa mais jovem sem filhos cadastrados; no empate, a que vem primeiro no arquivo."""
     folhas = [p for p in pessoas.values() if not any(familias.get(f, {}).get("chil") for f in p["fams"])]
     candidatos = folhas or list(pessoas.values())
     if not candidatos:
         return None
-    return max(candidatos, key=lambda p: ((p["nasc"]["ano"] if p.get("nasc") and p["nasc"]["ano"] else -9999), p["id"]))["id"]
+    return max(candidatos, key=lambda p: p["nasc"]["ano"] if p.get("nasc") and p["nasc"]["ano"] else -9999)["id"]
 
 
 def importar(caminho_ged, para_nomes=None, para_arvore=None, raiz_id=None, substituir=False, hoje=None):
