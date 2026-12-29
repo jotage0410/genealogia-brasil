@@ -26,7 +26,7 @@ Exemplo inventado: Simão Jatobá nasceu em 1907 na Vila do Ipê e não está no
 
 *Engana:* a data e os pais são o que a pessoa disse anos depois. Compare com o batismo. E podem existir **dois registros** da mesma pessoa, com datas diferentes: o decreto de 1931 valia também para quem não sabia em que cartório tinha sido registrado.
 
-Testado: as leis, lidas em 29/12/2026. E um livro paulista de nascimentos, lido página por página em dezembro de 2026: havia crianças do ano anterior e até adultos, um com mais de 70 anos. O livro especial de 1942 ainda não pedimos. Quem achar um, conte.
+Testado: as leis, lidas em 29/12/2026. E um livro paulista de nascimentos, lido página por página em dezembro de 2026: havia crianças do ano anterior e até adultos, um com mais de 70 anos. O livro especial de 1942 ainda não pedimos. Quem achar um, conte. Dica de [viniciusdsandrade](https://github.com/viniciusdsandrade), no [PR 321](https://github.com/jotage0410/genealogia-brasil/pull/321).
 
 ## Breve relato ou inteiro teor
 - **Breve relato** é o resumo que vem na segunda via.
