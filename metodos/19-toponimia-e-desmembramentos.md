@@ -105,7 +105,7 @@ Os números abaixo são as páginas do PDF, e não as impressas no papel.
 
 Cada estado publicou a sua lista num decreto. O número e a data dos de 1938 estão no fim da edição de 1942, da página 453 à 458 do PDF. O decreto tem duas coisas que os livros não têm.
 
-**A comarca de 1944 a 1948.** Destes três eu abri a página:
+**A comarca de 1944 a 1948.** Destes três abrimos a página:
 
 - [Minas Gerais, Decreto-Lei 1.058/1943](https://www.almg.gov.br/legislacao-mineira/texto/DEL/1058/1943/): tudo em texto, mas em tabelas separadas, uma de comarca e termo, outra de município e distrito. Dos 316 municípios, 200 também são termo, e esses se acham direto. Outros 29 estão nas notas, em frases como "Passa a abranger o novo município de". Quase todos os que sobram já existiam: veja o termo na edição de 1942 e volte à primeira tabela.
 - [São Paulo, Decreto-Lei 14.334/1944](https://www.al.sp.gov.br/repositorio/legislacao/decreto.lei/1944/decreto.lei-14334-30.11.1944.html): a tabela inteira, com a comarca, está em fotos logo depois das assinaturas. O Ctrl+F não lê as fotos, só as notas de baixo, que contam de onde saiu cada lugar novo.

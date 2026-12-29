@@ -67,6 +67,7 @@ Mais três coisas vistas no mesmo teste:
 | [*Brasil: Nunca Mais*](https://www.marxists.org/portugues/tematica/livros/nunca/03.htm), cópia em PDF dos tomos | Presos políticos e processos da Justiça Militar, 1964 a 1979: quadros com os denunciantes, os agentes citados e o número de cada processo ("BNM"), e trechos dos depoimentos. Serve para parente já falecido que foi preso, processado ou citado. Passo a passo em [Brasil: Nunca Mais](#brasil-nunca-mais-do-quadro-ao-depoimento) | pesquisado em 28/12/2026, com o site do BNM Digital fora do ar |
 | [Justiça Aberta, CNJ](https://justicaaberta.cnj.jus.br/produtividade-e-localizacao-de-serventias-extrajudiciais) | Todo cartório em funcionamento, inclusive os de distrito: endereço, telefone, e-mail, horário, **data de criação** e **que cartório fechado ele recolheu**. [Passo a passo](#justiça-aberta-para-onde-foi-o-livro-do-cartório-que-fechou) | testado em 29/12/2026. Grátis, sem login |
 | [ViaCEP](https://viacep.com.br) | As ruas com o sobrenome da família, em cada cidade. A lei que deu o nome costuma vir com uma biografia. [Passo a passo](#viacep-a-rua-com-o-sobrenome-da-família) | testado em 28/12/2026. Grátis, sem login |
+| [Dicionários biográficos do CPDOC, FGV](https://cpdoc.fgv.br/acervo/dicionarios) | Parente com cargo público de 1889 para cá: deputado, senador, ministro, governador, diplomata, militar. O verbete costuma dar nascimento, pais, casamento e a carreira. [Passo a passo](#cpdoc-o-parente-que-teve-cargo-público) | testado em 29/12/2026. Grátis, sem login |
 
 ### Justiça Aberta: para onde foi o livro do cartório que fechou
 Serve quando a certidão ou a família cita o cartório de um distrito, e ele não existe mais. O cadastro do Conselho Nacional de Justiça diz quem ficou com os livros.
@@ -126,6 +127,24 @@ Os PDFs são imagem: passe pela leitura automática (`ferramentas/pdf_texto.py`)
 **Exemplo inventado:** o quadro cita um agente "Bento", denunciante 9999, processo BNM 123. Na lista do vol. 1, o 9999 é Rita Curió. No vol. 3 está o trecho do depoimento dela, e o resumo do BNM 123 dá a organização, os acusados e as datas.
 
 **Quando engana:** a leitura automática erra número (no teste, trocou um dígito do número da apelação): confira na imagem. Agente aparece muitas vezes por apelido ou codinome, sem sobrenome: nome igual não é a mesma pessoa. Muita gente citada ali está viva, e os trechos contam tortura: não pesquise quem está vivo nem publique o que leu. Testado em 28/12/2026 com um caso, do quadro até o depoimento, conferido na imagem. Dica de [helommr](https://github.com/helommr), no [PR 165](https://github.com/jotage0410/genealogia-brasil/pull/165).
+
+### CPDOC: o parente que teve cargo público
+
+São verbetes biográficos escritos por pesquisadores da FGV. Servem para achar os pais, a cidade e a data de nascimento de quem passou pela política ou pela diplomacia, e para saber em que cidade procurar o batismo dos filhos. São dois caminhos, conforme a época.
+
+**De 1930 para cá:**
+1. Abra a [busca do CPDOC](https://www18.fgv.br/cpdoc/acervo/arquivo).
+2. No campo "Acervos", troque "TODOS" por "Verbete". Sem isso vêm fotos, cartas e entrevistas junto.
+3. Em "Busca", escreva nome e sobrenome **sem aspas** e clique em "Buscar".
+4. O título vem com o sobrenome primeiro. Não apareceu? Troque a grafia: Oswaldo por Osvaldo, Paes por Pais, Mello por Melo.
+
+**De 1889 a 1930:** cada verbete é um PDF. Procure em um buscador da internet o nome com as palavras `CPDOC verbete Primeira República`. Dá também para montar o endereço, com o sobrenome em maiúsculas: `https://cpdoc.fgv.br/sites/default/files/verbetes/primeira-republica/SOBRENOME, Nome.pdf`.
+
+**Exemplo inventado:** a família diz que Bento Jatobá foi deputado em 1915. O PDF "JATOBÁ, Bento" conta que ele nasceu em Vila das Aroeiras, filho de Rita Curió. O próximo passo é o livro de batismos de Vila das Aroeiras.
+
+**Testei** em 29/12/2026, com nomes públicos. Oswaldo Aranha, no filtro "Verbete": com aspas vieram 3 verbetes e nenhum era o dele. Sem aspas vieram 380, e o dele era o segundo, escrito "Osvaldo". Com "Osvaldo" ele veio em primeiro. Os PDFs de Rui Barbosa e de Nilo Peçanha abriram pelo endereço montado e trazem os pais dos dois.
+
+*Engana* porque a busca com aspas dá zero ou erra a pessoa, e o verbete usa grafia moderna e nome curto. É texto de pesquisador, não registro de época: vale como pista forte, e a data ainda pede o batismo ou o cartório. Quem só foi vereador ou funcionário quase nunca está lá. Dica de [saiintbrisson](https://github.com/saiintbrisson), no [PR 369](https://github.com/jotage0410/genealogia-brasil/pull/369).
 
 ## Escravidão
 

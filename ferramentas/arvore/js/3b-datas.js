@@ -130,11 +130,13 @@ const datas = (() => {
     const k = `${x.pos}:${x.i}`; if (memoI.has(k)) return memoI.get(k);
     if (x.vivo) { const v = { vivo: true, it: [] }; memoI.set(k, v); return v; }
     const s = x.anos || '', p = { pos: x.pos, solto: true, nivel: x.nivel, anos: s }; let m;
+    // o fim do texto. "morreu antes de 1950" é fecha() que lê
+    if ((m = /(?:^|, )morreu (?:em |(por volta de ))(\d{4})$/i.exec(s))) p.morte = { ano: +m[2], texto: (m[1] || '') + m[2] };
+    const ini = s.replace(/(?:^|, )morreu (?:em|antes de|por volta de) \d{4}$/i, '');
     if ((m = /^(cerca de )?(\d{4}) a (\d{4})$/i.exec(s))) { p.nasc = { ano: +m[2], texto: (m[1] || '') + m[2] }; p.morte = { ano: +m[3], texto: m[3] }; }
     else if ((m = /^(\d{4}), morreu bebê$/i.exec(s))) { p.nasc = { ano: +m[1], texto: m[1] }; p.morte = { texto: `antes de ${+m[1] + 2}` }; }
-    else if ((m = /^(?:nasceu em |cerca de )(\d{4})$/i.exec(s))) p.nasc = { ano: +m[1], texto: /cerca/.test(s) ? s : m[1] };
-    else if ((m = /^morreu em (\d{4})$/i.exec(s))) p.morte = { ano: +m[1], texto: m[1] };
-    const it = []; if ((m = /^(batizad[oa] em (\d{4}))(?:, morreu em (\d{4}))?$/i.exec(s))) { it.push({ t: +m[2] + .5, ano: +m[2], texto: maiuscula(m[1]) + '.', docs: [], cl: 'vida' }); if (m[3]) p.morte = { ano: +m[3], texto: m[3] }; }
+    else if ((m = /^(?:nasceu em |(cerca de |batizad[oa] por volta de ))(\d{4})$/i.exec(ini))) p.nasc = { ano: +m[2], texto: (m[1] || '') + m[2] };
+    const it = []; if ((m = /^batizad[oa] em (\d{4})$/i.exec(ini))) it.push({ t: +m[1] + .5, ano: +m[1], texto: maiuscula(ini) + '.', docs: [], cl: 'vida' });
     if ((m = /^citad[oa] em (\d{4})$/i.exec(s))) it.push({ t: +m[1] + .5, ano: +m[1], texto: maiuscula(s) + '.', docs: [], cl: 'cita' });
     const v = fecha(p, it, it.length > 0); memoI.set(k, v); return v;
   }

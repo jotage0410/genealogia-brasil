@@ -208,6 +208,29 @@ class Gedcom(unittest.TestCase):
         self.assertNotIn("0 @I6@ INDI", txt)
         self.assertEqual(txt.count("1 HUSB @I4@"), 2)
 
+    def test_data_em_duvida_continua_em_duvida_no_resumo(self):
+        def evento(tag, ged):
+            ano, _, texto = gedcom.parse_data_ged(ged)
+            return {"tag": tag, "ano": ano, "texto": texto} if ged else None
+
+        for nasc, morte, resumo, volta in (
+            ("1859", "1921", "1859 a 1921", ("1859", "1921")),
+            ("1859", "", "nasceu em 1859", ("1859", "")),
+            ("ABT 1859", "", "cerca de 1859", ("ABT 1859", "")),
+            ("ABT 1859", "1921", "cerca de 1859 a 1921", ("ABT 1859", "1921")),
+            ("", "BEF 1921", "morreu antes de 1921", ("", "BEF 1921")),
+            ("1859", "BEF 1921", "nasceu em 1859, morreu antes de 1921", ("1859", "BEF 1921")),
+            ("ABT 1859", "BEF 1921", "cerca de 1859, morreu antes de 1921", ("ABT 1859", "BEF 1921")),
+            ("ABT 1859", "ABT 1921", "cerca de 1859, morreu por volta de 1921", ("ABT 1859", "ABT 1921")),
+            # antes de 12 de novembro de 1921 ainda pode ser em 1921
+            ("1859", "BEF 12 NOV 1921", "nasceu em 1859, morreu antes de 1922", ("1859", "BEF 1922")),
+        ):
+            pessoa = {"sexo": "M", "nasc": evento("BIRT", nasc), "morte": evento("DEAT", morte)}
+            self.assertEqual(gedcom._anos_resumo(pessoa), resumo)
+            self.assertEqual(gedcom._anos_para_ged(resumo), (*volta, False), resumo)
+        batizada = {"sexo": "F", "nasc": evento("CHR", "ABT 1859"), "morte": evento("DEAT", "BEF 1921")}
+        self.assertEqual(gedcom._anos_resumo(batizada), "batizada por volta de 1859, morreu antes de 1921")
+
     def test_decodificar_ansel(self):
         bruto = b"0 HEAD\n1 CHAR ANSEL\n0 @I1@ INDI\n1 NAME Jo\xe4ao /Curi\xe2o/\n0 TRLR\n"
         txt = gedcom.decodificar_gedcom(bruto)
