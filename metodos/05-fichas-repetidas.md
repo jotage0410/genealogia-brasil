@@ -12,6 +12,8 @@ Em árvore coletiva, outro parente pode ter feito a mesma pessoa com o nome erra
 
    Exemplo inventado: o óbito de Rita Curió Jatobá mostra "Anexado na árvore familiar: Rita Curió, 1921–1996". A ficha já tem os pais, os irmãos e o marido, Bento Jatobá. *Engana:* registro anexado à pessoa errada aparece do mesmo jeito, e estar anexado a uma ficha não quer dizer que as outras pessoas do registro tenham ficha. Testado em 28/12/2026, em um óbito de Santa Catarina. Dica de [almeidafb](https://github.com/almeidafb), no [PR 116](https://github.com/jotage0410/genealogia-brasil/pull/116).
 
+**Vai criar um filho?** Antes, abra a ficha do pai e a da mãe, aba **Detalhes**, parte **Outros parentescos**. Às vezes o filho já existe, ligado só como "Parente", e não aparece entre os filhos. Abra essa ficha e compare cônjuge e datas com o registro. Bateu? Ligue por **Acrescentar Filho(a)**, aba **Por Número de ID**, em vez de criar outra. Exemplo inventado: o casamento diz que Rita Curió é filha de Bento Jatobá; há uma "Rita Curió" como parente dele, com o marido certo. *Engana* porque "Parente" também guarda sobrinhos, afilhados e homônimos: só ligue com um registro que diga a filiação. Testado em 29/12/2026, um caso. Dica de [uaijoaopaulo](https://github.com/uaijoaopaulo), no [PR 241](https://github.com/jotage0410/genealogia-brasil/pull/241).
+
 ## Decidir
 - Dois dados raros que combinem: nome raro e o mesmo cônjuge, ou os mesmos pais e a data.
 - O **histórico de alterações** mostra a conta, o dia e quem mais ela criou. Ficha vazia pode virar prova assim: a mesma conta, no mesmo dia, criou o cônjuge.
@@ -26,6 +28,19 @@ Em árvore coletiva, outro parente pode ter feito a mesma pessoa com o nome erra
 5. Corrija data errada que veio junto. Já vimos o ano do filho no lugar do ano do pai.
 
 Unir mexe no trabalho de outra pessoa. Por isso a decisão é sempre de quem é dono da pesquisa, par por par ou pela lista.
+
+## Ao juntar dois arquivos GEDCOM, confira as fontes pelo evento
+
+Uma fonte pode continuar na lista de documentos e perder a ligação com o nascimento que ela comprova. Para descobrir se isso aconteceu, abra o nascimento na árvore que saiu da união e veja se consegue chegar aos dois documentos por ali.
+
+1. Guarde os originais e trabalhe com cópias. No [GED Merge](https://gedmerge.com/), em **Merge**, abra a sua em **Main GEDCOM file** e a outra em **Incoming GEDCOM, CSV or spreadsheet**. O programa roda no seu navegador e diz que não envia o arquivo. Deixe desligados o mapa e as buscas on-line: eles mandam nomes de lugares para fora.
+2. Compare pais, cônjuge e datas antes de usar **Confirm**. Se ainda houver dúvida sobre a pessoa, deixe o par para depois.
+3. Se as duas notas e as duas fontes servirem, escolha **B** (*Keep both*) em **Notes** e também em **Source** dentro de **Birth**. São escolhas separadas.
+4. Use **Save GEDCOM** e **Download GEDCOM**. Salve como outro arquivo. Abra o resultado numa árvore vazia e confira as notas na pessoa e as duas referências no nascimento.
+
+**Exemplo inventado.** Na primeira árvore, o nascimento de Rita Curió cita o registro civil. Na segunda, cita um batismo que informa o dia do nascimento. Depois da união, abra o nascimento de Rita e siga cada referência até o respectivo documento.
+
+**Teste de 29/12/2026.** Em dois arquivos fictícios com homônimos, o [programa nesta versão](https://github.com/rodoslovje/ged-merge/tree/1224d5595a46ec39620f860cc84a62b6e3efeff5) sugeriu o par com os mesmos pais. Sem escolher os campos, a nota recebida ficou de fora e só a primeira fonte continuou ligada ao nascimento. Com as duas escolhas acima, ficaram as duas notas e as duas referências. O teste usou as funções do programa. Os nomes dos botões foram conferidos no código da interface em inglês. Dica de [viniciusfoscaches](https://github.com/viniciusfoscaches), no [PR 237](https://github.com/jotage0410/genealogia-brasil/pull/237).
 
 ## Escrever para quem fez
 Pode ser um primo com foto, certidão e história. Modelo em `modelos/MENSAGEM.md`. Quem manda lê e aprova o texto. Sem citar gente viva e sem pesquisar quem é a pessoa da conta.

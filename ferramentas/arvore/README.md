@@ -145,6 +145,7 @@ O que cada campo quer dizer:
 - `anos`: o resumo que aparece embaixo do nome. Formas que a página entende: `1901 a 1980`, `cerca de 1901 a 1980`, `nasceu em 1901`, `morreu em 1950`, `batizado em 1890`, `batizado em 1868, morreu em 1940`, `citado em 1900`, `1901, morreu bebê`.
 - `passo`: a prova da ligação entre a pessoa e o filho ou a filha. `por_que` diz como se sabe. `contra` diz o que pesa contra. `falta` diz o que procurar.
 - `fatos`: escreva no presente e comece pelo verbo, como "Nasce em", "É batizado em", "Casa com", "Mora em", "Vai para", "Morre em". As Datas e o Mapa usam essas palavras.
+- `conjuge` e `filhos`: só na posição 1. Listas com `nome`, `sexo` e `vivo`. Aparecem na vista Árvore.
 - `irmaos`: os irmãos da pessoa. Campos: `nome`, `sexo`, `vivo`, `anos`, `nivel`, `nota` e `filhos`. Meio-irmão leva `"lado": "pai"` ou `"lado": "mae"`. Em `par`, ponha o nome da outra mãe ou do outro pai, igual ao que está em `pares`.
 - `pares`: outras pessoas com quem o antepassado teve filhos. Campos: `nome`, `sexo`, `anos`, `nivel`, `por_que`, `contra`, `falta` e `historia`.
 - `irmaos_e_filhos`: outros parentes que só aparecem na ficha. Campos: `nome`, `relacao` e `nota`.

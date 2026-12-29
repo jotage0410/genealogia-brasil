@@ -199,6 +199,41 @@ Exemplo inventado: o batismo de João Jatobá não está no Rio Grande do Sul. P
 
 *Engana* porque o título diz 1879 a 2020, e cada lugar tem só alguns anos. Não achar não quer dizer nada para quem nasceu em Cerro Largo ou Rivera. Lida a tabela em 28/12/2026; os livros de Cerro Largo, ninguém abriu. Dica de [mvpsaraiva](https://github.com/mvpsaraiva), na issue [127](https://github.com/jotage0410/genealogia-brasil/issues/127).
 
+### Repertório Genealógico Sul-Riograndense: resumos de inventários antigos
+Serve para subir uma geração antes do registro civil e para saber de que ilha ou vila a pessoa veio.
+
+É um volume datilografado, com verbetes numerados. Cada um pode trazer a data da morte, a terra, os pais, o cônjuge, os filhos, com quem casaram, e até os netos. Está no FamilySearch, no [filme 005893611](https://www.familysearch.org/pt/search/film/005893611), com 195 imagens. A busca de texto mostra o mesmo volume com outro nome: "Sul, Alegrete, Rio Grande do Sul. Genealogies 1760-1879". Não se prenda a Alegrete: li verbetes de famílias de Porto Alegre.
+
+1. Na [busca de texto](https://www.familysearch.org/pt/search/full-text/), escreva dois sobrenomes da família, com `+` na frente de cada um, e se souber um lugar: `+Jatobá +Curió +Fayal`. Use a grafia antiga.
+2. Abra os resultados que tenham o nome "Genealogies 1760-1879" e leia a imagem. Verbete no fim da página continua na seguinte.
+3. Procure também a viúva, os pais e os sogros. Cada um pode ter verbete próprio, e um completa o outro.
+4. Com o nome e o ano, procure o inventário original no APERS, pelo passo a passo daqui de cima.
+
+Exemplo inventado: o verbete de Bento Jatobá diz que ele era do Faial e dá os pais. O da sogra dele, em outra página, lista os netos.
+
+*Engana* porque é resumo feito muito depois, não o original. Data com `?` está em dúvida no próprio volume. A primeira imagem tem cadeado. Testado em 29/12/2026: li quatro verbetes na imagem, e uma data de morte combinou com um batismo da época. A busca só dentro deste filme, pelo número, deu erro na única tentativa. Dica de [bruschu](https://github.com/bruschu), no [PR 252](https://github.com/jotage0410/genealogia-brasil/pull/252).
+
+### Novo Hamburgo: casamentos do cartório de 1942 a 1951, pela transcrição
+Serve para achar casamento que a busca por nome não mostra, e irmãos, pelos pais do noivo. O papel costuma trazer o nascimento dos noivos, os pais e onde eles moravam.
+
+| Filme | Até quando vai |
+|---|---|
+| 005349008 | junho de 1942 a julho de 1944 |
+| 005349009 | até janeiro de 1946 |
+| 005349010 | até fevereiro de 1948 |
+| 005349011 | fevereiro de 1947 a abril de 1948 |
+| 005349000 | até maio de 1949 |
+| 005349001 | até abril de 1950 |
+| 005349003 | até maio de 1951 |
+
+1. Copie este endereço e troque o nome e o número do filme: `https://www.familysearch.org/pt/search/full-text/results?q.text=%2BNOME&q.groupName=NUMERO&count=100`. O `%2B` é o sinal de `+`, que obriga o nome a aparecer.
+2. Use um nome raro da família: o do noivo, o do pai ou o da mãe.
+3. Leia a imagem. A transcrição só mostra o caminho.
+
+Exemplo inventado: `%2BCurió` no filme 005349009 traz só os casamentos em que alguém se chama Curió.
+
+*Engana* porque é letra de mão, e a transcrição erra nomes: zero não prova ausência. "Faça sua busca novamente" é erro do site, não é zero. Não vi livro de casamento aberto depois de maio de 1951. Quem casou nesses anos pode estar vivo: use só para quem já morreu. Testado em 29/12/2026, com nomes comuns como controle: tentei nove filmes, os sete da tabela e mais dois, e voltou resultado em sete. Leia o zero com cuidado. Dica de [bruschu](https://github.com/bruschu), no [PR 252](https://github.com/jotage0410/genealogia-brasil/pull/252).
+
 ## Presencial
 
 **Arquivo Público do Estado do Rio Grande do Sul (APERS)**, em Porto Alegre ([apers.rs.gov.br/pesquisa-no-acervo](https://www.apers.rs.gov.br/pesquisa-no-acervo)). Reúne livros originais de tabelionatos, inventários judiciais e grande acervo de registro civil antigo recolhido de cartórios do estado.
@@ -254,6 +289,19 @@ O que esses livros dizem: o casamento traz os pais dos noivos e a terra de cada 
 Exemplo inventado: Bento Jatobá batizou o primeiro filho em 1802. Procure o casamento no livro de 1800 e, se não estiver, no fim do livro de 1786.
 
 *Engana* de três jeitos. A busca por nome não me mostrou o casamento do livro de 1786, e ele estava lá. No casamento de viúvo, o padre pode dar o nome da mulher morta e não o dos pais. E há livros com anos repetidos: não achou em um, olhe o outro. Testado em 29/12/2026: dois casamentos achados na imagem, um em cada livro. Os livros de óbitos eu não abri. Dica de [henriquedpl](https://github.com/henriquedpl).
+
+**Antes de folhear, procure na transcrição pronta.** O blog [Memórias e Reminiscências](https://memoriasereminiscencia.wordpress.com/category/1752/) publicou, em texto, o primeiro livro de batismos e o primeiro de casamentos de Viamão, do fim dos anos 1740 ao fim dos anos 1750. Cada registro traz número, folha, data, pais, avós e terra de cada um.
+
+1. Abra a página, que é bem longa, e procure o sobrenome com Ctrl+F. Tente mais de uma grafia.
+2. Anote a folha e a data. "V" depois do número é o verso.
+3. Abra o livro no FamilySearch e vá ao número da folha, mais um a três. Nos livros que testamos, a folha 24 de batismos era a imagem 25, a folha 82 era a 84, e a 8 verso de casamentos era a imagem 10.
+4. Leia o registro inteiro na imagem, mesmo que a transcrição pareça completa.
+
+Exemplo inventado: o texto diz "folha 30, 2 de maio de 1753, Rita, filha de Bento Jatobá". No livro, ela está perto da imagem 31. Na imagem, aparece também a terra dos avós.
+
+*Engana* porque a transcrição pode deixar coisa de fora. Em um casamento, ela dizia que não havia avós, e a imagem trazia os dois avôs do noivo. Em outro caso, trocou a vila de origem do pai. Testado em 29/12/2026: seis batismos e dois casamentos achados pela folha. Cinco batismos e um casamento foram lidos na imagem, e os outros dois só na transcrição automática do site. Dica de [Anamolia](https://github.com/Anamolia), no [PR 248](https://github.com/jotage0410/genealogia-brasil/pull/248).
+
+O livro de casamentos de 1748 a 1777 também tem a primeira imagem fechada e as outras que testamos abertas. No de óbitos que começa em 1748, abriram as duas páginas que procuramos. Um dos óbitos dizia de quem a pessoa era viúva.
 
 ## Cuidados daqui
 
