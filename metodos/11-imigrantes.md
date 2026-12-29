@@ -31,6 +31,23 @@ Procure também: carteira de estrangeiro, processo de naturalização (SIAN), ha
 
 Exemplo inventado: a carteira de Bento Jatobá parecia dizer que ele chegou em 1938, mas ele casou no Brasil em 1919. A carteira profissional trazia 1913. *Engana* porque a chegada era declarada de memória, muitos anos depois. Testado em 27/12/2026 com as duas carteiras de uma pessoa: a data da profissional bateu com o passaporte, tirado semanas antes. Dica de [rodrigoleonessa](https://github.com/rodrigoleonessa), no [PR 66](https://github.com/jotage0410/genealogia-brasil/pull/66).
 
+**A folha da hospedaria traz outra família?** O índice de São Paulo pode ter dado o livro errado.
+1. Leia a data escrita no alto da folha. Compare com o dia da chegada que o índice dá.
+2. Não bateu? Deixe o número da folha como está e troque só o livro, um para trás e um para a frente, no endereço `https://www.museudaimigracao.org.br/uploads/portal/acervo/livros/pdfs/LNNN_FFF.pdf`. O livro e a folha têm três algarismos cada.
+3. Pare quando a data do alto for a do índice. Procure a família ali.
+4. Anote o livro certo e o errado, para ninguém repetir o caminho.
+
+Exemplo inventado: o índice manda Bento Jatobá para o livro 40, folha 118. A folha é de março de 1892, e ele chegou em dezembro de 1891. No livro 39, folha 118, está a família inteira. *Engana* quando a data do índice também está errada: procure então outro parente que chegou junto. Testado em 28/12/2026, com uma família: ela estava na mesma folha do livro anterior, no dia certo.
+
+**O sobrenome dela muda em cada papel?** Procure o óbito civil no Brasil. A certidão costuma trazer a terra de nascimento, a idade e o nome do pai e da mãe. Na cidade paulista que testamos, a imagem abriu no FamilySearch, na coleção "Brasil, São Paulo, Registro Civil, 1925-2023", com login grátis.
+1. Procure o óbito pelo nome de casada e pela última cidade da família.
+2. Leia a certidão inteira na imagem.
+3. Diga em voz alta o sobrenome dos pais. O escrivão escreveu o que ouviu: "Corió" pode ser "Curiol".
+4. Procure nas listas de chegada um casal com esses nomes e uma filha com o nome e a idade dela.
+5. Feche com o nascimento lá fora, pelos nomes do pai e da mãe.
+
+Exemplo inventado: Rita aparece como "Curió" no casamento e "Corió" no batismo do filho. O óbito, de 1936, diz que era de Cremona, filha de João Curiol. O nascimento é de Rita Curiol, em 1874. *Engana* a idade, que erra por dois ou três anos, e quem declarou nem sempre sabia os nomes. O óbito sozinho costuma dar os pais, não a aldeia. Testado em 28/12/2026, com duas mulheres da mesma cidade paulista: um óbito levou à aldeia e a mais três gerações, e o outro deu os pais que faltavam.
+
 A [certidão de naturalização](https://www.gov.br/pt-br/servicos/obter-certidao-positiva-de-naturalizacao), positiva ou negativa, é do Ministério da Justiça e é grátis.
 
 ## Lá fora
@@ -82,6 +99,14 @@ Exemplo inventado: Belmiro Curió saiu da Vila do Cedro com a mulher e quatro fi
 *Engana* porque tirar passaporte não prova que a pessoa embarcou, e o registro que vimos não diz o navio. Num deles a descrição dava 9 anos a uma criança, e a imagem diz 9 meses. O site também recusa por um tempo quem abre páginas rápido demais: vá devagar.
 
 **Veio do Minho?** O Digitarq tem a [série de passaportes de Viana do Castelo](https://digitarq.arquivos.pt/documentDetails/d5f2921799f540d5bd59958ff03afe5e), de 1835 em diante. Ela não tem ficha por nome: é preciso saber o ano, mais ou menos, e folhear. Só vimos que a página abre, em 28/12/2026. Dica de [danielaraujoadv](https://github.com/danielaraujoadv), no [PR 95](https://github.com/jotage0410/genealogia-brasil/pull/95).
+
+**Veio do distrito de Coimbra?** Os processos de passaporte estão no texto completo do FamilySearch, com login grátis. Os que lemos têm de 10 a 12 folhas: pedido, cópia do batismo, sinais físicos, registro criminal, licença do marido ou do pai e, às vezes, carta da família.
+1. No [texto completo](https://www.familysearch.org/pt/search/full-text), busque o sobrenome raro entre aspas, com o sinal de mais: `+"Alves Jatobá"`. Não filtre por país. Com o filtro de Portugal, a nossa busca zerou.
+2. Troque a grafia. A leitura automática erra letra parecida, e o escrivão usava formas antigas, como Joze, Thereza e Simoens.
+3. Achou uma folha? Olhe as 10 anteriores e as 10 seguintes. O resto do processo está ali, e a busca pode mostrar uma folha só.
+4. Imagem ruim? Procure a outra cópia pelo mesmo nome e ano. Muito livro de lá foi filmado duas vezes.
+
+Exemplo inventado: Bento Alves Jatobá aparece em São Paulo só como "português, 24 anos". A busca traz o pedido de passaporte de 1898. Três folhas depois está a cópia do batismo, com os pais, os avós e a aldeia. *Engana* porque a leitura automática troca nome, ano e lugar, e "sessenta" vira "setenta": confira na imagem. Primos com o mesmo nome aparecem juntos: só vale com os pais escritos. Testado em 28/12/2026, com uma freguesia: processos do fim do século 19 e do começo do 20, lidos na imagem.
 
 Testado em 27/12/2026, no distrito de Bragança: passaportes de 1908 e 1911 e batismos de 1888 a 1896, lidos na imagem. Uma ou outra folha não abriu. Os outros distritos, não testamos. Dica de [rodrigoleonessa](https://github.com/rodrigoleonessa), no [PR 63](https://github.com/jotage0410/genealogia-brasil/pull/63).
 
@@ -179,6 +204,20 @@ Exemplo inventado: Serafina Imbuia nasceu em 1871 na Vila do Cedro. O endereço 
 Escrito por [brunomartinsmv](https://github.com/brunomartinsmv), no [PR 27](https://github.com/jotage0410/genealogia-brasil/pull/27). Em 27/12/2026 ele viu quais endereços abrem.
 
 No mesmo dia testamos numa pesquisa de verdade, num comune pequeno do sul: nascimentos e casamentos de 1876 a 1909, achados livro por livro e lidos na imagem. Num livro de 29 páginas, abrimos 14 pelo endereço: 9 vieram na primeira vez, 3 na segunda e 2 não abriram. **Falta testar a busca por nome (*Cerca nei nomi*).** Se você fizer, conte o que deu. Dica de [rodrigoleonessa](https://github.com/rodrigoleonessa), no [PR 62](https://github.com/jotage0410/genealogia-brasil/pull/62).
+
+### Itália: o casamento diz quem ainda estava vivo
+Serve quando você já achou o casamento dos imigrantes na Itália e quer subir mais. Ajuda onde o registro civil começou só em 1871, como no Vêneto.
+
+1. No casamento, veja como vem o nome do pai e da mãe de cada noivo. *Vivente* está vivo. *Fu* antes do nome quer dizer que já tinha morrido.
+2. Quem estava vivo morreu depois, então tem óbito no registro civil. Procure esse óbito na mesma vila e nas vizinhas. Ele traz os pais do morto, que são mais uma geração.
+3. Abra também o livro de anexos do casamento, *Matrimoni, allegati*. Ali ficam a certidão de nascimento dos noivos, com o dia certo mesmo quando é de antes do registro civil, e o óbito dos pais que já tinham morrido.
+4. Leia sempre na imagem. O índice troca nome e idade.
+
+Exemplo inventado: Bento Jatobá e Rita Curió casaram em 1876. O papel diz que Simão, o pai dele, era vivo. O óbito de Simão, em 1901, dá os avós de Bento.
+
+*Engana* a vila com muita gente de nome igual: só vale quando batem o cônjuge, a idade e a aldeia. Há livro com o aviso "Imagem com restrição", que só abre em [centro do FamilySearch](https://www.familysearch.org/pt/centers/locator).
+
+Testado em 28/12/2026 no FamilySearch, com dois casais de duas províncias do Vêneto. Os casamentos, de 1874 e 1875, abriram na imagem, e os óbitos deram mais uma geração em cada um. Um livro de anexos de 1874 também abriu.
 
 ### França: registro civil da Córsega
 Serve quando o papel do Brasil diz "natural da França", mas o sobrenome soa italiano. A Córsega é uma ilha francesa de língua próxima do italiano, e muita família de lá parece italiana pelo nome.
