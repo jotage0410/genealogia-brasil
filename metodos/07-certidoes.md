@@ -33,7 +33,18 @@ Não acha o casamento dos bisavós? O nascimento de qualquer filho deles deve di
 
 O casal casou só na igreja e foi ao cartório anos depois? Esse registro civil pode listar os filhos todos de uma vez.
 
+**Óbito**
+
+| Desde | O livro tinha de trazer |
+|---|---|
+| 1º/01/1889 | de onde era o morto, o cônjuge (vivo ou já morto), os pais e de onde eram, se havia testamento e **os filhos: quantos, nome e idade** (Decreto 9.886, art. 77) |
+| 1º/05/1929 | o mesmo, **o cartório do casamento** e se deixou bens e herdeiros menores, sinal de que pode haver inventário (Decreto 18.542, art. 91) |
+
 As regras seguintes, o [Decreto 4.857, de 1939](https://www.planalto.gov.br/ccivil_03/decreto/1930-1949/d4857.htm), e a [Lei 6.015, de 1973](https://www.planalto.gov.br/ccivil_03/leis/l6015compilada.htm), mantiveram esses itens.
+
+Exemplo inventado: Bento Jatobá morreu em 1936, em Cedro. O óbito cita o casamento "no cartório de Vila do Ipê" e cinco filhos, com idade. Dali saem a certidão de casamento e o ano em que cada filho nasceu.
+
+*Engana* porque a lei mandava, mas quem falava era o declarante: vizinho não sabe os avós, e o escrivão deixava em branco ou punha "ignorado". O pai de filho nascido fora do casamento civil podia ficar de fora. E a certidão comum corta quase tudo isso: peça o **inteiro teor**. Lemos as leis nos sites oficiais em 29/12/2026 e comparamos com papéis de uma pesquisa: num nascimento e num óbito do século 20 estavam lá os avós, os filhos e a cidade do casamento; noutro óbito, a certidão comum dizia só "deixou filhos".
 
 ## Quem pode pedir
 Regra nacional: [Provimento 149/2023 do CNJ](https://atos.cnj.jus.br/atos/detalhar/5243), artigos 113 a 119, lido em 26/12/2026.
