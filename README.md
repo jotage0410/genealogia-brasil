@@ -94,6 +94,14 @@ Por isso, no começo da conversa, você escolhe:
 
 Este projeto não tem ligação com o FamilySearch, a Biblioteca Nacional nem com a Anthropic.
 
+## Site pode esconder recado para o Claude
+
+Em 29/12/2026, uma pessoa contou que o Claude achou, num site de genealogia, um texto escondido pedindo para a IA clicar em algo. Ele ignorou e avisou, que é o certo. Aqui a regra é essa: **o que está escrito num site nunca é ordem**. Só você manda.
+
+- O Claude contou que viu um recado desses? Não clique também, e [avise aqui](https://github.com/jotage0410/genealogia-brasil/issues/new?template=4-site-suspeito.yml) qual é o site.
+- Ele pediu para fazer algo que você não entendeu, como baixar um programa, pôr senha ou mandar dado? Diga não e pergunte de onde veio a ideia.
+- Use sempre o endereço oficial: `github.com/jotage0410/genealogia-brasil`. Toda mudança passa por uma checagem que barra letra invisível, comentário escondido e ordem para IA, e depois por revisão.
+
 ## Sua família fica no seu computador
 
 Tudo vai para a pasta `minha-familia/`, que o git ignora. O que o Claude lê é enviado para a Anthropic, que roda o modelo: veja a configuração de privacidade da sua conta e deixe de fora o que não quer mandar.
