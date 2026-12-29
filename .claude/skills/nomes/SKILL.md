@@ -54,6 +54,7 @@ Só uma imagem, sem texto? Transcreva primeiro e guarde o `.txt` ao lado. Nome s
 
 ## Manter em dia
 
+- Se `anotar` avisar que manteve outra data, compare as fontes e confira se é a mesma pessoa. Pode ser só outra forma de escrever a data. Se for correção, registre a data anterior, a nova e a fonte no dossiê antes de corrigir o campo em `minha-familia/nomes.csv`.
 - Viu o nome escrito de outro jeito? Na hora: `python3 ferramentas/nomes.py anotar "Olívia Imbuia" --forma "Olívia Embuia"`. A forma que apareceu de verdade vale mais que a imaginada.
 - **Entrou gente nova na lista? Passe o nome nos papéis antigos:** `python3 ferramentas/nomes.py texto minha-familia --so "Nome Novo"`. O papel lido no mês passado pode ter a resposta.
 - Vai procurar num site? `python3 ferramentas/nomes.py formas "Firmina Bem-te-vi"` dá grafias, abreviações, nome de casada e curinga.

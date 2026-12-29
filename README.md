@@ -69,7 +69,7 @@ E o visual? Também tem. No fim, a árvore sai em um arquivo que abre sem intern
 
 ## Como ele trabalha
 
-- **Sem teto.** Não para em 40 páginas nem pede licença a cada passo. Só para quando a fila acaba, o site avisa ou a decisão é sua.
+- **Sem teto.** Não para em 40 páginas nem pede licença a cada passo. Só para quando a fila acaba, o site avisa ou a decisão é sua. Seu plano é menor? Peça [rodadas curtas](metodos/23-rodadas-e-economia.md): a fila fica guardada e continua no dia seguinte.
 - **Cada passo tem nota**: provado, certo, provável, memória da família ou pista. O que liga você a um antepassado é cada passo de filho para pai. Um passo fraco derruba tudo o que está acima.
 - **Ninguém passa batido.** Todo papel é conferido com a lista inteira da família, nas grafias antigas. Você procura o bisavô e ele avisa que a madrinha é a sua outra trisavó.
 - **A tia vale mais que o arquivo.** Ele pergunta quem é o mais velho da família, prepara as perguntas e [cruza cada lembrança com papel](metodos/16-parente-mais-velho.md).
@@ -104,7 +104,7 @@ Achou dado de alguém neste repositório? [Avise em particular](https://github.c
 
 | Pasta | Conteúdo |
 |---|---|
-| [`metodos/`](metodos/) | 21 guias: [o roteiro](metodos/01-caminhos.md), [prova](metodos/02-prova.md), [FamilySearch](metodos/03-familysearch-buscar.md), [letra antiga](metodos/06-leitura-de-documentos.md), [certidões](metodos/07-certidoes.md), [inventários](metodos/08-inventarios-e-escrituras.md), [jornais](metodos/09-jornais.md), [escravidão](metodos/10-escravidao.md), [imigrantes](metodos/11-imigrantes.md), [lista de nomes e arquivos](metodos/15-nomes-e-arquivos.md), [o parente mais velho](metodos/16-parente-mais-velho.md), [Inquisição](metodos/18-inquisicao.md), [toponímia e desmembramentos](metodos/19-toponimia-e-desmembramentos.md), [povos indígenas](metodos/20-povos-indigenas.md) e mais |
+| [`metodos/`](metodos/) | 22 guias: [o roteiro](metodos/01-caminhos.md), [prova](metodos/02-prova.md), [FamilySearch](metodos/03-familysearch-buscar.md), [letra antiga](metodos/06-leitura-de-documentos.md), [certidões](metodos/07-certidoes.md), [inventários](metodos/08-inventarios-e-escrituras.md), [jornais](metodos/09-jornais.md), [escravidão](metodos/10-escravidao.md), [imigrantes](metodos/11-imigrantes.md), [lista de nomes e arquivos](metodos/15-nomes-e-arquivos.md), [o parente mais velho](metodos/16-parente-mais-velho.md), [Inquisição](metodos/18-inquisicao.md), [toponímia e desmembramentos](metodos/19-toponimia-e-desmembramentos.md), [povos indígenas](metodos/20-povos-indigenas.md) e mais |
 | [`fontes/`](fontes/) | Onde procurar, [no país](fontes/nacional.md) e [por estado](fontes/estados.md). O da [Bahia](fontes/bahia.md) é o mais completo. E a [lista de tudo o que usamos](fontes/lista.md): arquivos, livros, almanaques e jornais |
 | [`modelos/`](modelos/) | Dossiê, lista de nomes, proposta, diário, pedido de certidão, mensagem para primo |
 | [`ferramentas/`](ferramentas/) | Scripts em Python, sem instalar nada: grafias antigas, quem da família aparece num texto, índice de arquivos, busca em livros, leitura de matrícula com dígito verificador, GEDCOM, auditoria de datas e árvore em HTML |

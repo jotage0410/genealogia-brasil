@@ -761,8 +761,6 @@ def cmd_montar(args):
 
 
 def cmd_anotar(args):
-    if pode_estar_viva(args.nasceu, args.morreu):
-        sys.exit(f"{args.nome} nasceu há menos de {VIVO} anos e não tem óbito. Pode estar viva: não entra na lista.")
     nova = linha(args.nome, outras_formas="|".join(args.forma), sexo=args.sexo, nasceu=args.nasceu, morreu=args.morreu, lugares="|".join(args.lugar),
                  pais="|".join(args.pai_ou_mae), conjuge="|".join(args.conjuge), ramo=args.ramo, quem_e=args.quem, onde=args.onde)
     nova["tipo"] = args.tipo or ""
@@ -773,14 +771,29 @@ def cmd_anotar(args):
             for x in iguais:
                 print("  " + Pessoa(x).rotulo())
             sys.exit("Há mais de uma pessoa com esse nome. Mude no arquivo, ou use --novo se for outra.")
+        if pode_estar_viva(args.nasceu, args.morreu):
+            obito = ano_de(iguais[0]["morreu"]) if iguais else None
+            if not obito or obito < ano_de(args.nasceu):
+                sys.exit(f"{args.nome} nasceu há menos de {VIVO} anos e não tem óbito compatível. Pode estar viva: não entra na lista.")
         if iguais:
             nova["nome"] = iguais[0]["nome"]
-            diz = "Completei" if completar(iguais[0], nova) else "Nada novo em"
+            divergencias = []
+            for campo, nome in (("nasceu", "Nascimento"), ("morreu", "Óbito")):
+                antes, agora = iguais[0][campo], nova[campo]
+                if antes and agora and antes != agora:
+                    divergencias.append(f"{nome}: mantive {antes}, recebi {agora}.")
+            if completar(iguais[0], nova):
+                diz = "Completei"
+            else:
+                diz = "Confira as datas de" if divergencias else "Nada novo em"
             mudou_tipo = args.tipo and iguais[0]["tipo"] != args.tipo
             if mudou_tipo:
                 print(f"Era \"{iguais[0]['tipo']}\", agora é \"{args.tipo}\".")
                 iguais[0]["tipo"] = args.tipo
             print(f"{diz}: {Pessoa(iguais[0]).rotulo()}")
+            if divergencias:
+                print(*divergencias, sep="\n")
+                print(f"Confira a fonte antes de corrigir a lista em {args.lista}.")
         else:
             nova["tipo"] = args.tipo or "família"
             lista.append(nova)

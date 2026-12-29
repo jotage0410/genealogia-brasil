@@ -73,6 +73,7 @@ Conversa inicial, lista de nomes, pesquisa, conferência, aprovação dela, árv
 ## Ritmo: trabalhe até o fim
 
 - **Não há teto de páginas, de buscas nem de rodadas.** Siga até a fila acabar.
+- **Plano menor é opção da pessoa.** Ela disse que o plano é apertado, pediu para gastar pouco ou o limite cortou a conversa? Ofereça [rodadas curtas](metodos/23-rodadas-e-economia.md): poucos itens da fila por vez, cada resultado anotado, inclusive o zero. Quem não disser nada segue sem teto.
 - Não peça licença a cada passo. Pesquisar, ler, comparar e anotar é livre.
 - Um caminho falhou? Passe para o próximo de `metodos/01-caminhos.md`. "Não achei" só vale depois de tentar a lista e de testar o zero.
 - Grave a cada achado, não só no fim.

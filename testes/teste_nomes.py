@@ -75,6 +75,19 @@ class Lista(Base):
         self.assertIn("Firmina Bentevy", depois)
         self.assertIn("testemunha em 1871", depois)
 
+    def test_completar_nascimento_com_obito_ja_anotado(self):
+        self.nomes("anotar", "Rita Curió", "--morreu", "2010")
+        self.nomes("anotar", "Rita Curió", "--nasceu", "1930")
+        pessoa, = nomes.ler(self.lista)
+        self.assertEqual((pessoa["nasceu"], pessoa["morreu"]), ("1930", "2010"))
+
+    def test_obito_nao_vale_para_homonimo_ou_nascimento_posterior(self):
+        self.nomes("anotar", "Rita Curió", "--morreu", "2010")
+        antes = self.lista.read_bytes()
+        self.assertIn("não entra", self.nomes("anotar", "Rita Curió", "--novo", "--nasceu", "1930"))
+        self.assertIn("não entra", self.nomes("anotar", "Rita Curió", "--nasceu", "2012"))
+        self.assertEqual(self.lista.read_bytes(), antes)
+
     def test_vivo_nao_entra_por_anotar(self):
         self.assertIn("não entra", self.nomes("anotar", "Bento Curió", "--nasceu", str(nomes.HOJE - 40)))
         self.assertFalse(self.lista.exists())
@@ -84,6 +97,23 @@ class Lista(Base):
         self.nomes("anotar", "Bento Jatobá", "--nasceu", "1870", "--novo")
         self.assertEqual(len(nomes.ler(self.lista)), 2)
         self.assertIn("mais de uma", self.nomes("anotar", "Bento Jatobá", "--forma", "Bento Jatubá"))
+
+    def test_avisa_datas_diferentes_sem_substituir(self):
+        self.nomes("anotar", "Bento Jatobá", "--nasceu", "1810", "--morreu", "1880")
+        aviso = self.nomes("anotar", "Bento Jatobá", "--nasceu", "1811", "--morreu", "1881")
+        for valor in ("1810", "1811", "1880", "1881"):
+            self.assertIn(valor, aviso)
+        self.assertNotIn("Nada novo", aviso)
+        pessoa, = nomes.ler(self.lista)
+        self.assertEqual((pessoa["nasceu"], pessoa["morreu"]), ("1810", "1880"))
+        self.assertIn("Nada novo", self.nomes("anotar", "Bento Jatobá", "--morreu", "1880"))
+
+    def test_avisa_data_mesmo_ao_completar_outro_campo(self):
+        self.nomes("anotar", "Rita Curió", "--morreu", "1870")
+        aviso = self.nomes("anotar", "Rita Curió", "--morreu", "1871", "--lugar", "Vila Ipê")
+        self.assertIn("1871", aviso)
+        pessoa, = nomes.ler(self.lista)
+        self.assertEqual((pessoa["morreu"], pessoa["lugares"]), ("1870", "Vila Ipê"))
 
     def test_anotar_concorrente_nao_perde_nomes(self):
         script = RAIZ / "ferramentas" / "nomes.py"
