@@ -279,7 +279,7 @@ Os lugares são Dois Irmãos, Picada Verão, Walachai, Boa Vista do Herval e Pad
 
 Exemplo inventado: Bento Jatobá, evangélico, morreu em Dois Irmãos por volta de 1880, antes do cartório. Peça os óbitos de 1878 a 1882 com o sobrenome Jatobá.
 
-*Engana:* a tradução do livro II se diz provisória, sem revisão, então confira no original. Visto em 29/12/2026: só a descrição no catálogo. Os grupos de imagens 8019306 e 8019312 responderam "Unable to Display Image Group", e não li os livros.
+*Engana:* a tradução do livro II se diz provisória, sem revisão, então confira no original. Visto em 29/12/2026: só a descrição no catálogo. Os grupos de imagens 8019306 e 8019312 responderam "Unable to Display Image Group", e não li os livros. Dica de [mauricioblum](https://github.com/mauricioblum), no [PR 263](https://github.com/jotage0410/genealogia-brasil/pull/263).
 
 ### Colônia alemã católica: o casamento pode dizer a aldeia
 O assento traz os pais dos noivos. Quando um deles nasceu na Europa, pode trazer também a aldeia e o bispado. Isso dá o que falta para procurar o batismo lá.
