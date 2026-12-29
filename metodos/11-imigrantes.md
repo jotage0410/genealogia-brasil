@@ -104,9 +104,11 @@ Serve quando você sabe a **freguesia**, que é a paróquia de lá, e o FamilySe
 
 Exemplo inventado: o casamento de Bento Jatobá e Rita Curió, por volta de 1760. O livro de 1747 a 1779 diz na capa "v. L. 2/4". No fim do livro de 1779 a 1802 está o índice do anterior: "Bento Jatobá e Rita Curió, 91". Se a folha 90 é a imagem 97, a 91 é a 98.
 
-*Engana* quando os anos do livro têm buraco, ou quando a freguesia mudou de concelho. Alguns lugares, como Guimarães, Lamego, Açores e Madeira, usam o site deles, e o link leva para lá.
+*Engana* quando os anos do livro têm buraco, ou quando a freguesia mudou de concelho. Se o noivo é viúvo, o índice do FamilySearch às vezes põe a primeira esposa no lugar da mãe dele: leia a imagem antes de anotar os pais. Alguns lugares, como Guimarães, Lamego, Açores e Madeira, usam o site deles, e o link leva para lá.
 
 Testado em 27/12/2026: [imptrck](https://github.com/imptrck) leu batismos e casamentos de uma freguesia de Aveiro. Nós abrimos livros de uma freguesia do distrito do Porto e de uma do distrito de Lisboa. Os sites de Guimarães e Lamego não carregaram na hora, e o de Coimbra estava em manutenção.
+
+**Cidade do Porto:** busque o nome na coleção "Portugal, Porto, Registros Paroquiais, 1535-2006", do FamilySearch, anote a data e a freguesia e abra o livro pelo tombo.pt. Testado em 28/12/2026 em Santo Ildefonso: casamentos de 1842 a 1859 e batismos de 1847 a 1857 abriram, e os registros estavam na data do índice, com pais e avós. Dica de [ju-bi0207](https://github.com/ju-bi0207), na issue [191](https://github.com/jotage0410/genealogia-brasil/issues/191).
 
 O índice foi testado em 28/12/2026 em uma freguesia do distrito de Setúbal: três batismos e três casamentos achados por ele e lidos na imagem. Dica de [henriquedpl](https://github.com/henriquedpl), no [PR 88](https://github.com/jotage0410/genealogia-brasil/pull/88).
 
@@ -288,6 +290,8 @@ Exemplo inventado: Serafina Imbuia nasceu em 1871 na Vila do Cedro. O endereço 
 Escrito por [brunomartinsmv](https://github.com/brunomartinsmv), no [PR 27](https://github.com/jotage0410/genealogia-brasil/pull/27). Em 27/12/2026 ele viu quais endereços abrem.
 
 No mesmo dia testamos numa pesquisa de verdade, num comune pequeno do sul: nascimentos e casamentos de 1876 a 1909, achados livro por livro e lidos na imagem. Num livro de 29 páginas, abrimos 14 pelo endereço: 9 vieram na primeira vez, 3 na segunda e 2 não abriram. A busca por nome (*Cerca nei nomi*) foi testada depois: veja [a seção seguinte](#itália-a-busca-por-nome-do-antenati-e-o-comune-sem-livro). Dica de [rodrigoleonessa](https://github.com/rodrigoleonessa), no [PR 62](https://github.com/jotage0410/genealogia-brasil/pull/62).
+
+**Índice de dez anos.** A busca por nome falhou, mas você sabe o comune? Em **Cerca nei registri**, escolha o município e não ponha o ano. Procure *Nati, indici decennali* ou *Matrimoni, indici decennali*. Ache a letra, anote o ano e o número do ato e vá ao livro daquele ano. Exemplo inventado: na letra J, "Jatobello, Bento, 1876, n. 40"; no livro de 1876, procure o ato 40. *Engana* porque o número da imagem não é o do ato, e nem todo comune tem esse índice. Testado em 29/12/2026, com índices de 1871 a 1881 no Vêneto e um nascimento conferido; o site deu erro 403 em parte das vezes. Dica de [lucianolbasso-svg](https://github.com/lucianolbasso-svg), na issue [213](https://github.com/jotage0410/genealogia-brasil/issues/213).
 
 ### Itália: a busca por nome do Antenati, e o comune sem livro
 Serve em duas horas: quando você tem um sobrenome pouco comum e não sabe o comune, e quando sabe o comune, mas o portal não mostra os livros dele.

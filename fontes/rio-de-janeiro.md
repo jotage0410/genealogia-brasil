@@ -18,6 +18,41 @@ Quem conferiu e quando: brunomartinsmv, dezembro de 2026. O recenseamento de 192
 | [Recenseamento de 1920, donos de terra do Estado do Rio](https://biblioteca.ibge.gov.br/visualizacao/livros/liv17716.pdf), na Biblioteca do IBGE | Nome do dono e nome da fazenda, do sítio ou do lugar, município por município, em 1º de setembro de 1920. Não inclui a capital, que era Distrito Federal | Grátis, sem login. PDF com mais de 120 MB e **só imagem**: a busca de palavras não funciona. Veja no índice a página do município; no teste, a página do arquivo era a do livro mais 3. A lista não está em ordem alfabética, então leia inteira. "Herdeiros de" quer dizer dono morto: pode haver inventário. Leve o nome da fazenda para o [texto completo do FamilySearch](../metodos/03-familysearch-buscar.md#o-que-mais-rende) | testado em 27/12/2026: seis municípios do interior, cinco lidos inteiros. Um sobrenome apareceu no município vizinho ao que se procurava, e o nome da fazenda levou a um inventário |
 | [Genealogia Fluminense](http://www.marcopolo.pro.br/genealogia1/paginas/publ_rj.shtml), site de Marco Polo T. Dutra P. Silva | Famílias por região: Grande Rio, sul, serra, norte e lagos. Traz [povoadores da serra](http://www.marcopolo.pro.br/genealogia1/paginas/cantagalo_familias.shtml), de Lênio Luiz Richa (Cantagalo, Nova Friburgo, Duas Barras e vizinhos), e famílias de Itaperuna e Itaocara | Grátis, sem login. Abra a região, escolha o sobrenome e procure o nome na página inteira: genro e padrinho aparecem na página de outra família | testado em 27/12/2026: 43 páginas de Cantagalo, da serra e de Itaperuna. É trabalho de pesquisador, não o registro: vale como pista |
 
+### São João da Barra: inventários na busca por texto
+O registro civil e os livros de igreja de São João da Barra não têm índice por nome no FamilySearch. Os inventários da comarca têm outro caminho: estão nas coleções de inventários do Rio de Janeiro (*Probate Records* e *Probate Estate Case Files*, de 1891 a 1946) e entram na busca por texto completo.
+
+1. No [texto completo](https://www.familysearch.org/search/full-text/), com conta grátis, escreva o sobrenome composto entre aspas. Sem as aspas vem gente demais.
+2. Use o lugar "São João da Barra, Rio de Janeiro, Brasil". Depois repita sem lugar e com a cidade vizinha maior: o filtro segue o lugar do filme, que pode não ser o do fato.
+3. Leia o processo inteiro. O inventário traz viúva ou viúvo, filhos com idade e estado civil, netos de filho morto, bens e partilha.
+4. Olhe também as páginas de jornal oficial presas no meio: há edital que chama herdeiro, edital de casamento e lista de jurados.
+
+Exemplo inventado: `"Jatobá Curió"` com o lugar traz um inventário de 1937 com os dez filhos de Bento, idade por idade.
+
+*Engana* porque a leitura automática erra muito em letra à mão, e nem todo livro da comarca foi fotografado. Testado em 28/12/2026: um sobrenome raro trouxe 22 resultados em cinco coleções, todos da comarca, e um inventário com dez herdeiros. Dica de [FellipeMAF](https://github.com/FellipeMAF), na issue [195](https://github.com/jotage0410/genealogia-brasil/issues/195).
+
+### Niterói: índices de óbitos por livro, de 1930 a 1946
+Serve para achar um óbito que a busca por nome não traz, sem folhear o livro inteiro. São índices à mão de um dos cartórios de Niterói, de março de 1930 a outubro de 1946, com falha em 1945.
+
+1. Abra a [coleção do registro civil do Rio de Janeiro](https://www.familysearch.org/search/collection/1582573), com conta grátis. Escolha folhear as imagens, depois Niterói e, de novo, Niterói.
+2. Abra o "Índice de Óbitos" do período e vá à letra do **primeiro nome**. As letras ficam na margem direita.
+3. Cada linha traz o nome, às vezes o pai ou a mãe, e a folha. Abra o livro de óbitos do mesmo período nessa folha.
+
+Exemplo inventado: Bento Jatobá morreu em 1931. No índice de 1931, letra B, está "folha 40".
+
+*Engana* porque a cidade tem outros cartórios, e a mesma letra pode continuar depois de outra. Há também um "Índice de Óbitos 1889-1988", datilografado, com parte das imagens fechada. Visto em 28/12/2026 na letra J de três índices; o nome procurado não estava, e falta testar com um óbito que se sabe estar lá. Dica de [ju-bi0207](https://github.com/ju-bi0207), na issue [198](https://github.com/jotage0410/genealogia-brasil/issues/198).
+
+### Paracambi: livros de dois municípios na mesma pasta
+Paracambi virou município em 1960, juntando o 7º distrito de Vassouras (Tairetá) e o 3º de Itaguaí ([ficha do IBGE](https://biblioteca.ibge.gov.br/visualizacao/dtb/riodejaneiro/paracambi.pdf)). A pasta da cidade no FamilySearch guarda livros dos dois lados, sem avisar: nascimentos até agosto de 1932, óbitos até agosto de 1933 e casamentos de 1929 a 1936.
+
+1. Abra uma folha e leia o começo de um termo. Ele diz "sétimo distrito" de Vassouras ou "terceiro distrito" de Itaguaí.
+2. Anote o distrito junto com livro, folha e termo.
+3. A sua referência é de um distrito e o livro do site é do outro? O registro não está ali. Peça a certidão e diga o distrito antigo.
+4. Leia a margem do nascimento dos noivos: ela pode dizer com quem a pessoa casou, a data, o livro e a folha.
+
+Exemplo inventado: a margem do nascimento de Rita Curió, no distrito de Vassouras, diz que ela casou "neste distrito", livro 5, folha 80. O livro de casamentos do site é do distrito de Itaguaí. Não adianta folhear: peça a certidão.
+
+*Engana* porque a lista de livros pode crescer: confira de novo antes de pagar. Lido em 29/12/2026: o livro de nascimentos aberto é de Vassouras, e o de casamentos, de Itaguaí. De qual lado são os óbitos, falta ver. Dica de [ju-bi0207](https://github.com/ju-bi0207), na issue [202](https://github.com/jotage0410/genealogia-brasil/issues/202).
+
 ## Presencial
 
 **Arquivo Nacional**, na Praça da República, Rio de Janeiro ([gov.br/arquivonacional/pt-br](https://www.gov.br/arquivonacional/pt-br), página abriu em 27/12/2026). Guarda inventários antigos da Corte, livros de notas da capital, processos de estrangeiros e registros de entrada no porto do Rio.
