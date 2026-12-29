@@ -66,7 +66,7 @@ def ler(matricula):
     return {
         "cartório (código nacional)": n[:6],
         "ficha do cartório": FICHA + n[:6],
-        "acervo": "do próprio cartório" if n[6:8] == "01" else f"{n[6:8]}, de cartório incorporado",
+        "acervo": "do próprio cartório" if n[6:8] == "01" else f"{n[6:8]}, de cartório incorporado (veja \"Acervos recolhidos\" na ficha)",
         "ano do registro": ano_txt,
         "tipo": TIPOS[n[14]],
         "livro": str(int(n[15:20])),
