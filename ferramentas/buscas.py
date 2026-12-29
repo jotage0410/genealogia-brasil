@@ -16,6 +16,9 @@ Uso:
 Leu o resto depois? Anote de novo com o mesmo livro, nome, anos e modo, sem
 --falta. A linha nova fecha a velha.
 
+O site falhou? Ponha em --resultado o que ele disse, como "429", "sessão vencida"
+ou "Faça sua busca novamente". A busca não conta como feita e fica em "refazer".
+
 O diário é minha-familia/buscas.csv e abre no Excel. Cada busca é uma linha
 nova no fim, então vários agentes podem anotar ao mesmo tempo. O "ver" aceita
 grafia antiga (Mogi e Moji) e número com ou sem zeros na frente.
@@ -36,7 +39,8 @@ DIARIO = Path(__file__).resolve().parent.parent / "minha-familia" / "buscas.csv"
 COLUNAS = ["dia", "onde", "lugar", "anos", "procurei", "como", "li", "falta", "teste", "resultado", "link", "quem"]
 COMO = ("imagem", "transcrição", "busca", "índice", "livro")
 ZERO = re.compile(r"(nada|zero|0+(?!\d)|nao (ha|achei|achou|achado|encontr|aparece|consta|tem)|nenhum|ninguem|sem resultado)")
-FALHA = re.compile(r"\b(erro|falh|nao abri|nao carreg|fora do ar|nao pesquisad)")
+FALHA = re.compile(r"\b(erro|falh|nao abri|nao carreg|fora do ar|nao pesquisad|nao respond|nao funcion|em manutencao|tempo esgotado|captcha|"
+                   r"faca sua busca novamente|tente (novamente )?mais tarde|sessao (venc|expir)|(site|busca|acesso) (\w+ )?(bloque|caiu|travou))")
 # "429", "deu 503" e "403, acesso negado" são o site recusando. "403 fichas" é resultado de busca.
 CODIGO_DO_SITE = re.compile(r"(^|\b(http|deu|veio|codigo|resposta) )(401|403|429|50[234])(?=$|[,.;:)]| (do|da|no|na|e|por)\b)")
 SOLTAS = PARTICULAS | {"n", "s", "nossa", "senhora"}  # "N. S. do Monte" e "Nossa Senhora do Monte"

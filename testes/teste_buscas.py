@@ -84,6 +84,16 @@ class Diario(unittest.TestCase):
             self.anotar(onde=f"filme 482000{i}", como="busca", li="", resultado=achou)
         self.assertIn("O SITE FALHOU: REFAZER: 4", self.roda("faltando"), "número de fichas ou de página não é erro")
 
+    def test_recado_de_falha_do_site_nao_e_busca_feita(self):
+        recados = ("Faça sua busca novamente", "sessão vencida", "a sessão expirou", "tente novamente mais tarde", "tempo esgotado",
+                   "o site bloqueou a busca", "acesso bloqueado", "o site caiu no meio", "pediu captcha", "não respondeu", "não funcionou", "em manutenção")
+        for i, recado in enumerate(recados):
+            self.anotar(onde=f"filme {4830000 + i}", como="busca", li="", resultado=recado)
+        self.assertIn(f"O SITE FALHOU: REFAZER: {len(recados)}", self.roda("faltando"))
+        # Imagem trancada não é falha do site: não adianta refazer de casa
+        self.anotar(onde="filme 4840000", como="índice", li="", resultado="achei a ficha, imagem bloqueada")
+        self.assertIn(f"O SITE FALHOU: REFAZER: {len(recados)}", self.roda("faltando"))
+
     def test_planilha_que_trocou_o_separador_ou_as_letras(self):
         self.anotar()
         original = self.diario.read_text("utf-8-sig")
