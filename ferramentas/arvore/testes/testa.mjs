@@ -95,6 +95,12 @@ async function testa(b, arq, [tela, width, height]) {
   const temPista = await p.evaluate(() => [...PES.keys()].some(q => ePista(q))); await esp(300);
   if (temPista) ok(chaves[3] < chaves[2] || chaves[4] >= chaves[2], 'esconder as pistas não tirou ninguém da árvore');
 
+  // o irmão só tem o resumo, e a dúvida da data está nele: nascimento, se é "cerca de", morte e limite da morte
+  const duvida = (await p.evaluate(() => ['cerca de 1859 a 1921', 'cerca de 1859, morreu antes de 1921', 'nasceu em 1859, morreu por volta de 1921', 'batizada por volta de 1859, morreu antes de 1921', 'batizada em 1859, morreu em 1921'].map((anos, i) => {
+    const v = datas.confere().vidaIrm({ pos: 2, i: `teste${i}`, anos }), a = t => t == null ? '-' : Math.floor(t); return [a(v.nasc), v.nascTipo === 'cerca', a(v.morte), a(v.alto)].join(' ');
+  }))).join(', ');
+  ok(duvida === '1859 true 1921 -, 1859 true - 1921, 1859 false 1921 -, 1859 true - 1921, - false 1921 -', `datas: o resumo do irmão foi lido errado: ${duvida}`);
+
   // as abas e os botões dentro delas
   for (const a of n.abas) if (a !== 'arvore') {
     await p.click(`#abas [data-aba=${a}]`); await esp(150); await foto(a); await cabe(a); ok(await paginaAberta(a), `${a}: página vazia`);
