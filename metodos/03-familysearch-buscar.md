@@ -290,6 +290,20 @@ Antes de aceitar um zero, veja quanto do livro está no índice:
 
 **Quando engana:** a grafia pode ser outra no índice, então a conta pode ser um pouco melhor do que parece. E vale só para aquele livro: o vizinho pode estar bem indexado. Dica de [Slayther13](https://github.com/Slayther13), no [PR 50](https://github.com/jotage0410/genealogia-brasil/pull/50).
 
+### O teste da Maria: a máquina leu este livro? E até que ano?
+Antes de acreditar num zero, procure uma palavra que **tem** de existir ali. Em livro brasileiro de igreja ou de cartório, "Maria" serve quase sempre. São dois minutos, sem abrir imagem nenhuma.
+
+**No texto completo, para um livro só.** Busque `Maria` dentro do filme, com `q.text=Maria&q.groupName=000000000`.
+
+- Vieram dezenas? A máquina leu o livro, e o zero do seu sobrenome passa a dizer alguma coisa.
+- Veio zero, mesmo depois de recarregar? A máquina não leu. Nenhum zero dali vale: só folheando.
+
+**Exemplo inventado:** "Jatobá" dá zero num livro de nascimentos. "Maria" também. O problema é do livro, e não do Bento: ele entra na fila de folhear.
+
+**O que voltou no teste, de 25 a 27/12/2026:** em sete livros, "Maria" deu zero, e em nenhum deles o zero dos sobrenomes valia. Num volume de 1810 a 1818, deu 101 páginas, e ali o zero dos outros nomes pesou.
+
+**Quando engana:** o índice e o texto completo são bases separadas. Num livro de óbitos, o texto deu zero para todos os sobrenomes de uma família, e o índice do mesmo livro tinha dez registros dela. Faça o teste nos dois.
+
 ### A imagem para num ano, o índice vai muito além
 Para uma cidade, "o que o FamilySearch tem" são **duas coisas**, e elas não cobrem os mesmos anos:
 
