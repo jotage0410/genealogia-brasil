@@ -40,6 +40,7 @@ A [certidão de naturalização](https://www.gov.br/pt-br/servicos/obter-certida
 | Portugal | [Digitarq](https://digitarq.arquivos.pt), [tombo.pt](https://tombo.pt) (acha os livros de cada freguesia), [Nós, Portugueses](https://nosportugueses.pt/pt/paroquiais), [Repositório Genealógico Nacional](https://porgener.csarmento.uminho.pt/) (famílias já montadas, em poucas regiões). [Passaportes](#portugal-o-registro-de-passaporte) nos arquivos distritais |
 | Itália | [Portale Antenati](https://antenati.cultura.gov.it), registro civil por província, grátis e sem login. [Passo a passo](#itália-descobrir-o-comune-e-usar-o-portale-antenati) |
 | França: Córsega | [Arquivo da ilha](#frança-registro-civil-da-córsega), registro civil por comuna, grátis e sem cadastro |
+| Bélgica | [Registro civil por aldeia](#bélgica-registro-civil-por-aldeia), de 1796 a 1900, com lista de nomes por ano. Grátis, com conta |
 | Espanha | Registro civil da vila, de 1871 em diante, e o arquivo da diocese. [Passo a passo](#espanha-por-onde-começar) |
 | Alemanha | [Renânia do Norte-Vestfália](#alemanha-renânia-do-norte-vestfália), registro civil com foto. [Hesse Renano](#alemanha-hesse-renano-da-aldeia-ao-livro-da-igreja), lista de imigrantes e livros de igreja. Para o resto, [comece pela religião da família](#alemanha-o-resto-do-país) |
 | Holanda | [Open Archives](#holanda-quem-morreu-no-porto-antes-de-embarcar): óbito de emigrante que morreu no porto |
@@ -195,6 +196,21 @@ Exemplo inventado: o óbito de Bento Curió diz "natural da França, 80 anos" em
 *Engana* tomar "França" mais sobrenome italiano por prova: isso é só pista, até um registro dizer a comuna. Os anos mudam de uma comuna para outra.
 
 Em 28/12/2026 a lista de uma comuna abriu sem cadastro e trouxe 15 livros, de 1800 a 1902. Um livro de 1820 a 1839 abriu com 210 imagens, em italiano nas páginas que lemos, e nele achamos um nascimento e um casamento. O casamento trazia os pais dos noivos. Dica de [henriquedpl](https://github.com/henriquedpl), no [PR 76](https://github.com/jotage0410/genealogia-brasil/pull/76).
+
+### Bélgica: registro civil por aldeia
+Serve quando o papel do Brasil diz "natural da Bélgica" e dá o nome dos pais, mas a busca por nome não acha nada. Boa parte dos livros está em foto no FamilySearch, sem índice de nomes.
+
+1. Descubra a **aldeia** (*commune*). Procure em casamento, óbito e batismo dos filhos, também dos irmãos. Sem ela, teste o sobrenome na busca com o nome da província.
+2. No FamilySearch, abra **Pesquisa > Imagens** e escreva o lugar. Limpe os filtros antigos: o site guarda o último filme e esconde os outros.
+3. Dentro do livro, procure a lista alfabética de nomes. Há uma por ano e outra por década (*table décennale*), para nascimentos, casamentos e óbitos.
+4. Comece pelo **casamento**. Ele diz o dia e o lugar em que nasceram os noivos, os pais, onde moravam e, se já tinham morrido, quando e onde.
+5. Com esses dados, suba para o casamento dos pais e repita.
+
+Exemplo inventado: Bento Jatobá casa no Sul em 1894, "natural da Bélgica", filho de Simão e Rita Curió. A lista de 1861 da aldeia traz o nascimento dele. O casamento dos pais, de 1860, dá os quatro avós.
+
+*Engana:* a idade dita no Brasil pode errar em cinco anos ou mais, então olhe dez anos de listas. O sobrenome muda de grafia de um livro para o outro. Entre 1793 e 1805 as datas estão no calendário da Revolução Francesa (*floréal an onze*) e precisam ser convertidas. Filho "natural" pode ter o pai citado, se ele o reconheceu.
+
+Testado em 28/12/2026 em uma aldeia da província de Namur, [Orchimont](https://www.familysearch.org/pt/records/images/search-results?place=6735712&page=1): há registro civil de 1796 a 1900 e livros de igreja de 1655 a 1796. Lidos nascimentos de 1861 a 1870 e três casamentos, de 1826 a 1860. Os livros da igreja e as outras aldeias não foram testados.
 
 ### Alemanha: Renânia do Norte-Vestfália
 Serve quando a busca pelo nome não achou nada. O arquivo estadual tem **duas listas**: a dos livros com foto e a dos livros com índice de nomes. A segunda é menor.
