@@ -16,6 +16,7 @@ Guia escrito a partir de pesquisa real, em dezembro de 2026. O aviso sobre os ca
 | [Escrituras de Salvador, projeto EAP703](https://eap.bl.uk/project/EAP703) | Livros de notas antigos, fotografados com a Biblioteca Britânica | O índice por nome é do Arquivo Público. Pede verificação humana uma vez; depois vá devagar |
 | [Acervo do Tribunal de Justiça](https://acervo.tjba.jus.br/ConsultaWeb) | Diário Oficial e Diário da Justiça antigos, com busca por frase | Edital de casamento, eleitor, nomeação, recurso trabalhista. Cada volume é um PDF: anote o volume e a página |
 | [Hemeroteca, por estado](https://memoria.bn.gov.br/hdb/uf.aspx) | Jornais de Salvador e do interior | O nome do jornal pode não trazer a cidade |
+| [Jornais de Caetité](https://arquivocaetite.uneb.br/jornais), no Arquivo Público Municipal | *A Penna*, de 1897 a 1943, e mais sete jornais da cidade, até 1958. São 853 edições, com as páginas em foto | Grátis, sem login. A busca do site não lê o texto do jornal: veja o passo a passo em [Fora de Salvador](#fora-de-salvador) |
 | Braz do Amaral, [*Historia da Bahia do Imperio á Republica*](https://www2.senado.leg.br/bdsf/handle/id/660943) | O que aconteceu em cada governo | Para dar contexto à história |
 
 Livros, almanaques e jornais da Bahia, um por um: [lista.md](lista.md).
