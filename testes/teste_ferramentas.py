@@ -39,6 +39,12 @@ class Grafias(unittest.TestCase):
             self.assertTrue(re.fullmatch(grafias.expressao(nome), espera), nome)
         self.assertTrue(re.fullmatch(grafias.expressao("Sousa"), "soza"))
 
+    def test_ei_e_ai_que_a_fala_encurta(self):
+        for nome, espera in (("Ribeiro", "ribero"), ("Peixoto", "pexoto"), ("Paixão", "paxao"), ("Queirós", "queros"), ("Meireles", "meyreles")):
+            self.assertIn(espera, grafias.variantes(nome), nome)
+            self.assertTrue(re.fullmatch(grafias.expressao(nome), espera), nome)
+        self.assertFalse(re.fullmatch(grafias.expressao("Leitão"), "letao"), "só antes de j, r e x")
+
     def test_nao_dobra_a_primeira_letra(self):
         self.assertFalse([v for v in grafias.variantes("Menezes") if v.startswith("mm")])
 

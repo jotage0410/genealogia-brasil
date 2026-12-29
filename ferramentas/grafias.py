@@ -38,6 +38,8 @@ TROCAS = [
     (r"dd|d", ["d", "dd"]),
     (r"ei?a(?=s?$)", ["eia", "ea", "eya"]),
     (r"y|i", ["i", "y", "e"]),
+    (r"e[iy](?=[jrx])", ["ei", "ey", "e"]),
+    (r"a[iy](?=x)", ["ai", "ay", "a"]),
     (r"e", ["e", "i"]),
     (r"ou", ["ou", "o", "oi", "u", "ov"]),
     (r"o", ["o", "u"]),
