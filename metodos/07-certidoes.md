@@ -52,6 +52,15 @@ python3 ferramentas/matricula.py "000000 01 55 1935 1 00012 034 0000567 17"
 
 Cuidado: matrícula de pessoa viva é dado pessoal. Não ponha em lugar público.
 
+## Filho adotivo: onde está o papel, em cada época
+"Foi criado por outra família" muitas vezes nunca virou papel. Quando virou, o lugar depende do ano:
+
+| Quando | Como se adotava | Onde procurar |
+|---|---|---|
+| 1828 a 1916 | O juiz de primeira instância confirmava a adoção ([lei de 22/09/1828](https://www2.camara.leg.br/legin/fed/lei_sn/1824-1899/lei-38218-22-setembro-1828-566210-publicacaooriginal-89826-pl.html), art. 2º) | Processos da comarca, no fórum ou no arquivo público |
+| 1917 a 1990 | Por **escritura pública** ([Código Civil de 1916](https://www.planalto.gov.br/ccivil_03/leis/l3071.htm), art. 375) | Livros de notas do tabelião. E na margem do nascimento, desde o [regulamento de 1928](https://www.planalto.gov.br/ccivil_03/decreto/1910-1929/d18542.htm), art. 110 |
+| 1965 em diante, para criança | Também por sentença, em segredo ([Lei 4.655](https://www.planalto.gov.br/ccivil_03/leis/1950-1969/l4655.htm)). Desde o [ECA](https://www.planalto.gov.br/ccivil_03/leis/l8069.htm), de 1990, só assim | Não há o que procurar: o registro antigo é cancelado, e a certidão não conta |
+
 ## Certidão que dá outro avô
 Quando a certidão de um irmão traz um avô diferente, não troque a árvore na hora. Compare os sobrenomes: se o "avô" tem o sobrenome de solteira da avó, pode ser o pai dela. Aí o papel trocou o avô pelo bisavô.
 
