@@ -12,7 +12,7 @@ Estão no [Digitarq](https://digitarq.arquivos.pt), da Torre do Tombo, com image
 4. Abra a ficha. Quando foi tratada pelo arquivo, a aba "Descrição" traz naturalidade, morada, pais, cônjuge, estado civil, acusação e as datas de prisão, sentença e auto-da-fé. Veja também "Atores relacionados".
 5. Para as fotos, use o botão que diz quantos ficheiros o processo tem. Cada imagem é uma página, numerada em sequência.
 
-Número com sufixo, como "proc. 1234-1", costuma ser de outra pessoa da mesma casa, processada na mesma época. Vale abrir.
+Número com sufixo, como "proc. 1234-1", costuma ser de outra pessoa da mesma casa, processada na mesma época. Vale abrir. A ficha do "-1" diz "sem imagem"? Leia o campo de história da ficha. "Encontra-se cosido ao processo n.º 1234" quer dizer que as folhas do "-1" foram costuradas no processo principal e estão nas imagens dele, em sequência. Exemplo inventado: as folhas 56 a 218 do 1234-1 começam na imagem 113 do 1234. Testado em 28/12/2026, num processo de Coimbra.
 
 ## Não trocar de pessoa
 
@@ -30,6 +30,33 @@ A ficha pode dizer "filha de [Simão Jatobá] e de Rita Curió". **O que está e
 - Trate como **provável** até achar o nome escrito no processo.
 - Se as partes legíveis do processo só citam a mãe, isso é informação. Não complete o pai por palpite (veja [prova](02-prova.md)).
 - Um nome estranho na tradição da família pode ser leitura errada de uma abreviatura. "Vio.te", por exemplo, é "Violante" e pode virar outro nome numa cópia mal lida.
+
+## Coimbra e Évora: a ficha por endereço e as siglas antigas
+
+### A ficha e as imagens pelo endereço
+O Digitarq também responde por endereço, sem login. Serve para ler a filiação de vários processos de um período sem abrir um por um, e para achar a sessão de genealogia sem folhear o processo inteiro.
+
+1. **Busca:** `https://digitarq.arquivos.pt/api/docs/search?query="Processo de NOME"&dateInitial=AAAA-MM-DD&dateFinal=AAAA-MM-DD&fromIndex=0`. Vêm 10 resultados por vez. Pedir mais com `max` não funciona: troque `fromIndex` por 10, 20, 30.
+2. **Ficha:** `https://digitarq.arquivos.pt/api/docs/details/ID`, com o ID que veio na busca. O campo `description` traz naturalidade, morada, pais, cônjuge, datas de prisão e de sentença e o auto-da-fé.
+3. **Imagens:** `https://digitarq.arquivos.pt/api/rdigital/ID?max=1000` lista as folhas digitalizadas. `filesCount` igual a 0 quer dizer que o processo só tem a ficha.
+4. **A genealogia:** nos processos de Coimbra do século 18 que lemos, a sessão de genealogia vem depois do inventário e da primeira confissão, com a palavra "Genealogia" no alto da folha. Abra uma imagem a cada 10 ou 20 para achar o trecho.
+
+Peça uma coisa de cada vez. Se vier o erro 429, o site está pedindo para esperar: pare um pouco antes de seguir. Não é para baixar o arquivo em massa.
+
+**Exemplo inventado:** a busca "Processo de Bento Jatobá" entre 1700 e 1705 dá um ID. A ficha diz "Pai: Simão Jatobá, sapateiro; Mãe: Rita Curió". Nas imagens 40 a 45, a genealogia diz os irmãos, os filhos e a idade de cada um.
+
+**Quando engana:** buscar pelo nome da aldeia não traz todos os réus de lá, porque a busca não lê a descrição inteira. Busque pelo nome do réu. Há fichas "Documento em falta". Testado em 28/12/2026, em quatro processos de Coimbra do século 18, lidos na imagem. Dica de [helommr](https://github.com/helommr), no [PR 165](https://github.com/jotage0410/genealogia-brasil/pull/165).
+
+### "R.C." e "M.C." não são a sentença
+Nas fichas que vieram da base antiga de 1995 (elas dizem "Este registo foi migrado de uma base de dados Oracle"), o campo "Outros Dados" começa muitas vezes com **R.C.**, **M.C.** ou **M.M.C.** Isso é o **estado de conservação** do processo: razoável, mau, muito mau. Não quer dizer "reconciliado" nem "relaxado em carne".
+
+- A prova está na mesma ficha: mais abaixo, "Características físicas" diz "Razoável" quando há R.C., e "Má" quando há M.C. As fichas com M.M.C. dizem "retirado da leitura".
+- Há fichas com "R.C." que dizem, à parte, "mais tarde, foi reconciliado".
+- A ficha só tem "R.C."? Ela não diz nada da sentença. Procure nos processos de parentes, digitalizados: a confissão ou a genealogia costuma dizer "foi relaxado à justiça secular" ou "faleceu nos cárceres". As fichas novas escrevem a pena por extenso ("Sentença: auto-da-fé de ...").
+
+**Exemplo inventado:** "Outros Dados: R.C.; termo de soltura em 1660-05-24" quer dizer processo em estado razoável e réu solto no dia seguinte ao auto. Uma ficha só com "R.C." e sem termo de soltura pode ser de um réu relaxado.
+
+**Quando engana:** o Digitarq não explica a sigla em lugar nenhum, e é fácil ler R.C. como "reconciliado". Testado em 28/12/2026: uma ficha antiga só com "R.C." era de um réu relaxado num auto-da-fé, o que a confissão do filho, em outro processo, mostrou. Dica de [helommr](https://github.com/helommr), no [PR 165](https://github.com/jotage0410/genealogia-brasil/pull/165).
 
 ## O que ler
 
@@ -52,6 +79,7 @@ A ficha pode dizer "filha de [Simão Jatobá] e de Rita Curió". **O que está e
 - **Denunciações e Confissões** das visitações da Bahia e de Pernambuco foram publicadas. Servem mesmo para quem nunca foi preso: veja [a família nos depoimentos](#a-família-nos-depoimentos).
 - **José Antônio Gonsalves de Mello, *Gente da Nação*** reúne famílias cristãs-novas de Pernambuco, com os processos citados.
 - **[BRASILHIS](https://brasilhis.usal.es)**, da Universidade de Salamanca, tem fichas de pessoas ligadas ao Brasil de 1580 a 1640, muitas com filiação, casamento e a fonte de onde vieram.
+- **Joy Oakley, *Lists of the Portuguese Inquisition*, vol. III, Coimbra 1565–1781** (Society of Heshaim, Londres, 2021) transcreve as listas dos autos-da-fé, com a sentença de cada réu. O índice de nomes e de lugares está num PDF grátis no site [sephardi.org.uk](https://www.sephardi.org.uk) (arquivo "Portuguese-inquisition-Vol-III-summary.pdf"). Procure "Sobrenome, Nome". Página sem † é do réu; página com † é de um parente citado na entrada de outro réu. Com o número da página, peça o livro impresso numa biblioteca. O PDF só traz o índice, não a sentença, e a cópia do texto pode juntar números: "952" pode ser a página 95 duas vezes. Usado em 28/12/2026 para achar réus de Coimbra; o livro impresso não foi visto.
 
 Livro e base são pista com página. Duas obras que repetem a mesma genealogia, uma copiando a outra, contam como uma prova só. Certificado de comunidade judaica feito para pedido de nacionalidade costuma se apoiar nessas genealogias publicadas: é pista forte, não prova de cada passo.
 

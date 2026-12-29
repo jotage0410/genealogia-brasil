@@ -1,6 +1,10 @@
-# Pessoa travou: ande para os lados
+# Pessoa travou: ande para os lados (opcional)
 
-Serve para quem pesquisa, gente ou IA. Quando uma pessoa trava, não insista só nela. Os papéis dos **irmãos, cunhados, tios e primos** dizem o que o dela cala, e parte deles está fora do FamilySearch: jornal, inventário, imóvel, artigo.
+**É opcional.** Só entra quando quem pesquisa pede, ou diz sim quando o Claude oferece. Leva tempo e gasta mais.
+
+**O objetivo é subir:** achar os pais e os avós de quem travou. Não é para encher a árvore de primos.
+
+Quando uma pessoa trava, não insista só nela. Os papéis dos **irmãos, cunhados, tios e primos** dizem o que o dela cala, e parte deles está fora do FamilySearch: jornal, inventário, imóvel, artigo.
 
 Este guia junta, em uma ordem só, caminhos que já estão em [o roteiro](01-caminhos.md) (10, 12, 13, 14, 42, 83 e 111) e acrescenta a tabela de fontes por parente. Não substitui nenhum deles.
 
@@ -33,7 +37,7 @@ Os que apareceram **sem grau** também entram, com "ligação: ?". Testemunha re
 | **Padrinho ou compadre** | casamento dele; batismo dos filhos dele | quem repete na família é tio ou cunhado (caminho 13) |
 
 ## 4. Fora do FamilySearch, para o mesmo parente
-Cada parente achado vira uma nova rodada de busca, em fontes diferentes. Não pare no FamilySearch:
+Comece pelo parente que tem mais chance de dizer os pais ou os avós. Não pare no FamilySearch:
 
 | Fonte | O que buscar do parente | Guia |
 |---|---|---|
@@ -52,7 +56,9 @@ Cada parente achado vira uma nova rodada de busca, em fontes diferentes. Não pa
 4. Registre também o zero, com o parente, a fonte e a data.
 
 ## 6. Quando parar
-Quando a tabela acima foi passada para cada parente da lista, e o que sobrou é papel que só se acha fora da internet. Aí a pergunta é para o parente mais velho: [as perguntas prontas](16-parente-mais-velho.md).
+Achou os pais da pessoa, com prova? Pare e volte a subir por eles.
+
+Não achou? Pare quando a tabela acima foi passada para cada parente da lista, e o que sobrou é papel que só se acha fora da internet. Aí a pergunta é para o parente mais velho: [as perguntas prontas](16-parente-mais-velho.md).
 
 ## Exemplo inventado
 Rita Curió não tem batismo achado: o livro da freguesia tem buraco de 1880 a 1884. A busca por Rita deu zero. Passando pelos lados:
@@ -68,4 +74,4 @@ Rita Curió não tem batismo achado: o livro da freguesia tem buraco de 1880 a 1
 - Muito parente de uma vez vira caça a homônimo. Comece pelos irmãos e só desça para primo quando os irmãos acabaram.
 
 ## Como foi testado
-**Não foi testado como um todo.** Os caminhos citados (10, 12, 13, 14, 42, 83, 111) vêm do [roteiro](01-caminhos.md), e não foram testados de novo aqui. A ordem e a tabela por parente são novas. Quem usar, conte o que deu: o que valeu, o que não valeu, e em que fonte.
+**Não foi testado como um todo.** Os caminhos citados (10, 12, 13, 14, 42, 83, 111) vêm do [roteiro](01-caminhos.md), e não foram testados de novo aqui. A ordem e a tabela por parente são novas. Quem usar, conte o que deu: o que valeu, o que não valeu, e em que fonte. Guia de [virgiliojr94](https://github.com/virgiliojr94), no [PR 110](https://github.com/jotage0410/genealogia-brasil/pull/110).
