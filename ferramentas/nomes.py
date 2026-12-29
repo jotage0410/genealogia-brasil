@@ -52,11 +52,15 @@ andre andrea andreas
 antonia ant.a antonietta
 antonio ant.o anton
 baptista batista bap.ta bapt.a battista
+barbara barbora barb.a
 bartolomeu bartholomeu barth.eu bartolomeo
+benedita benedicta bened.a
+benedito benedicto bened.o bened.to
 bento b.to benedetto
 bernarda
 bernardino bern.no bernard.no
 bernardo bern.do bernard.o
+brigida brizida brisida
 caetano caet.o gaetano
 candida
 candido
@@ -74,11 +78,13 @@ domingos dom.os doming.os domenico
 eduardo
 elisa eliza elisia
 emilia em.a
+escolastica escholastica scholastica
 estacio
 estevao estevam est.vam stefano
 eugenia
 eugenio
 eulalia
+ezequiel ezechiel
 felicia felicidade
 felipe filipe philippe phelippe felippe filippo
 fernando fern.do ferdinando
@@ -94,8 +100,11 @@ gregorio greg.o
 guilherme guilh.e guglielmo wilhelm
 helena elena
 henrique henr.e enrico heinrich
+hermenegildo ermenegildo hermenigildo
+ildefonso idelfonso
 inacia ignacia ign.a ign.ca
 inacio ignacio ign.o ign.co ignazio
+ines ignez ignes inez agnes agnese
 isabel izabel ysabel iz.el izab.el isab.el isabella elisabetta
 jacinta jacintha hyacintha
 jacinto jacintho hyacintho
@@ -125,6 +134,7 @@ luisa luiza l.za luigia
 libania
 luciana
 luciano
+madalena magdalena magd.a maddalena
 manoel manuel m.el man.el mel manel
 manoela manuela m.la man.la
 margarida marg.da margherita margarete
@@ -132,6 +142,7 @@ maria m.a mar.a
 mariana marianna mar.na marian.a
 martinho mart.o martino martin
 mateus matheus math.s matteo
+micaela michaela
 miguel mig.el michele michael
 narcisa
 narciso
@@ -141,10 +152,12 @@ paulina
 paulino
 paulo paolo paul
 pedro p.o ped.o pietro peter
+petronilha petronila petronilla
 quiteria quit.a
 rafael raphael raffaele
 raimunda raymunda
 raimundo raymundo
+raquel rachel rachele
 rita
 rosa roza rosina
 salvador salv.or salvatore
@@ -232,11 +245,25 @@ def cortes(palavra):
     return {palavra} | {palavra[:i] + palavra[i + 1:] for i in range(len(palavra))}
 
 
+# "Nogr.a", "Med.os" e "Guim.es": letras do começo do sobrenome, ponto e o final.
+ABREVIADO = re.compile(r"([a-z]{3,})\.([a-z]{1,3})")
+
+
+def abrevia(escrito, sobrenome):
+    """"nogr.a" pode ser "nogueira"? As letras vêm na mesma ordem, e o final é igual."""
+    m = ABREVIADO.fullmatch(escrito)
+    if not m or escrito[0] != sobrenome[0] or not sobrenome.endswith(m.group(2)):
+        return False
+    comeco = iter(sobrenome[: -len(m.group(2))])
+    return all(letra in comeco for letra in m.group(1))
+
+
 class Leitor:
     """Diz que palavras do texto podem ser cada palavra da lista."""
 
     def __init__(self, vocabulario):
         self.vocabulario = vocabulario
+        self.abreviadas = [v for v in vocabulario if ABREVIADO.fullmatch(v)]
         self.memoria = {}
         self.por_corte = {}
         for v in vocabulario:
@@ -256,6 +283,12 @@ class Leitor:
             if len(palavra) > 3 and palavra.isalpha():
                 rx = re.compile(expressao(palavra))
                 achadas.update((v, 1) for v in self.vocabulario if rx.fullmatch(v))
+            if not prenome and len(palavra) > 3:
+                for v in self.abreviadas:
+                    if abrevia(v, palavra):
+                        # "Ferr.a" é Ferreira antes de ser Ferrara: o sobrenome raro fica em dúvida
+                        comum = palavra not in COMUNS and any(abrevia(v, c) for c in COMUNS)
+                        achadas[v] = 2 if comum else 1
             if prenome and palavra in GRUPO:
                 achadas.update((v, 1) for v in PRENOMES[GRUPO[palavra]] if v in self.vocabulario)
                 # João e Joana, Francisco e Francisca: outro grupo é outra pessoa
@@ -421,6 +454,8 @@ def da_arvore(pasta):
     def viva(x, nasceu, morreu, geracao):
         if x.get("vivo") is not None:
             return bool(x["vivo"])
+        if nasceu:  # "entre 1900 e 1950" vale 1950; "depois de 1900" vale como sem data
+            nasceu = _monta.nasceu_ate(HOJE, nasceu, (x.get("nasc") or {}).get("texto"), x.get("anos"))
         return not morreu and (nasceu > HOJE - VIVO if nasceu else geracao <= 3)
 
     def anos(x):
@@ -570,6 +605,10 @@ class Pagina:
         perto = [a for k, a in self.anos if abs(k - i) <= 40]
         return max(perto or [a for _, a in self.anos], default=None)
 
+    def sobrenome(self, i):
+        """A palavra i, se pode ser sobrenome. "mor.es" e "nat.al" são "moradores" e "natural", não Moraes e Natal."""
+        return "" if "." in self.baixo[i] and self.itens[i][0][0].islower() else self.baixo[i]
+
     def nome_a_partir(self, i, maximo=5):
         """Posições das palavras do nome que começa em i, até a pontuação ou "filho de"."""
         saida, j = [i], i + 1
@@ -639,11 +678,11 @@ def procurar(paginas_do_texto, pessoas, ano=None):
                 for s in resto:
                     formas = leitor.formas(s)
                     for j in seguinte:
-                        if f.baixo[j] in formas and j not in achadas:
+                        if f.sobrenome(j) in formas and j not in achadas:
                             achadas[j] = (s, formas[f.baixo[j]])
                             break
                 invertido = False
-                if not achadas and i >= 2 and f.baixo[i - 1] == "," and f.baixo[i - 2] in leitor.formas(resto[-1]):
+                if not achadas and i >= 2 and f.baixo[i - 1] == "," and f.sobrenome(i - 2) in leitor.formas(resto[-1]):
                     achadas[i - 2] = (resto[-1], leitor.formas(resto[-1])[f.baixo[i - 2]])  # "Jatobá, Bento"
                     invertido = True
                 ditas = {s for s, _ in achadas.values()}
@@ -1032,4 +1071,6 @@ def main():
 
 
 if __name__ == "__main__":
+    from saida import acentos
+    acentos()
     main()

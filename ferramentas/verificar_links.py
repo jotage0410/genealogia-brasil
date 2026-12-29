@@ -30,6 +30,8 @@ PADRAO_PASTAS = ("fontes", "metodos")
 PADRAO_ARQUIVOS = ("README.md", "CONTRIBUTING.md")
 IGNORAR_DOMINIOS = ("exemplo.com", "exemplo.test", "example.com", "localhost", "127.0.0.1")
 WAF_MARCAS = ("pardon our interruption", "incapsula", "cloudflare", "captcha", "access denied", "verify you are human")
+# Página boa também carrega arquivo de cdnjs.cloudflare.com ou o recaptcha de um formulário: endereço não é aviso de bloqueio
+ENDERECOS = re.compile(r"""\b(?:src|href)\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)""")
 UA = "Mozilla/5.0 (compatible; GenealogiaBrasilLinkCheck/1.0; +https://github.com/jotage0410/genealogia-brasil)"
 
 
@@ -96,6 +98,7 @@ def testar_url(url, timeout=12):
         with urllib.request.urlopen(req, timeout=timeout, context=ctx) as r:
             status = getattr(r, "status", 200)
             corpo = r.read(2048).decode("utf-8", errors="ignore").lower() if metodo == "GET" else ""
+            corpo = ENDERECOS.sub("", corpo)
             if any(m in corpo for m in WAF_MARCAS):
                 return "bloqueado", f"HTTP {status} (verificação humana ou WAF)"
             return "ok", f"HTTP {status}"
@@ -277,4 +280,6 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    from saida import acentos
+    acentos()
     main()
