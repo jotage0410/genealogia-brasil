@@ -65,8 +65,8 @@ def pedacos(nome):
             m = re.compile(padrao).match(nome, i)
             if m and m.group():
                 atual = "c" if m.group() == "ç" else m.group()
-                # letra dobrada no começo do nome quase não existe
-                saida.append((atual, [t for t in trocas if t != atual and (i or t[:1] != t[1:2])]))
+                # letra dobrada no começo do nome quase não existe; H que cai (troca vazia) existe
+                saida.append((atual, [t for t in trocas if t != atual and (i or not t or t[:1] != t[1:2])]))
                 i = m.end()
                 break
         else:
