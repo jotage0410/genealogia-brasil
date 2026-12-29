@@ -27,5 +27,18 @@ Em árvore coletiva, outro parente pode ter feito a mesma pessoa com o nome erra
 
 Unir mexe no trabalho de outra pessoa. Por isso a decisão é sempre de quem é dono da pesquisa, par por par ou pela lista.
 
+## Ao juntar dois arquivos GEDCOM, confira as fontes pelo evento
+
+Uma fonte pode continuar na lista de documentos e perder a ligação com o nascimento que ela comprova. Para descobrir se isso aconteceu, abra o nascimento na árvore que saiu da união e veja se consegue chegar aos dois documentos por ali.
+
+1. Guarde os originais e trabalhe com cópias. No [GED Merge](https://gedmerge.com/), em **Merge**, abra a sua em **Main GEDCOM file** e a outra em **Incoming GEDCOM, CSV or spreadsheet**.
+2. Compare pais, cônjuge e datas antes de usar **Confirm**. Se ainda houver dúvida sobre a pessoa, deixe o par para depois.
+3. Se as duas notas e as duas fontes servirem, escolha **B** (*Keep both*) em **Notes** e também em **Source** dentro de **Birth**. São escolhas separadas.
+4. Use **Save GEDCOM** e **Download GEDCOM**. Salve como outro arquivo. Abra o resultado numa árvore vazia e confira as notas na pessoa e as duas referências no nascimento.
+
+**Exemplo inventado.** Na primeira árvore, o nascimento de Rita Curió cita o registro civil. Na segunda, cita um batismo que informa o dia do nascimento. Depois da união, abra o nascimento de Rita e siga cada referência até o respectivo documento.
+
+**Teste de 29/12/2026.** Em dois arquivos fictícios com homônimos, o [programa nesta versão](https://github.com/rodoslovje/ged-merge/tree/1224d5595a46ec39620f860cc84a62b6e3efeff5) sugeriu o par com os mesmos pais. Sem escolher os campos, a nota recebida ficou de fora e só a primeira fonte continuou ligada ao nascimento. Com as duas escolhas acima, ficaram as duas notas e as duas referências. O teste usou as funções do programa. Os nomes dos botões foram conferidos no código da interface em inglês.
+
 ## Escrever para quem fez
 Pode ser um primo com foto, certidão e história. Modelo em `modelos/MENSAGEM.md`. Quem manda lê e aprova o texto. Sem citar gente viva e sem pesquisar quem é a pessoa da conta.
