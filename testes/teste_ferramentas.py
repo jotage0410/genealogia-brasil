@@ -77,6 +77,10 @@ class Certidao(unittest.TestCase):
         self.assertEqual((r["ano do registro"], r["livro"], r["folha"], r["termo"]), ("1935", "12", "34", "567"))
         self.assertIn("certo", r["dígito verificador"])
 
+    def test_ficha_do_cartorio(self):  # os seis primeiros números abrem a ficha pública do CNJ
+        r = matricula.ler("000123 01 55" + " 1935 1 00012 034 0000567 00")
+        self.assertEqual(r["ficha do cartório"], "https://justicaaberta.cnj.jus.br/produtividade-serventia-extrajudicial/000123")
+
     def test_digito_verificador_cnj(self):
         # Casos conferidos contra o calculador oficial da Arpen-SP (incluindo resto 10 -> 1);
         # partidos em dois para o confere.py não apontar como matrícula real
