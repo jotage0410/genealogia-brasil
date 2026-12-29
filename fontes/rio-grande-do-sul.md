@@ -42,7 +42,7 @@ Exemplo inventado: a busca por `Jatobá` traz o testamento de Bento Jatobá, com
 *Engana* de quatro jeitos. A busca é por som e mistura sobrenomes parecidos. A comarca pode ser a da cidade vizinha: olhe também o município. Data `01/01` parece só preenchimento: conte com o ano. E o mesmo nome pode aparecer como morto e como inventariante, o que pode ser erro do índice. Testado em 28/12/2026.
 
 ### Colonos chegados a Porto Alegre de 1857 a 1863
-O livro diz o dia da chegada e a colônia de destino. Tem um índice datilografado por sobrenome, mas a busca por nome do FamilySearch pode não mostrar: é preciso folhear.
+O livro diz o dia da chegada e a colônia de destino. Tem um índice datilografado por sobrenome. A busca comum por nome pode não mostrar este livro, mas a busca por texto entra no filme: [comece por ela](#o-mesmo-filme-pela-busca-de-texto) e folheie se vier zero.
 
 1. Abra o [filme 008162683](https://www.familysearch.org/search/film/008162683?cat=1148359) com a conta aberta. São 3.181 imagens; este livro é o item 3.
 2. Fique nas miniaturas. A primeira imagem do filme tem cadeado, e abrir por ela dá "Image Restricted".
@@ -53,6 +53,27 @@ O livro diz o dia da chegada e a colônia de destino. Tem um índice datilografa
 Exemplo inventado: o índice diz "Jatobá, Bento, 9". A página 9 está na imagem 348.
 
 *Engana* de dois jeitos. Nas páginas lidas de 1857, a família aparece só com o nome do chefe e o número de pessoas; nas de 1859, cada pessoa tem nome e idade. E os nomes estão aportuguesados: teste as variações.
+
+### O mesmo filme pela busca de texto
+Procura um sobrenome no filme 008162683, inclusive no índice datilografado, sem folhear.
+
+1. Com a conta aberta, copie este endereço e troque `Sobrenome`: `https://www.familysearch.org/pt/search/full-text/results?q.groupName=008162683&q.text=%2BSobrenome`. O `%2B` é o sinal de `+`, que obriga a palavra a aparecer.
+2. Abra cada resultado e leia a imagem.
+3. Quer o vapor e o dia? Eles ficam na primeira folha daquela chegada. Volte as folhas até achar o cabeçalho preenchido.
+
+Exemplo inventado: `%2BJatobá` traz a folha do índice e a folha onde está Bento Jatobá. O vapor aparece algumas folhas antes.
+
+*Engana* porque a leitura automática erra muito em letra de mão: zero não prova ausência. Olhe também o índice datilografado. O vapor anotado é o de Rio Grande a Porto Alegre, não o navio da Europa. Testado em 29/12/2026 com um sobrenome: vieram a folha do índice e a da passageira, conferidas na imagem.
+
+**Chegou entre 1854 e 1857?** Pelas datas da [relação de códices do AHRS](https://acervos.cultura.rs.gov.br/downloads/br-rs-ahrs-img.pdf), o registro de São Leopoldo (C-333) vai até 1853, e o de Porto Alegre (C-234) começa em 19/06/1857. Para o meio, peça ao arquivo a busca do sobrenome nestes:
+
+| Códice | O que é | Anos |
+|---|---|---|
+| C-075 | transporte de colonos da capital a São Leopoldo | 1855 a 1858 |
+| C-091 | transporte de colonos de Rio Grande à capital | 1852 a 1858 |
+| C-347 | dívida colonial de São Leopoldo, com índice | 1847 a 1859 |
+
+Destes três li só a descrição na relação, em 29/12/2026. Não vi os livros.
 
 ### Chegada a São Leopoldo: quem veio no mesmo grupo
 Dá o dia da chegada à colônia e quem veio junto, até cunhado e enteado com outro sobrenome.
