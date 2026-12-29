@@ -761,8 +761,6 @@ def cmd_montar(args):
 
 
 def cmd_anotar(args):
-    if pode_estar_viva(args.nasceu, args.morreu):
-        sys.exit(f"{args.nome} nasceu há menos de {VIVO} anos e não tem óbito. Pode estar viva: não entra na lista.")
     nova = linha(args.nome, outras_formas="|".join(args.forma), sexo=args.sexo, nasceu=args.nasceu, morreu=args.morreu, lugares="|".join(args.lugar),
                  pais="|".join(args.pai_ou_mae), conjuge="|".join(args.conjuge), ramo=args.ramo, quem_e=args.quem, onde=args.onde)
     nova["tipo"] = args.tipo or ""
@@ -773,6 +771,10 @@ def cmd_anotar(args):
             for x in iguais:
                 print("  " + Pessoa(x).rotulo())
             sys.exit("Há mais de uma pessoa com esse nome. Mude no arquivo, ou use --novo se for outra.")
+        if pode_estar_viva(args.nasceu, args.morreu):
+            obito = ano_de(iguais[0]["morreu"]) if iguais else None
+            if not obito or obito < ano_de(args.nasceu):
+                sys.exit(f"{args.nome} nasceu há menos de {VIVO} anos e não tem óbito compatível. Pode estar viva: não entra na lista.")
         if iguais:
             nova["nome"] = iguais[0]["nome"]
             diz = "Completei" if completar(iguais[0], nova) else "Nada novo em"

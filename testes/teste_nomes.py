@@ -75,6 +75,19 @@ class Lista(Base):
         self.assertIn("Firmina Bentevy", depois)
         self.assertIn("testemunha em 1871", depois)
 
+    def test_completar_nascimento_com_obito_ja_anotado(self):
+        self.nomes("anotar", "Rita Curió", "--morreu", "2010")
+        self.nomes("anotar", "Rita Curió", "--nasceu", "1930")
+        pessoa, = nomes.ler(self.lista)
+        self.assertEqual((pessoa["nasceu"], pessoa["morreu"]), ("1930", "2010"))
+
+    def test_obito_nao_vale_para_homonimo_ou_nascimento_posterior(self):
+        self.nomes("anotar", "Rita Curió", "--morreu", "2010")
+        antes = self.lista.read_bytes()
+        self.assertIn("não entra", self.nomes("anotar", "Rita Curió", "--novo", "--nasceu", "1930"))
+        self.assertIn("não entra", self.nomes("anotar", "Rita Curió", "--nasceu", "2012"))
+        self.assertEqual(self.lista.read_bytes(), antes)
+
     def test_vivo_nao_entra_por_anotar(self):
         self.assertIn("não entra", self.nomes("anotar", "Bento Curió", "--nasceu", str(nomes.HOJE - 40)))
         self.assertFalse(self.lista.exists())
