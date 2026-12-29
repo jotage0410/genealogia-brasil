@@ -205,7 +205,8 @@ def _anos_para_ged(texto_anos):
     t = str(texto_anos or "").strip()
     if not t:
         return "", "", False
-    low = t.lower()
+    # as contas abaixo leem "12/3/1890" e "3/1890": passa a data por extenso para número
+    low = DATA_POR_EXTENSO.sub(lambda m: "/".join(filter(None, (m[1], str(_mes(m[2])), m[3]))), t.lower())
     if re.match(r"^(?:citad[oa]|casad[oa]|casou|vivia)\b", low):
         return "", "", False
 

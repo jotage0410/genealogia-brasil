@@ -124,6 +124,14 @@ class Gedcom(unittest.TestCase):
             ano, _, texto = gedcom.parse_data_ged(ged)
             self.assertEqual(gedcom.para_data_ged(None, ano, texto), ged)
 
+    def test_data_por_extenso_no_resumo_do_irmao(self):
+        for texto, espera in [
+            ("nasceu em março de 1890", ("MAR 1890", "", False)),
+            ("nasceu em 1º de março de 1890, morreu antes de maio de 1950", ("1 MAR 1890", "BEF MAY 1950", False)),
+            ("morreu em 12 de maio de 1950", ("", "12 MAY 1950", False)),
+        ]:
+            self.assertEqual(gedcom._anos_para_ged(texto), espera, texto)
+
     def test_importar_protege_vivos_e_marca_implexo(self):
         arq = self.pasta / "fam.ged"
         arq.write_text(GED_EXEMPLO, "utf-8")
