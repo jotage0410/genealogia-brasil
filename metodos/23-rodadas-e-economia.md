@@ -61,7 +61,7 @@ Monte a fila nesta ordem:
 
 Exemplo inventado: a fila de Bento Jatobá tem "procurar Rita Curió no Brasil inteiro" e "abrir a imagem do casamento de Simão, que só vi no índice". A segunda vai primeiro: custa uma página e pode trazer os pais dos noivos.
 
-*Engana:* é uma pesquisa só, com poucas tentativas, e quem classificou fomos nós. Onde o jornal está bem digitalizado, a ordem muda. E a busca dentro de um livro rendeu bem mais num dia que ficou fora desta conta. Anote o resultado de cada item: depois de umas rodadas, a sua própria fila mostra o que rende.
+*Engana:* é uma pesquisa só, com poucas tentativas, e quem classificou fomos nós. Onde o jornal está bem digitalizado, a ordem muda. E a busca dentro de um livro rendeu bem mais num dia que ficou fora desta conta. Anote o resultado de cada item: depois de umas rodadas, a sua própria fila mostra o que rende. Dica de [viniciusdsandrade](https://github.com/viniciusdsandrade), no [PR 329](https://github.com/jotage0410/genealogia-brasil/pull/329).
 
 ## O que economiza de verdade
 
