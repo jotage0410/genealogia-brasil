@@ -761,6 +761,7 @@ def importar(caminho_ged, para_nomes=None, para_arvore=None, raiz_id=None, subst
             if antigo.exists():
                 antigo.unlink()
         resumo["arvore_pessoas"] = len(fichas)
+        resumo["raiz"] = f"{pessoas[raiz]['nome']} ({raiz})"
 
     resumo["lugares_encontrados"] = sorted(resumo["lugares_encontrados"])
     return resumo
@@ -1140,6 +1141,8 @@ def main(argv=None):
             if r["backup"]:
                 print(f"  cópia antiga guardada em: {r['backup']}")
             print(f"  árvore: {r['arvore_pessoas']} posições gravadas em {args.para_arvore}" + (f" ({r['implexos']} com implexo)." if r["implexos"] else "."))
+            print(f"  a árvore parte de {r['raiz']}." + ("" if args.raiz else " Escolhi a pessoa sem filhos mais nova do arquivo. Se não é ela, "
+                  "repita com --substituir --raiz e o código da pessoa certa, que no .ged vem antes de INDI, como @I1@."))
         if r["textos_retirados"]:
             print(f"  {r['textos_retirados']} nota(s) ou fonte(s) não entraram porque citam gente viva. Elas continuam no arquivo original.")
         if r["lugares_encontrados"]:

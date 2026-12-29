@@ -320,6 +320,24 @@ class Gedcom(unittest.TestCase):
         self.assertEqual(raiz("", "", ""), "@I1@")
         self.assertEqual(raiz("1990", "2001", "2001"), "@I2@")
 
+    def test_cli_importar_diz_de_quem_a_arvore_parte(self):
+        arq = self.pasta / "raiz.ged"
+        arq.write_text("0 HEAD\n0 @I1@ INDI\n1 NAME Clara /Sabiá/\n1 BIRT\n2 DATE 1980\n"
+                       "0 @I2@ INDI\n1 NAME Breno /Sabiá/\n1 BIRT\n2 DATE 1999\n0 TRLR\n", "utf-8")
+        arv = str(self.pasta / "arv_raiz")
+
+        def roda(*extra):
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                gedcom.main(["importar", str(arq), "--para-arvore", arv, *extra])
+            return buf.getvalue()
+        saida = roda()
+        self.assertIn("a árvore parte de Breno Sabiá (@I2@). Escolhi", saida)
+        self.assertIn("--raiz", saida)
+        saida = roda("--substituir", "--raiz", "@I1@")
+        self.assertIn("a árvore parte de Clara Sabiá (@I1@).", saida)
+        self.assertNotIn("Escolhi", saida)
+
     def test_cli_exportar_imprime_avisos_de_privacidade(self):
         dados = self.pasta / "homonimo"
         dados.mkdir()
