@@ -52,6 +52,17 @@ Com teto, a ordem da fila decide o que a rodada rende. Em 25 e 26/12/2026 contam
 | Texto das páginas, no estado ou no site inteiro | 26 | 1 |
 | Buscador comum, jornal e revista da região | 7 | 0 |
 
+Monte a fila nesta ordem:
+1. Papel de casa que ninguém releu, e pergunta a parente.
+2. Ficha do índice que já apareceu e cuja imagem ninguém abriu.
+3. Busca pelos pais, com o nome do filho em branco.
+4. Busca dentro do livro certo.
+5. Busca solta no site inteiro, por último.
+
+Exemplo inventado: a fila de Bento Jatobá tem "procurar Rita Curió no Brasil inteiro" e "abrir a imagem do casamento de Simão, que só vi no índice". A segunda vai primeiro: custa uma página e pode trazer os pais dos noivos.
+
+*Engana:* é uma pesquisa só, com poucas tentativas, e quem classificou fomos nós. Onde o jornal está bem digitalizado, a ordem muda. E a busca dentro de um livro rendeu bem mais num dia que ficou fora desta conta. Anote o resultado de cada item: depois de umas rodadas, a sua própria fila mostra o que rende.
+
 ## O que economiza de verdade
 
 O gasto maior não está na busca, está em reler. Três hábitos cortam a conta sem cortar a pesquisa:
