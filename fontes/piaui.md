@@ -34,6 +34,15 @@ Exemplo inventado: o relatório mostra "Rita Curió, sítio Lagoa, herança, vol
 
 **Quando engana:** o relatório troca "compra" e "herança", erra nomes próprios e já pôs no lugar do declarante quem assinou por ele. Confira sempre na imagem. Em alguns escrivães o 7 e o 9 se parecem. Quem não registrou a terra não aparece.
 
+### Herdeiros em sequência no relatório de 1898
+No relatório digitado, registros **em número seguido, na mesma data, por herança**, ajudam a achar quem pode ter herdado na mesma partilha. O relatório não diz de quem é a herança: abra as folhas no livro em imagem.
+
+Exemplo inventado: regs. 10 a 15, mesma data, todos "herança", três com o sobrenome Jatobá. São candidatos a irmãos, não irmãos.
+
+Testado em 29/12/2026, em um caso: o relatório bateu com as folhas lidas antes na imagem. Há livros com mais de 300 MB, que demoram para baixar.
+
+Quando engana: genro, comprador ou vizinho pode estar na mesma sequência. Dica de [virgiliojr94](https://github.com/virgiliojr94).
+
 ## Jornais
 Títulos da Hemeroteca com o Piauí, com o número de cada um, na [lista](lista.md#jornais).
 
