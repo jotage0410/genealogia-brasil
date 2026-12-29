@@ -100,3 +100,17 @@ Os números abaixo são as páginas do PDF, e não as impressas no papel.
 - Na cópia digital de 1945 faltam as páginas impressas 106 e 107, de "Bôca do Córrego" a "Borebi". É onde cairiam Bom Jesus e Bonfim. Procure na tabela do estado, da página 7 à 93.
 - A segunda lista atrasou em alguns estados. Em São Paulo e no Rio Grande do Sul, só valeu a partir de 1945.
 - A lista diz quem mandava no lugar. O livro pode ter mudado de cartório ou de arquivo depois.
+
+### O decreto do estado: a comarca depois de 1943, e a fazenda na divisa
+
+Cada estado publicou a sua lista num decreto. O número e a data dos de 1938 estão no fim da edição de 1942, da página 453 à 458 do PDF. O decreto tem duas coisas que os livros não têm.
+
+**A comarca de 1944 a 1948.** Destes três eu abri a página:
+
+- [Minas Gerais, Decreto-Lei 1.058/1943](https://www.almg.gov.br/legislacao-mineira/texto/DEL/1058/1943/): tudo em texto, mas em tabelas separadas, uma de comarca e termo, outra de município e distrito. Dos 316 municípios, 200 também são termo, e esses se acham direto. Outros 29 estão nas notas, em frases como "Passa a abranger o novo município de". Quase todos os que sobram já existiam: veja o termo na edição de 1942 e volte à primeira tabela.
+- [São Paulo, Decreto-Lei 14.334/1944](https://www.al.sp.gov.br/repositorio/legislacao/decreto.lei/1944/decreto.lei-14334-30.11.1944.html): a tabela inteira, com a comarca, está em fotos logo depois das assinaturas. O Ctrl+F não lê as fotos, só as notas de baixo, que contam de onde saiu cada lugar novo.
+- [Paraíba, Decreto-Lei 520/1943](https://sapl.al.pb.leg.br/norma/13024): clique em `13024_texto_integral.pdf`. É só imagem. A tabela está na página 2 e para no município 33, de 41. A página 3 traz os nomes trocados, cada um com o motivo da troca.
+
+**A fazenda da família.** O decreto de 1938 descreve a divisa de cada município e distrito, córrego por córrego, e cita as fazendas do caminho. No de Minas, dezenas vêm com o nome do dono. Abra o de [Minas](https://www.almg.gov.br/legislacao-mineira/texto/DEL/148/1938/) ou o de [São Paulo](https://www.al.sp.gov.br/repositorio/legislacao/decreto/1938/decreto-9775-30.11.1938.html), aperte Ctrl+F e digite o nome da fazenda. Depois suba no texto até o título: ele diz de que município é a divisa, e com qual vizinho.
+
+*Testado em 29/12/2026:* contei mais de 300 nomes de fazenda no decreto de Minas e mais de 200 no de São Paulo. *Engana:* só aparece a fazenda que ficava na divisa, e o mesmo nome se repete em lugares diferentes. Não achar a sua não quer dizer que ela não existia.
