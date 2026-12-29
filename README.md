@@ -6,7 +6,7 @@
 
 Muito projeto de árvore genealógica cuida do desenho. Este cuida da pesquisa: onde procurar, como ler o papel antigo e como saber se aquela pessoa é mesmo da sua família.
 
-- **Métodos.** [Mais de 120 caminhos](metodos/01-caminhos.md) para achar alguém e sair do lugar quando trava, com guias de [prova](metodos/02-prova.md), [letra antiga](metodos/06-leitura-de-documentos.md), [inventário](metodos/08-inventarios-e-escrituras.md) e [jornal](metodos/09-jornais.md).
+- **Métodos.** [Mais de 130 caminhos](metodos/01-caminhos.md) para achar alguém e sair do lugar quando trava, com guias de [prova](metodos/02-prova.md), [letra antiga](metodos/06-leitura-de-documentos.md), [inventário](metodos/08-inventarios-e-escrituras.md) e [jornal](metodos/09-jornais.md).
 - **Listas.** [Arquivos, livros, almanaques e jornais](fontes/lista.md), e o que dá para achar em cada um. E guias [por estado](fontes/estados.md).
 - **Ajuda.** Você conversa, e o Claude procura, lê, compara e mostra a prova e o que pesa contra. Com o seu sim, põe na árvore do FamilySearch.
 
@@ -55,7 +55,7 @@ Não tem comando para decorar nem menu. Você fala do seu jeito, e o Claude deci
 |---|---|
 | Manda foto de uma certidão | Lê, guarda com nome e data, põe todo mundo na lista e procura os pais que aparecem ali |
 | "Minha avó falava de um tio que era padre" | Anota como lembrança e vai atrás do processo de ordenação, que costuma trazer os avós |
-| "Quem eram os pais da minha bisavó?" | Procura por mais de 120 caminhos já testados, até acabar, e mostra a prova |
+| "Quem eram os pais da minha bisavó?" | Procura por mais de 130 caminhos já testados, até acabar, e mostra a prova |
 | Manda o áudio da tia | Escreve o que ela disse, cruza com os papéis e prepara a próxima pergunta |
 | "Domingo tem almoço de família" | Entrega as perguntas para o mais velho da mesa |
 | "Isso está certo mesmo?" | Reabre o documento e tenta derrubar a própria conclusão |

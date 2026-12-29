@@ -164,6 +164,18 @@ Exemplo inventado: o batismo de Rita Jatobá só diz os pais; o do irmão Simão
 
 *Engana* de três jeitos. O título do item 4 no site diz "1800 a 1864", mas há batismos de 1867 nele. Às vezes o padre só põe os avós paternos. E dois irmãos podem trazer nomes diferentes para a mesma avó: compare com outro papel. Lido na imagem em 28/12/2026: quatro páginas, de 1861 a 1871, com avós de sete famílias. Em dois batismos, de 1873 e 1879, o índice não mostra avós; não abri a imagem deles. Dica de [math251](https://github.com/math251), no [PR 163](https://github.com/jotage0410/genealogia-brasil/pull/163).
 
+### Rio Grande: batismos que dizem os quatro avós
+Os batismos da Matriz de São Pedro do Rio Grande abrem no FamilySearch, com conta grátis, e têm transcrição automática ao lado. Foram vistos livros de 1776 a 1896. Os que foram lidos trazem os quatro avós, e os do século 18 dizem até de que ilha dos Açores cada um veio. Servem também para gente da Colônia do Sacramento.
+
+1. No índice, procure pelos **pais**, e não pela criança. Assim vêm todos os irmãos.
+2. Abra a imagem e ligue **Transcrição**, à direita. Ache o nome no texto e depois leia na imagem.
+3. Compare os avós em dois ou três irmãos. A transcrição erra nomes, e um irmão corrige o outro.
+4. Repita com os avós que apareceram: o batismo deles pode trazer mais quatro nomes.
+
+Exemplo inventado: o batismo de Rita Curió, de 1850, diz os quatro avós. Procurando os filhos do avô materno, aparece um batismo de 1815 com mais quatro nomes.
+
+*Engana* porque o índice erra o lugar e o nome: um registro da Matriz estava como se fosse de Bananeiras, na Paraíba, e há primeiro nome trocado por outro parecido. Testado em 29/12/2026: dez batismos, de 1789 a 1880, lidos na imagem. Dica de [ju-bi0207](https://github.com/ju-bi0207), na issue [228](https://github.com/jotage0410/genealogia-brasil/issues/228).
+
 ### Três Forquilhas: livro luterano com cópia em português
 Serve para família alemã do Litoral Norte e para católico que casou com moça evangélica.
 

@@ -53,6 +53,8 @@ Exemplo inventado: a margem do nascimento de Rita Curió, no distrito de Vassour
 
 *Engana* porque a lista de livros pode crescer: confira de novo antes de pagar. Lido em 29/12/2026: o livro de nascimentos aberto é de Vassouras, e o de casamentos, de Itaguaí. De qual lado são os óbitos, falta ver. Dica de [ju-bi0207](https://github.com/ju-bi0207), na issue [202](https://github.com/jotage0410/genealogia-brasil/issues/202).
 
+**Batismos: o livro "1930 a 1950" é de outra paróquia.** Na lista de Paracambi há um item com esses anos (filme 004594563, item 29), mas as páginas são de Santo Antônio de Jacutinga, da região de [Nova Iguaçu](https://biblioteca.ibge.gov.br/visualizacao/dtb/riodejaneiro/novaiguacu.pdf). Os batismos de Paracambi que foram vistos param por volta de dezembro de 1927. Leia o começo de um assento antes de folhear: ele diz a paróquia. Exemplo inventado: Rita Curió nasceu em Paracambi em 1940 e não está nesse livro. Isso não prova nada: pergunte na paróquia. Vistos os itens 1, 3 e 29 em 29/12/2026. A lista do site pode mudar. Dica de [ju-bi0207](https://github.com/ju-bi0207), na issue [229](https://github.com/jotage0410/genealogia-brasil/issues/229).
+
 ## Presencial
 
 **Arquivo Nacional**, na Praça da República, Rio de Janeiro ([gov.br/arquivonacional/pt-br](https://www.gov.br/arquivonacional/pt-br), página abriu em 27/12/2026). Guarda inventários antigos da Corte, livros de notas da capital, processos de estrangeiros e registros de entrada no porto do Rio.
