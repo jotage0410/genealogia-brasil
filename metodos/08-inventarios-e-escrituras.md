@@ -37,6 +37,11 @@ Exemplo inventado: as fotos do processo de Simão Jatobá começam no verso da f
 
 *Engana:* o inventário mostra a família para baixo. No que vi inteiro, os pais do morto e da viúva não aparecem em folha nenhuma. E no meio do processo pode vir a partilha de **outra** família, copiada por causa de uma dívida: veja de quem é o papel antes de anotar os nomes. Testado em dezembro de 2026, na imagem: um processo do século 19 com mais de cem fotos, visto inteiro, e outros cinco, vistos em parte.
 
+**O que a lei mandava escrever.** Ajuda a saber se vale insistir.
+- **No Império e antes:** as [Ordenações, livro 1, título 88, parágrafo 3](https://web.archive.org/web/2019/http://www1.ci.uc.pt/ihti/proj/filipinas/l1p207.htm), mandavam o juiz de órfãos ter um **livro** com o nome de cada órfão, de quem era filho, a idade, onde e com quem vivia e quem era o tutor. O inventário sumiu? Procure esse livro, que pode estar como "tutelas" ou "órfãos".
+- **De 1940 em diante:** o inventariante declarava o dia e o lugar da morte, e o nome, a idade, o estado civil e a residência de cada herdeiro ([Código de Processo Civil de 1939, art. 471](https://www.planalto.gov.br/ccivil_03/decreto-lei/1937-1946/del1608.htm)).
+- **Hoje:** tudo isso e o grau de parentesco ([art. 620](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm)). O código de 1973 já pedia.
+
 ### O tio que morreu solteiro
 Sem filhos e sem pais vivos, os herdeiros costumam ser os irmãos e os **sobrinhos**. O inventário lista cada um, diz de quem é filho e às vezes dá a idade, o lugar onde mora e com quem casou. Serve quando o registro do seu antepassado não diz os pais.
 
