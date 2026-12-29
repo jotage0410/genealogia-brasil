@@ -18,6 +18,8 @@ Antes de concluir que o livro sumiu, monte a **árvore do lugar**.
    - todos os nomes antigos do lugar;
    - de qual município ele foi desmembrado, e em que ano;
    - de qual município veio esse município-mãe, até chegar antes do ano que você pesquisa.
+
+   O site do IBGE não abriu? A *Enciclopédia dos Municípios Brasileiros*, dos anos 1950, conta a mesma história e traz fotos. Está grátis no Wikimedia Commons, um PDF por volume: [o da Bahia é o 21](https://commons.wikimedia.org/wiki/File:Enciclop%C3%A9dia_dos_Munic%C3%ADpios_Brasileiros_-_21_-_Munic%C3%ADpios_do_Estado_da_Bahia.pdf), e os outros têm nome parecido. Baixe e procure "NOME - UF". *Engana* a foto no pé da página, que pode ser do município seguinte, e uma ou outra data difere dos textos mais novos do IBGE. Testado em 28/12/2026, com três municípios da Bahia. Dica de [moreiralud](https://github.com/moreiralud), na issue [142](https://github.com/jotage0410/genealogia-brasil/issues/142).
 2. **Sede da comarca.** Para inventários e escrituras, veja em que ano a comarca foi instalada. Tudo o que ocorreu antes fica na comarca anterior (ou no arquivo público do estado).
 3. **Paróquia e diocese da época.** Veja a data de criação da paróquia (no site da diocese ou nos livros do FamilySearch) e confira a sucessão de dioceses em [Catholic Hierarchy](https://catholic-hierarchy.org/country/dbr.html) ou [GCatholic](https://gcatholic.org/dioceses/country/BR).
 4. **Cartórios incorporados.** Se um distrito ou cartório antigo fechou, confira no [Justiça Aberta do CNJ](https://www.cnj.jus.br/corregedoriacnj/justica-aberta/) e no [Portal da Transparência do Registro Civil](https://transparencia.registrocivil.org.br/cartorios) qual serventia ficou com o acervo.

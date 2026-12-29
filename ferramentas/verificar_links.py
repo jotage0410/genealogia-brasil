@@ -45,7 +45,7 @@ def extrair_urls(arquivos, raiz=RAIZ):
         for m in re.finditer(r"https?://[^\s<>\]\"'`]+", sem_codigo):
             url = m.group()
             while url:
-                if url[-1] in ".,;:":
+                if url[-1] in ".,;:*":  # o * é do negrito em volta do link
                     url = url[:-1]
                 elif url[-1] == ")" and url.count(")") > url.count("("):
                     url = url[:-1]

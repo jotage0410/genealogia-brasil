@@ -1,6 +1,6 @@
 # Rio Grande do Sul
 
-Quem conferiu e quando: brunomartinsmv, dezembro de 2026. Os passo a passo com data de 28/12/2026 (APERS, colonos, casamentos da colônia alemã) e os avisos sobre Campestre e São Francisco dos Casais são de [henriquedpl](https://github.com/henriquedpl). Endereços abertos conferidos via HTTP em 27/12/2026; fontes que pedem login ou atendimento à distância estão marcadas na coluna Controle.
+Quem conferiu e quando: brunomartinsmv, dezembro de 2026. Os passo a passo com data de 28/12/2026 (APERS, colonos, casamentos da colônia alemã) e os avisos sobre Campestre e São Francisco dos Casais são de [henriquedpl](https://github.com/henriquedpl). As outras partes dizem de quem é a dica. Endereços abertos conferidos via HTTP em 27/12/2026; fontes que pedem login ou atendimento à distância estão marcadas na coluna Controle.
 
 ## Pela internet
 
@@ -170,6 +170,18 @@ Exemplo inventado: a cópia diz que Bento Jatobá, católico, casou com Ana Curi
 
 *Engana* porque a cópia é a leitura de outra pessoa: vale o original. Pelo menos uma imagem de batismo é restrita. Testado em 28/12/2026: comparei um casamento de 1870 nas duas versões. Os outros anos eu não conferi. Dica de [math251](https://github.com/math251), no [PR 163](https://github.com/jotage0410/genealogia-brasil/pull/163).
 
+### Fronteira com o Uruguai: o que o índice não cobre
+O registro civil uruguaio começa em 1879, dez anos antes do nosso. Serve para gente da fronteira que não aparece nos livros daqui.
+
+1. Abra a [coleção do registro civil do Uruguai](https://www.familysearch.org/en/search/collection/1837849) e leia a "Coverage Table" antes de buscar. É um índice de nascimentos, sem imagem.
+2. **Cerro Largo e Rivera, que fazem divisa com o Rio Grande do Sul, não estão na tabela.** Durazno, Flores e Río Negro também não. Dos outros, há só alguns anos: Artigas, 1884 e 1885; Rocha, 1886 a 1899.
+3. Busque o sobrenome também na grafia espanhola, e o primeiro nome em espanhol.
+4. O lugar está fora do índice? Vá aos livros. A [página de Cerro Largo](https://www.familysearch.org/en/wiki/Cerro_Largo,_Uruguay_Genealogy) aponta os livros civis (catálogo 678254) e os da igreja de Melo desde 1797 (catálogo 1803201).
+
+Exemplo inventado: o batismo de João Jatobá não está no Rio Grande do Sul. Procure como Juan Jatoba, e em Melo se a família vivia perto de Jaguarão ou Aceguá.
+
+*Engana* porque o título diz 1879 a 2020, e cada lugar tem só alguns anos. Não achar não quer dizer nada para quem nasceu em Cerro Largo ou Rivera. Lida a tabela em 28/12/2026; os livros de Cerro Largo, ninguém abriu. Dica de [mvpsaraiva](https://github.com/mvpsaraiva), na issue [127](https://github.com/jotage0410/genealogia-brasil/issues/127).
+
 ## Presencial
 
 **Arquivo Público do Estado do Rio Grande do Sul (APERS)**, em Porto Alegre ([apers.rs.gov.br/pesquisa-no-acervo](https://www.apers.rs.gov.br/pesquisa-no-acervo)). Reúne livros originais de tabelionatos, inventários judiciais e grande acervo de registro civil antigo recolhido de cartórios do estado.
@@ -219,7 +231,7 @@ Exemplo inventado: o noivo Pedro Jatobá, "natural de Aldeia Tal, Bispado de Tre
 - **"Nascido em Campestre" pode ser Salvador do Sul:** em 1900, a área era o "districto de Campestre, sexto de Montenegro", como diz o próprio livro de nascimentos que o FamilySearch guarda como Salvador do Sul (filme 004090677, item 8, 1900 a 1901, lido na imagem em 28/12/2026). O site pode ligar o nome a um Campestre de outro estado. Procure pelos nomes dos pais com o lugar Salvador do Sul, veja também os livros de Montenegro e leia o distrito nas primeiras linhas do assento. Há outros lugares chamados Campestre: confirme pelos pais ou irmãos.
 - **Migração para Santa Catarina e Paraná (1910 a 1960):** muitas famílias gaúchas subiram para o Oeste de SC e Sudoeste/Centro-Oeste do PR. Se a família "veio do Paraná" ou "de Santa Catarina" nos anos 1940, o casamento ou batismo dos pais frequentemente está na Serra ou no Norte do RS.
 - **Sobrenomes italianos e alemães aportuguesados:** os escrivães de colônia mudavam letras com frequência (`Schmitt`/`Ximite`, `Bauer`/`Pauer`, `Zanetti`/`Zanete`, `Bianchi`/`Bianqui`). Teste todas as formas com `ferramentas/grafias.py`.
-- **Fronteira com o Uruguai e a Argentina:** na Campanha e nas Missões, famílias cruzavam a fronteira para batizar, casar ou trabalhar; se o registro some no lado brasileiro, confira paróquias de Rivera, Artigas, Salto, Cerro Largo ou Corrientes no FamilySearch.
+- **Fronteira com o Uruguai e a Argentina:** na Campanha e nas Missões, famílias cruzavam a fronteira para batizar, casar ou trabalhar; se o registro some no lado brasileiro, confira paróquias de Rivera, Artigas, Salto, Cerro Largo ou Corrientes no FamilySearch. Para o Uruguai, veja [o que o índice não cobre](#fronteira-com-o-uruguai-o-que-o-índice-não-cobre).
 - **"São Francisco dos Casais" é Porto Alegre:** no FamilySearch, livros da Matriz e da Catedral de Porto Alegre aparecem com esse nome antigo no título (casamentos 1828 a 1839, batismos 1849 a 1858, entre outros). Não pule. Leia o lugar dentro do texto, porque um deles também traz casamentos de Pedras Brancas, hoje Guaíba.
 - **Havia um juiz ou promotor na história?** Procure o nome nos perfis do [Memorial do Ministério Público](https://www.mprs.mp.br/memorial/) e na [lista histórica de desembargadores do TJRS](https://tjrs.jus.br/site/poder_judiciario/historia/nominata_historica_de_desembargadores). Dão cidades e anos de trabalho. Não cobrem juiz distrital nem juiz de paz. Conferido em 28/12/2026.
 

@@ -14,7 +14,7 @@ O nome mudou no caminho: Giovanni vira João, Schmidt vira Ximite. Faça a lista
 | [Joinville](https://www.joinville.sc.gov.br/wp-content/uploads/2016/06/Listas-de-imigrantes-de-Joinville-de-1851-a-1891-e-de-1897-a-1902.pdf) | listas de 1851 a 1891 e de 1897 a 1902, em PDF |
 | [Arquivo Público do Paraná](https://www.administracao.pr.gov.br/ArquivoPublico/Pagina/Registro-de-Imigrantes) | registro de imigrantes |
 | [Espírito Santo, Projeto Imigrantes](https://imigrantes.es.gov.br/) | busca por família, com cruzamento de várias fontes |
-| [Arquivo Público Mineiro](https://www.siaapm.cultura.mg.gov.br/modules/imigrantes/index.php) | imigrantes em Minas |
+| [Arquivo Público Mineiro](https://www.siaapm.cultura.mg.gov.br/modules/imigrantes/index.php) | imigrantes em Minas. A [foto do livro](../fontes/minas-gerais.md#base-de-imigrantes-a-foto-do-livro-diz-mais-que-a-ficha) pode dizer o município de destino |
 | [Bahia, passageiros e imigrantes](https://www.familysearch.org/search/collection/1928179) | coleção do FamilySearch, 1855 a 1964 |
 | [Instituto Martius-Staden](https://acervo.martiusstaden.org.br/Default.aspx) | imigração alemã. Pede cadastro |
 | [Vapores que chegaram ao Rio](https://imigracao.duobox.com.br/) | relação de navios de 1875 a 1964, feita por um pesquisador. **Em 27 e 28/12/2026 abria uma página vazia**, sem a lista. No lugar dela, procure as listas de passageiros no [SIAN](https://sian.an.gov.br). O Arquivo Nacional também pôs uma [amostra em planilha](https://www.gov.br/arquivonacional/pt-br/acesso-a-informacao/dados-abertos-2/bases-de-dados-abertos-pda-2022-2024/RVBNDS092023.csv/view), mas pequena: 863 linhas de 11 listas |
@@ -69,9 +69,11 @@ A [certidão de naturalização](https://www.gov.br/pt-br/servicos/obter-certida
 | Itália | [Portale Antenati](https://antenati.cultura.gov.it), registro civil por província, grátis e sem login. [Passo a passo](#itália-descobrir-o-comune-e-usar-o-portale-antenati). Não sabe a província? [Mapa de sobrenomes](#itália-em-que-província-começar-pelo-mapa-de-sobrenomes). Província de Pádua: [no FamilySearch](#itália-registro-civil-de-pádua-no-familysearch-com-imagem) |
 | França: Córsega | [Arquivo da ilha](#frança-registro-civil-da-córsega), registro civil por comuna, grátis e sem cadastro |
 | Bélgica | [Registro civil por aldeia](#bélgica-registro-civil-por-aldeia), de 1796 a 1900, com lista de nomes por ano. Grátis, com conta |
-| Espanha | Registro civil da vila, de 1871 em diante, e o arquivo da diocese. [Passo a passo](#espanha-por-onde-começar) |
-| Alemanha | [Renânia do Norte-Vestfália](#alemanha-renânia-do-norte-vestfália), registro civil com foto. [Hesse Renano](#alemanha-hesse-renano-da-aldeia-ao-livro-da-igreja), lista de imigrantes e livros de igreja. Para o resto, [comece pela religião da família](#alemanha-o-resto-do-país) |
-| Holanda | [Open Archives](#holanda-quem-morreu-no-porto-antes-de-embarcar): óbito de emigrante que morreu no porto |
+| Espanha | Registro civil da vila, de 1871 em diante, e o arquivo da diocese. [Passo a passo](#espanha-por-onde-começar). [E se a diocese não está no FamilySearch?](#espanha-a-diocese-não-está-no-familysearch) |
+| Argentina | [Buenos Aires](#argentina-italianos-que-passaram-por-buenos-aires-antes-de-são-paulo): italianos que passaram por lá antes de São Paulo |
+| Uruguai | [Fronteira com o Rio Grande do Sul](../fontes/rio-grande-do-sul.md#fronteira-com-o-uruguai-o-que-o-índice-não-cobre): o que o índice cobre e o que não cobre |
+| Alemanha | [Renânia do Norte-Vestfália](#alemanha-renânia-do-norte-vestfália), registro civil com foto. [Hesse Renano](#alemanha-hesse-renano-da-aldeia-ao-livro-da-igreja), lista de imigrantes e livros de igreja. Para o resto, [comece pela religião da família](#alemanha-o-resto-do-país). Já estava no Brasil? [Matrícula no consulado](#alemanha-ele-se-inscreveu-no-consulado) |
+| Holanda | [Open Archives](#holanda-quem-morreu-no-porto-antes-de-embarcar): óbito de emigrante que morreu no porto. [Alemães anotados na fronteira](#holanda-alemães-anotados-na-fronteira-de-1823-a-1828), de 1823 a 1828 |
 | Polônia | [Geneteka e GenBaza](#polônia-do-índice-ao-livro), índices e livros da Mazóvia. Outras regiões: [três impérios, três arquivos](#polônia-e-ucrânia-que-império-era) |
 | Hungria | [Aldeias alemãs do Bakony](#hungria-aldeias-alemãs-do-bakony-em-veszprém), livros de igreja |
 | Ucrânia | [Que império era](#polônia-e-ucrânia-que-império-era). Achou dois livros do mesmo ato? [Veja a diferença](06-leitura-de-documentos.md#quando-há-dois-livros-do-mesmo-ato) |
@@ -113,6 +115,8 @@ Testado em 28/12/2026 em um livro de uma freguesia de Portugal, do fim do sécul
 
 **O mesmo livro em dois arquivos.** Muitas freguesias têm livros num arquivo distrital (código `PT/AD...`) e outros na Torre do Tombo (código `PT/TT/PRQ/...`), com o mesmo final de código e anos diferentes. No Digitarq, busque a freguesia nos dois e junte os anos. Um livro só pode guardar mais de cem anos de casamentos, e o de batismos pode começar muito depois. Exemplo inventado: Vila do Cedro tem no arquivo distrital casamentos de 1706 a 1858 num livro de 448 imagens, e batismos só de 1873 em diante; na Torre do Tombo, o mesmo final de código traz 1753 a 1911. *Engana* porque o site de um arquivo não avisa que o outro tem mais anos. Testado em 28/12/2026 em duas freguesias do Norte: nos casamentos dos anos 1660 já vinham os pais dos noivos. Dica de [helommr](https://github.com/helommr), no [PR 165](https://github.com/jotage0410/genealogia-brasil/pull/165).
 
+**Olhe também os livros curtos e de data estranha da mesma paróquia.** O padre que veio depois pode ter lançado os batismos atrasados em outro livro. Em Águas Santas, na Maia, os batismos param em janeiro de 1830. Os que faltaram, de 1830 a 1834, estão num [livro de 50 fotos](https://digitarq.arquivos.pt/documentDetails/87efee76fe3a4f6b968ed916cda6cddd) que o catálogo data só de "1803-06-05" (`PT/ADPRT/PRQ/PMAI01/001/0009`). Leia inteiro, porque os anos estão misturados. Só entrou quem mandou refazer o registro, então não achar não prova nada. O livro foi lido inteiro em 28/12/2026. Dica de [moreiralud](https://github.com/moreiralud), na issue [121](https://github.com/jotage0410/genealogia-brasil/issues/121).
+
 ### Portugal: o registro de passaporte
 Serve quando você sabe o **concelho** de onde a pessoa saiu e quer os pais, a aldeia ou a família que veio junto. O registro pode trazer pais, terra, idade, ofício, altura, porto e os filhos.
 
@@ -127,6 +131,12 @@ Exemplo inventado: Belmiro Curió saiu da Vila do Cedro com a mulher e quatro fi
 *Engana* porque tirar passaporte não prova que a pessoa embarcou, e o registro que vimos não diz o navio. Num deles a descrição dava 9 anos a uma criança, e a imagem diz 9 meses. O site também recusa por um tempo quem abre páginas rápido demais: vá devagar.
 
 **Veio do Minho?** O Digitarq tem a [série de passaportes de Viana do Castelo](https://digitarq.arquivos.pt/documentDetails/d5f2921799f540d5bd59958ff03afe5e), de 1835 em diante. Ela não tem ficha por nome: é preciso saber o ano, mais ou menos, e folhear. Só vimos que a página abre, em 28/12/2026. Dica de [danielaraujoadv](https://github.com/danielaraujoadv), no [PR 95](https://github.com/jotage0410/genealogia-brasil/pull/95).
+
+**Embarcou pelo Porto ou por Lisboa, entre 1839 e 1856?** Os livros de passaportes estão em foto no Digitarq, mas a busca por nome não alcança as pessoas. É preciso buscar pelo **código do livro** e ler na ordem das datas.
+- **Porto:** `PT/ADPRT/AC/GCPRT/J-E/026/3266` (outubro de 1851) até `3273` (março de 1855). [Um deles](https://digitarq.arquivos.pt/documentDetails/f8205babc2504470a325549797799347). São seis registros por foto, com idade, concelho, estado civil, destino e quem vai junto.
+- **Lisboa:** `PT/TT/AC/GCL/H-D/001/0003` (1839 a 1843), `0004` (1850 a 1854) e `0008` (1854 a 1856). [Um deles](https://digitarq.arquivos.pt/documentDetails/7ca947c7c60941ea877ab0ed56773f8a). Só data, nome, número e destino, uns 25 por página, misturados com viagens dentro de Portugal.
+
+Exemplo inventado: "Bento Jatobá, 20 anos, solteiro, de Barcelos, para a Bahia". *Engana* o sobrenome abreviado: Mor.a, Per.a e Fer.a se confundem. Menor de idade viaja no passaporte de outra pessoa. Testado em 28/12/2026: lidos inteiros os livros do Porto e algumas páginas do de Lisboa de 1850 a 1854. Dica de [moreiralud](https://github.com/moreiralud), na issue [122](https://github.com/jotage0410/genealogia-brasil/issues/122).
 
 **Veio do distrito de Braga?** (Barcelos, Guimarães, Famalicão e outros.) O [Arquivo Distrital de Braga](https://pesquisa.adb.uminho.pt) tem busca própria, grátis e sem login, com passaportes, processos de padres e livros de igreja.
 

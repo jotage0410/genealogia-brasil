@@ -72,6 +72,7 @@ class VerificarLinks(unittest.TestCase):
             p = Path(t) / "guia.md"
             p.write_text(
                 "Veja [bom](https://arquivo.org/ok) e [Recife](https://pt.wikipedia.org/wiki/Recife_(Pernambuco)).\n"
+                "**Em negrito: [este](https://arquivo.org/negrito)** e *[este](https://arquivo.org/italico).*\n"
                 "Exemplo: https://exemplo.com/x e `https://ignorar.org/inline`.\n"
                 "```\nhttps://ignorar.org/bloco\n```\n"
                 "Modelo: https://site.org/?q=NOME\n",
@@ -80,7 +81,7 @@ class VerificarLinks(unittest.TestCase):
             urls = verificar_links.extrair_urls([p], raiz=Path(t))
             self.assertEqual(
                 sorted(urls.keys()),
-                ["https://arquivo.org/ok", "https://pt.wikipedia.org/wiki/Recife_(Pernambuco)"],
+                ["https://arquivo.org/italico", "https://arquivo.org/negrito", "https://arquivo.org/ok", "https://pt.wikipedia.org/wiki/Recife_(Pernambuco)"],
             )
 
     def test_classifica_respostas_http_reais(self):
