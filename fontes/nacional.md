@@ -78,6 +78,15 @@ Serve quando a certidão ou a família cita o cartório de um distrito, e ele n�
 
 Exemplo de verdade, sem família nenhuma: em Itapeva, São Paulo, a lista tem quatro cartórios, e nenhum é o do distrito de Guarizinho. A ficha do registro civil da sede mostra que ele recolheu esse acervo.
 
+**Tem uma certidão nova na mão?** Os seis primeiros números da matrícula são o código do cartório. Ponha os seis, sem ponto nem traço, no fim deste endereço e a ficha abre direto: `https://justicaaberta.cnj.jus.br/produtividade-serventia-extrajudicial/115857` é a de Itapeva.
+
+*Engana:*
+- A **data de criação** é a do cartório que está ali hoje. Pode haver livro mais antigo, vindo de outro cartório, ou livro perdido.
+- O código do cartório fechado não abre ficha: responde "Nenhum dado do cartório encontrado".
+- Quadro vazio não prova que nenhum cartório fechou ali. Pergunte ao registro civil da sede.
+
+Testado em 29/12/2026, em três cidades: Diamantina, com 15 cartórios, e Jundiaí, com nove, não têm acervo recolhido; Itapeva tem quatro, um deles com o acervo de outro.
+
 ### ViaCEP: a rua com o sobrenome da família
 Serve para achar parente que virou nome de rua, no começo da pesquisa ou quando o ramo travou. O [ViaCEP](https://viacep.com.br) lista as ruas de uma cidade que têm CEP próprio.
 
