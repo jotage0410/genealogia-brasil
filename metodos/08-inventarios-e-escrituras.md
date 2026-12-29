@@ -95,7 +95,7 @@ Exemplo inventado: no sítio Lagoa, Rita Curió declara "herança de meu falecid
 
 Testado em 28/12/2026 no Piauí: no registro estadual de terras de um município (1898 e 1899), lido na imagem, as declarações de um mesmo sítio mostraram os filhos de um mesmo pai, a viúva e o inventário. No registro paroquial de 1854 a 1858, duas declarações diziam quem eram os avós.
 
-Engana: "compra" não diz parentesco, mesmo quando é entre parentes. Índice e relatório digitado podem trocar compra por herança: confira na imagem. Quem não registrou a terra não aparece.
+Engana: "compra" não diz parentesco, mesmo quando é entre parentes. Índice e relatório digitado podem trocar compra por herança: confira na imagem. Quem não registrou a terra não aparece. Dica de [virgiliojr94](https://github.com/virgiliojr94), no [PR 189](https://github.com/jotage0410/genealogia-brasil/pull/189).
 
 ## Padre na família
 Para se ordenar, o padre provava renda. Quase sempre há uma escritura em que um tio ou o pai dá terra a ele, e um processo em que a Igreja investigou pais e avós. Procure também entre sobrinhos e primos.
