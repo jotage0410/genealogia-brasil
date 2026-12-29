@@ -23,6 +23,16 @@ A lei dizia, item por item, o que entrava no livro. Serve para duas coisas: sabe
 
 Não acha o casamento dos bisavós? O nascimento de qualquer filho deles deve dizer em que cidade foi.
 
+**Casamento**
+
+| Desde | O livro tinha de trazer |
+|---|---|
+| 24/05/1890 | idade, naturalidade e residência dos noivos, os pais deles, o parentesco entre os noivos e **os filhos que o casal já tinha, com a idade de cada um** ([Decreto 181, de 1890](https://www.planalto.gov.br/ccivil_03/decreto/1851-1899/d181.htm), art. 29) |
+| 1º/01/1917 | a data de nascimento dos noivos, **a data de nascimento ou de morte dos pais**, o cônjuge anterior e quando aquele casamento acabou ([Código Civil de 1916](https://www.planalto.gov.br/ccivil_03/leis/l3071.htm), art. 195) |
+| 1º/05/1929 | o mesmo, o nome que a mulher passou a usar e **os filhos legitimados pelo casamento, com a idade** (Decreto 18.542, art. 81) |
+
+O casal casou só na igreja e foi ao cartório anos depois? Esse registro civil pode listar os filhos todos de uma vez.
+
 As regras seguintes, o [Decreto 4.857, de 1939](https://www.planalto.gov.br/ccivil_03/decreto/1930-1949/d4857.htm), e a [Lei 6.015, de 1973](https://www.planalto.gov.br/ccivil_03/leis/l6015compilada.htm), mantiveram esses itens.
 
 ## Quem pode pedir
