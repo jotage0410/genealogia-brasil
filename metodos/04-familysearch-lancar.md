@@ -48,6 +48,17 @@ Exemplo: a lista da hospedaria traz Bento Jatobá, a mulher Rita Curió e quatro
 
 Testado em 27/12/2026, com uma página de hospedaria e dez pessoas. **Quando engana:** código colado errado anexa à pessoa errada, por isso o passo 4. E a fonte não marca nenhum dado: o evento de chegada continua com "0 fonte" até você marcar em cada ficha. Dica de [almeidafb](https://github.com/almeidafb), no [PR 57](https://github.com/jotage0410/genealogia-brasil/pull/57).
 
+### Antes de anexar: o papel já está na ficha?
+Serve para não anexar em dobro e para achar os pais e avós citados no papel que ficaram sem ele. O título da fonte não basta, porque o mesmo registro pode ter títulos diferentes.
+
+1. Abra `familysearch.org/pt/tree/person/sources/CÓDIGO-DA-FICHA` e ligue "Visualização detalhada". Cada fonte passa a mostrar a data e o endereço.
+2. Compare o endereço. O seu tem `3:1`, que é a imagem, e o da ficha tem `1:1`, que é o índice? Eles nunca serão iguais, mesmo sendo o mesmo papel. Compare então o **dia** do registro e o nome que vem depois de "in entry for", na citação.
+3. Repita na ficha de cada pessoa citada no papel. O índice costuma ligar só o noivo e a noiva, ou a criança e os pais.
+
+Exemplo inventado: o batismo de Rosa Jatobá, de 1883, está na ficha dela e na dos pais. Nas dos quatro avós, citados no mesmo termo, não está.
+
+Testado em 87 fichas, em 29/12/2026. **Quando engana:** no mesmo ano pode haver o registro de um irmão. O índice às vezes erra o dia. Fonte sem data pede abrir o registro para comparar. Dica de [bruschu](https://github.com/bruschu), no [PR 233](https://github.com/jotage0410/genealogia-brasil/pull/233).
+
 ## Datas, nomes e lugares
 - Todo dado leva **motivo**: o que o papel mostra e o que é dedução.
 - "Antes de", "por volta de" e "entre" só valem se você escolher a opção que aparece na lista. Confira na ficha depois.

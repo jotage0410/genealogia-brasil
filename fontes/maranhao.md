@@ -1,6 +1,8 @@
 # Maranhão
 
-Guia curto, começado por Viana, na Baixada Maranhense, em 28 e 29/12/2026. Tudo o que está aqui foi visto no FamilySearch, com conta grátis. Falta São Luís e o resto do estado.
+Quem testou e quando: [FCoimbra90](https://github.com/FCoimbra90), no [PR 234](https://github.com/jotage0410/genealogia-brasil/pull/234), em 28 e 29/12/2026.
+
+Guia curto, começado por Viana, na Baixada Maranhense. Tudo o que está aqui foi visto no FamilySearch, com conta grátis. Falta São Luís e o resto do estado.
 
 ## Pela internet
 
