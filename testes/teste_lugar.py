@@ -35,6 +35,16 @@ def roda(*args):
     return saida.getvalue()
 
 
+class Constituicao(unittest.TestCase):
+    def test_o_ano_e_o_da_lei_e_nao_o_da_constituicao(self):
+        texto = ("Elevado à categoria de município com a denominação de Cajueiro da Praia, pelo artigo 35 da Constituição Estadual de 05-10-1989, "
+                 "com limites estabelecidos pela Lei Estadual n.º 4810, de 14-12-1995, desmembrado de Luís Correia.")
+        self.assertEqual([(e["ano"], e["tipo"]) for e in evs(texto, "Cajueiro da Praia")], [(1995, "município")])
+        # sem outra data, vale a da Constituição
+        so = "Elevado à categoria de município com a denominação de Cedro, pela Constituição Estadual de 05-10-1989, desmembrado de Ipê."
+        self.assertEqual([e["ano"] for e in evs(so, "Cedro")], [1989])
+
+
 class Nomes(unittest.TestCase):
     def test_grafia_antiga_e_nova_dao_a_mesma_chave(self):
         for velho, novo in (("Villa Platina", "Vila Platina"), ("Manhuassú", "Manhuaçu"), ("Nictheroy", "Niterói"), ("Goyaz", "Goiás"),

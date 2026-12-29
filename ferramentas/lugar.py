@@ -243,6 +243,10 @@ def anos(frase):
     return [a for a in r if 1500 <= a <= HOJE]
 
 
+# "da Constituição Estadual de 05-10-1989 ... pela Lei n.º 4.810, de 14-12-1995": quem cria o município é a lei
+CONSTITUICAO = re.compile(r"(?i)\bconstituição\b[^,;.]{0,40}?\b(?:de|em)\s+(?:\d{1,2}[ºo°]?\s*[-./]\s*\d{1,2}\s*[-./]\s*)?\d{4}")
+
+
 NOME = r"((?:[^,.;()]|\.(?=\S))+?)"
 FIM = r"(?=\s*(?:[,.;()]|$|\s(?:pel[ao]s?|pala|por|em \d|ex-|sendo|com [aos]|sede|sob|e (?:o|os|a|as|anexad\w+|adquir\w+|sub\w+)|que|para|foi|é|figura|constitu\w+|instalad\w+|atual|mais tarde|depois)\b))"
 LUGAR = r"(?i:(?:d[aeo]s?\s+)?(?:(?:novos?|antig[ao]s?|atual)\s+)?(?:munic[ií]pios?|vilas?|termos?|cidades?)?\s*(?:da antigas? vilas?\s*)?(?:d[aeo]s?\s+)?)"
@@ -298,7 +302,7 @@ def eventos(linhas, hoje):
     for l in linhas:
         lei, _, instalado = re.sub(r"(?i)\b(instalad[oa])\b", r"\0", l, count=1).partition("\0")
         instalado = (anos(instalado[:40]) or [None])[0]
-        ano = min(anos(lei) or [instalado or 0])  # sem o dia da lei, vale o da instalação
+        ano = min(anos(CONSTITUICAO.sub("", lei)) or anos(lei) or [instalado or 0])  # sem o dia da lei, vale o da instalação
         if not ano:
             continue
         nome = re.search(r"(?i:(?:com ?a?|\ba) denominação)(?: de)? " + NOME + FIM, l)
