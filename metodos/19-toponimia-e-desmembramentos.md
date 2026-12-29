@@ -68,14 +68,30 @@ Em 1938, uma lei mandou cada estado publicar a lista das suas comarcas, municíp
 Os números abaixo são as páginas do PDF, e não as impressas no papel.
 
 1. Abra a edição de 1942 e ache o distrito na lista alfabética, da página 290 à 370. Anote o estado e o **número** do fim da linha.
-2. Vá à tabela do estado e procure esse número na coluna "Distritos". À esquerda estão o município, o termo e a comarca. Espaço em branco repete o que vem acima, às vezes na página anterior.
+2. Vá à tabela do estado (página logo abaixo) e procure esse número na coluna "Distritos". À esquerda estão o município, o termo e a comarca. Espaço em branco repete o que vem acima, às vezes na página anterior.
 3. Leia as "Alterações", logo depois da tabela. Elas dizem de que município ou comarca o lugar saiu em 1939, e que comarca acabou.
 4. Não achou o nome? Veja os nomes trocados, da página 265 à 289: "Hoje" leva ao nome novo, "Ant." ao antigo.
 5. Para 1944 em diante, abra a edição de 1945, da página 94 à 226. "Atual" é o nome novo, "ex" é o antigo.
 
+**Em que página começa cada estado**, no PDF de 1942:
+
+| Estado | Tabela | Alterações | Estado | Tabela | Alterações |
+|---|---|---|---|---|---|
+| Acre | 12 | 12 | Bahia | 88 | 100 |
+| Amazonas | 13 | 16 | Espírito Santo | 106 | 109 |
+| Pará | 20 | 25 | Rio de Janeiro | 110 | 116 |
+| Maranhão | 31 | 33 | Distrito Federal (a cidade do Rio) | 120 | não tem |
+| Piauí | 34 | 36 | São Paulo | 121 | 136 |
+| Ceará | 37 | 45 | Paraná | 148 | 152 |
+| Rio Grande do Norte | 57 | 60 | Santa Catarina | 161 | 166 |
+| Paraíba | 63 | 67 | Rio Grande do Sul | 167 | 176 |
+| Pernambuco | 69 | 76 | Mato Grosso | 182 | 184 |
+| Alagoas | 82 | 84 | Goiás | 187 | 190 |
+| Sergipe | 86 | não tem | Minas Gerais | 195 | 218 |
+
 **Exemplo inventado, num lugar que existe.** Bento Jatobá tinha sítio na vila de Casa Grande, em São Paulo. A família não sabe se ele morreu em 1942 ou em 1946. A lista de 1942 tem duas Casa Grande: a de Minas é a 703, a de São Paulo é a **38**. Na tabela de São Paulo, o 38 é do município de Bela Vista, comarca de **Assis**. Na edição de 1945 está "Casa Grande (atual Ocauçu)", do município de **Marília**, que tinha fórum próprio. O inventário de 1942 se procura em Assis. O de 1946, em Marília, e com o nome Ocauçu.
 
-*Testado em 29/12/2026:* os dois PDFs abriram direto pelo link, e segui o exemplo até o fim. O `lugar.py` não achou "Casa Grande, SP". Com "Ocauçu, SP", o nome que a lista deu, ele achou e confirmou Bela Vista em 1942. Medi também a busca: de 3.001 nomes da lista alfabética que um programa conseguiu ler, 2.658 (89%) estavam escritos igual na tabela do estado. Deu zero no Ctrl+F? Vá pela ordem alfabética, com os olhos.
+*Testado em 29/12/2026:* os dois PDFs abriram direto pelo link. Conferi na imagem a primeira página de cada estado e segui o exemplo até o fim. O `lugar.py` não achou "Casa Grande, SP". Com "Ocauçu, SP", o nome que a lista deu, ele achou e confirmou Bela Vista em 1942. Medi também a busca: de 3.001 nomes da lista alfabética que um programa conseguiu ler, 2.658 (89%) estavam escritos igual na tabela do estado. Deu zero no Ctrl+F? Vá pela ordem alfabética, com os olhos.
 
 *Engana:*
 
