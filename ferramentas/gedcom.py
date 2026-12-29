@@ -400,11 +400,24 @@ def _ano_com_limite_superior(ev):
     return ev["ano"]
 
 
+def _pai_ou_mae_morreu_antes_de(ano, p, pessoas, familias):
+    """O óbito do pai ou da mãe limita o nascimento do filho. Sem data, ou "depois de", não serve."""
+    for fid in p["famc"]:
+        fam = familias.get(fid) or {}
+        for gid in (fam.get("husb"), fam.get("wife")):
+            morte = pessoas[gid].get("morte") if gid in pessoas else None
+            if _tem_obito_confirmado(morte) and (_ano_com_limite_superior(morte) or ano) < ano:
+                return True
+    return False
+
+
 def _pessoa_viva(p, pessoas, familias, hoje):
     """Regra dos 110 anos: sem óbito confirmado e nascida há menos de 110 anos (ou sem data recente)."""
     if _tem_obito_confirmado(p.get("morte")):
         return False
     nasc_ano = _ano_com_limite_superior(p.get("nasc"))
+    if nasc_ano is None and _pai_ou_mae_morreu_antes_de(hoje - nomes.VIVO, p, pessoas, familias):
+        return False  # nasceu, no máximo, no ano seguinte ao da morte
     if nasc_ano is not None:
         return nasc_ano > hoje - nomes.VIVO
     # Sem nascimento com teto nem óbito: exige casamento ou filho há pelo menos 100 anos (pessoa teria >= 115 hoje)

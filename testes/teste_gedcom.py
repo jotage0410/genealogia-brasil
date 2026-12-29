@@ -559,6 +559,20 @@ class Privacidade(unittest.TestCase):
             self.assertIn("Era ferreiro", texto)
             self.assertIn("O pai se chamava Bento Jatobá", texto)
 
+    def test_filho_sem_data_de_quem_morreu_ha_mais_de_110_anos(self):
+        def filho_de(morte_do_pai, nascimento=""):
+            return self.importa(
+                "0 HEAD\n0 @I1@ INDI\n1 NAME Gaspar /Sabiá/\n1 DEAT\n2 DATE " + morte_do_pai + "\n1 FAMS @F1@\n"
+                "0 @I2@ INDI\n1 NAME Rita /Sabiá/\n" + nascimento + "1 FAMC @F1@\n"
+                "0 @F1@ FAM\n1 HUSB @I1@\n1 CHIL @I2@\n0 TRLR\n")["vivos"]
+        self.assertEqual(filho_de("1868"), 0)
+        self.assertEqual(filho_de("BEF 1915"), 0)
+        # Filho póstumo de 1916 pode ter nascido em 1917: ainda não passou dos 110 em 2026
+        self.assertEqual(filho_de("1916"), 1)
+        # Sem teto na morte, ou com nascimento recente no arquivo: na dúvida, viva
+        self.assertEqual(filho_de("AFT 1868"), 1)
+        self.assertEqual(filho_de("1868", "1 BIRT\n2 DATE 1950\n"), 1)
+
     def test_batismo_e_enterro_nao_viram_nascimento_e_morte(self):
         dados = self.pasta / "arvore" / "dados"
         self.importa(GED_VIVOS, para_arvore=dados, raiz_id="@I1@")
