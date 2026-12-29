@@ -1,0 +1,293 @@
+#!/usr/bin/env python3
+"""O que a pesquisa já achou e ainda falta levar para o FamilySearch.
+
+  python3 ferramentas/lancar.py                  a fila: quem tem novidade, o que entra e com que certeza
+  python3 ferramentas/lancar.py --quantos 50     a fila mais comprida
+
+Lê minha-familia/arvore/dados/ e o diário minha-familia/LANCAMENTOS.md. Não muda nenhum arquivo, não acessa a internet
+e não escreve no site: quem lança é a pessoa, ou o Claude depois do sim dela (roteiro lancar).
+
+Gente viva, ou que pode estar viva, não entra, nem dentro dos textos. Pista também não: ela não vai para a árvore.
+"""
+import argparse
+import re
+import sys
+from pathlib import Path
+
+AQUI = Path(__file__).resolve().parent
+sys.path.insert(0, str(AQUI))
+sys.path.insert(0, str(AQUI / "arvore"))
+import faltam  # noqa: E402
+import gedcom  # noqa: E402
+import monta  # noqa: E402
+import nomes  # noqa: E402
+
+CASA = AQUI.parent / "minha-familia"
+GRUPOS = {"A": "provado", "B": "provável, entra com alerta"}
+LIDO = {"foto": "Lido na imagem do original.", "jornal": "Lido no jornal.", "transcricao": "Lido na transcrição, sem conferir na imagem.",
+        "resumo": "Visto só no índice ou no resumo, sem abrir a imagem."}
+# O que cada papel prova de quem é o dono dele. Dos outros citados, só o nome
+MARCAR = {"nascimento": "nome, sexo e nascimento", "batismo": "nome, sexo e batismo", "casamento": "nome. O casamento se marca no quadro do casal", "óbito": "nome e falecimento"}
+EVENTOS = [("Imigração", re.compile(r"\b(?:cheg|desembarc|embarc|emigr|imigr)", re.I)), ("Residência", re.compile(r"\b(?:mora|muda|vai para|volta para|vive em)", re.I)),
+           ("Ocupação", re.compile(r"\b(?:nomead|trabalh|empreg|abre|profiss|of[íi]cio|contratad|aposent)", re.I))]
+NASCE, BATIZA, MORRE = (re.compile(x, re.I) for x in (r"(?:nasce|nasceu)\b", r"(?:é |foi )?batizad", r"(?:morre|morreu|falece|faleceu)\b"))
+DO_FILHO = re.compile(r"(?:batiza|registra|enterra|perde|casa a)\b.*\b(?:filh|net)[oa]", re.I)  # é da vida do filho, e não um evento dela
+ORDEM = "PLNDFEAH"
+O_PLURAL = {"dado": "dados", "fonte": "fontes", "evento": "eventos", "ligação": "ligações"}
+
+
+def data(texto, ano=None):
+    """"12/11/1899, em Juiz de Fora" vira "12 de novembro de 1899", que é como o site escreve."""
+    # "antes de 1907" com o ano 1906 ao lado continua "antes de 1907": o ano solto só vale se o texto não tiver nenhum
+    _, exata, frase = gedcom.parse_data_ged(gedcom.para_data_ged(texto=texto, ano=None if monta.ano_de(str(texto or "")) else ano))
+    if exata and exata.count("/") == 2:
+        d, m, a = exata.split("/")
+        return f"{int(d)}{'º' if d == '01' else ''} de {gedcom.MESES_PT[int(m)]} de {a}"
+    return frase
+
+
+class Fila:
+    """O que cada falecido da árvore tem para levar. `pessoas` é {posição: [itens]}, com o que já foi e o que falta."""
+
+    def __init__(self, pasta, diario="", hoje=None):
+        self.hoje, self.escondidos = hoje or faltam.HOJE, 0
+        self.a = faltam.Arvore(pasta, self.hoje)
+        self.esconde = self._esconde(pasta)
+        self.docs = {d["slug"]: d for d in self.a.docs if d.get("slug") and not self._de_gente_viva(d)}
+        self.pistas = sum(self._pista(q) for q in self.a.mortos())
+        self.pessoas = {q: self._itens(q) for q in self.a.mortos() if not self._pista(q)}
+        self.feitos = lancados(diario)
+        repetidos = [nomes.limpo(self.a.nome(q)) for q in self.pessoas]
+        for q, itens in self.pessoas.items():
+            nome, rotulo = nomes.limpo(self.a.nome(q)), nomes.limpo(self.quem(q))
+            for i in itens:
+                i["feito"] = any(o_que == nomes.limpo(i["titulo"]) and (de_quem == rotulo or repetidos.count(nome) == 1 and de_quem.startswith(nome)) for de_quem, o_que in self.feitos)
+
+    # ---------- quem não pode aparecer ----------
+
+    def _esconde(self, pasta):
+        """Tira de qualquer texto o nome de quem está vivo, com a mesma regra da página sem vivos."""
+        a, vivos, mortos = self.a, {}, set()
+
+        def anota(x):
+            if x["vivo"]:
+                vivos[str(x["nome"])] = x.get("sexo")
+            else:
+                mortos.add(str(x["nome"]))
+            for y in [*monta.lista(x.get("filhos")), *monta.lista(x.get("irmaos"))]:
+                anota(y)
+
+        for p in monta.fichas(monta.le(Path(pasta), "pessoas.json", "pessoas", []), "pessoas", "pessoas.json", []):
+            pos = p.get("pos")
+            if not isinstance(pos, int) or isinstance(pos, bool) or pos < 1 or not p.get("nome"):
+                continue
+            dela = [str(p["nome"]), *map(str, monta.lista(p.get("outros_nomes")))]
+            if p.get("vivo") is True or (a.dono(pos) in a.vivas if pos in a.p else monta.parece_viva(p, a.docs, self.hoje)):
+                vivos.update(dict.fromkeys(dela, p.get("sexo")))
+            else:
+                mortos.update(dela)
+            for campo in ("irmaos", "pares", "irmaos_e_filhos", *monta.DESCENDENTES):
+                for x in monta.lista(p.get(campo)):
+                    if isinstance(x, dict) and x.get("nome"):
+                        anota(monta.parente(x, monta.ger(pos), self.hoje, []))
+        return monta.Esconde(vivos, mortos, {str(x[k]) for x in a.lugares.values() for k in ("nome", "regiao") if x.get(k)})
+
+    def _vivos_no_papel(self, d):
+        """O que cada pessoa viva é nesse papel."""
+        return [str(x.get("papel") or "") for x in monta.lista(d.get("papeis")) if isinstance(x, dict) and isinstance(x.get("pos"), int) and self.a.dono(x["pos"]) in self.a.vivas]
+
+    def _de_gente_viva(self, d):
+        """O nascimento ou o casamento de quem está vivo não vira fonte na ficha do pai, que é pública."""
+        return any(titular.match(papel) for papel in self._vivos_no_papel(d) for _, titular in faltam.FATOS.values())
+
+    def _pista(self, pos):
+        """Ela é uma pista, ou está acima de uma?"""
+        return any((self.a.p.get(self.a.dono(pos >> i)) or {}).get("nivel") == "pista" for i in range(pos.bit_length()))
+
+    def limpo(self, texto):
+        return self.esconde.texto(" ".join(str(texto or "").split()))
+
+    # ---------- os itens ----------
+
+    def quem(self, pos):
+        anos, codigo = self.a.p[pos].get("anos"), self.codigo(pos)
+        return self.a.nome(pos) + (f", {anos}" if anos else "") + f" ({codigo or 'sem código'})"
+
+    def codigo(self, pos):
+        return str((self.a.p.get(pos) or {}).get("id") or "").strip().upper()
+
+    def lugar(self, slug):
+        x = self.a.lugar(slug)
+        return ", ".join(filter(None, [x["nome"], x["regiao"], "Brasil" if faltam.no_brasil(x) else ""])) if x else ""
+
+    def _papeis(self, pos):
+        """[(documento, o que a pessoa é nele, de que fato ele é o registro dela ou "")], do mais antigo para o mais novo."""
+        r = []
+        for d in self.docs.values():
+            for x in monta.lista(d.get("papeis")):
+                if isinstance(x, dict) and isinstance(x.get("pos"), int) and self.a.dono(x["pos"]) == pos:
+                    papel, tipo = str(x.get("papel") or ""), str(d.get("tipo") or "")
+                    fato = next((f for f, (do_tipo, titular) in faltam.FATOS.items() if do_tipo.search(tipo) and titular.match(papel)), "")
+                    r.append((d, papel, "batismo" if fato == "nascimento" and "batis" in tipo.lower() else fato))
+                    break
+        return sorted(r, key=lambda x: monta.ano_de(x[0].get("ano")) or 9999)
+
+    def _titulo(self, d):
+        partes = [self.limpo(d.get("titulo") or d["slug"])]
+        for x in ((self.a.lugar(d.get("lugar")) or {}).get("nome"), d.get("data") or d.get("ano")):
+            if x and str(x) not in partes[0]:
+                partes.append(str(x))
+        return ", ".join(partes)
+
+    def _porque(self, slugs):
+        """O motivo de um dado: os papéis que o dizem."""
+        citados = [self._titulo(self.docs[s]) for s in slugs if s in self.docs]
+        return "Está em: " + "; ".join(citados) + "." if citados else "Informação da família, ainda sem papel."
+
+    def _itens(self, pos):
+        p, papeis = self.a.p[pos], self._papeis(pos)
+        nome, grupo = self.a.nome(pos), "A" if p.get("nivel") in ("provado", "certo") else "B"
+        passo = p.get("passo") if isinstance(p.get("passo"), dict) else {}
+        r = []
+
+        def item(letra, tipo, titulo, campos, dica="", grupo_dele=grupo):
+            r.append({"letra": letra, "tipo": tipo, "titulo": titulo, "campos": [(k, v) for k, v in campos if v], "dica": dica, "grupo": max(grupo, grupo_dele)})
+
+        def dado(tipo, bloco, fatos_do_papel):
+            bloco = bloco if isinstance(bloco, dict) else {"texto": bloco}
+            quando, onde = data(bloco.get("texto"), monta.ano_de(bloco.get("ano"))), self.lugar(bloco.get("lugar"))
+            if quando or onde:
+                donos = [d["slug"] for d, _, fato in papeis if fato in fatos_do_papel] + [s for s in monta.lista(bloco.get("docs")) if s in self.docs]
+                item("D", "dado", f"{tipo} de {nome}", [("Data", quando), ("Local", onde), ("Motivo", self._porque(dict.fromkeys(donos)))],
+                     "Escolha a data e o lugar na lista que o site abre embaixo do campo. Sem isso, não grava.", grupo if donos else "B")
+
+        if not self.codigo(pos):
+            item("P", "ficha nova", f"Ficha de {nome}", [("Nome", nome), ("Sexo", {"M": "masculino", "F": "feminino"}.get(p.get("sexo"), ""))],
+                 "Procure antes se já existe (roteiro ja-existe). Só crie se não houver.")
+        filho = self.a.dono(pos >> 1)
+        if pos > 1 and filho in self.a.p and not (self.codigo(pos) and self.codigo(filho)):
+            vivo = filho in self.a.vivas
+            parentesco = "mãe" if pos % 2 else "pai"
+            item("L", "ligação", f"Ligar como {parentesco} de {'uma pessoa viva' if vivo else self.a.nome(filho)}",
+                 [("Por número de ID", "" if vivo else self.codigo(filho)), ("Motivo", self.limpo(" ".join(str(passo.get(k) or "") for k in ("por_que", "contra"))))],
+                 "Faça pela ficha dessa pessoa, na conta de quem a criou." if vivo else "" if self.codigo(filho) else f"Lance antes a ficha de {self.a.nome(filho)}.")
+        if monta.lista(p.get("outros_nomes")):
+            item("N", "dado", f"Outros nomes de {nome}", [("Nome alternativo", "; ".join(map(str, monta.lista(p["outros_nomes"]))))])
+
+        so_batismo = BATIZA.match(str((p.get("nasc") or {}).get("texto") if isinstance(p.get("nasc"), dict) else p.get("nasc") or ""))
+        dado("Batismo" if so_batismo else "Nascimento", p.get("nasc"), ("batismo",) if so_batismo else ("nascimento", "batismo"))
+        dado("Falecimento", p.get("morte"), ("óbito",))
+
+        for d, papel, fato in papeis:
+            ano, lido = monta.ano_de(d.get("ano")), LIDO.get(nomes.limpo(d.get("lido")), "")
+            # papel com menos de 110 anos pode citar gente viva que não está na árvore: a transcrição não vai
+            trecho = self.limpo(d.get("transcricao")) if ano and ano <= self.hoje - nomes.VIVO else ""
+            como = re.sub(r"^[oa]s? ", "", self.limpo(papel), flags=re.I)
+            endereco, cita_vivo = str(d.get("link") or ""), bool(self._vivos_no_papel(d))
+            if cita_vivo and "familysearch.org" not in endereco:
+                endereco = ""
+            item("F", "fonte", f"Fonte: {self._titulo(d)}", [
+                ("Título", self._titulo(d)), ("Data do evento", data(d.get("data"), ano)), ("Endereço", endereco),
+                ("Citação", " ".join(filter(None, [f"{self._titulo(d)}.", f"{nome} aparece como {como}." if como else "", lido, f'Diz o papel: "{trecho}"' if trecho else ""]))),
+                ("Motivo", f"O papel cita {nome}" + (f" como {como}." if como else ".") + (" A ligação dessa pessoa com a família ainda é provável." if grupo == "B" else "")), ("Marcar", MARCAR.get(fato, "nome"))],
+                 "O papel cita gente viva: não ponha a foto nem a transcrição." if cita_vivo else "")
+
+        for f in faltam.fatos_da_ficha(p):
+            texto, antes = str(f.get("texto") or "").strip(), self.esconde.trocas
+            slugs = [str(s) for s in monta.lista(f.get("docs"))]
+            limpo = self.limpo(texto)
+            if NASCE.match(texto) or MORRE.match(texto) or DO_FILHO.match(texto) or so_batismo and BATIZA.match(texto):
+                continue  # já está nos dados, ou é de outra ficha
+            if self.esconde.trocas > antes or any(s not in self.docs and any(d.get("slug") == s for d in self.a.docs) for s in slugs):
+                self.escondidos += 1  # cita gente viva, ou vem do registro de uma
+                continue
+            quando = data(f.get("data"), monta.ano_de(f.get("ano")))
+            if BATIZA.match(texto):
+                dado("Batismo", {"texto": f.get("data"), "ano": f.get("ano"), "lugar": f.get("lugar"), "docs": slugs}, ())
+                continue
+            casou = faltam.CASOU.search(texto)
+            tipo = "Casamento" if casou else next((t for t, rx in EVENTOS if rx.search(texto)), "Outro evento")
+            item("E", "evento", re.sub(r"^(?:se )?cas\w+(?:-se)? ", "Casamento ", limpo, flags=re.I) if casou else f"{tipo}: {limpo}", [("Tipo", "" if casou else tipo), ("Data", quando), ("Local", self.lugar(f.get("lugar"))), ("Descrição", "" if casou else limpo), ("Motivo", self._porque(slugs))],
+                 "Entra no quadro do casal, em Cônjuges e filhos." if casou else "", grupo if any(s in self.docs for s in slugs) else "B")
+
+        if grupo == "B":
+            falta = f"Falta: {passo['falta']}" if passo.get("falta") else ""
+            contra = f"Pesa contra: {passo['contra']}" if passo.get("contra") else ""
+            item("A", "alerta", f"Alerta na ficha de {nome}", [("Texto", self.limpo(" ".join(filter(None, [
+                "Ligação provável, ainda sem prova direta." if p.get("nivel") == "provavel" else "Vem da memória da família, ainda sem papel.", passo.get("por_que"), contra, falta]))))])
+        historia = [self.limpo(x) for x in monta.lista(p.get("historia")) if x]
+        if historia:
+            item("H", "história", f"Breve história de {nome}", [("Texto", "\n\n".join([*historia, *([f"Fontes: {'; '.join(self._titulo(d) for d, _, _ in papeis)}."] if papeis else [])]))],
+                 "Qualquer pessoa lê. Mostre o texto à família antes.")
+        r.sort(key=lambda i: ORDEM.index(i["letra"]))
+        # O código de cada item é fixo: lançar um não muda o número dos outros
+        for letra in {i["letra"] for i in r}:
+            dela = [i for i in r if i["letra"] == letra]
+            for n, i in enumerate(dela, 1):
+                i["codigo"] = letra if len(dela) == 1 and letra not in "DEF" else f"{letra}{n}"
+        return r
+
+    def faltam(self, pos):
+        return [i for i in self.pessoas[pos] if not i["feito"]]
+
+
+def lancados(diario):
+    """[(ficha, mudança)] do diário LANCAMENTOS.md, sem acento nem maiúscula."""
+    r = []
+    for linha in str(diario or "").splitlines():
+        celulas = [x.strip() for x in linha.strip().strip("|").split("|")]
+        if linha.strip().startswith("|") and len(celulas) >= 4 and celulas[0].isdigit():
+            r.append((nomes.limpo(celulas[2]), nomes.limpo(re.sub(r"^já estava lá\.\s*", "", celulas[3], flags=re.I))))
+    return r
+
+
+# ---------- o que a pessoa lê ----------
+
+def conta_itens(itens):
+    n = {}
+    for i in itens:
+        n[i["tipo"]] = n.get(i["tipo"], 0) + 1
+    return ", ".join(tipo if tipo in ("ficha nova", "alerta", "história") else f"{q} {tipo if q == 1 else O_PLURAL[tipo]}" for tipo, q in n.items())
+
+
+def mostra_fila(fila, quantos):
+    com = [q for q in fila.pessoas if fila.faltam(q)]
+    ja = sum(i["feito"] for itens in fila.pessoas.values() for i in itens)
+    if not fila.pessoas:
+        return ["Ninguém para levar ainda: a árvore só tem gente viva ou pista."]
+    r = [f"{len(com)} {'pessoa tem' if len(com) == 1 else 'pessoas têm'} novidade para o FamilySearch. {ja} {'item já está' if ja == 1 else 'itens já estão'} no diário."]
+    # de baixo para cima: a ficha nova precisa se ligar à do filho
+    for grupo, nome in GRUPOS.items():
+        dele = [q for q in com if ("B" if fila.a.p[q].get("nivel") not in ("provado", "certo") else "A") == grupo]
+        if dele:
+            r.append(f"\n{grupo}. {nome[0].upper() + nome[1:]}")
+            r += [f"  {fila.quem(q)}: {conta_itens(fila.faltam(q))}" for q in dele[:quantos]]
+            if len(dele) > quantos:
+                r.append(f"  e mais {len(dele) - quantos} (use --quantos)")
+    fora = [f"{len(fila.a.vivas)} {'pessoa viva' if len(fila.a.vivas) == 1 else 'pessoas vivas'}"] if fila.a.vivas else []
+    fora += [f"{fila.pistas} {'pista' if fila.pistas == 1 else 'pistas'}"] if fila.pistas else []
+    fora += [f"{fila.escondidos} {'fato que cita' if fila.escondidos == 1 else 'fatos que citam'} gente viva"] if fila.escondidos else []
+    if fora:
+        r.append(f"\nFicou de fora: {', '.join(fora)}.")
+    return r + ["", "Nada foi enviado. Mostre a lista e espere o sim."]
+
+
+def abre(o):
+    if not (o.dados / "pessoas.json").is_file():
+        sys.exit(f"Não achei {o.dados / 'pessoas.json'}. Monte a árvore antes: ferramentas/arvore/README.md")
+    return Fila(o.dados, o.diario.read_text("utf-8-sig") if o.diario.is_file() else "")
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--dados", type=Path, default=CASA / "arvore" / "dados", help="pasta com pessoas.json")
+    ap.add_argument("--diario", type=Path, default=CASA / "LANCAMENTOS.md", help="o diário de lançamentos")
+    ap.add_argument("--quantos", type=int, default=15, help="quantas pessoas mostrar em cada grupo (15)")
+    o = ap.parse_args(argv)
+    print("\n".join(mostra_fila(abre(o), max(o.quantos, 1))))
+
+
+if __name__ == "__main__":
+    from saida import acentos
+    acentos()
+    main()
