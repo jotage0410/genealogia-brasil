@@ -12,6 +12,18 @@ Antes de concluir que o livro sumiu, monte a **árvore do lugar**.
 - **Mudança de nome:** vilas e cidades mudaram de nome na passagem do Império para a República e na reforma toponímica de 1943 ([Decreto-Lei 5.901/1943](https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-5901-21-outubro-1943-415891-publicacaooriginal-1-pe.html), que mandou acabar com nomes repetidos no país).
 - **Mudança de estado ou território:** o Paraná foi parte de São Paulo até 1853; o Tocantins era Goiás até 1988; Mato Grosso do Sul era Mato Grosso até 1977; Alagoas era Pernambuco até 1817; o Triângulo Mineiro era Goiás até 1816; e entre 1943 e 1946 existiram os territórios federais do Iguaçu e de Ponta Porã.
 
+## O atalho: um comando
+
+```bash
+python3 ferramentas/lugar.py "Votorantim, SP" --ano 1930
+```
+
+Ele diz de que município o lugar era naquele ano, subindo de mãe em mãe (Votorantim era distrito de Sorocaba), que nome se usava e onde procurar o cartório, a igreja e o inventário. Sem o ano, conta a história inteira e lista as cidades que saíram dali. Aceita nome antigo (`"Villa Platina, MG"`, que hoje é Ituiutaba) e vila (`"Sarandira, MG"`).
+
+- **De onde vem:** de duas fontes do IBGE. A [tabela de quem saiu de quem](https://geoftp.ibge.gov.br/organizacao_do_territorio/estrutura_territorial/evolucao_da_divisao_territorial_do_brasil/evolucao_da_divisao_territorial_do_brasil_1872_2010/municipios_genealogia_e_alteracao_de_nome_e_grafia.pdf), de 1872 a 2010, está guardada em `ferramentas/lugares/` e funciona sem internet. O texto da formação administrativa, com os distritos e o dia de cada lei, vem do site. Para o IBGE vai só o código do município, nenhum nome da família.
+- **Quando engana:** povoado, fazenda e nome antigo de *distrito* não estão na tabela. Comarca e diocese ele não sabe: faça os passos 2 e 3 abaixo. Quando as duas fontes não combinam, ele avisa: procure dos dois jeitos.
+- **Testado em 29/12/2026**, com 78 municípios sorteados, três por estado, que não serviram para ajustar o script. O que ele leu no texto bateu com a tabela dos censos em 899 de 920 comparações (97,7%). Em 7 municípios o texto não tinha data que desse para ler, e a resposta veio só da tabela.
+
 ## Passo a passo para montar a árvore do lugar
 
 1. **Formação administrativa (IBGE).** Abra o portal [IBGE Cidades](https://cidades.ibge.gov.br) ou a [Biblioteca do IBGE](https://biblioteca.ibge.gov.br) (no navegador; ambos costumam recusar acesso automatizado), procure o município atual e abra a aba **História**. Anote:
