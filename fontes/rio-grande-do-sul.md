@@ -360,6 +360,17 @@ Exemplo inventado: o texto diz "folha 30, 2 de maio de 1753, Rita, filha de Bent
 
 O livro de casamentos de 1748 a 1777 também tem a primeira imagem fechada e as outras que testamos abertas. No de óbitos que começa em 1748, abriram as duas páginas que procuramos. Um dos óbitos dizia de quem a pessoa era viúva.
 
+### Habilitação de casamento: os papéis dos noivos, por município
+O processo pode ter o que a certidão não conta, como o batismo do noivo estrangeiro. O Arquivo Público gaúcho guarda, e o FamilySearch fotografou por município. Vimos na lista: Camaquã, 1890 a 1948; Caçapava do Sul, 1892; Bagé, 8º distrito, 1916 a 1922; Rio Grande, 1905 a 1920; e uma ficha de "diverso municípios", 1896 a 1924.
+
+1. No [catálogo](https://www.familysearch.org/en/search/catalog), com conta grátis, escreva em palavras-chave `habilitações casamento Rio Grande do Sul`.
+2. Abra a ficha "registros civis" da cidade. As habilitações vêm no começo, por letra do sobrenome.
+3. A cidade não está? Veja a ficha "diverso municípios".
+
+Exemplo inventado: Bento Jatobá casou em Rio Grande em 1910. Folheie o filme das letras A a L, de 1905 a 1920.
+
+*Engana* porque a busca pelo lugar deu zero, embora a ficha exista. Em 29/12/2026 só abrimos as listas e um filme, em que muitas folhas tinham cadeado. Dica de [ju-bi0207](https://github.com/ju-bi0207), na issue [368](https://github.com/jotage0410/genealogia-brasil/issues/368).
+
 ### Porto Alegre: qual livro de batismo abrir, 1844 a 1858
 Serve para não procurar a criança no livro errado, nem concluir que o livro não existe. A Matriz (Madre de Deus) e o Rosário tinham livros separados para crianças livres e para escravizadas, e o título no FamilySearch não avisa.
 

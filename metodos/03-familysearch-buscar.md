@@ -195,6 +195,14 @@ Cada livro em Imagens tem um **guardião**, o arquivo que tem o original: uma di
 - **"Faça sua busca novamente" é erro do site, e é intermitente.** A mesma busca que falha volta a funcionar sozinha. Antes de anotar como não pesquisado, **recarregue a mesma URL**, sem mudar nada: em 28/12/2026, uma busca de texto completo que recusou com "Inclua o sobrenome" devolveu os resultados na segunda carga, com os mesmos termos. Só anote como não pesquisado se falhar duas ou três vezes seguidas.
 - As palavras com `+` podem ser de pessoas diferentes da mesma folha. **E isso corta para os dois lados.** Um resultado é mais fraco do que parece: antes de escrever "achei fulano em tal lugar", abra a transcrição e leia o **assento inteiro**, não o trecho destacado, para ver se as duas expressões caem no mesmo registro. Já um **zero** pesa mais: com o teste de cobertura feito, ele indica que as duas palavras não foram lidas juntas em folha nenhuma dali. Anote no diário. Ainda não é prova: a transcrição pode ter lido errado um dos nomes. Testado em 29/12/2026: uma busca de sobrenome composto mais nome de cidade trouxe uma folha com quatro assentos seguidos — o sobrenome estava no assento de uma pessoa, e o nome da cidade no assento de outra, três linhas abaixo, como naturalidade de uma senhora sem parentesco nenhum com a primeira. Dica de [araujogbs](https://github.com/araujogbs), no [PR 200](https://github.com/jotage0410/genealogia-brasil/pull/200).
 - A coleção "Brasil, Registros de Cemitérios" pode trazer a mesma pessoa duas vezes, com cidades de estados diferentes. Vimos isso em dois casos, em dezembro de 2026. Não use o lugar dela sem conferir no óbito.
+- **Um sepultamento achado não quer dizer que a cidade está coberta.** A coleção "Brasil, Registros de Cemitérios, 1799-2024" é do país todo, mas muito desigual: num estado, pode ser quase só o grande cemitério da capital, com um ou outro registro do interior. Antes de confiar num zero, meça:
+  1. Na busca de registros, abra "Collection", escreva `Cemetery`, marque "Brazil, Cemetery Records, 1799-2024" e aplique. O endereço passa a ter `f.collectionId=2137269`, e daí é só trocar o nome nele.
+  2. Procure um **sobrenome muito comum** com o nome do município no campo de lugar.
+  3. Veja de onde vêm os resultados. Quase todos da capital? O seu município não está coberto, e o zero ali não quer dizer nada.
+
+  Exemplo inventado: a busca por Jatobá num distrito traz um sepultamento de 2009, com pai e mãe, e parece que o lugar está no índice. Com um sobrenome muito comum e o mesmo distrito, tudo volta da capital. Era um registro solto.
+
+  *Engana:* o campo de lugar só muda a ordem, e resultado de outra cidade continua vindo: leia a cidade de cada um. Refaça o teste em cada município. Testado em 29/12/2026, num estado do Sudeste: sete sobrenomes de uma família deram zero, e o teste mostrou que ali a coleção é quase só o cemitério da capital. Dica de [araujogbs](https://github.com/araujogbs), no [PR 365](https://github.com/jotage0410/genealogia-brasil/pull/365).
 - **No índice de cemitério, ano e idade podem estar trocados.** Vimos um assento numa pasta rotulada "set.–dez." de um ano dos anos 1930 indexado com o ano de oito anos antes e com a idade errada em quase vinte anos. A imagem dizia o ano da pasta. Se o ano do índice não bate com o rótulo da pasta, releia a imagem. Número por extenso em letra corrida se confunde: "sessenta" e "quarenta" parecem iguais. Testado em 28/12/2026, num livro de cemitério da capital paulista.
 - **Data impossível no índice? Veja os vizinhos da mesma imagem.** Um casamento de "1900" de um noivo nascido em 1891 pode ser datado pelos outros registros da mesma imagem.
   1. Na ficha do índice, abra "Informações do documento" e anote o número do filme (DGS) e o "Image Number".
@@ -216,6 +224,7 @@ Cada livro em Imagens tem um **guardião**, o arquivo que tem o original: uma di
 
   Exemplo inventado: Bento Jatobá e Rita Curió batizam a primeira filha em 1888. O casamento não aparece na busca. No livro da paróquia, em maio de 1887, está o termo, com os pais dos dois. *Engana:* o casal pode ter casado na paróquia da noiva, e pode haver outro casal de mesmo nome no outro estado. Testado em 28/12/2026, com um casamento só. Dica de [bruschu](https://github.com/bruschu), no [PR 104](https://github.com/jotage0410/genealogia-brasil/pull/104).
 - O índice erra a letra: Q vira G, "Ferreira" vira "Ferrei- Ra", mês abreviado vira outro mês.
+- **Os noivos têm a mesma idade no índice?** Abra a imagem e leia a idade de cada um por extenso. O índice pode ter copiado a do noivo para a noiva, ou o contrário, e você procuraria o nascimento na década errada. Exemplo inventado: o índice dá 27 anos para Bento Jatobá e para Rita Curió, e no papel ela tem 16. Testado em 29/12/2026, num casamento de 1921: a imagem dizia outra idade, e um papel de 1947 confirmou. Dica de [benjenheiro](https://github.com/benjenheiro), na issue [399](https://github.com/jotage0410/genealogia-brasil/issues/399).
 - **O índice pode inventar um filho.** Na certidão de óbito, a máquina às vezes junta o nome de uma pessoa com o sobrenome de outra da mesma folha: o pai do morto, o médico do atestado, o escrivão, quem declarou. O resultado parece um filho que ninguém da família conhece.
   1. Separe o nome estranho em pedaços e procure de quem é cada um, na lista de pessoas do registro.
   2. Abra a imagem e leia a linha dos filhos. "Deixou filhos", sem nome, não confirma ninguém.
@@ -361,6 +370,19 @@ Isso tem duas consequências. Dá para achar o registro no índice e **não ter 
 **O que voltou no teste, em 28/12/2026:** numa cidade onde as imagens de óbito param em julho de 1975, uma busca por óbitos de 1978 a 1992 com um sobrenome comum devolveu 253.
 
 **Quando engana:** o índice é leitura de máquina e erra muito em data e grafia. Ele serve para achar, não para provar. E a conta vale para aquela cidade: a vizinha pode estar coberta de outro jeito. Dica de [araujogbs](https://github.com/araujogbs), no [PR 97](https://github.com/jotage0410/genealogia-brasil/pull/97).
+
+### Censo: quem morava na mesma casa
+Serve quando o índice de um censo ou de uma lista de moradores traz só pessoas soltas, sem dizer quem é pai, mãe ou filho.
+
+1. Ache uma pessoa e anote o código do registro, que vem depois de `1:1:` no endereço.
+2. Na mesma coleção, busque os outros sobrenomes que você espera naquela casa.
+3. Compare os códigos. Só o fim muda (`BP4`, `BP7`, `BPC`)? Eles podem ter entrado no índice um atrás do outro, na ordem do papel.
+4. Abra a imagem e ponha `?view=index` no fim do endereço. O painel lista os nomes daquela folha em ordem, e você vê onde a casa começa e acaba.
+5. Leia a imagem. O código parecido é pista, e quem prova é a folha.
+
+Exemplo inventado: Bento Jatobá e mais cinco pessoas têm códigos quase iguais. No painel, as seis estão em fila, e depois vem Gaspar Sabiá, chefe da casa seguinte.
+
+*Engana:* a casa pode ficar dividida entre duas folhas, então veja também a seguinte. E estar em fila não é ser parente: criado e hóspede entram junto. Testado em 29/12/2026 em dois censos da mesma cidade: nos dois, a imagem confirmou a casa. Dica de [benjenheiro](https://github.com/benjenheiro), na issue [394](https://github.com/jotage0410/genealogia-brasil/issues/394).
 
 ### O livro que a busca nunca leu
 Há livro aberto, com foto, que não tem transcrição. A busca de texto completo não passa por ele e não avisa. O zero dela não vale para esse livro.
@@ -571,6 +593,17 @@ Exemplo inventado: em 1871 Bento Jatobá aluga uma casa. Em 1874 o sobrinho nome
 Testado em 28/12/2026 num livro de notas de Camaquã, no Rio Grande do Sul, de 1875 a 1878: os livros de óbito da igreja estavam fechados e a procuração do herdeiro estava aberta.
 
 Engana quando tio e sobrinho têm o mesmo nome: veja qual dos dois está presente no cartório. Dá só o intervalo da morte, não o dia. A busca às vezes responde "Try Your Search Again": isso é erro do site, não é zero. Dica de [henriquedpl](https://github.com/henriquedpl), no [PR 146](https://github.com/jotage0410/genealogia-brasil/pull/146).
+
+### Folha fechada no meio: pule e continue
+Em alguns livros, umas folhas soltas mostram "Image Restricted" e as outras abrem. Serve para não parar a leitura cedo, nem dar o livro como lido.
+
+1. Volte para a última imagem que abriu. Na folha fechada, a seta e a caixa do número somem.
+2. Na caixa, escreva o número da imagem **seguinte** à fechada e tecle Enter.
+3. Compare o número do registro antes e depois: a diferença diz quantos ficaram escondidos. Anote no diário.
+
+Exemplo inventado: Bento Jatobá procura um óbito de 1925. A imagem 50 está fechada, a 49 termina no registro 100 e a 51 começa no 102. Só falta ver o 101.
+
+*Engana:* a seguinte também não abre? Pode ser o livro inteiro. Isto não abre a folha fechada: ela só se vê num centro do FamilySearch, se lá abrir. Testado em 29/12/2026, num livro de óbitos do Rio com 203 imagens: quatro estavam fechadas, e as outras abriram. Dica de [ju-bi0207](https://github.com/ju-bi0207), na issue [367](https://github.com/jotage0410/genealogia-brasil/issues/367).
 
 ### Livro que parece aberto
 Um livro pode abrir só em parte, e a busca não avisa. O zero dele vale só para a parte aberta.

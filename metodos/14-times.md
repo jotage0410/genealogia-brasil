@@ -28,6 +28,21 @@ Vale para todo agente que pesquisa em paralelo.
 6. Dê o nível de cada passo e o que pesa contra. Liste os homônimos.
 7. Diga o que foi lido: imagem, transcrição, índice ou livro.
 
+## A segunda pesquisa, do zero
+Um agente que parte das pistas do primeiro tende a confirmar as mesmas. Para um passo travado, ponha outro na **mesma pergunta**, sem as conclusões do primeiro.
+
+1. Entregue a ele só o que está provado e a pergunta.
+2. Peça que parta dos documentos, não da árvore coletiva.
+3. Só depois junte os dois: o que **bate**, o que um achou e o outro não, o que se **contradiz**.
+4. Concordar não é segunda prova se os dois leram a mesma fonte.
+5. Toda contradição vira uma linha com os dois lados e o documento que decide.
+
+Exemplo inventado: um time diz que a mãe de Rita Curió é Ana Jatobá; o outro nota que o mesmo relato só fecha se for a avó. Fica escrito o conflito e o registro que resolve.
+
+Testado em 29/12/2026, uma vez: a segunda pesquisa apontou um conflito entre um relato e duas ligações da árvore. Não achou o pai que faltava.
+
+Quando engana: gasta o dobro. Use em passo travado ou que muda muita coisa. Dica de [virgiliojr94](https://github.com/virgiliojr94).
+
 ## O arquivo do time
 Resumo curto no topo. Depois: achados com link e citação curta, propostas com nível, o que pesa contra, onde ainda procurar, buscas sem resultado, portas que a pessoa abre, dicas de método sem nome de ninguém.
 

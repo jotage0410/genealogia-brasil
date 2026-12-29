@@ -26,7 +26,7 @@
 | m.mo, d.o, s.a | mesmo, dito, sua |
 | fregª, freg.ª | freguesia |
 | f.ª, f.º | filha, filho |
-| 7br.º, 8br.º, 9br.º, Xbr.º | setembro, outubro, novembro, dezembro (não julho, agosto...) |
+| 7br.º ou 7bre, 8br.º ou 8bre, 9br.º ou 9bre, 10bre, Xbr.º ou Xbre | setembro, outubro, novembro e, nas duas últimas, dezembro (não julho, agosto...). "3 de 8bre" é 3 de outubro. Dica de [Takasss](https://github.com/Takasss), na issue [402](https://github.com/jotage0410/genealogia-brasil/issues/402). |
 | digo | correção: vale o que vem depois |
 | a rogo de | assinou no lugar de quem não sabia escrever |
 | carneiro (em óbito) | gaveta de sepultura, quase nunca sobrenome |

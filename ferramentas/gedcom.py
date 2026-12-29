@@ -254,8 +254,8 @@ def _anos_para_ged(texto_anos):
     elif re.search(r"\b(?:morreu|faleceu|já falecid[oa])\b", low):
         sem_data = True
 
-    if not n_ged and not m_ged and not sem_data:
-        m_so = re.fullmatch(r"((?:(?:por volta|cerca|antes|depois)\s+de\s+|após\s+|c\.\s+)?)(\d{4})\??", low)
+    if not n_ged and not sem_data:  # "cerca de 1859", sozinho ou antes de ", morreu antes de 1921"
+        m_so = re.fullmatch(r"((?:(?:por volta|cerca|antes|depois)\s+de\s+|após\s+|c\.\s+)?)(\d{4})\??(?:,\s*morreu\b.*)?", low)
         if m_so:
             n_ged = f"{qual(m_so.group(1))}{m_so.group(2)}"
     return n_ged, m_ged, sem_data
@@ -458,18 +458,23 @@ def _verbo_evento(ev, sexo):
 
 
 def _anos_resumo(p):
-    n = p["nasc"]["ano"] if p.get("nasc") else None
-    m = p["morte"]["ano"] if _tem_obito_confirmado(p.get("morte")) else None
-    if n and p["nasc"]["tag"] in ("CHR", "BAPM"):
-        batizado = f"{_verbo_evento(p['nasc'], p['sexo'])} em {n}"
-        return f"{batizado}, morreu em {m}" if m else batizado
-    if n and m:
-        return f"{n} a {m}"
-    if n:
-        return f"nasceu em {n}"
-    if m:
-        return f"morreu em {m}"
-    return None
+    """O texto embaixo do nome. Data em dúvida continua em dúvida: "cerca de 1859, morreu antes de 1921"."""
+    nasc, morte = p.get("nasc") or {}, p.get("morte") or {}
+    n = nasc.get("ano")
+    m = morte.get("ano") if _tem_obito_confirmado(morte) else None
+    cerca = str(nasc.get("texto") or "").startswith("por volta de ")
+    duvida = re.match(r"(antes de|por volta de) (.+)", str(morte.get("texto") or "")) if m else None
+    batismo = nasc.get("tag") in ("CHR", "BAPM")
+    if n and m and not duvida and not batismo:
+        return f"{'cerca de ' if cerca else ''}{n} a {m}"
+    if duvida and duvida.group(1) == "antes de" and duvida.group(2) != str(m):
+        m += 1  # "antes de 12/11/1921" pode ser em 1921: só com o ano, o certo é "antes de 1922"
+    if batismo:
+        inicio = f"{_verbo_evento(nasc, p['sexo'])} {'por volta de' if cerca else 'em'} {n}"
+    else:
+        inicio = f"{'cerca de' if cerca else 'nasceu em'} {n}"
+    fim = f"morreu {duvida.group(1) if duvida else 'em'} {m}"
+    return ", ".join(texto for ano, texto in ((n, inicio), (m, fim)) if ano) or None
 
 
 def _texto_evento(ev, sexo=""):
