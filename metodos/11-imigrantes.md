@@ -127,7 +127,7 @@ Serve quando você sabe a **freguesia**, que é a paróquia de lá, e o FamilySe
 1. Abra o [tombo.pt](https://tombo.pt) e escreva o nome da freguesia na busca. Há muitas com o mesmo nome: confira o distrito e o concelho.
 2. A página lista os livros, com o tipo e os anos: batismos, casamentos, óbitos.
 3. Toque no livro. O link abre as fotos no site do arquivo, quase sempre o [Digitarq](https://digitarq.arquivos.pt), grátis e sem login.
-4. **Antes de folhear, procure o índice.** O site não tem busca por nome, mas muitos livros têm um índice à mão, feito pelo padre: criança, pai, mãe e folha, ou noivo, noiva e folha. Olhe a capa, as primeiras 15 imagens e as últimas 30.
+4. **Antes de folhear, procure o índice.** Na maior parte das freguesias o site não tem busca por nome ([em algumas de Aveiro tem](#portugal-buscar-o-batismo-pelo-sobrenome-do-pai)), mas muitos livros têm um índice à mão, feito pelo padre: criança, pai, mãe e folha, ou noivo, noiva e folha. Olhe a capa, as primeiras 15 imagens e as últimas 30.
 5. **O índice pode estar no livro seguinte.** A etiqueta da capa avisa: "v. L. 2/4" é "ver livro 2/4". O mesmo volume pode guardar índices de três livros. Confira o título e os anos de cada um antes de dizer que o nome não está.
 6. **Da folha para a imagem:** abra uma imagem qualquer, leia o número no alto da página da direita e some a diferença. O verso ("v") está à esquerda da foto seguinte. Se cada foto é uma página só, conte duas imagens por folha. A numeração pula: olhe também as vizinhas.
 7. Sem índice, folheie olhando a margem, onde o padre escrevia o nome e o lugar.
@@ -141,6 +141,21 @@ Testado em 27/12/2026: [imptrck](https://github.com/imptrck) leu batismos e casa
 **Cidade do Porto:** busque o nome na coleção "Portugal, Porto, Registros Paroquiais, 1535-2006", do FamilySearch, anote a data e a freguesia e abra o livro pelo tombo.pt. Testado em 28/12/2026 em Santo Ildefonso: casamentos de 1842 a 1859 e batismos de 1847 a 1857 abriram, e os registros estavam na data do índice, com pais e avós. Dica de [ju-bi0207](https://github.com/ju-bi0207), na issue [191](https://github.com/jotage0410/genealogia-brasil/issues/191).
 
 O índice foi testado em 28/12/2026 em uma freguesia do distrito de Setúbal: três batismos e três casamentos achados por ele e lidos na imagem. Dica de [henriquedpl](https://github.com/henriquedpl), no [PR 88](https://github.com/jotage0410/genealogia-brasil/pull/88).
+
+### Portugal: buscar o batismo pelo sobrenome do pai
+Serve para achar o batismo sem folhear, quando o arquivo já fez uma ficha para cada criança. Vimos isso no Arquivo Distrital de Aveiro. Ajuda também quando o FamilySearch não mostra o livro da freguesia.
+
+1. Abra o [Digitarq](https://digitarq.arquivos.pt) e escreva o **sobrenome completo do pai, entre aspas**. Não ponha o nome da criança.
+2. Preencha **Data inicial** e **Data final** no formato 1885-01-01, com uns cinco anos de folga para cada lado, e pesquise.
+3. Na lista, abra os itens "Registo de batismo de...". Em **Âmbito e conteúdo** está o nome do pai e da mãe. Em **Cota atual**, o livro, a folha e o número do assento.
+4. À esquerda, clique no livro, um nível acima, e depois em **Ver ficheiros**. Vá até a folha e leia na imagem: ela traz avós, padrinhos e o dia do nascimento, que a ficha não traz.
+5. Olhe também os itens "Registo de passaporte de..." da mesma lista. A ficha pode dar a mulher e os filhos que foram junto, com a idade.
+
+Exemplo inventado: Rita Curió nasceu por volta de 1890, filha de Bento Jatobá do Cedro. A busca `"Jatobá do Cedro"`, de 1885 a 1895, traz o batismo de Rita, com livro e folha, e o passaporte de Bento.
+
+*Engana* porque o título da ficha só tem o nome da criança: buscar por ele trouxe gente de vários distritos e não mostrou a ficha certa. Nem toda freguesia tem ficha por batismo, então zero não prova nada; aí volte ao passo a passo de cima. O número do assento na ficha pode não ser o da página.
+
+Testado em 29/12/2026: vimos fichas por batismo em quatro freguesias do concelho de Anadia. Em uma delas, a busca pelo sobrenome do pai trouxe cinco fichas, entre batismo e passaportes, e o batismo foi conferido na imagem. Outros concelhos, não testamos. Dica de [bzangi](https://github.com/bzangi).
 
 ### Portugal: o livro de batismo tem anos quase vazios
 Serve quando a pessoa não está no livro da freguesia, e o padre deixou anos sem escrever.
