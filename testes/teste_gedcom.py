@@ -331,6 +331,41 @@ class Gedcom(unittest.TestCase):
         self.assertNotIn("AvoRecente Ipê", presentes)
         self.assertNotIn("Laço Imbuia", presentes)
 
+    def test_importar_conta_obito_antigo_de_filho_sem_nascimento(self):
+        ged = """0 HEAD
+0 @I1@ INDI
+1 NAME PaiDeMorto /Sabiá/
+1 FAMS @F1@
+0 @I2@ INDI
+1 NAME Inácio /Sabiá/
+1 DEAT
+2 DATE BEF 1912
+1 FAMC @F1@
+0 @I3@ INDI
+1 NAME PaiSemTeto /Aroeira/
+1 FAMS @F2@
+0 @I4@ INDI
+1 NAME Gaspar /Aroeira/
+1 DEAT
+2 DATE AFT 1900
+1 FAMC @F2@
+0 @F1@ FAM
+1 HUSB @I1@
+1 CHIL @I2@
+0 @F2@ FAM
+1 HUSB @I3@
+1 CHIL @I4@
+0 TRLR
+"""
+        arq = self.pasta / "filho_morto.ged"
+        arq.write_text(ged, "utf-8")
+        csv_out = self.pasta / "nomes.csv"
+        gedcom.importar(arq, para_nomes=csv_out, hoje=HOJE)
+        presentes = {x["nome"] for x in nomes.ler(csv_out)}
+        self.assertIn("PaiDeMorto Sabiá", presentes)
+        # "Depois de 1900" não tem teto: o filho pode ter morrido há pouco
+        self.assertNotIn("PaiSemTeto Aroeira", presentes)
+
     def test_exportar_anos_reserva_casamento_correto_irmaos_e_sufixo(self):
         self.assertEqual(gedcom._nome_ged("Bento Curió Filho"), "Bento /Curió/ Filho")
         self.assertEqual(gedcom._nome_ged("João da Silva Júnior"), "João /da Silva/ Júnior")
