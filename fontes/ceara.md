@@ -30,6 +30,14 @@ Pistas boas, com página para conferir. Os autores copiam uns dos outros: duas o
 
 Blogs de história local de Acaraú e de Bela Cruz às vezes citam livro e folha da freguesia. Use a citação para achar a imagem, não como prova.
 
+## Contatos dos cartórios do Ceará
+
+O [Tribunal de Justiça do Ceará (TJCE)](https://www.tjce.jus.br/corregedoria/extrajudicial/whatsapp-business-serventias-extrajudiciais/) publica uma planilha com o WhatsApp e o horário de atendimento dos cartórios do estado. A consulta é gratuita e abriu sem cadastro ou código. Ela ajuda a escolher o cartório certo quando há vários ofícios na mesma cidade.
+
+Clique em **Formato XLS**, abra a planilha e procure o município com Ctrl+F. Tente também sem acentos. Para nascimento, casamento ou óbito, procure **REG. CIVIL** e confira o número do ofício ou o distrito antes de usar o contato.
+
+Em 29/12/2026, consultei a planilha atualizada em 09/09/2026. Em Sobral, encontrei o 2º e o 4º Ofícios de Registro Civil e cartórios de registro de imóveis em linhas distintas. Os contatos podem mudar. A planilha não informa onde está cada livro antigo. Confirme a guarda do volume antes de pedir a certidão.
+
 ## No Arquivo Público, em Fortaleza
 [Página oficial](https://www.ce.gov.br/secult/2013/01/02/arquivo-publico/) e [ficha no CONARQ](https://www.gov.br/conarq/pt-br/servicos-1/consulta-as-entidades-custodiadoras-de-acervos-arquivisticos-cadastradas/entidades-custodiadoras-no-estado-do-ceara/arquivo-publico-do-estado-do-ceara), com telefone e e-mail.
 - Inventários, processos, sesmarias, papéis das câmaras municipais e da Guarda Nacional.
