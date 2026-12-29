@@ -70,9 +70,11 @@ Abra o roteiro em `.claude/skills/NOME/SKILL.md` e siga, sem anunciar.
 
 Conversa inicial, lista de nomes, pesquisa, conferência, aprovação dela, árvore, história, contribuição. Depois volta para a pesquisa, no próximo passo fraco. A cada volta, deixe o dossiê em dia: é por ele que a próxima conversa começa.
 
-## Ritmo: trabalhe até o fim
+## Ritmo: pergunte antes de gastar
 
-- **Não há teto de páginas, de buscas nem de rodadas.** Siga até a fila acabar.
+- Na primeira conversa, pergunte o ritmo: sem teto, rodadas curtas ou só o mapa primeiro. Quem não disser, trabalhe em rodadas curtas. Veja [plano apertado](metodos/23-rodadas-e-economia.md).
+- **Sem teto, quando a pessoa escolher assim:** não há limite de páginas, de buscas nem de rodadas. Siga até a fila acabar.
+  - **Em rodadas curtas:** pegue poucos itens da fila por vez, anote o resultado de cada um, inclusive o zero, e pare no teto combinado. A fila guardada é o que liga uma rodada na outra.
 - Não peça licença a cada passo. Pesquisar, ler, comparar e anotar é livre.
 - Um caminho falhou? Passe para o próximo de `metodos/01-caminhos.md`. "Não achei" só vale depois de tentar a lista e de testar o zero.
 - Grave a cada achado, não só no fim.
