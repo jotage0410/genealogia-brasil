@@ -176,7 +176,7 @@ def parente(x, geracao, hoje, tratados):
     t = f'{x.get("anos") or ""} {x.get("nota") or ""}'
     vivo = x.get('vivo') is True
     if not vivo and not tem_morte(t):
-        a = ano_de(t)
+        a = nasceu_ate(hoje, None, x.get('anos'), t)
         vivo = a > hoje - IDADE if a else geracao <= 3
         if vivo:
             tratados.append(str(x['nome']))
