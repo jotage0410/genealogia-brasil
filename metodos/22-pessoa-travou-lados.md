@@ -70,7 +70,7 @@ Rita Curió não tem batismo achado: o livro da freguesia tem buraco de 1880 a 1
 - **Meio-irmão** parece irmão: só o pai, ou só a mãe, é o mesmo.
 - **Criação.** Avós diferentes entre irmãos podem ser de quem criou, e não erro (caminho 111).
 - **Homônimo.** Um primo de mesmo nome não é o mesmo homem. Ver a linha do tempo de cada um em [prova](02-prova.md).
-- **Gente viva.** Parente nascido há menos de 110 anos e sem óbito conta como vivo: não se pesquisa, não vai para busca nem para página pública (veja as quatro travas no [CLAUDE.md](../CLAUDE.md)).
+- **Gente viva.** Parente nascido há menos de 110 anos e sem óbito conta como vivo: não se pesquisa, não vai para busca nem para página pública (veja as travas no [CLAUDE.md](../CLAUDE.md)).
 - Muito parente de uma vez vira caça a homônimo. Comece pelos irmãos e só desça para primo quando os irmãos acabaram.
 
 ## Como foi testado
