@@ -22,7 +22,9 @@ class Grafias(unittest.TestCase):
             self.assertIn(espera, grafias.variantes(nome), nome)
 
     def test_consoante_que_nao_se_le(self):
-        for nome, espera in [("Batista", "baptista"), ("Baptista", "batista")]:
+        for nome, espera in [("Batista", "baptista"), ("Baptista", "batista"),
+                             ("Damasceno", "damaceno"), ("Damaceno", "damasceno"),
+                             ("Crescêncio", "crecencio"), ("Priscila", "prisila")]:
             self.assertIn(espera, grafias.variantes(nome), nome)
             self.assertTrue(re.fullmatch(grafias.expressao(nome), espera), nome)
 

@@ -26,6 +26,8 @@ TROCAS = [
     (r"th|tt|ct|t", ["t", "th", "tt", "ct"]),
     (r"ch", ["ch", "x", "c"]),
     (r"qu", ["qu", "cu", "gu", "co"]),
+    (r"sc(?=[eiy])", ["sc", "c", "s", "ss"]),
+    (r"(?<=[aeiou])c(?=[eiy])", ["c", "s", "z", "ss", "sc"]),
     (r"ss|ç|c(?=[eiy])|s|z", ["s", "z", "ss", "c"]),
     (r"cc|c|k|q", ["c", "cc", "k", "q", "g"]),
     (r"g(?=[eiy])|j", ["g", "j", "i"]),
