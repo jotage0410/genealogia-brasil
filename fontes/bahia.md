@@ -48,6 +48,8 @@ A cúria de Salvador guarda também os processos de ordenação, no [Laboratóri
 - No interior, o escrivão errava muito. Refaça os zeros com letra trocada e sobrenome no lugar do nome.
 - Freguesia com o mesmo santo existe em várias vilas. Leia o assento até o fim.
 - Morte recente no interior costuma estar no fórum da comarca.
+- **Acervo do TJBA (Diário Oficial da Bahia):** a busca por frase às vezes devolve volumes onde as palavras aparecem separadas em páginas diferentes; abra o PDF e confira com Ctrl+F. Antes de 1927, o Diário Oficial quase não publica proclamas de casamento. Já o Boletim Eleitoral de 1937 no DOE-BA traz filiação, data de nascimento, profissão e endereço do eleitor (as listas de 1946 a 1952 estão em [jornais](../metodos/09-jornais.md)). Testado em dezembro de 2026. Dica de [rafaelss95](https://github.com/rafaelss95), no [PR 139](https://github.com/jotage0410/genealogia-brasil/pull/139).
+- **Processos de Aposentadoria no SICRO (Arquivo Público):** a coluna de data final do índice marca o ano de inclusão no sistema (como 2018), e não a data real do processo. Exemplo inventado: um processo de aposentadoria de Bento Jatobá listado com data final 2018 pode ser dos anos 1930 ou 1940; não descarte o resultado pela data final. Testado em dezembro de 2026. Dica de [rafaelss95](https://github.com/rafaelss95), no [PR 139](https://github.com/jotage0410/genealogia-brasil/pull/139).
 
 ## Falta escrever
 Cúrias do interior, arquivos municipais, Santa Casa, irmandades, fóruns do sertão, sul e oeste. Contribua.
