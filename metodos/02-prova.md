@@ -35,6 +35,22 @@ Conserte primeiro o que está perto: avós e bisavós. Um erro ali derruba tudo 
 13. **Resumo de buscador não é fonte.** Abra a página.
 14. **Resultado igual por cópia.** Duas árvores que beberam da mesma fonte são uma prova só.
 
+## A ficha já estava pronta: como medir o que ela vale
+
+Você procura um antepassado e ele aparece inteiro na árvore coletiva, com pais, avós e cidade na Europa. Pode ser cópia do mesmo papel que você já tem (armadilha 14). Confira antes de copiar qualquer coisa. Leva uns cinco minutos.
+
+1. **Leia o número ao lado de cada dado.** Na ficha, cada fato traz a sua contagem: "Nascimento • 2 fontes", "Morte • 0 fontes". Dado com zero não tem papel nenhum anexado ali. É comum a data de nascimento completa, com dia e mês, estar zerada enquanto o nome tem três fontes.
+2. **Abra a aba Fontes.** Ela lista cada documento, quem anexou e quando. É a única forma de saber **quais** são.
+3. **Compare com o que você já tem.** Documento que você já leu não é confirmação: é a mesma dedução, feita por outra pessoa. Documento diferente do seu, aí sim, vale abrir.
+4. **Veja o rodapé, "Últimas alterações".** Ramo inteiro mexido no mesmo dia, pela mesma conta, pode ter sido montado de uma vez, por dedução. Olhe as fontes com mais cuidado.
+5. **Leia o aviso de ajuda à pesquisa.** O próprio FamilySearch aponta coisas como filho nascido depois da morte do pai ou três anos ou mais sem filho entre dois irmãos. O primeiro caso pede conferir as datas. O segundo pode ser só um irmão que falta.
+
+**Exemplo.** A certidão de casamento prova que Bento Jatobá é filho de Rita Curió. Procurando a Rita, você acha uma ficha pronta: pais, avós e a cidade na Itália. Antes de copiar, abre a aba Fontes: há uma só, o mesmo casamento do Bento que você leu ontem. O passo de Bento para Rita continua **provado**, pela certidão. Tudo acima da Rita é **pista**: uma lista de nomes para ir procurar.
+
+**Quando engana.** Fonte anexada não quer dizer fonte lida: muita gente anexa pelo índice, sem abrir a imagem. Fonte diferente da sua pode ser outro índice do mesmo documento: confira o número do filme antes de contar como segunda prova. E o contrário também vale: ficha sem fonte nenhuma pode estar certa, vinda da memória de um parente. Só não serve para subir a nota do seu passo.
+
+Testado em 28/12/2026, numa família de imigrantes: a única fonte da ficha era o mesmo óbito que já tinha sido lido. Dica de [araujogbs](https://github.com/araujogbs), no [PR 115](https://github.com/jotage0410/genealogia-brasil/pull/115).
+
 ## Homônimos: a linha do tempo
 Dois homens com o mesmo nome no mesmo lugar? Faça uma linha para cada registro com data, estado civil, profissão, cônjuge e moradia. Se um é "solteiro" num ano em que o outro já é "viúvo", são dois. Isso já derrubou um ramo inteiro que parecia pronto.
 
@@ -47,6 +63,8 @@ Todos com família inventada.
 - **O padrinho e o procurador.** Simão Jatobá Curió batiza um filho em 1820. O padrinho é Gaspar Sabiá, representado por Tomé Ipê. Em 1821 aparece só "Simão Jatobá", com os mesmos dois. Deve ser um homem só, mas fica como **provável**. *Engana* quando o padrinho é padre ou gente importante, que batizava a cidade inteira.
 - **Uma letra só.** "Jatobá" e "Jatubá" são duas famílias ou um erro? Abra a imagem dos papéis das duas e veja a letra. *Engana* porque o escrivão também variava. A letra sozinha não decide: olhe pais, cônjuge e lugar.
 - **O nome do neto.** Um neto chamado Simão não prova um avô Simão. Abra o batismo dele: se o padrinho se chama Simão, o nome pode ter vindo dali. *Engana* quando o padrinho é o próprio avô. Procure a palavra "avô" ao lado do nome.
+- **A idade da testemunha que vira.** O papel onde a pessoa só é testemunha não diz os pais, mas pode dar a idade. Pegue o mesmo nome em vários registros do mesmo ano e anote data, idade, ofício e assinatura. Gaspar Ipê tem 22 anos em 8 de janeiro e 23 em 2 de fevereiro: fez anos nesse meio-tempo. Se o nascimento que você tem é de 24 de janeiro, combina. Fica como **provável**. *Engana* porque muita idade era dita por alto: só vale com idades que seguem certas em vários papéis, e sem outro do mesmo nome nos nascimentos daquele lugar. Se falta livro ou ano, não dá para dizer que não havia outro. Testado em um livro francês de 1858 a 1873, em um caso. Dica de [henriquedpl](https://github.com/henriquedpl), no [PR 149](https://github.com/jotage0410/genealogia-brasil/pull/149).
+- **O último papel antes de partir.** Quem emigrou some dos registros da aldeia. O último em que ele assina dá a data mais antiga da viagem; o primeiro no Brasil dá a mais nova. Procure a chegada entre as duas. *Engana* porque ele pode só ter deixado de ser chamado: quando muda o prefeito ou o escrivão, mudam as testemunhas de sempre. Dica de [henriquedpl](https://github.com/henriquedpl), no [PR 149](https://github.com/jotage0410/genealogia-brasil/pull/149).
 
 ## A data não bate: ainda pode ser a pessoa
 No Brasil, a data do papel muitas vezes não é a do nascimento.
