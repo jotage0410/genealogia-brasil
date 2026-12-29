@@ -33,7 +33,7 @@ Ele diz de que município o lugar era naquele ano, subindo de mãe em mãe (Voto
    - de qual município veio esse município-mãe, até chegar antes do ano que você pesquisa.
 
    O site do IBGE não abriu? A *Enciclopédia dos Municípios Brasileiros*, dos anos 1950, conta a mesma história e traz fotos. Está grátis no Wikimedia Commons, um PDF por volume: [o da Bahia é o 21](https://commons.wikimedia.org/wiki/File:Enciclop%C3%A9dia_dos_Munic%C3%ADpios_Brasileiros_-_21_-_Munic%C3%ADpios_do_Estado_da_Bahia.pdf), e os outros têm nome parecido. Baixe e procure "NOME - UF". *Engana* a foto no pé da página, que pode ser do município seguinte, e uma ou outra data difere dos textos mais novos do IBGE. Testado em 28/12/2026, com três municípios da Bahia. Dica de [moreiralud](https://github.com/moreiralud), na issue [142](https://github.com/jotage0410/genealogia-brasil/issues/142).
-2. **Sede da comarca.** Para inventários e escrituras, veja em que ano a comarca foi instalada. Tudo o que ocorreu antes fica na comarca anterior (ou no arquivo público do estado).
+2. **Sede da comarca.** Para inventários e escrituras, veja em que ano a comarca foi instalada. Tudo o que ocorreu antes fica na comarca anterior (ou no arquivo público do estado). Para os anos de 1939 a 1948, a [lista oficial](#a-lista-oficial-todo-distrito-do-brasil-com-município-e-comarca) dá a resposta.
 3. **Paróquia e diocese da época.** Veja a data de criação da paróquia (no site da diocese ou nos livros do FamilySearch) e confira a sucessão de dioceses em [Catholic Hierarchy](https://catholic-hierarchy.org/country/dbr.html) ou [GCatholic](https://gcatholic.org/dioceses/country/BR).
 4. **Cartórios incorporados.** Se um distrito ou cartório antigo fechou, confira no Justiça Aberta do CNJ ([passo a passo](../fontes/nacional.md#justiça-aberta-para-onde-foi-o-livro-do-cartório-que-fechou)) e no [Portal da Transparência do Registro Civil](https://transparencia.registrocivil.org.br/cartorios) qual serventia ficou com o acervo.
 5. **FamilySearch: Catálogo e Imagens.** Busque primeiro pelo nome do **município-mãe** e pelos **nomes antigos** do lugar. Em Imagens, use "Lugares ao redor" no painel "Refinar pesquisa" (caminho 80 de [01-caminhos.md](01-caminhos.md)).
@@ -53,3 +53,34 @@ Resultado: para um nascimento de 1912, o batismo pode estar nos livros paroquiai
 - **Município homônimo em outro estado:** antes da reforma de 1943 havia várias "Vila Nova", "Boa Vista", "Santa Cruz" e "São José" no país. Confira sempre o estado e as freguesias vizinhas na primeira folha do livro.
 - **Lembrança usa o nome novo para evento antigo:** a certidão de óbito de 1975 diz "natural de Vila Nova do Ipê", mas em 1912 esse nome ainda não existia. O papel de época traz o nome velho.
 - **Cartório distrital aberto antes da emancipação:** muitos distritos já tinham cartório próprio décadas antes de virarem município (por exemplo, cartório em 1921 e município só em 1947). Procure tanto no distrito quanto na sede do município-mãe.
+
+## A lista oficial: todo distrito do Brasil, com município e comarca
+
+Em 1938, uma lei mandou cada estado publicar a lista das suas comarcas, municípios e distritos, e só mudar essa lista de cinco em cinco anos ([Decreto-Lei 311/1938](https://www2.camara.leg.br/legin/fed/declei/1930-1939/decreto-lei-311-2-marco-1938-351501-publicacaooriginal-1-pe.html), art. 16). O IBGE juntou todas em dois livros, que estão de graça na internet:
+
+| Livro | Anos | O que traz | Ctrl+F |
+|---|---|---|---|
+| [Divisão Territorial, edição de 1942](https://biblioteca.ibge.gov.br/visualizacao/livros/liv83721.pdf) (60 MB) | 1939 a 1943 | distrito, município, termo e **comarca**; o que mudou em cada lugar; nomes trocados | funciona |
+| [Divisão Territorial, edição de 1945](https://biblioteca.ibge.gov.br/visualizacao/livros/liv13616.pdf) (10 MB) | 1944 a 1948 | distrito e município, com o nome antigo ao lado. A comarca ficou de fora | não funciona: é imagem, em ordem alfabética |
+
+**Para que serve:** saber em que cidade procurar o cartório e o fórum de quem morava num povoado nesses anos, e achar o nome novo de uma vila pelo nome velho. Completa o `lugar.py`, que não sabe a comarca e não acha vila pelo nome antigo.
+
+Os números abaixo são as páginas do PDF, e não as impressas no papel.
+
+1. Abra a edição de 1942 e ache o distrito na lista alfabética, da página 290 à 370. Anote o estado e o **número** do fim da linha.
+2. Vá à tabela do estado e procure esse número na coluna "Distritos". À esquerda estão o município, o termo e a comarca. Espaço em branco repete o que vem acima, às vezes na página anterior.
+3. Leia as "Alterações", logo depois da tabela. Elas dizem de que município ou comarca o lugar saiu em 1939, e que comarca acabou.
+4. Não achou o nome? Veja os nomes trocados, da página 265 à 289: "Hoje" leva ao nome novo, "Ant." ao antigo.
+5. Para 1944 em diante, abra a edição de 1945, da página 94 à 226. "Atual" é o nome novo, "ex" é o antigo.
+
+**Exemplo inventado, num lugar que existe.** Bento Jatobá tinha sítio na vila de Casa Grande, em São Paulo. A família não sabe se ele morreu em 1942 ou em 1946. A lista de 1942 tem duas Casa Grande: a de Minas é a 703, a de São Paulo é a **38**. Na tabela de São Paulo, o 38 é do município de Bela Vista, comarca de **Assis**. Na edição de 1945 está "Casa Grande (atual Ocauçu)", do município de **Marília**, que tinha fórum próprio. O inventário de 1942 se procura em Assis. O de 1946, em Marília, e com o nome Ocauçu.
+
+*Testado em 29/12/2026:* os dois PDFs abriram direto pelo link, e segui o exemplo até o fim. O `lugar.py` não achou "Casa Grande, SP". Com "Ocauçu, SP", o nome que a lista deu, ele achou e confirmou Bela Vista em 1942. Medi também a busca: de 3.001 nomes da lista alfabética que um programa conseguiu ler, 2.658 (89%) estavam escritos igual na tabela do estado. Deu zero no Ctrl+F? Vá pela ordem alfabética, com os olhos.
+
+*Engana:*
+
+- O mesmo nome pode estar em vários estados, como Casa Grande. Confira o estado antes do número.
+- A escrita é a da época: Assiz, Baía, Goiaz.
+- Na cópia digital de 1945 faltam as páginas impressas 106 e 107, de "Bôca do Córrego" a "Borebi". É onde cairiam Bom Jesus e Bonfim. Procure na tabela do estado, da página 7 à 93.
+- A segunda lista atrasou em alguns estados. Em São Paulo e no Rio Grande do Sul, só valeu a partir de 1945.
+- A lista diz quem mandava no lugar. O livro pode ter mudado de cartório ou de arquivo depois.
