@@ -261,6 +261,26 @@ Exemplo inventado: Bento Jatobá, evangélico, nasceu em São Leopoldo em 1845 e
 
 *Engana:* é tradução, e não a imagem do livro. Visto em 28/12/2026: só os títulos no catálogo. Não abri os livros, e não sei quais picadas cada um cobre. Dica de [bruschu](https://github.com/bruschu), no [PR 178](https://github.com/jotage0410/genealogia-brasil/pull/178).
 
+### Evangélicos de Dois Irmãos: os livros e a tradução
+Serve para família evangélica que não está no cartório nem nos livros católicos. O [catálogo do FamilySearch](https://www.familysearch.org/en/search/catalog/koha:1058859) descreve o conjunto como *Kirchenbuch, 1782-1956*. Ele tem tradução datilografada em português, com índices.
+
+| O que | Anos |
+|---|---|
+| Lista de imigrantes | 1782 a 1850 |
+| Batismos | 1827 a 1942 |
+| Casamentos | 1851 a 1942 |
+| Óbitos | 1862 a 1942 |
+
+Os lugares são Dois Irmãos, Picada Verão, Walachai, Boa Vista do Herval e Padre Eterno.
+
+1. Abra o título no catálogo e anote o filme e o item do que você quer. Os filmes são o 2124628 e o 2244219.
+2. Na conta comum, as imagens não abriram. Pergunte num centro FamilySearch se lá abre, ou peça à comunidade evangélica a página do sobrenome.
+3. No pedido, dê o nome, o ano aproximado e o lugar. Peça a tradução e também a foto do original.
+
+Exemplo inventado: Bento Jatobá, evangélico, morreu em Dois Irmãos por volta de 1880, antes do cartório. Peça os óbitos de 1878 a 1882 com o sobrenome Jatobá.
+
+*Engana:* a tradução do livro II se diz provisória, sem revisão, então confira no original. Visto em 29/12/2026: só a descrição no catálogo. Os grupos de imagens 8019306 e 8019312 responderam "Unable to Display Image Group", e não li os livros.
+
 ### Colônia alemã católica: o casamento pode dizer a aldeia
 O assento traz os pais dos noivos. Quando um deles nasceu na Europa, pode trazer também a aldeia e o bispado. Isso dá o que falta para procurar o batismo lá.
 
