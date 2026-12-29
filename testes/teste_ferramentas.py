@@ -28,6 +28,11 @@ class Grafias(unittest.TestCase):
             for v in grafias.variantes(nome, duas=True):
                 self.assertTrue(rx.fullmatch(v), f"{nome}: {v}")
 
+    def test_correia_e_correa(self):
+        for nome, espera in (("Correia", "correa"), ("Corrêa", "correia"), ("Gouveia", "gouvea"), ("Areias", "areas")):
+            self.assertIn(espera, grafias.variantes(nome)[:8], nome)
+            self.assertTrue(re.fullmatch(grafias.expressao(nome), espera), nome)
+
     def test_nao_dobra_a_primeira_letra(self):
         self.assertFalse([v for v in grafias.variantes("Menezes") if v.startswith("mm")])
 
