@@ -479,7 +479,7 @@ Vimos uma vez, em 28/12/2026, depois de algumas dezenas de buscas. Dica de [virg
 
 Exemplo inventado: às 14h40 a busca por Bento Jatobá deu 429. Você anota "429" no diário e folheia o livro de batismos da Vila do Ipê. Às 15h20 refaz a busca, uma vez só.
 
-*Engana:* a conta é de poucas noites e de uma família só, então serve de ritmo, não de regra. E folhear depressa dá **outro** bloqueio, com pedido de verificação: vimos um na imagem 116 de um livro. Esse, só a pessoa resolve.
+*Engana:* a conta é de poucas noites e de uma família só, então serve de ritmo, não de regra. E folhear depressa dá **outro** bloqueio, com pedido de verificação: vimos um na imagem 116 de um livro. Esse, só a pessoa resolve. Dica de [viniciusdsandrade](https://github.com/viniciusdsandrade), no [PR 302](https://github.com/jotage0410/genealogia-brasil/pull/302).
 
 ## Porta fechada
 **Antes de desistir, pule da Imagem 1 para a Imagem 2.** Em muitos livros paroquiais abertos por **Imagens**, a Imagem 1 é só a placa preta de identificação do microfilme e mostra "Imagem com restrição" (e, com `?view=fullText`, não abre o painel **Transcrição** ali), enquanto da Imagem 2 até o fim todas as folhas manuscritas abrem grátis em casa, com transcrição (testado em dois volumes do século 19 em 28/12/2026). Se a Imagem 2 e uma folha do meio também mostrarem cadeado, aí o livro está mesmo fechado. Dica de [davimaciel1](https://github.com/davimaciel1), no [PR 187](https://github.com/jotage0410/genealogia-brasil/pull/187).
