@@ -192,6 +192,12 @@ Cada livro em Imagens tem um **guardião**, o arquivo que tem o original: uma di
 
   Exemplo inventado: Bento Jatobá e Rita Curió batizam a primeira filha em 1888. O casamento não aparece na busca. No livro da paróquia, em maio de 1887, está o termo, com os pais dos dois. *Engana:* o casal pode ter casado na paróquia da noiva, e pode haver outro casal de mesmo nome no outro estado. Testado em 28/12/2026, com um casamento só. Dica de [bruschu](https://github.com/bruschu), no [PR 104](https://github.com/jotage0410/genealogia-brasil/pull/104).
 - O índice erra a letra: Q vira G, "Ferreira" vira "Ferrei- Ra", mês abreviado vira outro mês.
+- **O índice pode inventar um filho.** Na certidão de óbito, a máquina às vezes junta o nome de uma pessoa com o sobrenome de outra da mesma folha: o pai do morto, o médico do atestado, o escrivão, quem declarou. O resultado parece um filho que ninguém da família conhece.
+  1. Separe o nome estranho em pedaços e procure de quem é cada um, na lista de pessoas do registro.
+  2. Abra a imagem e leia a linha dos filhos. "Deixou filhos", sem nome, não confirma ninguém.
+  3. Não há imagem aberta? Peça a certidão, e até lá o "filho" fica como pista. Não entra na árvore.
+
+  Exemplo inventado: o óbito de Rita Curió, no índice, traz o filho "Gaspar Sabiá Horta", de 20 anos. Gaspar Sabiá é o pai dela, e Horta é o sobrenome do médico. A certidão só diz "deixou filhos". *Engana:* pode ser filho de verdade, com sobrenome mal lido. Por isso a imagem decide. Testado em dezembro de 2026, num óbito paulista: a certidão não traz esse filho, e o sobrenome dele é o do médico que assinou o atestado. O índice também tinha trocado o nome da mãe.
 - Abra a ficha de cada pessoa do registro indexado. Profissão e idade só aparecem ali.
 - **O mesmo registro pode ter dois índices, e só um abrir a imagem.** O índice abriu sem "Ver o documento original"? Antes de marcar "só índice", refaça a busca por outro caminho: pelo cônjuge, pelos pais, ou só com sobrenome, lugar e ano. Veio outra linha com a mesma data e o mesmo número de termo? Abra: ela pode ter a imagem.
 
