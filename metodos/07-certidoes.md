@@ -5,6 +5,18 @@ O registro civil passou a valer em todo o país em **1º de janeiro de 1889** ([
 
 Muita gente nasceu e só foi registrada décadas depois. Registro tardio erra mais: veja a data em que foi feito e quem declarou.
 
+## Registrado depois de grande: em que anos procurar
+O nascimento não está no ano certo, nem nos seguintes? A pessoa pode ter sido registrada já adulta. Fora do prazo era preciso ordem do juiz e multa. De tempos em tempos a lei perdoava a multa de quem tinha ficado sem registro. Procure nestes anos:
+
+| Registro feito de | Quem podia | Em que cartório | Lei |
+|---|---|---|---|
+| 25/11/1914 a 25/11/1917 | Nascidos de 1889 a 25/11/1914 | Do nascimento, ou de onde a pessoa morava | Decretos [2.887](https://www2.camara.leg.br/legin/fed/decret/1910-1919/decreto-2887-25-novembro-1914-575637-publicacaooriginal-98901-pl.html) e [3.024](https://www2.camara.leg.br/legin/fed/decret/1910-1919/decreto-3024-17-novembro-1915-575029-publicacaooriginal-98106-pl.html) |
+| 10/09/1919 a 31/12/1922 | Nascidos de 1889 a 10/09/1919 | Com despacho do juiz do lugar do nascimento | Decreto [3.764](https://legis.senado.leg.br/norma/600695) |
+| 18/02/1931 a 31/12/1934 | Nascidos de 1889 a 18/02/1931, de qualquer idade | De onde a pessoa **morava** | Decreto [19.710](https://legis.senado.leg.br/norma/437557/publicacao/15619002), esticado quatro vezes, a última pelo [24.499](https://legis.senado.leg.br/norma/446870) |
+| 05/10/1942 a 30/09/1943 | Mais de 18 e menos de 44 anos, para o serviço militar | De onde a pessoa **morava**, em **livro especial, com índice alfabético** | Decreto-lei [4.782](https://www.planalto.gov.br/ccivil_03/Decreto-Lei/1937-1946/Del4782.htm), revogado pelo [5.860](https://www.planalto.gov.br/ccivil_03/decreto-lei/1937-1946/Del5860.htm) |
+| 09/08/1945 em diante, na época do alistamento eleitoral | Homem ou mulher com mais de 18 anos | A lei não diz | Decreto-lei [7.845](https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-7845-9-agosto-1945-378670-publicacaooriginal-1-pe.html) |
+| 14/07/1949 em diante | De 18 a 21 anos, quem ia votar ou servir, quem era pobre, quem nasceu antes de 1889 | Com pedido ao juiz | [Lei 765](https://www.planalto.gov.br/ccivil_03/leis/1930-1949/l765.htm) |
+
 ## Breve relato ou inteiro teor
 - **Breve relato** é o resumo que vem na segunda via.
 - **Inteiro teor** copia tudo o que está no livro, inclusive quem declarou e o que foi anotado depois. É a que serve para genealogia.
