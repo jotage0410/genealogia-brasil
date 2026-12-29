@@ -4,6 +4,7 @@
 - [lista.md](lista.md): **tudo o que usamos**, um por um: arquivos, índices, livros, teses, almanaques e jornais. É aqui que entra o que você descobrir.
 - [estados.md](estados.md): arquivo público de cada estado, com o que já foi conferido.
 - [alagoas.md](alagoas.md): guia curto. Livros de igreja de Viçosa e de Capela e cartórios de Viçosa, de Quebrangulo e de Limoeiro de Anadia, com o que abre, o que está fechado e o que falta. Ensina também a pedir documento ao Arquivo Público.
+- [amapa.md](amapa.md): guia curto, feito por [t1zzo](https://github.com/t1zzo). As listas de 1769 e 1778 das famílias que vieram de Mazagão, no Marrocos, com nome, idade e parentesco, e os donos de terra de 1920.
 - [bahia.md](bahia.md): o guia mais completo, porque foi onde este método nasceu. Serve de exemplo para os outros.
 - [ceara.md](ceara.md): guia curto, montado pelo Claude. Mostra que dá para começar com pouco.
 - [espirito-santo.md](espirito-santo.md): guia curto. Donos de terra de Cachoeiro do Itapemirim em 1920, com o passo a passo para ler o PDF.
