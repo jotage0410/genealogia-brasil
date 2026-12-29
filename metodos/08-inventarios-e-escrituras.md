@@ -83,5 +83,19 @@ Exemplo inventado: a certidão da casa de Rita Curió aponta um registro anterio
 - **Sesmaria**: arquivo do estado, Arquivo Nacional e Projeto Resgate.
 - **Recenseamento de 1920**: lista de donos de estabelecimentos rurais por município, com o nome do sítio.
 
+### Como o dono adquiriu a terra
+Registro de terras não é só nome de sítio. A frase "havida por..." muitas vezes diz o parentesco: "herança de seu falecido pai", "meação por morte do marido", "por cabeça de sua mulher, no inventário do sogro".
+
+1. Ache o sítio ou o sobrenome.
+2. Leia **todas** as declarações do mesmo sítio, não só a do seu parente. Os herdeiros podem declarar em folhas e dias diferentes.
+3. Monte a família: quem herdou de quem, quem é a viúva, quem é genro.
+4. Há inventário citado? Vá atrás dele.
+
+Exemplo inventado: no sítio Lagoa, Rita Curió declara "herança de meu falecido pai Bento Jatobá". Caio Sabiá declara "por cabeça de minha mulher Ana, no inventário de Bento Jatobá". Rita e Ana são filhas de Bento, ele já tinha morrido e existe um inventário.
+
+Testado em 28/12/2026 no Piauí: no registro estadual de terras de um município (1898 e 1899), lido na imagem, as declarações de um mesmo sítio mostraram os filhos de um mesmo pai, a viúva e o inventário. No registro paroquial de 1854 a 1858, duas declarações diziam quem eram os avós.
+
+Engana: "compra" não diz parentesco, mesmo quando é entre parentes. Índice e relatório digitado podem trocar compra por herança: confira na imagem. Quem não registrou a terra não aparece. Dica de [virgiliojr94](https://github.com/virgiliojr94), no [PR 189](https://github.com/jotage0410/genealogia-brasil/pull/189).
+
 ## Padre na família
 Para se ordenar, o padre provava renda. Quase sempre há uma escritura em que um tio ou o pai dá terra a ele, e um processo em que a Igreja investigou pais e avós. Procure também entre sobrinhos e primos.

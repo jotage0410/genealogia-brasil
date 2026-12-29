@@ -26,7 +26,7 @@ Serve quando um documento prova um casal e os filhos, mas nenhum deles está lig
 
 Exemplo inventado: um inventário dá Bento Jatobá, a viúva Rita e três filhos. Crie Bento como pessoa não conectada, depois Rita como cônjuge, depois os filhos.
 
-Testado em 28/12/2026. O grupo recolhido fez uma fonte parar na ficha do irmão; o conserto foi abrir a fonte e usar **Desanexar**, com o motivo.
+Testado em 28/12/2026. O grupo recolhido fez uma fonte parar na ficha do irmão; o conserto foi abrir a fonte e usar **Desanexar**, com o motivo. Dica de [virgiliojr94](https://github.com/virgiliojr94), no [PR 190](https://github.com/jotage0410/genealogia-brasil/pull/190).
 
 ## Fontes
 - Uma para cada papel. Título: "Batismo de Fulano, cidade, 12/05/1880". Link do registro. Na citação: livro, folha, e o que o papel diz daquela pessoa.

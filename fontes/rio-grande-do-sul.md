@@ -235,6 +235,17 @@ Exemplo inventado: o noivo Pedro Jatobá, "natural de Aldeia Tal, Bispado de Tre
 - **"São Francisco dos Casais" é Porto Alegre:** no FamilySearch, livros da Matriz e da Catedral de Porto Alegre aparecem com esse nome antigo no título (casamentos 1828 a 1839, batismos 1849 a 1858, entre outros). Não pule. Leia o lugar dentro do texto, porque um deles também traz casamentos de Pedras Brancas, hoje Guaíba.
 - **Havia um juiz ou promotor na história?** Procure o nome nos perfis do [Memorial do Ministério Público](https://www.mprs.mp.br/memorial/) e na [lista histórica de desembargadores do TJRS](https://tjrs.jus.br/site/poder_judiciario/historia/nominata_historica_de_desembargadores). Dão cidades e anos de trabalho. Não cobrem juiz distrital nem juiz de paz. Conferido em 28/12/2026.
 
+### Camaquã: óbitos no cartório desde 1876
+Há registro civil antes de 1889 em alguns lugares. Em Camaquã, o escrivão de paz anotou óbitos de **05/10/1876 a 10/01/1889**. Serve quando o livro da igreja está fechado, e costuma dizer mais que ele: hora da morte, pais, naturalidade, testamento e herdeiro.
+
+1. Com conta grátis, abra a [busca de texto do FamilySearch](https://www.familysearch.org/en/search/full-text/) e escreva `+SOBRENOME +falleceu`, com a grafia da época.
+2. Procure o título **Camaquã, Rio Grande do Sul. Death Records 1876-1889**. É o filme 004090955, item 9, com 126 imagens.
+3. O nome procurado não apareceu? Procure o de quem pode ter **declarado** ou **assinado**: filho, sobrinho, vizinho. O registro começa em uma página e as assinaturas podem estar na seguinte: volte uma imagem.
+
+Exemplo inventado: a busca por Bento Jatobá traz só a assinatura dele no alto de uma página. Na imagem anterior está o óbito do tio, com os pais e a aldeia de origem.
+
+*Testado* em 28/12/2026: um óbito de 1876 lido na imagem, achado pela assinatura de um sobrinho. *Engana* porque a transcrição erra nomes e idades, e as duas primeiras imagens têm cadeado. Não li o livro inteiro. Dica de [henriquedpl](https://github.com/henriquedpl), no [PR 186](https://github.com/jotage0410/genealogia-brasil/pull/186).
+
 ## Não serviu
 
 - Ainda sem fontes registradas como fora do ar neste guia. Se algum catálogo ou formulário estadual deixar de abrir, anote aqui com a data.
