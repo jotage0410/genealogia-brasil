@@ -6,6 +6,7 @@
 - [alagoas.md](alagoas.md): guia curto. Livros de igreja de Viçosa e de Capela e cartórios de Viçosa, de Quebrangulo e de Limoeiro de Anadia, com o que abre, o que está fechado e o que falta. Ensina também a pedir documento ao Arquivo Público.
 - [bahia.md](bahia.md): o guia mais completo, porque foi onde este método nasceu. Serve de exemplo para os outros.
 - [ceara.md](ceara.md): guia curto, montado pelo Claude. Mostra que dá para começar com pouco.
+- [distrito-federal.md](distrito-federal.md): guia curto, feito por [t1zzo](https://github.com/t1zzo). Quem morava ali antes de Brasília: a que município de Goiás cada fazenda pertencia, e onde estão os livros de igreja desde 1749.
 - [espirito-santo.md](espirito-santo.md): guia curto. Donos de terra de Cachoeiro do Itapemirim em 1920, com o passo a passo para ler o PDF.
 - [goias.md](goias.md) e [sergipe.md](sergipe.md): guias curtos, de issues de [heitordelima](https://github.com/heitordelima). Jornais, donos de terra, inventários dos Tribunais de Justiça, qual cartório procurar em Anápolis e em Aracaju, e os batismos de Riachão do Dantas.
 - [maranhao.md](maranhao.md): guia curto, começado por Viana. Registro civil, inventários e testamentos no FamilySearch, com os anos que há e os que faltam.
