@@ -23,6 +23,17 @@ O nome mudou no caminho: Giovanni vira João, Schmidt vira Ximite. Faça a lista
 
 Procure também: carteira de estrangeiro, processo de naturalização (SIAN), habilitação de casamento (às vezes traz a certidão do país de origem), sociedade de socorros mútuos, igreja luterana ou ortodoxa, sinagoga, jornal na língua da colônia.
 
+**Naturalização no Império: procure no decreto.** Nos anos 1860, a Assembleia autorizava cartas de naturalização em decretos com dezenas de nomes. O título só cita o primeiro: "a Fulano, e outros". O texto traz nacionalidade, província e às vezes o ofício, como padre ou engenheiro.
+1. Busque na internet o nome entre aspas, com "carta de naturalisação" (grafia da época) e o ano. A [legislação da Câmara](https://www2.camara.leg.br/legin/fed/decret/1824-1899/decreto-1097-10-setembro-1860-556058-publicacaooriginal-75651-pl.html) tem o texto inteiro, sem cadastro.
+2. Não veio? Tire o sobrenome e deixe os prenomes, a nacionalidade e a província. Sobrenome estrangeiro saía torto: Jatobacci pode virar "Jatobak" (exemplo inventado).
+3. Confira com outro papel que diga "naturalisado" na mesma província.
+4. Procure o processo no [SIAN](https://sian.an.gov.br), que pede cadastro: "Fundos/Coleções", "Pesquisa Livre". Os processos ficam no fundo BR RJANRIO A9 (Nacionalidades, IJJ6), muitos com PDF.
+   - A busca é por frase exata e segue o título da ficha: "processo de naturalização de antonio". Para religioso: "processo de naturalização de padre".
+   - **Não use o filtro de ano:** muita ficha está sem data e some da lista.
+   - Deu zero? Teste com outros nomes do mesmo decreto. Em 28/12/2026, três nomes de um decreto de 1860 estavam lá e outros três, não.
+
+O decreto autoriza a carta, mas não prova que ela foi entregue. Também não dá idade, pais nem a data da chegada. Testado em 28/12/2026: um nome achado num decreto de 1860, com o sobrenome torto, bateu com um relatório da província de 1863. Dica de [henriquedpl](https://github.com/henriquedpl), no [PR 155](https://github.com/jotage0410/genealogia-brasil/pull/155).
+
 **Carteira de estrangeiro: "20 de agosto de 1938" não é a chegada.** Na carteira de identidade para estrangeiro dos anos 1940, essa data vem impressa. É a do [Decreto 3.010](https://www2.camara.leg.br/legin/fed/decret/1930-1939/decreto-3010-20-agosto-1938-348850-publicacaooriginal-1-pe.html), que regulou a entrada de estrangeiros. Para achar a chegada:
 1. Na mesma carteira, veja a linha do desembarque. Pode estar riscada ou vazia.
 2. Procure em casa a **carteira profissional** do Ministério do Trabalho e abra a página "Estrangeiros". Ela pergunta "Chegado ao Brasil em", com quem a pessoa casou e quando.
@@ -37,7 +48,7 @@ A [certidão de naturalização](https://www.gov.br/pt-br/servicos/obter-certida
 
 | País | Comece por |
 |---|---|
-| Portugal | [Digitarq](https://digitarq.arquivos.pt), [tombo.pt](https://tombo.pt) (acha os livros de cada freguesia), [Nós, Portugueses](https://nosportugueses.pt/pt/paroquiais), [Repositório Genealógico Nacional](https://porgener.csarmento.uminho.pt/) (famílias já montadas, em poucas regiões). [Passaportes](#portugal-o-registro-de-passaporte) nos arquivos distritais |
+| Portugal | [Digitarq](https://digitarq.arquivos.pt), [tombo.pt](https://tombo.pt) (acha os livros de cada freguesia), [Nós, Portugueses](https://nosportugueses.pt/pt/paroquiais), [Repositório Genealógico Nacional](https://porgener.csarmento.uminho.pt/) (famílias já montadas, em poucas regiões). [Passaportes](#portugal-o-registro-de-passaporte) nos arquivos distritais e na [base do CEPESE](https://www.remessas.cepese.pt/remessas/mod/itsdatabase/view.php?n=1&v=1). Falta o batismo? [Anos quase vazios](#portugal-o-livro-de-batismo-tem-anos-quase-vazios) |
 | Itália | [Portale Antenati](https://antenati.cultura.gov.it), registro civil por província, grátis e sem login. [Passo a passo](#itália-descobrir-o-comune-e-usar-o-portale-antenati) |
 | França: Córsega | [Arquivo da ilha](#frança-registro-civil-da-córsega), registro civil por comuna, grátis e sem cadastro |
 | Espanha | Registro civil da vila, de 1871 em diante, e o arquivo da diocese. [Passo a passo](#espanha-por-onde-começar) |
@@ -68,6 +79,20 @@ Testado em 27/12/2026: [imptrck](https://github.com/imptrck) leu batismos e casa
 
 O índice foi testado em 28/12/2026 em uma freguesia do distrito de Setúbal: três batismos e três casamentos achados por ele e lidos na imagem. Dica de [henriquedpl](https://github.com/henriquedpl), no [PR 88](https://github.com/jotage0410/genealogia-brasil/pull/88).
 
+### Portugal: o livro de batismo tem anos quase vazios
+Serve quando a pessoa não está no livro da freguesia, e o padre deixou anos sem escrever.
+
+1. Veja quantos batismos há em cada ano e se a numeração é contínua. Um ano com um ou dois, numa freguesia que costuma ter dezenas, é buraco. Não prova que a pessoa não nasceu ali.
+2. Olhe a primeira folha de cada ano. Pode haver uma lista "Indivíduos registados fora do prazo", com nome, lugar, nascimento e o número do registro civil feito mais tarde, de 1911 em diante.
+3. Veja também os papéis soltos, colados nas páginas.
+4. Com o número e o ano, peça o registro na conservatória do concelho.
+
+Exemplo inventado: Bento Jatobá nasceu em 1884 e não tem batismo. A lista de 1884 diz que ele foi registrado em 1914, com o número. É esse o registro a pedir.
+
+*Engana* porque a lista não traz todo mundo. Quem emigrou antes de 1911 pode nunca ter sido registrado.
+
+Testado em 28/12/2026 em um livro de uma freguesia de Portugal, do fim do século 19, lido na imagem: quatro anos estavam quase vazios e cinco tinham a lista. A pessoa procurada não estava nela, e não pedimos nenhum registro à conservatória. Dica de [eloynunes](https://github.com/eloynunes), no [PR 156](https://github.com/jotage0410/genealogia-brasil/pull/156).
+
 ### Portugal: o registro de passaporte
 Serve quando você sabe o **concelho** de onde a pessoa saiu e quer os pais, a aldeia ou a família que veio junto. O registro pode trazer pais, terra, idade, ofício, altura, porto e os filhos.
 
@@ -84,6 +109,19 @@ Exemplo inventado: Belmiro Curió saiu da Vila do Cedro com a mulher e quatro fi
 **Veio do Minho?** O Digitarq tem a [série de passaportes de Viana do Castelo](https://digitarq.arquivos.pt/documentDetails/d5f2921799f540d5bd59958ff03afe5e), de 1835 em diante. Ela não tem ficha por nome: é preciso saber o ano, mais ou menos, e folhear. Só vimos que a página abre, em 28/12/2026. Dica de [danielaraujoadv](https://github.com/danielaraujoadv), no [PR 95](https://github.com/jotage0410/genealogia-brasil/pull/95).
 
 Testado em 27/12/2026, no distrito de Bragança: passaportes de 1908 e 1911 e batismos de 1888 a 1896, lidos na imagem. Uma ou outra folha não abriu. Os outros distritos, não testamos. Dica de [rodrigoleonessa](https://github.com/rodrigoleonessa), no [PR 63](https://github.com/jotage0410/genealogia-brasil/pull/63).
+
+**Só sabe o nome, ou quer achar os irmãos?** A [base de passaportes do CEPESE](https://www.remessas.cepese.pt/remessas/mod/itsdatabase/view.php?n=1&v=1) tem busca por nome, naturalidade, pai e mãe. É grátis e sem login, e cobre o norte de Portugal.
+
+1. No campo **Nome**, escreva só o sobrenome mais raro e leia todas as páginas do resultado.
+2. Compare as colunas do pai, da mãe e do concelho. Quem tem os três iguais deve ser irmão.
+3. A tela não mostra a data. Some a idade ao nascimento da pessoa: dá o intervalo de um ano em que o passaporte saiu.
+4. Anote o ID. É com ele que se pede ao CEPESE a data e o lugar do original, por e-mail e pago.
+
+Exemplo inventado: Bento Jatobá nasceu em 3 de maio de 1890 e está na lista com 20 anos. O passaporte saiu entre 3 de maio de 1910 e 2 de maio de 1911. Rita Jatobá, com os mesmos pais e o mesmo concelho, deve ser irmã dele.
+
+*Engana* porque é índice, não a imagem, e nome comum traz muito homônimo. Passaporte também não prova que a pessoa embarcou. Criança podia ir no passaporte de um adulto: há uma [busca de acompanhantes](https://www.remessas.cepese.pt/remessas/mod/itsdatabase/view.php?n=1&v=2), que não testamos.
+
+Testado em 28/12/2026 com um sobrenome: vieram duas páginas, e os pais juntaram irmãos. A busca seguinte, pelo nome da mãe, deu "403 Forbidden", e paramos ali. Se acontecer com você, não insista: volte outro dia. Base sugerida também por [moreiralud](https://github.com/moreiralud), na [issue 120](https://github.com/jotage0410/genealogia-brasil/issues/120), que a testou em 27/12/2026. Passo a passo de [eloynunes](https://github.com/eloynunes), no [PR 156](https://github.com/jotage0410/genealogia-brasil/pull/156).
 
 ### Açores: a família já montada e o passaporte
 Serve quando o papel do Brasil diz só a ilha, ou quando a foto do livro não abre.
