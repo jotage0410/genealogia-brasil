@@ -304,7 +304,7 @@ Antes de acreditar num zero, procure uma palavra que **tem** de existir ali. Em 
 
 **O que voltou no teste, de 25 a 27/12/2026:** em sete livros, "Maria" deu zero, e em nenhum deles o zero dos sobrenomes valia. Num volume de 1810 a 1818, deu 101 páginas, e ali o zero dos outros nomes pesou. No índice de um município de Sergipe, "Maria" deu 405 fichas de nascimento em 1925, 101 em 1926 e nenhuma em 1927, 1938 e 1951.
 
-**Quando engana:** ano com conta baixa pode ser livro pela metade, e não o fim do índice: teste mais dois ou três anos. E o índice e o texto completo são bases separadas. Num livro de óbitos, o texto deu zero para todos os sobrenomes de uma família, e o índice do mesmo livro tinha dez registros dela. Faça o teste nos dois.
+**Quando engana:** ano com conta baixa pode ser livro pela metade, e não o fim do índice: teste mais dois ou três anos. E o índice e o texto completo são bases separadas. Num livro de óbitos, o texto deu zero para todos os sobrenomes de uma família, e o índice do mesmo livro tinha dez registros dela. Faça o teste nos dois. Dica de [viniciusdsandrade](https://github.com/viniciusdsandrade), no [PR 303](https://github.com/jotage0410/genealogia-brasil/pull/303).
 
 ### A imagem para num ano, o índice vai muito além
 Para uma cidade, "o que o FamilySearch tem" são **duas coisas**, e elas não cobrem os mesmos anos:
