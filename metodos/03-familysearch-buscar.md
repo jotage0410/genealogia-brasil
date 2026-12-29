@@ -461,7 +461,25 @@ O que fazer: parar as consultas automáticas, anotar no diário como bloqueado e
 
 Exemplo inventado: você procura os filhos de Ana Jatobá e vem 429. Isso não diz nada sobre Ana.
 
-Vimos uma vez, em 28/12/2026, depois de algumas dezenas de buscas. Não sabemos o limite nem quanto tempo leva para liberar. Dica de [virgiliojr94](https://github.com/virgiliojr94), no [PR 190](https://github.com/jotage0410/genealogia-brasil/pull/190).
+Vimos uma vez, em 28/12/2026, depois de algumas dezenas de buscas. Dica de [virgiliojr94](https://github.com/virgiliojr94), no [PR 190](https://github.com/jotage0410/genealogia-brasil/pull/190).
+
+**Quanto esperar.** O site não diz o limite nem o prazo. O que anotamos, de 24 a 26/12/2026:
+
+| O que foi feito | O que veio |
+|---|---|
+| Dez buscas de texto completo seguidas, com 2 a 3 segundos entre elas | 429 na décima primeira |
+| Volta 31 minutos depois, com 6 segundos entre as buscas | 429 de novo, na terceira |
+| Outra noite, com 6 segundos entre as buscas | 429 em dez minutos. Esperar 4 minutos não bastou, nem 38 |
+| 583 páginas numa noite, uma por vez, com uns 10 segundos entre elas | nenhum 429 |
+
+1. Não recarregue na hora. Num dos avisos o próprio site escreveu "Do not keep reloading right now".
+2. Volte depois de 30 minutos, com **uma** tentativa. Falhou? Depois de 1 hora, e depois de 2. Falhou nas três, fica para o dia seguinte.
+3. Enquanto espera, leia um livro que você já achou. Com a busca de texto parada, os livros continuaram abrindo em **Imagens**.
+4. Ao voltar, uma página por vez, com uns 10 segundos entre elas.
+
+Exemplo inventado: às 14h40 a busca por Bento Jatobá deu 429. Você anota "429" no diário e folheia o livro de batismos da Vila do Ipê. Às 15h20 refaz a busca, uma vez só.
+
+*Engana:* a conta é de poucas noites e de uma família só, então serve de ritmo, não de regra. E folhear depressa dá **outro** bloqueio, com pedido de verificação: vimos um na imagem 116 de um livro. Esse, só a pessoa resolve.
 
 ## Porta fechada
 **Antes de desistir, pule da Imagem 1 para a Imagem 2.** Em muitos livros paroquiais abertos por **Imagens**, a Imagem 1 é só a placa preta de identificação do microfilme e mostra "Imagem com restrição" (e, com `?view=fullText`, não abre o painel **Transcrição** ali), enquanto da Imagem 2 até o fim todas as folhas manuscritas abrem grátis em casa, com transcrição (testado em dois volumes do século 19 em 28/12/2026). Se a Imagem 2 e uma folha do meio também mostrarem cadeado, aí o livro está mesmo fechado. Dica de [davimaciel1](https://github.com/davimaciel1), no [PR 187](https://github.com/jotage0410/genealogia-brasil/pull/187).
