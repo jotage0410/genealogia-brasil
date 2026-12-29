@@ -36,7 +36,9 @@ O [Tribunal de Justiça do Ceará (TJCE)](https://www.tjce.jus.br/corregedoria/e
 
 Clique em **Formato XLS**, abra a planilha e procure o município com Ctrl+F. Tente também sem acentos. Para nascimento, casamento ou óbito, procure **REG. CIVIL** e confira o número do ofício ou o distrito antes de usar o contato.
 
-Em 29/12/2026, consultei a planilha atualizada em 09/09/2026. Em Sobral, encontrei o 2º e o 4º Ofícios de Registro Civil e cartórios de registro de imóveis em linhas distintas. Os contatos podem mudar. A planilha não informa onde está cada livro antigo. Confirme a guarda do volume antes de pedir a certidão.
+Exemplo inventado: a certidão de Rita Curió diz "2º Ofício de Sobral". Na planilha há várias linhas de Sobral. A que serve é a do 2º Ofício, com **REG. CIVIL** ao lado.
+
+*Engana* porque os contatos mudam, e a planilha não diz onde está cada livro antigo: confirme antes de pagar a certidão. Conferido em 29/12/2026, na planilha de 09/09/2026: em Sobral, o 2º e o 4º Ofícios são de registro civil, e outros são de imóveis. Ninguém escreveu para os cartórios. Dica de [lucassoaresol](https://github.com/lucassoaresol), no [PR 224](https://github.com/jotage0410/genealogia-brasil/pull/224).
 
 ## No Arquivo Público, em Fortaleza
 [Página oficial](https://www.ce.gov.br/secult/2013/01/02/arquivo-publico/) e [ficha no CONARQ](https://www.gov.br/conarq/pt-br/servicos-1/consulta-as-entidades-custodiadoras-de-acervos-arquivisticos-cadastradas/entidades-custodiadoras-no-estado-do-ceara/arquivo-publico-do-estado-do-ceara), com telefone e e-mail.
@@ -68,6 +70,16 @@ Engana quando:
 
 ## Secretarias paroquiais da Arquidiocese de Fortaleza
 A [lista oficial por região episcopal](https://www.arquidiocesedefortaleza.org.br/arquidiocese/regioes/) (capital, região metropolitana, litoral e serra) traz endereço, telefone, WhatsApp e e-mail das secretarias das paróquias. Serve para pedir certidão ou conferência direta nos livros físicos de batismo, casamento e óbito que continuam guardados na matriz quando o microfilme do FamilySearch tem lacuna, folha apagada ou imagem fechada. Conferido em 28/12/2026: abrimos a ficha de uma matriz do século 19 na região serrana, com telefone e WhatsApp da secretaria; não enviamos pedido. Dica de [davimaciel1](https://github.com/davimaciel1), no [PR 180](https://github.com/jotage0410/genealogia-brasil/pull/180).
+
+## Paróquias da Diocese de Sobral
+
+A [Diocese de Sobral](https://diocesedesobral.com.br/regioes-episcopais/araras/) informa a data de criação, o endereço e os canais de contato das paróquias. A consulta é gratuita e abriu sem cadastro ou código. A data de criação ajuda a descobrir qual paróquia atendia uma localidade na época de um batismo ou casamento.
+
+No menu **Paróquias**, escolha a região. Na página **Araras**, procure a cidade com Ctrl+F e compare a data de **Criação** com a do evento. Se o evento for anterior, pergunte à secretaria qual paróquia atendia o lugar naquela época.
+
+Exemplo inventado: Bento Jatobá foi batizado em Varjota em 1905. A paróquia de lá é de 2008, então o batismo está no livro de outra. Pergunte qual.
+
+*Engana* porque a data de criação não diz o ano do primeiro livro nem onde os volumes estão hoje. Conferido em 29/12/2026 na região Araras: Varjota (09/02/2008) e Reriutaba (03/11/1936). Ninguém escreveu para as secretarias. Dica de [lucassoaresol](https://github.com/lucassoaresol), no [PR 223](https://github.com/jotage0410/genealogia-brasil/pull/223).
 
 ## Cuidados daqui
 

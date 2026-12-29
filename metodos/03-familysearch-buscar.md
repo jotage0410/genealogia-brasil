@@ -390,6 +390,17 @@ Um item de microfilme pode trazer no título um intervalo de vinte anos (por exe
 
 **Quando engana:** em capelas rurais pequenas ou freguesias recém-criadas, oitenta ou noventa imagens podem cobrir vinte anos seguidos sem salto; quem decide é sempre conferir as datas nas folhas do meio do livro. Testado em 29/12/2026 num item paroquial do século 19 catalogado como `"1814 a 1835"` (92 imagens), onde todas as folhas abertas eram apenas de `1835–1838` e `1814–1815`, enquanto os cadernos de `1816–1821` e `1820–1824` estavam nos itens vizinhos do mesmo filme. Dica de [davimaciel1](https://github.com/davimaciel1), no [PR 214](https://github.com/jotage0410/genealogia-brasil/pull/214).
 
+### Folhas lavadas por água ou ilegíveis: conferir o item vizinho que sobrepõe os mesmos meses
+Quando um livro paroquial apresenta um bloco de páginas lavadas por umidade, rasgadas ou manchadas bem no ano procurado, os mesmos meses podem ter sobrado em tinta legível num item vizinho do mesmo rolo de microfilme (por exemplo, um caderno de desobrigas das capelas ou o livro imediatamente anterior, que só encerrou meses depois da abertura do livro novo).
+
+1. Liste todos os itens do mesmo microfilme em `familysearch.org/pt/records/images/search-results?page=1&imageGroupNumbers=000000000` (trocando pelos nove algarismos do filme).
+2. Compare a data final do item imediatamente anterior e a data inicial dos itens seguintes ou paralelos. O livro novo às vezes começa meses antes de o velho acabar.
+3. Abra as páginas sobrepostas e **leia a imagem folha por folha, mesmo quando a aba de índice estiver vazia**: em páginas com tinta forte vazando do verso, a transcrição automática costuma deixar a folha com zero nomes indexados ou trocar letras do sobrenome, embora o manuscrito esteja legível a olho nu.
+
+**Exemplo inventado:** na Vila do Ipê, o Livro 4 de Batismos (*"jun. de 1823 — fev. de 1837"*) tem todas as 28 páginas de dezembro de `1823` a março de `1825` lavadas por água, apagando `1824` inteiro. Listando o filme por `imageGroupNumbers=`, o item anterior (*"mar. de 1820 — ago. de 1824"*) sobrepõe quinze meses (`jun/1823` a `ago/1824`) em papel seco e tinta preta legível, e devolve oito dos doze meses que pareciam perdidos. Em algumas dessas páginas o índice automático está em branco.
+
+**Quando engana:** a sobreposição pode cobrir só parte do trecho danificado (por exemplo, até agosto, deixando setembro a dezembro sem segunda via) ou reunir apenas cadernos de desobriga das capelas rurais sem repetir todos os batismos da sede. Se a pessoa não aparecer nos meses resgatados, anote no diário quais meses exatos continuam sem segunda via. Testado em 29/12/2026 num microfilme paroquial do século 19, resgatando oito meses seguidos de `1824` (19 aberturas legíveis, duas delas sem nenhum índice automático). Dica de [davimaciel1](https://github.com/davimaciel1), no [PR 225](https://github.com/jotage0410/genealogia-brasil/pull/225).
+
 ## Erro 429 não é "não achei"
 Depois de muitas buscas automáticas no mesmo dia, o serviço pode responder **429**, com aviso de que o uso passou da licença do site. A busca não aconteceu: não anote como zero. Sessão vencida é outra coisa (401).
 
