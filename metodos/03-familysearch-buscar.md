@@ -224,6 +224,7 @@ Cada livro em Imagens tem um **guardião**, o arquivo que tem o original: uma di
 
   Exemplo inventado: Bento Jatobá e Rita Curió batizam a primeira filha em 1888. O casamento não aparece na busca. No livro da paróquia, em maio de 1887, está o termo, com os pais dos dois. *Engana:* o casal pode ter casado na paróquia da noiva, e pode haver outro casal de mesmo nome no outro estado. Testado em 28/12/2026, com um casamento só. Dica de [bruschu](https://github.com/bruschu), no [PR 104](https://github.com/jotage0410/genealogia-brasil/pull/104).
 - O índice erra a letra: Q vira G, "Ferreira" vira "Ferrei- Ra", mês abreviado vira outro mês.
+- **Os noivos têm a mesma idade no índice?** Abra a imagem e leia a idade de cada um por extenso. O índice pode ter copiado a do noivo para a noiva, ou o contrário, e você procuraria o nascimento na década errada. Exemplo inventado: o índice dá 27 anos para Bento Jatobá e para Rita Curió, e no papel ela tem 16. Testado em 29/12/2026, num casamento de 1921: a imagem dizia outra idade, e um papel de 1947 confirmou. Dica de [benjenheiro](https://github.com/benjenheiro), na issue [399](https://github.com/jotage0410/genealogia-brasil/issues/399).
 - **O índice pode inventar um filho.** Na certidão de óbito, a máquina às vezes junta o nome de uma pessoa com o sobrenome de outra da mesma folha: o pai do morto, o médico do atestado, o escrivão, quem declarou. O resultado parece um filho que ninguém da família conhece.
   1. Separe o nome estranho em pedaços e procure de quem é cada um, na lista de pessoas do registro.
   2. Abra a imagem e leia a linha dos filhos. "Deixou filhos", sem nome, não confirma ninguém.
@@ -369,6 +370,19 @@ Isso tem duas consequências. Dá para achar o registro no índice e **não ter 
 **O que voltou no teste, em 28/12/2026:** numa cidade onde as imagens de óbito param em julho de 1975, uma busca por óbitos de 1978 a 1992 com um sobrenome comum devolveu 253.
 
 **Quando engana:** o índice é leitura de máquina e erra muito em data e grafia. Ele serve para achar, não para provar. E a conta vale para aquela cidade: a vizinha pode estar coberta de outro jeito. Dica de [araujogbs](https://github.com/araujogbs), no [PR 97](https://github.com/jotage0410/genealogia-brasil/pull/97).
+
+### Censo: quem morava na mesma casa
+Serve quando o índice de um censo ou de uma lista de moradores traz só pessoas soltas, sem dizer quem é pai, mãe ou filho.
+
+1. Ache uma pessoa e anote o código do registro, que vem depois de `1:1:` no endereço.
+2. Na mesma coleção, busque os outros sobrenomes que você espera naquela casa.
+3. Compare os códigos. Só o fim muda (`BP4`, `BP7`, `BPC`)? Eles podem ter entrado no índice um atrás do outro, na ordem do papel.
+4. Abra a imagem e ponha `?view=index` no fim do endereço. O painel lista os nomes daquela folha em ordem, e você vê onde a casa começa e acaba.
+5. Leia a imagem. O código parecido é pista, e quem prova é a folha.
+
+Exemplo inventado: Bento Jatobá e mais cinco pessoas têm códigos quase iguais. No painel, as seis estão em fila, e depois vem Gaspar Sabiá, chefe da casa seguinte.
+
+*Engana:* a casa pode ficar dividida entre duas folhas, então veja também a seguinte. E estar em fila não é ser parente: criado e hóspede entram junto. Testado em 29/12/2026 em dois censos da mesma cidade: nos dois, a imagem confirmou a casa. Dica de [benjenheiro](https://github.com/benjenheiro), na issue [394](https://github.com/jotage0410/genealogia-brasil/issues/394).
 
 ### O livro que a busca nunca leu
 Há livro aberto, com foto, que não tem transcrição. A busca de texto completo não passa por ele e não avisa. O zero dela não vale para esse livro.

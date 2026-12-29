@@ -146,6 +146,8 @@ Testado em 27/12/2026: [imptrck](https://github.com/imptrck) leu batismos e casa
 
 O índice foi testado em 28/12/2026 em uma freguesia do distrito de Setúbal: três batismos e três casamentos achados por ele e lidos na imagem. Dica de [henriquedpl](https://github.com/henriquedpl), no [PR 88](https://github.com/jotage0410/genealogia-brasil/pull/88).
 
+**Vai baixar as fotos do Digitarq?** Vá devagar e baixe só o que for usar. Depois de várias imagens seguidas, o site respondeu erro 429, que quer dizer pedidos demais. Vai pôr a foto num site da família? Veja a licença: nas do Arquivo Distrital do Porto que foram usadas, era a CC BY-SA 4.0, que pede o crédito ao arquivo. Visto em dezembro de 2026. Não sabemos quantas fotos disparam o erro, nem quanto ele dura. Dica de [Takasss](https://github.com/Takasss), na issue [401](https://github.com/jotage0410/genealogia-brasil/issues/401).
+
 ### Portugal: buscar o batismo pelo sobrenome do pai
 Serve para achar o batismo sem folhear, quando o arquivo já fez uma ficha para cada criança. Vimos isso no Arquivo Distrital de Aveiro. Ajuda também quando o FamilySearch não mostra o livro da freguesia.
 
@@ -309,6 +311,18 @@ Exemplo inventado: o casamento de Simão Curió, no Brasil, diz que ele nasceu e
 
 Dica de [gustafonciuu](https://github.com/gustafonciuu), na [issue 19](https://github.com/jotage0410/genealogia-brasil/issues/19). Em 27/12/2026 ele achou, para uma vila de Cádiz, o arquivo da diocese, o contato do registro civil e a lista do arquivo municipal. Nós conferimos o preço da certidão e a coleção de Cádiz. Ainda não sabemos quanto demora a resposta.
 
+### Espanha: a lista de moradores diz de que vila a família veio
+Serve quando você só sabe a cidade grande onde a família morava antes de embarcar.
+
+1. Ache a família no *padrón municipal* da cidade onde ela **morava**.
+2. Leia a coluna *Naturaleza*, dividida em *Pueblo* e *Provincia*. Ela diz de onde cada um **é**. Aspas nas linhas de baixo repetem a de cima.
+3. Veja também *tiempo de residencia*: há quanto tempo estavam ali.
+4. Com a vila, mude a busca de lugar: o batismo e o registro civil estão lá.
+
+Exemplo inventado: os Curió aparecem numa cidade de minas, e a coluna diz que todos são da Vila do Cedro, em outra província. O batismo se procura na Vila do Cedro.
+
+*Engana:* nem todo *padrón* tem essa coluna, ainda mais os antigos. As idades mudam de um ano para outro, então use a vila e não a idade. Testado em 29/12/2026, num *padrón* de 1900: deu a vila e a província das seis pessoas da casa. Dica de [benjenheiro](https://github.com/benjenheiro), na issue [395](https://github.com/jotage0410/genealogia-brasil/issues/395).
+
 ### Espanha: a diocese não está no FamilySearch
 Há dioceses inteiras sem livros de igreja no FamilySearch. A de Zamora é uma: por local, o catálogo traz censos e o *Catastro de Ensenada*, mas nenhum "Church records". Mesmo assim, dá para achar gente da vila: muitos casaram em outra cidade cuja diocese foi indexada, como Valladolid, Segóvia ou Ávila, e o índice desses casamentos diz "natural de" a vila e traz os pais.
 
@@ -421,6 +435,8 @@ Exemplo inventado: Bento Jatobá e Rita Curió casaram em 1876. O papel diz que 
 *Engana* a vila com muita gente de nome igual: só vale quando batem o cônjuge, a idade e a aldeia. Há livro com o aviso "Imagem com restrição", que só abre em [centro do FamilySearch](https://www.familysearch.org/pt/centers/locator).
 
 Testado em 28/12/2026 no FamilySearch, com dois casais de duas províncias do Vêneto. Os casamentos, de 1874 e 1875, abriram na imagem, e os óbitos deram mais uma geração em cada um. Um livro de anexos de 1874 também abriu. Dica de [pedronalis](https://github.com/pedronalis), no [PR 175](https://github.com/jotage0410/genealogia-brasil/pull/175).
+
+**Veio casado de pouco?** Na lista da Hospedaria, a mulher do filho pode estar anotada como nora do chefe da família. O casal pode ter casado pouco antes de embarcar. Procure no comune, nas semanas e nos meses antes da chegada: o casamento traz os pais dos dois. Exemplo inventado: a família de Bento Jatobá chega em julho, com a nora, e o casamento está no comune em junho. *Engana* porque eles podem ter casado anos antes. Testado em um caso só, com cerca de um mês entre o casamento e a chegada. Dica de [Takasss](https://github.com/Takasss), na issue [400](https://github.com/jotage0410/genealogia-brasil/issues/400).
 
 ### Itália: Vicenza, quando só há índice decenal, *allegati* e listas militares
 Serve quando o comune da província de Vicenza (Vêneto) não tem os livros principais de 1871 a 1900 no [Portale Antenati](https://antenati.cultura.gov.it). Em várias comunas desse fundo (*Archivio di Stato di Vicenza*, *Stato civile italiano*, a partir de setembro de 1871), estão publicados apenas os *indici decennali* (1871 a 1901), alguns anos soltos depois de 1900 e os volumes de anexos (*Nati, allegati*, *Matrimoni, allegati* e *Morti, allegati*).
@@ -880,6 +896,10 @@ Exemplo inventado: a busca por Sato Hanako traz o navio, a chegada em 1913, a fa
 #### Pedir o koseki
 
 Com o endereço da lista, o pedido vai à prefeitura da cidade atual. Para registros antigos, peça o 除籍謄本 (registro encerrado). Confira na prefeitura quem pode pedir e que documentos exige.
+
+#### O ano no papel japonês
+
+O papel conta os anos pelo imperador. Some ao número: **Meiji** (明治) + 1867, **Taisho** (大正) + 1911, **Showa** (昭和) + 1925. Exemplo inventado: Bento Jatobá nasceu em Showa 5, que é 1930. *Engana* o ano da troca, que tem dois nomes: 1912 é Meiji 45 e Taisho 1, e 1926 é Taisho 15 e Showa 1. Até 1872, o Japão usava outro calendário, e o dia e o mês não batem com os nossos. É regra geral, ainda não usada num papel nosso. Dica de [Takasss](https://github.com/Takasss), na issue [403](https://github.com/jotage0410/genealogia-brasil/issues/403).
 
 #### Outras fontes
 

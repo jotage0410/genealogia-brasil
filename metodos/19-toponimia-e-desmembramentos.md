@@ -53,6 +53,7 @@ Resultado: para um nascimento de 1912, o batismo pode estar nos livros paroquiai
 - **Município homônimo em outro estado:** antes da reforma de 1943 havia várias "Vila Nova", "Boa Vista", "Santa Cruz" e "São José" no país. Confira sempre o estado e as freguesias vizinhas na primeira folha do livro.
 - **Lembrança usa o nome novo para evento antigo:** a certidão de óbito de 1975 diz "natural de Vila Nova do Ipê", mas em 1912 esse nome ainda não existia. O papel de época traz o nome velho.
 - **Cartório distrital aberto antes da emancipação:** muitos distritos já tinham cartório próprio décadas antes de virarem município (por exemplo, cartório em 1921 e município só em 1947). Procure tanto no distrito quanto na sede do município-mãe.
+- **O cartório da cidade diz que não tem?** Procure o cartório do **distrito**, pelo nome antigo do lugar. Muito distrito pequeno ainda tem o seu, com os livros desde a abertura. O nome do livro no FamilySearch costuma dizer qual é ("povoado, município de tal"). Confira endereço e telefone em mais de uma lista, e ligue antes: distrito extinto pode ter mandado os livros para a sede. Exemplo inventado: Rita Curió nasceu em 1928 na Vila do Ipê. A sede não acha, e o livro está no cartório da própria vila. Visto em 29/12/2026 num distrito do oeste paulista, com livros de 1929 em diante e cartório aberto. Dica de [benjenheiro](https://github.com/benjenheiro), na issue [393](https://github.com/jotage0410/genealogia-brasil/issues/393).
 
 ## A lista oficial: todo distrito do Brasil, com município e comarca
 

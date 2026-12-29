@@ -87,6 +87,17 @@ Exemplo inventado: o índice diz que Rita Curió, filha de Bento Jatobá, está 
 
 *Engana* porque o acervo pode ter livro de outra paróquia: confira a matriz na página. No texto completo, dois filmes deram zero, então ali é preciso folhear. Algumas imagens não abrem. Testado em 29/12/2026: pelos índices vieram três assentos. Os livros não foram lidos inteiros. Dica de [anagrecco](https://github.com/anagrecco), na issue [281](https://github.com/jotage0410/genealogia-brasil/issues/281).
 
+### Rótulo "Estância": confira a cidade pela coleção
+Achou o registro pelo nome, o título diz "Estância" e a folha só diz "nesta freguesia"? O mesmo livro, aberto pela coleção, mostra a cidade e a paróquia.
+
+1. Anote os anos do livro, que estão no título, e o nome do vigário que assina.
+2. Abra a [coleção da igreja de Sergipe](https://www.familysearch.org/pt/search/collection/2177298) e entre nas imagens. Escolha a cidade que você supõe, a paróquia e o livro do mesmo tipo e dos mesmos anos.
+3. Leia o caminho no alto da tela e compare: os mesmos anos e o mesmo vigário?
+
+Exemplo inventado: o índice diz que Bento Jatobá casou em Estância em 1932, mas a família é de Simão Dias. Pela coleção, Simão Dias tem um livro com os mesmos anos e o mesmo vigário. O casamento é de lá.
+
+*Engana:* a coleção também pode errar, então confira com outro papel. O número de imagens pode mudar um pouco de um caminho para o outro. Testado em 29/12/2026 com um livro só, de casamentos de 1930 a 1934: o título dizia Estância, e a coleção, Simão Dias. Dica de [erickfs17-spec](https://github.com/erickfs17-spec), na issue [396](https://github.com/jotage0410/genealogia-brasil/issues/396).
+
 ### Simão Dias: índice de batismos de 1900 a 1924
 O livro de índice da paróquia de Santa Ana está no FamilySearch, [grupo 004319636](https://www.familysearch.org/search/film/004319636), com 402 imagens. Dá o nome da criança, um dos pais, o livro, a folha e o termo. Serve para achar o ano e o termo sem folhear cada livro.
 
