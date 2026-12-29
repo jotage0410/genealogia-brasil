@@ -748,6 +748,15 @@ O consulado alemão mantinha um livro com os alemães que moravam na região, a 
 
 Exemplo inventado: Bento Jatobá procura o bisavô Karl Kurió e lê toda a letra K, porque Kurió pode vir antes de Kaiser. Acha "Kurió, Karl, Bd. II, S. 40".
 
+**Era de Santa Catarina?** Veja antes se o livro da região ainda existe, e só depois pense em pagar assessoria.
+1. Abra o [invenio](https://politisches-archiv.diplo.de/invenio/login.xhtml) e clique em **Direktzugang: Suche ohne Anmeldung** (sem cadastro). Feche o aviso.
+2. À esquerda, abra *3. Amtsbücher*, *AB 2 Matrikel und Passregister des Deutschen Reiches*, *Amerika*, *Brasilien* e o grupo com a letra da cidade.
+3. Clique na cidade para ver os anos. *Digitalisat anzeigen* abre as imagens, em outra janela.
+
+De Santa Catarina só há Joinville (matrículas de 1914 a 1939 e passaportes de 1934 a 1939) e São Francisco do Sul (passaportes de 1928 a 1942). Blumenau, Desterro e Florianópolis não estão na lista. Exemplo inventado: Rita Curió, de Blumenau, abre o grupo A-D, só vê Bahia e Belém e já sabe que o livro de lá não está ali.
+
+O livro sumiu? Isso não livra a família de provar a inscrição: foi o que decidiu um [tribunal alemão em 06/06/2012](https://de.openlegaldata.io/case/ovgnrw-2012-06-06-19-a-117011) (OVG NRW, 19 A 1170/11), no caso de uma família de Brusque. Para o filho nascido no Brasil, os 10 anos contaram dos 21 anos dele. Visto em 29/12/2026: abrimos os grupos A-D, E-K e S-Z e as fichas das duas cidades; as imagens, não lemos. Dica de [patrickbatista42](https://github.com/patrickbatista42).
+
 *Engana* porque muita gente nunca se inscreveu, e livros de vários consulados se perderam. Não achar não quer dizer que a pessoa não era alemã. E achar não garante cidadania: quem decide é o órgão alemão.
 
 Testado em 28/12/2026: três letras inteiras do índice de Porto Alegre, lidas na imagem. Os nomes procurados não estavam lá. Os outros consulados e o pedido do livro original, não testamos. Dica de [jefterxavier](https://github.com/jefterxavier).
