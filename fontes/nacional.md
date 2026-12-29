@@ -62,7 +62,7 @@ Exemplo inventado: `https://viacep.com.br/ws/SP/Vila%20do%20Cedro/Jatoba/json/` 
 
 *Engana* em cidade pequena com um CEP só: volta zero mesmo tendo a rua. A busca acha pedaço de palavra, e "Silva" traz também "Silvana". Quem dá nome à rua pode ser só do mesmo sobrenome. A justificativa pode citar gente viva: não copie esses dados.
 
-Testado em 28/12/2026. Um sobrenome raro, numa cidade média, trouxe 5 ruas e praças. Um sobrenome comum trouxe 50, que é o limite de cada busca.
+Testado em 28/12/2026. Um sobrenome raro, numa cidade média, trouxe 5 ruas e praças. Um sobrenome comum trouxe 50, que é o limite de cada busca. Dica de [pedronalis](https://github.com/pedronalis), no [PR 174](https://github.com/jotage0410/genealogia-brasil/pull/174).
 
 ## Escravidão
 
