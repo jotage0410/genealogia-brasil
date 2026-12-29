@@ -21,6 +21,7 @@ O nascimento não está no ano certo, nem nos seguintes? A pessoa pode ter sido 
 2. Procure o nome no índice desses anos, **nesse** cartório, e não só no lugar em que ela nasceu.
 3. No pedido por e-mail, avise: "pode ter sido registrado já adulto, entre 1931 e 1934". Tinha mais de 18 e menos de 44 anos em 1942? Pergunte se o cartório ainda tem o livro especial do Decreto-lei 4.782.
 4. Achou? Peça o inteiro teor e olhe as testemunhas. O termo de 1931 a 1934 traz escrito que foi feito por aquele decreto. O adulto declarava o próprio nascimento, e as duas testemunhas tinham de ter conhecido os pais ou parentes próximos dele. Podem ser gente do lugar de origem.
+5. Leia também os termos vizinhos, atrás dos irmãos. Já vimos duas irmãs, nascidas com dois anos de diferença, com números seguidos: sinal de que foram registradas juntas.
 
 Exemplo inventado: Simão Jatobá nasceu em 1907 na Vila do Ipê e não está nos livros de lá. Em 1942, com 35 anos, morava em Cedro. Vale procurar em Cedro: de 1931 a 1934, e no livro especial.
 
