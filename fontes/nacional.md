@@ -66,6 +66,7 @@ Mais três coisas vistas no mesmo teste:
 | [Diário Oficial da União](https://pesquisa.in.gov.br/imprensa/core/start.action) | Nomeação, aposentadoria, naturalização. **A [busca por texto](https://www.in.gov.br/consulta/-/buscar/dou) não acha nada de 1964 a 1990:** esses anos só se leem por data, página a página. Zero ali não quer dizer que a pessoa não saiu no diário | conferido. Em 28/12/2026, um nome de controle que saiu no diário nos anos 1970 deu zero de 1970 a 1990 e achou atos de 2018 a 2024 |
 | [*Brasil: Nunca Mais*](https://www.marxists.org/portugues/tematica/livros/nunca/03.htm), cópia em PDF dos tomos | Presos políticos e processos da Justiça Militar, 1964 a 1979: quadros com os denunciantes, os agentes citados e o número de cada processo ("BNM"), e trechos dos depoimentos. Serve para parente já falecido que foi preso, processado ou citado. Passo a passo em [Brasil: Nunca Mais](#brasil-nunca-mais-do-quadro-ao-depoimento) | pesquisado em 28/12/2026, com o site do BNM Digital fora do ar |
 | [Justiça Aberta, CNJ](https://justicaaberta.cnj.jus.br/produtividade-e-localizacao-de-serventias-extrajudiciais) | Todo cartório em funcionamento, inclusive os de distrito: endereço, telefone, e-mail, horário, **data de criação** e **que cartório fechado ele recolheu**. [Passo a passo](#justiça-aberta-para-onde-foi-o-livro-do-cartório-que-fechou) | testado em 29/12/2026. Grátis, sem login |
+| [CNEFE do IBGE](#cnefe-o-comércio-que-a-família-lembra) | Procurar um estabelecimento pelo nome ou pela rua nos censos de 2010 e 2022 | testado em 29/12/2026. Grátis, sem cadastro |
 | [ViaCEP](https://viacep.com.br) | As ruas com o sobrenome da família, em cada cidade. A lei que deu o nome costuma vir com uma biografia. [Passo a passo](#viacep-a-rua-com-o-sobrenome-da-família) | testado em 28/12/2026. Grátis, sem login |
 | [Dicionários biográficos do CPDOC, FGV](https://cpdoc.fgv.br/acervo/dicionarios) | Parente com cargo público de 1889 para cá: deputado, senador, ministro, governador, diplomata, militar. O verbete costuma dar nascimento, pais, casamento e a carreira. [Passo a passo](#cpdoc-o-parente-que-teve-cargo-público) | testado em 29/12/2026. Grátis, sem login |
 
@@ -87,6 +88,18 @@ Exemplo de verdade, sem família nenhuma: em Itapeva, São Paulo, a lista tem qu
 - Quadro vazio não prova que nenhum cartório fechou ali. Pergunte ao registro civil da sede.
 
 Testado em 29/12/2026, em três cidades: Diamantina, com 15 cartórios, e Jundiaí, com nove, não têm acervo recolhido; Itapeva tem quatro, um deles com o acervo de outro. Dica de [viniciusdsandrade](https://github.com/viniciusdsandrade), no [PR 313](https://github.com/jotage0410/genealogia-brasil/pull/313).
+
+### CNEFE, o comércio que a família lembra
+
+O Cadastro Nacional de Endereços para Fins Estatísticos do IBGE ajuda a localizar uma loja mesmo quando a família só lembra o ramo e a rua.
+
+1. No [CNEFE de 2022](https://ftp.ibge.gov.br/Cadastro_Nacional_de_Enderecos_para_Fins_Estatisticos/Censo_Demografico_2022/Arquivos_CNEFE/CSV/Municipio/), abra a pasta do estado e baixe o ZIP do município. Abra o CSV com ponto e vírgula como separador. Busque o nome ou a atividade em `DSC_ESTABELECIMENTO`. Confira a rua em `NOM_SEGLOGR` e o número em `NUM_ENDERECO`.
+2. No [CNEFE de 2010](https://ftp.ibge.gov.br/Cadastro_Nacional_de_Enderecos_para_Fins_Estatisticos/Censo_Demografico_2010/), abra a sigla do estado. Procure os ZIPs que começam pelos sete dígitos do código do município. Pode haver mais de um. No TXT de largura fixa, a descrição fica nas posições 474 a 513, conforme o [leiaute](https://ftp.ibge.gov.br/Cadastro_Nacional_de_Enderecos_para_Fins_Estatisticos/Censo_Demografico_2010/Layout.zip).
+3. Anote ano, arquivo e linha de cada estabelecimento. Descarte os dados das moradias.
+
+**Exemplo inventado.** A Sapataria do Ipê aparece em 2022. Em 2010, no mesmo número, está escrito só “sapataria”. Procure um anúncio da época para conferir o nome.
+
+**Teste de 29/12/2026.** A comparação por rua e número localizou um comércio com descrição genérica em um censo e nome no outro. Os arquivos abriram sem cadastro nem código. O endereço pode mudar de número. A coincidência, por si só, não demonstra quem era o dono nem que a loja funcionou ali durante todo o intervalo.
 
 ### ViaCEP: a rua com o sobrenome da família
 Serve para achar parente que virou nome de rua, no começo da pesquisa ou quando o ramo travou. O [ViaCEP](https://viacep.com.br) lista as ruas de uma cidade que têm CEP próprio.
