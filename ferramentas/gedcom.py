@@ -39,6 +39,8 @@ MESES_PT = [
     "", "janeiro", "fevereiro", "março", "abril", "maio", "junho",
     "julho", "agosto", "setembro", "outubro", "novembro", "dezembro",
 ]
+# "12 de março de 1890", "1º de maio de 1890" e "março de 1890"
+DATA_POR_EXTENSO = re.compile(rf"\b(?:(\d{{1,2}})[ºo°]?\s+de\s+)?({'|'.join(MESES_PT[1:])}|marco)\s+de\s+(\d{{4}})\b", re.I)
 NIVEL_ROTULO = {
     "provado": "Provado",
     "certo": "Certeza da família",
@@ -134,6 +136,10 @@ def parse_data_ged(texto):
     return None, None, raw
 
 
+def _mes(nome):
+    return MESES_PT.index(nome.lower().replace("marco", "março"))
+
+
 def _qualificador_antes(texto, inicio):
     """Retorna BEF/AFT/ABT somente se o qualificador vier colado antes da data em 'texto'."""
     antes = texto[:inicio].lower()
@@ -179,6 +185,10 @@ def para_data_ged(data=None, ano=None, texto=None):
             ms, a = int(m_my.group(1)), int(m_my.group(2))
             if 1 <= ms <= 12 and (ano is None or a == ano):
                 return f"{_qualificador_antes(txt, m_my.start())}{NUM_MES_GED[ms]} {a}"
+        for m in DATA_POR_EXTENSO.finditer(txt):
+            dia, mes, a = m.group(1), _mes(m.group(2)), int(m.group(3))
+            if ano is None or a == ano:
+                return f"{_qualificador_antes(txt, m.start())}{f'{int(dia)} ' if dia else ''}{NUM_MES_GED[mes]} {a}"
     m_ent = re.search(r"entre\s+(\d{4})\s+e\s+(\d{4})", txt, re.I)
     if m_ent:
         return f"BET {m_ent.group(1)} AND {m_ent.group(2)}"
@@ -195,7 +205,8 @@ def _anos_para_ged(texto_anos):
     t = str(texto_anos or "").strip()
     if not t:
         return "", "", False
-    low = t.lower()
+    # as contas abaixo leem "12/3/1890" e "3/1890": passa a data por extenso para número
+    low = DATA_POR_EXTENSO.sub(lambda m: "/".join(filter(None, (m[1], str(_mes(m[2])), m[3]))), t.lower())
     if re.match(r"^(?:citad[oa]|casad[oa]|casou|vivia)\b", low):
         return "", "", False
 
@@ -400,26 +411,43 @@ def _ano_com_limite_superior(ev):
     return ev["ano"]
 
 
+def _pai_ou_mae_morreu_antes_de(ano, p, pessoas, familias):
+    """O óbito do pai ou da mãe limita o nascimento do filho. Sem data, ou "depois de", não serve."""
+    for fid in p["famc"]:
+        fam = familias.get(fid) or {}
+        for gid in (fam.get("husb"), fam.get("wife")):
+            morte = pessoas[gid].get("morte") if gid in pessoas else None
+            if _tem_obito_confirmado(morte) and (_ano_com_limite_superior(morte) or ano) < ano:
+                return True
+    return False
+
+
 def _pessoa_viva(p, pessoas, familias, hoje):
     """Regra dos 110 anos: sem óbito confirmado e nascida há menos de 110 anos (ou sem data recente)."""
     if _tem_obito_confirmado(p.get("morte")):
         return False
     nasc_ano = _ano_com_limite_superior(p.get("nasc"))
+    if nasc_ano is None and _pai_ou_mae_morreu_antes_de(hoje - nomes.VIVO, p, pessoas, familias):
+        return False  # nasceu, no máximo, no ano seguinte ao da morte
     if nasc_ano is not None:
         return nasc_ano > hoje - nomes.VIVO
-    # Sem nascimento com teto nem óbito: exige casamento ou filho há pelo menos 100 anos (pessoa teria >= 115 hoje)
-    for fid in p["fams"]:
+    # Sem nascimento com teto nem óbito: exige, há pelo menos 100 anos, o casamento dela ou o nascimento, o casamento
+    # ou a morte de um descendente: filho, neto, bisneto (pessoa teria mais de 110 hoje)
+    abertas, vistas = list(p["fams"]), set()
+    while abertas:
+        fid = abertas.pop()
         fam = familias.get(fid)
-        if not fam:
+        if not fam or fid in vistas:  # família repetida: casamento entre parentes, ou laço por erro no arquivo
             continue
-        cas_ano = _ano_com_limite_superior(fam.get("casamento"))
-        if cas_ano is not None and cas_ano <= hoje - 100:
-            return False
+        vistas.add(fid)
+        eventos = [fam.get("casamento")]
         for cid in fam["chil"]:
             filho = pessoas.get(cid)
-            filho_ano = _ano_com_limite_superior(filho.get("nasc")) if filho else None
-            if filho_ano is not None and filho_ano <= hoje - 100:
-                return False
+            if filho:
+                eventos += [filho.get("nasc"), filho["morte"] if _tem_obito_confirmado(filho.get("morte")) else None]
+                abertas += filho["fams"]
+        if any(ano is not None and ano <= hoje - 100 for ano in map(_ano_com_limite_superior, eventos)):
+            return False
     return True
 
 
@@ -505,12 +533,12 @@ def _cita_vivo(pessoas, vivos_ids):
 
 
 def _escolher_raiz(pessoas, familias):
-    """Escolhe a pessoa mais jovem sem filhos cadastrados; empate pelo primeiro ID."""
+    """Escolhe a pessoa mais jovem sem filhos cadastrados; no empate, a que vem primeiro no arquivo."""
     folhas = [p for p in pessoas.values() if not any(familias.get(f, {}).get("chil") for f in p["fams"])]
     candidatos = folhas or list(pessoas.values())
     if not candidatos:
         return None
-    return max(candidatos, key=lambda p: ((p["nasc"]["ano"] if p.get("nasc") and p["nasc"]["ano"] else -9999), p["id"]))["id"]
+    return max(candidatos, key=lambda p: p["nasc"]["ano"] if p.get("nasc") and p["nasc"]["ano"] else -9999)["id"]
 
 
 def importar(caminho_ged, para_nomes=None, para_arvore=None, raiz_id=None, substituir=False, hoje=None):
@@ -678,7 +706,8 @@ def importar(caminho_ged, para_nomes=None, para_arvore=None, raiz_id=None, subst
                         outro_id = fam["wife"] if fam["husb"] == pid else fam["husb"]
                         outro = pessoas.get(outro_id)
                         if outro and outro_id not in vivos_ids:
-                            fatos.append({"ano": fam["casamento"]["ano"], "data": fam["casamento"]["data"], "texto": f"Casa com {outro['nome']}.", "lugar": None, "docs": []})
+                            onde = f" em {fam['casamento']['lugar']}" if fam["casamento"]["lugar"] else ""
+                            fatos.append({"ano": fam["casamento"]["ano"], "data": fam["casamento"]["data"], "texto": f"Casa com {outro['nome']}{onde}.", "lugar": None, "docs": []})
                 if _tem_obito_confirmado(p.get("morte")) and p["morte"].get("ano"):
                     onde = f" em {p['morte']['lugar']}" if p["morte"]["lugar"] else ""
                     verbo = ("É sepultada" if p["sexo"] == "F" else "É sepultado") if p["morte"]["tag"] == "BURI" else "Morre"
@@ -761,6 +790,7 @@ def importar(caminho_ged, para_nomes=None, para_arvore=None, raiz_id=None, subst
             if antigo.exists():
                 antigo.unlink()
         resumo["arvore_pessoas"] = len(fichas)
+        resumo["raiz"] = f"{pessoas[raiz]['nome']} ({raiz})"
 
     resumo["lugares_encontrados"] = sorted(resumo["lugares_encontrados"])
     return resumo
@@ -1140,6 +1170,8 @@ def main(argv=None):
             if r["backup"]:
                 print(f"  cópia antiga guardada em: {r['backup']}")
             print(f"  árvore: {r['arvore_pessoas']} posições gravadas em {args.para_arvore}" + (f" ({r['implexos']} com implexo)." if r["implexos"] else "."))
+            print(f"  a árvore parte de {r['raiz']}." + ("" if args.raiz else " Escolhi a pessoa sem filhos mais nova do arquivo. Se não é ela, "
+                  "repita com --substituir --raiz e o código da pessoa certa, que no .ged vem antes de INDI, como @I1@."))
         if r["textos_retirados"]:
             print(f"  {r['textos_retirados']} nota(s) ou fonte(s) não entraram porque citam gente viva. Elas continuam no arquivo original.")
         if r["lugares_encontrados"]:
@@ -1154,4 +1186,6 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    from saida import acentos
+    acentos()
     main()

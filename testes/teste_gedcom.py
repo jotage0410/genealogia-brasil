@@ -109,11 +109,28 @@ class Gedcom(unittest.TestCase):
         self.assertEqual(gedcom.para_data_ged("12/05/1880", 1880, "Casa com Ana Jatobá depois de enviuvar"), "12 MAY 1880")
         self.assertEqual(gedcom.para_data_ged(None, 1880, "Casa com Ana Jatobá depois de enviuvar"), "1880")
         self.assertEqual(gedcom.para_data_ged(None, 1880, "Morreu antes de 12/05/1880"), "BEF 12 MAY 1880")
-        self.assertEqual(gedcom.para_data_ged(None, 1901, "por volta de maio de 1901"), "ABT 1901")
-        self.assertEqual(gedcom.para_data_ged(None, 1850, "antes de 12 de março de 1850"), "BEF 1850")
+        self.assertEqual(gedcom.para_data_ged(None, 1901, "por volta de maio de 1901"), "ABT MAY 1901")
+        self.assertEqual(gedcom.para_data_ged(None, 1850, "antes de 12 de março de 1850"), "BEF 12 MAR 1850")
         self.assertEqual(gedcom.para_data_ged(None, 1850, "c. 1850"), "ABT 1850")
         self.assertEqual(gedcom._anos_para_ged("nascido em 12/03/1850"), ("12 MAR 1850", "", False))
         self.assertEqual(gedcom._anos_para_ged("1850\u20131910"), ("1850", "1910", False))
+
+    def test_data_por_extenso_nao_perde_dia_nem_mes(self):
+        for texto, espera in [("12 de março de 1890", "12 MAR 1890"), ("1º de Março de 1890", "1 MAR 1890"),
+                              ("março de 1890", "MAR 1890"), ("nasceu em marco de 1890, na Vila do Ipê", "MAR 1890")]:
+            self.assertEqual(gedcom.para_data_ged(None, 1890, texto), espera, texto)
+        self.assertEqual(gedcom.para_data_ged(None, 1890, "citado em março de 1892"), "1890")
+        for ged in ("MAR 1890", "ABT MAR 1890", "BEF MAR 1890", "AFT MAR 1890"):
+            ano, _, texto = gedcom.parse_data_ged(ged)
+            self.assertEqual(gedcom.para_data_ged(None, ano, texto), ged)
+
+    def test_data_por_extenso_no_resumo_do_irmao(self):
+        for texto, espera in [
+            ("nasceu em março de 1890", ("MAR 1890", "", False)),
+            ("nasceu em 1º de março de 1890, morreu antes de maio de 1950", ("1 MAR 1890", "BEF MAY 1950", False)),
+            ("morreu em 12 de maio de 1950", ("", "12 MAY 1950", False)),
+        ]:
+            self.assertEqual(gedcom._anos_para_ged(texto), espera, texto)
 
     def test_importar_protege_vivos_e_marca_implexo(self):
         arq = self.pasta / "fam.ged"
@@ -140,6 +157,12 @@ class Gedcom(unittest.TestCase):
         self.assertEqual(por_pos[4]["nome"], "Bento Jatobá")
         self.assertEqual(por_pos[6]["mesmo_que"], 4)
         self.assertIn("Hélio Jequitibá", [x["nome"] for x in por_pos[2]["irmaos"]])
+
+        # O lugar do casamento vai junto, para o marido e para a mulher, e a data volta inteira na exportação
+        self.assertIn("Casa com Dalva Ipê em Curitiba, Paraná.", [f["texto"] for f in por_pos[2]["fatos"]])
+        self.assertIn("Casa com Otávio Jequitibá em Curitiba, Paraná.", [f["texto"] for f in por_pos[3]["fatos"]])
+        gedcom.exportar(arv_out, self.pasta / "volta.ged", hoje=HOJE)
+        self.assertIn("1 MARR\n2 DATE 19 MAY 1956", (self.pasta / "volta.ged").read_text("utf-8"))
 
         docs = json.loads((arv_out / "documentos.json").read_text("utf-8"))["documentos"]
         self.assertEqual(len(docs), 1)
@@ -274,6 +297,98 @@ class Gedcom(unittest.TestCase):
         self.assertIn("Finado Aroeira", presentes)
         self.assertIn("CasadoCem Sabiá", presentes)
 
+    def test_importar_olha_netos_de_quem_nao_tem_data(self):
+        ged = """0 HEAD
+0 @I1@ INDI
+1 NAME AvoAntiga /Curió/
+1 FAMS @F1@
+0 @I2@ INDI
+1 NAME Simão /Jatobá/
+1 FAMC @F1@
+1 FAMS @F2@
+0 @I3@ INDI
+1 NAME Bento /Jatobá/
+1 BIRT
+2 DATE 1899
+1 FAMC @F2@
+0 @I4@ INDI
+1 NAME AvoRecente /Ipê/
+1 FAMS @F3@
+0 @I5@ INDI
+1 NAME Otávio /Ipê/
+1 FAMC @F3@
+1 FAMS @F4@
+0 @I6@ INDI
+1 NAME Marina /Ipê/
+1 BIRT
+2 DATE 1940
+1 FAMC @F4@
+0 @I7@ INDI
+1 NAME Laço /Imbuia/
+1 FAMC @F5@
+1 FAMS @F5@
+0 @F1@ FAM
+1 WIFE @I1@
+1 CHIL @I2@
+0 @F2@ FAM
+1 HUSB @I2@
+1 CHIL @I3@
+0 @F3@ FAM
+1 WIFE @I4@
+1 CHIL @I5@
+0 @F4@ FAM
+1 HUSB @I5@
+1 CHIL @I6@
+0 @F5@ FAM
+1 HUSB @I7@
+1 CHIL @I7@
+0 TRLR
+"""
+        arq = self.pasta / "netos.ged"
+        arq.write_text(ged, "utf-8")
+        csv_out = self.pasta / "nomes.csv"
+        gedcom.importar(arq, para_nomes=csv_out, hoje=HOJE)
+        presentes = {x["nome"] for x in nomes.ler(csv_out)}
+        self.assertIn("AvoAntiga Curió", presentes)
+        # Neto de 1940 não basta: na dúvida, viva. E um laço no arquivo não trava a leitura
+        self.assertNotIn("AvoRecente Ipê", presentes)
+        self.assertNotIn("Laço Imbuia", presentes)
+
+    def test_importar_conta_obito_antigo_de_filho_sem_nascimento(self):
+        ged = """0 HEAD
+0 @I1@ INDI
+1 NAME PaiDeMorto /Sabiá/
+1 FAMS @F1@
+0 @I2@ INDI
+1 NAME Inácio /Sabiá/
+1 DEAT
+2 DATE BEF 1912
+1 FAMC @F1@
+0 @I3@ INDI
+1 NAME PaiSemTeto /Aroeira/
+1 FAMS @F2@
+0 @I4@ INDI
+1 NAME Gaspar /Aroeira/
+1 DEAT
+2 DATE AFT 1900
+1 FAMC @F2@
+0 @F1@ FAM
+1 HUSB @I1@
+1 CHIL @I2@
+0 @F2@ FAM
+1 HUSB @I3@
+1 CHIL @I4@
+0 TRLR
+"""
+        arq = self.pasta / "filho_morto.ged"
+        arq.write_text(ged, "utf-8")
+        csv_out = self.pasta / "nomes.csv"
+        gedcom.importar(arq, para_nomes=csv_out, hoje=HOJE)
+        presentes = {x["nome"] for x in nomes.ler(csv_out)}
+        self.assertIn("PaiDeMorto Sabiá", presentes)
+        # "Depois de 1900" não tem teto: o filho pode ter morrido há pouco
+        self.assertNotIn("PaiSemTeto Aroeira", presentes)
+
     def test_exportar_anos_reserva_casamento_correto_irmaos_e_sufixo(self):
         self.assertEqual(gedcom._nome_ged("Bento Curió Filho"), "Bento /Curió/ Filho")
         self.assertEqual(gedcom._nome_ged("João da Silva Júnior"), "João /da Silva/ Júnior")
@@ -312,6 +427,31 @@ class Gedcom(unittest.TestCase):
         fam_ana = next(b for b in fams if "1 WIFE @I7@" in b)
         self.assertIn("1 MARR\n2 DATE 1890", fam_rita)
         self.assertIn("1 MARR\n2 DATE 1905", fam_ana)
+
+    def test_raiz_no_empate_e_a_primeira_do_arquivo(self):
+        def raiz(*datas):
+            ged = "0 HEAD\n" + "".join(f"0 @I{i}@ INDI\n1 NAME Rita{i} /Curió/\n1 BIRT\n2 DATE {d}\n" for i, d in enumerate(datas, 1)) + "0 TRLR\n"
+            return gedcom._escolher_raiz(*gedcom.parse_gedcom(ged)[:2])
+        self.assertEqual(raiz("", "", ""), "@I1@")
+        self.assertEqual(raiz("1990", "2001", "2001"), "@I2@")
+
+    def test_cli_importar_diz_de_quem_a_arvore_parte(self):
+        arq = self.pasta / "raiz.ged"
+        arq.write_text("0 HEAD\n0 @I1@ INDI\n1 NAME Clara /Sabiá/\n1 BIRT\n2 DATE 1980\n"
+                       "0 @I2@ INDI\n1 NAME Breno /Sabiá/\n1 BIRT\n2 DATE 1999\n0 TRLR\n", "utf-8")
+        arv = str(self.pasta / "arv_raiz")
+
+        def roda(*extra):
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                gedcom.main(["importar", str(arq), "--para-arvore", arv, *extra])
+            return buf.getvalue()
+        saida = roda()
+        self.assertIn("a árvore parte de Breno Sabiá (@I2@). Escolhi", saida)
+        self.assertIn("--raiz", saida)
+        saida = roda("--substituir", "--raiz", "@I1@")
+        self.assertIn("a árvore parte de Clara Sabiá (@I1@).", saida)
+        self.assertNotIn("Escolhi", saida)
 
     def test_cli_exportar_imprime_avisos_de_privacidade(self):
         dados = self.pasta / "homonimo"
@@ -558,6 +698,20 @@ class Privacidade(unittest.TestCase):
             # o que não fala de gente viva continua
             self.assertIn("Era ferreiro", texto)
             self.assertIn("O pai se chamava Bento Jatobá", texto)
+
+    def test_filho_sem_data_de_quem_morreu_ha_mais_de_110_anos(self):
+        def filho_de(morte_do_pai, nascimento=""):
+            return self.importa(
+                "0 HEAD\n0 @I1@ INDI\n1 NAME Gaspar /Sabiá/\n1 DEAT\n2 DATE " + morte_do_pai + "\n1 FAMS @F1@\n"
+                "0 @I2@ INDI\n1 NAME Rita /Sabiá/\n" + nascimento + "1 FAMC @F1@\n"
+                "0 @F1@ FAM\n1 HUSB @I1@\n1 CHIL @I2@\n0 TRLR\n")["vivos"]
+        self.assertEqual(filho_de("1868"), 0)
+        self.assertEqual(filho_de("BEF 1915"), 0)
+        # Filho póstumo de 1916 pode ter nascido em 1917: ainda não passou dos 110 em 2026
+        self.assertEqual(filho_de("1916"), 1)
+        # Sem teto na morte, ou com nascimento recente no arquivo: na dúvida, viva
+        self.assertEqual(filho_de("AFT 1868"), 1)
+        self.assertEqual(filho_de("1868", "1 BIRT\n2 DATE 1950\n"), 1)
 
     def test_batismo_e_enterro_nao_viram_nascimento_e_morte(self):
         dados = self.pasta / "arvore" / "dados"

@@ -114,7 +114,9 @@ Lidos ou folheados por [Lucasilva999](https://github.com/Lucasilva999) de 23 a 2
 
 O [recenseamento de 1920, volume de Pernambuco](https://archive.org/details/recenseamento1920pe), no Internet Archive, dá o nome do dono e o do sítio, por município. Grátis, sem login. Li na imagem, em 26/12/2026: Águas Belas (págs. 8 a 12), Bom Conselho (50 a 57) e Correntes (149 a 163). Vizinhos de sítio com o mesmo sobrenome são boa pista de parentesco.
 
-*Engana* porque só traz quem era dono, sem idade nem parentes, e o texto automático erra muito nome. Leia a imagem do município inteiro.
+**O volume inteiro tem texto automático**, o que deixa procurar um nome nos 59 municípios de uma vez, sem folhear: abra [Pernambuco_djvu.txt](https://archive.org/stream/recenseamento1920pe/Pernambuco_djvu.txt) e use Ctrl+F. Para achar a página impressa de um nome, suba no texto até a linha "PROPRIETÁRIOS" mais próxima: logo acima dela vêm o número da página e o nome do município. O índice do fim do livro dá o total de estabelecimentos de cada município, útil para saber se vale a leitura à mão (Bonito tem 644, Caruaru 998).
+
+*Engana* porque só traz quem era dono, sem idade nem parentes, e porque o texto automático muda muito de município para município: onde ele é ruim, o nome some da busca. Nas páginas de Bonito, por exemplo, saem "Fiancisco" por Francisco, "Ribeho" por Ribeiro e "Rochigues" por Rodrigues, e a inicial do meio de um nome pode trocar de letra. Zero na busca por nome não descarta ninguém: no município que interessa, leia a imagem do município inteiro. Testado em 29/12/2026: procurei um sobrenome no volume todo e ele apareceu em três municípios; nas páginas de um quarto, o texto está ruim demais para o zero valer. A imagem desse município, não li. Dica de [gabrielfirminus-cmd](https://github.com/gabrielfirminus-cmd), no [PR 296](https://github.com/jotage0410/genealogia-brasil/pull/296).
 
 ## Cuidados daqui
 
