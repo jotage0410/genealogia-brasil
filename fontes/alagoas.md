@@ -85,7 +85,7 @@ O filme **005537397** está na [lista de Maceió](https://www.familysearch.org/p
 
 **Exemplo inventado:** Bento Jatobá foi batizado em Jundiá em 1929. Vá às páginas de 1929, letra B.
 
-**Quando engana:** a busca por nome não trouxe nada nesse filme, então é preciso folhear. O fim tem cadeado, já em 1930. Li só três imagens, de 1929 e 1930, em 29/12/2026: não sei se os outros anos cobrem os mesmos lugares.
+**Quando engana:** a busca por nome não trouxe nada nesse filme, então é preciso folhear. O fim tem cadeado, já em 1930. Li só três imagens, de 1929 e 1930, em 29/12/2026: não sei se os outros anos cobrem os mesmos lugares. Dica de [reuterfrancadesigner-create](https://github.com/reuterfrancadesigner-create), no [PR 311](https://github.com/jotage0410/genealogia-brasil/pull/311).
 
 ## Arquivo Público de Alagoas: como pedir
 
