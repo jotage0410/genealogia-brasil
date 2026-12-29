@@ -15,6 +15,19 @@ O endereço já abre com a busca: `memoria.bn.gov.br/DocReader/docreader.aspx?bi
 
 **Leitura:** passe o mouse em cima da página e aparece a barra de ampliar. Use "ajustar à largura": a letra fica legível e a marca verde fica no lugar certo. "100%" às vezes centra no lugar errado.
 
+### Confira se faltam edições no período
+Um jornal digitalizado na Hemeroteca pode ter buracos de semanas inteiras. Se a busca der zero para uma data certa, como a semana de uma morte, verifique os números de edição no visualizador antes de descartar o jornal.
+
+1. Abra o jornal na década desejada e navegue até a edição mais próxima da data procurada.
+2. Olhe o número da edição no alto da primeira página e avance uma edição por vez.
+3. Um salto na numeração indica que os exemplares daquele intervalo não estão no acervo digitalizado.
+
+**Exemplo inventado:** Bento Jatobá morreu em 10 de maio de 1932, e a busca por "Jatobá" naquele ano dá zero. Nas imagens de maio, a edição 210, do dia 4, pula para a 225, do dia 22. A semana do enterro falta no acervo.
+
+**O que testamos:** em dezembro de 2026, ao conferir *A Tarde* de 1945 (`bib=870986`), encontramos lacunas entre as edições 11.457 e 11.472 (05/03 a 23/03/1945), além dos blocos 11.598 a 11.604 e 11.606 a 11.611.
+
+**Quando engana:** nem todo buraco na Hemeroteca significa que o jornal se perdeu para sempre; o exemplar físico ou o microfilme pode existir na biblioteca pública do estado. Dica de [rafaelss95](https://github.com/rafaelss95), no [PR 138](https://github.com/jotage0410/genealogia-brasil/pull/138).
+
 ## Buscar em jornal
 - Uma palavra só, o sobrenome mais raro.
 - A grafia muda: "de Almeida" sai como "d'Almeida".
@@ -55,6 +68,21 @@ Achou? Confirme com um segundo dado, porque a casa e a firma tinham mais gente.
 - **Imposto sobre casas** é lista de vizinhos. Olhe os nomes de cima e de baixo.
 - **Aniversários**: compare o dia com o do batismo.
 - **Assinantes** de jornal literário.
+
+## Nota de falecimento, missa e agradecimento
+Quando o convite ou o agradecimento traz a lista de quem assina, ele pode dar marido ou mulher, filhos, genros, irmãos e sobrinhos de uma vez. Serve para descobrir parentes e, por eles, chegar aos pais de quem travou.
+
+1. Comece pela data da morte. Sem data, use o intervalo em que a pessoa some dos papéis.
+2. Leia os dias seguintes e também os de cerca de um mês e de um ano depois: há missa de sétimo dia, de trigésimo e de aniversário.
+3. Busque o sobrenome, o seu e o dos genros. Junte `missa`, `setimo dia`, `convidam`, `agradecem` ou `fallecimento`, na grafia da época.
+4. Anote cada nome com o grau **como está escrito**. "Filhos, genros e netos" sem nomes não prova ninguém.
+5. Anote jornal, data e página.
+
+Exemplo inventado: o convite para a missa de Bento Jatobá é assinado pela viúva Rita, pelo genro Simão Curió e pela irmã Ana. Simão é o marido de uma filha que ninguém conhecia: o próximo passo é o casamento dele.
+
+*Engana* porque a ordem dos nomes não diz o parentesco, nota paga sai mais para quem tinha dinheiro, e quem estava brigado ou longe pode faltar. Recente, a lista traz gente viva: essa não se guarda nem se pesquisa.
+
+**Não testei** o passo a passo inteiro. O que já foi usado neste guia é que agradecimentos, missas e convites rendem mais que notícia. Dica de [virgiliojr94](https://github.com/virgiliojr94), no [PR 112](https://github.com/jotage0410/genealogia-brasil/pull/112).
 
 ## Data da morte pelo jornal
 - **"Faleceu ontem"** conta a partir da carta ou da notícia, não do jornal. Suba a coluna até achar a data da carta: o jornal pode ser de semanas depois.

@@ -31,7 +31,7 @@ Na busca de registros também existem `q.fatherGivenName`, `q.fatherSurname`, `q
 | `q.text=` | as palavras, como em `"Belmiro Curió" "Vila do Cedro"` |
 | `q.surname=` | o sobrenome. Sem ele, a página pode responder "Inclua o sobrenome" |
 | `q.anyPlace=Cidade%2C%20Estado%2C%20Brasil` | ficar num lugar só. Com sobrenome comum, a lista cai de milhares para dezenas |
-| `q.groupName=` | ficar num filme só, pelo número |
+| `q.groupName=` | ficar num filme só, pelo número de nove algarismos, como `000000000`. O código de um livro só, com letras e hífen (o `groupId=` do endereço da imagem), deu zero no teste de 28/12/2026. Dica de [Keenshin1](https://github.com/Keenshin1), no [PR 128](https://github.com/jotage0410/genealogia-brasil/pull/128) |
 
 Achou a folha? Ponha `?view=fullText` no fim do endereço da imagem: a transcrição abre ao lado, e dá para ler o processo folha por folha. Leia sempre a imagem junto, porque a transcrição é automática. Testado em 27/12/2026. Dica de [rodrigoleonessa](https://github.com/rodrigoleonessa), no [PR 64](https://github.com/jotage0410/genealogia-brasil/pull/64).
 
@@ -71,6 +71,9 @@ Número baixo não quer dizer que não há livro: ele pode estar indexado só co
   Exemplo inventado: Bento Jatobá e Rita Curió batizam a primeira filha em 1888. O casamento não aparece na busca. No livro da paróquia, em maio de 1887, está o termo, com os pais dos dois. *Engana:* o casal pode ter casado na paróquia da noiva, e pode haver outro casal de mesmo nome no outro estado. Testado em 28/12/2026, com um casamento só. Dica de [bruschu](https://github.com/bruschu), no [PR 104](https://github.com/jotage0410/genealogia-brasil/pull/104).
 - O índice erra a letra: Q vira G, "Ferreira" vira "Ferrei- Ra", mês abreviado vira outro mês.
 - Abra a ficha de cada pessoa do registro indexado. Profissão e idade só aparecem ali.
+- **O mesmo registro pode ter dois índices, e só um abrir a imagem.** O índice abriu sem "Ver o documento original"? Antes de marcar "só índice", refaça a busca por outro caminho: pelo cônjuge, pelos pais, ou só com sobrenome, lugar e ano. Veio outra linha com a mesma data e o mesmo número de termo? Abra: ela pode ter a imagem.
+
+  Exemplo inventado: o óbito de Bento Jatobá, de 1957, aparece em duas linhas. A que veio pela busca do nome dele não tem imagem; a que veio pela busca da esposa, Rita Curió, abre a certidão. *Engana:* nem todo registro tem a segunda linha, e data igual com termo diferente é outro registro. Testado em 28/12/2026, em um óbito de São Paulo. Dica de [almeidafb](https://github.com/almeidafb), no [PR 117](https://github.com/jotage0410/genealogia-brasil/pull/117).
 - **Curinga com "exato" no campo vizinho pode dar zero.** Num teste, `Bent*` com `Jatobá` exato deu zero, e `Bento` com `Jatobá`, os dois exatos, trouxe dezesseis. Em outro teste, curinga e "exato" juntos funcionaram. O zero vem sem aviso: antes de acreditar, tire o "exato" ou o curinga e refaça.
 - **A busca exige sobrenome.** Só com primeiro nome, mesmo com lugar exato e janela de dez anos, ela responde "Inclua o sobrenome para evitar esta mensagem" e não devolve nada. O mesmo no texto completo. Quando você tem o primeiro nome e a cidade, mas o sobrenome pode sair de dez jeitos no índice, faça uma busca para cada grafia, ou filtre lugar e ano com um sobrenome comum e leia a lista inteira procurando o primeiro nome.
 - **No texto completo, nome de cidade solto não filtra a cidade.** Somar `+Cidade` ao sobrenome parece restringir, mas o texto completo procura a palavra em qualquer lugar da folha, e muita cidade brasileira tem o nome repetido em avenida, praça, bairro e fazenda de outros municípios. Num teste de 28/12/2026, um sobrenome somado a um município do ABC devolveu 1.270 resultados, e a primeira página inteira era de um cartório a 400 km dali, que fica numa avenida com o nome daquele município. Para filtrar lugar, use o painel **Local**, à esquerda dos resultados. Dica de [araujogbs](https://github.com/araujogbs), no [PR 102](https://github.com/jotage0410/genealogia-brasil/pull/102).
@@ -150,6 +153,19 @@ Há livro aberto, com foto, que não tem transcrição. A busca de texto complet
 **Exemplo inventado:** a busca por "Jatobá" dá zero numa cidade. O volume de casamentos de 1943 nunca foi transcrito. Na capa de um processo está Bento Jatobá, e dentro, os pais dele.
 
 **Quando engana:** página em branco também mostra o painel vazio. E, se a foto não abrir, o problema é do site naquela hora: pare e volte depois. Testado em 27/12/2026, por amostra, nos livros de uma cidade: quase todos os de casamento estavam sem transcrição, e o de proclamas tinha. Dica de [maronpsi-coder](https://github.com/maronpsi-coder), no [PR 51](https://github.com/jotage0410/genealogia-brasil/pull/51).
+
+### Sem transcrição e sem achar o nome: o que ainda dá para fazer no livro
+Três coisas que ajudam quando você já listou os livros da cidade em **Imagens** e a busca por nome não trouxe nada:
+
+1. **Veja a tabela de nomes embaixo da imagem.** O painel Transcrição está vazio? Abra a mesma imagem sem `view=fullText` no endereço. Em alguns livros o site mostra ali os nomes, as idades, os pais e a data daquela folha. Passe imagem por imagem e leia a tabela. Achou um nome parecido? Confira na foto.
+2. **Leia também os livros dos anos seguintes.** O livro de nascimentos traz a data em que a pessoa foi **registrada**, que pode ser anos depois do parto. Criança que falta no ano certo pode estar mais adiante, às vezes junto com os irmãos, registrados no mesmo dia.
+3. **Título estranho não descarta o livro.** O site pode dar ao livro o nome de um lugar que não tem nada a ver com ele, como o de uma escola. Leia um registro inteiro: ele diz a paróquia ou o distrito de verdade.
+
+**Exemplo inventado:** Rita Curió nasceu em 1896, e o livro desse ano não a traz. No livro de 1904, o pai, Bento Jatobá, registra no mesmo dia Rita e dois irmãos.
+
+**O que voltou no teste, em 28/12/2026:** nos livros de nascimentos de Taquara, no Rio Grande do Sul, de janeiro a abril de 1904 (filme 004090051, itens 3 e 4), há crianças nascidas desde 1894. Num livro de óbitos de Santo Antônio da Patrulha sem transcrição (filme 004090822, item 6), a tabela trouxe os nomes. Um livro com nome de escola municipal (filme 004090067, item 1) era do cartório de Santa Cristina do Pinhal.
+
+**Quando engana:** a tabela é leitura de máquina, erra nome e data e pula registro. Não apareceu nela? Isso não prova que o registro não existe. E nem todo livro tem a tabela. Dica de [bruschu](https://github.com/bruschu), no [PR 131](https://github.com/jotage0410/genealogia-brasil/pull/131).
 
 ### A transcrição deste livro presta? Faça a amostra
 A conta de cima mede o índice. Esta mede a **transcrição**, o texto que a busca de texto completo usa. Serve para saber quanto vale um "não apareceu".
