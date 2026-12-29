@@ -28,7 +28,7 @@ A assinatura do requerimento pode ser pelo gov.br. Modelo em `modelos/PEDIDO-CER
 - [registrocivil.org.br](https://www.registrocivil.org.br): portal oficial, com pagamento na hora.
 - No próprio cartório. A lista fica no [Portal da Transparência](https://transparencia.registrocivil.org.br/cartorios).
 - O preço muda por estado e por ano. Veja a tabela do tribunal de justiça antes.
-- **Por e-mail, a busca antes da certidão.** Liste de três a cinco registros, com todas as grafias, e pergunte quais o cartório tem, se trazem os avós e quanto custam. O texto pronto está em `modelos/PEDIDO-CERTIDAO.md`. Em dezembro de 2026, cinco cartórios de São Paulo responderam com livro, folha e número antes de qualquer pagamento, e dois disseram também que o registro trazia os avós. O inteiro teor foi orçado entre R$ 95 e R$ 127. *Engana:* um cartório de Mato Grosso do Sul cobrava R$ 17,50 por busca. Pergunte primeiro
+- **Por e-mail, a busca antes da certidão.** Liste de três a cinco registros, com todas as grafias, e pergunte quais o cartório tem, se trazem os avós e quanto custam. O texto pronto está em `modelos/PEDIDO-CERTIDAO.md`. Em dezembro de 2026, cinco cartórios de São Paulo responderam com livro, folha e número antes de qualquer pagamento, e dois disseram também que o registro trazia os avós. O inteiro teor foi orçado entre R$ 95 e R$ 127. *Engana:* um cartório de Mato Grosso do Sul cobrava R$ 17,50 por busca. Pergunte primeiro. Dica de [viniciusdsandrade](https://github.com/viniciusdsandrade), no [PR 317](https://github.com/jotage0410/genealogia-brasil/pull/317).
 
 Quem pede e paga é a pessoa. O Claude deixa o texto pronto.
 
