@@ -27,6 +27,8 @@ sys.path.insert(0, str(AQUI / "arvore"))
 import monta  # noqa: E402
 import nomes  # noqa: E402
 
+# Documento que o passo cita e que foi lido só em resumo ou índice (campo "lido" da ficha do documento).
+LIDO_FRACO = {"resumo", "índice", "indice", "não lido", "nao lido"}
 POS_MORTE_OK = re.compile(r"(morr|falec|óbito|obito|enterr|sepult|invent[áa]ri|testament|heran[çc]a|vi[úu]v|missa|exequi|já falec)", re.I)
 TITULAR_NASC = re.compile(r"^(?:[oa]\s+)?(?:registrad|batizad|nascid|rec[ée]m|beb[êe]|crian[çc]a)", re.I)
 TITULAR_OBITO = re.compile(r"^(?:[oa]\s+)?(?:falecid|defunt|mort|enterrad|sepultad)", re.I)
@@ -257,6 +259,14 @@ def auditar(pasta_dados, hoje=None):
             if ma and da > ma + folga_m and tipo not in ("óbito", "obito", "inventário", "inventario", "testamento") and not POS_MORTE_OK.search(papel):
                 avisos.append(f"pos {pos} ({nome}): citado em {slug} ({da}) como '{papel}' depois da morte ({ma})")
 
+    # 4b. Passo marcado provado ou certo, mas apoiado só em documento lido de resumo ou índice
+    for pos, p in sorted(pessoas.items()):
+        if p.get("vivo") is True or p.get("nivel") not in ("provado", "certo"):
+            continue
+        citados = [docs[s] for s in (p.get("passo") or {}).get("docs", []) if s in docs]
+        if citados and all(str(d.get("lido") or "").lower() in LIDO_FRACO for d in citados):
+            avisos.append(f"pos {pos} ({p.get('nome', '?')}): nível {p['nivel']}, mas o passo se apoia só em documento lido de resumo ou índice ({', '.join(d['slug'] for d in citados)}); leia na imagem ou rebaixe para provável")
+
     # 5. Passos fracos ordenados por quantos antepassados dependem deles
     def pendurados(alvo):
         g_alvo = monta.ger(alvo)
@@ -312,4 +322,6 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    from saida import acentos
+    acentos()
     main()

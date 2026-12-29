@@ -26,7 +26,27 @@ class Auditar(unittest.TestCase):
         self.assertEqual(r["erros"], [])
         self.assertEqual(r["avisos"], [])
         self.assertTrue(r["passos_fracos"])
-        self.assertEqual(r["passos_fracos"][0]["pos"], 13)
+        # Evaristo (12) passou a provável: o batismo de 1928 foi lido só em resumo. Por isso ele abre a lista.
+        self.assertEqual(r["passos_fracos"][0]["pos"], 12)
+
+    def test_passo_provado_com_documento_lido_so_em_resumo_gera_aviso(self):
+        self.grava(
+            pessoas={"pessoas": [
+                {"pos": 1, "nome": "Clara Sabiá", "vivo": True},
+                {"pos": 2, "nome": "Filho Inventado", "nasc": {"ano": 1900}, "nivel": "provado",
+                 "passo": {"filho_pos": 1, "docs": ["batismo-inventado"]}},
+                {"pos": 4, "nome": "Pai Inventado", "nasc": {"ano": 1870}, "nivel": "certo",
+                 "passo": {"filho_pos": 2, "docs": ["batismo-inventado", "foto-inventada"]}},
+            ]},
+            documentos={"documentos": [
+                {"slug": "batismo-inventado", "ano": 1900, "tipo": "batismo", "lido": "resumo", "papeis": []},
+                {"slug": "foto-inventada", "ano": 1900, "tipo": "batismo", "lido": "foto", "papeis": []},
+            ]},
+        )
+        r = auditar.auditar(self.dados, hoje=2026)
+        self.assertEqual(len([a for a in r["avisos"] if "resumo ou índice" in a]), 1)
+        self.assertTrue(any(a.startswith("pos 2 ") and "resumo ou índice" in a for a in r["avisos"]))
+        self.assertFalse(any(a.startswith("pos 4 ") and "resumo ou índice" in a for a in r["avisos"]))
 
     def test_contas_impossiveis_geram_erros(self):
         self.grava(

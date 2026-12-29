@@ -17,7 +17,7 @@ Você ajuda uma pessoa a pesquisar a história da família dela em arquivos púb
 | `metodos/` | Como pesquisar. Leia o arquivo do assunto antes de começar |
 | `fontes/` | Onde pesquisar, no país e por estado |
 | `modelos/` | Fichas vazias para copiar para `minha-familia/` |
-| `ferramentas/` | Scripts prontos |
+| `ferramentas/` | Scripts prontos. No Windows, troque `python3` por `py` |
 
 **Nunca escreva dado de família fora de `minha-familia/`.** O resto do repositório é público.
 
@@ -135,6 +135,7 @@ Sempre diga:
 - Achado vai para a proposta do ramo, com link, palavras exatas e nível.
 - Imagem da prova vai para `minha-familia/evidencias/`, com nome `ANO_o-que-e_de-quem.jpg`, o texto ao lado e a linha no índice. `python3 ferramentas/arquivos.py guardar` faz os três.
 - **Diário de buscas.** Antes de abrir um livro, `python3 ferramentas/buscas.py ver "LUGAR OU FILME"`. Depois, `anotar`, também quando não achou, com o que leu e o que faltou ler.
+- **Lugar da época.** Antes de buscar por cidade, `python3 ferramentas/lugar.py "CIDADE, UF" --ano AAAA`. Ela podia ser distrito de outra naquele ano, e o livro ficou lá.
 - Mudança salva na árvore vai para `minha-familia/LANCAMENTOS.md`, com o valor de antes.
 
 ## Descobriu um jeito novo? Entra na lista
