@@ -39,6 +39,8 @@ MESES_PT = [
     "", "janeiro", "fevereiro", "março", "abril", "maio", "junho",
     "julho", "agosto", "setembro", "outubro", "novembro", "dezembro",
 ]
+# "12 de março de 1890", "1º de maio de 1890" e "março de 1890"
+DATA_POR_EXTENSO = re.compile(rf"\b(?:(\d{{1,2}})[ºo°]?\s+de\s+)?({'|'.join(MESES_PT[1:])}|marco)\s+de\s+(\d{{4}})\b", re.I)
 NIVEL_ROTULO = {
     "provado": "Provado",
     "certo": "Certeza da família",
@@ -134,6 +136,10 @@ def parse_data_ged(texto):
     return None, None, raw
 
 
+def _mes(nome):
+    return MESES_PT.index(nome.lower().replace("marco", "março"))
+
+
 def _qualificador_antes(texto, inicio):
     """Retorna BEF/AFT/ABT somente se o qualificador vier colado antes da data em 'texto'."""
     antes = texto[:inicio].lower()
@@ -179,6 +185,10 @@ def para_data_ged(data=None, ano=None, texto=None):
             ms, a = int(m_my.group(1)), int(m_my.group(2))
             if 1 <= ms <= 12 and (ano is None or a == ano):
                 return f"{_qualificador_antes(txt, m_my.start())}{NUM_MES_GED[ms]} {a}"
+        for m in DATA_POR_EXTENSO.finditer(txt):
+            dia, mes, a = m.group(1), _mes(m.group(2)), int(m.group(3))
+            if ano is None or a == ano:
+                return f"{_qualificador_antes(txt, m.start())}{f'{int(dia)} ' if dia else ''}{NUM_MES_GED[mes]} {a}"
     m_ent = re.search(r"entre\s+(\d{4})\s+e\s+(\d{4})", txt, re.I)
     if m_ent:
         return f"BET {m_ent.group(1)} AND {m_ent.group(2)}"

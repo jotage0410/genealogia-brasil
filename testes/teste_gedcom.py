@@ -109,11 +109,20 @@ class Gedcom(unittest.TestCase):
         self.assertEqual(gedcom.para_data_ged("12/05/1880", 1880, "Casa com Ana Jatobá depois de enviuvar"), "12 MAY 1880")
         self.assertEqual(gedcom.para_data_ged(None, 1880, "Casa com Ana Jatobá depois de enviuvar"), "1880")
         self.assertEqual(gedcom.para_data_ged(None, 1880, "Morreu antes de 12/05/1880"), "BEF 12 MAY 1880")
-        self.assertEqual(gedcom.para_data_ged(None, 1901, "por volta de maio de 1901"), "ABT 1901")
-        self.assertEqual(gedcom.para_data_ged(None, 1850, "antes de 12 de março de 1850"), "BEF 1850")
+        self.assertEqual(gedcom.para_data_ged(None, 1901, "por volta de maio de 1901"), "ABT MAY 1901")
+        self.assertEqual(gedcom.para_data_ged(None, 1850, "antes de 12 de março de 1850"), "BEF 12 MAR 1850")
         self.assertEqual(gedcom.para_data_ged(None, 1850, "c. 1850"), "ABT 1850")
         self.assertEqual(gedcom._anos_para_ged("nascido em 12/03/1850"), ("12 MAR 1850", "", False))
         self.assertEqual(gedcom._anos_para_ged("1850\u20131910"), ("1850", "1910", False))
+
+    def test_data_por_extenso_nao_perde_dia_nem_mes(self):
+        for texto, espera in [("12 de março de 1890", "12 MAR 1890"), ("1º de Março de 1890", "1 MAR 1890"),
+                              ("março de 1890", "MAR 1890"), ("nasceu em marco de 1890, na Vila do Ipê", "MAR 1890")]:
+            self.assertEqual(gedcom.para_data_ged(None, 1890, texto), espera, texto)
+        self.assertEqual(gedcom.para_data_ged(None, 1890, "citado em março de 1892"), "1890")
+        for ged in ("MAR 1890", "ABT MAR 1890", "BEF MAR 1890", "AFT MAR 1890"):
+            ano, _, texto = gedcom.parse_data_ged(ged)
+            self.assertEqual(gedcom.para_data_ged(None, ano, texto), ged)
 
     def test_importar_protege_vivos_e_marca_implexo(self):
         arq = self.pasta / "fam.ged"
