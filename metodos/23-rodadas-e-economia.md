@@ -1,18 +1,20 @@
 # Plano apertado: rodadas curtas e fila guardada
 
+**Opcional.** O normal deste repositório é trabalhar sem teto, até a fila acabar. Este guia é para quem tem plano menor ou quer gastar pouco. Dica de [mikaeldmts](https://github.com/mikaeldmts), no [PR 206](https://github.com/jotage0410/genealogia-brasil/pull/206).
+
 Quem assina o plano maior pode deixar o Claude trabalhando até a fila acabar. Quem está no plano menor, ou no gratuito, bate no limite no meio da busca e perde o fio. A pesquisa não precisa parar por isso. Ela só precisa andar em rodadas.
 
 A ideia é simples: em vez de uma sessão longa que tenta resolver a árvore inteira, a busca vira uma fila guardada em arquivo. Cada rodada pega poucos itens da fila, faz o que der, anota o resultado e para. No dia seguinte, ou quando o limite voltar, a próxima rodada continua de onde a anterior parou. Nada se perde entre uma conversa e outra porque o estado mora nos arquivos, não na conversa.
 
-## Pergunte o ritmo antes de começar
+## Quando oferecer
 
-Na primeira conversa, depois das quatro perguntas, pergunte também como a pessoa quer gastar:
+A pessoa disse que o plano é apertado, pediu para gastar pouco ou o limite cortou a conversa? Ofereça as três formas:
 
-- **Sem teto.** O jeito de hoje. Segue até a fila acabar.
+- **Sem teto.** O normal. Segue até a fila acabar.
 - **Rodadas curtas.** Poucas buscas por vez, com teto combinado. Bom para plano menor.
 - **Só o mapa.** Primeiro levanta onde procurar (cartórios, paróquias, coleções) e deixa a busca por nome para depois, quando houver documento ou data que mire melhor.
 
-Se a pessoa não souber, sugira rodadas curtas. É mais fácil soltar o freio depois do que recuperar uma sessão que morreu no meio.
+A escolha é dela. Quem não disser nada segue sem teto.
 
 ## A fila
 
