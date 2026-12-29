@@ -61,7 +61,7 @@ A máquina troca "sessenta" por "setenta". Toda data que pesa numa conclusão se
 
 Exemplo inventado: a transcrição diz "filha de Simão Curió e de Clara Sabiá", e a página é descartada. Na imagem está "filha de Simão Curió e de Clara Sabiá, digo, de Bento Jatobá e de Rita Curió". Clara era a madrinha.
 
-*Engana* porque o "digo" também corrige data, idade e lugar: leia o que vem logo antes e logo depois. Testado em 26/12/2026, num batismo do começo do século 20: a transcrição do FamilySearch dava os pais errados, nós descartamos a página por causa disso, e a imagem mostrou a correção.
+*Engana* porque o "digo" também corrige data, idade e lugar: leia o que vem logo antes e logo depois. Testado em 26/12/2026, num batismo do começo do século 20: a transcrição do FamilySearch dava os pais errados, nós descartamos a página por causa disso, e a imagem mostrou a correção. Dica de [viniciusdsandrade](https://github.com/viniciusdsandrade), no [PR 305](https://github.com/jotage0410/genealogia-brasil/pull/305).
 
 ## Quando há dois livros do mesmo ato
 
