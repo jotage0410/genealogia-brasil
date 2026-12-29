@@ -590,6 +590,10 @@ class Pagina:
         perto = [a for k, a in self.anos if abs(k - i) <= 40]
         return max(perto or [a for _, a in self.anos], default=None)
 
+    def sobrenome(self, i):
+        """A palavra i, se pode ser sobrenome. "mor.es" e "nat.al" são "moradores" e "natural", não Moraes e Natal."""
+        return "" if "." in self.baixo[i] and self.itens[i][0][0].islower() else self.baixo[i]
+
     def nome_a_partir(self, i, maximo=5):
         """Posições das palavras do nome que começa em i, até a pontuação ou "filho de"."""
         saida, j = [i], i + 1
@@ -659,11 +663,11 @@ def procurar(paginas_do_texto, pessoas, ano=None):
                 for s in resto:
                     formas = leitor.formas(s)
                     for j in seguinte:
-                        if f.baixo[j] in formas and j not in achadas:
+                        if f.sobrenome(j) in formas and j not in achadas:
                             achadas[j] = (s, formas[f.baixo[j]])
                             break
                 invertido = False
-                if not achadas and i >= 2 and f.baixo[i - 1] == "," and f.baixo[i - 2] in leitor.formas(resto[-1]):
+                if not achadas and i >= 2 and f.baixo[i - 1] == "," and f.sobrenome(i - 2) in leitor.formas(resto[-1]):
                     achadas[i - 2] = (resto[-1], leitor.formas(resto[-1])[f.baixo[i - 2]])  # "Jatobá, Bento"
                     invertido = True
                 ditas = {s for s, _ in achadas.values()}

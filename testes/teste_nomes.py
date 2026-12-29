@@ -241,6 +241,12 @@ class Aparece(Base):
         for papel in ("Nogt.ª", "Nogr.º", "No.ª"):
             self.assertFalse(nomes.abrevia(nomes.limpo(papel), "nogueira"), papel)
 
+    def test_abreviacao_em_minuscula_nao_e_sobrenome(self):
+        for nome, texto in (("Rita Moraes", "Madrinha Rita Curió mor.es nesta villa."), ("Bento Natal", "Bento Jatobá nat.al do Cedro."),
+                            ("Bento Moraes", "Gaspar e Rita mor.es, Bento Jatobá e outros.")):
+            pessoa = nomes.Pessoa(nomes.linha(nome))
+            self.assertEqual(nomes.procurar([(1, texto)], [pessoa])[0][id(pessoa)], [], nome)
+
     def test_abreviacao_de_sobrenome_comum_nao_vira_o_raro(self):
         leitor = nomes.Leitor({"ferr.a"})
         self.assertEqual((leitor.formas("ferreira"), leitor.formas("ferrara")), ({"ferr.a": 1}, {"ferr.a": 2}))
