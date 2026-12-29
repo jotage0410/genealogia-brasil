@@ -12,7 +12,7 @@ Muita gente nasceu e só foi registrada décadas depois. Registro tardio erra ma
 Quando um avô não bate entre dois irmãos, peça o inteiro teor dos dois antes de mexer na árvore.
 
 ## Quem pode pedir
-Regra nacional: [Provimento 149/2023 do CNJ](https://atos.cnj.jus.br/atos/detalhar/5243), artigos 113 a 119, lido em 26/12/2026.
+Regra nacional: [Provimento 149/2023 do CNJ](https://atos.cnj.jus.br/atos/detalhar/5243), artigos 113 a 119, lido em 26/12/2026, e artigo 120, em 29/12/2026.
 
 | Certidão | Regra |
 |---|---|
@@ -21,6 +21,9 @@ Regra nacional: [Provimento 149/2023 do CNJ](https://atos.cnj.jus.br/atos/detalh
 | Nascimento e casamento em inteiro teor | Requerimento assinado, com motivo, parentesco e se a pessoa é falecida |
 | Inteiro teor com dado sensível, de pessoa falecida | Parente em linha reta (filho, neto, bisneto) pede sem juiz |
 | Inteiro teor com dado sensível, pedido por terceiro | Precisa de autorização do juiz |
+| Processo de casamento (habilitação) e papéis entregues ao cartório, de quem já morreu | Quem apresentar a certidão de óbito (art. 120). Dos noivos vivos, só eles ou quem tiver procuração |
+
+Quer o processo de casamento dos avós? **Peça antes o óbito dos dois**, que qualquer pessoa consegue. Ele é a chave do outro pedido. O que o processo traz está em [Processo de casamento](#processo-de-casamento-os-papéis-que-os-noivos-entregaram). Só lemos a regra: falta testar no balcão.
 
 A assinatura do requerimento pode ser pelo gov.br. Modelo em `modelos/PEDIDO-CERTIDAO.md`.
 
