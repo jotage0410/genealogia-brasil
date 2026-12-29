@@ -61,6 +61,14 @@ Engana quando:
 ## Secretarias paroquiais da Arquidiocese de Fortaleza
 A [lista oficial por região episcopal](https://www.arquidiocesedefortaleza.org.br/arquidiocese/regioes/) (capital, região metropolitana, litoral e serra) traz endereço, telefone, WhatsApp e e-mail das secretarias das paróquias. Serve para pedir certidão ou conferência direta nos livros físicos de batismo, casamento e óbito que continuam guardados na matriz quando o microfilme do FamilySearch tem lacuna, folha apagada ou imagem fechada. Conferido em 28/12/2026: abrimos a ficha de uma matriz do século 19 na região serrana, com telefone e WhatsApp da secretaria; não enviamos pedido. Dica de [davimaciel1](https://github.com/davimaciel1), no [PR 180](https://github.com/jotage0410/genealogia-brasil/pull/180).
 
+## Paróquias da Diocese de Sobral
+
+A [Diocese de Sobral](https://diocesedesobral.com.br/regioes-episcopais/araras/) informa a data de criação, o endereço e os canais de contato das paróquias. A consulta é gratuita e abriu sem cadastro ou código. A data de criação ajuda a descobrir qual paróquia atendia uma localidade na época de um batismo ou casamento.
+
+No menu **Paróquias**, escolha a região. Na página **Araras**, procure a cidade com Ctrl+F e compare a data de **Criação** com a do evento. Se o evento for anterior, pergunte à secretaria qual paróquia atendia o lugar naquela época.
+
+Em 29/12/2026, localizei na região Araras as paróquias de Varjota (09/02/2008) e Reriutaba (03/11/1936), com endereços e canais de contato. A data de criação não indica o ano do primeiro livro nem onde os volumes estão guardados hoje.
+
 ## Cuidados daqui
 
 - **O nome da cidade sai torto no índice.** Já vimos "Acaracu", "Acara - u" e até "Nicara - ú" para Acaraú. Deu zero com o lugar? Tire o lugar, ou procure por um pedaço do nome. O zero pode ser falso: em 12/2026, um prenome raro buscado com o lugar "Acaraú" deu zero, e a pessoa estava em dois nascimentos de lá, como mãe. Ela só apareceu na busca pelo marido, sem lugar.
