@@ -12,7 +12,7 @@ Escopo: $ARGUMENTS
 2. Ache o **passo fraco com mais gente pendurada**. Um passo provável entre a avó e o bisavô vale mais que um trisavô novo. É dica de por onde ir, não trava: provável continua valendo, e o resto do ramo segue.
 3. Reabra os descartados: algum dado novo muda a conta?
 4. Passe os nomes novos pelos papéis antigos: `python3 ferramentas/nomes.py texto minha-familia --so "NOME"`. Achado de passagem que está em "ver" é trabalho quase pronto.
-5. Veja que linhas de `metodos/01-caminhos.md` ainda não foram feitas em cada ramo.
+5. Veja que linhas de `metodos/01-caminhos.md` ainda não foram feitas em cada ramo. Com dez buscas ou mais no diário, `python3 ferramentas/buscas.py placar` mostra que caminho está rendendo nesta família.
 
 Responda em uma tela:
 
