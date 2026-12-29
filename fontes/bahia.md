@@ -68,7 +68,7 @@ A cúria de Salvador guarda também os processos de ordenação, no [Laboratóri
 
   Exemplo inventado: Bento Jatobá some dos registros depois do casamento. A lista de imposto de 1921 traz "Bento Jatobá, engenho", no distrito do Ipê: ele continuava lá, e tinha engenho.
 
-  *Engana:* a caixa "Termo" só procura etiqueta e anotação. "Casamento" deu zero no acervo inteiro. Em *A Penna* faltam 1906 a 1910 e 1934 a 1939. A data do site pode estar errada: a edição 96 aparece como 13/01/1991, e o cabeçalho diz 15 de janeiro de 1901. E a letra gasta confunde o leitor de texto: deu zero, olhe a página. Testado em 29/12/2026.
+  *Engana:* a caixa "Termo" só procura etiqueta e anotação. "Casamento" deu zero no acervo inteiro. Em *A Penna* faltam 1906 a 1910 e 1934 a 1939. A data do site pode estar errada: a edição 96 aparece como 13/01/1991, e o cabeçalho diz 15 de janeiro de 1901. E a letra gasta confunde o leitor de texto: deu zero, olhe a página. Testado em 29/12/2026. Dica de [viniciusdsandrade](https://github.com/viniciusdsandrade), no [PR 344](https://github.com/jotage0410/genealogia-brasil/pull/344).
 - **São Félix, [Arquivo Municipal](https://arquivomunicipaldesaofelix.blogspot.com):** jornais e papéis do Recôncavo.
 
 ## Cuidados daqui
