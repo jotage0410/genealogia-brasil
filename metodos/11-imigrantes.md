@@ -23,6 +23,17 @@ O nome mudou no caminho: Giovanni vira João, Schmidt vira Ximite. Faça a lista
 
 Procure também: carteira de estrangeiro, processo de naturalização (SIAN), habilitação de casamento (às vezes traz a certidão do país de origem), sociedade de socorros mútuos, igreja luterana ou ortodoxa, sinagoga, jornal na língua da colônia.
 
+**Naturalização no Império: procure no decreto.** Nos anos 1860, a Assembleia autorizava cartas de naturalização em decretos com dezenas de nomes. O título só cita o primeiro: "a Fulano, e outros". O texto traz nacionalidade, província e às vezes o ofício, como padre ou engenheiro.
+1. Busque na internet o nome entre aspas, com "carta de naturalisação" (grafia da época) e o ano. A [legislação da Câmara](https://www2.camara.leg.br/legin/fed/decret/1824-1899/decreto-1097-10-setembro-1860-556058-publicacaooriginal-75651-pl.html) tem o texto inteiro, sem cadastro.
+2. Não veio? Tire o sobrenome e deixe os prenomes, a nacionalidade e a província. Sobrenome estrangeiro saía torto: Jatobacci pode virar "Jatobak" (exemplo inventado).
+3. Confira com outro papel que diga "naturalisado" na mesma província.
+4. Procure o processo no [SIAN](https://sian.an.gov.br), que pede cadastro: "Fundos/Coleções", "Pesquisa Livre". Os processos ficam no fundo BR RJANRIO A9 (Nacionalidades, IJJ6), muitos com PDF.
+   - A busca é por frase exata e segue o título da ficha: "processo de naturalização de antonio". Para religioso: "processo de naturalização de padre".
+   - **Não use o filtro de ano:** muita ficha está sem data e some da lista.
+   - Deu zero? Teste com outros nomes do mesmo decreto. Em 28/12/2026, três nomes de um decreto de 1860 estavam lá e outros três, não.
+
+O decreto autoriza a carta, mas não prova que ela foi entregue. Também não dá idade, pais nem a data da chegada. Testado em 28/12/2026: um nome achado num decreto de 1860, com o sobrenome torto, bateu com um relatório da província de 1863. Dica de [henriquedpl](https://github.com/henriquedpl), no [PR 155](https://github.com/jotage0410/genealogia-brasil/pull/155).
+
 **Carteira de estrangeiro: "20 de agosto de 1938" não é a chegada.** Na carteira de identidade para estrangeiro dos anos 1940, essa data vem impressa. É a do [Decreto 3.010](https://www2.camara.leg.br/legin/fed/decret/1930-1939/decreto-3010-20-agosto-1938-348850-publicacaooriginal-1-pe.html), que regulou a entrada de estrangeiros. Para achar a chegada:
 1. Na mesma carteira, veja a linha do desembarque. Pode estar riscada ou vazia.
 2. Procure em casa a **carteira profissional** do Ministério do Trabalho e abra a página "Estrangeiros". Ela pergunta "Chegado ao Brasil em", com quem a pessoa casou e quando.
@@ -37,8 +48,8 @@ A [certidão de naturalização](https://www.gov.br/pt-br/servicos/obter-certida
 
 | País | Comece por |
 |---|---|
-| Portugal | [Digitarq](https://digitarq.arquivos.pt), [tombo.pt](https://tombo.pt) (acha os livros de cada freguesia), [Nós, Portugueses](https://nosportugueses.pt/pt/paroquiais), [Repositório Genealógico Nacional](https://porgener.csarmento.uminho.pt/) (famílias já montadas, em poucas regiões). [Passaportes](#portugal-o-registro-de-passaporte) nos arquivos distritais |
-| Itália | [Portale Antenati](https://antenati.cultura.gov.it), registro civil por província, grátis e sem login. [Passo a passo](#itália-descobrir-o-comune-e-usar-o-portale-antenati) |
+| Portugal | [Digitarq](https://digitarq.arquivos.pt), [tombo.pt](https://tombo.pt) (acha os livros de cada freguesia), [Nós, Portugueses](https://nosportugueses.pt/pt/paroquiais), [Repositório Genealógico Nacional](https://porgener.csarmento.uminho.pt/) (famílias já montadas, em poucas regiões). [Passaportes](#portugal-o-registro-de-passaporte) nos arquivos distritais e na [base do CEPESE](https://www.remessas.cepese.pt/remessas/mod/itsdatabase/view.php?n=1&v=1). Falta o batismo? [Anos quase vazios](#portugal-o-livro-de-batismo-tem-anos-quase-vazios) |
+| Itália | [Portale Antenati](https://antenati.cultura.gov.it), registro civil por província, grátis e sem login. [Passo a passo](#itália-descobrir-o-comune-e-usar-o-portale-antenati). Não sabe a província? [Mapa de sobrenomes](#itália-em-que-província-começar-pelo-mapa-de-sobrenomes). Província de Pádua: [no FamilySearch](#itália-registro-civil-de-pádua-no-familysearch-com-imagem) |
 | França: Córsega | [Arquivo da ilha](#frança-registro-civil-da-córsega), registro civil por comuna, grátis e sem cadastro |
 | Espanha | Registro civil da vila, de 1871 em diante, e o arquivo da diocese. [Passo a passo](#espanha-por-onde-começar) |
 | Alemanha | [Renânia do Norte-Vestfália](#alemanha-renânia-do-norte-vestfália), registro civil com foto. [Hesse Renano](#alemanha-hesse-renano-da-aldeia-ao-livro-da-igreja), lista de imigrantes e livros de igreja. Para o resto, [comece pela religião da família](#alemanha-o-resto-do-país) |
@@ -68,6 +79,20 @@ Testado em 27/12/2026: [imptrck](https://github.com/imptrck) leu batismos e casa
 
 O índice foi testado em 28/12/2026 em uma freguesia do distrito de Setúbal: três batismos e três casamentos achados por ele e lidos na imagem. Dica de [henriquedpl](https://github.com/henriquedpl), no [PR 88](https://github.com/jotage0410/genealogia-brasil/pull/88).
 
+### Portugal: o livro de batismo tem anos quase vazios
+Serve quando a pessoa não está no livro da freguesia, e o padre deixou anos sem escrever.
+
+1. Veja quantos batismos há em cada ano e se a numeração é contínua. Um ano com um ou dois, numa freguesia que costuma ter dezenas, é buraco. Não prova que a pessoa não nasceu ali.
+2. Olhe a primeira folha de cada ano. Pode haver uma lista "Indivíduos registados fora do prazo", com nome, lugar, nascimento e o número do registro civil feito mais tarde, de 1911 em diante.
+3. Veja também os papéis soltos, colados nas páginas.
+4. Com o número e o ano, peça o registro na conservatória do concelho.
+
+Exemplo inventado: Bento Jatobá nasceu em 1884 e não tem batismo. A lista de 1884 diz que ele foi registrado em 1914, com o número. É esse o registro a pedir.
+
+*Engana* porque a lista não traz todo mundo. Quem emigrou antes de 1911 pode nunca ter sido registrado.
+
+Testado em 28/12/2026 em um livro de uma freguesia de Portugal, do fim do século 19, lido na imagem: quatro anos estavam quase vazios e cinco tinham a lista. A pessoa procurada não estava nela, e não pedimos nenhum registro à conservatória. Dica de [eloynunes](https://github.com/eloynunes), no [PR 156](https://github.com/jotage0410/genealogia-brasil/pull/156).
+
 ### Portugal: o registro de passaporte
 Serve quando você sabe o **concelho** de onde a pessoa saiu e quer os pais, a aldeia ou a família que veio junto. O registro pode trazer pais, terra, idade, ofício, altura, porto e os filhos.
 
@@ -84,6 +109,19 @@ Exemplo inventado: Belmiro Curió saiu da Vila do Cedro com a mulher e quatro fi
 **Veio do Minho?** O Digitarq tem a [série de passaportes de Viana do Castelo](https://digitarq.arquivos.pt/documentDetails/d5f2921799f540d5bd59958ff03afe5e), de 1835 em diante. Ela não tem ficha por nome: é preciso saber o ano, mais ou menos, e folhear. Só vimos que a página abre, em 28/12/2026. Dica de [danielaraujoadv](https://github.com/danielaraujoadv), no [PR 95](https://github.com/jotage0410/genealogia-brasil/pull/95).
 
 Testado em 27/12/2026, no distrito de Bragança: passaportes de 1908 e 1911 e batismos de 1888 a 1896, lidos na imagem. Uma ou outra folha não abriu. Os outros distritos, não testamos. Dica de [rodrigoleonessa](https://github.com/rodrigoleonessa), no [PR 63](https://github.com/jotage0410/genealogia-brasil/pull/63).
+
+**Só sabe o nome, ou quer achar os irmãos?** A [base de passaportes do CEPESE](https://www.remessas.cepese.pt/remessas/mod/itsdatabase/view.php?n=1&v=1) tem busca por nome, naturalidade, pai e mãe. É grátis e sem login, e cobre o norte de Portugal.
+
+1. No campo **Nome**, escreva só o sobrenome mais raro e leia todas as páginas do resultado.
+2. Compare as colunas do pai, da mãe e do concelho. Quem tem os três iguais deve ser irmão.
+3. A tela não mostra a data. Some a idade ao nascimento da pessoa: dá o intervalo de um ano em que o passaporte saiu.
+4. Anote o ID. É com ele que se pede ao CEPESE a data e o lugar do original, por e-mail e pago.
+
+Exemplo inventado: Bento Jatobá nasceu em 3 de maio de 1890 e está na lista com 20 anos. O passaporte saiu entre 3 de maio de 1910 e 2 de maio de 1911. Rita Jatobá, com os mesmos pais e o mesmo concelho, deve ser irmã dele.
+
+*Engana* porque é índice, não a imagem, e nome comum traz muito homônimo. Passaporte também não prova que a pessoa embarcou. Criança podia ir no passaporte de um adulto: há uma [busca de acompanhantes](https://www.remessas.cepese.pt/remessas/mod/itsdatabase/view.php?n=1&v=2), que não testamos.
+
+Testado em 28/12/2026 com um sobrenome: vieram duas páginas, e os pais juntaram irmãos. A busca seguinte, pelo nome da mãe, deu "403 Forbidden", e paramos ali. Se acontecer com você, não insista: volte outro dia. Base sugerida também por [moreiralud](https://github.com/moreiralud), na [issue 120](https://github.com/jotage0410/genealogia-brasil/issues/120), que a testou em 27/12/2026. Passo a passo de [eloynunes](https://github.com/eloynunes), no [PR 156](https://github.com/jotage0410/genealogia-brasil/pull/156).
 
 ### Açores: a família já montada e o passaporte
 Serve quando o papel do Brasil diz só a ilha, ou quando a foto do livro não abre.
@@ -180,6 +218,33 @@ Escrito por [brunomartinsmv](https://github.com/brunomartinsmv), no [PR 27](http
 
 No mesmo dia testamos numa pesquisa de verdade, num comune pequeno do sul: nascimentos e casamentos de 1876 a 1909, achados livro por livro e lidos na imagem. Num livro de 29 páginas, abrimos 14 pelo endereço: 9 vieram na primeira vez, 3 na segunda e 2 não abriram. **Falta testar a busca por nome (*Cerca nei nomi*).** Se você fizer, conte o que deu. Dica de [rodrigoleonessa](https://github.com/rodrigoleonessa), no [PR 62](https://github.com/jotage0410/genealogia-brasil/pull/62).
 
+### Itália: em que província começar, pelo mapa de sobrenomes
+Serve quando a família só lembra do sobrenome, e para comparar grafias. O [Cognomix](https://www.cognomix.it/mappe-dei-cognomi-italiani/ROSSI) mostra quantas famílias de cada sobrenome há **hoje** em cada região e província.
+
+1. Abra `https://www.cognomix.it/mappe-dei-cognomi-italiani/SOBRENOME`, uma vez para cada grafia.
+2. Clique na região para ver as províncias, ou ponha a região no fim do endereço: `.../SOBRENOME/VENETO`.
+3. Anote os números e comece pela província mais forte.
+
+Exemplo inventado: a família diz "Passarotti", e o mapa quase não mostra ninguém. "Passarotto" se concentra em uma província. Comece por ela.
+
+*Engana* porque são famílias de hoje, não da época da viagem, e não prova parentesco. A página tem muito anúncio. Testado em 28/12/2026 com quatro grafias de um sobrenome: uma não existia, e duas apareciam em regiões bem diferentes. Dica de [rckmath](https://github.com/rckmath). O endereço veio deste [apanhado de Dan Munz](https://gist.github.com/danmunz/85b7725536aed8730d5b7f25018d78c2), que cita mattprusak/autoresearch-genealogy e ItIsCuthNotCup/genealogy-agent-skills.
+
+### Itália: registro civil de Pádua no FamilySearch, com imagem
+Serve para subir gerações sem sair de casa. A coleção "Italia, Padova, Padova, Stato Civile (Tribunale), 1871-1929" tem nascimentos, casamentos e óbitos de comuni da província de Pádua. O óbito italiano diz os pais do morto: o de quem morreu velho leva a gente nascida no século 18.
+
+1. Na [busca de registros](https://www.familysearch.org/pt/search/record/results), procure o óbito de cada avô no comune e nos vizinhos.
+2. Clique na câmera e leia na imagem. O número do registro está na margem.
+3. Repita com os pais que o óbito trouxe.
+4. Busque também só pelos pais, com o sobrenome da mãe. Os óbitos dos irmãos confirmam o casal.
+
+Exemplo inventado: o óbito de Bento Jatobá, em 1902, com 75 anos, diz "del fu Simone e della fu Rita Curió". O de Simone, em 1874, dá os bisavós. *Fu* quer dizer que a pessoa já tinha morrido.
+
+*Engana* de dois jeitos:
+- O título do livro pode ter outro ano ou tipo: um "Birth Records 1879" tinha óbitos de 1882.
+- O índice pode juntar o nome de um registro com o sobrenome do registro ao lado, e criar uma pessoa que não existe. Leia a imagem antes de aceitar ou descartar.
+
+Testado em 28/12/2026, com sete registros lidos na imagem, em livros de 1874 a 1907 de um comune. Na coleção de Verona (Archivio di Stato, 1630-1946), o índice apareceu, mas a imagem tinha cadeado. No mesmo dia o Portale Antenati respondeu "403 Forbidden" para nós: se acontecer com você, não tente contornar, abra depois no seu navegador. Dica de [rckmath](https://github.com/rckmath).
+
 ### França: registro civil da Córsega
 Serve quando o papel do Brasil diz "natural da França", mas o sobrenome soa italiano. A Córsega é uma ilha francesa de língua próxima do italiano, e muita família de lá parece italiana pelo nome.
 
@@ -251,6 +316,24 @@ Exemplo inventado: Bento Jatobá chega a uma colônia do Sul em dezembro, com tr
 *Engana:* é índice, feito por outra pessoa, e o nome da aldeia alemã pode vir torto. A foto depende do arquivo de origem e pode não abrir. O navio da morte pode não ser o que chegou ao Brasil. Não achar não prova nada: a pessoa pode ter morrido no mar, ou o livro pode não estar no índice.
 
 Testado em 28/12/2026, com um sobrenome e o ano de 1827: vieram 21 resultados, e um deles era o óbito procurado, com idade, terra natal, marido e navio. A foto não abriu. Não testei outros anos. Dica de [bruschu](https://github.com/bruschu), no [PR 103](https://github.com/jotage0410/genealogia-brasil/pull/103).
+
+### Holanda: alemães anotados na fronteira, de 1823 a 1828
+Serve quando a lista de chegada diz só "Prússia" ou "Alemanha" e você quer a **aldeia**, o **navio** ou o motivo de faltar gente na família.
+
+O livro [*Durch Holland nach Brasilien*](https://www.martiusstaden.org.br/images/conteudo/325_30624_134306.pdf), de Friedrich Hüttenberger (2024), traz nomes de alemães anotados na Holanda a caminho da América. É um PDF grátis de 50 páginas, em alemão, sem login. Há listas de 1823, 1825, 1827 e 1828.
+
+1. Na lista de chegada no Brasil, anote o sobrenome, o dia e os nomes dos filhos.
+2. Abra o PDF e procure o sobrenome com Ctrl+F. Não veio? Teste outras grafias: os nomes foram escritos de ouvido.
+3. Ao lado do nome, `F+4` quer dizer mulher e mais quatro pessoas. O número pequeno colado ao sobrenome leva à nota, em geral no pé da mesma página.
+4. Leia a nota: `*` é nascimento, `+` é morte, `F` é a mulher, `Ki` são os filhos, `SL` é a chegada a São Leopoldo. `Hb.56-77` é a página 56, número 77, do registro de entrada da colônia (códice C-333).
+5. Veja no começo da lista, ou na nota, qual foi o navio.
+6. Faltou alguém na chegada? Procure o óbito no porto, como na seção anterior.
+
+Exemplo inventado: Bento Jatobá chega a São Leopoldo em dezembro, com dois filhos e sem mulher. A lista de junho diz `JATOBÁ Bento, F+4`. A nota dá a aldeia e conta que a mulher e dois filhos morreram na viagem.
+
+*Engana:* é livro, não o papel. O dia da chegada e parte dos filhos vêm do registro da colônia: bater com ele **não é uma segunda prova**. O ano de nascimento pode ter sido calculado pela idade. O autor às vezes supõe quem é a pessoa e avisa com *wohl* ou *vermutlich*, "provavelmente". Quem saiu por Hamburgo ou Bremen não está ali, e faltam os anos de 1824 e 1826.
+
+Testado em 28/12/2026, com uma família de 1827: vieram a lista da fronteira, o navio, a aldeia e as mortes na viagem. O sobrenome da mulher e o ano de nascimento do marido não batiam com outras fontes. Procurei outros sobrenomes de imigrantes e vários não estavam. Dica de [bruschu](https://github.com/bruschu), no [PR 157](https://github.com/jotage0410/genealogia-brasil/pull/157).
 
 ### Polônia: do índice ao livro
 Se a busca pelo nome não trouxer nada, procure a paróquia. O índice de nomes pode cobrir menos anos que as imagens. Para a mesma vila, confira a religião e a época antes de escolher o livro.
