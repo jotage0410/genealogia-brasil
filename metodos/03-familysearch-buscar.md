@@ -60,6 +60,14 @@ Achou a folha? Ponha `?view=fullText` no fim do endereço da imagem: a transcri�
   4. Um nome raro da família está ali? Abra a imagem e leia nome, data e parentesco.
 
   Exemplo inventado: o óbito de Rita Curió, de 1986, está no índice como "Fita", de 1810. A busca pelo marido, Bento Jatobá, mostra o registro, com ele como filho dela. *Engana* porque nome comum traz muitos homônimos: sem um segundo nome que bata, é outra família. O papel também pode citar filhos vivos: não use os dados deles. Testado em um óbito do Rio Grande do Sul, em 29/12/2026: várias buscas pelo nome da falecida, lendo só a primeira página de cada, não o mostraram, e a busca pelo marido mostrou. Dica de [bruschu](https://github.com/bruschu), no [PR 232](https://github.com/jotage0410/genealogia-brasil/pull/232).
+- **Óbito de imigrante com o sobrenome pela metade? Busque só o começo, com curinga.** O cartório escrevia o que ouvia, e às vezes parava no meio do sobrenome.
+  1. Junte os jeitos em que o sobrenome já apareceu nos papéis. Pegue as primeiras letras de cada um e ponha `*` no fim. Faça uma busca para cada começo.
+  2. No nome, use o pedaço que vale nas duas línguas: `franc*` pega Francesco e Francisco. Quando o nome muda todo, como Giuseppe e José, faça duas buscas.
+  3. O endereço fica assim: `familysearch.org/pt/search/record/results?q.givenName=franc*&q.surname=petir*&q.surname.exact=on`. Junte o lugar se vier gente demais.
+  4. Na lista, não descarte pelo ano nem porque os pais estão sem sobrenome certo. Compare o primeiro nome do pai e da mãe, já traduzido.
+  5. Abra a imagem e compare a rua e o número com os do óbito dos filhos. Mesma casa é prova forte.
+
+  Exemplo inventado: Francesco Pettirosso, filho de Pietro e Caterina, está no óbito como "Francisco Petiros", filho de "Pedro Petiros" e "Catarina Petiros". A casa é a mesma em que a filha dele morreu oito anos depois. *Engana:* o índice pode errar também o ano; no caso testado, errou por seis. Confira pelos anos do livro. Nome comum sem outro dado que bata não basta. Zero aqui não prova nada, porque curinga com "exato" às vezes falha: tire um dos dois e refaça. Testado em 29/12/2026, em um óbito da Baixada Fluminense: com o sobrenome certo não vinha nada, e com o começo ele veio na primeira linha. Dica de [rodrigoleonessa](https://github.com/rodrigoleonessa).
 - **Avós no nascimento civil** ficam como "outra pessoa citada". Busque no filme do cartório só pelo primeiro nome do avô, com "exato".
 - **Partículas contam:** com "dos" e sem "dos" dão listas diferentes. Com sobrenome **exato**, escreva como está no índice: "Silva" exato deu zero, e "Da Silva" exato trouxe os registros (27/12/2026). Há registro indexado sem a partícula, então tente dos dois jeitos.
 - **Lugar:** o registro pode estar indexado só como "Brasil". Deu zero? Tire o lugar.
@@ -361,6 +369,19 @@ A conta de cima mede o índice. Esta mede a **transcrição**, o texto que a bus
 2. Calcule a posição pela data e pule direto.
 3. Leia a margem: ela traz os nomes.
 4. O assento começa ou acaba no corte da página? Abra a imagem vizinha.
+
+### Óbito fora do índice: vá ao livro pelo lugar e pelo dia
+Serve para achar, ou descartar, um óbito que a busca por nome não traz, quando você sabe mais ou menos o dia e a região.
+
+1. Em [Imagens](https://www.familysearch.org/pt/records/images/), escolha o município e o ano. Veja a lista de livros, com as datas de cada um.
+2. Abra o livro e escreva um número do meio no campo da imagem. Leia a data e vá dividindo ao meio até cair no dia.
+3. Leia uma semana para cada lado. O óbito pode ter sido registrado dias depois da morte.
+4. Não está? Repita no município vizinho. Quem morre em hospital costuma ser registrado onde fica o hospital, e não onde morava.
+5. Anote cada livro com os dias lidos, mesmo sem achar.
+
+Exemplo inventado: Bento Jatobá morreu em março de 1968, segundo a família. Lidos quatro livros de dois municípios vizinhos em volta do dia, ele não está em nenhum. Ou a data está errada, ou o registro é de outra cidade.
+
+*Engana* porque a data no título do livro pode estar errada: um dizia só agosto e trazia maio. O livro de um distrito pode estar com o nome do município antigo. E há lugar em que a lista só mostra processo da Justiça, sem livro de cartório. Testado em 27/12/2026, em cinco livros dos anos 1970 da Baixada Fluminense: deu para descartar, não para achar. Dica de [rodrigoleonessa](https://github.com/rodrigoleonessa).
 
 ### Filme com vários livros: ache onde cada um começa
 Um filme de cartório pode juntar dez ou mais livros, com milhares de imagens. Você tem o número do livro e da folha, tirados da margem de outro registro (caminho 115 de [caminhos](01-caminhos.md), do [PR 114](https://github.com/jotage0410/genealogia-brasil/pull/114)), e precisa chegar lá sem passar imagem por imagem.
