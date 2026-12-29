@@ -49,6 +49,8 @@ Exemplo inventado: ninguém achava o nascimento de Simão Jatobá na Vila do Ip�
 | "Casou duas vezes" | Os dois casamentos. O segundo cita o cônjuge morto | Pais, e a data-limite da primeira morte |
 | "Todo mundo chamava de Nenê" | Irmãos com os mesmos pais, um por um | O nome de verdade |
 | "O sobrenome era outro" | Batismo dos filhos mais velhos, nas grafias antigas | A forma original |
+| "Foi registrado depois de grande" | Nascimento no cartório de onde a pessoa morava, perto do ano do casamento, do título de eleitor ou do serviço militar | O registro que não estava no ano certo |
+| "Foi criado pela madrinha" | Batismo, com os pais de sangue. Testamento e inventário de quem criou | Os dois casais, cada um no seu papel |
 
 Cada resultado volta para o lado da frase: **confirmado**, **não bate** ou **sem papel ainda**.
 
