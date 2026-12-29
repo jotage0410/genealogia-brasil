@@ -2,19 +2,15 @@
 
 **Métodos, listas de arquivos e ajuda para pesquisar a história da sua família no Brasil, com o Claude fazendo o trabalho pesado.**
 
-Muito projeto de árvore genealógica cuida do desenho. Este cuida da pesquisa: onde procurar, como ler o papel antigo e como saber se aquela pessoa é mesmo da sua família.
-
 **Quer começar?** [Mande este link no Claude](#como-usar-mande-o-link-no-claude): ele já responde perguntando sobre os seus avós.
 
-![Árvore em leque de uma família inventada. Cada ramo tem uma cor, e o tom mostra se o parentesco está provado, é provável ou é só pista.](docs/arvore.png)
-
-*No fim, a árvore sai em um arquivo que abre sem internet. Esta é de uma família inventada.*
+Muito projeto de árvore genealógica cuida do desenho. Este cuida da pesquisa: onde procurar, como ler o papel antigo e como saber se aquela pessoa é mesmo da sua família.
 
 - **Métodos.** [Mais de 130 caminhos](metodos/01-caminhos.md) para achar alguém e sair do lugar quando trava, com guias de [prova](metodos/02-prova.md), [letra antiga](metodos/06-leitura-de-documentos.md), [inventário](metodos/08-inventarios-e-escrituras.md) e [jornal](metodos/09-jornais.md).
 - **Listas.** [Arquivos, livros, almanaques e jornais](fontes/lista.md), e o que dá para achar em cada um. E guias [por estado](fontes/estados.md).
 - **Ajuda.** Você conversa, e o Claude procura, lê, compara e mostra a prova e o que pesa contra. Com o seu sim, põe na árvore do FamilySearch.
 
-**O repositório cresce com quem usa.** Usou e descobriu alguma coisa? [Mande também](#achou-um-jeito-novo-mande-para-a-lista). O Claude prepara tudo, e nada da sua família vai junto.
+**O repositório cresce com quem usa.** Toda pesquisa descobre um arquivo, um livro ou um jeito novo de procurar. Quando isso volta para cá, os métodos melhoram e a próxima família já começa mais na frente. O [guia do Paraná](fontes/parana.md) e o [do Pará](fontes/para.md) nasceram assim, com gente que mandou o que sabia. Usou e descobriu alguma coisa? [Mande também](#achou-um-jeito-novo-mande-para-a-lista). O Claude prepara tudo, e nada da sua família vai junto.
 
 ## Nesta página
 
@@ -87,6 +83,10 @@ Não tem comando para decorar nem menu. Você fala do seu jeito, e o Claude deci
 | "Quero mostrar para a família" | Conta a história e monta a página da árvore |
 | Some por um mês e volta com "e aí?" | Lembra onde parou e continua |
 
+E o visual? Também tem. No fim, a árvore sai em um arquivo que abre sem internet. Esta é de uma família inventada:
+
+![Árvore em leque de uma família inventada. Cada ramo tem uma cor, e o tom mostra se o parentesco está provado, é provável ou é só pista.](docs/arvore.png)
+
 ## Como ele trabalha
 
 - **Sem teto.** Não para em 40 páginas nem pede licença a cada passo. Só para quando a fila acaba, o site avisa ou a decisão é sua. Seu plano é menor? Peça [rodadas curtas](metodos/23-rodadas-e-economia.md): a fila fica guardada e continua no dia seguinte.
@@ -158,8 +158,6 @@ Dá para usar sem IA: os guias são para gente.
 | Achar um arquivo que ainda não está aqui | [Fontes novas](metodos/13-fontes-novas.md) |
 
 ## Achou um jeito novo? Mande para a lista
-
-Toda pesquisa descobre um arquivo, um livro ou um jeito novo de procurar. Quando isso volta para cá, os métodos melhoram e a próxima família já começa mais na frente. O [guia do Paraná](fontes/parana.md) e o [do Pará](fontes/para.md) nasceram assim, com gente que mandou o que sabia.
 
 Vale arquivo, livro, jornal, índice, truque de busca, jeito de ler um papel. Vale também contar o que não funcionou, para ninguém perder a mesma tarde. Entra com o crédito de quem mandou.
 
