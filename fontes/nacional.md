@@ -85,7 +85,7 @@ Exemplo de verdade, sem família nenhuma: em Itapeva, São Paulo, a lista tem qu
 - O código do cartório fechado não abre ficha: responde "Nenhum dado do cartório encontrado".
 - Quadro vazio não prova que nenhum cartório fechou ali. Pergunte ao registro civil da sede.
 
-Testado em 29/12/2026, em três cidades: Diamantina, com 15 cartórios, e Jundiaí, com nove, não têm acervo recolhido; Itapeva tem quatro, um deles com o acervo de outro.
+Testado em 29/12/2026, em três cidades: Diamantina, com 15 cartórios, e Jundiaí, com nove, não têm acervo recolhido; Itapeva tem quatro, um deles com o acervo de outro. Dica de [viniciusdsandrade](https://github.com/viniciusdsandrade), no [PR 313](https://github.com/jotage0410/genealogia-brasil/pull/313).
 
 ### ViaCEP: a rua com o sobrenome da família
 Serve para achar parente que virou nome de rua, no começo da pesquisa ou quando o ramo travou. O [ViaCEP](https://viacep.com.br) lista as ruas de uma cidade que têm CEP próprio.
