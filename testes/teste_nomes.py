@@ -186,6 +186,22 @@ class Lista(Base):
         self.assertNotIn("Vanda Ipê", texto)
         self.assertNotIn("Dora Imbuia", texto)  # nasceu em 1950 e ninguém disse que morreu
 
+    def test_da_arvore_protege_parente_que_pode_ter_nascido_ha_pouco(self):
+        dados = self.casa / "dados_faixa"
+        dados.mkdir()
+        (dados / "pessoas.json").write_text(json.dumps({"pessoas": [
+            {"pos": 1, "nome": "Clara Sabiá", "vivo": True},
+            {"pos": 2, "nome": "Renato Jatobá", "sexo": "M", "anos": "1920 a 2001", "irmaos": [
+                {"nome": "Olívia Jatobá", "anos": "nasceu entre 1900 e 1950"},
+                {"nome": "Nadir Jatobá", "nasc": {"ano": 1900, "texto": "depois de 1900"}},
+                {"nome": "Gaspar Jatobá", "anos": "nasceu entre 1880 e 1890"},
+            ]},
+        ]}, ensure_ascii=False), "utf-8")
+        self.nomes("montar", dados)
+        presentes = {x["nome"] for x in nomes.ler(self.lista)}
+        self.assertEqual({"Renato Jatobá", "Gaspar Jatobá"} & presentes, {"Renato Jatobá", "Gaspar Jatobá"})
+        self.assertFalse({"Olívia Jatobá", "Nadir Jatobá"} & presentes)
+
     def test_anos_do_resumo(self):
         for texto, esperado in {
             "1901 a 1980": (1901, 1980), "cerca de 1901 a 1980": (1901, 1980), "nasceu em 1901": (1901, None),

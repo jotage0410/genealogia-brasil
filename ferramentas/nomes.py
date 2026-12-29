@@ -421,6 +421,8 @@ def da_arvore(pasta):
     def viva(x, nasceu, morreu, geracao):
         if x.get("vivo") is not None:
             return bool(x["vivo"])
+        if nasceu:  # "entre 1900 e 1950" vale 1950; "depois de 1900" vale como sem data
+            nasceu = _monta.nasceu_ate(HOJE, nasceu, (x.get("nasc") or {}).get("texto"), x.get("anos"))
         return not morreu and (nasceu > HOJE - VIVO if nasceu else geracao <= 3)
 
     def anos(x):
