@@ -54,6 +54,21 @@ O índice costuma dar livro e folha. A data final é, muitas vezes, a da morte: 
 - A folha pode ter dois números, a tinta e a lápis. Não achou? Olhe as vizinhas.
 - Cada imagem é um lado da folha. Abra uma no meio, leia o número e calcule.
 
+### Escritura de lugar sem livro: procure dentro dos processos da comarca
+Serve quando o distrito não tem nenhum livro de igreja nem de cartório no FamilySearch, no começo do século 20. Quem vendeu terra, recebeu doação ou passou procuração aparece copiado dentro de um processo do fórum da comarca, mesmo sem ser herdeiro. O traslado traz os nomes inteiros, quem é marido de quem, quem é pai de quem e onde cada um mora.
+
+1. Descubra a que comarca o distrito pertencia na época. O próprio papel costuma dizer: "neste districto de ..., comarca de ...".
+2. No [texto completo](https://www.familysearch.org/search/full-text) (pede login), com o filtro do estado, ponha o nome antigo do distrito entre aspas e um sobrenome composto da família: `+"Nome do Distrito" +"Sobrenome Composto"`.
+3. Teste a grafia antiga do lugar ("Braz" e "Brás") e o nome de santo do distrito, que muda.
+4. Abra o processo e leia as páginas vizinhas: o começo da escritura (quem vende e quem compra), o meio (de onde veio a terra) e o fim (testemunhas e quem assinou "a rogo").
+5. O painel de transcrição às vezes não muda quando você clica na miniatura. Digite o número da imagem na caixa e aperte Enter.
+
+**Exemplo inventado:** o povoado do Ipê não tem livro no site. A busca `+"Ipê" +"Jatobá Curió"` traz um inventário de outra cidade, catalogado como de 1919. Dentro dele há uma escritura de 1924, lavrada no Ipê, em que Bento Jatobá e a mulher Rosa Curió vendem uma terra "havida por doação de seus pais e sogros Simão Jatobá e Ana Curió". Os quatro agora têm papel, com lugar e ano.
+
+*Testado em 29/12/2026* num distrito da Zona da Mata mineira sem nenhum livro no catálogo: a busca do nome do distrito com um sobrenome composto trouxe três processos. Num deles havia uma escritura de 1924 com o casal, os pais e sogros e os compradores. Outra busca achou uma procuração de 1914 de um distrito vizinho, guardada na mesma comarca.
+
+*Engana:* o processo vem catalogado com o nome e o ano do inventário, não da escritura (a de 1924 estava num inventário "de 1919"). Sobrenomes compostos comuns se repetem em famílias diferentes da mesma comarca. "Pais e sogros" não diz qual dos dois é o filho. A transcrição troca letras de nomes raros: o mesmo nome saiu de três jeitos na mesma escritura. Confira na imagem. Dica de [rafael1717y](https://github.com/rafael1717y), no [PR 255](https://github.com/jotage0410/genealogia-brasil/pull/255).
+
 ## Carta de liberdade
 É papel de família dos dois lados. Quem assina costuma dizer que é irmã, filho ou viúva do dono e cita o testamento. Guarde com respeito o nome de quem foi libertado: alguém pode estar procurando por essa pessoa.
 

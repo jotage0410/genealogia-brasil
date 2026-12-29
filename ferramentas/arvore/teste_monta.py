@@ -216,6 +216,29 @@ class Vivos(Base):
         self.assertEqual((bento['nome'], bento['nota']), ('Bento Sabiá', 'Morava com uma pessoa viva.'))
 
 
+class Descendentes(Base):
+    """Cônjuge e filhos da pessoa da posição 1."""
+    def grava_familia(self):
+        self.grava(pessoas={'pessoas': [{'pos': 1, 'nome': 'Clara Sabiá', 'sexo': 'F', 'vivo': True,
+            'conjuge': [{'nome': 'Otávio Curió', 'sexo': 'M', 'vivo': True, 'nasc': '03/04/1980'}],
+            'filhos': [{'nome': 'Lia Curió', 'sexo': 'F', 'vivo': True, 'nasc': '05/06/2012'}]}]})
+
+    def test_entram_so_com_nome_e_sexo(self):
+        self.grava_familia()
+        pagina, d, _, _ = self.monta()
+        eu = d['pessoas'][0]
+        self.assertEqual(eu['conjuge'], [{'nome': 'Otávio Curió', 'sexo': 'M', 'nivel': 'certo', 'vivo': True}])
+        self.assertEqual(eu['filhos'], [{'nome': 'Lia Curió', 'sexo': 'F', 'nivel': 'certo', 'vivo': True}])
+        self.assertNotIn('05/06/2012', pagina)
+
+    def test_sem_vivos_nao_vazam(self):
+        self.grava_familia()
+        _, d, _, _ = self.monta(sem_vivos=True)
+        eu = d['pessoas'][0]
+        self.assertEqual([x['nome'] for x in eu['conjuge'] + eu['filhos']], ['Pessoa viva', 'Pessoa viva'])
+        self.assertNotIn('Curió', json.dumps(d, ensure_ascii=False))
+
+
 class SemNomes(Base):
     def troca(self, texto, vivos=None, mortos=('Otávio Jequitibá',), lugares=()):
         return monta.Esconde(vivos or {'Clara Sabiá Jequitibá': 'F', 'Renato Jequitibá': 'M'}, set(mortos), lugares).texto(texto)

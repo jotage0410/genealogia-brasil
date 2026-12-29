@@ -57,7 +57,7 @@ const TROCAS = (() => {
   const L = '\\p{L}', vivos = new Map(), mortos = new Set(), rx = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), lig = /^(d[aeo]s?|e)$/;
   const lim = x => new RegExp(`(?<!${L})${x}(?!${L})`, 'gu');
   const poe = x => { if (!x?.nome) return; if (x.vivo) vivos.set(x.nome, x.sexo); else [x.nome, ...(x.outros_nomes || [])].forEach(n => mortos.add(n)); };
-  for (const p of D.pessoas) { poe(p); for (const x of [...(p.irmaos || []), ...(p.pares || []), ...(p.irmaos_e_filhos || [])]) { poe(x); [...(x.filhos || []), ...(x.irmaos || [])].forEach(poe); } }
+  for (const p of D.pessoas) { poe(p); for (const x of [...(p.irmaos || []), ...(p.pares || []), ...(p.irmaos_e_filhos || []), ...(p.conjuge || []), ...(p.filhos || [])]) { poe(x); [...(x.filhos || []), ...(x.irmaos || [])].forEach(poe); } }
   const lugares = D.lugares.flatMap(l => [l.nome, l.regiao]).filter(Boolean); // uma cidade pode ter nome de gente
   const primeiros = new Set([...[...mortos].map(n => n.split(' ')[0]), ...lugares.filter(n => !n.includes(' '))]), resto = n => n.split(' ').slice(1).filter(w => !lig.test(w)).map(rx), todos = [...new Set([...vivos.keys()].flatMap(resto))].join('|');
   const art = '(?:([OAoa]|[dn][oa]|pel[oa]|ao|à) )?', r = [];

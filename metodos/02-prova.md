@@ -83,6 +83,13 @@ Todos com família inventada.
 - **A idade da testemunha que vira.** O papel onde a pessoa só é testemunha não diz os pais, mas pode dar a idade. Pegue o mesmo nome em vários registros do mesmo ano e anote data, idade, ofício e assinatura. Gaspar Ipê tem 22 anos em 8 de janeiro e 23 em 2 de fevereiro: fez anos nesse meio-tempo. Se o nascimento que você tem é de 24 de janeiro, combina. Fica como **provável**. *Engana* porque muita idade era dita por alto: só vale com idades que seguem certas em vários papéis, e sem outro do mesmo nome nos nascimentos daquele lugar. Se falta livro ou ano, não dá para dizer que não havia outro. Testado em um livro francês de 1858 a 1873, em um caso. Dica de [henriquedpl](https://github.com/henriquedpl), no [PR 149](https://github.com/jotage0410/genealogia-brasil/pull/149).
 - **O último papel antes de partir.** Quem emigrou some dos registros da aldeia. O último em que ele assina dá a data mais antiga da viagem; o primeiro no Brasil dá a mais nova. Procure a chegada entre as duas. *Engana* porque ele pode só ter deixado de ser chamado: quando muda o prefeito ou o escrivão, mudam as testemunhas de sempre. Dica de [henriquedpl](https://github.com/henriquedpl), no [PR 149](https://github.com/jotage0410/genealogia-brasil/pull/149).
 
+- **O batismo que serve, na aldeia vizinha.** O índice mostra uma Rita Curió nascida no ano certo, a poucos quilômetros. Antes de ligar os pais dela à sua árvore, procure com quem **aquela** Rita casou e quando morreu.
+  1. Busque o nome com a aldeia do batismo, sem pôr o marido que você conhece.
+  2. Se for na Alemanha, faça a mesma busca no [GEDBAS](https://gedbas.genealogy.net/). Abra a ficha e compare o dia do nascimento, os casamentos e a morte.
+  3. Faça o mesmo com a aldeia onde o seu casal morava. O livro de famílias de lá pode dar o casamento certo.
+
+  Exemplo inventado: a sua Rita Curió teve filhos com Bento Jatobá em 1820. A Rita batizada na aldeia vizinha casou com outro em 1808 e com um terceiro em 1819. São duas mulheres, e os pais da segunda saem da árvore. *Engana* porque o GEDBAS é árvore feita por outra pessoa: serve para levantar a dúvida, e o registro decide. Não achar outro casamento também não prova que é a mesma. Testado em 29/12/2026, em um caso do vale do Mosela: a ligação, que também estava na árvore coletiva do FamilySearch, caiu. Dica de [Anamolia](https://github.com/Anamolia), no [PR 249](https://github.com/jotage0410/genealogia-brasil/pull/249).
+
 ## A data não bate: ainda pode ser a pessoa
 No Brasil, a data do papel muitas vezes não é a do nascimento.
 
