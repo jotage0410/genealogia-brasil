@@ -54,6 +54,8 @@ antonio ant.o anton
 baptista batista bap.ta bapt.a battista
 barbara barbora barb.a
 bartolomeu bartholomeu barth.eu bartolomeo
+benedita benedicta bened.a
+benedito benedicto bened.o bened.to
 bento b.to benedetto
 bernarda
 bernardino bern.no bernard.no
