@@ -141,6 +141,12 @@ class Gedcom(unittest.TestCase):
         self.assertEqual(por_pos[6]["mesmo_que"], 4)
         self.assertIn("Hélio Jequitibá", [x["nome"] for x in por_pos[2]["irmaos"]])
 
+        # O lugar do casamento vai junto, para o marido e para a mulher, e a data volta inteira na exportação
+        self.assertIn("Casa com Dalva Ipê em Curitiba, Paraná.", [f["texto"] for f in por_pos[2]["fatos"]])
+        self.assertIn("Casa com Otávio Jequitibá em Curitiba, Paraná.", [f["texto"] for f in por_pos[3]["fatos"]])
+        gedcom.exportar(arv_out, self.pasta / "volta.ged", hoje=HOJE)
+        self.assertIn("1 MARR\n2 DATE 19 MAY 1956", (self.pasta / "volta.ged").read_text("utf-8"))
+
         docs = json.loads((arv_out / "documentos.json").read_text("utf-8"))["documentos"]
         self.assertEqual(len(docs), 1)
         self.assertIn("Casamento de Bento Jatobá", docs[0]["titulo"])
