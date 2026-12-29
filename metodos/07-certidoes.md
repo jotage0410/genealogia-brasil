@@ -17,6 +17,17 @@ O nascimento não está no ano certo, nem nos seguintes? A pessoa pode ter sido 
 | 09/08/1945 em diante, na época do alistamento eleitoral | Homem ou mulher com mais de 18 anos | A lei não diz | Decreto-lei [7.845](https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-7845-9-agosto-1945-378670-publicacaooriginal-1-pe.html) |
 | 14/07/1949 em diante | De 18 a 21 anos, quem ia votar ou servir, quem era pobre, quem nasceu antes de 1889 | Com pedido ao juiz | [Lei 765](https://www.planalto.gov.br/ccivil_03/leis/1930-1949/l765.htm) |
 
+1. Descubra onde a pessoa morava nesses anos: casamento, nascimento dos filhos, título de eleitor, certificado militar.
+2. Procure o nome no índice desses anos, **nesse** cartório, e não só no lugar em que ela nasceu.
+3. No pedido por e-mail, avise: "pode ter sido registrado já adulto, entre 1931 e 1934". Tinha mais de 18 e menos de 44 anos em 1942? Pergunte se o cartório ainda tem o livro especial do Decreto-lei 4.782.
+4. Achou? Peça o inteiro teor e olhe as testemunhas. O termo de 1931 a 1934 traz escrito que foi feito por aquele decreto. O adulto declarava o próprio nascimento, e as duas testemunhas tinham de ter conhecido os pais ou parentes próximos dele. Podem ser gente do lugar de origem.
+
+Exemplo inventado: Simão Jatobá nasceu em 1907 na Vila do Ipê e não está nos livros de lá. Em 1942, com 35 anos, morava em Cedro. Vale procurar em Cedro: de 1931 a 1934, e no livro especial.
+
+*Engana:* a data e os pais são o que a pessoa disse anos depois. Compare com o batismo. E podem existir **dois registros** da mesma pessoa, com datas diferentes: o decreto de 1931 valia também para quem não sabia em que cartório tinha sido registrado.
+
+Testado: as leis, lidas em 29/12/2026. E um livro paulista de nascimentos, lido página por página em dezembro de 2026: havia crianças do ano anterior e até adultos, um com mais de 70 anos. O livro especial de 1942 ainda não pedimos. Quem achar um, conte.
+
 ## Breve relato ou inteiro teor
 - **Breve relato** é o resumo que vem na segunda via.
 - **Inteiro teor** copia tudo o que está no livro, inclusive quem declarou e o que foi anotado depois. É a que serve para genealogia.
