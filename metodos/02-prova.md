@@ -93,7 +93,7 @@ Todos com família inventada.
 ## A data não bate: ainda pode ser a pessoa
 No Brasil, a data do papel muitas vezes não é a do nascimento.
 
-- **Registro feito anos depois.** Um [decreto de 1931](https://legis.senado.leg.br/norma/437557/publicacao/15619002) mandou registrar, sem multa, quem nasceu desde 1889 e não tinha registro. O adulto ia ao cartório e dizia ele mesmo quando nasceu.
+- **Registro feito anos depois.** Um [decreto de 1931](https://legis.senado.leg.br/norma/437557/publicacao/15619002) mandou registrar, sem multa, quem nasceu desde 1889 e não tinha registro. O adulto ia ao cartório e dizia ele mesmo quando nasceu. Houve outras janelas, de 1914 a 1949: veja [em que anos procurar](07-certidoes.md#registrado-depois-de-grande-em-que-anos-procurar).
 - **Idade no óbito e no casamento** é a que alguém falou na hora.
 - **Dia do batismo, do registro e do nascimento** são três datas. A árvore às vezes guarda a errada.
 

@@ -65,8 +65,27 @@ Mais três coisas vistas no mesmo teste:
 | Ficha da carteira de trabalho, [acervo da DRT-RS na UFPel](https://wp.ufpel.edu.br/acervosdocumentaisndh/delegacia-regional-do-trabalho/) | Só Rio Grande do Sul, [1933 a 1968](https://anais-siiepe.ufpel.edu.br/2024/CH_05150.pdf): cerca de 630 mil fichas, com pais, data e lugar de nascimento, estado civil, número de filhos, endereço, profissão, firma e foto. Umas 46 mil, de 1933 a 1944, estão num banco de dados | página conferida. Pergunte ao [núcleo, em Pelotas](https://wp.ufpel.edu.br/ndh/contato/): não sabemos se atende à distância |
 | [Diário Oficial da União](https://pesquisa.in.gov.br/imprensa/core/start.action) | Nomeação, aposentadoria, naturalização. **A [busca por texto](https://www.in.gov.br/consulta/-/buscar/dou) não acha nada de 1964 a 1990:** esses anos só se leem por data, página a página. Zero ali não quer dizer que a pessoa não saiu no diário | conferido. Em 28/12/2026, um nome de controle que saiu no diário nos anos 1970 deu zero de 1970 a 1990 e achou atos de 2018 a 2024 |
 | [*Brasil: Nunca Mais*](https://www.marxists.org/portugues/tematica/livros/nunca/03.htm), cópia em PDF dos tomos | Presos políticos e processos da Justiça Militar, 1964 a 1979: quadros com os denunciantes, os agentes citados e o número de cada processo ("BNM"), e trechos dos depoimentos. Serve para parente já falecido que foi preso, processado ou citado. Passo a passo em [Brasil: Nunca Mais](#brasil-nunca-mais-do-quadro-ao-depoimento) | pesquisado em 28/12/2026, com o site do BNM Digital fora do ar |
-| [Justiça Aberta, CNJ](https://www.cnj.jus.br/corregedoriacnj/justica-aberta/) | Que cartório ficou com o acervo de outro | conferido |
+| [Justiça Aberta, CNJ](https://justicaaberta.cnj.jus.br/produtividade-e-localizacao-de-serventias-extrajudiciais) | Todo cartório em funcionamento, inclusive os de distrito: endereço, telefone, e-mail, horário, **data de criação** e **que cartório fechado ele recolheu**. [Passo a passo](#justiça-aberta-para-onde-foi-o-livro-do-cartório-que-fechou) | testado em 29/12/2026. Grátis, sem login |
 | [ViaCEP](https://viacep.com.br) | As ruas com o sobrenome da família, em cada cidade. A lei que deu o nome costuma vir com uma biografia. [Passo a passo](#viacep-a-rua-com-o-sobrenome-da-família) | testado em 28/12/2026. Grátis, sem login |
+
+### Justiça Aberta: para onde foi o livro do cartório que fechou
+Serve quando a certidão ou a família cita o cartório de um distrito, e ele não existe mais. O cadastro do Conselho Nacional de Justiça diz quem ficou com os livros.
+
+1. Abra a [consulta de cartórios](https://justicaaberta.cnj.jus.br/produtividade-e-localizacao-de-serventias-extrajudiciais). Escolha **UF** e **Município** e clique em **Pesquisar**. Não precisa de login.
+2. A lista traz os cartórios do município, os da sede e os dos distritos. Olhe a **Atribuição**: nascimento, casamento e óbito ficam em "Registro Civil das Pessoas Naturais".
+3. O do distrito não está na lista? Clique na **lupa** da coluna **Dados**, em cada cartório de registro civil da cidade, e leia o quadro **Acervos recolhidos**. É ali que aparece o cartório fechado.
+4. Anote o telefone e o e-mail da ficha. É a quem se pede a certidão.
+
+Exemplo de verdade, sem família nenhuma: em Itapeva, São Paulo, a lista tem quatro cartórios, e nenhum é o do distrito de Guarizinho. A ficha do registro civil da sede mostra que ele recolheu esse acervo.
+
+**Tem uma certidão nova na mão?** Os seis primeiros números da matrícula são o código do cartório. Ponha os seis, sem ponto nem traço, no fim deste endereço e a ficha abre direto: `https://justicaaberta.cnj.jus.br/produtividade-serventia-extrajudicial/115857` é a de Itapeva.
+
+*Engana:*
+- A **data de criação** é a do cartório que está ali hoje. Pode haver livro mais antigo, vindo de outro cartório, ou livro perdido.
+- O código do cartório fechado não abre ficha: responde "Nenhum dado do cartório encontrado".
+- Quadro vazio não prova que nenhum cartório fechou ali. Pergunte ao registro civil da sede.
+
+Testado em 29/12/2026, em três cidades: Diamantina, com 15 cartórios, e Jundiaí, com nove, não têm acervo recolhido; Itapeva tem quatro, um deles com o acervo de outro. Dica de [viniciusdsandrade](https://github.com/viniciusdsandrade), no [PR 313](https://github.com/jotage0410/genealogia-brasil/pull/313).
 
 ### ViaCEP: a rua com o sobrenome da família
 Serve para achar parente que virou nome de rua, no começo da pesquisa ou quando o ramo travou. O [ViaCEP](https://viacep.com.br) lista as ruas de uma cidade que têm CEP próprio.
@@ -133,7 +152,7 @@ Lista própria em [metodos/11-imigrantes.md](../metodos/11-imigrantes.md).
 ## Listas de moradores
 - São Paulo: [Maços de População](https://web.arquivoestado.sp.gov.br/web/digitalizado/textual/macos_populacao), 1765 a 1866, parte digitalizada. Casa por casa, com nome, idade, parentesco, cor e ocupação.
 - Minas Gerais: listas nominativas da década de 1830, estudadas pela UFMG (Cedeplar). O endereço da base não abriu no dia da conferência. Há transcrição de 351 lugares no Minhas Origens: veja o [guia de Minas](minas-gerais.md).
-- Recenseamento de 1920: donos de estabelecimentos rurais, por município. Impresso em volumes por estado. Os quatro de Minas estão em PDF pesquisável no IBGE: veja o [guia de Minas](minas-gerais.md). O do Estado do Rio também está lá, só como imagem: veja o [guia do Rio](rio-de-janeiro.md). Também há os de [Santa Catarina](santa-catarina.md), [Rio Grande do Sul](rio-grande-do-sul.md), [Rio Grande do Norte](rio-grande-do-norte.md), [Paraíba](paraiba.md), [Pernambuco](pernambuco.md#agreste-donos-de-terra-em-1920) e [Alagoas](alagoas.md).
+- Recenseamento de 1920: donos de estabelecimentos rurais, por município. Impresso em volumes por estado. Os quatro de Minas estão em PDF pesquisável no IBGE: veja o [guia de Minas](minas-gerais.md). O do Estado do Rio também está lá, só como imagem: veja o [guia do Rio](rio-de-janeiro.md). Também há os de [Santa Catarina](santa-catarina.md), [Rio Grande do Sul](rio-grande-do-sul.md), [Rio Grande do Norte](rio-grande-do-norte.md), [Paraíba](paraiba.md), [Pernambuco](pernambuco.md#agreste-donos-de-terra-em-1920) e [Alagoas](alagoas.md). Do Espírito Santo, há o de [Cachoeiro do Itapemirim](espirito-santo.md).
 
 ## Sites pagos
 MyHeritage, Ancestry e Geneall têm árvores de outras famílias e alguns índices. Olhe o catálogo do Brasil antes de pagar: boa parte é cópia do índice de outro site. Trate como pista.

@@ -9,7 +9,7 @@
 | **Óbito de igreja** | idade, estado civil, causa, enterro | pais só às vezes; "encomendado" é a bênção do corpo |
 | **Nascimento civil** | criança, pais, quatro avós, declarante | é o papel que mais rende |
 | **Óbito civil** | idade, profissão, pais, filhos, bens, declarante | os filhos citados são uma lista de irmãos |
-| **Inventário** | morto, viúva, filhos com idade, genros, bens, dívidas | a lista de herdeiros prova a família inteira |
+| **Inventário** | morto, viúva, filhos com idade, genros, bens, dívidas | a lista de herdeiros prova a família inteira ([em que folha ela está](08-inventarios-e-escrituras.md#em-que-folha-está-cada-coisa)) |
 | **Escritura** | partes, assunto, preço, testemunhas | "de herança de seu pai" conta a filiação |
 
 ## Abreviações e palavras
@@ -56,6 +56,12 @@ Trocar um pelo outro transforma um irmão em filho. Desenhe antes de concluir.
 7. Confira o ano pelos vizinhos da folha. O padre também erra.
 
 A máquina troca "sessenta" por "setenta". Toda data que pesa numa conclusão se lê na foto.
+
+**A transcrição automática pode pular o "digo".** O escrivão errava um nome, escrevia "digo" e corrigia na mesma linha, sem riscar nada. A máquina copia o nome errado e perde a correção, ou põe a madrinha no lugar da mãe. Antes de descartar uma página porque "os pais são outros", procure o "digo" na imagem.
+
+Exemplo inventado: a transcrição diz "filha de Simão Curió e de Clara Sabiá", e a página é descartada. Na imagem está "filha de Simão Curió e de Clara Sabiá, digo, de Bento Jatobá e de Rita Curió". Clara era a madrinha.
+
+*Engana* porque o "digo" também corrige data, idade e lugar: leia o que vem logo antes e logo depois. Testado em 26/12/2026, num batismo do começo do século 20: a transcrição do FamilySearch dava os pais errados, nós descartamos a página por causa disso, e a imagem mostrou a correção. Dica de [viniciusdsandrade](https://github.com/viniciusdsandrade), no [PR 305](https://github.com/jotage0410/genealogia-brasil/pull/305).
 
 ## Quando há dois livros do mesmo ato
 
