@@ -9,7 +9,7 @@
 | **Óbito de igreja** | idade, estado civil, causa, enterro | pais só às vezes; "encomendado" é a bênção do corpo |
 | **Nascimento civil** | criança, pais, quatro avós, declarante | é o papel que mais rende |
 | **Óbito civil** | idade, profissão, pais, filhos, bens, declarante | os filhos citados são uma lista de irmãos |
-| **Inventário** | morto, viúva, filhos com idade, genros, bens, dívidas | a lista de herdeiros prova a família inteira |
+| **Inventário** | morto, viúva, filhos com idade, genros, bens, dívidas | a lista de herdeiros prova a família inteira ([em que folha ela está](08-inventarios-e-escrituras.md#em-que-folha-está-cada-coisa)) |
 | **Escritura** | partes, assunto, preço, testemunhas | "de herança de seu pai" conta a filiação |
 
 ## Abreviações e palavras
