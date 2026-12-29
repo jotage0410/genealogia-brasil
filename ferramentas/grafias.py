@@ -44,6 +44,7 @@ TROCAS = [
     (r"b", ["b", "v"]),
     (r"h", ["h", ""]),
 ]
+VOGAIS = tuple("aeiouy")  # antes delas o escrivão às vezes põe um H que não existe
 
 
 def limpo(texto):
@@ -103,6 +104,8 @@ def variantes(nome, duas=False):
         if novo not in vistos:
             vistos.add(novo)
             saida.append(novo)
+    if base and base[0] in VOGAIS:
+        saida.append("h" + "".join(base))  # "Hermida" por "Ermida": é a mais rara, vai no fim
     return saida
 
 
@@ -121,9 +124,10 @@ def curingas(nome):
 
 def expressao(nome):
     """Pega o nome certo e qualquer mistura das trocas, em texto sem acento."""
-    return "".join(
+    p = pedacos(nome)
+    return ("h?" if p and p[0][0] in VOGAIS else "") + "".join(
         re.escape(a) if not ts else "(?:" + "|".join(re.escape(x) for x in [a, *ts] if x) + ")" + ("?" if "" in ts else "")
-        for a, ts in pedacos(nome)
+        for a, ts in p
     )
 
 

@@ -36,6 +36,12 @@ class Grafias(unittest.TestCase):
             self.assertIn(espera, grafias.variantes(nome), nome)
             self.assertTrue(re.fullmatch(grafias.expressao(nome), espera), nome)
 
+    def test_h_a_mais_no_comeco_vai_no_fim_da_lista(self):
+        for nome, espera in (("Ermida", "hermida"), ("Orta", "horta"), ("Alencar", "halencar")):
+            self.assertEqual(espera, grafias.variantes(nome)[-1], nome)
+            self.assertTrue(re.fullmatch(grafias.expressao(nome), espera), nome)
+        self.assertFalse(re.fullmatch(grafias.expressao("Curió"), "hcurio"))
+
 
 class Busca(unittest.TestCase):
     def procura(self, texto, nome, com_grafias=False):
