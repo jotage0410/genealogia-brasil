@@ -407,19 +407,23 @@ def _pessoa_viva(p, pessoas, familias, hoje):
     nasc_ano = _ano_com_limite_superior(p.get("nasc"))
     if nasc_ano is not None:
         return nasc_ano > hoje - nomes.VIVO
-    # Sem nascimento com teto nem óbito: exige casamento ou filho há pelo menos 100 anos (pessoa teria >= 115 hoje)
-    for fid in p["fams"]:
+    # Sem nascimento com teto nem óbito: exige, há pelo menos 100 anos, o casamento dela ou o nascimento ou casamento
+    # de um descendente: filho, neto, bisneto (pessoa teria mais de 110 hoje)
+    abertas, vistas = list(p["fams"]), set()
+    while abertas:
+        fid = abertas.pop()
         fam = familias.get(fid)
-        if not fam:
+        if not fam or fid in vistas:  # família repetida: casamento entre parentes, ou laço por erro no arquivo
             continue
-        cas_ano = _ano_com_limite_superior(fam.get("casamento"))
-        if cas_ano is not None and cas_ano <= hoje - 100:
-            return False
+        vistas.add(fid)
+        eventos = [fam.get("casamento")]
         for cid in fam["chil"]:
             filho = pessoas.get(cid)
-            filho_ano = _ano_com_limite_superior(filho.get("nasc")) if filho else None
-            if filho_ano is not None and filho_ano <= hoje - 100:
-                return False
+            if filho:
+                eventos.append(filho.get("nasc"))
+                abertas += filho["fams"]
+        if any(ano is not None and ano <= hoje - 100 for ano in map(_ano_com_limite_superior, eventos)):
+            return False
     return True
 
 
