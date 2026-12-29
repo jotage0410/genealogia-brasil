@@ -82,6 +82,12 @@ async function testa(b, arq, [tela, width, height]) {
   const semLugar = await p.evaluate(async l => { const r = []; for (const s of l) { vaiLugar(s); await new Promise(f => setTimeout(f, 30)); if (estado.modo !== 'mapa' || painel.hidden || !painel.innerText.includes(D.lugares.find(x => x.slug === s).nome)) r.push(s); } fechaPainel(); return r; }, n.lugares);
   ok(!semLugar.length, `lugares que não abriram: ${semLugar}`);
 
+  // a imagem para salvar: abre, é grande e tem desenho, nos quatro jeitos
+  for (const m of MODOS) {
+    const r = await p.evaluate(async m => { modo(m); await new Promise(f => setTimeout(f, 300)); try { const x = await imagem.faz(), b = await createImageBitmap(x.arquivo), c = document.createElement('canvas'); c.width = 200; c.height = 150; const g = c.getContext('2d'); g.drawImage(b, 0, 0, 200, 150); const d = g.getImageData(0, 20, 200, 130).data; let n = 0; for (let i = 0; i < d.length; i += 4) if (d[i] + d[i + 1] + d[i + 2] < 700) n++; return { tipo: x.arquivo.type, nome: x.nome, w: b.width, n }; } catch (e) { return { erro: e.message }; } }, m);
+    ok(!r.erro && r.tipo === 'image/png' && r.nome.includes(`-${m}-`) && r.w >= width * 1.5 && r.n > 60, `${m}: a imagem para salvar saiu errada: ${JSON.stringify(r)}`);
+  }
+
   // as chaves de pistas e irmãos
   await p.evaluate(() => $('[data-modo=arvore]').click()); await esp(300);
   const chaves = await p.evaluate(() => { const c = () => $('#svgArvore').querySelectorAll('.cel').length, a = estado.pistas, i = estado.irmaos, n0 = c(); $('#bPistas').click(); const x = estado.pistas !== a; const n1 = c(); $('#bPistas').click(); $('#bIrmaos').click(); const y = estado.irmaos !== i; $('#bIrmaos').click(); return [x, y, n0, n1, c()]; });

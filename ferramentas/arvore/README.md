@@ -284,6 +284,12 @@ Ideia de [rodrigoleonessa](https://github.com/rodrigoleonessa), na [issue 68](ht
 
 As fotos vão dentro da página. Se o arquivo passar de 15 MB, o programa tenta encolher as fotos usando o que estiver instalado no computador: `sips` (no macOS), `magick` ou `convert` (ImageMagick) ou `ffmpeg`. Se nenhum deles estiver disponível, ele avisa e deixa as fotos no tamanho original. Nesse caso, encolha as fotos antes.
 
+## Salvar como imagem
+
+O botão **Salvar imagem**, na barra de baixo, guarda um PNG grande do que está na tela: o mesmo jeito de ver, o mesmo zoom, os mesmos ramos abertos. A legenda vai junto se estiver aberta. Os botões não vão. Para a árvore inteira, clique antes em **Tudo**.
+
+A imagem é feita no próprio navegador, sem internet. Os nomes de quem está vivo saem nela se estiverem à mostra. Vai mandar para alguém? Clique antes em **Esconder vivos**: o nome do arquivo ganha `sem-vivos`.
+
 ## Impressão e PDF
 
 A página traz folhas de estilo de impressão (`@media print`) e botões "Imprimir" na ficha da pessoa, no documento aberto e nas abas Histórias, Dúvidas e Resumo. Para gerar um caderno em PDF para a família, abra o que deseja imprimir e use o imprimir do navegador escolhendo "Salvar como PDF".

@@ -4,7 +4,7 @@
 const mapa = (() => {
   const palco = $('#palcoMapa');
   palco.innerHTML = `<nav class="mMarg" aria-label="Viajar no mapa"></nav><div class="mJan"><canvas aria-hidden="true"></canvas><svg role="group" aria-label="Mapa com as pessoas da família. Use Tab para ir de um lugar a outro, as setas para andar entre as pessoas e Enter para abrir."></svg></div><div class="mTempo" role="group" aria-label="Ano"></div>`;
-  const marg = $('.mMarg', palco), jan = $('.mJan', palco), tela = $('canvas', palco), svg = $('svg', palco), temp = $('.mTempo', palco), ctx = tela.getContext('2d');
+  const marg = $('.mMarg', palco), jan = $('.mJan', palco), tela = $('canvas', palco), svg = $('svg', palco), temp = $('.mTempo', palco);
 
   /* ---------- Projeção: Mercator, em graus. Um grau de longitude vale k pixels ---------- */
   const RAD = Math.PI / 180, my = lat => -Math.log(Math.tan(Math.PI / 4 + lat * RAD / 2)) / RAD;
@@ -548,8 +548,8 @@ const mapa = (() => {
 
   /* ---------- O papel do mapa: canvas ---------- */
   const COR = { agua: '#f0f5fc', pauta: '#d3e0f2', terra: '#fff', costa: '#5676b8', onda: '#c4d4ee', div: '#a9b9d8', uf: '#c3cfe6', geo: '#7f95c4' };
-  function pinta(x, y, k) {
-    const d = Math.min(2, devicePixelRatio || 1); ctx.setTransform(d, 0, 0, d, 0, 0); ctx.globalAlpha = 1; ctx.setLineDash([]);
+  function pinta(x, y, k, ctx = tela.getContext('2d'), d = Math.min(2, devicePixelRatio || 1)) {
+    ctx.setTransform(d, 0, 0, d, 0, 0); ctx.globalAlpha = 1; ctx.setLineDash([]);
     ctx.fillStyle = COR.agua; ctx.fillRect(0, 0, W, H);
     // a pauta é do mapa, não da tela: anda junto e ganha linhas novas no meio quando se chega perto
     const e = Math.floor(Math.log2(k / 9.5)), px = k * Math.pow(2, -e), fr = Math.log2(k / 9.5) - e;
@@ -719,7 +719,7 @@ const mapa = (() => {
     sai() { paraTempo(); if (!painel.hidden && $('.fLug,[data-fora-mapa]', painel)) fechaPainel(); },
     mostra(pos) { let m = false; if (est.ramo && ramo(pos) !== est.ramo) { poeRamo(0); m = true; } if (est.ano != null) { paraTempo(); poeAno(null); m = true; } return m && false; },
     onde(pos) { const q = porPos.get(pos)?.[0]; return q ? { x: q.x / V.k, y: q.y / V.k, minK: 1 } : null; },
-    vizinho() { return 0; }, marcaCaminho() {},
+    vizinho() { return 0; }, marcaCaminho() {}, pintaEm(ctx, d) { pinta(V.x, V.y, V.k, ctx, d); }, // a imagem para salvar pinta o mapa em tamanho maior
     apaga() { if (!sobre) return; sobre = 0; ult = null; escondeDica(); this.acende(0); },
     acende(pos) {
       const p = pos || sobre || estado.sel || 0, f = p && porPos && porPos.has(p) ? p : 0; if (!G) return;

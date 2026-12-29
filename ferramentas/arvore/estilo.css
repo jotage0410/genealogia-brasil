@@ -52,6 +52,8 @@ a.bt{text-decoration:none}#aOutra span{max-width:190px;overflow:hidden;text-over
 .zoom button{min-width:40px;height:38px;color:#fff;display:grid;place-items:center;padding:0 10px;border-radius:4px;font-size:16px}
 #zMenos,#zMais{font-size:22px;line-height:1}
 .zoom button:hover{background:#26478f}
+.zoom #zImagem{display:flex;align-items:center;gap:8px;white-space:nowrap}.zoom button:disabled{opacity:.75}
+@media (max-width:940px){#zImagem:not(.fala) span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 
 main{position:fixed;inset:0 0 var(--faixa) 0}
 main>section{position:absolute;inset:0}
