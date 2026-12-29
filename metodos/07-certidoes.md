@@ -73,7 +73,7 @@ Exemplo inventado: Rita Curió, nascida em 1921 na Vila do Ipê, foi criada pelo
 
 **A pessoa adotada ainda vive?** Só ela pede. Depois dos 18 anos tem direito de ver o processo (ECA, art. 48). Na adoção por sentença, o cartório só mostra a origem com ordem do juiz. Não procure por fora, e não conte a quem pode não saber.
 
-Testado em 29/12/2026: li cada lei no site oficial. Ainda não pedi uma escritura dessas.
+Testado em 29/12/2026: li cada lei no site oficial. Ainda não pedi uma escritura dessas. Dica de [viniciusdsandrade](https://github.com/viniciusdsandrade), no [PR 325](https://github.com/jotage0410/genealogia-brasil/pull/325).
 
 ## Certidão que dá outro avô
 Quando a certidão de um irmão traz um avô diferente, não troque a árvore na hora. Compare os sobrenomes: se o "avô" tem o sobrenome de solteira da avó, pode ser o pai dela. Aí o papel trocou o avô pelo bisavô.
