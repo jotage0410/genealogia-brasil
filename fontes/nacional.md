@@ -35,16 +35,22 @@ Esta armadilha faz perder gente na base, e nada na tela avisa.
 
 A busca olha o **começo do nome**. Digitar `SILVA` traz SILVANETE, SILVANA e SILVANO, e **não traz** quem tem "da Silva" no fim. Escreva o nome **desde a primeira palavra**. O mínimo é de três letras: com menos, abre um aviso.
 
+**Mas isso vale só para uma palavra.** Com **duas ou mais**, e a caixa "Busca pelo nome exato" desmarcada, o site procura **cada palavra em qualquer posição** do nome. `BENTO JATOBA` acha "Bento Curió Jatobá", com o sobrenome no fim. Então, quando você não sabe o sobrenome do meio, **dê o prenome e o sobrenome que não muda**, nessa ordem: duas palavras alargam a busca, enquanto o nome inteiro a estreita e perde quem tem um sobrenome a mais.
+
 Mais três coisas vistas no mesmo teste:
 - Na página de resultado, **o filtro de estado e cidade funciona**, mas só se o nome for escrito de novo ali. Continue conferindo se a ficha é de quem você pediu.
 - O endereço de uma página de resultado **não abre de novo por link**: volta para a página inicial. Para passar de página, clique.
 - A verificação do Cloudflare na maioria das vezes passa sozinha. Quando aparece a caixinha "Verify you are human", quem marca é a pessoa.
+- Passando de 5 resultados, o rodapé mostra **"Página 1 de N"** com uma seta verde de cada lado. **A seta funciona. Digitar o número da página no campo e teclar Enter, não** — a página não muda e nada avisa. Sem clicar na seta, o resto da lista fica invisível, e um "não achei" em cima de uma lista de 32 é uma lista que não foi lida.
+- A lista vem **da mais recente para a mais antiga**. A data do **primeiro** resultado diz até quando a base alcança naquele município.
 
 **Exemplo inventado:** você procura **Bento Jatobá**, falecido numa cidade pequena. Nome exato: zero. Então filtra a cidade e busca "MAR", que pega Maria, Mário e Marcos: voltam só 3 registros, todos depois de 2015. Isso não diz que Bento está vivo. Diz que a base tem muito pouco daquela cidade.
 
 **Testei** em 29/12/2026: busquei pela página inicial e pela de resultado, com nome exato e solto, com e sem filtro de cidade. O teste de cobertura com um começo de nome comum devolveu milhares no país e **três** na cidade pequena.
 
-**Quando engana:** a pessoa parece não existir quando só faltou escrever o nome desde o início. E o zero de uma cidade pequena parece prova de que não houve óbito, e não é. Dica de [araujogbs](https://github.com/araujogbs), no [PR 245](https://github.com/jotage0410/genealogia-brasil/pull/245).
+**Para medir a cobertura de um município, use um prenome, nunca um sobrenome.** Pela regra do começo, o sobrenome sozinho devolve zero mesmo onde há dezenas de registros que o trazem no fim, e aí o teste de cobertura mente duas vezes: faz parecer que a cidade não está na base.
+
+**Quando engana:** a pessoa parece não existir quando só faltou escrever o nome desde o início. E o zero de uma cidade pequena parece prova de que não houve óbito, e não é — sobretudo porque **a cobertura de cada município termina num ano diferente**. Há cidade cuja base para anos antes de hoje: ali, um óbito posterior a esse corte nunca aparece, por mais certa que seja a busca. Veja a data do primeiro resultado de um prenome comum **antes** de concluir qualquer coisa. Dica de [araujogbs](https://github.com/araujogbs), no [PR 245](https://github.com/jotage0410/genealogia-brasil/pull/245). Completado por [carcaralivre](https://github.com/carcaralivre), em 29/12/2026.
 
 ## Arquivos e bibliotecas
 
