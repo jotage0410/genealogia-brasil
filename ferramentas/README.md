@@ -9,9 +9,11 @@ Python 3.9 ou mais novo, sem instalar nada. No Windows, troque `python3` por `py
 | `nomes.py` | A lista de nomes da família: monta, anota formas novas e diz **quem dela aparece** em um papel, livro ou índice |
 | `arquivos.py` | Dá nome e pasta aos papéis, faz o índice, acha repetidos e mostra os papéis de cada pessoa |
 | `buscas.py` | O diário de buscas: diz se alguém já passou por um livro e até que página |
+| `faltam.py` | Que papel falta de cada pessoa (nascimento, casamento, óbito), o que já foi procurado e **por qual começar** |
 | `buscar_texto.py` | Procura uma palavra, frase ou expressão em livros e índices já em texto (`.txt`, `.md`, `.tsv`, `.csv`) |
+| `lugar.py` | De que município era um lugar em certo ano, com que nome, e onde procurar o papel. Aceita nome antigo e vila de hoje |
 | `indice_apeb.py` | Junta em uma linha cada processo do índice de inventários da Bahia. Base para outros arquivos |
-| `matricula.py` | Lê os 32 números da certidão, diz livro, folha e termo, e confere os dois dígitos verificadores |
+| `matricula.py` | Lê os 32 números da certidão, diz livro, folha e termo, confere os dois dígitos verificadores e dá o endereço da ficha do cartório no CNJ |
 | `processo.py` | Monta e confere o número novo de um processo antigo |
 | `gedcom.py` | Importa arquivo `.ged` para `nomes.csv` e `arvore/dados/`, e exporta a árvore para GEDCOM 5.5.1 (com `--sem-vivos`) |
 | `auditar.py` | Confere contas impossíveis, datas divergentes (régua de 5 anos), implexos e passos fracos na árvore |

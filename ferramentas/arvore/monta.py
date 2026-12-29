@@ -22,6 +22,9 @@ ESCONDIDO = 'Pessoa viva'
 MORTE = re.compile(r'\bmorr|\bfalec|\bóbito|\bfoi enterrad|\bfoi sepultad|†', re.I)
 NASCEU = re.compile(r'(?:[oa] )?(?:registrad|batizad|nascid|recém|beb[êé]|criança)', re.I)  # papel de quem o registro é
 SEM_NOTICIA = re.compile(r'não (?:se sabe|sabemos|há notícia)|sem notícia|se (?:já )?morreu|não (?:morreu|faleceu)', re.I)
+_COMECO = r'\W*(?:(?:nasceu|nascid[oa]|batizad[oa]|registrad[oa])\s+)?'
+SEM_LIMITE = re.compile(_COMECO + r'(?:depois de|após|a partir de)\b', re.I)  # nascimento sem ano máximo
+ENTRE = re.compile(_COMECO + r'entre\b.*?(?<!\d)(\d{4})(?!\d).*?(?<!\d)(\d{4})(?!\d)', re.I)
 BLOCOS = {'cap': '', 'p': 'x', 'cita': 'x', 'saiba': 'x', 'papel': 'docs', 'candidatos': 'l', 'linha': 'l', 'conta': 'l'}  # tipo de bloco da história: o campo que não pode faltar
 LIGACAO = {'da', 'de', 'do', 'das', 'dos', 'e', 'di', 'della', 'del', 'von', 'van'}
 
@@ -40,6 +43,18 @@ def ano_de(v):
         return v
     m = re.search(r'(?<!\d)\d{4}(?!\d)', v) if isinstance(v, str) else None
     return int(m[0]) if m else None
+
+
+def nasceu_ate(hoje, ano, *textos):
+    """O último ano em que a pessoa pode ter nascido, para não tratar como morto quem pode estar vivo.
+
+    "Entre 1900 e 1950" vale 1950, e não 1900. "Depois de 1900" não tem limite: vale como se não houvesse data,
+    a não ser que o próprio ano já seja recente."""
+    t = next((str(t) for t in textos if ano_de(t)), '')
+    if SEM_LIMITE.match(t):
+        return ano_de(t) if ano_de(t) > hoje - IDADE else None
+    m = ENTRE.match(t)
+    return max(int(m[1]), int(m[2])) if m else ano_de(ano) or ano_de(t)
 
 
 def outra_arvore(v, sem_vivos, avisos):
@@ -137,7 +152,7 @@ def parece_viva_grupo(membros, docs, hoje):
                     return None
                 anos.append(ano_de(f.get('ano')))
         n = p.get('nasc') if isinstance(p.get('nasc'), dict) else {'texto': p.get('nasc')}
-        nasc = ano_de(n.get('ano')) or ano_de(n.get('texto')) or ano_de(p.get('anos'))
+        nasc = nasceu_ate(hoje, n.get('ano'), n.get('texto'), p.get('anos'))
         if nasc:
             nascs.append(nasc)
     for d in docs:
@@ -161,7 +176,7 @@ def parente(x, geracao, hoje, tratados):
     t = f'{x.get("anos") or ""} {x.get("nota") or ""}'
     vivo = x.get('vivo') is True
     if not vivo and not tem_morte(t):
-        a = ano_de(t)
+        a = nasceu_ate(hoje, None, x.get('anos'), t)
         vivo = a > hoje - IDADE if a else geracao <= 3
         if vivo:
             tratados.append(str(x['nome']))
@@ -779,7 +794,7 @@ def main(argv=None):
     fotos = pathlib.Path(o.fotos) if o.fotos else dados.parent / 'fotos'
     saida = pathlib.Path(o.saida) if o.saida else dados.parent / ('arvore-sem-vivos.html' if o.sem_vivos else 'arvore.html')
     if hasattr(sys.stdout, 'reconfigure'):
-        sys.stdout.reconfigure(errors='replace')
+        sys.stdout.reconfigure(encoding='utf-8', errors='replace')
     pagina, avisos, n = monta(dados, fotos, o.sem_vivos)
     saida.write_text(pagina, 'utf-8')
     print(f'{saida}  {len(pagina.encode()) / 1048576:.1f} MB. Pessoas: {n["pessoas"]}, documentos: {n["documentos"]}, fotos: {n["fotos"]}, lugares: {n["lugares"]}, histórias: {n["historias"]}.')

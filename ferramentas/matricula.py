@@ -24,6 +24,9 @@ TIPOS = {
     "7": "outros atos (livro E)",
 }
 
+# Consulta pública do CNJ: endereço, telefone, data de criação e que cartório fechado ele recolheu.
+FICHA = "https://justicaaberta.cnj.jus.br/produtividade-serventia-extrajudicial/"
+
 
 def digito(base30):
     """Calcula os dois dígitos verificadores (módulo 11, Provimento 3/2009 e 63/2017 do CNJ)."""
@@ -62,7 +65,8 @@ def ler(matricula):
     dv_txt = f"{n[30:]} (certo)" if certo else f"{n[30:]} (não bate; o certo seria {esperado})"
     return {
         "cartório (código nacional)": n[:6],
-        "acervo": "do próprio cartório" if n[6:8] == "01" else f"{n[6:8]}, de cartório incorporado",
+        "ficha do cartório": FICHA + n[:6],
+        "acervo": "do próprio cartório" if n[6:8] == "01" else f"{n[6:8]}, de cartório incorporado (veja \"Acervos recolhidos\" na ficha)",
         "ano do registro": ano_txt,
         "tipo": TIPOS[n[14]],
         "livro": str(int(n[15:20])),
@@ -73,6 +77,8 @@ def ler(matricula):
 
 
 if __name__ == "__main__":
+    from saida import acentos
+    acentos()
     if len(sys.argv) < 2 or sys.argv[1] in ("-h", "--help"):
         sys.exit(__doc__)
     try:

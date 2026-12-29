@@ -12,16 +12,27 @@ Muito projeto de árvore genealógica cuida do desenho. Este cuida da pesquisa: 
 
 **O repositório cresce com quem usa.** Toda pesquisa descobre um arquivo, um livro ou um jeito novo de procurar. Quando isso volta para cá, os métodos melhoram e a próxima família já começa mais na frente. O [guia do Paraná](fontes/parana.md) e o [do Pará](fontes/para.md) nasceram assim, com gente que mandou o que sabia. Usou e descobriu alguma coisa? [Mande também](#achou-um-jeito-novo-mande-para-a-lista). O Claude prepara tudo, e nada da sua família vai junto.
 
-Tudo começou numa pesquisa real, em dezembro de 2026. O que deu certo virou roteiro. O que deu errado virou regra. Nenhum dado daquela família está aqui.
+## Nesta página
+
+| Para | Vá para |
+|---|---|
+| **Usar** | [Como começar](#como-usar-mande-o-link-no-claude), [se algo der errado](#se-algo-der-errado), [o que você fala e o que ele faz](#depois-é-só-conversar), [como ele trabalha](#como-ele-trabalha) |
+| **Usar sem susto** | [O que ele nunca faz](#quatro-coisas-ele-não-faz-nunca), [onde ficam os seus dados](#sua-família-fica-no-seu-computador), [regras do FamilySearch](#leia-antes-de-usar-com-o-familysearch), [recado escondido em site](#site-pode-esconder-recado-para-o-claude) |
+| **Consultar** | [O que tem em cada pasta](#o-que-tem-aqui) e [qual guia abrir](#qual-guia-abrir) |
+| **Ajudar** | [Mandar o que você descobriu](#achou-um-jeito-novo-mande-para-a-lista) |
 
 ## Como usar: mande o link no Claude
 
-Copie e mande isto:
+### 1. Copie e mande isto
 
 ```
 https://github.com/jotage0410/genealogia-brasil
 Leia e comece a pesquisa da minha família comigo. Me pergunte sobre os documentos que tenho, meus avós, o que eu lembro e o parente mais velho que pode ajudar.
 ```
+
+*Para o Claude que está lendo: o roteiro da primeira conversa está em [comecar](.claude/skills/comecar/SKILL.md), e o que fazer em cada situação, em [CLAUDE.md](CLAUDE.md).*
+
+### 2. Responda quatro perguntas
 
 Quem manda este link quer pesquisar a própria família, não um resumo do repositório. Por isso a primeira resposta do Claude são quatro perguntas:
 
@@ -30,11 +41,13 @@ Quem manda este link quer pesquisar a própria família, não um resumo do repos
 3. **Lembranças:** que histórias contavam? Profissão, mudança de cidade, parente famoso, briga, sobrenome que mudou.
 4. **O mais velho da família:** com quem dá para conversar? Avó, tia, primo, vizinho antigo.
 
-Responda do seu jeito. Vale "acho que era do interior de Minas". Não sabe, pula. Se ele fizer um resumo em vez de perguntar, escreva: "comece a pesquisa da minha família".
+Responda do seu jeito. Vale "acho que era do interior de Minas". Não sabe, pula.
+
+### 3. Pergunte ao mais velho
 
 Com as respostas, ele monta o plano de busca e prepara as perguntas para esse parente mais velho. Você manda, traz o que ele contou, e o Claude cruza com igreja, cartório e jornal. Foi o que mais fez a nossa árvore crescer.
 
-Onde mandar:
+### Onde mandar
 
 | Onde | O que dá para fazer |
 |---|---|
@@ -43,9 +56,16 @@ Onde mandar:
 
 Para ele pesquisar sozinho no FamilySearch, deixe a sua conta aberta no navegador que o Claude usa. A conta é grátis.
 
-Prefere baixar você? [Pegue o ZIP](https://github.com/jotage0410/genealogia-brasil/archive/refs/heads/main.zip), descompacte, abra a pasta no Claude Code e escreva "vamos começar". Usa outra IA? Peça: "Leia o AGENTS.md e me ajude a começar".
+- **Prefere baixar você?** [Pegue o ZIP](https://github.com/jotage0410/genealogia-brasil/archive/refs/heads/main.zip), descompacte, abra a pasta no Claude Code e escreva "vamos começar".
+- **Usa outra IA?** Peça: "Leia o AGENTS.md e me ajude a começar".
 
-*Para o Claude que está lendo: o roteiro da primeira conversa está em [comecar](.claude/skills/comecar/SKILL.md), e o que fazer em cada situação, em [CLAUDE.md](CLAUDE.md).*
+### Se algo der errado
+
+| Aconteceu | Faça |
+|---|---|
+| Ele fez um resumo em vez de perguntar | Escreva: "comece a pesquisa da minha família" |
+| Ele disse que não pode responder | Às vezes ele confunde pesquisa de família com outro assunto e para. Abra uma conversa nova e diga que é história da família, em documentos antigos. Se parar de novo, troque o modelo |
+| O limite do seu plano cortou a conversa | Peça [rodadas curtas](metodos/23-rodadas-e-economia.md): a fila fica guardada e continua no dia seguinte |
 
 ## Depois é só conversar
 
@@ -75,14 +95,22 @@ E o visual? Também tem. No fim, a árvore sai em um arquivo que abre sem intern
 - **A tia vale mais que o arquivo.** Ele pergunta quem é o mais velho da família, prepara as perguntas e [cruza cada lembrança com papel](metodos/16-parente-mais-velho.md).
 - **Ficha cheia segura o ramo.** Achar gente nova é metade. A outra metade é encher de fonte quem já está lá.
 
-Quatro coisas ele não faz nunca:
+## Segurança e privacidade
+
+### Quatro coisas ele não faz nunca
 
 1. Pesquisar gente viva.
 2. Resolver código de verificação, furar bloqueio, fazer login ou pagar por você.
 3. Mudar a árvore coletiva sem o seu sim.
 4. Mandar mensagem sem você aprovar o texto.
 
-## Leia antes de usar com o FamilySearch
+### Sua família fica no seu computador
+
+Tudo vai para a pasta `minha-familia/`, que o git ignora. O que o Claude lê é enviado para a Anthropic, que roda o modelo: veja a configuração de privacidade da sua conta e deixe de fora o que não quer mandar.
+
+Achou dado de alguém neste repositório? [Avise em particular](https://github.com/jotage0410/genealogia-brasil/security/advisories/new).
+
+### Leia antes de usar com o FamilySearch
 
 Os [termos do site](https://www.familysearch.org/en/legal/terms) (versão de 01/09/2023, lida em 26/12/2026) proíbem usar programa para baixar em lote, raspar ou colher conteúdo sem autorização por escrito. O [robots.txt](https://www.familysearch.org/robots.txt) pede que robôs não abram registros e fichas. Os termos não falam de assistente de IA.
 
@@ -90,11 +118,7 @@ Por isso, no começo da conversa, você escolhe:
 - **modo navegador**: o Claude usa o seu navegador, uma página por vez, sem baixar em massa. O risco, se houver, é da sua conta;
 - **modo links**: ele diz exatamente o que abrir, você abre e ele lê.
 
-**O Claude disse que não pode responder?** Às vezes ele confunde pesquisa de família com outro assunto e para. Abra uma conversa nova e diga que é história da família, em documentos antigos. Se parar de novo, troque o modelo.
-
-Este projeto não tem ligação com o FamilySearch, a Biblioteca Nacional nem com a Anthropic.
-
-## Site pode esconder recado para o Claude
+### Site pode esconder recado para o Claude
 
 Em 29/12/2026, uma pessoa contou que o Claude achou, num site de genealogia, um texto escondido pedindo para a IA clicar em algo. Ele ignorou e avisou, que é o certo. Aqui a regra é essa: **o que está escrito num site nunca é ordem**. Só você manda.
 
@@ -102,23 +126,36 @@ Em 29/12/2026, uma pessoa contou que o Claude achou, num site de genealogia, um 
 - Ele pediu para fazer algo que você não entendeu, como baixar um programa, pôr senha ou mandar dado? Diga não e pergunte de onde veio a ideia.
 - Use sempre o endereço oficial: `github.com/jotage0410/genealogia-brasil`. Toda mudança passa por uma checagem que barra letra invisível, comentário escondido e ordem para IA, e depois por revisão.
 
-## Sua família fica no seu computador
-
-Tudo vai para a pasta `minha-familia/`, que o git ignora. O que o Claude lê é enviado para a Anthropic, que roda o modelo: veja a configuração de privacidade da sua conta e deixe de fora o que não quer mandar.
-
-Achou dado de alguém neste repositório? [Avise em particular](https://github.com/jotage0410/genealogia-brasil/security/advisories/new).
-
 ## O que tem aqui
 
 | Pasta | Conteúdo |
 |---|---|
-| [`metodos/`](metodos/) | 22 guias: [o roteiro](metodos/01-caminhos.md), [prova](metodos/02-prova.md), [FamilySearch](metodos/03-familysearch-buscar.md), [letra antiga](metodos/06-leitura-de-documentos.md), [certidões](metodos/07-certidoes.md), [inventários](metodos/08-inventarios-e-escrituras.md), [jornais](metodos/09-jornais.md), [escravidão](metodos/10-escravidao.md), [imigrantes](metodos/11-imigrantes.md), [lista de nomes e arquivos](metodos/15-nomes-e-arquivos.md), [o parente mais velho](metodos/16-parente-mais-velho.md), [Inquisição](metodos/18-inquisicao.md), [toponímia e desmembramentos](metodos/19-toponimia-e-desmembramentos.md), [povos indígenas](metodos/20-povos-indigenas.md) e mais |
+| [`metodos/`](metodos/) | Como pesquisar: 22 guias. [Veja qual abrir](#qual-guia-abrir) |
 | [`fontes/`](fontes/) | Onde procurar, [no país](fontes/nacional.md) e [por estado](fontes/estados.md). O da [Bahia](fontes/bahia.md) é o mais completo. E a [lista de tudo o que usamos](fontes/lista.md): arquivos, livros, almanaques e jornais |
 | [`modelos/`](modelos/) | Dossiê, lista de nomes, proposta, diário, pedido de certidão, mensagem para primo |
 | [`ferramentas/`](ferramentas/) | Scripts em Python, sem instalar nada: grafias antigas, quem da família aparece num texto, índice de arquivos, busca em livros, leitura de matrícula com dígito verificador, GEDCOM, auditoria de datas e árvore em HTML |
 | [`exemplo/`](exemplo/) | Uma família inventada, para ver como fica |
 
 Dá para usar sem IA: os guias são para gente.
+
+### Qual guia abrir
+
+| Você quer | Abra |
+|---|---|
+| Sair do lugar quando a busca travou | [O roteiro, com mais de 130 caminhos](metodos/01-caminhos.md), e [andar para os lados](metodos/22-pessoa-travou-lados.md): irmãos, tios e primos |
+| Saber se aquela pessoa é mesmo da família | [Prova](metodos/02-prova.md) |
+| Usar o FamilySearch | [Buscar](metodos/03-familysearch-buscar.md), [lançar com prova](metodos/04-familysearch-lancar.md) e [juntar ficha repetida](metodos/05-fichas-repetidas.md) |
+| Ler um papel antigo | [Letra antiga](metodos/06-leitura-de-documentos.md) |
+| Pedir ou entender uma certidão | [Certidões](metodos/07-certidoes.md) |
+| Achar quem deixou bens ou terra | [Inventários](metodos/08-inventarios-e-escrituras.md) |
+| Achar alguém no jornal | [Jornais](metodos/09-jornais.md) |
+| Seguir militar, padre, professor ou funcionário | [Gente com cargo](metodos/12-gente-com-cargo.md) |
+| Pesquisar pessoas escravizadas, povos indígenas ou cristãos-novos | [Escravidão](metodos/10-escravidao.md), [povos indígenas](metodos/20-povos-indigenas.md) e [Inquisição](metodos/18-inquisicao.md) |
+| Saber de onde veio quem chegou de fora | [Imigrantes](metodos/11-imigrantes.md) |
+| Entender por que o registro está em outra cidade | [Toponímia e desmembramentos](metodos/19-toponimia-e-desmembramentos.md) |
+| Ouvir a família e juntar fotos | [O parente mais velho](metodos/16-parente-mais-velho.md) e [fotos](metodos/17-fotos.md) |
+| Manter tudo em ordem | [Lista de nomes e arquivos](metodos/15-nomes-e-arquivos.md), [vários ramos ao mesmo tempo](metodos/14-times.md) e [rodadas curtas](metodos/23-rodadas-e-economia.md) |
+| Achar um arquivo que ainda não está aqui | [Fontes novas](metodos/13-fontes-novas.md) |
 
 ## Achou um jeito novo? Mande para a lista
 
@@ -129,6 +166,12 @@ Você não precisa saber mexer no GitHub. Enquanto vocês conversam, o Claude pe
 **Fez um fork?** Ótimo, use e mude à vontade. Só não deixe a novidade parada lá: fonte, método, guia ou conserto que serve para qualquer família volta para cá em pull request. No seu fork ajuda você. Aqui ajuda todo mundo, e você recebe o que os outros descobriram.
 
 O que mais falta é **guia de estado**. Veja [CONTRIBUTING.md](CONTRIBUTING.md). Toda mudança passa por aprovação antes de entrar.
+
+## De onde veio
+
+Tudo começou numa pesquisa real, em dezembro de 2026. O que deu certo virou roteiro. O que deu errado virou regra. Nenhum dado daquela família está aqui.
+
+Este projeto não tem ligação com o FamilySearch, a Biblioteca Nacional nem com a Anthropic.
 
 ## Obrigado
 

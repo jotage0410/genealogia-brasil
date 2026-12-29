@@ -41,7 +41,7 @@ function run(a) {
 
 def rodar(comando, timeout=None):
     try:
-        r = subprocess.run(comando, capture_output=True, text=True, timeout=timeout)
+        r = subprocess.run(comando, capture_output=True, encoding="utf-8", errors="replace", timeout=timeout)
     except subprocess.TimeoutExpired:
         sys.exit(f"Tempo esgotado ({timeout}s) ao rodar {comando[0]}. Use --de/--ate ou aumente --timeout.")
     if r.returncode:
@@ -53,13 +53,13 @@ def rodar(comando, timeout=None):
 def contar_paginas_pdf(entrada):
     """Descobre o total de páginas de um PDF sem instalar bibliotecas extras."""
     if shutil.which("pdfinfo"):
-        r = subprocess.run(["pdfinfo", str(entrada)], capture_output=True, text=True)
+        r = subprocess.run(["pdfinfo", str(entrada)], capture_output=True, encoding="utf-8", errors="replace")
         if r.returncode == 0:
             m = re.search(r"(?m)^Pages:\s*(\d+)", r.stdout)
             if m:
                 return int(m.group(1))
     if shutil.which("qpdf"):
-        r = subprocess.run(["qpdf", "--show-npages", str(entrada)], capture_output=True, text=True)
+        r = subprocess.run(["qpdf", "--show-npages", str(entrada)], capture_output=True, encoding="utf-8", errors="replace")
         if r.returncode == 0 and r.stdout.strip().isdigit():
             return int(r.stdout.strip())
     try:
@@ -207,4 +207,6 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    from saida import acentos
+    acentos()
     main()

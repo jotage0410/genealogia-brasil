@@ -186,6 +186,22 @@ class Lista(Base):
         self.assertNotIn("Vanda Ipê", texto)
         self.assertNotIn("Dora Imbuia", texto)  # nasceu em 1950 e ninguém disse que morreu
 
+    def test_da_arvore_protege_parente_que_pode_ter_nascido_ha_pouco(self):
+        dados = self.casa / "dados_faixa"
+        dados.mkdir()
+        (dados / "pessoas.json").write_text(json.dumps({"pessoas": [
+            {"pos": 1, "nome": "Clara Sabiá", "vivo": True},
+            {"pos": 2, "nome": "Renato Jatobá", "sexo": "M", "anos": "1920 a 2001", "irmaos": [
+                {"nome": "Olívia Jatobá", "anos": "nasceu entre 1900 e 1950"},
+                {"nome": "Nadir Jatobá", "nasc": {"ano": 1900, "texto": "depois de 1900"}},
+                {"nome": "Gaspar Jatobá", "anos": "nasceu entre 1880 e 1890"},
+            ]},
+        ]}, ensure_ascii=False), "utf-8")
+        self.nomes("montar", dados)
+        presentes = {x["nome"] for x in nomes.ler(self.lista)}
+        self.assertEqual({"Renato Jatobá", "Gaspar Jatobá"} & presentes, {"Renato Jatobá", "Gaspar Jatobá"})
+        self.assertFalse({"Olívia Jatobá", "Nadir Jatobá"} & presentes)
+
     def test_anos_do_resumo(self):
         for texto, esperado in {
             "1901 a 1980": (1901, 1980), "cerca de 1901 a 1980": (1901, 1980), "nasceu em 1901": (1901, None),
@@ -229,6 +245,28 @@ class Aparece(Base):
         self.assertIn("Firmina Bem-te-vi", self.partes("faleceu Firmina Jequitibá, viuva")["QUEM DA LISTA APARECE"])
         self.assertIn("Benedita Jatobá", self.partes("Jatobá, Benedicta, 1920")["QUEM DA LISTA APARECE"])
 
+    def test_sobrenome_abreviado(self):
+        gente = {"Simão Magalhães": "Mag.es", "Ana Nogueira": "Nogr.ª", "Gaspar Medeiros": "Med.os",
+                 "Clara Vasconcelos": "Vasc.los", "Bento Carvalho": "Carv.º", "Tomé Guimarães": "Guim.es"}
+        for nome, papel in gente.items():
+            primeiro = nome.split()[0]
+            pessoa = nomes.Pessoa(nomes.linha(nome))
+            achados, _ = nomes.procurar([(1, f"Testemunhas {primeiro} de {papel} e outros.")], [pessoa])
+            self.assertEqual([a["escrito"] for a in achados[id(pessoa)]], [nomes.sem_acento(f"{primeiro} de {papel}")], nome)
+        # letra que não existe no nome, fim diferente ou começo curto demais: não é
+        for papel in ("Nogt.ª", "Nogr.º", "No.ª"):
+            self.assertFalse(nomes.abrevia(nomes.limpo(papel), "nogueira"), papel)
+
+    def test_abreviacao_em_minuscula_nao_e_sobrenome(self):
+        for nome, texto in (("Rita Moraes", "Madrinha Rita Curió mor.es nesta villa."), ("Bento Natal", "Bento Jatobá nat.al do Cedro."),
+                            ("Bento Moraes", "Gaspar e Rita mor.es, Bento Jatobá e outros.")):
+            pessoa = nomes.Pessoa(nomes.linha(nome))
+            self.assertEqual(nomes.procurar([(1, texto)], [pessoa])[0][id(pessoa)], [], nome)
+
+    def test_abreviacao_de_sobrenome_comum_nao_vira_o_raro(self):
+        leitor = nomes.Leitor({"ferr.a"})
+        self.assertEqual((leitor.formas("ferreira"), leitor.formas("ferrara")), ({"ferr.a": 1}, {"ferr.a": 2}))
+
     def test_ano(self):
         self.assertIn("Olívia Imbuia", self.partes("a madrinha Olivia Embuia", "--ano", "1880")["O ANO NÃO DEIXA"])
         self.assertIn("era criança", self.partes("a madrinha Olivia Embuia", "--ano", "1905")["QUEM DA LISTA APARECE"])
@@ -255,9 +293,21 @@ class Aparece(Base):
         for x in ("M.el", "Gequitiba", "Inácio Jequitibá"):
             self.assertIn(x, s)
 
+    def test_prenome_com_grafia_antiga(self):
+        for hoje, antiga in (("Inês", "Ignez"), ("Madalena", "Magdalena"), ("Raquel", "Rachel"), ("Escolástica", "Escholastica"), ("Bárbara", "Barbora"),
+                             ("Ezequiel", "Ezechiel"), ("Petronilha", "Petronilla"), ("Hermenegildo", "Ermenegildo"), ("Ildefonso", "Idelfonso")):
+            self.nomes("anotar", f"{hoje} Gameleira")
+            self.assertIn(f"{hoje} Gameleira", self.partes(f"compareceu {antiga} Gameleira").get("QUEM DA LISTA APARECE", ""), antiga)
+
     def test_joao_nao_e_joana(self):
         self.nomes("anotar", "Joana Gameleira")
         self.assertNotIn("Joana Gameleira", self.partes("compareceu João Gameleira").get("QUEM DA LISTA APARECE", ""))
+
+    def test_benedito_abreviado_e_benedita_separados(self):
+        self.nomes("anotar", "Benedito Gameleira")
+        for antiga in ("Bened.º", "Bened.to", "Benedicto"):
+            self.assertIn("Benedito Gameleira", self.partes(f"compareceu {antiga} Gameleira").get("QUEM DA LISTA APARECE", ""), antiga)
+        self.assertNotIn("Benedito Gameleira", self.partes("compareceu Bened.ª Gameleira").get("QUEM DA LISTA APARECE", ""))
 
 
 class Arquivos(Base):

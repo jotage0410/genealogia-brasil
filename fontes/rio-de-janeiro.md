@@ -53,7 +53,25 @@ Exemplo inventado: a margem do nascimento de Rita Curió, no distrito de Vassour
 
 *Engana* porque a lista de livros pode crescer: confira de novo antes de pagar. Lido em 29/12/2026: o livro de nascimentos aberto é de Vassouras, e o de casamentos, de Itaguaí. De qual lado são os óbitos, falta ver. Dica de [ju-bi0207](https://github.com/ju-bi0207), na issue [202](https://github.com/jotage0410/genealogia-brasil/issues/202).
 
-**Batismos: o livro "1930 a 1950" é de outra paróquia.** Na lista de Paracambi há um item com esses anos (filme 004594563, item 29), mas as páginas são de Santo Antônio de Jacutinga, da região de [Nova Iguaçu](https://biblioteca.ibge.gov.br/visualizacao/dtb/riodejaneiro/novaiguacu.pdf). Os batismos de Paracambi que foram vistos param por volta de dezembro de 1927. Leia o começo de um assento antes de folhear: ele diz a paróquia. Exemplo inventado: Rita Curió nasceu em Paracambi em 1940 e não está nesse livro. Isso não prova nada: pergunte na paróquia. Vistos os itens 1, 3 e 29 em 29/12/2026. A lista do site pode mudar. Dica de [ju-bi0207](https://github.com/ju-bi0207), na issue [229](https://github.com/jotage0410/genealogia-brasil/issues/229).
+**Batismos: o livro "1930 a 1950" é de outra paróquia.** Na lista de Paracambi há um item com esses anos (filme 004594563, item 29), mas as páginas são de Santo Antônio de Jacutinga, da região de [Nova Iguaçu](https://biblioteca.ibge.gov.br/visualizacao/dtb/riodejaneiro/novaiguacu.pdf), e acabam em abril de 1931 ([veja abaixo](#baixada-fluminense-até-que-ano-vão-os-batismos)). Os batismos de Paracambi que foram vistos param por volta de dezembro de 1927. Leia o começo de um assento antes de folhear: ele diz a paróquia. Exemplo inventado: Rita Curió nasceu em Paracambi em 1940 e não está nesse livro. Isso não prova nada: pergunte na paróquia. Vistos os itens 1, 3 e 29 em 29/12/2026. A lista do site pode mudar. Dica de [ju-bi0207](https://github.com/ju-bi0207), na issue [229](https://github.com/jotage0410/genealogia-brasil/issues/229).
+
+### Baixada Fluminense: até que ano vão os batismos
+Serve para não gastar tempo procurando no FamilySearch um batismo que só está na paróquia ou na cúria.
+
+| Cidade e igreja | O que há no site |
+|---|---|
+| Nova Iguaçu, Santo Antônio de Jacutinga (a catedral) | batismos de 1764 a abril de 1931, com falhas. No filme 004594563 não há livro com o título de 1922 a 1924 |
+| Nilópolis, Nossa Senhora da Conceição | batismos de dezembro de 1929 a maio de 1933; casamentos de outubro de 1929 a dezembro de 1937 |
+| São João de Meriti | só óbitos, de 1728 a 1735 |
+
+1. Abra a [coleção da igreja católica do Rio, por cidade](https://www.familysearch.org/pt/search/image/index?owc=https://www.familysearch.org/service/cds/recapi/collections/1719212/waypoints&cc=1719212), com conta grátis. Escolha a cidade e a igreja: os anos estão no nome de cada livro.
+2. Para os livros de Nova Iguaçu de 1872 em diante, veja a [lista do filme 004594563](https://www.familysearch.org/pt/records/images/search-results?page=1&imageGroupNumbers=004594563).
+3. **Os dois últimos livros de Nova Iguaçu estão na lista como Paracambi.** São o item 28, de março de 1929 em diante, com o título "Registros de Nascimentos", e o item 29. O item 29 diz "março de 1930 a maio de 1950", mas a folha do fim é de abril de 1931. As datas dos anos 1950 estão só na margem, em anotação de casamento.
+4. A busca por nome não acha quem está nesses livros: ao abrir a imagem, o site avisa "Não há indexação disponível". Folheie pela data.
+
+Exemplo inventado: Rita Curió nasceu em Nova Iguaçu em 1942. O batismo dela não está no site, em livro nenhum desta lista: peça à paróquia ou à cúria.
+
+*Engana* porque a lista pode crescer, e porque o batismo pode ter sido feito em outra cidade ou anos depois. Visto em 29/12/2026: abri a lista das três cidades e, no item 28 e no 29, uma folha do começo ou do meio e uma do fim. Os outros anos são os dos títulos. Dica de [rodrigoleonessa](https://github.com/rodrigoleonessa).
 
 ## Presencial
 

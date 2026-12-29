@@ -64,6 +64,29 @@ Só fiz buscas na transcrição e abri folhas soltas: não li nenhum desses livr
 
 **Quando engana:** há Limoeiro em Pernambuco e Limoeiro do Norte no Ceará. Imagem restrita não entra na busca: no livro de 1950 a 1954, a busca deu zero para uma família que tem registro nele. E o ano da lei não garante em que cartório a família foi: tente os dois.
 
+### Rio Largo: os livros de igreja estão em Santa Luzia do Norte
+
+No FamilySearch, Santa Luzia do Norte aparece como vila e município de 1830 a 1938, e Rio Largo como município só de 1938 em diante. O batismo feito em Rio Largo antes disso pode estar na lista do nome antigo.
+
+| Fonte | O que tem | Repare |
+|---|---|---|
+| FamilySearch, [igreja de Santa Luzia do Norte](https://www.familysearch.org/pt/records/images/search-results?place=3055335) | 10 livros. Batismos que começam em 1906, 1911, 1915, 1918, 1921 e 1926; casamentos que começam em 1912, 1922, 1933 e 1934 | A lista dá só uma data por livro, e não o fim. No filme 104260896, marcado como julho de 1926, a imagem 138 é de 27/12/1925, e as que vi depois dela têm cadeado. Li a lista inteira e duas imagens, em 29/12/2026 |
+| FamilySearch, [Rio Largo](https://www.familysearch.org/pt/records/images/search-results?place=3055337) | Cartório, com falhas: nascimentos de 1894 a janeiro de 1920, casamentos de 1889 a 1920, óbitos de 1889 a 1924. E casamentos da igreja de Utinga, de 1947 a 1956 | Só li a lista, em 29/12/2026 |
+
+**Exemplo inventado:** Rita Curió nasceu em Rio Largo em 1924. O batismo se procura nos livros de Santa Luzia do Norte, e o assento diz "em Rio Largo, baptizei".
+
+### Porto Calvo: um índice de batismos com o rótulo "Maceió"
+
+O filme **005537397** está na [lista de Maceió](https://www.familysearch.org/pt/records/images/search-results?place=3055303) como "Batismos 1921-1930, Livro-08". Nas páginas que li, é um índice manuscrito de batismos de Porto Calvo, Jundiá, Jacuípe e Campestre. Traz o nome, o lugar, os pais, os padrinhos, o livro, a folha e o número.
+
+1. Na lista de Maceió, escreva o ano em "Data", escolha-o na lista que abre e clique em "Atualizar".
+2. Abra o filme 005537397. O ano está no alto de cada página, e as letras vêm em ordem dentro do ano.
+3. Anote livro, folha e número, para pedir ou procurar o assento.
+
+**Exemplo inventado:** Bento Jatobá foi batizado em Jundiá em 1929. Vá às páginas de 1929, letra B.
+
+**Quando engana:** a busca por nome não trouxe nada nesse filme, então é preciso folhear. O fim tem cadeado, já em 1930. Li só três imagens, de 1929 e 1930, em 29/12/2026: não sei se os outros anos cobrem os mesmos lugares. Dica de [reuterfrancadesigner-create](https://github.com/reuterfrancadesigner-create), no [PR 311](https://github.com/jotage0410/genealogia-brasil/pull/311).
+
 ## Arquivo Público de Alagoas: como pedir
 
 Fica em Maceió, na rua Sá e Albuquerque, em Jaraguá. Regras das [normas do Arquivo e dos formulários](https://www.arquivopublico.al.gov.br/servicos/atendimento), lidas em 28/12/2026. **Ainda não fiz um pedido:** não sei quanto demora na prática.
@@ -102,6 +125,7 @@ O batismo está nos livros com aviso de restrição, mas o casamento dos pais po
 - **"Sem aviso" no catálogo não garante tudo.** O livro pode ter imagens com cadeado dentro. E cadeado na primeira imagem não quer dizer que o livro todo está fechado.
 
 ## Falta escrever
+- Santa Luzia do Norte: até que ano vai cada livro, na imagem.
 - Batismos de Viçosa, casamentos da igreja de Viçosa fora dos livros 12 a 14 e casamentos de Capela, na imagem.
 - Como pedir busca no Arquivo Arquidiocesano de Maceió.
 - Quanto demora e o que responde o Arquivo Público de Alagoas a um pedido de longe.

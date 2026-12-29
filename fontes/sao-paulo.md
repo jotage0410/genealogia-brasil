@@ -76,6 +76,38 @@ Testado em 28/12/2026, com busca nos filmes 004632461 a 004632466 e imagens aber
 
 Exemplo inventado: Tiziano Jatobello, nascido por volta de 1850, chegou "lá por 1890". `sobrenome=Jatobel&chegada=1890` dá quatro nomes; o chefe de 40 anos está no livro 21, página 152; `L021_152.pdf` mostra a mulher e cinco filhos, o navio e a fazenda de destino. *Engana:* a lista repete nomes de uma página para outra; o navio do livro pode não ser o do passaporte; destino em branco é comum. Em 28/12/2026, o filtro de ano achou duas famílias que a busca sem ano não mostrava, conferidas pelas idades e pelos nomes dos filhos. No mesmo dia, o "Ver Mais" deu erro 500 numa ficha: aí o PDF resolve. Dica de [helommr](https://github.com/helommr), no [PR 165](https://github.com/jotage0410/genealogia-brasil/pull/165).
 
+### Santa Rita do Passa Quatro: o nome do fazendeiro cortado na matrícula
+
+Serve quando a coluna Destino da matrícula da Hospedaria traz o nome do fazendeiro cortado ou ilegível.
+
+1. Anote o que dá para ler do nome.
+2. Abra a [lista de fazendas de Santa Rita do Passa Quatro](http://www.imigrantesitalianos.com.br/FAZENDAS_SANTARITADOPASSAQUATRO.html), grátis e sem login. Ela reproduz o livro *Imagens da Época do Café*, de Carlos Alberto Del Bel Belluz (1991): fazendas e donos em 1887, e uma lista posterior de donos com os pés de café.
+3. Procure por um pedaço do sobrenome com Ctrl+F.
+
+**Exemplo inventado:** a matrícula diz "João Jatobá de Oliv...". A lista tem um só João Jatobá, de Oliveira.
+
+**Quando engana:** a lista com os pés de café não dá o nome da fazenda, e pai e filho podem ter o mesmo nome. É pista para saber em que fazenda procurar, não prova de que a família morou lá.
+
+Testado em 29/12/2026 com um nome cortado, que a lista completou. Não vimos o livro impresso. Dica de [bzangi](https://github.com/bzangi).
+
+### Ibitinga e Ibaté: dois livros de óbitos com o título errado
+
+Serve para achar óbito da igreja nessas cidades, e para não dizer "não achei" por ter aberto o livro errado. Os dois estão no FamilySearch, em **Imagens**, e pedem conta grátis.
+
+| O catálogo diz | O que é |
+|---|---|
+| Filme 004004570, item 7: "Ibitinga, casamentos paroquiais, 1886 a 1923" | **Óbitos** de Ibitinga, livro 1. Imagens 5 a 67: 1886 a abril de 1902. Imagens 68 a 102: 1920 a 1923. No fim está escrito "Continua no livro nº 2" |
+| Filme 004004569, item 1: "Ibitinga, óbitos paroquiais, 1906 a 1949" | Óbitos de **Ibaté**, em todas as imagens que abrimos |
+
+1. Abra o livro e leia as primeiras linhas de um registro: elas dizem a matriz e se é óbito, batismo ou casamento.
+2. Está em ordem de data. Pule de dez em dez imagens até chegar perto do ano.
+
+**Exemplo inventado:** Rita Curió morreu em Ibitinga em 1921. Procure no livro que o catálogo chama de casamentos, entre as imagens 68 e 102.
+
+**Quando engana:** de 1902 a 1920 não há óbito de Ibitinga nesses dois livros. Em 1922 o bispo autorizou copiar assentos de folhas soltas, então pode haver registro fora de ordem. Sete imagens do primeiro têm cadeado. Do segundo só abrimos quatro (7, 60, 90 e 120, de 150), e pode haver um trecho de Ibitinga.
+
+Testado em 29/12/2026, por amostra: 14 imagens do primeiro e 4 do segundo. Dica de [bzangi](https://github.com/bzangi).
+
 ## Presencial
 
 **Arquivo Público do Estado de São Paulo (APESP)**, em São Paulo ([arquivoestado.sp.gov.br](https://www.arquivoestado.sp.gov.br)). Guarda séries originais de maços de população, registro de terras, processos judiciais históricos, polícia (DEOPS) e documentos coloniais. Confirme regras de agendamento e reprodução na página oficial antes de ir e leve o pedido pronto (`modelos/PEDIDO-ARQUIVO.md`).

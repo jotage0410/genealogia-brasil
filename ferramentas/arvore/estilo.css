@@ -70,6 +70,7 @@ main>section{position:absolute;inset:0}
 .controles>*{pointer-events:auto}
 .seg{display:flex;border:1px solid var(--azul);border-radius:4px;overflow:hidden;background:#fff}
 .seg button{padding:0 15px;height:36px;color:var(--azul)}
+@media (max-width:1500px){.controles{gap:8px}.seg button{padding:0 12px}} /* no Windows a letra é mais larga: sem isto os controles passam por baixo dos botões */
 .seg button[aria-pressed=true]{background:var(--azul);color:#fff}
 .seg button:not([aria-pressed=true]):hover,.passos button:not(:disabled):hover{background:#eef3fc}
 .passos{display:flex;align-items:center;border:1px solid #9fb3d9;border-radius:4px;background:#fff;height:36px}

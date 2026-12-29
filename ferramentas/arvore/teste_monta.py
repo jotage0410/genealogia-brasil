@@ -174,6 +174,13 @@ class Vivos(Base):
             self.assertFalse(vivo, p)
             self.assertEqual(avisos, [], p)
 
+    def test_data_que_vai_ate_um_ano_recente_nao_prova_que_morreu(self):
+        for p in ({'nasc': {'texto': 'entre 1900 e 1950'}}, {'nasc': {'ano': 1900, 'texto': 'entre 1900 e 1950'}}, {'anos': 'nasceu entre 1900 e 1950'},
+                  {'nasc': {'texto': 'batizado entre 05/1900 e 06/1950'}}, {'nasc': {'texto': 'depois de 1900'}}, {'anos': 'nasceu depois de 1950'}):
+            self.assertTrue(self.situacao(**p)[0], p)
+        for p in ({'nasc': {'texto': 'entre 1880 e 1890'}}, {'nasc': {'ano': 1901, 'texto': '12/05/1901, registrado depois de 1950'}}, {'anos': 'nasceu depois de 1900, morreu em 1980'}):
+            self.assertFalse(self.situacao(**p)[0], p)
+
     def test_vivo_perde_o_resto_da_ficha(self):
         self.situacao(nasc={'ano': 1950, 'lugar': 'recife'}, historia=['Mora na rua das Flores.'])
         self.assertNotIn('rua das Flores', self.monta()[0])
@@ -187,6 +194,14 @@ class Vivos(Base):
         self.assertFalse({'anos', 'nota'} & set(zeca))
         self.assertEqual((nina['vivo'], nina['anos']), (False, '1938 a 1990'))
         self.assertTrue(any('Zeca' in a for a in avisos))
+
+    def test_irmao_com_data_que_vai_ate_um_ano_recente(self):
+        irmaos = [{'nome': f'Irmão{i} Jequitibá', 'sexo': 'M', 'anos': a, 'nota': 'Mora na rua do Cedro.'} for i, a in enumerate(
+            ('nasceu entre 1900 e 1950', 'nasceu depois de 1900', 'nasceu entre 1880 e 1890'))]
+        self.grava(pessoas={'pessoas': [{'pos': 1, 'nome': 'Clara Sabiá', 'vivo': True}, {'pos': 2, 'nome': 'Renato Jequitibá', 'nivel': 'certo', 'anos': '1920 a 2001', 'irmaos': irmaos}]})
+        _, d, _, _ = self.monta()
+        self.assertEqual([x['vivo'] for x in d['pessoas'][1]['irmaos']], [True, True, False])
+        self.assertEqual(['nota' in x for x in d['pessoas'][1]['irmaos']], [False, False, True])
 
     def familia_com_tios(self):
         self.grava(pessoas={'pessoas': [

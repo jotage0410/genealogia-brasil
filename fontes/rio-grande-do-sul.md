@@ -27,6 +27,7 @@ Quem conferiu e quando: brunomartinsmv, dezembro de 2026. Os passo a passo com d
 | [Nomes de rua de Caxias do Sul](https://ruas.camaracaxias.rs.gov.br/DenominaRuas.nsf/PESQ-RUAS?OpenForm) e as [leis da Câmara](https://liquid.camaracaxias.rs.gov.br/portalliquid/Pasta/Documentos/113) | Quem virou nome de rua, com o bairro. O processo da lei costuma ter a biografia | Grátis, sem cadastro. Procure o sobrenome em **Nome**. Depois, nas leis, abra **Pesquisa** e digite só o número da lei em **Pesquisar Texto**. Exemplo inventado: rua Bento Jatobá | testado em 29/12/2026: três processos, de 1966 e 1976. *Engana:* um anexo estava na pasta da lei seguinte, e a biografia foi escrita muito depois. Dica de [lucianolbasso-svg](https://github.com/lucianolbasso-svg), na issue [212](https://github.com/jotage0410/genealogia-brasil/issues/212) |
 | [Cemitério João XXIII](https://www.cemiteriojoao.com.br/localizacao), Porto Alegre | Localização do jazigo pelo nome | Grátis, sem cadastro. Busque o sobrenome e compare a referência das fichas | testado em 29/12/2026: sem pais e sem data. *Engana:* mesmo jazigo sugere parentesco, não prova. Dica de [lucianolbasso-svg](https://github.com/lucianolbasso-svg), na issue [212](https://github.com/jotage0410/genealogia-brasil/issues/212) |
 | [Jornais do MuseCom de A a Z](https://biblio.cultura.rs.gov.br/cgi-bin/koha/opac-detail.pl?biblionumber=246053), Museu da Comunicação, Porto Alegre | Catálogo em PDF: que jornais o museu guarda, por cidade e ano | Serve para escolher o jornal antes de ir ou de pedir. Não traz o texto. Exemplo inventado: para uma nota de 1949, veja se há *Correio do Povo* daquele ano | três séries da capital conferidas no catálogo em 29/12/2026; pode faltar exemplar. Dica de [lucianolbasso-svg](https://github.com/lucianolbasso-svg), na issue [209](https://github.com/jotage0410/genealogia-brasil/issues/209) |
+| [Museu Antropológico Diretor Pestana](https://madp.unijui.edu.br/acervo/fundos-e-colecoes/), Ijuí | Noroeste do estado: índices de sobrenomes em PDF (fotos e papéis de família), o *Cotrijornal* (1973 a 1994) para ler na tela, e o *Correio Serrano* (1917 a 1988) e o *Die Serra Post* (1921 a 1978) por pedido | Grátis para buscar, sem conta. [Passo a passo](#ijuí-e-o-noroeste-índices-de-sobrenomes-e-jornais-do-museu) | testado em 29/12/2026: os três índices abriram com texto, e um sobrenome que estava em uma edição do jornal voltou na busca. Pedido ao museu não testado |
 | [Hemeroteca Digital Brasileira](https://memoria.bn.gov.br/hdb/uf.aspx), Biblioteca Nacional | Jornais históricos gaúchos (Porto Alegre, Rio Grande, Pelotas, Bagé, Santa Maria e interior, séculos 19 e 20) | Grátis no navegador; pede código de verificação ao abrir páginas | exige navegador e código; não testado aqui |
 
 ### APERS: achar o inventário e o testamento pelo sobrenome
@@ -42,7 +43,7 @@ Exemplo inventado: a busca por `Jatobá` traz o testamento de Bento Jatobá, com
 *Engana* de quatro jeitos. A busca é por som e mistura sobrenomes parecidos. A comarca pode ser a da cidade vizinha: olhe também o município. Data `01/01` parece só preenchimento: conte com o ano. E o mesmo nome pode aparecer como morto e como inventariante, o que pode ser erro do índice. Testado em 28/12/2026.
 
 ### Colonos chegados a Porto Alegre de 1857 a 1863
-O livro diz o dia da chegada e a colônia de destino. Tem um índice datilografado por sobrenome, mas a busca por nome do FamilySearch pode não mostrar: é preciso folhear.
+O livro diz o dia da chegada e a colônia de destino. Tem um índice datilografado por sobrenome. A busca comum por nome pode não mostrar este livro, mas a busca por texto entra no filme: [comece por ela](#o-mesmo-filme-pela-busca-de-texto) e folheie se vier zero.
 
 1. Abra o [filme 008162683](https://www.familysearch.org/search/film/008162683?cat=1148359) com a conta aberta. São 3.181 imagens; este livro é o item 3.
 2. Fique nas miniaturas. A primeira imagem do filme tem cadeado, e abrir por ela dá "Image Restricted".
@@ -53,6 +54,27 @@ O livro diz o dia da chegada e a colônia de destino. Tem um índice datilografa
 Exemplo inventado: o índice diz "Jatobá, Bento, 9". A página 9 está na imagem 348.
 
 *Engana* de dois jeitos. Nas páginas lidas de 1857, a família aparece só com o nome do chefe e o número de pessoas; nas de 1859, cada pessoa tem nome e idade. E os nomes estão aportuguesados: teste as variações.
+
+### O mesmo filme pela busca de texto
+Procura um sobrenome no filme 008162683, inclusive no índice datilografado, sem folhear.
+
+1. Com a conta aberta, copie este endereço e troque `Sobrenome`: `https://www.familysearch.org/pt/search/full-text/results?q.groupName=008162683&q.text=%2BSobrenome`. O `%2B` é o sinal de `+`, que obriga a palavra a aparecer.
+2. Abra cada resultado e leia a imagem.
+3. Quer o vapor e o dia? Eles ficam na primeira folha daquela chegada. Volte as folhas até achar o cabeçalho preenchido.
+
+Exemplo inventado: `%2BJatobá` traz a folha do índice e a folha onde está Bento Jatobá. O vapor aparece algumas folhas antes.
+
+*Engana* porque a leitura automática erra muito em letra de mão: zero não prova ausência. Olhe também o índice datilografado. O vapor anotado é o de Rio Grande a Porto Alegre, não o navio da Europa. Testado em 29/12/2026 com um sobrenome: vieram a folha do índice e a da passageira, conferidas na imagem. Dica de [mauricioblum](https://github.com/mauricioblum), no [PR 262](https://github.com/jotage0410/genealogia-brasil/pull/262).
+
+**Chegou entre 1854 e 1857?** Pelas datas da [relação de códices do AHRS](https://acervos.cultura.rs.gov.br/downloads/br-rs-ahrs-img.pdf), o registro de São Leopoldo (C-333) vai até 1853, e o de Porto Alegre (C-234) começa em 19/06/1857. Para o meio, peça ao arquivo a busca do sobrenome nestes:
+
+| Códice | O que é | Anos |
+|---|---|---|
+| C-075 | transporte de colonos da capital a São Leopoldo | 1855 a 1858 |
+| C-091 | transporte de colonos de Rio Grande à capital | 1852 a 1858 |
+| C-347 | dívida colonial de São Leopoldo, com índice | 1847 a 1859 |
+
+Destes três li só a descrição na relação, em 29/12/2026. Não vi os livros.
 
 ### Chegada a São Leopoldo: quem veio no mesmo grupo
 Dá o dia da chegada à colônia e quem veio junto, até cunhado e enteado com outro sobrenome.
@@ -118,6 +140,21 @@ Serve para família da Serra Gaúcha. Tudo no FamilySearch, com conta grátis.
 Exemplo inventado: `+"JATOBÁ" +lote` traz Bento Jatobá, 40 anos, a mulher Rita e cinco filhos, com o dia da chegada e o número do lote.
 
 *Engana* porque sobrenome igual não basta: compare a mulher, os filhos e as idades. Testado em 28/12/2026: duas famílias já conhecidas voltaram, com chegada em 1887, e o lote de uma delas apareceu também no livro de colonização. Dica de [pauli-cc](https://github.com/pauli-cc), na [issue 92](https://github.com/jotage0410/genealogia-brasil/issues/92).
+
+### Ijuí e o Noroeste: índices de sobrenomes e jornais do museu
+O Museu Antropológico Diretor Pestana, em Ijuí, guarda fotos, jornais e papéis doados por famílias da região. Serve para saber, sem sair de casa, se há ali algo com o sobrenome procurado.
+
+1. **Papéis de família.** Abra o índice [de A a M](https://madp.unijui.edu.br/wp-content/uploads/2021/10/AI-0.3-GENEALOGIA-A-M-pesquisa-online.pdf) ou [de N a Z](https://madp.unijui.edu.br/wp-content/uploads/2021/10/AI-0.3-GENEALOGIA-N-Z-e-Geral-pesquisa-online.pdf) e procure o sobrenome com Ctrl+F. Ele descreve cada papel da pasta: certidão, passaporte, carta, árvore genealógica. O fim do segundo tem papéis avulsos, de sobrenomes variados.
+2. **Fotos.** Faça o mesmo no [índice de sobrenomes das fotos](https://madp.unijui.edu.br/wp-content/uploads/2021/10/Iconografico-Indice-de-SOBRENOME-Atual.pdf), de 483 páginas.
+3. **Jornal na tela.** Na [busca do acervo](https://atom.unijui.edu.br/index.php/informationobject/browse?topLod=0), escreva o sobrenome no campo do alto e dê Enter. Ela lê também o texto do [*Cotrijornal*](https://atom.unijui.edu.br/index.php/cotrijornal), jornal da cooperativa Cotrijuí, com agricultores da região. Abra a edição, clique na capa para abrir o PDF e use Ctrl+F.
+4. **Jornais por pedido.** O *Correio Serrano* e o *Die Serra Post*, este em alemão, não estão nessa busca. O [índice de jornais](https://atom.unijui.edu.br/index.php/image-01-277) diz os anos guardados.
+5. **Peça a cópia** pelo formulário da página [Pesquise](https://madp.unijui.edu.br/pesquise/), com o código que está no índice. Há taxa, informada depois do pedido. A [página do museu no acervo](https://atom.unijui.edu.br/index.php/museu-antropologico-diretor-pestana-madp) diz que esses três jornais saem sem taxa. Em 29/12/2026 havia aviso de recesso, com volta em 29/01/2027.
+
+Exemplo inventado: o índice de A a M traz "JATOBÁ, Família", com o código da pasta e a linha "Certidão de casamento de Bento Jatobá". Com o código, peça a cópia ao museu.
+
+*Engana* de quatro jeitos. Os índices só listam: a imagem quase nunca está na internet. Dentro de cada letra, os papéis de família não seguem a ordem alfabética, então use Ctrl+F. Nove das 219 edições do *Cotrijornal* não voltaram na busca por palavras comuns no jornal; abri cinco delas e eram só imagem, sem texto. São elas: maio de 1978; maio, junho, julho, setembro e outubro de 1985; maio-junho de 1986; agosto de 1991; maio-junho de 1994. Para essas, folheie ou passe o PDF por `ferramentas/pdf_texto.py --ocr`. E há muita foto e notícia recente, com gente que pode estar viva: use só para quem já morreu.
+
+Testado em 29/12/2026: os três índices abriram e têm texto. Um sobrenome lido em uma edição de 1982 voltou na busca do acervo, com essa edição entre os resultados. O pedido de cópia, não testamos. Dica de [Avila237](https://github.com/Avila237), no [PR 322](https://github.com/jotage0410/genealogia-brasil/pull/322).
 
 ### Cachoeira do Sul: livros de notas com outro título
 No FamilySearch, livros do tabelião de Cachoeira do Sul, de 1820 a 1888, aparecem como "Registros de escravidão". Quem procura escritura não abre. Eles trazem vendas de campo, hipotecas e procurações, e servem para achar parentes, vizinhos e terras de antes do registro civil.
@@ -261,6 +298,26 @@ Exemplo inventado: Bento Jatobá, evangélico, nasceu em São Leopoldo em 1845 e
 
 *Engana:* é tradução, e não a imagem do livro. Visto em 28/12/2026: só os títulos no catálogo. Não abri os livros, e não sei quais picadas cada um cobre. Dica de [bruschu](https://github.com/bruschu), no [PR 178](https://github.com/jotage0410/genealogia-brasil/pull/178).
 
+### Evangélicos de Dois Irmãos: os livros e a tradução
+Serve para família evangélica que não está no cartório nem nos livros católicos. O [catálogo do FamilySearch](https://www.familysearch.org/en/search/catalog/koha:1058859) descreve o conjunto como *Kirchenbuch, 1782-1956*. Ele tem tradução datilografada em português, com índices.
+
+| O que | Anos |
+|---|---|
+| Lista de imigrantes | 1782 a 1850 |
+| Batismos | 1827 a 1942 |
+| Casamentos | 1851 a 1942 |
+| Óbitos | 1862 a 1942 |
+
+Os lugares são Dois Irmãos, Picada Verão, Walachai, Boa Vista do Herval e Padre Eterno.
+
+1. Abra o título no catálogo e anote o filme e o item do que você quer. Os filmes são o 2124628 e o 2244219.
+2. Na conta comum, as imagens não abriram. Pergunte num centro FamilySearch se lá abre, ou peça à comunidade evangélica a página do sobrenome.
+3. No pedido, dê o nome, o ano aproximado e o lugar. Peça a tradução e também a foto do original.
+
+Exemplo inventado: Bento Jatobá, evangélico, morreu em Dois Irmãos por volta de 1880, antes do cartório. Peça os óbitos de 1878 a 1882 com o sobrenome Jatobá.
+
+*Engana:* a tradução do livro II se diz provisória, sem revisão, então confira no original. Visto em 29/12/2026: só a descrição no catálogo. Os grupos de imagens 8019306 e 8019312 responderam "Unable to Display Image Group", e não li os livros. Dica de [mauricioblum](https://github.com/mauricioblum), no [PR 263](https://github.com/jotage0410/genealogia-brasil/pull/263).
+
 ### Colônia alemã católica: o casamento pode dizer a aldeia
 O assento traz os pais dos noivos. Quando um deles nasceu na Europa, pode trazer também a aldeia e o bispado. Isso dá o que falta para procurar o batismo lá.
 
@@ -302,6 +359,26 @@ Exemplo inventado: o texto diz "folha 30, 2 de maio de 1753, Rita, filha de Bent
 *Engana* porque a transcrição pode deixar coisa de fora. Em um casamento, ela dizia que não havia avós, e a imagem trazia os dois avôs do noivo. Em outro caso, trocou a vila de origem do pai. Testado em 29/12/2026: seis batismos e dois casamentos achados pela folha. Cinco batismos e um casamento foram lidos na imagem, e os outros dois só na transcrição automática do site. Dica de [Anamolia](https://github.com/Anamolia), no [PR 248](https://github.com/jotage0410/genealogia-brasil/pull/248).
 
 O livro de casamentos de 1748 a 1777 também tem a primeira imagem fechada e as outras que testamos abertas. No de óbitos que começa em 1748, abriram as duas páginas que procuramos. Um dos óbitos dizia de quem a pessoa era viúva.
+
+### Porto Alegre: qual livro de batismo abrir, 1844 a 1858
+Serve para não procurar a criança no livro errado, nem concluir que o livro não existe. A Matriz (Madre de Deus) e o Rosário tinham livros separados para crianças livres e para escravizadas, e o título no FamilySearch não avisa.
+
+| Igreja | Crianças | Anos | Filme | Transcrição |
+|---|---|---|---|---|
+| Matriz | livres | 1849 a 1858 | 004016117, item 3 | sim, em volume estragado |
+| Rosário | livres | 1844 a 1850 | 004016120, item 2 | não achei |
+| Rosário | livres | 1850 a 1856 | 004016120, item 3 | não achei |
+| Matriz | escravizadas | 1850 a 1864 | 004635551, item 2 | sim |
+| Rosário | escravizadas | 1844 a 1858 | 004016123, item 6 | sim |
+
+1. Comece pela igreja que a família usou em outro registro. Não achou? Veja a outra, e também Viamão.
+2. O livro de crianças livres da Matriz está guardado como "São Francisco dos Casais". Na minha busca de imagens por "Porto Alegre", ele não veio. Abra [esta busca](https://www.familysearch.org/pt/search/full-text/results?q.text=%2BJoaquina&q.groupName=004016117&count=100), com conta grátis, e toque em um resultado com "1849-1858" no título. Dentro do livro, o campo "Imagem" leva às outras páginas.
+3. Livro com transcrição: no mesmo endereço, troque `Joaquina` pelo nome que procura e `004016117` pelo filme da tabela. O `%2B` é o sinal de `+`, que obriga o nome a aparecer. O filme 004016117 traz também batismos de 1840 a 1849.
+4. Livro sem transcrição: folheie pela margem, onde está o nome da criança.
+
+Exemplo inventado: Bento Jatobá batizou um filho no Rosário em 1852. A irmã Rita não está lá. Antes de desistir, procure no livro da Matriz de 1849 a 1858.
+
+*Engana* porque a transcrição erra: zero na busca não prova ausência. "Faça sua busca novamente" é erro do site, não é zero. Testado em 29/12/2026: abri os cinco livros. No de 1850 a 1856 do Rosário, folheei quase todas as margens. No da Matriz, li cerca de 25 das 347 imagens. Nos de escravizados, só páginas de amostra. Dica de [bruschu](https://github.com/bruschu).
 
 ## Cuidados daqui
 
