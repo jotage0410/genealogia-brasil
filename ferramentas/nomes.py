@@ -52,11 +52,13 @@ andre andrea andreas
 antonia ant.a antonietta
 antonio ant.o anton
 baptista batista bap.ta bapt.a battista
+barbara barbora barb.a
 bartolomeu bartholomeu barth.eu bartolomeo
 bento b.to benedetto
 bernarda
 bernardino bern.no bernard.no
 bernardo bern.do bernard.o
+brigida brizida brisida
 caetano caet.o gaetano
 candida
 candido
@@ -74,11 +76,13 @@ domingos dom.os doming.os domenico
 eduardo
 elisa eliza elisia
 emilia em.a
+escolastica escholastica scholastica
 estacio
 estevao estevam est.vam stefano
 eugenia
 eugenio
 eulalia
+ezequiel ezechiel
 felicia felicidade
 felipe filipe philippe phelippe felippe filippo
 fernando fern.do ferdinando
@@ -94,8 +98,11 @@ gregorio greg.o
 guilherme guilh.e guglielmo wilhelm
 helena elena
 henrique henr.e enrico heinrich
+hermenegildo ermenegildo hermenigildo
+ildefonso idelfonso
 inacia ignacia ign.a ign.ca
 inacio ignacio ign.o ign.co ignazio
+ines ignez ignes inez agnes agnese
 isabel izabel ysabel iz.el izab.el isab.el isabella elisabetta
 jacinta jacintha hyacintha
 jacinto jacintho hyacintho
@@ -125,6 +132,7 @@ luisa luiza l.za luigia
 libania
 luciana
 luciano
+madalena magdalena magd.a maddalena
 manoel manuel m.el man.el mel manel
 manoela manuela m.la man.la
 margarida marg.da margherita margarete
@@ -132,6 +140,7 @@ maria m.a mar.a
 mariana marianna mar.na marian.a
 martinho mart.o martino martin
 mateus matheus math.s matteo
+micaela michaela
 miguel mig.el michele michael
 narcisa
 narciso
@@ -141,10 +150,12 @@ paulina
 paulino
 paulo paolo paul
 pedro p.o ped.o pietro peter
+petronilha petronila petronilla
 quiteria quit.a
 rafael raphael raffaele
 raimunda raymunda
 raimundo raymundo
+raquel rachel rachele
 rita
 rosa roza rosina
 salvador salv.or salvatore

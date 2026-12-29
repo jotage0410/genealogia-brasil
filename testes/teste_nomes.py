@@ -255,6 +255,12 @@ class Aparece(Base):
         for x in ("M.el", "Gequitiba", "Inácio Jequitibá"):
             self.assertIn(x, s)
 
+    def test_prenome_com_grafia_antiga(self):
+        for hoje, antiga in (("Inês", "Ignez"), ("Madalena", "Magdalena"), ("Raquel", "Rachel"), ("Escolástica", "Escholastica"), ("Bárbara", "Barbora"),
+                             ("Ezequiel", "Ezechiel"), ("Petronilha", "Petronilla"), ("Hermenegildo", "Ermenegildo"), ("Ildefonso", "Idelfonso")):
+            self.nomes("anotar", f"{hoje} Gameleira")
+            self.assertIn(f"{hoje} Gameleira", self.partes(f"compareceu {antiga} Gameleira").get("QUEM DA LISTA APARECE", ""), antiga)
+
     def test_joao_nao_e_joana(self):
         self.nomes("anotar", "Joana Gameleira")
         self.assertNotIn("Joana Gameleira", self.partes("compareceu João Gameleira").get("QUEM DA LISTA APARECE", ""))
