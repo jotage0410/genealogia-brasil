@@ -246,6 +246,25 @@ Exemplo inventado: a busca por Bento Jatobá traz só a assinatura dele no alto 
 
 *Testado* em 28/12/2026: um óbito de 1876 lido na imagem, achado pela assinatura de um sobrinho. *Engana* porque a transcrição erra nomes e idades, e as duas primeiras imagens têm cadeado. Não li o livro inteiro. Dica de [henriquedpl](https://github.com/henriquedpl), no [PR 186](https://github.com/jotage0410/genealogia-brasil/pull/186).
 
+### Pelotas, 2º distrito: óbitos, e o índice que poupa a leitura do livro
+Os óbitos da zona rural perto da cidade (Costa do Retiro, Areal, Catovelo, Boa Vista) não estão nos livros do 1º distrito. No FamilySearch, com conta grátis, estão no filme **004092581**, com o nome de um posto ou de um jornalista no título, e não o do distrito.
+
+| Livro | Anos | Índice da letra J |
+|---|---|---|
+| item 5 | 03/1908 a 09/1911 | não conferido |
+| item 7 | 18/07/1914 a 04/01/1918 | imagem 216 |
+| item 8 | 05/01/1918 a 06/11/1921 | imagem 217 |
+
+1. Abra o livro e vá às últimas vinte imagens: há um índice por letra, pelo **primeiro nome**, com a folha.
+2. Leia a letra na imagem. Em poucos minutos você vê se a pessoa aparece em quase quatro anos de óbitos.
+3. O declarante não entra no índice. Para achar o avô vivo que foi declarar a morte de um neto, use a [busca de texto](https://www.familysearch.org/en/search/full-text/), com o nome entre aspas e a cidade.
+
+Exemplo inventado: Bento Jatobá não está na letra B do índice. É sinal de que não morreu ali naqueles anos, mas não prova: o índice pode ter pulado alguém ou escrito o nome de outro jeito. Já a busca `+"Bento Jatobá" +Pelotas` traz o óbito de um neto que ele declarou em 1916: estava vivo.
+
+Em Canguçu, nos óbitos da sede (filme 004197444, itens 8 e 9, 1923 a 1932), o índice por letra fica no **começo** do livro.
+
+*Testado* em 28/12/2026: a letra J dos itens 7 e 8 e dos dois livros de Canguçu, na imagem, e parte das transcrições. *Engana* porque não achei no site o livro de 07/11/1921 a maio de 1929: para esse intervalo, pergunte ao cartório. A busca por nome também mostra em 1922 ou 1925 óbitos que estão em livros de 1920 e de 1895: confira os anos no título do livro. Dica de [henriquedpl](https://github.com/henriquedpl).
+
 ## Não serviu
 
 - Ainda sem fontes registradas como fora do ar neste guia. Se algum catálogo ou formulário estadual deixar de abrir, anote aqui com a data.
