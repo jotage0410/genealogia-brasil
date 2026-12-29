@@ -580,6 +580,17 @@ Testado em 28/12/2026 num livro de notas de Camaquã, no Rio Grande do Sul, de 1
 
 Engana quando tio e sobrinho têm o mesmo nome: veja qual dos dois está presente no cartório. Dá só o intervalo da morte, não o dia. A busca às vezes responde "Try Your Search Again": isso é erro do site, não é zero. Dica de [henriquedpl](https://github.com/henriquedpl), no [PR 146](https://github.com/jotage0410/genealogia-brasil/pull/146).
 
+### Folha fechada no meio: pule e continue
+Em alguns livros, umas folhas soltas mostram "Image Restricted" e as outras abrem. Serve para não parar a leitura cedo, nem dar o livro como lido.
+
+1. Volte para a última imagem que abriu. Na folha fechada, a seta e a caixa do número somem.
+2. Na caixa, escreva o número da imagem **seguinte** à fechada e tecle Enter.
+3. Compare o número do registro antes e depois: a diferença diz quantos ficaram escondidos. Anote no diário.
+
+Exemplo inventado: Bento Jatobá procura um óbito de 1925. A imagem 50 está fechada, a 49 termina no registro 100 e a 51 começa no 102. Só falta ver o 101.
+
+*Engana:* a seguinte também não abre? Pode ser o livro inteiro. Isto não abre a folha fechada: ela só se vê num centro do FamilySearch, se lá abrir. Testado em 29/12/2026, num livro de óbitos do Rio com 203 imagens: quatro estavam fechadas, e as outras abriram. Dica de [ju-bi0207](https://github.com/ju-bi0207), na issue [367](https://github.com/jotage0410/genealogia-brasil/issues/367).
+
 ### Livro que parece aberto
 Um livro pode abrir só em parte, e a busca não avisa. O zero dele vale só para a parte aberta.
 1. Procure o lugar no **Catálogo**, e não só em Imagens. O Catálogo mostra também livros fechados, mas nem sempre põe o cadeado.

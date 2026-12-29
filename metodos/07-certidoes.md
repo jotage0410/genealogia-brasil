@@ -29,6 +29,8 @@ Exemplo inventado: Simão Jatobá nasceu em 1907 na Vila do Ipê e não está no
 
 Testado: as leis, lidas em 29/12/2026. E um livro paulista de nascimentos, lido página por página em dezembro de 2026: havia crianças do ano anterior e até adultos, um com mais de 70 anos. O livro especial de 1942 ainda não pedimos. Quem achar um, conte. Dica de [viniciusdsandrade](https://github.com/viniciusdsandrade), no [PR 321](https://github.com/jotage0410/genealogia-brasil/pull/321).
 
+**Procure também perto do casamento.** Quem não tinha registro podia ser registrado já adulto, pouco antes de casar. Já tem o casamento civil e não acha o nascimento? Olhe o livro de nascimentos do mesmo distrito nos meses **antes** do casamento. No texto completo, busque o nome do pai entre aspas com o da mãe, sem pôr ano. Exemplo inventado: Rita Curió casou em junho de 1915. Em março, o pai registrou o nascimento dela, de 1895, e disse os quatro avós. Testado em 29/12/2026, na imagem, em um caso da Paraíba: o registro saiu uns três meses antes do casamento, com os quatro avós. *Engana* porque nem todo noivo fez isso, e quem declara vinte anos depois erra o dia. Dica de [mandradegonzaga-glitch](https://github.com/mandradegonzaga-glitch), na issue [271](https://github.com/jotage0410/genealogia-brasil/issues/271).
+
 ## Breve relato ou inteiro teor
 - **Breve relato** é o resumo que vem na segunda via.
 - **Inteiro teor** copia tudo o que está no livro, inclusive quem declarou e o que foi anotado depois. É a que serve para genealogia.

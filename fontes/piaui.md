@@ -43,6 +43,20 @@ Testado em 29/12/2026, em um caso: o relatório bateu com as folhas lidas antes 
 
 Quando engana: genro, comprador ou vizinho pode estar na mesma sequência. Dica de [virgiliojr94](https://github.com/virgiliojr94).
 
+## Parnaíba, Luís Correia e Barra Grande: peça ao cartório
+No litoral, o FamilySearch quase não ajuda. Vimos com a conta aberta, em 29/12/2026:
+
+- **Luís Correia:** a [lista de imagens](https://www.familysearch.org/pt/records/images/search-results?place=3054184) está vazia, e o catálogo de Amarração, o nome antigo, também.
+- **Parnaíba:** a [lista](https://www.familysearch.org/pt/records/images/search-results?place=3054154) tem 18 grupos, mas todos são do cartório de **Piracuruca**, de 1889 a 1995. Procura gente de Piracuruca? Olhe ali.
+
+1. Nasceu ou casou em Parnaíba? Peça ao 1º Ofício do Registro Civil. O telefone de hoje está na [consulta do CNJ](https://justicaaberta.cnj.jus.br/produtividade-e-localizacao-de-serventias-extrajudiciais), que mostra também se há outro cartório na cidade.
+2. Nasceu em Luís Correia ou em Barra Grande? Peça em Luís Correia.
+3. Já tem uma certidão? Ela diz livro, folha e termo, e isso adianta o pedido.
+
+Exemplo inventado: Rita Curió casou em Parnaíba em 1965, e no FamilySearch não há nada. A segunda via vem com "Livro B-40, folha 10" e o nome das mães dos noivos.
+
+*Engana* porque a segunda via é copiada do livro e pode ter erro. Uma, pedida ao 1º Ofício, chegou com livro, folha e termo. Dica de [marcosveras](https://github.com/marcosveras), na issue [338](https://github.com/jotage0410/genealogia-brasil/issues/338).
+
 ## Jornais
 Títulos da Hemeroteca com o Piauí, com o número de cada um, na [lista](lista.md#jornais).
 
@@ -54,6 +68,8 @@ Não vi os livros de igreja. As três listas do FamilySearch acima só mostraram
 - **Regeneração era São Gonçalo.** Virou município em 1875, separado de Amarante ([ficha do IBGE](https://biblioteca.ibge.gov.br/visualizacao/dtb/piaui/regeneracao.pdf)). No INTERPI, o registro paroquial de 1854 está em "São Gonçalo/Amarante".
 - **Manoel Emídio só virou município em 1963**, separado de Bertolínia. Antes era o povoado de Canabrava do Félix ([ficha do IBGE](https://biblioteca.ibge.gov.br/visualizacao/dtb/piaui/manoelemidio.pdf)).
 - **Bertolínia se chamou Aparecida até 30/12/1943** ([ficha do IBGE](https://biblioteca.ibge.gov.br/visualizacao/dtb/piaui/bertolinia.pdf)). Procure com os dois nomes. Conferimos as duas datas nas fichas em 27/12/2026.
+- **Luís Correia se chamava Amarração.** Deixou de ser município em 1931 e entrou em Parnaíba, mudou de nome em 1935 e voltou a ser município em 1938 ([IBGE](https://cidades.ibge.gov.br/brasil/pi/luis-correia/historico)). **Barra Grande** fica em Cajueiro da Praia, separado de Luís Correia por lei de 1995 e instalado em 1997. Exemplo inventado: Bento Jatobá nasceu em Barra Grande em 1935. Procure em Parnaíba e em Luís Correia, e não em Cajueiro da Praia. Dica de [marcosveras](https://github.com/marcosveras), na issue [339](https://github.com/jotage0410/genealogia-brasil/issues/339).
+- **Diários da Justiça do Piauí:** a [busca por nome](https://transparencia.tjpi.jus.br/diarios) acha edital de inventário e de alvará. Ele pode trazer mãe e filha no mesmo processo, o que ajuda a provar o parentesco. *Engana* porque aparece gente viva, que não se pesquisa. Visto em dezembro de 2026, na mesma issue.
 - **Rótulo com data errada em Jerumenha.** O grupo 005378727 está no catálogo como casamentos de setembro de 1945 a março de 1946, mas os casamentos com data que vi no índice são de 1901 a 1905. Não conferi na imagem.
 - A lista mostra só o que está ligado àquele lugar. Pode haver livro guardado com o nome de uma cidade vizinha, que não olhei.
 
