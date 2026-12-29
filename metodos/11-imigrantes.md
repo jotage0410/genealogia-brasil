@@ -52,6 +52,8 @@ O decreto autoriza a carta, mas não prova que ela foi entregue. Também não d�
 
 Exemplo inventado: a carteira de Bento Jatobá parecia dizer que ele chegou em 1938, mas ele casou no Brasil em 1919. A carteira profissional trazia 1913. *Engana* porque a chegada era declarada de memória, muitos anos depois. Testado em 27/12/2026 com as duas carteiras de uma pessoa: a data da profissional bateu com o passaporte, tirado semanas antes. Dica de [rodrigoleonessa](https://github.com/rodrigoleonessa), no [PR 66](https://github.com/jotage0410/genealogia-brasil/pull/66).
 
+**Registro de estrangeiros em recibos municipais.** O [art. 157 do Decreto 3.010 de 1938](https://www2.camara.leg.br/legin/fed/decret/1930-1939/decreto-3010-20-agosto-1938-348850-publicacaooriginal-1-pe.html) previa menção à prova de registro em atos de repartições públicas, inclusive ao receber tributos. Procure o contribuinte no livro de lançamentos e use data e número da guia para localizar o recibo ou requerimento. Por exemplo, para um lavrador fictício em 1943, confira se o canhoto cita certidão ou carteira e quem pagou. Testei a norma e um catálogo municipal. A anotação em recibo ainda precisa ser verificada. O livro pode só indicar nome e valor.
+
 **A folha da hospedaria traz outra família?** O índice de São Paulo pode ter dado o livro errado.
 1. Leia a data escrita no alto da folha. Compare com o dia da chegada que o índice dá.
 2. Não bateu? Deixe o número da folha como está e troque só o livro, um para trás e um para a frente, no endereço `https://www.museudaimigracao.org.br/uploads/portal/acervo/livros/pdfs/LNNN_FFF.pdf`. O livro e a folha têm três algarismos cada.
