@@ -21,6 +21,11 @@ class Grafias(unittest.TestCase):
         for nome, espera in [("Menezes", "meneses"), ("Moraes", "morais"), ("Sylva", "silva"), ("Philippe", "filippe"), ("Assunção", "asuncao")]:
             self.assertIn(espera, grafias.variantes(nome), nome)
 
+    def test_consoante_que_nao_se_le(self):
+        for nome, espera in [("Batista", "baptista"), ("Baptista", "batista")]:
+            self.assertIn(espera, grafias.variantes(nome), nome)
+            self.assertTrue(re.fullmatch(grafias.expressao(nome), espera), nome)
+
     def test_regex_pega_o_nome_e_as_variantes(self):
         for nome in ("Menezes", "Baptista", "Jatobá", "Araújo", "Conceição"):
             rx = re.compile(grafias.expressao(nome))
