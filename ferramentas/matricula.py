@@ -73,6 +73,8 @@ def ler(matricula):
 
 
 if __name__ == "__main__":
+    from saida import acentos
+    acentos()
     if len(sys.argv) < 2 or sys.argv[1] in ("-h", "--help"):
         sys.exit(__doc__)
     try:

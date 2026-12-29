@@ -779,7 +779,7 @@ def main(argv=None):
     fotos = pathlib.Path(o.fotos) if o.fotos else dados.parent / 'fotos'
     saida = pathlib.Path(o.saida) if o.saida else dados.parent / ('arvore-sem-vivos.html' if o.sem_vivos else 'arvore.html')
     if hasattr(sys.stdout, 'reconfigure'):
-        sys.stdout.reconfigure(errors='replace')
+        sys.stdout.reconfigure(encoding='utf-8', errors='replace')
     pagina, avisos, n = monta(dados, fotos, o.sem_vivos)
     saida.write_text(pagina, 'utf-8')
     print(f'{saida}  {len(pagina.encode()) / 1048576:.1f} MB. Pessoas: {n["pessoas"]}, documentos: {n["documentos"]}, fotos: {n["fotos"]}, lugares: {n["lugares"]}, histórias: {n["historias"]}.')
