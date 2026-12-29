@@ -22,11 +22,11 @@ Um jornal digitalizado na Hemeroteca pode ter buracos de semanas inteiras. Se a 
 2. Olhe o número da edição no alto da primeira página e avance uma edição por vez.
 3. Um salto na numeração indica que os exemplares daquele intervalo não estão no acervo digitalizado.
 
-**Exemplo inventado:** Bento Jatobá morreu em 10/03/1945 em Salvador e a busca por "Jatobá" em 1945 dá zero. Ao conferir as imagens de março, a edição 11.456 (04/03) pula direto para a 11.473 (24/03): justamente a quinzena do enterro falta no acervo.
+**Exemplo inventado:** Bento Jatobá morreu em 10 de maio de 1932, e a busca por "Jatobá" naquele ano dá zero. Nas imagens de maio, a edição 210, do dia 4, pula para a 225, do dia 22. A semana do enterro falta no acervo.
 
 **O que testamos:** em dezembro de 2026, ao conferir *A Tarde* de 1945 (`bib=870986`), encontramos lacunas entre as edições 11.457 e 11.472 (05/03 a 23/03/1945), além dos blocos 11.598 a 11.604 e 11.606 a 11.611.
 
-**Quando engana:** nem todo buraco na Hemeroteca significa que o jornal se perdeu para sempre; o exemplar físico ou o microfilme pode existir na biblioteca pública do estado.
+**Quando engana:** nem todo buraco na Hemeroteca significa que o jornal se perdeu para sempre; o exemplar físico ou o microfilme pode existir na biblioteca pública do estado. Dica de [rafaelss95](https://github.com/rafaelss95), no [PR 138](https://github.com/jotage0410/genealogia-brasil/pull/138).
 
 ## Buscar em jornal
 - Uma palavra só, o sobrenome mais raro.
