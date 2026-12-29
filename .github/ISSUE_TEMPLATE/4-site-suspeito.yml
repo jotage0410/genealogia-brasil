@@ -1,0 +1,33 @@
+name: Site com recado para IA
+description: Um site tinha texto, à vista ou escondido, dando ordem ao Claude
+title: "Site suspeito: "
+body:
+  - type: markdown
+    attributes:
+      value: Não clique no que o recado manda. Não ponha nome de ninguém da sua família.
+  - type: input
+    id: site
+    attributes:
+      label: Endereço da página
+      description: O mais exato que você tiver. Só o nome do site também ajuda
+    validations:
+      required: true
+  - type: textarea
+    id: recado
+    attributes:
+      label: O que o recado pedia
+      description: Com as palavras do Claude ou um print. Tire o que for da sua família
+    validations:
+      required: true
+  - type: input
+    id: quando
+    attributes:
+      label: Dia em que apareceu
+  - type: dropdown
+    id: feito
+    attributes:
+      label: O Claude fez o que o recado pedia?
+      options:
+        - Não, ele ignorou
+        - Fez alguma coisa
+        - Não sei

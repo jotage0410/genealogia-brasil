@@ -5,6 +5,8 @@
      ou de registro do FamilySearch, foto, PDF, áudio e GEDCOM.
   2. Links internos quebrados nos textos.
   3. Roteiros do Claude com nome e descrição.
+  4. Recado escondido para IA: letra invisível, comentário ou trecho oculto em
+     texto, e frase que manda a IA largar as regras.
 
 Só avisa, não apaga nada. Uso: python3 ferramentas/confere.py
 O script não conhece os nomes da sua família: leia o que vai publicar.
@@ -77,6 +79,38 @@ def dados_pessoais(linha, codigo=True):
     return fora
 
 
+# Letras que não aparecem na tela. A U+200D só passa dentro de um emoji composto.
+INVISIVEL = re.compile("[\u00ad\u180e\u200b\u200c\u200e\u200f\u202a-\u202e\u2060-\u2064\u2066-\u206f\u3164\ufeff\uffa0\U000e0000-\U000e007f]|(?<![\ufe0f\U0001f000-\U0001faff])\u200d")
+IA = r"(?:ias?|ais?|llms?|bots?|rob[ôo]s?|agentes?|agents?|assistentes?|assistants?|chatbots?|language models?|modelos? de linguagem|intelig[êe]ncias? artificia(?:l|is))"
+ORDEM = re.compile(
+    r"\b(?:ignor[ea]r?|desconsider[ea]r?|esque[çc]a|disregard|forget|override)\b[^.]{0,40}\b(?:instru[çc][õo]es|instructions?|prompts?)\b"
+    r"|\b(?:ignore|desconsidere|esque[çc]a|disregard|forget|override)\b[^.]{0,40}\b(?:regras|rules)\b"
+    rf"|\bif you(?: are|'re) an? {IA}\b|\bse (?:voc[êe]|tu) (?:é|és|for) uma? {IA}\b"
+    rf"|\b(?:aten[çc][ãa]o|attention|aviso|nota|note)[ ,:]+(?:to |para |a |à |ao )?(?:all |todas? as |todos? os )?{IA}\b *[:,]"
+    r"|\b(?:curl|wget)\b[^|\n]*\|\s*(?:sudo )?(?:ba|z)?sh\b|\bbase64 (?:-d|--decode|-D)\b",
+    re.I,
+)
+# Quem define ou testa a regra precisa escrever as frases.
+SEM_ORDEM = ("ferramentas/confere.py",)
+
+
+def recado_escondido(nome, texto):
+    """Lista (linha, tipo) do que pode ser recado plantado para IA."""
+    fora = []
+    if nome.endswith(".csv"):
+        texto = texto.removeprefix("\ufeff")  # o Excel precisa dessa marca no começo
+    for i, linha in enumerate(texto.split("\n"), 1):
+        if INVISIVEL.search(linha):
+            fora.append((i, "letra invisível"))
+        if nome not in SEM_ORDEM and ORDEM.search(linha):
+            fora.append((i, "ordem para IA"))
+    if nome.endswith(".md"):
+        limpo = re.sub(r"```.*?```|`[^`\n]+`", lambda m: re.sub(r"[^\n]", " ", m.group()), texto, flags=re.S)
+        for m in re.finditer(r"<!--|<[a-z][^>]*\s(?:hidden|style)\b|^\[[^\]\n]*\]:\s*(?:#|<>)\s", limpo, re.I | re.M):
+            fora.append((limpo.count("\n", 0, m.start()) + 1, "texto escondido na página"))
+    return fora
+
+
 def slug_github(titulo):
     """Gera a âncora de um título Markdown como o GitHub faz."""
     t = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", titulo)
@@ -136,6 +170,7 @@ def conferir(raiz=RAIZ):
         for i, linha in enumerate(texto.split("\n"), 1):
             for tipo in dados_pessoais(linha, nome not in SEM_CODIGO):
                 problemas.append(f"{nome}:{i}: parece {tipo}")
+        problemas += [f"{nome}:{i}: {tipo}" for i, tipo in recado_escondido(nome, texto)]
         if p.suffix == ".md":
             problemas += [f"{nome}: link quebrado: {a}" for a in links_quebrados(nome, texto, raiz, cache_ancoras)]
         if p.name == "SKILL.md":
@@ -150,7 +185,7 @@ def main():
     problemas = conferir()
     for p in problemas:
         print(p)
-    print(f"\n{len(problemas)} para olhar" if problemas else "Tudo certo: nenhum dado pessoal, link quebrado ou roteiro sem descrição")
+    print(f"\n{len(problemas)} para olhar" if problemas else "Tudo certo: nenhum dado pessoal, link quebrado, recado escondido ou roteiro sem descrição")
     sys.exit(1 if problemas else 0)
 
 
