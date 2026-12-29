@@ -11,6 +11,20 @@ Muita gente nasceu e só foi registrada décadas depois. Registro tardio erra ma
 
 Quando um avô não bate entre dois irmãos, peça o inteiro teor dos dois antes de mexer na árvore.
 
+## O que o escrivão era obrigado a escrever
+A lei dizia, item por item, o que entrava no livro. Serve para duas coisas: saber **que papel pedir** para achar um nome, e desconfiar quando falta algo que tinha de estar ali.
+
+**Nascimento**
+
+| Desde | Além do nome e da data, o livro tinha de trazer |
+|---|---|
+| 1º/01/1889 | de onde eram os pais, **o lugar onde eles casaram**, os quatro avós e se já tinha havido irmão com o mesmo nome, vivo ou morto ([Decreto 9.886, de 1888](https://www2.camara.leg.br/legin/fed/decret/1824-1899/decreto-9886-7-marco-1888-542304-publicacaooriginal-50566-pe.html), art. 58) |
+| 1º/05/1929 | o mesmo, e também o **cartório** onde os pais casaram ([Decreto 18.542, de 1928](https://www.planalto.gov.br/ccivil_03/decreto/1910-1929/d18542.htm), art. 68) |
+
+Não acha o casamento dos bisavós? O nascimento de qualquer filho deles deve dizer em que cidade foi.
+
+As regras seguintes, o [Decreto 4.857, de 1939](https://www.planalto.gov.br/ccivil_03/decreto/1930-1949/d4857.htm), e a [Lei 6.015, de 1973](https://www.planalto.gov.br/ccivil_03/leis/l6015compilada.htm), mantiveram esses itens.
+
 ## Quem pode pedir
 Regra nacional: [Provimento 149/2023 do CNJ](https://atos.cnj.jus.br/atos/detalhar/5243), artigos 113 a 119, lido em 26/12/2026.
 
