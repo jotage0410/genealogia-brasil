@@ -15,6 +15,19 @@ A árvore é uma só para todo mundo. O que você muda, muda para todos.
 4. Sobrou vínculo repetido? Remova pelo lápis do quadro repetido.
 5. **Tradução perigosa:** "Excluir pessoa" ali é só o vínculo ("Remove Person"). Na dúvida, troque `/pt/` por `/en/` no endereço e releia.
 
+## Começar uma família que ainda não se liga a ninguém
+Serve quando um documento prova um casal e os filhos, mas nenhum deles está ligado à sua linha.
+
+1. Procure antes se já existem.
+2. No menu da árvore, abra **Recentes** e, no fim da caixa, **Acrescentar pessoa não conectada**.
+3. Preencha e olhe as sugestões antes de criar.
+4. A partir dessa ficha, acrescente o cônjuge e os filhos.
+5. Ao conferir, abra os grupos **Filhos (n)**: eles podem vir recolhidos, mostrando só a contagem. Confira o **nome junto do código** antes de anexar fonte.
+
+Exemplo inventado: um inventário dá Bento Jatobá, a viúva Rita e três filhos. Crie Bento como pessoa não conectada, depois Rita como cônjuge, depois os filhos.
+
+Testado em 28/12/2026. O grupo recolhido fez uma fonte parar na ficha do irmão; o conserto foi abrir a fonte e usar **Desanexar**, com o motivo.
+
 ## Fontes
 - Uma para cada papel. Título: "Batismo de Fulano, cidade, 12/05/1880". Link do registro. Na citação: livro, folha, e o que o papel diz daquela pessoa.
 - Marque o que ela prova. Sem o marcador, o dado continua com "0 fonte".

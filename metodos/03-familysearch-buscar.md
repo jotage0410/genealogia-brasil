@@ -356,6 +356,15 @@ O mesmo livro pode ter sido filmado duas vezes, com números diferentes. A folha
 
 **Quando engana:** a outra cópia também pode ter pulado a folha. Funcionou em dois livros de casamento do Agreste de Pernambuco, em 26 e 27/12/2026; num deles, o fim do livro, fechado numa cópia, abria na outra. Dica de [Lucasilva999](https://github.com/Lucasilva999), no [PR 84](https://github.com/jotage0410/genealogia-brasil/pull/84).
 
+## Erro 429 não é "não achei"
+Depois de muitas buscas automáticas no mesmo dia, o serviço pode responder **429**, com aviso de que o uso passou da licença do site. A busca não aconteceu: não anote como zero. Sessão vencida é outra coisa (401).
+
+O que fazer: parar as consultas automáticas, anotar no diário como bloqueado e seguir em livros e arquivos que já estão com você. O que for urgente, a própria pessoa abre no navegador.
+
+Exemplo inventado: você procura os filhos de Ana Jatobá e vem 429. Isso não diz nada sobre Ana.
+
+Vimos uma vez, em 28/12/2026, depois de algumas dezenas de buscas. Não sabemos o limite nem quanto tempo leva para liberar.
+
 ## Porta fechada
 Imagem com cadeado ou aviso de acesso limitado se vê num [centro FamilySearch](https://www.familysearch.org/pt/centers/locator), de graça. Anote filme, item e número da imagem, junte várias e ligue antes de ir. Não tente adivinhar o texto testando palavras na busca.
 
