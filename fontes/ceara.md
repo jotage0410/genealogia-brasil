@@ -67,7 +67,9 @@ A [Diocese de Sobral](https://diocesedesobral.com.br/regioes-episcopais/araras/)
 
 No menu **Paróquias**, escolha a região. Na página **Araras**, procure a cidade com Ctrl+F e compare a data de **Criação** com a do evento. Se o evento for anterior, pergunte à secretaria qual paróquia atendia o lugar naquela época.
 
-Em 29/12/2026, localizei na região Araras as paróquias de Varjota (09/02/2008) e Reriutaba (03/11/1936), com endereços e canais de contato. A data de criação não indica o ano do primeiro livro nem onde os volumes estão guardados hoje.
+Exemplo inventado: Bento Jatobá foi batizado em Varjota em 1905. A paróquia de lá é de 2008, então o batismo está no livro de outra. Pergunte qual.
+
+*Engana* porque a data de criação não diz o ano do primeiro livro nem onde os volumes estão hoje. Conferido em 29/12/2026 na região Araras: Varjota (09/02/2008) e Reriutaba (03/11/1936). Ninguém escreveu para as secretarias. Dica de [lucassoaresol](https://github.com/lucassoaresol), no [PR 223](https://github.com/jotage0410/genealogia-brasil/pull/223).
 
 ## Cuidados daqui
 
