@@ -97,7 +97,7 @@ Passo a passo:
 
 Preço em São Paulo, em 2026: R$ 7,53 pela informação sem certidão e R$ 75,60 pela certidão, mais o imposto da cidade ([tabela por estado](https://ridigital.org.br/ConsultaTaxas/EmolumentosEstado.aspx), vista em 27/12/2026). Peça primeiro só a informação, com o número e a data. A certidão vem depois, se valer.
 
-Testado em parte: em dezembro de 2026 pedimos essa busca por e-mail a três cartórios paulistas. Até 29/12 um tinha respondido, e o pedido dele se faz pelo RI Digital ou no balcão. Ainda não há achado para contar.
+Testado em parte: em dezembro de 2026 pedimos essa busca por e-mail a três cartórios paulistas. Até 29/12 um tinha respondido, e o pedido dele se faz pelo RI Digital ou no balcão. Ainda não há achado para contar. Dica de [viniciusdsandrade](https://github.com/viniciusdsandrade), no [PR 318](https://github.com/jotage0410/genealogia-brasil/pull/318).
 
 Exemplo inventado: a certidão da casa de Rita Curió aponta um registro anterior, de 1949, em nome de Bento Curió, e diz que ela o recebeu por herança. O próximo passo é o inventário de Bento.
 
