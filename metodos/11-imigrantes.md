@@ -143,7 +143,15 @@ Exemplo inventado: Belmiro Curió saiu da Vila do Cedro com a mulher e quatro fi
 
 *Engana* porque tirar passaporte não prova que a pessoa embarcou, e o registro que vimos não diz o navio. Num deles a descrição dava 9 anos a uma criança, e a imagem diz 9 meses. O site também recusa por um tempo quem abre páginas rápido demais: vá devagar.
 
-**Veio do Minho?** O Digitarq tem a [série de passaportes de Viana do Castelo](https://digitarq.arquivos.pt/documentDetails/d5f2921799f540d5bd59958ff03afe5e), de 1835 em diante. Ela não tem ficha por nome: é preciso saber o ano, mais ou menos, e folhear. Só vimos que a página abre, em 28/12/2026. Dica de [danielaraujoadv](https://github.com/danielaraujoadv), no [PR 95](https://github.com/jotage0410/genealogia-brasil/pull/95).
+**Veio do Minho?** O Digitarq tem a [série de passaportes de Viana do Castelo](https://digitarq.arquivos.pt/documentDetails/d5f2921799f540d5bd59958ff03afe5e), de 1835 em diante. Parte dela tem ficha por nome: vimos fichas de 1842 a 1858 e de junho de 1912 a dezembro de 1919. Dica de [danielaraujoadv](https://github.com/danielaraujoadv), no [PR 95](https://github.com/jotage0410/genealogia-brasil/pull/95).
+1. Na busca do Digitarq, escreva `Registo de passaporte` e a **freguesia**. Ou `passaporte`, o concelho e o sobrenome. Use a grafia de hoje: Manuel, não Manoel.
+2. Ponha a data inicial e a final ao lado, como `1912-06-01` e `1919-12-31`.
+3. Abra a ficha. Ela traz a freguesia, o concelho e o destino e, em parte delas, a idade, o ofício e o pai.
+4. Saiu em ano sem ficha? Busque `PT/ADVCT/GCVCT/A/001` com as datas. A lista mostra de que dia a que dia vai cada livro. Abra o do ano certo e folheie.
+
+Exemplo inventado: Bento Jatobá saiu da freguesia do Cedro em 1913. A busca `Registo de passaporte Cedro`, com as datas de 1912 a 1919, traz a ficha dele, com o nome do pai.
+
+*Engana* porque, fora desses anos, o zero não quer dizer nada: nos livros de 1905 a 1911 só achamos imagem. No de 1911 são uns 5 nomes por página, em ordem de data, e não vimos índice. Ficha antiga pode ter no título só "Registo de passaporte", sem o nome. Testado em 29/12/2026: uma freguesia trouxe 42 fichas, 24 delas entre 1894 e 1922, duas de outro distrito, e um sobrenome com o concelho trouxe uma, com o pai. Lemos as fichas, não a imagem de cada registro.
 
 **Embarcou pelo Porto ou por Lisboa, entre 1839 e 1856?** Os livros de passaportes estão em foto no Digitarq, mas a busca por nome não alcança as pessoas. É preciso buscar pelo **código do livro** e ler na ordem das datas.
 - **Porto:** `PT/ADPRT/AC/GCPRT/J-E/026/3266` (outubro de 1851) até `3273` (março de 1855). [Um deles](https://digitarq.arquivos.pt/documentDetails/f8205babc2504470a325549797799347). São seis registros por foto, com idade, concelho, estado civil, destino e quem vai junto.
