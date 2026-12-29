@@ -24,7 +24,7 @@ Regra nacional: [Provimento 149/2023 do CNJ](https://atos.cnj.jus.br/atos/detalh
 | **Busca no índice** do cartório, quando você não sabe o livro nem o ano | Qualquer pessoa, sem dizer por quê e sem requerimento. O estado fixa o preço (art. 121). Procurar fora do índice, folha por folha, depende de pedido por escrito, e o cartório decide |
 | Processo de casamento (habilitação) e papéis entregues ao cartório, de quem já morreu | Quem apresentar a certidão de óbito (art. 120). Dos noivos vivos: só eles, quem tiver procuração ou com ordem do juiz |
 
-Quer o processo de casamento dos avós? **Peça antes o óbito dos dois**, que qualquer pessoa consegue. Ele é a chave do outro pedido. O que o processo traz está em [Processo de casamento](#processo-de-casamento-os-papéis-que-os-noivos-entregaram). Só lemos a regra: falta testar no balcão.
+Quer o processo de casamento dos avós? **Peça antes o óbito dos dois**, que qualquer pessoa consegue. Ele é a chave do outro pedido. O que o processo traz está em [Processo de casamento](#processo-de-casamento-os-papéis-que-os-noivos-entregaram). Só lemos a regra: falta testar no balcão. Dica de [viniciusdsandrade](https://github.com/viniciusdsandrade), no [PR 316](https://github.com/jotage0410/genealogia-brasil/pull/316).
 
 A assinatura do requerimento pode ser pelo gov.br. Modelo em `modelos/PEDIDO-CERTIDAO.md`.
 
