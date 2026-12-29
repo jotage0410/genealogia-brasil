@@ -64,6 +64,17 @@ O jornal da cidade é pequeno? Leia tudo. A busca achou duas menções, a leitur
 
 O jornal sumiu? Os vizinhos falam dele. Procure o título e a pessoa nos jornais grandes e nos anais da assembleia do mesmo ano. O nome do jornal nem sempre traz o da cidade: ache a lista no catálogo de microfilmes do arquivo do estado.
 
+## O jornal da cidade na internet
+Serve para achar homenagem, nota de falecimento, nome de rua e história de família em cidade pequena, que o buscador comum não mostra. Cobre só os anos em que o jornal tinha site.
+1. Muito jornal pequeno usa WordPress. Abra `https://SITE-DO-JORNAL/wp-json/wp/v2/posts?search=SOBRENOME&per_page=50`. Veio uma lista de textos? Funciona.
+2. Busque cada grafia do sobrenome. Depois junte "homenagem", "falecimento", "rua" ou "pioneiro".
+3. Não veio lista? Use a busca do próprio site: `https://SITE-DO-JORNAL/?s=SOBRENOME`.
+4. Guarde o endereço da notícia e a frase exata.
+
+Exemplo inventado: "Jatobá homenagem" traz a notícia da praça Bento Jatobá, com o ano em que ele chegou à cidade.
+
+Engana porque matéria de jornal erra data e parentesco: é pista. Notícia recente fala de gente viva: não anote nem pesquise. Testado em 28/12/2026, no site de um jornal do interior de São Paulo: veio o texto inteiro das notícias. Horas depois o mesmo site passou a recusar programa. Se acontecer com você, abra no navegador e vá devagar.
+
 ## Jornal da diocese: que paróquia atendia o povoado
 Serve quando você sabe o povoado, mas não sabe em que igreja pedir o batismo ou o casamento. Ajuda ainda mais se o povoado mudou de nome ou não existe mais.
 1. Descubra a diocese da cidade na época. Ela pode ter mudado.

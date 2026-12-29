@@ -44,6 +44,7 @@ Endereços vistos em 26/12/2026. Alguns sites recusam programa e abrem normal pa
 | [Catholic Hierarchy](https://catholic-hierarchy.org/country/dbr.html) e [GCatholic](https://gcatholic.org/dioceses/country/BR) | Quando cada diocese foi criada, para saber onde o livro antigo ficou | pesquisado |
 | [Arquivo Municipal de São Félix](https://arquivomunicipaldesaofelix.blogspot.com) | Jornais e papéis do Recôncavo | pesquisado |
 | MyHeritage (pago) | Árvores e jornais em trechos. Da Bahia tem pouco | pesquisado |
+| [Geneanet](https://pt.geneanet.org) | Árvores feitas por pessoas do mundo todo. Serve para ver se um sobrenome raro já existia na vila antes do seu antepassado. Abra `https://pt.geneanet.org/fonds/individus/?go=1&nom=SOBRENOME&place__0__=VILA&size=50`, com o nome da vila ou do concelho, e anote o livro que a ficha cita. Exemplo inventado: "Jatobá" na Vila do Cedro traz um batismo de 1787, e o livro daquele ano confirma ou derruba. É árvore de outra pessoa: vale como pista, e a mesma família costuma aparecer copiada em várias | pesquisado em 28/12/2026 com quatro sobrenomes raros, da Itália e de Portugal, sem conta. Umas 15 páginas abriram, depois o site pediu cadastro. Com o distrito inteiro no lugar da vila, veio vazio |
 
 ### Quando o jornal tirou a página do ar
 
