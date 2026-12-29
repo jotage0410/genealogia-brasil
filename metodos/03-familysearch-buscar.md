@@ -298,11 +298,13 @@ Antes de acreditar num zero, procure uma palavra que **tem** de existir ali. Em 
 - Vieram dezenas? A máquina leu o livro, e o zero do seu sobrenome passa a dizer alguma coisa.
 - Veio zero, mesmo depois de recarregar? A máquina não leu. Nenhum zero dali vale: só folheando.
 
-**Exemplo inventado:** "Jatobá" dá zero num livro de nascimentos. "Maria" também. O problema é do livro, e não do Bento: ele entra na fila de folhear.
+**No índice, para uma cidade.** Busque o primeiro nome `Maria` com a cidade e **um ano por vez**: `q.givenName=Maria&q.birthLikePlace=CIDADE&q.birthLikeDate.from=1925&q.birthLikeDate.to=1925`. Anote quantas vieram em cada ano. Onde a conta despenca, o índice acaba. O site pediu "Inclua o sobrenome"? Ponha um sobrenome comum, o mesmo em todos os anos.
 
-**O que voltou no teste, de 25 a 27/12/2026:** em sete livros, "Maria" deu zero, e em nenhum deles o zero dos sobrenomes valia. Num volume de 1810 a 1818, deu 101 páginas, e ali o zero dos outros nomes pesou.
+**Exemplo inventado:** "Jatobá" dá zero num livro de nascimentos. "Maria" também. O problema é do livro, e não do Bento: ele entra na fila de folhear. No índice da cidade, "Maria" dá 380 em 1924, 90 em 1926 e nenhuma em 1929, o ano em que Rita nasceu. O zero dela não quer dizer nada.
 
-**Quando engana:** o índice e o texto completo são bases separadas. Num livro de óbitos, o texto deu zero para todos os sobrenomes de uma família, e o índice do mesmo livro tinha dez registros dela. Faça o teste nos dois.
+**O que voltou no teste, de 25 a 27/12/2026:** em sete livros, "Maria" deu zero, e em nenhum deles o zero dos sobrenomes valia. Num volume de 1810 a 1818, deu 101 páginas, e ali o zero dos outros nomes pesou. No índice de um município de Sergipe, "Maria" deu 405 fichas de nascimento em 1925, 101 em 1926 e nenhuma em 1927, 1938 e 1951.
+
+**Quando engana:** ano com conta baixa pode ser livro pela metade, e não o fim do índice: teste mais dois ou três anos. E o índice e o texto completo são bases separadas. Num livro de óbitos, o texto deu zero para todos os sobrenomes de uma família, e o índice do mesmo livro tinha dez registros dela. Faça o teste nos dois.
 
 ### A imagem para num ano, o índice vai muito além
 Para uma cidade, "o que o FamilySearch tem" são **duas coisas**, e elas não cobrem os mesmos anos:
