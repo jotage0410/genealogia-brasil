@@ -22,6 +22,13 @@ class Grafias(unittest.TestCase):
             self.assertIn(antiga, grafias.variantes(hoje)[:8], hoje)  # nomes.py formas mostra só oito
             self.assertTrue(re.fullmatch(grafias.expressao(hoje), antiga), hoje)
 
+    def test_assumpcao(self):
+        for hoje, antiga in (("Assunção", "assumpcao"), ("Assumpção", "assuncao"), ("Redenção", "redempcao")):
+            self.assertIn(antiga, grafias.variantes(hoje), hoje)
+            self.assertTrue(re.fullmatch(grafias.expressao(hoje), antiga), hoje)
+        self.assertTrue(re.fullmatch(grafias.expressao("Assunção"), "assumpcam"))
+        self.assertFalse([v for v in grafias.variantes("Lourenço") if "mp" in v], "só antes de ção")
+
     def test_trocas_conhecidas(self):
         for nome, espera in [("Menezes", "meneses"), ("Moraes", "morais"), ("Sylva", "silva"), ("Philippe", "filippe"), ("Assunção", "asuncao")]:
             self.assertIn(espera, grafias.variantes(nome), nome)

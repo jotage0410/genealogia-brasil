@@ -21,6 +21,7 @@ TROCAS = [
     (r"aens$|aes$|ais$", ["aes", "ais", "aens"]),
     (r"oens$|oes$|oez$", ["oes", "oens", "oez"]),
     (r"ao$|am$", ["ao", "am", "an"]),
+    (r"(?:mp|m|n)(?=[çc]a[om]$)", ["n", "mp", "m", "nn"]),
     (r"es$|ez$", ["es", "ez", "is"]),
     (r"ph|ff|f", ["f", "ph", "ff"]),
     (r"th|tt|ct|t", ["t", "th", "tt", "ct"]),
