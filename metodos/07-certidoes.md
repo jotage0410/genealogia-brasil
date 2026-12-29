@@ -55,6 +55,22 @@ Cuidado: matrícula de pessoa viva é dado pessoal. Não ponha em lugar público
 ## Certidão que dá outro avô
 Quando a certidão de um irmão traz um avô diferente, não troque a árvore na hora. Compare os sobrenomes: se o "avô" tem o sobrenome de solteira da avó, pode ser o pai dela. Aí o papel trocou o avô pelo bisavô.
 
+## Pai em branco no nascimento
+Só a mãe no papel, ou "filho ilegítimo", não quer dizer que ninguém sabia quem era o pai. Muitas vezes era a regra do cartório:
+
+- **O pai tinha de ir lá.** Filho de casal sem casamento civil: o nome do pai só entrava se ele fosse ao cartório, ou mandasse procurador, e assinasse. Vale desde 1889 ([Decreto 9.886, de 1888](https://www2.camara.leg.br/legin/fed/decret/1824-1899/decreto-9886-7-marco-1888-542304-publicacaooriginal-50566-pe.html), art. 61; [Decreto 18.542, de 1928](https://www.planalto.gov.br/ccivil_03/decreto/1910-1929/d18542.htm), e [Decreto 4.857, de 1939](https://www.planalto.gov.br/ccivil_03/decreto/1930-1949/d4857.htm), art. 73).
+- **Casar só na igreja não contava.** Desde 24/05/1890, só o casamento civil valia para o Estado ([Decreto 181, de 1890](https://www.planalto.gov.br/ccivil_03/decreto/1851-1899/d181.htm), art. 108). O casal casado pelo padre podia ter todos os filhos como "ilegítimos" no cartório.
+
+**O que fazer:**
+1. Procure o **batismo** da mesma criança. O padre que casou o casal punha os dois nomes.
+2. Procure o casamento **na igreja**, antes do primeiro filho, e o **civil**, até o fim da vida do casal.
+3. Peça o **inteiro teor** do nascimento. O reconhecimento feito anos depois fica anotado na margem.
+4. Veja o casamento e o óbito desse filho. Ali o pai pode aparecer.
+
+Exemplo inventado: Clara Sabiá nasceu em 1907, e o cartório de Cedro só anotou a mãe, Rita Curió. No batismo, dois meses depois, está "filha legítima de Bento Jatobá e Rita Curió". O casal só tinha casado na igreja.
+
+*Engana* porque às vezes o pai era mesmo desconhecido, ou não quis assinar. Não escreva um nome por palpite: sem papel, fica como **pista**. As leis foram lidas nos sites oficiais em 29/12/2026. O passo a passo é o que a regra permite esperar: **não testamos** num caso real.
+
 ## Edital de casamento
 Quem ia casar no cartório tinha o nome publicado. O edital dá idade, profissão, bairro e os pais dos dois. Serve muito para gente do século 20, quando o livro ainda está fechado. Ele anuncia, não prova que casou: procure a mulher com o sobrenome de casada.
 
