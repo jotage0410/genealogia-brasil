@@ -197,7 +197,7 @@ Cada livro em Imagens tem um **guardião**, o arquivo que tem o original: uma di
   2. Abra a imagem e leia a linha dos filhos. "Deixou filhos", sem nome, não confirma ninguém.
   3. Não há imagem aberta? Peça a certidão, e até lá o "filho" fica como pista. Não entra na árvore.
 
-  Exemplo inventado: o óbito de Rita Curió, no índice, traz o filho "Gaspar Sabiá Horta", de 20 anos. Gaspar Sabiá é o pai dela, e Horta é o sobrenome do médico. A certidão só diz "deixou filhos". *Engana:* pode ser filho de verdade, com sobrenome mal lido. Por isso a imagem decide. Testado em dezembro de 2026, num óbito paulista: a certidão não traz esse filho, e o sobrenome dele é o do médico que assinou o atestado. O índice também tinha trocado o nome da mãe.
+  Exemplo inventado: o óbito de Rita Curió, no índice, traz o filho "Gaspar Sabiá Horta", de 20 anos. Gaspar Sabiá é o pai dela, e Horta é o sobrenome do médico. A certidão só diz "deixou filhos". *Engana:* pode ser filho de verdade, com sobrenome mal lido. Por isso a imagem decide. Testado em dezembro de 2026, num óbito paulista: a certidão não traz esse filho, e o sobrenome dele é o do médico que assinou o atestado. O índice também tinha trocado o nome da mãe. Dica de [viniciusdsandrade](https://github.com/viniciusdsandrade), no [PR 332](https://github.com/jotage0410/genealogia-brasil/pull/332).
 - Abra a ficha de cada pessoa do registro indexado. Profissão e idade só aparecem ali.
 - **O mesmo registro pode ter dois índices, e só um abrir a imagem.** O índice abriu sem "Ver o documento original"? Antes de marcar "só índice", refaça a busca por outro caminho: pelo cônjuge, pelos pais, ou só com sobrenome, lugar e ano. Veio outra linha com a mesma data e o mesmo número de termo? Abra: ela pode ter a imagem.
 
