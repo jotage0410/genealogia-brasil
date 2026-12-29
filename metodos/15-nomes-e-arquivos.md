@@ -24,7 +24,7 @@ Vivos não entram. A lista vai para cada agente e cada busca.
 
 ## Um nome tem muitas caras
 - **Grafia**: Teresa, Thereza, Theresa. O escrivão escrevia de ouvido.
-- **Abreviação**: M.el (Manoel), Ant.º (Antônio), Fran.co (Francisco), Joaq.m (Joaquim), M.ª (Maria), J.e (José).
+- **Abreviação**: M.el (Manoel), Ant.º (Antônio), Fran.co (Francisco), Joaq.m (Joaquim), M.ª (Maria), J.e (José). E de sobrenome: Ferr.ª (Ferreira), Nogr.ª (Nogueira), Guim.es (Guimarães). Copie com o ponto e a maiúscula: é assim que o `nomes.py` reconhece o sobrenome.
 - **De casada**: o sobrenome do marido no fim, ou no lugar do dela.
 - **Devoção**: "Maria de Jesus" num papel, "Maria da Conceição" no outro. Mesma mulher.
 - **Só o primeiro nome**: mãe no batismo, escravizado no inventário, criança.
