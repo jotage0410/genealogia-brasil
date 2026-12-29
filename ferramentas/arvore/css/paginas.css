@@ -30,7 +30,7 @@
 .partesH li button[aria-current]{background:linear-gradient(90deg,transparent,#fff6bf 14px)}
 .voltaH{margin-top:12px;padding:6px 0;font-size:15px}
 .capH{scroll-margin-top:calc(var(--topo) + 18px)}
-.proxH{display:flex;flex-wrap:wrap;gap:10px}
+.proxH{display:flex;flex-wrap:wrap;gap:10px}.copiaP{margin:14px 0 0}
 
 /* Ano a ano: a régua anda junto com a lista */
 .tempoF{display:grid;grid-template-columns:minmax(0,1fr) 250px;column-gap:38px;align-items:start}

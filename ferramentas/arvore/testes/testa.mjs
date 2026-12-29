@@ -110,6 +110,21 @@ async function testa(b, arq, [tela, width, height]) {
     await p.evaluate(() => { if (visor.open) visor.close(); fechaPainel(); });
   }
 
+  // o botão de copiar leva a história inteira, sem sobra de código, e tem saída quando o navegador não deixa copiar
+  if (n.abas.includes('historias')) {
+    const f = await p.evaluate(async () => {
+      const r = [], espera = ms => new Promise(x => setTimeout(x, ms)), velho = document.execCommand; let foi = null;
+      const area = v => Object.defineProperty(navigator, 'clipboard', { configurable: true, value: v });
+      area({ writeText: async t => { foi = t; } });
+      for (const h of HIST) { vaiHist(h.slug); for (const b of $$('#hist [data-copiar]')) { foi = null; b.click(); await espera(20); if (!foi || !foi.includes(semLinks(h.titulo)) || /\[\[|undefined|\[object/.test(foi) || !b.textContent.startsWith('Copiado')) r.push(h.slug); } }
+      const b = $('#hist [data-copiar]'); area(undefined);
+      document.execCommand = () => { foi = document.activeElement.value; return true; }; foi = null; b.click(); await espera(20); if (!foi) r.push('jeito antigo');
+      document.execCommand = () => false; b.click(); await espera(20); if (!b.textContent.startsWith('Não')) r.push('aviso de falha');
+      document.execCommand = velho; delete navigator.clipboard; return r;
+    });
+    ok(!f.length, `copiar a história para o WhatsApp falhou: ${f}`);
+  }
+
   // os filtros dos documentos batem com os dados
   if (n.docs) {
     const f = await p.evaluate(() => { aba('documentos'); const r = [], conta = () => new Set($$('#aba-documentos [data-doc]').map(x => x.dataset.doc)).size; if (conta() !== D.documentos.length) r.push('todos');

@@ -15,6 +15,19 @@ O endereço já abre com a busca: `memoria.bn.gov.br/DocReader/docreader.aspx?bi
 
 **Leitura:** passe o mouse em cima da página e aparece a barra de ampliar. Use "ajustar à largura": a letra fica legível e a marca verde fica no lugar certo. "100%" às vezes centra no lugar errado.
 
+### Confira se faltam edições no período
+Um jornal digitalizado na Hemeroteca pode ter buracos de semanas inteiras. Se a busca der zero para uma data certa, como a semana de uma morte, verifique os números de edição no visualizador antes de descartar o jornal.
+
+1. Abra o jornal na década desejada e navegue até a edição mais próxima da data procurada.
+2. Olhe o número da edição no alto da primeira página e avance uma edição por vez.
+3. Um salto na numeração indica que os exemplares daquele intervalo não estão no acervo digitalizado.
+
+**Exemplo inventado:** Bento Jatobá morreu em 10 de maio de 1932, e a busca por "Jatobá" naquele ano dá zero. Nas imagens de maio, a edição 210, do dia 4, pula para a 225, do dia 22. A semana do enterro falta no acervo.
+
+**O que testamos:** em dezembro de 2026, ao conferir *A Tarde* de 1945 (`bib=870986`), encontramos lacunas entre as edições 11.457 e 11.472 (05/03 a 23/03/1945), além dos blocos 11.598 a 11.604 e 11.606 a 11.611.
+
+**Quando engana:** nem todo buraco na Hemeroteca significa que o jornal se perdeu para sempre; o exemplar físico ou o microfilme pode existir na biblioteca pública do estado. Dica de [rafaelss95](https://github.com/rafaelss95), no [PR 138](https://github.com/jotage0410/genealogia-brasil/pull/138).
+
 ## Buscar em jornal
 - Uma palavra só, o sobrenome mais raro.
 - A grafia muda: "de Almeida" sai como "d'Almeida".
@@ -56,6 +69,21 @@ Achou? Confirme com um segundo dado, porque a casa e a firma tinham mais gente.
 - **Aniversários**: compare o dia com o do batismo.
 - **Assinantes** de jornal literário.
 
+## Nota de falecimento, missa e agradecimento
+Quando o convite ou o agradecimento traz a lista de quem assina, ele pode dar marido ou mulher, filhos, genros, irmãos e sobrinhos de uma vez. Serve para descobrir parentes e, por eles, chegar aos pais de [quem travou](22-pessoa-travou-lados.md).
+
+1. Comece pela data da morte. Sem data, use o intervalo em que a pessoa some dos papéis.
+2. Leia os dias seguintes e também os de cerca de um mês e de um ano depois: há missa de sétimo dia, de trigésimo e de aniversário.
+3. Busque o sobrenome, o seu e o dos genros. Junte `missa`, `setimo dia`, `convidam`, `agradecem` ou `fallecimento`, na grafia da época.
+4. Anote cada nome com o grau **como está escrito**. "Filhos, genros e netos" sem nomes não prova ninguém.
+5. Anote jornal, data e página.
+
+Exemplo inventado: o convite para a missa de Bento Jatobá é assinado pela viúva Rita, pelo genro Simão Curió e pela irmã Ana. Simão é o marido de uma filha que ninguém conhecia: o próximo passo é o casamento dele.
+
+*Engana* porque a ordem dos nomes não diz o parentesco, nota paga sai mais para quem tinha dinheiro, e quem estava brigado ou longe pode faltar. Recente, a lista traz gente viva: essa não se guarda nem se pesquisa.
+
+**Não testei** o passo a passo inteiro. O que já foi usado neste guia é que agradecimentos, missas e convites rendem mais que notícia. Dica de [virgiliojr94](https://github.com/virgiliojr94), no [PR 112](https://github.com/jotage0410/genealogia-brasil/pull/112).
+
 ## Data da morte pelo jornal
 - **"Faleceu ontem"** conta a partir da carta ou da notícia, não do jornal. Suba a coluna até achar a data da carta: o jornal pode ser de semanas depois.
 - **Alguém com cargo público some dos óbitos da cidade?** Pode ter morrido fora. Procure nos jornais da capital do país, inclusive nas cartas do estrangeiro. Quem tirava licença de saúde muitas vezes ia para a Europa, e o óbito de lá pode trazer o nome dos pais.
@@ -63,6 +91,17 @@ Achou? Confirme com um segundo dado, porque a casa e a firma tinham mais gente.
 O jornal da cidade é pequeno? Leia tudo. A busca achou duas menções, a leitura a olho achou a terceira na mesma página.
 
 O jornal sumiu? Os vizinhos falam dele. Procure o título e a pessoa nos jornais grandes e nos anais da assembleia do mesmo ano. O nome do jornal nem sempre traz o da cidade: ache a lista no catálogo de microfilmes do arquivo do estado.
+
+## O jornal da cidade na internet
+Serve para achar homenagem, nota de falecimento, nome de rua e história de família em cidade pequena, que o buscador comum não mostra. Cobre só os anos em que o jornal tinha site.
+1. Muito jornal pequeno usa WordPress. Abra `https://SITE-DO-JORNAL/wp-json/wp/v2/posts?search=SOBRENOME&per_page=50`. Veio uma lista de textos? Funciona.
+2. Busque cada grafia do sobrenome. Depois junte "homenagem", "falecimento", "rua" ou "pioneiro".
+3. Não veio lista? Use a busca do próprio site: `https://SITE-DO-JORNAL/?s=SOBRENOME`.
+4. Guarde o endereço da notícia e a frase exata.
+
+Exemplo inventado: "Jatobá homenagem" traz a notícia da praça Bento Jatobá, com o ano em que ele chegou à cidade.
+
+Engana porque matéria de jornal erra data e parentesco: é pista. Notícia recente fala de gente viva: não anote nem pesquise. Testado em 28/12/2026, no site de um jornal do interior de São Paulo: veio o texto inteiro das notícias. Horas depois o mesmo site passou a recusar programa. Se acontecer com você, abra no navegador e vá devagar. Dica de [pedronalis](https://github.com/pedronalis), no [PR 174](https://github.com/jotage0410/genealogia-brasil/pull/174).
 
 ## Jornal da diocese: que paróquia atendia o povoado
 Serve quando você sabe o povoado, mas não sabe em que igreja pedir o batismo ou o casamento. Ajuda ainda mais se o povoado mudou de nome ou não existe mais.
@@ -97,6 +136,31 @@ python3 ferramentas/processo.py 0003741 2019 2 00 0000
 ```
 
 A consulta do tribunal mostra partes, datas e se os autos foram eliminados. Veja isso antes de pedir vista.
+
+## Jornais paulistas de assinatura: o que a busca grátis já diz
+*O Estado de S. Paulo* e a *Folha* não estão na Hemeroteca. Os dois têm acervo próprio, com busca por palavra lida por máquina. Abrir a página costuma pedir assinatura, mas o resultado da busca já ajuda.
+
+**[Acervo Estadão](https://acervo.estadao.com.br)**, de 1875 até hoje. Serve para a coluna "Falecimentos" (nome, idade, pais, cônjuge, filhos casados com o nome dos genros, cemitério), missas de 7º dia, listas de reservistas, notícias do Fórum e anúncios.
+1. Busque o nome entre aspas, ou o sobrenome raro. O resultado mostra a data e a página, e um gráfico por década diz quantas vezes o nome aparece.
+2. Os resultados vêm 10 por vez. Se a troca de página ou de busca travar, recarregue a página.
+3. Ao abrir a página, a palavra fica marcada em vermelho.
+4. A página inteira passada de uma vez na leitura automática sai quase vazia. Recorte a imagem em faixas e leia cada uma.
+
+**[Acervo Folha](https://acervo.folha.com.br)**, a *Folha de S.Paulo* e as *Folhas da Manhã* e *da Noite*, de 1921 em diante.
+1. Use o campo "Exatamente esta frase", um nome por vez. Dá para limitar o período.
+2. Sem abrir, a lista mostra a data e o número da edição. Cada resultado tem um código de página no link (o parâmetro `anchor`).
+3. Dois nomes buscados em separado deram o mesmo código? Estão na mesma página: bom sinal de nota de falecimento ou de missa da família.
+4. Para ler, vá a uma biblioteca com acesso ou peça a um assinante.
+
+**Exemplo inventado:** "João Jatobá" aparece em três edições logo depois da morte dele. "Maria Imbuia" aparece uma vez só, com o mesmo código de página da segunda. No Estadão, a coluna diz "JOÃO JATOBÁ. Faleceu ontem, aos 80 anos, filho de... casado com d. Maria Imbuia Jatobá. Deixa os filhos...".
+
+**Quando engana:**
+- Depois de algumas buscas, aparece o aviso de assinatura. Pare aí, sem contornar.
+- A busca é por frase exata: nome cortado ou mal lido não aparece. Anúncio de missa em letra enfeitada quase nunca entra na leitura: zero não prova nada.
+- Mesma página não é mesma nota.
+- No Estadão, os resultados de 1940 a 1945 vêm marcados "período de intervenção". A coluna de falecimentos de fim dos anos 1970 pode dizer só "deixa filhos, genros, noras", sem os nomes.
+
+Usado em 28/12/2026, nos dois acervos, com sobrenomes raros. Dica de [helommr](https://github.com/helommr), no [PR 165](https://github.com/jotage0410/genealogia-brasil/pull/165).
 
 ## Almanaques e relatórios
 - **Almanaque**: profissão, rua, patente, irmandade. Procure a lista de sinais nas primeiras páginas: pode ser medalha ou título.

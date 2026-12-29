@@ -11,10 +11,17 @@ Quem conferiu e quando: brunomartinsmv, dezembro de 2026. Os passo a passo com d
 | [Acervo da DRT-RS na UFPel](https://wp.ufpel.edu.br/acervosdocumentaisndh/delegacia-regional-do-trabalho/) | Cerca de 630 mil fichas de pedido de carteira de trabalho no RS (1933 a 1968), com pais, data e lugar de nascimento, estado civil, filhos, profissão, firma e foto | Parte (1933 a 1944, cerca de 46 mil fichas) está em banco de dados no Núcleo de Documentação Histórica da UFPel (Pelotas). Confirme se há atendimento à distância na página de contato | endereço abriu em 27/12/2026; não testado com pedido |
 | FamilySearch, Igreja Católica (1738 a 1952), Registro Civil (1810 a 2022) e Registros Diversos do RS (1748 a 1998) | Batismos, casamentos e óbitos católicos, livros civis (incluindo cópias de cartórios no APERS), escrituras e registros de escravizados | Conta grátis no navegador ([Pesquisar no FamilySearch](https://www.familysearch.org/pt/search/)). O RS tem cobertura forte tanto no civil quanto no paroquial; para colônias alemãs, procure também livros de igrejas evangélicas/luteranas no Catálogo | exige login no navegador; não testado aqui |
 | [Relação de colonos chegados e destinos](https://www.familysearch.org/search/film/008162683?cat=1148359), códice C234 do AHRS, no FamilySearch | Colonos chegados a Porto Alegre de 1857 a 1863: navio, dia, chefe da família, nacionalidade, religião, profissão, número de pessoas por sexo e idade, destino e quem trouxe | Conta grátis. [Passo a passo, com o índice por sobrenome](#colonos-chegados-a-porto-alegre-de-1857-a-1863) | lido em 28/12/2026: parte do índice e quatro páginas do livro |
+| [Entrada de imigrantes em São Leopoldo](https://www.familysearch.org/search/film/008162683?cat=1148359), no mesmo filme | Quem chegou à colônia, família por família, com o dia. Vi folhas de 1825 a 1829 | Conta grátis. [Passo a passo](#chegada-a-são-leopoldo-quem-veio-no-mesmo-grupo) | lido em 28/12/2026: imagens 22 a 26, 34 a 50 e 61 |
 | [Lista de colonos de São Leopoldo, 1848](https://www.familysearch.org/search/film/008162683?cat=1148359), no mesmo filme | Cada casa, por picada e lote: nome, idade, profissão, religião e país de todas as pessoas | Conta grátis. [Passo a passo](#colonos-de-são-leopoldo-em-1848-casa-por-casa) | lido em 28/12/2026: cerca de 25 imagens |
+| [Caminhos de Lomba Grande](https://caminhosdelombagrande.com.br/blog), site de história local | Lomba Grande, distrito de Novo Hamburgo que foi de São Leopoldo: lista de cerca de 120 povoadores alemães de 1824 a 1849 e artigos sobre famílias, alguns com aviso de morte traduzido | Grátis, sem conta. [Passo a passo](#lomba-grande-os-povoadores-alemães-de-1824-a-1849) | testado em 28/12/2026: vários sobrenomes já conhecidos no lugar estavam na lista |
 | Recenseamento de 1920, donos de terra do RS, na Biblioteca do IBGE: volumes [1](https://biblioteca.ibge.gov.br/visualizacao/livros/liv16383_v1.pdf) (Alfredo Chaves, Bento Gonçalves) e [2](https://biblioteca.ibge.gov.br/visualizacao/livros/liv16383_v2.pdf) (Garibaldi, Guaporé, Lagoa Vermelha) | Nome do dono e da localidade, por município | Grátis, sem login. PDF com texto: use Ctrl+F só com o sobrenome. O nome e a localidade podem sair separados no texto, então confira na página | testado em 28/12/2026: voltaram sobrenomes esperados em Guaporé, no volume 2. Os volumes 3 e 4 ninguém testou |
 | FamilySearch, livros das colônias italianas da Serra | Guaporé: "Registros de migração", 1886 a 1888, e "Registros de colonização", de 1891 em diante. Veranópolis: nascimentos de 1889 a 1895 | Conta grátis. [Passo a passo](#colônias-italianas-chegada-lote-e-os-quatro-avós) | testado em 28/12/2026: voltaram duas famílias inteiras já conhecidas |
+| [Donos de lotes da colônia Santa Maria da Soledade, c. 1860](https://colonias.heuser.pro.br/proprietarios-de-santa-maria-da-soledade/), site de colônias de Heuser | Transcrição da planta da Sociedade Montravel, Silveiro e Cia (parte da colônia é hoje São Vendelino): distrito, número do lote, dono, viúva, fração do lote e nacionalidade presumida | Grátis, sem conta. Baixe o PDF, procure o sobrenome e anote o **distrito** junto com o lote, porque a numeração se repete em cada um. Exemplo inventado: "Distrito Coelho, 90, Bento Jatobá, 1/2" é metade do lote 90. *Engana:* não traz idade, aldeia nem família, e a nacionalidade é suposição de quem transcreveu. O site supõe que o original seja o códice C313 do AHRS: peça lá para conferir | PDF lido inteiro em 28/12/2026, e a busca por sobrenome funcionou; mapas do site não testados. Dica de [henriquedpl](https://github.com/henriquedpl), no [PR 129](https://github.com/jotage0410/genealogia-brasil/pull/129) |
+| [Guarda Nacional da Vacaria, 1873 e 1874](https://historiavacaria.blogspot.com/2014/05/listas-da-guarda-nacional-de-vacaria.html), blog Primórdios de Vacaria | Transcrição de 814 homens: quarteirão, estado civil, profissão e idade. A [ficha militar de 1864](https://historiavacaria.blogspot.com/2014/07/ficha-militar-guarda-nacional-relacao.html) traz também o **nome do pai** | Grátis, sem conta. São quatro partes: siga pelas postagens seguintes e use Ctrl+F em cada uma. Exemplo inventado: "Bento Jatobá, casado, criador, 40 anos" nasceu por volta de 1834. Procure-o na ficha de 1864 e só aceite o pai se a idade e o quarteirão ou a mulher também baterem. *Engana:* Bueno está como Boeno, Rodrigues às vezes como Roiz, e as famílias repetiam nomes. O blog cita o AHRS, onde está o original | lido em 28/12/2026: as quatro partes inteiras e a ficha de 1864 em parte. Dica de [henriquedpl](https://github.com/henriquedpl), no [PR 130](https://github.com/jotage0410/genealogia-brasil/pull/130) |
+| [Catálogos do APERS em PDF](https://www.apers.rs.gov.br/publicacoes): "O escravo deixado como herança" (quatro volumes, inventários) e "Compra e venda de escravos" (dois volumes) | Inventários e vendas do século 19, de todo o estado: nome, ano, localidade e número do processo | Grátis, sem login. Abra o volume no navegador e procure o sobrenome com Ctrl+F. Também ajuda a separar duas pessoas de mesmo nome. Só entra papel que cita pessoas escravizadas: não achar não quer dizer que não existe | testado em 28/12/2026: cinco inventários de um sobrenome, nos volumes 2 e 3 do primeiro. Dica de [jefterxavier](https://github.com/jefterxavier) |
+| FamilySearch, livros de notas de Cachoeira do Sul, 1820 a 1888, com falhas | Vendas de campo, hipotecas e procurações, em livros com o título "Registros de escravidão" | Conta grátis. [Passo a passo](#cachoeira-do-sul-livros-de-notas-com-outro-título) | testado em 28/12/2026 em um livro |
 | [Portal do TJRS](https://www.tjrs.jus.br) | Consulta processual, Diário da Justiça Eletrônico e informações do Memorial do Judiciário | Grátis no navegador para processos recentes e busca de editais | endereço abriu em 27/12/2026; falta busca de controle |
+| [Memorial do Tempo](https://memorialdotempo.blogspot.com/), blog de uma genealogista | Genealogias de famílias de colonos alemães, e algumas italianas, com ramos em Tupandi, Bom Princípio, Harmonia, Montenegro e vizinhança: nascimento, casamento, morte e filhos. Há postagens só de lápides, de obituários e de fotos antigas | Grátis, sem conta. Escreva no fim do endereço `search?q=` e o sobrenome, ou uma cidade entre aspas **com acento**. Abra a postagem do ramo e use Ctrl+F. Depois veja se há a de "Lápides" do mesmo ramo. Exemplo inventado: `search?q=Jatobá`. *Engana:* é trabalho de outra pessoa, então vale como pista até achar o registro. A família pode estar dentro da postagem de outro sobrenome, o do cônjuge. Ramos recentes podem citar gente viva: não use | testado em 28/12/2026: achei um casal que eu procurava, com os filhos e a foto da lápide. `"Bom Princípio"` trouxe postagens e `"Bom Principio"`, sem acento, deu zero. Dica de [gfbengel](https://github.com/gfbengel), no [PR 143](https://github.com/jotage0410/genealogia-brasil/pull/143) |
 | [Hemeroteca Digital Brasileira](https://memoria.bn.gov.br/hdb/uf.aspx), Biblioteca Nacional | Jornais históricos gaúchos (Porto Alegre, Rio Grande, Pelotas, Bagé, Santa Maria e interior, séculos 19 e 20) | Grátis no navegador; pede código de verificação ao abrir páginas | exige navegador e código; não testado aqui |
 
 ### APERS: achar o inventário e o testamento pelo sobrenome
@@ -42,17 +49,59 @@ Exemplo inventado: o índice diz "Jatobá, Bento, 9". A página 9 está na image
 
 *Engana* de dois jeitos. Nas páginas lidas de 1857, a família aparece só com o nome do chefe e o número de pessoas; nas de 1859, cada pessoa tem nome e idade. E os nomes estão aportuguesados: teste as variações.
 
+### Chegada a São Leopoldo: quem veio no mesmo grupo
+Dá o dia da chegada à colônia e quem veio junto, até cunhado e enteado com outro sobrenome.
+
+1. Abra o [filme 008162683](https://www.familysearch.org/search/film/008162683?cat=1148359) com a conta aberta e vá pelo número da imagem. O que já foi lido: 22 (folha da direita) a 26, chegada de 15 de janeiro de 1826; 34 a 50, folhas de 1827; 61, março de 1829.
+2. Ache a família. "M" é a mulher e "f" é filho ou filha. Às vezes há idade, ofício, religião, país e uma observação.
+3. Leia também as outras famílias do mesmo dia. O sobrenome do enteado pode estar em letra menor, ao lado do nome.
+4. Tem uma carta, uma lista de navio ou um estudo que cite passageiros? Compare. Vários nomes em comum indicam o mesmo navio.
+
+Exemplo inventado: Bento Jatobá, de 11 anos, não aparece como chefe de família. Está na casa de Gaspar Sabiá, com a palavra "enteado".
+
+*Engana:* muita folha está sem idade e sem país. Os nomes foram aportuguesados: Paul virou Paulo, e Georg, Jorge. O dia é o do registro na colônia, não o da saída da Europa. Não vi índice por nome, e as outras imagens não foram lidas. Testado em 28/12/2026: os nomes de uma carta de passageiros de janeiro de 1826 voltaram nas folhas do dia 15. Dica de [bruschu](https://github.com/bruschu), no [PR 179](https://github.com/jotage0410/genealogia-brasil/pull/179).
+
 ### Colonos de São Leopoldo em 1848, casa por casa
 Mostra a família inteira muito antes do registro civil, com quem veio da Europa e quem nasceu no Brasil.
 
 1. Abra o [filme 008162683](https://www.familysearch.org/search/film/008162683?cat=1148359) pelas miniaturas. O livro começa na imagem 129, com o ano no título.
-2. O nome da picada fica no alto de cada página. Padre Eterno está na imagem 165, Dois Irmãos vai da 204 à 223 e Picada Feliz da 229 à 232.
-3. Leia a casa toda: "M" é a mulher e "f" é filho ou filha. A primeira coluna traz o lote.
+2. O nome da localidade fica no alto de cada página. Digite o número da imagem para ir direto:
+
+| Localidade | Imagens |
+|---|---|
+| Vila de São Leopoldo, alemães, por quarteirão | 129 a 140 |
+| Vila de São Leopoldo, brasileiros | 140 a 144 |
+| Feitoria | 145 a 151 |
+| Sendente e Guary, hoje Lomba Grande, em Novo Hamburgo | 152 a 163 |
+| Padre Eterno | 164 a 169 |
+| Mundo Novo | 170 a 174 |
+| Outra picada, de título difícil de ler | 175 a 177 |
+| Campo Bom | 177 a 183 |
+| Campo Ocidental, brasileiros | 184 a 186 |
+| Campo Ocidental, alemães | 187 a 203 |
+| Dois Irmãos | 204 a 224 |
+| Picada Feliz | 229 a 232 |
+
+3. Leia a casa toda: "M" é a mulher e "f" é filho ou filha. A primeira coluna traz o lote. Há ainda ofício, religião, pátria e, em observações, o gado e os cavalos.
 4. Compare as idades com os batismos e casamentos da igreja.
+5. Olhe os vizinhos do mesmo lote: um velho ou uma viúva ali pode ser pai, mãe ou sogra. É pista, não prova.
+6. Família negra da região? A lista traz nome, idade e origem de muitas pessoas escravizadas, dentro da casa de quem as escravizava.
 
 Exemplo inventado: lote 90, "Bento Jatobá, 30, lavrador, católico, Prússia; Rosa, M, 28; Ana, f, 2, Brasil".
 
-*Engana:* a mulher aparece sem sobrenome, e dois casais no mesmo lote podem não ser parentes. Não vi índice por nome neste livro.
+*Engana:* a mulher quase sempre aparece sem sobrenome. Quando há um entre parênteses, pode ser o de solteira ou o do primeiro marido. O nome dela pode divergir do da igreja, e as idades erram alguns anos. Dois casais no mesmo lote podem não ser parentes. O título diz 1848, os resumos são de 1º de janeiro de 1849, e um estudo cita a lista como de 1854. Há folhas apagadas entre a 170 e a 203, e a 225 apareceu fechada em 28/12/2026. Não vi índice por nome neste livro. Dica de [bruschu](https://github.com/bruschu), no [PR 172](https://github.com/jotage0410/genealogia-brasil/pull/172).
+
+### Lomba Grande: os povoadores alemães de 1824 a 1849
+Diz se a família já estava nas antigas localidades do Sendente e do Guary antes de 1850. Serve também para achar quem já pesquisou o sobrenome.
+
+1. Abra a lista de Aurélio Strack, em duas partes: [de A a K](https://caminhosdelombagrande.com.br/artigo/Povoadoresalemaes) e [de L a W](https://caminhosdelombagrande.com.br/artigo/Povoadoresalemaes2).
+2. Procure o sobrenome na grafia alemã e nas parecidas.
+3. Achou? Procure no buscador o sobrenome mais "Lomba Grande". Pode haver um artigo sobre a família, com o nome de quem a pesquisa.
+4. Vá ao papel. O autor diz que usou os códices C-332 (moradores, 1847 a 1849) e C-333 (chegadas, 1824 a 1853), do AHRS. Cita também dois livros feitos a partir deles: *Povoadores Alemães do Rio Grande do Sul de 1847 - 1849*, de Otavio Augusto Boni Licht, e *Imigrantes alemães 1824-1853*, de Gilson Justino da Rosa.
+
+Exemplo inventado: "JATOBÁ, Bento" está na lista. Procure o Bento entre os moradores do Sendente, no livro de Licht ou no códice, para saber a idade, o ofício e quem morava com ele.
+
+*Engana* de três jeitos. A lista traz só o nome, sem data nem parentes, e não inclui a Feitoria. Os artigos nem sempre dizem de que papel veio cada dado. E a imagem do artigo pode ser ilustração, mesmo chamada de pintura da época. Testado em 28/12/2026; os dois livros eu não abri. Dica de [bruschu](https://github.com/bruschu), no [PR 162](https://github.com/jotage0410/genealogia-brasil/pull/162).
 
 ### Colônias italianas: chegada, lote e os quatro avós
 Serve para família da Serra Gaúcha. Tudo no FamilySearch, com conta grátis.
@@ -64,6 +113,17 @@ Serve para família da Serra Gaúcha. Tudo no FamilySearch, com conta grátis.
 Exemplo inventado: `+"JATOBÁ" +lote` traz Bento Jatobá, 40 anos, a mulher Rita e cinco filhos, com o dia da chegada e o número do lote.
 
 *Engana* porque sobrenome igual não basta: compare a mulher, os filhos e as idades. Testado em 28/12/2026: duas famílias já conhecidas voltaram, com chegada em 1887, e o lote de uma delas apareceu também no livro de colonização. Dica de [pauli-cc](https://github.com/pauli-cc), na [issue 92](https://github.com/jotage0410/genealogia-brasil/issues/92).
+
+### Cachoeira do Sul: livros de notas com outro título
+No FamilySearch, livros do tabelião de Cachoeira do Sul, de 1820 a 1888, aparecem como "Registros de escravidão". Quem procura escritura não abre. Eles trazem vendas de campo, hipotecas e procurações, e servem para achar parentes, vizinhos e terras de antes do registro civil.
+
+1. Use a busca de texto completo presa ao livro, pelo número de nove algarismos: `https://www.familysearch.org/pt/search/full-text/results?q.groupName=005337626&q.text=JATOBÁ`. Troque Jatobá pelo sobrenome.
+2. Dois números para começar: 005337626 (1860 a 1862) e 005337617 (1866 a 1870). Os outros estão em **Imagens**, no lugar Cachoeira do Sul.
+3. Leia a página inteira, com as testemunhas e quem assina por quem não sabia escrever. Costumam ser parentes ou vizinhos.
+
+Exemplo inventado: Bento Jatobá aparece como testemunha da venda de campo da família Curió, a da mulher dele.
+
+*Engana* porque a busca às vezes responde "We couldn't complete your search". Isso é falha, não zero: tente de novo. A leitura é automática e erra nomes, então confira na imagem. Testado em 28/12/2026: no 005337626 voltaram quatro páginas de um nome já conhecido. Dica de [jefterxavier](https://github.com/jefterxavier).
 
 ### São Francisco de Paula: índice de casamentos pelo primeiro nome do noivo
 Serve quando a busca por nome não acha um casamento no cartório de lá.
@@ -87,6 +147,29 @@ Livros do cartório que abriram com conta grátis, em **Imagens**, no FamilySear
 
 *Engana* porque, em 1994, as folhas não seguem o dia da morte: avance algumas semanas além da data. No item 6 desse grupo, uma das últimas imagens é restrita. Livro recente cita gente viva: esses dados não se usam. Testado em 28/12/2026: folheando o livro de 1913 a 1920 voltou um óbito esperado, que a busca por nome não tinha mostrado. No grupo de 1992 a 1995 só li o fim do item 6. Dica de [math251](https://github.com/math251), no [PR 113](https://github.com/jotage0410/genealogia-brasil/pull/113).
 
+### Santa Cruz do Sul: batismos que dizem os quatro avós
+Serve para colono alemão que não aparece no livro da aldeia de origem. O batismo do filho, feito aqui, pode dar o nome dos avós que ficaram na Alemanha.
+
+1. No FamilySearch, em **Imagens**, abra o grupo 004634188. O item 4 traz batismos católicos da década de 1860; o item 5 vai de maio de 1868 a agosto de 1877.
+2. Abra o batismo de **cada irmão**, porque um pode citar avós que o outro não cita.
+3. Leia também os padrinhos: costumam ser tios.
+4. Leia a página inteira. Vizinhos e primos eram batizados no mesmo dia, quando o padre passava pela picada.
+
+Exemplo inventado: o batismo de Rita Jatobá só diz os pais; o do irmão Simão diz "neto paterno de Bento Jatobá e Ana Curió".
+
+*Engana* de três jeitos. O título do item 4 no site diz "1800 a 1864", mas há batismos de 1867 nele. Às vezes o padre só põe os avós paternos. E dois irmãos podem trazer nomes diferentes para a mesma avó: compare com outro papel. Lido na imagem em 28/12/2026: quatro páginas, de 1861 a 1871, com avós de sete famílias. Em dois batismos, de 1873 e 1879, o índice não mostra avós; não abri a imagem deles. Dica de [math251](https://github.com/math251), no [PR 163](https://github.com/jotage0410/genealogia-brasil/pull/163).
+
+### Três Forquilhas: livro luterano com cópia em português
+Serve para família alemã do Litoral Norte e para católico que casou com moça evangélica.
+
+1. No FamilySearch, abra o [filme 008163659](https://www.familysearch.org/search/film/008163659). Ele tem registros da comunidade evangélica de Três Forquilhas e São Pedro de Alcântara.
+2. Procure primeiro na cópia datilografada em português. Os casamentos de 1870 estão na imagem 2065.
+3. Confira no original, em alemão. Os mesmos casamentos estão na imagem 1679.
+
+Exemplo inventado: a cópia diz que Bento Jatobá, católico, casou com Ana Curió, evangélica; o original confirma os pais dos dois.
+
+*Engana* porque a cópia é a leitura de outra pessoa: vale o original. Pelo menos uma imagem de batismo é restrita. Testado em 28/12/2026: comparei um casamento de 1870 nas duas versões. Os outros anos eu não conferi. Dica de [math251](https://github.com/math251), no [PR 163](https://github.com/jotage0410/genealogia-brasil/pull/163).
+
 ## Presencial
 
 **Arquivo Público do Estado do Rio Grande do Sul (APERS)**, em Porto Alegre ([apers.rs.gov.br/pesquisa-no-acervo](https://www.apers.rs.gov.br/pesquisa-no-acervo)). Reúne livros originais de tabelionatos, inventários judiciais e grande acervo de registro civil antigo recolhido de cartórios do estado.
@@ -99,10 +182,26 @@ A Diocese de São Pedro do Rio Grande do Sul (Porto Alegre) foi criada em **1848
 
 Para famílias de origem **alemã e pomerana**, grande parte dos registros do século 19 e início do 20 está nas comunidades da **Igreja Evangélica de Confissão Luterana (IECLB)** ou da **Igreja Evangélica Luterana do Brasil (IELB)**, e não nos livros católicos. Muitos assentos antigos estão escritos em alemão (às vezes em caligrafia gótica *Kurrent*).
 
+### Evangélicos de São Leopoldo: livros já traduzidos
+Família alemã evangélica do Vale do Sinos não está nos livros católicos. Há livros que trazem os registros da comunidade já em português. O catálogo do FamilySearch mostra três:
+
+- *Livros de registro, comunidade evangélica de São Leopoldo: 1824-1905*, traduzidos e editados por Martin Norberto Dreher;
+- *Primeiras famílias evangélicas de Estância Velha*, de Suzana de Farias;
+- *Comunidade Evangélica de Conventos*, em Lajeado, tradução de Armindo L. Müller, com dados de imigrantes dos vales do Sinos, Caí, Taquari e Rio Pardo.
+
+1. Abra o [catálogo em São Leopoldo](https://www.familysearch.org/en/search/catalog/results?q.place=Brazil%2C%20Rio%20Grande%20do%20Sul%2C%20S%C3%A3o%20Leopoldo) e toque em "Church records". Deu erro? Recarregue a página.
+2. Toque no título e veja onde há exemplar.
+3. Não dá para ler ali? Procure o mesmo título em biblioteca de universidade ou de museu da região e peça a página do sobrenome.
+
+Exemplo inventado: Bento Jatobá, evangélico, nasceu em São Leopoldo em 1845 e não aparece nos batismos católicos. Peça a busca de "Jatobá" no livro de 1824 a 1905.
+
+*Engana:* é tradução, e não a imagem do livro. Visto em 28/12/2026: só os títulos no catálogo. Não abri os livros, e não sei quais picadas cada um cobre. Dica de [bruschu](https://github.com/bruschu), no [PR 178](https://github.com/jotage0410/genealogia-brasil/pull/178).
+
 ### Colônia alemã católica: o casamento pode dizer a aldeia
 O assento traz os pais dos noivos. Quando um deles nasceu na Europa, pode trazer também a aldeia e o bispado. Isso dá o que falta para procurar o batismo lá.
 
-1. No FamilySearch, abra a coleção "Brasil, Rio Grande do Sul, Registros da Igreja Católica, 1738-1952" e escolha o lugar, a paróquia e o livro. Três que abriram com conta grátis:
+1. No FamilySearch, abra a coleção "Brasil, Rio Grande do Sul, Registros da Igreja Católica, 1738-1952" e escolha o lugar, a paróquia e o livro. Quatro que abriram com conta grátis:
+   - **São Leopoldo**, Nossa Senhora da Conceição, Matrimônios de novembro de 1836 a agosto de 1855 (122 imagens). **Tem um buraco:** a imagem 3 termina em abril de 1837 e a imagem 4 já é do começo dos anos 1840, com a palavra "Faltam" a lápis na folha. Casamento desse intervalo não aparece ali: não achar não quer dizer que não houve. O batismo dos filhos pode dar os avós. O índice deste livro erra muito os nomes, então confira a margem da imagem (lido em 28/12/2026, [PR 135](https://github.com/jotage0410/genealogia-brasil/pull/135));
    - **São Leopoldo**, Nossa Senhora da Conceição, Matrimônios de maio de 1854 a setembro de 1873 (213 imagens);
    - **São José do Hortêncio**, São João, Matrimônios de setembro de 1850 a maio de 1876 (164 imagens). Tem casamentos da capela de Bom Princípio;
    - **Harmonia**, São João de Nepomuceno, Matrimônios de abril de 1888 a dezembro de 1923 (112 imagens). Tem casamentos da capela da Linha Bonita.

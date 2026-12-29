@@ -225,6 +225,8 @@ Opcional. Sem ele, a aba Histórias não aparece.
 }
 ```
 
+O botão "Copiar para o WhatsApp" leva a história inteira como texto, com negrito e itálico do WhatsApp, o que ainda não é certo e as fontes. Os links viram texto comum e as fotos ficam de fora. Com "Esconder vivos" ligado, o texto copiado também sai sem os nomes.
+
 `quem` diz quem aparece no alto da história. `liga` diz em que fichas ela aparece.
 
 Tipos de bloco:
