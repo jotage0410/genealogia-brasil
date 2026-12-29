@@ -5,6 +5,21 @@ O FamilySearch é o começo, não o fim.
 ## A pergunta que abre portas
 **Quem tinha motivo para escrever o nome dessa pessoa, naquele lugar e naquela época?** Vigário, tabelião, juiz, coletor de impostos, delegado, capitão do porto, mestre-escola, dono de jornal, patrão, coveiro. Cada um deixou um livro. Descubra onde o livro foi parar.
 
+## Perguntar a quem estuda o lugar
+Historiador, genealogista ou memorialista da região costuma saber que livro, acervo ou cartório guarda a resposta. Peça o **caminho até o papel**, além da história.
+
+1. Leve uma pergunta só, com o que já está provado e o que falta.
+2. Anote cada fonte indicada: título, autor, onde está.
+3. **Abra cada uma.** Listar não é pesquisar. Se o livro é imagem, passe leitura de texto e comece pelo índice de nomes.
+4. O que a pessoa contar entra como pista, com o nome de quem contou nas suas notas. O documento é que sobe o nível.
+5. Em áudio transcrito por máquina, confira os nomes próprios com quem falou.
+
+Exemplo inventado: Caio Sabiá, que estuda a vila, diz que Rita Curió "deve ser neta" de Bento Jatobá e indica o livro de terras. A frase fica como pista. O livro é o que se abre.
+
+Testado em 28 e 29/12/2026, em uma pesquisa: as indicações levaram a um acervo de terras, a livros em PDF e a um museu virtual. Parte não trouxe os nomes procurados e parte é imagem, ainda sem leitura.
+
+Quando engana: quem estuda o lugar também supõe. Pergunte "isso está em qual papel?". Dica de [virgiliojr94](https://github.com/virgiliojr94).
+
 ## Onde os livros vão parar
 
 | Papel | Primeiro lugar | Se não estiver lá |

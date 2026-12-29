@@ -16,6 +16,13 @@ A 1ª Zona do registro civil começou em [01/10/1883](https://www.tjgo.jus.br/fi
 
 Exemplo inventado: Rita Curió nasceu em Anápolis em 1958, e os filhos dela, nos anos 1980, estão na 2ª Zona. O nascimento de Rita, com os quatro avós, se pede na 1ª.
 
+## Luziânia: um cartório só, e o nome antigo
+Na [lista do Tribunal](https://www.tjgo.jus.br/files/2026/07%20-%20Julho/Lista_Vacancia.pdf) de julho de 2026, Luziânia tem um só registro civil, com o primeiro ato em 10/05/1887. O pedido se faz no [site do cartório](https://www.cartorioluziania.com.br), em Formulário de Certidão, e é pago.
+
+Até 31/12/1943 a cidade se chamava **Santa Luzia** ([ficha do IBGE](https://biblioteca.ibge.gov.br/visualizacao/dtb/goias/luziania.pdf)). Exemplo inventado: Rita Curió morreu em Luziânia em 1985, e o pai dela nasceu ali em 1920. O nascimento dele pode estar no índice como Santa Luzia.
+
+*Engana* porque quem mora perto do Distrito Federal pode ter morrido em hospital de lá, e o óbito fica lá. Há outras cidades chamadas Santa Luzia. Visto em 29/12/2026, sem fazer pedido. Dica de [MagnusIIIBR](https://github.com/MagnusIIIBR), na issue [342](https://github.com/jotage0410/genealogia-brasil/issues/342).
+
 ## Cuidados daqui
 - **Anápolis já foi Santana das Antas**, ligada a Meia Ponte, que é a Pirenópolis de hoje. Para antes de 1883, procure lá.
 - **Outras cidades se chamaram Anápolis:** [Simão Dias, em Sergipe](sergipe.md), de 1912 até o fim de 1943, e Analândia, em São Paulo. Confira o estado antes de ligar o papel à família.
