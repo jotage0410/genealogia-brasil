@@ -84,7 +84,7 @@ O Tribunal de Justiça pôs na internet os processos antigos das comarcas, com t
 - **A comarca não é a cidade de hoje.** O processo da vila fica na comarca a que ela pertencia naquele ano. Veja [toponímia e desmembramentos](../metodos/19-toponimia-e-desmembramentos.md).
 - **Dois campos da busca avançada não servem.** "Ponto de acesso nome" e "Texto do objeto digital" voltaram vazios até para sobrenome que existe no acervo.
 
-**O que testamos, em 29/12/2026:** "Corrêa" trouxe 212 processos, "Correa", 247, e "Correia", 137; "Guimarães", 313, e "Guimaraes", 55. `Vasconcel*` juntou as duas grafias. Cinco PDFs, de cinco comarcas, abriram sem conta, com 4 a 54 MB. Dos 29.590 processos, 28.633 têm imagem. Não testamos o pedido de cópia dos que não têm.
+**O que testamos, em 29/12/2026:** "Corrêa" trouxe 212 processos, "Correa", 247, e "Correia", 137; "Guimarães", 313, e "Guimaraes", 55. `Vasconcel*` juntou as duas grafias. Cinco PDFs, de cinco comarcas, abriram sem conta, com 4 a 54 MB. Dos 29.590 processos, 28.633 têm imagem. Não testamos o pedido de cópia dos que não têm. Dica de [viniciusdsandrade](https://github.com/viniciusdsandrade), no [PR 301](https://github.com/jotage0410/genealogia-brasil/pull/301).
 
 ## Presencial
 
