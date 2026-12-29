@@ -70,7 +70,7 @@ Só a mãe no papel, ou "filho ilegítimo", não quer dizer que ninguém sabia q
 
 Exemplo inventado: Clara Sabiá nasceu em 1907, e o cartório de Cedro só anotou a mãe, Rita Curió. No batismo, dois meses depois, está "filha legítima de Bento Jatobá e Rita Curió". O casal só tinha casado na igreja.
 
-*Engana* porque às vezes o pai era mesmo desconhecido, ou não quis assinar. Não escreva um nome por palpite: sem papel, fica como **pista**. As leis foram lidas nos sites oficiais em 29/12/2026. O passo a passo é o que a regra permite esperar: **não testamos** num caso real.
+*Engana* porque às vezes o pai era mesmo desconhecido, ou não quis assinar. Não escreva um nome por palpite: sem papel, fica como **pista**. As leis foram lidas nos sites oficiais em 29/12/2026. O passo a passo é o que a regra permite esperar: **não testamos** num caso real. Dica de [viniciusdsandrade](https://github.com/viniciusdsandrade), no [PR 307](https://github.com/jotage0410/genealogia-brasil/pull/307).
 
 ## Edital de casamento
 Quem ia casar no cartório tinha o nome publicado. O edital dá idade, profissão, bairro e os pais dos dois. Serve muito para gente do século 20, quando o livro ainda está fechado. Ele anuncia, não prova que casou: procure a mulher com o sobrenome de casada.
