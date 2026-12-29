@@ -50,9 +50,10 @@ function lugaresIrm(pos, w) {
   const d = ladoDe(pos), r = []; let c = w / 2 + (lugaresPar(pos, w)?.W || 0) + IVAO; const c0 = c;
   for (const g of gs) {
     const l = d < 0 ? [...g.filhos].reverse() : g.filhos; g.xs = [];
+    // L é o espaço reservado para o irmão e os filhos dele; o cartão em si não estica
     for (const x of l) {
-      const n = x.filhos?.length || 0, perto = n && arvore.aperto.has(`${pos}:${x.i}`), L = perto ? Math.max(IL + 30, n * (IL + 4) - 4) : IL;
-      g.xs.push(d * (c + L / 2)); r.push({ x, g, cx: d * (c + L / 2), y: -CY, h: perto ? IH + 4 : CY, w: L, perto }); c += L + IC;
+      const n = x.filhos?.length || 0, perto = n && arvore.aperto.has(`${pos}:${x.i}`), L = perto ? Math.max(IL + 30, n * (IL + 4) - 4) : Math.max(IL, n ? largFilhos(n) : 0);
+      g.xs.push(d * (c + L / 2)); r.push({ x, g, cx: d * (c + L / 2), y: -CY, h: perto ? IH + 4 : CY, w: perto ? L : IL, perto }); c += L + IC;
     }
     c += GVAO - IC;
   }
@@ -88,14 +89,17 @@ const caixaIrm = (x, cx, y, h, chave, cls = '', L = IL) => {
 /* Sobrinhos: descem para a linha de baixo quando há lugar. Se não há, ou se são da pessoa 1, ficam logo embaixo do pai ou da mãe, dentro da mesma linha. */
 const largFilhos = n => n * (IL + IC) - IC;
 function sobrinhosApertados(geo) {
-  const novo = new Set(), postos = [];
+  const sobem = new Set(), grupos = [], postos = [];
   for (const [pos, z] of geo) for (const q of lugaresIrm(pos, z.w)?.r || []) {
-    const n = q.x.filhos?.length || 0; if (!n || q.perto) continue;
-    const m = largFilhos(n) / 2 + IC, a = z.x + q.cx - m, b = z.x + q.cx + m, g = ger(pos) - 1;
-    const bate = g < 1 || [...geo].some(([p, y]) => ger(p) === g && b > y.x - y.w / 2 - (y.ie || 0) && a < y.x + y.w / 2 + (y.id || 0)) || postos.some(o => o.g === g && b > o.a && a < o.b);
-    if (bate) novo.add(`${pos}:${q.x.i}`); else postos.push({ g, a, b });
+    const n = q.x.filhos?.length || 0; if (!n) continue;
+    const g = ger(pos) - 1, k = `${pos}:${q.x.i}`; grupos.push({ g, k }); if (q.perto) continue;
+    // contra cartões, folga de IC de cada lado; entre filhos de irmãos basta um IC, que é o que as caixas deixam
+    const m = largFilhos(n) / 2, a = z.x + q.cx - m, b = z.x + q.cx + m;
+    const bate = g < 1 || [...geo].some(([p, y]) => ger(p) === g && b + IC > y.x - y.w / 2 - (y.ie || 0) && a - IC < y.x + y.w / 2 + (y.id || 0)) || postos.some(o => o.g === g && b + IC > o.a && a < o.b + IC);
+    if (bate) sobem.add(g); else postos.push({ g, a, b });
   }
-  return novo;
+  // primos ficam sempre no mesmo andar: se um grupo não cabe embaixo, a geração inteira fica junto dos pais
+  return new Set(grupos.filter(x => sobem.has(x.g)).map(x => x.k));
 }
 
 /* A altura de cada linha de filhos. Quando duas linhas do mesmo andar passam uma pela outra, a que desce no meio do caminho

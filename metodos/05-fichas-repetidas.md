@@ -12,6 +12,8 @@ Em árvore coletiva, outro parente pode ter feito a mesma pessoa com o nome erra
 
    Exemplo inventado: o óbito de Rita Curió Jatobá mostra "Anexado na árvore familiar: Rita Curió, 1921–1996". A ficha já tem os pais, os irmãos e o marido, Bento Jatobá. *Engana:* registro anexado à pessoa errada aparece do mesmo jeito, e estar anexado a uma ficha não quer dizer que as outras pessoas do registro tenham ficha. Testado em 28/12/2026, em um óbito de Santa Catarina. Dica de [almeidafb](https://github.com/almeidafb), no [PR 116](https://github.com/jotage0410/genealogia-brasil/pull/116).
 
+**Vai criar um filho?** Antes, abra a ficha do pai e a da mãe, aba **Detalhes**, parte **Outros parentescos**. Às vezes o filho já existe, ligado só como "Parente", e não aparece entre os filhos. Abra essa ficha e compare cônjuge e datas com o registro. Bateu? Ligue por **Acrescentar Filho(a)**, aba **Por Número de ID**, em vez de criar outra. Exemplo inventado: o casamento diz que Rita Curió é filha de Bento Jatobá; há uma "Rita Curió" como parente dele, com o marido certo. *Engana* porque "Parente" também guarda sobrinhos, afilhados e homônimos: só ligue com um registro que diga a filiação. Testado em 29/12/2026, um caso. Dica de [uaijoaopaulo](https://github.com/uaijoaopaulo), no [PR 241](https://github.com/jotage0410/genealogia-brasil/pull/241).
+
 ## Decidir
 - Dois dados raros que combinem: nome raro e o mesmo cônjuge, ou os mesmos pais e a data.
 - O **histórico de alterações** mostra a conta, o dia e quem mais ela criou. Ficha vazia pode virar prova assim: a mesma conta, no mesmo dia, criou o cônjuge.
