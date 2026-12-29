@@ -32,7 +32,7 @@ Serve para achar a família que foi para a lavoura em Minas e saber **para qual 
 
 *Engana:* o índice troca letra, então leia a foto. "Cunhado" não diz com quem ele era casado. O casal pode ter vindo em viagens separadas, a idade varia, e a coluna da naturalidade muitas vezes está vazia.
 
-**O que testamos, em 28/12/2026:** três páginas, de 1891, 1896 e 1897. As de 1896 e 1897 tinham o município e a estação; a de 1891 só marcava o estado. Uma dizia quem chamou, e essa pessoa estava em outro livro, com a cidade de origem.
+**O que testamos, em 28/12/2026:** três páginas, de 1891, 1896 e 1897. As de 1896 e 1897 tinham o município e a estação; a de 1891 só marcava o estado. Uma dizia quem chamou, e essa pessoa estava em outro livro, com a cidade de origem. Dica de [arthuraltino](https://github.com/arthuraltino), no [PR 124](https://github.com/jotage0410/genealogia-brasil/pull/124).
 
 ## Presencial
 
