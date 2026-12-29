@@ -45,5 +45,19 @@ Livro sobre a cidade tem lista de prefeitos, vigários, professores, eleitores. 
 
 Um livro baixado por causa de um ramo pode ter o inventário de um antepassado de outro ramo. Já aconteceu.
 
+## Folheto raro escondido em volume encadernado (miscelânea)
+Serve para achar opúsculos, necrológios e pequenas biografias impressas em tipografias do interior no século 19 e começo do século 20 que não aparecem em buscadores externos, na Biblioteca Nacional nem na busca pelo autor, porque foram encadernados junto com outros folhetos num único volume (*miscelânea*).
+
+1. Descubra em qual academia estadual de letras ou instituto histórico o folheto foi resenhado ou ofertado na época (por exemplo, na seção de bibliografia ou ofertas da revista da instituição).
+2. Abra o catálogo on-line da biblioteca da entidade (muitas usam Biblivre 4 ou Biblivre 5, cujas fichas internas não entram nos buscadores comuns) e pesquise em **Todos os campos** ou em **Assunto** pelo **nome do biografado** (com as grafias antigas, como `Manoel` e `Manuel`), nunca só pelo autor do folheto.
+3. Abra os registros que trazem a nota *"Encadernado com outras obras"* (campo `590`): a ficha principal fica apenas em nome do autor do primeiro folheto da capa, enquanto os demais títulos encadernados aparecem só como linhas secundárias no campo **Assunto** (`650`), muitas vezes com o prenome abreviado ou erro de digitação no sobrenome do autor.
+4. Anote o número de tombo, a cota de estante e a posição do folheto dentro do volume para pedir digitalização ou consulta presencial.
+
+**Exemplo inventado:** uma revista literária de 1902 cita a brochura biográfica *Gaspar Jatobá*, escrita por Silvano Chaves no interior. Buscar `"Silvano Chaves"` dá zero em todos os catálogos; buscando `"Gaspar Jatobá"` em todos os campos do Biblivre da academia estadual, aparece um livro médico de 1897 com a nota *"Encadernado com outras obras"* e, dentro do campo Assunto, `Claves, S. Gaspar Jatobá`, com cota e tombo prontos para pedir reprodução.
+
+**O que testamos:** em 28/12/2026 procuramos um opúsculo biográfico de 1901/1902 impresso no interior do Ceará que dava zero pelo nome do autor em buscadores, no Internet Archive, na biblioteca estadual e no catálogo da [Academia Cearense de Letras](http://biblioteca.bib.br/Biblivre4/acl/); buscando pelo nome do biografado na grafia da época, localizamos o exemplar físico disponível como terceira obra encadernada num volume de 1897, onde o sobrenome do autor fora digitado com uma letra trocada no campo de assunto.
+
+**Quando engana:** nem toda biblioteca desdobrou no campo de assunto todos os títulos encadernados numa miscelânea antiga; quando essa catalogação analítica não foi feita, vale procurar também pelos colecionadores ou sócios da mesma época que costumavam encadernar os folhetos recebidos pela instituição. Dica de [davimaciel1](https://github.com/davimaciel1), no [PR 199](https://github.com/jotage0410/genealogia-brasil/pull/199).
+
 ## Anote mesmo quando não serviu
 Endereço, o que é, o que cobre, como busca, controle feito, resultado, dia. Fonte ruim anotada poupa a tarde do próximo.
