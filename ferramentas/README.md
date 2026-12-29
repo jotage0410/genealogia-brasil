@@ -17,7 +17,7 @@ Python 3.9 ou mais novo, sem instalar nada. No Windows, troque `python3` por `py
 | `processo.py` | Monta e confere o número novo de um processo antigo |
 | `gedcom.py` | Importa arquivo `.ged` para `nomes.csv` e `arvore/dados/`, e exporta a árvore para GEDCOM 5.5.1 (com `--sem-vivos`) |
 | `auditar.py` | Confere contas impossíveis, datas divergentes (régua de 5 anos), implexos e passos fracos na árvore |
-| `lancar.py` | O que a pesquisa já achou e **ainda não foi para o FamilySearch**: quem tem novidade, o que entra e com que certeza. Nada é enviado sozinho |
+| `lancar.py` | O que a pesquisa já achou e **ainda não foi para o FamilySearch**: quem tem novidade, o que entra e com que certeza. `ficha "NOME"` dá o texto de cada campo, pronto para colar. Nada é enviado sozinho |
 | [`arvore/`](arvore/README.md) | Monta a página da árvore em HTML, com suporte a implexo (`mesmo_que`) e impressão em PDF |
 | `novidades.py` | Diz o que você descobriu e ainda não está aqui, e se escapou nome da sua família no texto que vai mandar |
 | `confere.py` | Procura dado pessoal, link ou âncora quebrada e roteiro sem descrição antes de publicar aqui |

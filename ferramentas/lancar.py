@@ -2,7 +2,8 @@
 """O que a pesquisa já achou e ainda falta levar para o FamilySearch.
 
   python3 ferramentas/lancar.py                  a fila: quem tem novidade, o que entra e com que certeza
-  python3 ferramentas/lancar.py --quantos 50     a fila mais comprida
+  python3 ferramentas/lancar.py fila --quantos 50
+  python3 ferramentas/lancar.py ficha "NOME"     o texto de cada campo de uma pessoa, pronto para copiar e colar
 
 Lê minha-familia/arvore/dados/ e o diário minha-familia/LANCAMENTOS.md. Não muda nenhum arquivo, não acessa a internet
 e não escreve no site: quem lança é a pessoa, ou o Claude depois do sim dela (roteiro lancar).
@@ -23,6 +24,8 @@ import monta  # noqa: E402
 import nomes  # noqa: E402
 
 CASA = AQUI.parent / "minha-familia"
+FICHA = "https://www.familysearch.org/pt/tree/person/details/"
+CODIGO = re.compile(r"[A-Z0-9]{4}-[A-Z0-9]{2,4}")
 GRUPOS = {"A": "provado", "B": "provável, entra com alerta"}
 LIDO = {"foto": "Lido na imagem do original.", "jornal": "Lido no jornal.", "transcricao": "Lido na transcrição, sem conferir na imagem.",
         "resumo": "Visto só no índice ou no resumo, sem abrir a imagem."}
@@ -114,7 +117,20 @@ class Fila:
         return self.a.nome(pos) + (f", {anos}" if anos else "") + f" ({codigo or 'sem código'})"
 
     def codigo(self, pos):
-        return str((self.a.p.get(pos) or {}).get("id") or "").strip().upper()
+        r = str((self.a.p.get(pos) or {}).get("id") or "").strip().upper()
+        return r if CODIGO.fullmatch(r) else ""
+
+    def acha(self, texto):
+        """A posição de quem a pessoa pediu: pelo nome, por parte dele, pelo código do site ou pelo número da posição."""
+        texto = str(texto).strip()
+        quem = [q for q in self.pessoas if texto.isdigit() and int(texto) == q or self.codigo(q) and texto.upper() == self.codigo(q)]
+        quem = quem or [q for q in self.pessoas if nomes.limpo(texto) in map(nomes.limpo, self.a.nomes(q))]
+        quem = quem or [q for q in self.pessoas if faltam.tem_nome([texto], " ".join(self.a.nomes(q))) or faltam.tem_nome(self.a.nomes(q), texto)]
+        if len(quem) == 1:
+            return quem[0]
+        if quem:
+            sys.exit(f"Há {len(quem)} pessoas assim. Repita com o número no lugar do nome:\n" + "\n".join(f"  {q}  {self.quem(q)}" for q in quem))
+        sys.exit(f"\"{texto}\" não está na fila. Só entra quem já morreu e está na árvore: gente viva e pista ficam de fora.")
 
     def lugar(self, slug):
         x = self.a.lugar(slug)
@@ -269,7 +285,25 @@ def mostra_fila(fila, quantos):
     fora += [f"{fila.escondidos} {'fato que cita' if fila.escondidos == 1 else 'fatos que citam'} gente viva"] if fila.escondidos else []
     if fora:
         r.append(f"\nFicou de fora: {', '.join(fora)}.")
+    if com:
+        r.append(f"\nO texto pronto de uma pessoa: python3 ferramentas/lancar.py ficha \"{fila.a.nome(com[0])}\"")
     return r + ["", "Nada foi enviado. Mostre a lista e espere o sim."]
+
+
+def mostra_ficha(fila, pos):
+    itens = fila.faltam(pos)
+    r = [fila.quem(pos), FICHA + fila.codigo(pos) if fila.codigo(pos) else "Ainda sem código do site. Antes de criar, veja se outro parente já fez a ficha (roteiro ja-existe)."]
+    ja = len(fila.pessoas[pos]) - len(itens)
+    if ja:
+        r.append(f"{ja} {'item já está' if ja == 1 else 'itens já estão'} no diário e não {'aparece' if ja == 1 else 'aparecem'} aqui.")
+    for i in itens:
+        r.append(f"\n[{i['codigo']}] {i['titulo']} ({GRUPOS[i['grupo']]})")
+        for rotulo, valor in i["campos"]:
+            linhas = [x for x in valor.splitlines() if x]
+            r += [f"    {rotulo}: {valor}"] if len(linhas) == 1 else [f"    {rotulo}:", *(f"      {x}" for x in linhas)]
+        if i["dica"]:
+            r.append(f"    Atenção: {i['dica']}")
+    return r + ["", "Nada foi enviado. Só entra no site o que a pessoa aprovar." if itens else "Não falta nada: tudo desta ficha já está no diário."]
 
 
 def abre(o):
@@ -278,13 +312,32 @@ def abre(o):
     return Fila(o.dados, o.diario.read_text("utf-8-sig") if o.diario.is_file() else "")
 
 
-def main(argv=None):
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--dados", type=Path, default=CASA / "arvore" / "dados", help="pasta com pessoas.json")
-    ap.add_argument("--diario", type=Path, default=CASA / "LANCAMENTOS.md", help="o diário de lançamentos")
-    ap.add_argument("--quantos", type=int, default=15, help="quantas pessoas mostrar em cada grupo (15)")
-    o = ap.parse_args(argv)
+def cmd_fila(o):
     print("\n".join(mostra_fila(abre(o), max(o.quantos, 1))))
+
+
+def cmd_ficha(o):
+    fila = abre(o)
+    print("\n".join(mostra_ficha(fila, fila.acha(o.nome))))
+
+
+def main(argv=None):
+    argv = list(sys.argv[1:] if argv is None else argv)
+    if not argv or argv[0].startswith("--") and argv[0] != "--help":
+        argv.insert(0, "fila")
+    comum = argparse.ArgumentParser(add_help=False)
+    comum.add_argument("--dados", type=Path, default=CASA / "arvore" / "dados", help="pasta com pessoas.json")
+    comum.add_argument("--diario", type=Path, default=CASA / "LANCAMENTOS.md", help="o diário de lançamentos")
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(required=True, metavar="o que fazer")
+    p = sub.add_parser("fila", parents=[comum], help="quem tem novidade para levar")
+    p.add_argument("--quantos", type=int, default=15, help="quantas pessoas mostrar em cada grupo (15)")
+    p.set_defaults(faz=cmd_fila)
+    p = sub.add_parser("ficha", parents=[comum], help="o texto de cada campo de uma pessoa, pronto para colar")
+    p.add_argument("nome", help="o nome, o código do site ou o número da posição")
+    p.set_defaults(faz=cmd_ficha)
+    o = ap.parse_args(argv)
+    o.faz(o)
 
 
 if __name__ == "__main__":

@@ -53,7 +53,7 @@ class Base(unittest.TestCase):
     def roda(self, *args):
         saida = io.StringIO()
         with contextlib.redirect_stdout(saida):
-            lancar.main(["--dados", str(self.dados), "--diario", str(self.diario), *args])
+            lancar.main([*args, "--dados", str(self.dados), "--diario", str(self.diario)])
         return saida.getvalue()
 
     def itens(self, fila, pos):
@@ -163,6 +163,34 @@ class NaFila(Base):
     def test_sem_arvore_diz_o_que_fazer(self):
         with self.assertRaisesRegex(SystemExit, "Monte a árvore antes"):
             self.roda()
+
+
+class TextoPronto(Base):
+    def test_campo_por_campo(self):
+        self.grava(CLARA, {**BENTO, "historia": ["Bento nasceu na vila.", "Foi guarda da estação."]}, documentos=[BATISMO])
+        saida = self.roda("ficha", "Bento Jatobá")
+        for trecho in ("Bento Jatobá (sem código)", "(roteiro ja-existe)", "[D1] Nascimento de Bento Jatobá (provado)", "    Data: 12 de maio de 1880", "    Local: Vila do Ipê, Bahia, Brasil",
+                       "    Endereço: https://exemplo.org/livro-3", "    Texto:\n      Bento nasceu na vila.\n      Foi guarda da estação.", "Nada foi enviado"):
+            self.assertIn(trecho, saida)
+
+    def test_ficha_que_ja_existe_leva_o_endereco(self):
+        self.grava(CLARA, {**BENTO, "id": CODIGO.lower()})
+        self.assertIn("https://www.familysearch.org/pt/tree/person/details/" + CODIGO, self.roda("ficha", CODIGO))
+        self.grava(CLARA, {**BENTO, "id": "@I12@"})  # veio de um GEDCOM: não é código do site
+        self.assertIn("sem código", self.roda("ficha", "Bento"))
+
+    def test_acha_pelo_nome_escrito_de_outro_jeito(self):
+        f = self.fila(CLARA, {**BENTO, "outros_nomes": ["Bento do Ipê"]}, ficha(4, "Tomé Jatobá", morte={"ano": 1910}))
+        for texto in ("bento jatobá", "Bento Jathobá", "Bento do Ipê", "Bento", "2"):
+            with self.subTest(texto=texto):
+                self.assertEqual(f.acha(texto), 2)
+
+    def test_xara_e_quem_nao_esta_na_fila(self):
+        f = self.fila(CLARA, BENTO, ficha(4, "Bento Jatobá", morte={"ano": 1910}, anos="1850 a 1910"))
+        with self.assertRaisesRegex(SystemExit, "Há 2 pessoas assim(.|\\n)*4  Bento Jatobá, 1850 a 1910"):
+            f.acha("Bento Jatobá")
+        with self.assertRaisesRegex(SystemExit, "não está na fila"):
+            f.acha("Clara Jatobá")  # está viva
 
 
 if __name__ == "__main__":
