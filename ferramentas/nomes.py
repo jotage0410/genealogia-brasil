@@ -232,11 +232,25 @@ def cortes(palavra):
     return {palavra} | {palavra[:i] + palavra[i + 1:] for i in range(len(palavra))}
 
 
+# "Nogr.a", "Med.os" e "Guim.es": letras do começo do sobrenome, ponto e o final.
+ABREVIADO = re.compile(r"([a-z]{3,})\.([a-z]{1,3})")
+
+
+def abrevia(escrito, sobrenome):
+    """"nogr.a" pode ser "nogueira"? As letras vêm na mesma ordem, e o final é igual."""
+    m = ABREVIADO.fullmatch(escrito)
+    if not m or escrito[0] != sobrenome[0] or not sobrenome.endswith(m.group(2)):
+        return False
+    comeco = iter(sobrenome[: -len(m.group(2))])
+    return all(letra in comeco for letra in m.group(1))
+
+
 class Leitor:
     """Diz que palavras do texto podem ser cada palavra da lista."""
 
     def __init__(self, vocabulario):
         self.vocabulario = vocabulario
+        self.abreviadas = [v for v in vocabulario if ABREVIADO.fullmatch(v)]
         self.memoria = {}
         self.por_corte = {}
         for v in vocabulario:
@@ -256,6 +270,12 @@ class Leitor:
             if len(palavra) > 3 and palavra.isalpha():
                 rx = re.compile(expressao(palavra))
                 achadas.update((v, 1) for v in self.vocabulario if rx.fullmatch(v))
+            if not prenome and len(palavra) > 3:
+                for v in self.abreviadas:
+                    if abrevia(v, palavra):
+                        # "Ferr.a" é Ferreira antes de ser Ferrara: o sobrenome raro fica em dúvida
+                        comum = palavra not in COMUNS and any(abrevia(v, c) for c in COMUNS)
+                        achadas[v] = 2 if comum else 1
             if prenome and palavra in GRUPO:
                 achadas.update((v, 1) for v in PRENOMES[GRUPO[palavra]] if v in self.vocabulario)
                 # João e Joana, Francisco e Francisca: outro grupo é outra pessoa
