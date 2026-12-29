@@ -69,7 +69,7 @@ E o visual? Também tem. No fim, a árvore sai em um arquivo que abre sem intern
 
 ## Como ele trabalha
 
-- **Sem teto.** Não para em 40 páginas nem pede licença a cada passo. Só para quando a fila acaba, o site avisa ou a decisão é sua.
+- **No seu ritmo.** Quem tem plano com folga pode deixar ele trabalhando até a fila acabar. Quem está no plano menor divide a busca em rodadas curtas, com a fila guardada em arquivo para continuar no dia seguinte sem perder o fio. Veja [plano apertado](metodos/23-rodadas-e-economia.md).
 - **Cada passo tem nota**: provado, certo, provável, memória da família ou pista. O que liga você a um antepassado é cada passo de filho para pai. Um passo fraco derruba tudo o que está acima.
 - **Ninguém passa batido.** Todo papel é conferido com a lista inteira da família, nas grafias antigas. Você procura o bisavô e ele avisa que a madrinha é a sua outra trisavó.
 - **A tia vale mais que o arquivo.** Ele pergunta quem é o mais velho da família, prepara as perguntas e [cruza cada lembrança com papel](metodos/16-parente-mais-velho.md).
