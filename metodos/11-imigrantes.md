@@ -68,11 +68,12 @@ A [certidão de naturalização](https://www.gov.br/pt-br/servicos/obter-certida
 | Portugal | [Digitarq](https://digitarq.arquivos.pt), [tombo.pt](https://tombo.pt) (acha os livros de cada freguesia), [Nós, Portugueses](https://nosportugueses.pt/pt/paroquiais), [Repositório Genealógico Nacional](https://porgener.csarmento.uminho.pt/) (famílias já montadas, em poucas regiões). [Passaportes](#portugal-o-registro-de-passaporte) nos arquivos distritais e na [base do CEPESE](https://www.remessas.cepese.pt/remessas/mod/itsdatabase/view.php?n=1&v=1). Falta o batismo? [Anos quase vazios](#portugal-o-livro-de-batismo-tem-anos-quase-vazios) |
 | Itália | [Portale Antenati](https://antenati.cultura.gov.it), registro civil por província, grátis e sem login. [Passo a passo](#itália-descobrir-o-comune-e-usar-o-portale-antenati). Não sabe a província? [Mapa de sobrenomes](#itália-em-que-província-começar-pelo-mapa-de-sobrenomes). Província de Pádua: [no FamilySearch](#itália-registro-civil-de-pádua-no-familysearch-com-imagem) |
 | França: Córsega | [Arquivo da ilha](#frança-registro-civil-da-córsega), registro civil por comuna, grátis e sem cadastro |
-| Bélgica | [Registro civil por aldeia](#bélgica-registro-civil-por-aldeia), de 1796 a 1900, com lista de nomes por ano. Grátis, com conta |
+| Bélgica | [Registro civil por aldeia](#bélgica-registro-civil-por-aldeia), de 1796 a 1900, com lista de nomes por ano. Grátis, com conta. A mãe muda de nome? [Registro de moradores](#bélgica-o-registro-de-moradores-por-casa) |
+| Suíça | [Recenseamentos do Valais](#suíça-recenseamentos-do-valais-casa-por-casa), casa por casa, de 1829 a 1880. Grátis e sem cadastro |
 | Espanha | Registro civil da vila, de 1871 em diante, e o arquivo da diocese. [Passo a passo](#espanha-por-onde-começar). [E se a diocese não está no FamilySearch?](#espanha-a-diocese-não-está-no-familysearch) |
 | Argentina | [Buenos Aires](#argentina-italianos-que-passaram-por-buenos-aires-antes-de-são-paulo): italianos que passaram por lá antes de São Paulo |
 | Uruguai | [Fronteira com o Rio Grande do Sul](../fontes/rio-grande-do-sul.md#fronteira-com-o-uruguai-o-que-o-índice-não-cobre): o que o índice cobre e o que não cobre |
-| Alemanha | [Renânia do Norte-Vestfália](#alemanha-renânia-do-norte-vestfália), registro civil com foto. [Hesse Renano](#alemanha-hesse-renano-da-aldeia-ao-livro-da-igreja), lista de imigrantes e livros de igreja. Para o resto, [comece pela religião da família](#alemanha-o-resto-do-país). Já estava no Brasil? [Matrícula no consulado](#alemanha-ele-se-inscreveu-no-consulado) |
+| Alemanha | [Renânia do Norte-Vestfália](#alemanha-renânia-do-norte-vestfália), registro civil com foto. [Hesse Renano](#alemanha-hesse-renano-da-aldeia-ao-livro-da-igreja), lista de imigrantes e livros de igreja. Mosela e Sarre: [listas de quem emigrou](#alemanha-mosela-e-sarre-listas-de-quem-emigrou). Para o resto, [comece pela religião da família](#alemanha-o-resto-do-país). Já estava no Brasil? [Matrícula no consulado](#alemanha-ele-se-inscreveu-no-consulado) |
 | Holanda | [Open Archives](#holanda-quem-morreu-no-porto-antes-de-embarcar): óbito de emigrante que morreu no porto. [Alemães anotados na fronteira](#holanda-alemães-anotados-na-fronteira-de-1823-a-1828), de 1823 a 1828 |
 | França | [FranceArchives](#frança-uma-busca-só-em-muitos-arquivos), uma busca por nome em muitos arquivos |
 | Polônia | [Geneteka e GenBaza](#polônia-do-índice-ao-livro), índices e livros da Mazóvia. Outras regiões: [três impérios, três arquivos](#polônia-e-ucrânia-que-império-era) |
@@ -401,6 +402,35 @@ Exemplo inventado: Bento Jatobá casa no Sul em 1894, "natural da Bélgica", fil
 
 Testado em 28/12/2026 em uma aldeia da província de Namur, [Orchimont](https://www.familysearch.org/pt/records/images/search-results?place=6735712&page=1): há registro civil de 1796 a 1900 e livros de igreja de 1655 a 1796. Lidos nascimentos de 1861 a 1870 e três casamentos, de 1826 a 1860. Os livros da igreja e as outras aldeias não foram testados. Dica de [math251](https://github.com/math251), no [PR 176](https://github.com/jotage0410/genealogia-brasil/pull/176).
 
+### Bélgica: o registro de moradores, por casa
+Serve quando o nome da mãe muda de um papel para outro, ou quando ela teve um filho antes de casar com outro homem. O registro de população traz todos os que moravam na casa, com idade, ofício e lugar de nascimento.
+
+1. No FamilySearch, abra **Pesquisa > Imagens**, escreva a aldeia e procure os livros de população. No que vimos, o primeiro começa em 1847.
+2. Descubra antes em que aldeia a mãe morava. O casamento dela diz.
+3. Folheie o livro. Cada página traz uma casa, e no que testamos não havia índice.
+4. Procure uma criança com sobrenome diferente do dono da casa. Compare idade e lugar de nascimento com o que você já tem.
+
+Exemplo inventado: Bento Jatobá nasceu em 1851, filho de Rita Curió, solteira. Em 1855 uma "Ana Rita Curió" casa na aldeia vizinha com Simão Sabiá. Alguns anos depois, na casa de Simão, aparece "Jatobá, Bento, 9 anos", nascido na aldeia certa. As duas Ritas são a mesma pessoa.
+
+*Engana:* a idade pode errar em um ano ou mais, e o livro não diz de quem cada criança é filha. O que prova é a soma de nome, idade, lugar e casa.
+
+Testado em 29/12/2026, no primeiro volume de uma aldeia da província de Liège: uma criança apareceu na casa do padrasto, com o sobrenome do pai. Outras aldeias não foram testadas. Dica de [math251](https://github.com/math251).
+
+### Suíça: recenseamentos do Valais, casa por casa
+Serve quando a família veio do Valais, cantão de onde saiu gente para o Rio Grande do Sul. O [site do arquivo do cantão](https://recensements.vallesiana.ch/) busca por nome nos recenseamentos de 1829, 1837, 1846, 1850, 1870 e 1880 e mostra a página. É grátis e sem cadastro, em francês e alemão.
+
+1. Escreva o sobrenome em **Nom de famille**. Muitos resultados? Escolha o **District** e a **Commune**, ou ponha também o **Prénom**.
+2. Olhe a coluna **Fichier/Page** e abra a página. Leia na imagem: quem fez o índice foi um programa, e ele erra.
+3. Leia a casa inteira, e a página seguinte. A família pode continuar nela.
+4. Comece por 1870. No que lemos, ele traz o dia e o mês do nascimento, e não só o ano.
+5. Repita nos outros anos e veja as crianças crescerem. Em 1829 lemos mulheres com o nome de solteira, depois de *née*, e a filha de um homem já morto, com *fille de feu* e o nome dele.
+
+Exemplo inventado: em 1870 aparece "Jatobá, Simão de Bento, pai, 12 de março de 1825". Quer dizer Simão, filho de Bento. Em 1829, na casa de Bento, há um Simão nascido em 1825.
+
+*Engana* o nome igual: na mesma aldeia havia dois homens com o mesmo nome, nascidos no mesmo ano. Quem separou foi o "de Fulano" de 1870. O ano de nascimento muda um pouco de um recenseamento para outro. Zero na busca não prova nada: tente outra grafia, ou abra a aldeia pelo ano, no menu.
+
+Testado em 28/12/2026: quatro anos, 1829, 1837, 1850 e 1870, lidos na imagem em uma aldeia do distrito de Monthey. Em 29/12/2026 um sobrenome comum trouxe 2.998 resultados. Os anos de 1846 e 1880 não foram testados. Dica de [math251](https://github.com/math251).
+
 ### França: uma busca só em muitos arquivos
 Serve quando você tem um sobrenome francês pouco comum e não sabe em que arquivo procurar. Serve mais ainda para padre, militar, policial e funcionário, que deixaram pasta com nome no governo. O [FranceArchives](https://francearchives.gouv.fr/fr/) junta o catálogo do Arquivo Nacional da França, do arquivo das colônias (ANOM) e de muitos arquivos de cidade e departamento.
 
@@ -446,12 +476,30 @@ Vale também para quem já achou o registro no índice do FamilySearch e viu "im
 
 Testado em 28/12/2026: a lista inteira, com um sobrenome que apareceu, e uma paróquia, com páginas de batismo, casamento e enterro. As datas bateram com o índice do FamilySearch. Dica de [bruschu](https://github.com/bruschu), no [PR 93](https://github.com/jotage0410/genealogia-brasil/pull/93).
 
+### Alemanha: Mosela e Sarre, listas de quem emigrou
+Serve quando a família católica veio do vale do Mosela, do Hunsrück ou dos arredores de St. Wendel, no Sarre. São duas listas grátis, sem login e em alemão. Elas dão a aldeia, a idade e os filhos.
+
+- **Pedidos para emigrar, região de St. Wendel:** a [página de Roland Geiger](https://hfrg.de/index.php?id=1234) resume papéis do arquivo de Koblenz. Os que lemos são da época de 1850 a 1865 e trazem o casal, as idades, os filhos e o destino. Um deles tinha o dia em que cada filho nasceu.
+- **Briedel, no Mosela:** a [lista de Hermann Thur](https://www.auswanderung-rlp.de/fileadmin/Rheinhessenportal/Themenportale/Auswanderung/Aufsaetze/Briedel_Auswandererliste_Hermann_Thur.pdf), em PDF, traz as famílias que saíram dessa aldeia, com nascimento, casamento, navio e lugar no Brasil.
+
+1. Abra a lista e procure com Ctrl+F o sobrenome do marido, em mais de uma grafia. Procure também o da mulher.
+2. Procure a aldeia. Vizinhos e primos pediam licença na mesma época.
+3. Compare os filhos e as idades com os batismos do Brasil. Um dia de nascimento igual vale mais que o nome.
+4. Anote o maço e a página que a lista cita. É com eles que se pede a cópia ao arquivo.
+
+Exemplo inventado: um pedido de 1860 diz "Bento Jatobá, 41 anos, e a esposa Rita Curió, 38", com um filho nascido em 3 de fevereiro de 1852. O batismo desse filho tem o mesmo dia. É a mesma família.
+
+*Engana:* são resumos feitos por outra pessoa, não o papel. Pedir licença não prova que embarcou. Nos pedidos que lemos a mulher vinha com o nome de solteira, mas um casal aparece com o mesmo sobrenome e ficou a dúvida.
+
+Testado em 28/12/2026: famílias que já conhecíamos por registros do Brasil apareceram nas duas listas, com nomes e datas que batiam. Não vimos os papéis em Koblenz. Dica de [math251](https://github.com/math251).
+
 ### Alemanha: o resto do país
 Antes da unificação alemã (1871), o registro no Brasil frequentemente diz apenas "Prússia", "Hesse", "Baviera", "Pomerânia", "Hannover" ou "Alemanha". O registro civil alemão (*Standesamt*) começou em **1874** na Prússia e em **1876** no Império Alemão inteiro; antes disso, a fonte principal é a igreja.
 
 - **Religião muda o arquivo:** famílias evangélicas/luteranas têm livros digitalizados no [Archion](https://www.archion.de) (pago); famílias católicas têm grande acervo gratuito no [Matricula Online](https://data.matricula-online.eu).
 - **Duas aldeias com o mesmo nome:** o [Meyers Gazetteer](https://www.meyersgaz.org) lista os lugares do Império Alemão. Escreva o nome da aldeia: cada resultado traz a cadeia inteira, do distrito (*Kreis*) à província. Compare com o que diz o papel do Brasil antes de abrir qualquer livro. Em 28/12/2026, uma aldeia que procuramos apareceu duas vezes, uma no Reno e outra na Prússia Oriental. Dica de [henriquedpl](https://github.com/henriquedpl), no [PR 182](https://github.com/jotage0410/genealogia-brasil/pull/182).
 - **Uma busca em várias bases:** a [Metasuche da CompGen](https://meta.genealogy.net/), grátis e sem conta, procura de uma vez em árvores (GEDBAS), livros de família das aldeias (*Ortsfamilienbücher*), listas de endereços, lápides e outras. Preencha o sobrenome e o lugar, e espere todas as caixas ficarem verdes. Exemplo inventado: `Curiomann` com `Vogelheim`. *Engana* porque o zero vale pouco: ela não lê os livros de igreja, e uma das bases, a DES, só funciona sem o lugar. Em 28/12/2026 um sobrenome comum em Trier trouxe vários resultados, quase todos de 1901; na aldeia pequena deu zero, embora a família tenha vivido lá. Dica de [henriquedpl](https://github.com/henriquedpl), no [PR 182](https://github.com/jotage0410/genealogia-brasil/pull/182).
+- **Direto no GEDBAS:** a [busca do GEDBAS](https://gedbas.genealogy.net/), grátis e sem conta, abre árvores de pesquisadores da Alemanha. Procure o sobrenome com a aldeia, abra a ficha e veja a fonte: muitas citam o livro de famílias da aldeia (*Familienbuch*), que não está na internet. Exemplo inventado: `Curiomann`, em `Vogelheim`, traz os pais e o dia do casamento. *Engana* porque é árvore, não registro: anote como provável, com o nome do livro citado. Teste antes com uma família que você sabe que está lá. Em 28/12/2026 achou famílias do Mosela e do Sarre que batiam com papéis do Brasil; em uma aldeia do Sarre, com dezenas de fichas dos mesmos sobrenomes, os casais procurados não estavam. Dica de [math251](https://github.com/math251).
 - **Portos de embarque:** grande parte saiu por **Hamburgo** (listas preservadas desde 1850, disponíveis em bases indexadas como Ancestry e microfilmes no FamilySearch) ou por **Bremen** (parte destruída na guerra; índices sobreviventes e reconstruídos em [passagierlisten.de](https://www.passagierlisten.de)).
 - **No Brasil:** cruze com o [Instituto Martius-Staden](https://acervo.martiusstaden.org.br/Default.aspx), o AHRS (Rio Grande do Sul), o APESC (Santa Catarina), o DEAP (Paraná) e os livros das igrejas evangélicas (IECLB/IELB) das colônias.
 - **Mudança de fronteira:** parte da antiga Prússia, Pomerânia e Silésia hoje fica na **Polônia** ou na Rússia. Os livros antigos dessas regiões costumam estar nos arquivos estatais poloneses.
