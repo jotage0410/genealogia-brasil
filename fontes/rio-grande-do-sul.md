@@ -255,6 +255,19 @@ Exemplo inventado: Bento Jatobá batizou o primeiro filho em 1802. Procure o cas
 
 *Engana* de três jeitos. A busca por nome não me mostrou o casamento do livro de 1786, e ele estava lá. No casamento de viúvo, o padre pode dar o nome da mulher morta e não o dos pais. E há livros com anos repetidos: não achou em um, olhe o outro. Testado em 29/12/2026: dois casamentos achados na imagem, um em cada livro. Os livros de óbitos eu não abri. Dica de [henriquedpl](https://github.com/henriquedpl).
 
+**Antes de folhear, procure na transcrição pronta.** O blog [Memórias e Reminiscências](https://memoriasereminiscencia.wordpress.com/category/1752/) publicou, em texto, o primeiro livro de batismos e o primeiro de casamentos de Viamão, do fim dos anos 1740 ao fim dos anos 1750. Cada registro traz número, folha, data, pais, avós e terra de cada um.
+
+1. Abra a página, que é bem longa, e procure o sobrenome com Ctrl+F. Tente mais de uma grafia.
+2. Anote a folha e a data. "V" depois do número é o verso.
+3. Abra o livro no FamilySearch e vá ao número da folha, mais um a três. Nos livros que testamos, a folha 24 de batismos era a imagem 25, a folha 82 era a 84, e a 8 verso de casamentos era a imagem 10.
+4. Leia o registro inteiro na imagem, mesmo que a transcrição pareça completa.
+
+Exemplo inventado: o texto diz "folha 30, 2 de maio de 1753, Rita, filha de Bento Jatobá". No livro, ela está perto da imagem 31. Na imagem, aparece também a terra dos avós.
+
+*Engana* porque a transcrição pode deixar coisa de fora. Em um casamento, ela dizia que não havia avós, e a imagem trazia os dois avôs do noivo. Em outro caso, trocou a vila de origem do pai. Testado em 29/12/2026: seis batismos e dois casamentos achados pela folha. Cinco batismos e um casamento foram lidos na imagem, e os outros dois só na transcrição automática do site. Dica de [Anamolia](https://github.com/Anamolia), no [PR 248](https://github.com/jotage0410/genealogia-brasil/pull/248).
+
+O livro de casamentos de 1748 a 1777 também tem a primeira imagem fechada e as outras que testamos abertas. No de óbitos que começa em 1748, abriram as duas páginas que procuramos. Um dos óbitos dizia de quem a pessoa era viúva.
+
 ## Cuidados daqui
 
 - **Dois arquivos diferentes em Porto Alegre:** não confunda APERS (inventários, escrituras e cartórios) com AHRS (imigração, colônias e terras). Quase toda pesquisa no RS precisa dos dois.

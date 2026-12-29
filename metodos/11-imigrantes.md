@@ -10,6 +10,7 @@ O nome mudou no caminho: Giovanni vira João, Schmidt vira Ximite. Faça a lista
 |---|---|
 | [Arquivo Nacional, entrada de estrangeiros](https://www.gov.br/pt-br/servicos/consultar-registros-de-entrada-de-estrangeiros-do-acervo-do-arquivo-nacional) | registros de 1875 a 1987, pelo [SIAN](https://sian.an.gov.br). A base do porto do Rio, 1875 a 1910, estava em manutenção em 26/12/2026 |
 | [Museu da Imigração, São Paulo](https://www.museudaimigracao.org.br/acervo/registro-de-matricula) | matrículas das hospedarias (a do Brás recebeu gente de 1887 em diante), com a página do livro em PDF, sem login, e listas de bordo de Santos. O endereço antigo, inci.org.br/acervodigital, não abria em 27/12/2026. Como usar: caminho 95 de [01-caminhos.md](01-caminhos.md) |
+| [CISEI, "Dal Porto al Mondo"](https://www.ciseionline.it), centro italiano de Gênova | italianos na Hospedaria de São Paulo, de 1887 ou 1888 a 1912. Grátis, sem login. A lista mostra **cada pessoa**, com idade e data, e não só o chefe. Como usar: [seção abaixo](#italianos-em-são-paulo-achar-pela-mulher-ou-pelo-filho-no-cisei) |
 | [Arquivo Público de Santa Catarina](https://acervo.arquivopublico.sc.gov.br) | índices de nomes de imigrantes em quatro volumes, de 1820 a 1933 |
 | [Joinville](https://www.joinville.sc.gov.br/wp-content/uploads/2016/06/Listas-de-imigrantes-de-Joinville-de-1851-a-1891-e-de-1897-a-1902.pdf) | listas de 1851 a 1891 e de 1897 a 1902, em PDF |
 | [Arquivo Público do Paraná](https://www.administracao.pr.gov.br/ArquivoPublico/Pagina/Registro-de-Imigrantes) | registro de imigrantes |
@@ -69,6 +70,21 @@ Exemplo inventado: o índice manda Bento Jatobá para o livro 40, folha 118. A f
 Exemplo inventado: Rita aparece como "Curió" no casamento e "Corió" no batismo do filho. O óbito, de 1936, diz que era de Cremona, filha de João Curiol. O nascimento é de Rita Curiol, em 1874. *Engana* a idade, que erra por dois ou três anos, e quem declarou nem sempre sabia os nomes. O óbito sozinho costuma dar os pais, não a aldeia. Testado em 28/12/2026, com duas mulheres da mesma cidade paulista: um óbito levou à aldeia e a mais três gerações, e o outro deu os pais que faltavam. Dica de [pedronalis](https://github.com/pedronalis), no [PR 175](https://github.com/jotage0410/genealogia-brasil/pull/175).
 
 A [certidão de naturalização](https://www.gov.br/pt-br/servicos/obter-certidao-positiva-de-naturalizacao), positiva ou negativa, é do Ministério da Justiça e é grátis.
+
+### Italianos em São Paulo: achar pela mulher ou pelo filho no CISEI
+O [CISEI](https://www.ciseionline.it) é um centro de estudos de Gênova. Ele tem uma cópia dos dados da Hospedaria de Imigrantes de São Paulo. Serve quando você não sabe o nome do chefe da família: a lista do Museu da Imigração costuma mostrar só o chefe, e a do CISEI traz também crianças, cada uma com idade e data.
+
+1. Abra [ciseionline.it](https://www.ciseionline.it). Em **Archivio on line**, escreva o sobrenome em **Cognome** e, se quiser, o nome em **Nome**.
+2. Marque **Brasile** e clique em **Avvia la ricerca**.
+3. Leia a lista: nome, idade, data da viagem e lugar do registro. São 15 por página; **Successivi** passa para a próxima.
+4. Clique no ícone da coluna **Scheda**. A ficha traz o navio e, às vezes, a profissão e o grupo familiar.
+5. Com a data e o navio, ache a família na [matrícula da Hospedaria](https://www.museudaimigracao.org.br/acervo/registro-de-matricula) e confira na página do livro.
+
+**Exemplo inventado:** você só sabe que a avó Rita Imbuia chegou criança. No CISEI, "Imbuia" traz Rita, 4 anos, em 10/03/1895. No Museu, os Imbuia desse dia aparecem com o pai, Bento, chefe da família.
+
+**Quando engana:** o grupo familiar da ficha pode vir vazio ou só com o chefe. Muitos campos dizem "nd", sem dado, e o lugar de nascimento estava em branco nas fichas vistas. É transcrição, com nomes e idades mal lidos. O próprio site avisa que está em teste e que a ficha completa é para associados. Zero ali não prova que a pessoa não veio.
+
+Testado em 29/12/2026: um sobrenome italiano comum, com **Brasile** marcado, trouxe 2.586 nomes, entre eles crianças de 1 ano. Das duas fichas abertas na busca, uma tinha o grupo familiar vazio, e a outra, só o chefe. Dica de [jaopanes](https://github.com/jaopanes), no [PR 257](https://github.com/jotage0410/genealogia-brasil/pull/257).
 
 ## Lá fora
 
