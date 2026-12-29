@@ -76,7 +76,7 @@ Em alguns livros antigos de batismo o índice guarda a criança como `UNKNOWN`, 
 
 Exemplo inventado: "Bento Jatobá" no texto completo leva a uma página de 1870. No índice há uma criança sem nome, nascida em "5 March 1706": é o filho Curió, nascido em 5 de março de 1870.
 
-*Engana* quando duas crianças nasceram no mesmo dia e mês: confira os pais na imagem. Testado em 29/12/2026, com três batismos do mesmo livro. Dica de [uaijoaopaulo](https://github.com/uaijoaopaulo), no PR_LINK.
+*Engana* quando duas crianças nasceram no mesmo dia e mês: confira os pais na imagem. Testado em 29/12/2026, com três batismos do mesmo livro. Dica de [uaijoaopaulo](https://github.com/uaijoaopaulo), no [PR 241](https://github.com/jotage0410/genealogia-brasil/pull/241).
 
 ## Texto completo: a sintaxe que o site documenta
 

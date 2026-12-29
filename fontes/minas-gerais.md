@@ -62,7 +62,7 @@ Exemplo inventado: o índice põe Bento Jatobá na folha 20. A imagem 40 mostra 
 
 Exemplo inventado: o PDF põe Bento Jatobá no livro TP-1-900, folha 20, e no site a paróquia dele é o TP-1-050.
 
-*Engana* porque só vi um caso de código diferente. Testado em 28/12/2026: num livro o PDF dizia um código e o site outro, e a folha e o nome bateram no livro do site; noutra paróquia, dois declarantes lidos na imagem não aparecem no PDF. Dica de [uaijoaopaulo](https://github.com/uaijoaopaulo), no PR_LINK.
+*Engana* porque só vi um caso de código diferente. Testado em 28/12/2026: num livro o PDF dizia um código e o site outro, e a folha e o nome bateram no livro do site; noutra paróquia, dois declarantes lidos na imagem não aparecem no PDF. Dica de [uaijoaopaulo](https://github.com/uaijoaopaulo), no [PR 241](https://github.com/jotage0410/genealogia-brasil/pull/241).
 
 ## Presencial
 
