@@ -138,6 +138,62 @@ class Auditar(unittest.TestCase):
         r = auditar.auditar(self.dados, hoje=2026)
         self.assertEqual(r["erros"], [])
 
+    def test_limites_antes_depois_e_entre_nao_geram_falsos_erros(self):
+        self.grava(
+            pessoas={"pessoas": [
+                {"pos": 1, "nome": "Clara Sabiá", "vivo": True},
+                {"pos": 2, "nome": "Bento Jatobá", "nasc": {"ano": 1890, "texto": "1890"}, "morte": {"ano": 1950}, "nivel": "certo"},
+                {"pos": 4, "nome": "Tomé Jatobá", "nasc": {"ano": 1880, "texto": "antes de 1880"},
+                 "morte": {"ano": 1880, "texto": "depois de 1880"},
+                 "fatos": [{"ano": 1870, "texto": "Aparece em livro."}, {"ano": 1895, "texto": "Assina escritura."}], "nivel": "familia"},
+                {"pos": 5, "nome": "Ana Ipê", "nasc": {"ano": 1895, "texto": "entre 1860 e 1895"},
+                 "morte": {"ano": 1920, "texto": "antes de 1920"},
+                 "fatos": [{"ano": 1885, "texto": "Batiza o filho."}], "nivel": "familia"},
+                {"pos": 6, "nome": "Ciro Angico", "nasc": {"ano": 1880, "texto": "antes de 15/06/1880"},
+                 "morte": {"ano": 1880, "texto": "10/03/1880"}, "nivel": "familia"},
+            ]},
+            documentos={"documentos": [
+                {"slug": "esc-1895", "titulo": "Escritura", "tipo": "escritura", "ano": 1895,
+                 "papeis": [{"pos": 4, "papel": "comprador"}]},
+                {"slug": "bat-1885", "titulo": "Batismo", "tipo": "batismo", "ano": 1885,
+                 "papeis": [{"pos": 5, "papel": "a mãe"}]},
+                {"slug": "obt-1895", "titulo": "Óbito", "tipo": "óbito", "ano": 1895,
+                 "papeis": [{"pos": 4, "papel": "o falecido"}]},
+            ]},
+        )
+        r = auditar.auditar(self.dados, hoje=2026)
+        self.assertEqual(r["erros"], [])
+        self.assertEqual(r["avisos"], [])
+
+    def test_resumo_com_morte_depois_de_e_nasc_entre_separa_as_metades(self):
+        self.grava(pessoas={"pessoas": [
+            {"pos": 1, "nome": "Clara Sabiá", "vivo": True},
+            {"pos": 2, "nome": "Bento Jatobá", "anos": "1890 a 1950", "nivel": "certo"},
+            {"pos": 4, "nome": "Tomé Jatobá", "anos": "1850, morreu depois de 1880",
+             "fatos": [{"ano": 1848, "texto": "Aparece em livro."}, {"ano": 1895, "texto": "Assina escritura."}], "nivel": "familia"},
+            {"pos": 5, "nome": "Ana Ipê", "anos": "entre 1860 e 1875 a 1930",
+             "fatos": [{"ano": 1868, "texto": "Casa na matriz."}, {"ano": 1932, "texto": "Mora na vila."}], "nivel": "familia"},
+        ]})
+        r = auditar.auditar(self.dados, hoje=2026)
+        self.assertEqual(len(r["erros"]), 1)
+        self.assertIn("pos 4 (Tomé Jatobá): fato em 1848 antes do nascimento (1850)", r["erros"][0])
+        self.assertEqual(len(r["avisos"]), 1)
+        self.assertIn("pos 5 (Ana Ipê): fato em 1932 depois da morte (1930)", r["avisos"][0])
+
+    def test_limites_continuam_pegando_contradicoes_reais(self):
+        self.grava(pessoas={"pessoas": [
+            {"pos": 1, "nome": "Clara Sabiá", "vivo": True},
+            {"pos": 2, "nome": "Bento Jatobá", "nasc": {"ano": 1890, "texto": "1890"}, "morte": {"ano": 1950}, "nivel": "certo"},
+            {"pos": 4, "nome": "Tomé Jatobá", "nasc": {"ano": 1880, "texto": "depois de 1880"},
+             "morte": {"ano": 1870, "texto": "antes de 1870"}, "nivel": "familia"},
+            {"pos": 5, "nome": "Ana Ipê", "nasc": {"ano": 1860, "texto": "1860"},
+             "morte": {"ano": 1880, "texto": "antes de 1880"}, "nivel": "familia"},
+        ]})
+        r = auditar.auditar(self.dados, hoje=2026)
+        erros = "\n".join(r["erros"])
+        self.assertIn("pos 4 (Tomé Jatobá): morte (1870) antes do nascimento (1880)", erros)
+        self.assertIn("pos 5 (Ana Ipê, mãe de Bento Jatobá): morreu em 1880, antes do nascimento do filho (1890)", erros)
+
 
 if __name__ == "__main__":
     unittest.main()
