@@ -99,7 +99,7 @@ O Cadastro Nacional de Endereços para Fins Estatísticos do IBGE ajuda a locali
 
 **Exemplo inventado.** A Sapataria do Ipê aparece em 2022. Em 2010, no mesmo número, está escrito só “sapataria”. Procure um anúncio da época para conferir o nome.
 
-**Teste de 29/12/2026.** A comparação por rua e número localizou um comércio com descrição genérica em um censo e nome no outro. Os arquivos abriram sem cadastro nem código. O endereço pode mudar de número. A coincidência, por si só, não demonstra quem era o dono nem que a loja funcionou ali durante todo o intervalo.
+**Teste de 29/12/2026.** A comparação por rua e número localizou um comércio com descrição genérica em um censo e nome no outro. Os arquivos abriram sem cadastro nem código. O endereço pode mudar de número. A coincidência, por si só, não demonstra quem era o dono nem que a loja funcionou ali durante todo o intervalo. Dica de [rhacius](https://github.com/rhacius), no [PR 558](https://github.com/jotage0410/genealogia-brasil/pull/558).
 
 ### ViaCEP: a rua com o sobrenome da família
 Serve para achar parente que virou nome de rua, no começo da pesquisa ou quando o ramo travou. O [ViaCEP](https://viacep.com.br) lista as ruas de uma cidade que têm CEP próprio.
