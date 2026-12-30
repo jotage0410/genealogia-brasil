@@ -149,7 +149,23 @@ def nascimento(c):
     return r
 
 
-RECEITAS = {"nascimento": nascimento}
+def casamento(c):
+    quando, onde = anos("marriage", c.de, c.ate), {"q.marriageLikePlace": c.lugar} if c.lugar else c.pais
+    noivo, noiva, sogra, r = separa(c.noivo), separa(c.noiva), separa(c.mae_da_noiva), []
+    for titular, par, rotulo, porque in ((c.noivo, c.noiva, "Pelo noivo", ""),
+                                         (c.noiva, c.noivo, "Pela noiva", "às vezes o índice só guardou um dos dois como titular")):
+        if separa(titular)[1]:
+            r.append((rotulo, porque, endereco(REGISTROS, {**campos(titular), **campos(par, "spouse"), **quando, **onde})))
+    if noivo[1]:
+        porque = ("o noivo e o sobrenome de solteira da mãe da noiva, que o assento costuma trazer" if sogra[1]
+                  else "os dois na mesma folha" if noiva[0] else "o nome dele por extenso")
+        r.append(folha(c.estado, limpa(c.noivo), sogra[1] or noiva[1] or noiva[0], porque))
+    if c.de and c.de < c.limite and noivo[1] and noiva[0]:
+        r.append(pelos_pais(c, c.noivo, c.noiva, anos("birth", c.de, min(c.ate + 25, c.limite)), "Pelos filhos do casal", "o batismo deles diz a paróquia e, muitas vezes, os avós"))
+    return r
+
+
+RECEITAS = {"nascimento": nascimento, "casamento": casamento}
 
 
 def links(c):
@@ -167,7 +183,7 @@ def caso(fato, hoje, lugar=None, **mais):
     if uf and len(regiao) == 2:
         regiao = faltam.UFS[regiao.lower()].replace("-", " ").title()
     brasil = ["Brasil"] if uf and "brasil" not in nomes.limpo(regiao) else []
-    vazio = dict.fromkeys("quem pai mae de ate".split(), "")
+    vazio = dict.fromkeys("quem pai mae noivo noiva mae_da_noiva de ate".split(), "")
     return SimpleNamespace(**{**vazio, "outros": [], **mais}, fato=fato, limite=hoje - nomes.VIVO,
                            cidade=cidade, lugar=", ".join(filter(None, [cidade, regiao, *brasil])), estado=", ".join([regiao, *brasil]) if regiao else "",
                            pais={} if cidade or regiao else {"f.recordCountry": "Brazil"})
@@ -180,8 +196,9 @@ def da_arvore(a, pos, fato):
         return str(a.p[d].get("nome") or "") if q > 0 and d in a.p and d not in a.vivas and not a.e_fora(q) else ""
 
     de, ate, _, lugar = faltam.janela(a, pos, fato)
+    ele, ela = (pos & ~1, pos | 1) if pos > 1 else (0, 0)
     return caso(fato, a.hoje, lugar, de=de, ate=ate, quem=nome(pos), outros=a.nomes(pos)[1:],
-                pai=nome(2 * pos), mae=nome(2 * pos + 1))
+                pai=nome(2 * pos), mae=nome(2 * pos + 1), noivo=nome(ele), noiva=nome(ela), mae_da_noiva=nome(2 * ela + 1))
 
 
 # ---------- o que a pessoa lê ----------
@@ -192,7 +209,7 @@ def onde_foi(url):
 
 
 def procurei(c):
-    return f"{limpa(c.quem)}, {c.fato}"
+    return f"{limpa(c.quem) or limpa(c.noivo or c.noiva)}, {c.fato}"
 
 
 def dos_anos(c):
@@ -220,7 +237,7 @@ def mostra(blocos, sem=0):
     for n, (titulo, situacao, _, achados) in enumerate(blocos, 1):
         r += [f"{n}. {titulo}", *([f"   {situacao}"] if situacao else []), *lista(achados), ""]
     if sem:
-        r += [f"{sem} {'papel ficou' if sem == 1 else 'papéis ficaram'} sem endereço: o site pede um sobrenome, e não há o da pessoa, nem o dos pais.", ""]
+        r += [f"{sem} {'papel ficou' if sem == 1 else 'papéis ficaram'} sem endereço: o site pede um sobrenome, e não há o da pessoa, nem o dos pais, nem o do cônjuge.", ""]
     if not blocos:
         return r if sem else [*r, "Não falta nenhum papel."]
     return [*r, *DICAS, f"Procurou? Anote, achando ou não: {anota(blocos[0][2], blocos[0][3][0][2])}"]
@@ -239,7 +256,7 @@ def com_arvore(o, hoje, da_casa):
         quem = [p["pos"] for p in r["pessoas"] if faltam.tem_nome([p["nome"]], o.pessoa) or faltam.tem_nome([o.pessoa], p["nome"])]
         if not quem:
             sys.exit(f"\"{o.pessoa}\" não está entre as pessoas que já morreram desta família.")
-        itens = [i for i in itens if i["pos"] in quem]
+        itens = [i for i in itens if i["pos"] in quem or i["fato"] == "casamento" and i["pos"] ^ 1 in quem]
 
     def papel(i):
         titulo = f"{i['titulo']} ({', '.join(x for x in (faltam.quando(i), i['lugar']) if x)})"

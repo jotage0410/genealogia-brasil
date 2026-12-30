@@ -108,6 +108,14 @@ class Receitas(Base):
     def test_o_outro_nome_tambem_e_procurado(self):
         self.assertEqual(self.buscas(2, "nascimento", {**BENTO, "outros_nomes": ["Benedito Jatobá"]})["Pelo outro nome"]["q.givenName"], "Benedito")
 
+    def test_casamento_dos_dois_lados_e_pela_mae_da_noiva(self):
+        for pos in (2, 3):
+            b = self.buscas(pos, "casamento", ficha(1, "Clara Jatobá", {"ano": 1910}, {"ano": 1990}), BENTO, RITA, *AVOS)
+            self.assertEqual((b["Pelo noivo"]["q.givenName"], b["Pelo noivo"]["q.spouseSurname"]), ("Bento", "Curió"))
+            self.assertEqual((b["Pela noiva"]["q.givenName"], b["Pela noiva"]["q.spouseGivenName"]), ("Rita", "Bento"))
+            self.assertEqual(b["Folha inteira"]["q.text"], '+"Bento Jatobá" +Ipê')  # a mãe da noiva é Joana Ipê
+            self.assertEqual((b["Pelos filhos do casal"]["q.fatherSurname"], b["Pelos filhos do casal"]["q.motherGivenName"]), ("Jatobá", "Rita"))
+
     def test_sigla_do_estado_vira_nome(self):
         self.assertEqual(self.buscas(2, "nascimento", ficha(2, "Bento Jatobá", {"ano": 1880, "lugar": "santos"}, {"ano": 1950}))["Pelo nome"]["q.birthLikePlace"], "Santos, Sao Paulo, Brasil")
 
@@ -133,19 +141,23 @@ class GenteViva(Base):
             b = self.buscas(2, "nascimento", ficha(2, "Bento Jatobá", {"ano": nasceu, "texto": str(nasceu)}, {"ano": 1990}), *casa)["Só pelos pais"]
             self.assertEqual((b["q.birthLikeDate.from"], b["q.birthLikeDate.to"]), (de, ate))
 
+    def test_filhos_do_casal_so_ate_110_anos_atras(self):
+        casa = [ficha(1, "Clara Jatobá", {"ano": 1940}, vivo=True), ficha(2, "Bento Jatobá", {"ano": 1900}, {"ano": 1980}), ficha(3, "Rita Curió", {"ano": 1905}, {"ano": 1985})]
+        self.assertNotIn("Pelos filhos do casal", self.buscas(2, "casamento", *casa))
+
 
 class NaTela(Base):
     def test_pessoa(self):
         self.grava(BENTO, RITA, *AVOS)
         t = self.roda("--pessoa", "Rita Curió")
-        self.assertIn("1. Batismo de Rita Curió (1884, Vila do Ipê)", t)
+        self.assertIn("Casamento de Bento Jatobá com Rita Curió", t)  # o casamento é dos dois
         self.assertNotIn("Batismo de Bento", t)
         with self.assertRaisesRegex(SystemExit, "não está entre as pessoas que já morreram"):
             self.roda("--pessoa", "Fulano Araucária")
 
     def test_quantos(self):
         self.grava(BENTO, RITA, *AVOS)
-        self.assertEqual(len(re.findall(r"^\d+\. ", self.roda("--dados", str(EXEMPLO)), re.M)), 5)
+        self.assertEqual(len(re.findall(r"^\d+\. ", self.roda(), re.M)), 5)
         self.assertEqual(len(re.findall(r"^\d+\. ", self.roda("--quantos", "2"), re.M)), 2)
 
     def test_o_comando_do_diario_serve_e_o_faltam_passa_a_saber(self):
@@ -156,14 +168,14 @@ class NaTela(Base):
         with mock.patch.object(sys, "argv", ["buscas.py", "--diario", str(diario), *shlex.split(comando)[2:]]), contextlib.redirect_stdout(io.StringIO()):
             buscas.main()
         situacoes = {i["titulo"]: i["situacao"] for i in faltam.da_arvore(self.dados, diario=buscas.ler(diario), hoje=2026)["papeis"]}
-        self.assertEqual(situacoes, {"Casamento de Bento Jatobá": "nunca", "Batismo de Bento Jatobá": "metade", "Óbito de Bento Jatobá": "nunca"})  # "metade": o zero ainda pede um teste
+        self.assertEqual(situacoes, {"Casamento de Bento Jatobá": "metade", "Batismo de Bento Jatobá": "nunca", "Óbito de Bento Jatobá": "nunca"})  # "metade": o zero ainda pede um teste
 
 
     def test_nome_de_arquivo_alheio_nao_vira_comando(self):
         self.grava({**BENTO, "nome": 'Bento `ls` $HOME \\ "Jatobá'})
         comando = self.roda().splitlines()[-1].split("não: ")[1]
         self.assertFalse(re.search(r"[`$\\]", comando), comando)
-        self.assertIn("--procurei \"Bento ls HOME Jatobá, nascimento\"", comando)
+        self.assertIn("--procurei \"Bento ls HOME Jatobá, casamento\"", comando)
 
 
 if __name__ == "__main__":
