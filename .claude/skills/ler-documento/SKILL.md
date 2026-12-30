@@ -22,6 +22,7 @@ Leia `metodos/06-leitura-de-documentos.md`. Para certidão moderna, também `met
 8. **Passe o texto pela lista de nomes inteira**: `python3 ferramentas/nomes.py texto ARQUIVO.txt --procurava "NOME"`. Apareceu alguém da família, **ou alguém de fora com sobrenome raro da família**? Os dois vão para `minha-familia/ACHADOS-DE-PASSAGEM.md`.
 9. Forma nova de um nome, padrinho, testemunha: ponha na lista na hora (`/nomes`), sem esperar pedido. Só gente viva fica de fora.
 10. O papel estava solto ou na entrada? Guarde com `python3 ferramentas/arquivos.py guardar` (veja `/organizar`): ele dá o nome, leva o texto junto e faz a linha no índice.
+11. Os noivos foram dispensados em algum grau? `python3 ferramentas/parentesco.py papel "A FRASE" --casal "NOME"` diz em que geração está o antepassado comum e de quem falta achar os pais.
 
 PDF ou lote de páginas: `ferramentas/README.md` mostra como tirar o texto. Depois passe o livro inteiro pela lista de nomes.
 

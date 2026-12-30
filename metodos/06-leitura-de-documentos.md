@@ -46,6 +46,36 @@ Trocar um pelo outro transforma um irmão em filho. Desenhe antes de concluir.
 3. Compare cada cópia com o livro original. A cópia ajuda a ler tinta apagada.
 4. Separe o que é assento copiado do que a testemunha "ouviu dizer aos antigos". O segundo é memória: vale como provável até achar o assento.
 
+**O grau diz em que geração procurar.** "Terceiro grau atingente ao segundo" põe o casal em comum entre os 8 bisavós de um e os 4 avós do outro. O script lê a frase do papel e compara com a sua árvore:
+
+```bash
+python3 ferramentas/parentesco.py papel "no 3.º gráo attingente ao 2.º" --casal "Bento Jatobá"
+python3 ferramentas/parentesco.py casais
+```
+
+O primeiro diz se o antepassado comum já está na árvore. Se não está, mostra quem pode ser irmão de quem, e de quem falta achar os pais. O segundo passa a árvore inteira: quem casou com parente, e em que casamento transcrito há um grau que ninguém seguiu.
+
+**Exemplo inventado.** No casamento de Bento Jatobá e Rita Curió, de 1875: "dispensados no segundo gráo de consanguinidade". São primos-irmãos, então o pai ou a mãe dele era irmão do pai ou da mãe dela. O pai de Bento é Manoel Jatobá, e a mãe de Rita é Anna Jathobá. O casamento de Anna diz que ela é filha de Simão Jatobá e Thereza Sabiá, os pais de Manoel. Pronto: são os avós dos dois, e Rita ganhou uma geração.
+
+**Nem toda dispensa é de sangue**, e as outras também abrem caminho:
+
+| No papel | Quer dizer | Onde procurar |
+|---|---|---|
+| afinidade, primeiro grau | um era viúvo de um irmão ou irmã do outro | o primeiro casamento e o óbito do cônjuge |
+| afinidade ilícita | um teve relação, fora do casamento, com parente do outro | o processo, e batismo de filho natural |
+| cognação espiritual | um batizou ou foi padrinho do outro, ou de um filho do outro | os batismos, pelos padrinhos |
+| pública honestidade | casamento contratado antes com parente próximo do outro | proclamas e processos dos anos de antes |
+
+**Até que grau era preciso pedir licença** mudou com o tempo. Não achou dispensa? Veja se naquela data ela ainda existia:
+
+| Casamento | Sangue | Afinidade |
+|---|---|---|
+| até 18/05/1918 | até o quarto grau | até o quarto, e a ilícita até o segundo ([Constituições da Bahia, de 1707](https://archive.org/details/constituicoenspr00cath), livro 1, título 67, páginas 124 a 126) |
+| de 19/05/1918 a 26/11/1983 | até o terceiro | até o segundo ([Código de 1917](https://press.vatican.va/archive/aas/documents/AAS-09-II-1917-ocr.pdf), cânones 1076 e 1077) |
+| de 27/11/1983 em diante | até primos-irmãos | só sogros, genros e enteados ([Código de 1983](https://www.vatican.va/archive/cod-iuris-canonici/portuguese/codex-iuris-canonici_po.pdf), cânones 1091 e 1092) |
+
+*Engana* porque a Igreja e a lei contam diferente. Até 1983 a Igreja contava só o lado mais comprido (cânone 96 do Código de 1917): primos-irmãos são segundo grau. A lei soma os dois lados ([Código Civil](https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm), artigo 1.594): os mesmos primos são quarto grau. No inventário e no cartório, o grau é o da lei. E no cartório primo casa sem licença desde o [Decreto 181, de 1890](https://www.planalto.gov.br/ccivil_03/decreto/1851-1899/d181.htm), artigo 7º: a dispensa está no casamento da igreja. Textos lidos em 30/12/2026.
+
 ## Como ler
 1. Veja o livro: lugar, ano, o que é. O título no site pode estar errado. A página diz a paróquia dela.
 2. Leia dois ou três assentos vizinhos para aprender a letra e a fórmula do padre.

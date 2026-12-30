@@ -22,7 +22,7 @@ Alvo: $ARGUMENTS
 2. **De que cidade era?** `python3 ferramentas/lugar.py "CIDADE, UF" --ano AAAA` diz de que município o lugar era naquele ano e com que nome. Muita cidade de hoje era distrito de outra, e o livro ficou lá. Pesquise pelos dois nomes.
 3. **O livro existe?** Veja no catálogo e em Imagens que livros daquela cidade há, e de que ano a que ano. Anote os buracos.
 4. **Do mais novo para o mais velho.** Certidão e registro civil primeiro. Nascimento civil traz os quatro avós.
-5. **A pessoa**: batismo, casamento, óbito, na igreja e no cartório.
+5. **A pessoa**: batismo, casamento, óbito, na igreja e no cartório. Casou com parente? `python3 ferramentas/parentesco.py casais` mostra quem, e o processo de dispensa costuma trazer a árvore dos noivos.
 6. **Os outros**: irmãos, filhos, padrinhos, testemunhas. Quando a pessoa trava, quem destrava é o irmão. A pessoa travou e a busca direta acabou? **Pergunte** se quem pesquisa quer tentar pelos lados: irmãos, cunhados, tios e primos, para achar os pais dela. É opcional e gasta mais. Com o sim, siga `metodos/22-pessoa-travou-lados.md`.
 7. **Fora da igreja**: inventário, escritura, jornal, diário oficial, relatório, patente.
 8. **Cidades vizinhas**, com a mesma lista de nomes.
