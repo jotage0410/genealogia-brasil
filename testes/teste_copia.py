@@ -200,6 +200,29 @@ class Ver(ComPasta):
         self.assertIn("e mais 17", saida)
         self.assertNotIn("semana", saida)
 
+    def test_o_que_mudou_dentro_do_texto(self):
+        self.poe("DOSSIE.md", "Rita Curió\n\n-- memória da tia\nNasceu na Vila do Ipê.\nCasou em 1880.\n")
+        self.roda("guardar", "--em", self.pen)
+        self.assertIn("nada mudou", self.roda("ver", "DOSSIE.md"))
+        self.dia += datetime.timedelta(1)
+        self.poe("DOSSIE.md", "Rita Curió\n\nNasceu na Vila do Ipê.\nCasou em 1881.\nTeve seis filhos.\n")
+        self.assertEqual(self.roda("ver", "dossiê").splitlines(), [
+            "DOSSIE.md, desde a cópia de 29/12/2026 às 10h15: 2 linhas a menos (-) e 2 linhas a mais (+).",
+            "  - -- memória da tia", "  - Casou em 1880.", "  + Casou em 1881.", "  + Teve seis filhos."])
+        self.roda("guardar")
+        self.assertIn("nada mudou", self.roda("ver", "DOSSIE.md"))
+        self.assertIn("Casou em 1880", self.roda("ver", "DOSSIE.md", "--copia", "29/12/2026"))
+        (self.casa / "DOSSIE.md").unlink()
+        saida = self.roda("ver", "DOSSIE.md", "--max", "1")  # apagaram o texto inteiro
+        self.assertIn("5 linhas a menos (-) e 0 linhas a mais (+).", saida)
+        self.assertIn("e mais 4 linhas", saida)
+        with self.assertRaisesRegex(SystemExit, "não é texto"):
+            self.roda("ver", "1871_casamento_bento-jatoba.jpg")
+        with self.assertRaisesRegex(SystemExit, "(?s)Qual deles.*jpg.*txt"):
+            self.roda("ver", "bento")
+        with self.assertRaisesRegex(SystemExit, "não há arquivo"):
+            self.roda("ver", "sabiá")
+
     def test_foto_grande_sem_mudanca_nao_e_lida_de_novo(self):
         self.roda("guardar", "--em", self.pen)
         certa, lidos = copia.marca, []

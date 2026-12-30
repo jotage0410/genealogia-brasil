@@ -7,6 +7,7 @@ ou um texto for apagado sem querer, não há de onde trazer. Este script guarda 
   python3 ferramentas/copia.py guardar                     em Copias-da-familia, na pasta do seu usuário
   python3 ferramentas/copia.py guardar --em E:/Copias      também em outro lugar, como um pendrive. Ele lembra
   python3 ferramentas/copia.py ver                         de quando é a última, e o que mudou, entrou ou saiu depois dela
+  python3 ferramentas/copia.py ver DOSSIE.md               as linhas que saíram deste texto e as que entraram, desde a cópia
   python3 ferramentas/copia.py voltar --so DOSSIE.md       traz o arquivo da última cópia e põe ao lado, em minha-familia/voltou/
   python3 ferramentas/copia.py voltar --so DOSSIE.md 20/12/2026                  da última cópia daquele dia
   python3 ferramentas/copia.py voltar E:/Copias/minha-familia_2026-12-29_10h15.zip      perdeu a pasta: refaz inteira
@@ -19,6 +20,7 @@ Nunca apaga e nunca escreve por cima. A cópia não tem senha: quem abre lê tud
 """
 import argparse
 import datetime
+import difflib
 import hashlib
 import json
 import os
@@ -314,8 +316,44 @@ def compara(casa, copia):
             "trocou de nome": [f"{a} → {b}" for a, b in trocou.items()]}
 
 
+def linhas(dados):
+    """As linhas de um texto, ou None se for foto, PDF ou outra coisa que não se lê."""
+    if b"\0" in dados:
+        return None
+    try:
+        return dados.decode("utf-8-sig").splitlines()
+    except UnicodeDecodeError:
+        return dados.decode("cp1252", errors="replace").splitlines()
+
+
+def ver_texto(casa, o):
+    qual = escolhe(casa, o.copia)
+    tudo, dia = indice(qual), f"{dia_da(qual):%d/%m/%Y às %Hh%M}"
+    nomes = [n for n in tudo if liso(o.arquivo) in liso(n)]
+    nomes = [n for n in nomes if liso(o.arquivo) in (liso(n), liso(n.rpartition("/")[2]))] or nomes
+    if len(nomes) != 1:
+        sys.exit(f"Na cópia de {dia} não há arquivo com \"{o.arquivo}\" no nome." if not nomes else "Qual deles?\n  " + "\n  ".join(nomes[:20]))
+    nome = nomes[0]
+    with tempfile.TemporaryDirectory() as t:
+        if traz(qual, {nome: tudo[nome]}, Path(t))[2]:
+            sys.exit(f"Não consegui ler {nome} na cópia de {dia}.")
+        antes = linhas((Path(t) / nome_aqui(nome)).read_bytes())
+    hoje = linhas((casa / nome).read_bytes()) if (casa / nome).is_file() else []
+    if antes is None or hoje is None:
+        sys.exit(f"{nome} não é texto. Para comparar, traga o da cópia com voltar --so e abra os dois.")
+    mudou = [x for x in list(difflib.unified_diff(antes, hoje, n=0, lineterm=""))[2:] if not x.startswith("@@")]  # as duas primeiras são o cabeçalho
+    sairam, entraram = sum(x[0] == "-" for x in mudou), sum(x[0] == "+" for x in mudou)
+    print(f"{nome}, desde a cópia de {dia}: " + (f"{tantos(sairam, 'linha')} a menos (-) e {tantos(entraram, 'linha')} a mais (+)." if mudou else "nada mudou."))
+    for x in mudou[: o.max]:
+        print(f"  {x[0]} {x[1:]}")
+    if len(mudou) > o.max:
+        print(f"  e mais {tantos(len(mudou) - o.max, 'linha')} (use --max)")
+
+
 def cmd_ver(o):
     casa = familia(o.casa)
+    if o.arquivo:
+        return ver_texto(casa, o)
     for x in lugares(casa):
         la = copias(x["pasta"])
         print(f"{x['pasta']}: " + (f"{len(la)} {'cópia' if len(la) == 1 else 'cópias'}, {peso(sum(c.stat().st_size for c in la))}, a última de {dia_da(la[-1]):%d/%m/%Y às %Hh%M}." if la else f"não achei. O pendrive está ligado? A última cópia de lá é de {x['ultima']}."))
@@ -372,7 +410,9 @@ def main(argv=None):
     p.add_argument("--em", help="pasta de fora do repositório, como a de um pendrive. Vale também para as próximas vezes")
     p.set_defaults(faz=cmd_guardar)
     p = sub.add_parser("ver", parents=[comum], help="onde estão as cópias e o que mudou depois da última")
-    p.add_argument("--max", type=int, default=15, help="quantos arquivos mostrar de cada tipo (15)")
+    p.add_argument("arquivo", nargs="?", help="um texto ou planilha: mostra o que mudou dentro dele")
+    p.add_argument("--copia", help="o endereço de outra cópia, ou um dia (20/12/2026)")
+    p.add_argument("--max", type=int, default=15, help="quantas linhas mostrar de cada tipo (15)")
     p.set_defaults(faz=cmd_ver)
     p = sub.add_parser("voltar", parents=[comum], help="traz de volta a pasta inteira ou um arquivo, sem escrever por cima")
     p.add_argument("copia", nargs="?", help="o endereço do .zip, ou um dia (20/12/2026). Sem nada, a cópia mais nova")
