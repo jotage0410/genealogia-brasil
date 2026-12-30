@@ -234,7 +234,7 @@ class NoDiario(Base):
         saida = self.roda()
         self.assertIn('  Nascimento de Bento Jatobá: no site "por volta de 1879", agora "12 de maio de 1880, Vila do Ipê, Bahia, Brasil"', saida)
         self.assertIn("  Breve história de Bento Jatobá\n", saida)
-        for recado in ('Mudou: no site está "por volta de 1879", segundo o diário.', "Mudou: o texto que está no site é mais antigo que este."):
+        for recado in ('Mudou. No site está "por volta de 1879", segundo o diário.', "Mudou. O texto que está no site é mais antigo que este."):
             self.assertIn(recado, self.roda("ficha", "Bento"))
         self.roda("feito", "Bento", "D1", "H")  # o valor de antes sai do diário
         self.assertIn("| por volta de 1879 |", self.linhas()[2])
@@ -275,6 +275,40 @@ class NoDiario(Base):
             with self.subTest(args=args), self.assertRaisesRegex(SystemExit, recado):
                 self.roda("feito", *args)
         self.assertFalse(self.diario.exists())
+
+
+class Pagina(Base):
+    def dados_da(self, fila):
+        texto = lancar.pagina(fila)
+        return json.loads(texto.split('id="dados">')[1].split("</script>")[0])
+
+    def test_so_o_que_esta_na_fila(self):
+        d = self.dados_da(lancar.Fila(EXEMPLO, hoje=2026))
+        self.assertEqual(len(d["pessoas"]), 19)
+        for p in json.loads((EXEMPLO / "pessoas.json").read_text("utf-8"))["pessoas"]:
+            if p.get("vivo") is True:
+                self.assertNotIn(p["nome"], json.dumps(d, ensure_ascii=False))
+        self.assertIn("Ficou de fora: 3 pessoas vivas, 1 pista.", d["resumo"])
+        self.assertNotIn("roteiro", json.dumps(d, ensure_ascii=False))  # quem lê a página não conhece os roteiros
+
+    def test_quando_a_pagina_pergunta_o_que_havia_antes(self):
+        def antes(**mais):
+            return {i["codigo"]: i["antes"] for i in self.dados_da(self.fila(CLARA, {**BENTO, **mais}, documentos=[BATISMO]))["pessoas"][0]["itens"]}
+        self.assertEqual(set(antes().values()), {False})  # a ficha é nova: não havia nada
+        self.assertEqual({c for c, x in antes(id=CODIGO).items() if x}, {"D1", "D2"})
+
+    def test_texto_da_familia_nao_vira_codigo(self):
+        ruim = "</script><script>alert(1)</script>"
+        f = self.fila(CLARA, {**BENTO, "historia": [ruim]})
+        self.assertNotIn(ruim, lancar.pagina(f))
+        self.assertIn(ruim, json.dumps(self.dados_da(f)["pessoas"], ensure_ascii=False))
+
+    def test_onde_grava(self):
+        self.grava(CLARA, BENTO)
+        with self.assertRaisesRegex(SystemExit, "--saida"):
+            self.roda("pagina")
+        self.assertIn("Página pronta", self.roda("pagina", "--saida", str(self.casa / "lancar.html")))
+        self.assertIn("Bento Jatobá", (self.casa / "lancar.html").read_text("utf-8"))
 
 
 if __name__ == "__main__":

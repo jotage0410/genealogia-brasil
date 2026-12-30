@@ -4,17 +4,19 @@
   python3 ferramentas/lancar.py                  a fila: quem tem novidade, o que entra e com que certeza
   python3 ferramentas/lancar.py fila --quantos 50
   python3 ferramentas/lancar.py ficha "NOME"     o texto de cada campo de uma pessoa, pronto para copiar e colar
+  python3 ferramentas/lancar.py pagina           uma página com botão de copiar em cada campo, para a pessoa lançar ela mesma
   python3 ferramentas/lancar.py feito "NOME" D1 F1 --antes "1850"      anota no diário o que entrou, com o valor de antes
   python3 ferramentas/lancar.py feito "NOME" tudo --codigo CÓDIGO      a ficha era nova: guarda o código que o site deu
 
-Lê minha-familia/arvore/dados/ e só escreve no diário, minha-familia/LANCAMENTOS.md. Não acessa a internet e não escreve
-no site: quem lança é a pessoa, ou o Claude depois do sim dela (roteiro lancar).
+Lê minha-familia/arvore/dados/ e só escreve no diário, minha-familia/LANCAMENTOS.md, e na página, minha-familia/lancar.html.
+Não acessa a internet e não escreve no site: quem lança é a pessoa, ou o Claude depois do sim dela (roteiro lancar).
 
 Gente viva, ou que pode estar viva, não entra, nem dentro dos textos. Pista também não: ela não vai para a árvore.
 """
 import argparse
 import datetime
 import hashlib
+import json
 import os
 import re
 import sys
@@ -193,7 +195,7 @@ class Fila:
 
     def _itens(self, pos):
         p, papeis = self.a.p[pos], self._papeis(pos)
-        nome, grupo = self.a.nome(pos), "A" if p.get("nivel") in ("provado", "certo") else "B"
+        nome, grupo = self.a.nome(pos), self.grupo(pos)
         passo = p.get("passo") if isinstance(p.get("passo"), dict) else {}
         r = []
 
@@ -274,8 +276,15 @@ class Fila:
                 i["codigo"] = letra if len(dela) == 1 and letra not in "DEF" else f"{letra}{n}"
         return r
 
+    def grupo(self, pos):
+        return "A" if self.a.p[pos].get("nivel") in ("provado", "certo") else "B"
+
     def faltam(self, pos):
         return [i for i in self.pessoas[pos] if not i["feito"]]
+
+    def pede_antes(self, pos, i):
+        """É preciso olhar o que havia no campo? Em ficha criada agora, ou no que o diário já sabe, não."""
+        return not (i["mudou"] or i["letra"] in ANTES or self._criada(pos) or not self.codigo(pos))
 
 
 # ---------- o diário ----------
@@ -344,17 +353,14 @@ def mostra_fila(fila, quantos):
             r.append(f"  e mais {len(mudou) - quantos} (use --quantos)")
     # de baixo para cima: a ficha nova precisa se ligar à do filho
     for grupo, nome in GRUPOS.items():
-        dele = [q for q in com if ("B" if fila.a.p[q].get("nivel") not in ("provado", "certo") else "A") == grupo]
+        dele = [q for q in com if fila.grupo(q) == grupo]
         if dele:
             r.append(f"\n{grupo}. {nome[0].upper() + nome[1:]}")
             r += [f"  {fila.quem(q)}: {conta_itens(fila.faltam(q))}" for q in dele[:quantos]]
             if len(dele) > quantos:
                 r.append(f"  e mais {len(dele) - quantos} (use --quantos)")
-    fora = [f"{len(fila.a.vivas)} {'pessoa viva' if len(fila.a.vivas) == 1 else 'pessoas vivas'}"] if fila.a.vivas else []
-    fora += [f"{fila.pistas} {'pista' if fila.pistas == 1 else 'pistas'}"] if fila.pistas else []
-    fora += [f"{fila.escondidos} {'fato que cita' if fila.escondidos == 1 else 'fatos que citam'} gente viva"] if fila.escondidos else []
-    if fora:
-        r.append(f"\nFicou de fora: {', '.join(fora)}.")
+    if fora_da_fila(fila):
+        r.append(f"\n{fora_da_fila(fila)}")
     if com:
         r.append(f"\nO texto pronto de uma pessoa: python3 ferramentas/lancar.py ficha \"{fila.a.nome(com[0])}\"")
     return r + ["", "Nada foi enviado. Mostre a lista e espere o sim."]
@@ -369,7 +375,7 @@ def mostra_ficha(fila, pos):
     for i in itens:
         r.append(f"\n[{i['codigo']}] {i['titulo']} ({GRUPOS[i['grupo']]})")
         if i["mudou"]:
-            r.append("    Mudou: " + ("o texto que está no site é mais antigo que este." if i["letra"] in "AH" else f"no site está \"{i['mudou']}\", segundo o diário.") + " Troque pelo que segue.")
+            r.append(f"    Mudou. {o_que_mudou(i)}")
         for rotulo, valor in i["campos"]:
             linhas = [x for x in valor.splitlines() if x]
             r += [f"    {rotulo}: {valor}"] if len(linhas) == 1 else [f"    {rotulo}:", *(f"      {x}" for x in linhas)]
@@ -378,6 +384,29 @@ def mostra_ficha(fila, pos):
     if itens:
         r.append(f"\nEntrou no site? Anote: python3 ferramentas/lancar.py feito \"{fila.a.nome(pos)}\" {itens[0]['codigo']} --antes \"o que havia\"")
     return r + ["", "Nada foi enviado. Só entra no site o que a pessoa aprovar." if itens else "Não falta nada: tudo desta ficha já está no diário."]
+
+
+def fora_da_fila(fila):
+    r = [f"{len(fila.a.vivas)} {'pessoa viva' if len(fila.a.vivas) == 1 else 'pessoas vivas'}"] if fila.a.vivas else []
+    r += [f"{fila.pistas} {'pista' if fila.pistas == 1 else 'pistas'}"] if fila.pistas else []
+    r += [f"{fila.escondidos} {'fato que cita' if fila.escondidos == 1 else 'fatos que citam'} gente viva"] if fila.escondidos else []
+    return f"Ficou de fora: {', '.join(r)}." if r else ""
+
+
+def o_que_mudou(i):
+    if not i["mudou"]:
+        return ""
+    return ("O texto que está no site é mais antigo que este." if i["letra"] in "AH" else f"No site está \"{i['mudou']}\", segundo o diário.") + " Troque pelo que segue."
+
+
+def pagina(fila):
+    """O que a página mostra. Só entra o que a fila já filtrou: nem gente viva, nem pista."""
+    gente = [{"pos": q, "nome": fila.a.nome(q), "anos": str(fila.a.p[q].get("anos") or ""), "sexo": fila.a.p[q].get("sexo") if fila.a.p[q].get("sexo") in ("M", "F") else "", "codigo": fila.codigo(q), "grupo": fila.grupo(q),
+              "itens": [{"codigo": i["codigo"], "titulo": i["titulo"], "grupo": i["grupo"], "campos": i["campos"], "dica": re.sub(r" \(roteiro [\w-]+\)", "", i["dica"]), "mudou": o_que_mudou(i), "antes": fila.pede_antes(q, i)} for i in fila.faltam(q)]} for q in fila.pessoas if fila.faltam(q)]
+    resumo = f"{len(gente)} {'pessoa tem' if len(gente) == 1 else 'pessoas têm'} novidade. Copie cada campo, cole no site e marque o que entrou. Esta página não envia nada. {fora_da_fila(fila)}"
+    # "<" fechado, para um texto da família nunca fechar o bloco de dados
+    dados = json.dumps({"ficha": FICHA, "resumo": resumo.strip(), "pessoas": gente}, ensure_ascii=False).replace("<", "\\u003c")
+    return (AQUI / "lancar.html").read_text("utf-8").replace("/*DADOS*/", dados)
 
 
 def precisa_da_arvore(o):
@@ -399,6 +428,14 @@ def cmd_ficha(o):
     print("\n".join(mostra_ficha(fila, fila.acha(o.nome))))
 
 
+def cmd_pagina(o):
+    if not o.saida and CASA.resolve() not in o.dados.resolve().parents:
+        sys.exit("Estes dados não são de minha-familia/: diga onde gravar a página, com --saida.")
+    saida = o.saida or CASA / "lancar.html"
+    saida.write_text(pagina(abre(o)), "utf-8")
+    print(f"Página pronta: {saida}. Abra no navegador. Ela é da família: não publique.")
+
+
 def cmd_feito(o):
     novo = o.codigo.strip().upper()
     if novo and not CODIGO.fullmatch(novo):
@@ -415,8 +452,8 @@ def cmd_feito(o):
         itens = [i for c, i in faltam_dela.items() if c in pedidos or "TUDO" in pedidos]
         if not itens:
             sys.exit(f"Não falta nada de {fila.a.nome(pos)}: está tudo no diário.")
-        era_nova = "P" in {i["codigo"] for i in itens} or fila._criada(pos)
-        antes = {i["codigo"]: "já estava assim" if o.ja_estava else i["mudou"] or ANTES.get(i["letra"]) or o.antes or ("vazio" if era_nova else "") for i in itens}
+        era_nova = "P" in {i["codigo"] for i in itens}
+        antes = {i["codigo"]: "já estava assim" if o.ja_estava else i["mudou"] or ANTES.get(i["letra"]) or o.antes or ("vazio" if era_nova or fila._criada(pos) else "") for i in itens}
         sem = [c for c, x in antes.items() if not x]
         if sem:
             sys.exit(f"O que havia antes em {', '.join(sem)}? Repita com --antes \"o valor\", ou --antes vazio. É isso que permite desfazer.")
@@ -455,6 +492,9 @@ def main(argv=None):
     p = sub.add_parser("ficha", parents=[comum], help="o texto de cada campo de uma pessoa, pronto para colar")
     p.add_argument("nome", help="o nome, o código do site ou o número da posição")
     p.set_defaults(faz=cmd_ficha)
+    p = sub.add_parser("pagina", parents=[comum], help="monta a página com botão de copiar")
+    p.add_argument("--saida", type=Path, help="onde gravar (minha-familia/lancar.html)")
+    p.set_defaults(faz=cmd_pagina)
     p = sub.add_parser("feito", parents=[comum], help="anota no diário o que entrou no site")
     p.add_argument("nome", help="o nome, o código do site ou o número da posição")
     p.add_argument("itens", nargs="+", help="os códigos da ficha, como D1 F1, ou tudo")
