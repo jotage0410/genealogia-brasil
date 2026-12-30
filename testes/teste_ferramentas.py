@@ -79,6 +79,15 @@ class Grafias(unittest.TestCase):
             self.assertTrue(re.fullmatch(grafias.expressao(nome), espera), nome)
         self.assertFalse(re.fullmatch(grafias.expressao("Curió"), "hcurio"))
 
+    def test_curinga_tem_um_sinal_por_letra(self):
+        for nome, espera in (("Gomes", "gom??"), ("Simão", "sim??"), ("Marques", "mar??es"), ("Menezes", "menez??")):
+            self.assertIn(espera, grafias.curingas(nome), nome)
+        # "?" vale uma letra: a busca só acha o próprio nome se tiver o mesmo número de letras
+        for nome in ("Gomes", "Simão", "Marques", "Henriques", "Conceição", "Jatobá"):
+            for busca in grafias.curingas(nome):
+                if "*" not in busca:
+                    self.assertEqual(len(busca), len(buscar_texto.limpar(nome)), f"{nome}: {busca}")
+
 
 class Busca(unittest.TestCase):
     def procura(self, texto, nome, com_grafias=False):
@@ -103,6 +112,35 @@ class Busca(unittest.TestCase):
     def test_limpar_regex_preserva_escape_e_tira_acento(self):
         rx = re.compile(buscar_texto.limpar_regex(r"curi[oó]\s+jatob[aá]"), re.I)
         self.assertTrue(rx.search(buscar_texto.limpar("Rita Curió   Jatobá")))
+
+    def test_le_arquivo_salvo_no_windows(self):
+        texto = "Bento Jatobá\nRita Curió\n"
+        do_windows = texto.replace("\n", "\r\n")
+        with tempfile.TemporaryDirectory() as t:
+            arquivo = Path(t) / "livro.txt"
+            for formato in ("utf-8", "utf-8-sig", "cp1252", "utf-16"):
+                arquivo.write_bytes(do_windows.encode(formato))
+                self.assertEqual(buscar_texto.ler_texto(arquivo), texto, formato)
+            arquivo.write_bytes(texto.encode("utf-8") + b"\xff")
+            self.assertIn("Rita Curió", buscar_texto.ler_texto(arquivo), "um pedaço estragado não muda o resto")
+            com_falhas = "Rita Curió \ufffd \ufffd \ufffd"  # o PDF já veio com letra perdida
+            arquivo.write_text(com_falhas, "utf-8")
+            self.assertEqual(buscar_texto.ler_texto(arquivo), com_falhas)
+
+    def test_lista_de_nomes_salva_no_windows(self):
+        with tempfile.TemporaryDirectory() as t:
+            livro, lista = Path(t) / "livro.txt", Path(t) / "sobrenomes.txt"
+            livro.write_text("o tenente Bento Jatobá casou", "utf-8")
+            for formato in ("utf-8-sig", "cp1252"):
+                lista.write_bytes("Jatobá\r\nCurió\r\n".encode(formato))
+                saida, velho = io.StringIO(), sys.argv
+                sys.argv = ["buscar_texto.py", str(livro), "--lista", str(lista)]
+                try:
+                    with contextlib.redirect_stdout(saida):
+                        buscar_texto.main()
+                finally:
+                    sys.argv = velho
+                self.assertIn("Jatobá: 1", saida.getvalue(), formato)
 
     def test_arquivo_inexistente_com_extensao_da_erro(self):
         with tempfile.TemporaryDirectory() as t:
@@ -187,6 +225,9 @@ class Confere(unittest.TestCase):
         }
         for tipo, linha in casos.items():
             self.assertIn(tipo, confere.dados_pessoais(linha), linha)
+        # Celular com espaço depois do nove (ex.: (11) 9 NNNN-NNNN) também deve ser apontado
+        self.assertIn("telefone", confere.dados_pessoais("ligue (11) 9 1234" + "-5678"))
+        self.assertIn("telefone", confere.dados_pessoais("11 9 1234" + "-5678"))
         # E-mail pessoal em .edu.br, .org.br, em itálico ou precedido de pontuação também deve ser apontado
         self.assertIn("e-mail", confere.dados_pessoais("joao.silva" + "@universidade.edu.br"))
         self.assertIn("e-mail", confere.dados_pessoais("maria" + "@instituto.org.br"))
