@@ -51,7 +51,7 @@ function relIrm(x, plural) {
   if (x.nivel === 'provavel') s += ', provável'; else if (x.nivel === 'familia' && !x.rel) s += ', segundo a família'; else if (x.nivel === 'pista') s += ', só possível';
   return s;
 }
-const tioDe = x => { const g = ger(x.pos), t = x.sexo === 'F' ? 'tia' : 'tio'; return g < 3 ? t : t + '-' + (GRAU[g - 1] || ['', ''])[x.sexo === 'F' ? 1 : 0]; };
+const tioDe = x => { const g = ger(x.pos); if (g < 2) return ''; const t = x.sexo === 'F' ? 'tia' : 'tio'; if (g < 3) return t; const s = GRAU[g - 1]?.[x.sexo === 'F' ? 1 : 0]; return s ? t + '-' + s : ''; };
 
 /* De que lado do casal a pessoa fica: -1 esquerda, 1 direita. O homem fica à esquerda, menos quando é ele (ou ela) que
    tem outro casamento e os filhos estão do outro lado: aí o casal troca de lugar, para as linhas não se cruzarem. */
@@ -226,10 +226,10 @@ const filhosVivos = pos => pos < 2 ? [] : irmaosDe(pos >> 1).filter(x => x.vivo 
 function htmlPar(x) {
   const N = NIVEIS[x.nivel], fs = filhosPar(x), lin = [['Teve filhos com', chipPessoa(x.pos)]];
   if (fs.length) lin.push([fs.length > 1 ? 'Filhos' : fs[0].sexo === 'F' ? 'Filha' : 'Filho', fs.map(y => botaoIrm(y, esc(anosIrm(y)))).join('')]);
-  for (const y of x.irmaos || []) lin.push([maiuscula(y.rel || 'irmão'), `<p class="parente">${T(y.nome)}${y.nota ? `<small>${T(maiuscula(y.nota))}</small>` : ''}</p>`]);
-  if (x.outros_nomes?.length) lin.push(['Também aparece como', x.outros_nomes.map(T).join('<br>')]);
+  for (const y of x.irmaos || []) lin.push([maiuscula(y.rel || 'irmão'), `<p class="parente">${esc(nomeIrm(y))}${y.nota && !y.vivo ? `<small>${T(maiuscula(y.nota))}</small>` : ''}</p>`]);
+  if (!x.vivo && x.outros_nomes?.length) lin.push(['Também aparece como', x.outros_nomes.map(T).join('<br>')]);
   const ds = (x.docs || []).map(k => DOCS.get(k)).filter(Boolean), hs = HIST.filter(h => (x.hist || []).includes(h.slug));
-  return `<header class="pcab t${ramo(x.pos)}"><h2 tabindex="-1">${esc(nomeIrm(x))}</h2>${x.anos ? `<p class="anosP">${T(maiuscula(x.anos))}</p>` : ''}
+  return `<header class="pcab t${ramo(x.pos)}"><h2 tabindex="-1">${esc(nomeIrm(x))}</h2>${anosIrm(x) ? `<p class="anosP">${T(maiuscula(anosIrm(x)))}</p>` : ''}
     <p class="par">${T(`Teve filhos com ${nome(x.pos)}`)}. Não é antepassado direto.</p></header><div class="corpo">
     <div class="nivel">${amostra(x.nivel, ramo(x.pos))}<div><h3>${N.rot}</h3><p>${T(x.por_que || N.diz)}</p>${x.contra ? `<h4>O que pesa contra</h4><p>${T(x.contra)}</p>` : ''}${x.por_que_nao ? `<h4>${T(`Por que não está como ${x.sexo === 'F' ? 'mãe' : 'pai'} de ${nome(x.pos >> 1)}`)}</h4><p>${T(x.por_que_nao)}</p>` : ''}${x.falta ? `<h4>O que falta</h4><p>${T(x.falta)}</p>` : ''}</div></div>
     ${bloco('História', paras(x.historia) + hs.map(h => `<p><a href="#" class="lk" data-hist="${esc(h.slug)}">Ler a história inteira: ${T(h.titulo)}</a></p>`).join(''))}
@@ -252,9 +252,9 @@ function htmlIrmao(x) {
   const ou = irmaosDe(x.pos).filter(y => y.i !== x.i);
   if (ou.length) lin.push([ou.length > 1 ? 'Outros irmãos' : ou[0].sexo === 'F' ? 'Outra irmã' : 'Outro irmão', ou.map(y => botaoIrm(y, esc(anosIrm(y)))).join('')]);
   if (x.filhos?.length) lin.push([x.filhos.length > 1 ? 'Filhos' : x.filhos[0].sexo === 'F' ? 'Filha' : 'Filho', x.filhos.map(f => `<p class="parente">${esc(nomeIrm(f))}</p>`).join('')]);
-  const N = NIVEIS[x.nivel], dito = { provavel: 'Encaixa e nada desmente, mas falta um registro que diga com todas as letras.', familia: 'A família conta. Falta achar um papel.', pista: N.diz }[x.nivel];
+  const N = NIVEIS[x.nivel], dito = { provavel: 'Encaixa e nada desmente, mas falta um registro que diga com todas as letras.', familia: 'A família conta. Falta achar um papel.', pista: N.diz }[x.nivel], tio = tioDe(x);
   return `<header class="pcab t${ramo(x.pos)}"><h2 tabindex="-1">${esc(nomeIrm(x))}</h2>${anosIrm(x) ? `<p class="anosP">${esc(maiuscula(anosIrm(x)))}</p>` : ''}
-    <p class="par">${T(maiuscula(relIrm({ ...x, nivel: null })))} de ${T(nome(x.pos))}. ${T(maiuscula(tioDe(x)) + daRaiz())}.</p></header><div class="corpo">
+    <p class="par">${T(maiuscula(relIrm({ ...x, nivel: null })))} de ${T(nome(x.pos))}.${tio ? ' ' + T(maiuscula(tio) + daRaiz()) + '.' : ''}</p></header><div class="corpo">
     ${x.vivo ? '<p class="nota">De quem está vivo a página só mostra o nome.</p>' : ''}
     ${dito ? `<div class="nivel">${amostra(x.nivel, ramo(x.pos))}<div><h3>${N.rot}</h3><p>${T(dito)}</p></div></div>` : ''}
     ${x.nota && !x.vivo ? bloco('O que se sabe', `<p>${T(maiuscula(x.nota.replace(/\.$/, '')))}.</p>`) : ''}
