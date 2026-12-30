@@ -177,7 +177,7 @@ Em 29/12/2026, de casa e com conta grátis, também demos com cadeado nestes fil
 | Santa Bárbara d'Oeste | 004004986 | começo e meio |
 | Capivari | 004001507 | só o começo |
 
-Lemos a página do arquivo e o formulário em 29/12/2026. Não fizemos pedido nem testamos o filme num centro.
+Lemos a página do arquivo e o formulário em 29/12/2026. Não fizemos pedido nem testamos o filme num centro. Dica de [barbararezzo](https://github.com/barbararezzo), no [PR 624](https://github.com/jotage0410/genealogia-brasil/pull/624).
 
 ## Cuidados daqui
 
