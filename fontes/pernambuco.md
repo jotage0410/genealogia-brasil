@@ -11,6 +11,7 @@ Quem conferiu e quando: brunomartinsmv, dezembro de 2026. Endereços verificados
 | FamilySearch, Igreja Católica (1762 a 2002) e Registro Civil de Pernambuco (1804 a 2023) | Batismos, casamentos, óbitos paroquiais e registros civis do Recife, Olinda, Zona da Mata, Agreste e Sertão | Conta grátis no navegador ([Pesquisar no FamilySearch](https://www.familysearch.org/pt/search/)). Procure também pelo Catálogo e em Imagens, porque muitas freguesias do interior só aparecem navegando por lugar | exige login no navegador; não testado aqui |
 | FamilySearch, texto completo: "Recife, Pernambuco. Genealogies" | Recortes de livros e notas de genealogistas sobre famílias de Pernambuco, também do século 20. Serve para achar para onde foi cada ramo | Conta grátis. Junte dois termos obrigatórios: `+"Barão do Jatobá" +"Curió"`, com o título na grafia antiga (Marquez). Veja também a imagem seguinte: a lista continua. Folha deitada sai ilegível: gire em "Ajustar imagem" | testado em 27/12/2026: um título e um sobrenome trouxeram a folha certa. É livro, não registro, e pode pular filho. Dica de [pedroapsm](https://github.com/pedroapsm), na issue [267](https://github.com/jotage0410/genealogia-brasil/issues/267) |
 | [Hemeroteca Digital Brasileira](https://memoria.bn.gov.br/hdb/uf.aspx), Biblioteca Nacional | Destaque para o *Diario de Pernambuco* (o jornal em circulação mais antigo da América Latina, desde 1825), além de folhas de Olinda, Goiana, Caruaru, Garanhuns e Petrolina | Grátis no navegador; pede código de verificação ao abrir páginas. O *Diario de Pernambuco* noticiava óbitos, editais, navios e negócios de todo o Nordeste, não só de Pernambuco | usado em pesquisas anteriores; exige navegador e código |
+| [*Diario de Pernambuco* na Universidade da Flórida](https://ufdc.ufl.edu/title-sets/AA00011611) | 27.863 edições, dos anos 1820 aos 1920, com busca no texto do jornal | **Grátis, sem login e sem código de verificação.** Bom para começar, antes da Hemeroteca. [Passo a passo](#diario-de-pernambuco-sem-código-de-verificação) | testado em 29/12/2026: "engenho Massangana" trouxe 53 edições, e um nome inventado, nenhuma. *Engana:* zero ali não prova ausência |
 | [Projeto Resgate (Capitania de Pernambuco)](https://resgate.bn.gov.br), BN / AHU | Documentos coloniais do Arquivo Histórico Ultramarino: sesmarias, patentes, requerimentos, devassas e listas de moradores | Grátis no navegador; pode pedir verificação humana. Como Pernambuco foi capitania-mãe de boa parte do Nordeste, traz também papéis antigos de Alagoas, Paraíba, Rio Grande do Norte e Ceará | conferido em 26/12/2026; falta controle |
 | [Portal do TJPE](https://www.tjpe.jus.br) | Consulta processual, Diário de Justiça Eletrônico e informações do Memorial da Justiça de Pernambuco | Grátis no navegador para editais e informações sobre acervo judicial histórico | endereço abriu em 27/12/2026; falta busca de controle |
 | [Digitarq, Inquisição de Lisboa](https://digitarq.arquivos.pt) | Processos da visitação do Santo Ofício a Pernambuco e Itamaracá (1593 a 1595) e processos posteriores de cristãos-novos | Grátis, sem login. Passo a passo em [Inquisição](../metodos/18-inquisicao.md) | testado em [18-inquisicao.md](../metodos/18-inquisicao.md) |
@@ -35,6 +36,25 @@ Eles dizem o volume e os anos, quase nunca o nome das pessoas. Servem para chega
 - O catálogo cita o lugar com o nome da época. Veja a [árvore do lugar](../metodos/19-toponimia-e-desmembramentos.md).
 - Não estar na lista não quer dizer que o papel não existe: os anos têm buracos.
 - Os talões de cartório são recentes e citam gente viva. Esses dados não se usam nem se guardam.
+
+## Diario de Pernambuco sem código de verificação
+A Universidade da Flórida pôs na internet as edições antigas do *Diario de Pernambuco*. Serve para notícia, edital, aviso de fuga de pessoa escravizada, dono de engenho e venda de terra. O site é em inglês, e o jornal, em português.
+
+1. Abra a [página do jornal](https://ufdc.ufl.edu/title-sets/AA00011611).
+2. Em "Search within Diario de Pernambuco", escreva a frase **entre aspas** e clique em "Search".
+3. Leia o trecho de cada resultado. A data vem em inglês: "May 09, 1843" é 9 de maio de 1843.
+4. Clique no resultado, depois em "Images" e em **"Zoomable"**. Use o botão `+` para ampliar e as setas para mudar de página.
+5. Anote a data e a página.
+
+**Exemplo inventado:** "Bento Jatobá" dá zero. "engenho do Ipê", onde ele morava, traz o aviso de venda de 1851, com o nome do dono.
+
+*Engana* de três jeitos:
+
+- **O texto foi lido por máquina, e mal.** Há uma notícia que sabemos estar no jornal e que essa busca não acha. Procure também pelo lugar, pelo engenho e pelo vizinho, e repita na [Hemeroteca](https://memoria.bn.gov.br/hdb/uf.aspx).
+- **O site às vezes dá erro.** "There was an error while processing your request" não é zero. Repita.
+- **Em "Images", a página pode vir em branco.** Em "Zoomable" ela abriu.
+
+**O que testei, em 29/12/2026:** "engenho Massangana", 53 edições; um nome inventado, zero; e uma edição de 1843 aberta na imagem.
 
 ## Presencial
 
