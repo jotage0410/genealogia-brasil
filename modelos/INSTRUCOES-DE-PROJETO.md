@@ -17,6 +17,6 @@ Troca com o repositório genealogia-brasil (github.com/jotage0410/genealogia-bra
 
 **Exemplo inventado:** na segunda, a pesquisa de Rita Curió acha um índice de cemitério que não está na lista, e ele vira ficha. Na semana seguinte, quando a pessoa volta, a primeira resposta avisa que há um guia novo do estado dela e pergunta se pode mandar o índice.
 
-**Quando engana:** o Claude só age quando há conversa aberta. Os 7 dias contam na próxima vez que você aparecer.
+**Quando engana:** o Claude só age quando há conversa aberta. Os 7 dias contam na próxima vez que você aparecer. Dica de [olucasfarias](https://github.com/olucasfarias), no [PR 621](https://github.com/jotage0410/genealogia-brasil/pull/621).
 
 No Claude Code, com este repositório baixado, não precisa: o `CLAUDE.md` já pede isso.
