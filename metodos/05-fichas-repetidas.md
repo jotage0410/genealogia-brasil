@@ -31,6 +31,26 @@ Em árvore coletiva, outro parente pode ter feito a mesma pessoa com o nome erra
 
 Unir mexe no trabalho de outra pessoa. Por isso a decisão é sempre de quem é dono da pesquisa, par por par ou pela lista.
 
+## Chegou a árvore de um parente: compare antes de juntar
+
+Um primo mandou o arquivo `.ged`, ou a árvore que você tem em outro site ficou diferente da daqui. Antes de copiar qualquer coisa, veja onde as duas se encontram:
+
+```bash
+python3 ferramentas/comparar.py minha-familia/entrada/primo.ged
+```
+
+1. **Só a outra tem.** O pai e a mãe que faltam na sua vêm primeiro, com quanta gente há acima deles. É pista: pergunte de que papel saiu e procure o papel.
+2. **As duas discordam.** Data, lugar, mãe trocada. Uma das duas está errada, e às vezes é a sua. Volte ao documento.
+3. **Talvez seja a mesma pessoa.** O nome bate e mais alguma coisa também, mas não o bastante. Abra as duas fichas e decida.
+
+`--pessoa "Rita Curió"` mostra só o que toca nela, com o motivo de serem a mesma.
+
+**Exemplo inventado.** Na sua, a mãe de Rita Curió é Clara Ipê. Na do primo, é Firmina Gameleira. Ele conta que tirou do casamento de Rita, de 1875. Você abre o registro, e está lá: "filha de Manoel Curió e de Firmina Gameleira". Clara era a segunda mulher.
+
+**A mesma árvore, em dois dias.** Outras pessoas mexem nela? Guarde a exportação de hoje e, daqui a um mês, rode `python3 ferramentas/comparar.py em-outubro.ged --versao`. Ele diz quem entrou, quem saiu, que data trocaram e que pai alguém desligou.
+
+*Engana* de dois jeitos. Avô, pai e filho com o mesmo nome e sem data nenhuma ficam em "talvez", e só o papel separa. E duas árvores que concordam não são duas provas: uma pode ter sido copiada da outra. Testado em 30/12/2026, só com árvores inventadas.
+
 ## Ao juntar dois arquivos GEDCOM, confira as fontes pelo evento
 
 Uma fonte pode continuar na lista de documentos e perder a ligação com o nascimento que ela comprova. Para descobrir se isso aconteceu, abra o nascimento na árvore que saiu da união e veja se consegue chegar aos dois documentos por ali.
