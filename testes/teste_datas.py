@@ -118,6 +118,8 @@ class PelaDataDoPapel(unittest.TestCase):
 
     def test_o_que_nao_e_data_nem_idade(self):
         self.assertEqual(len(datas.ler("Aos vinte de maio de 1880, na villa que hoje se diz cidade, casados ha dez annos, os cinco filhos do dito casal")), 1)
+        # o escrivão às vezes escreve "de 1872 annos", e isto é o ano
+        self.assertEqual([x["como"] for x in datas.ler("Aos vinte de maio de 1880, e mais o assento de 1872 annos")], [""])
 
     def test_papel_que_so_diz_do_dito_anno(self):
         self.assertIn("05/05/1880", roda("ler", "Aos cinco de maio do dito anno baptizei", "--do-papel", "20/05/1880"))
@@ -155,7 +157,7 @@ class PelaIdade(unittest.TestCase):
         self.assertIn("Para procurar o batismo: de 1879 a 1881.", saida)
 
     def test_pedido_errado(self):
-        for pedido in ("1870", "1870:velho", "ontem:45"):
+        for pedido in ("1870", "1870:velho", "ontem:45", "0000:45", "1870:999"):
             with self.subTest(pedido=pedido), self.assertRaisesRegex(SystemExit, "Não entendi"):
                 roda("idade", pedido)
 

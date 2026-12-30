@@ -286,7 +286,9 @@ def pelo_papel(t, base, usadas):
                 j = k + 2
                 k = j + (j < len(p) and p[j][0] == "e")
             antes, depois = palavras(i - 4, i), palavras(j, j + 3)
-            if "idade" in antes + depois or antes[-1:] and antes[-1] in ("de", "com", "tem", "tendo", "tinha", "contando") or any(str(y).startswith("nascid") for y in antes + depois):
+            if idade[0] + idade[1] / 12 + idade[2] / 52 + idade[3] / 365 > 130:
+                pass  # "de 1872 annos" é o ano, não a idade
+            elif "idade" in antes + depois or antes[-1:] and antes[-1] in ("de", "com", "tem", "tendo", "tinha", "contando") or any(str(y).startswith("nascid") for y in antes + depois):
                 de, ate = nasceu(base, base, idade[0], idade[1], idade[2] * 7 + idade[3])
                 poe(i, j - 1, de, ate, "nascimento, pela idade")
         elif isinstance(x, int) and 1 <= x <= 31:
@@ -385,8 +387,9 @@ def le_idade(pedido):
     """"12/05/1870:45", "1882:60" ou "20/05/1880:2 meses" vira (papel, de, até, anos, meses, dias)."""
     papel, _, idade = pedido.rpartition(":")
     m = re.fullmatch(r"(\d{1,3})\s*(a|anos?|m|mes|mês|meses|s|semanas?|d|dias?)?", idade.strip().lower())
-    achada = ler(papel)[:1] if not re.fullmatch(r"\d{4}", papel.strip()) else [{"de": datetime.date(int(papel), 1, 1), "ate": datetime.date(int(papel), 12, 31)}]
-    if not m or not achada or not achada[0]["de"]:
+    so_ano = re.fullmatch(r"1[4-9]\d\d|20\d\d", papel.strip())
+    achada = [{"de": datetime.date(int(papel), 1, 1), "ate": datetime.date(int(papel), 12, 31)}] if so_ano else ler(papel)[:1]
+    if not m or not achada or not achada[0]["de"] or (m[2] or "a")[0] == "a" and int(m[1]) > 130:
         sys.exit(f"Não entendi \"{pedido}\". Escreva a data do papel, dois pontos e a idade: 12/05/1870:45, 1882:60 ou \"20/05/1880:2 meses\".")
     n, u = int(m[1]), (m[2] or "a")[0]
     return papel.strip(), achada[0]["de"], achada[0]["ate"], n if u == "a" else 0, n if u == "m" else 0, n * 7 if u == "s" else n if u == "d" else 0
