@@ -4,6 +4,8 @@
   python3 ferramentas/datas.py ler "Aos vinte e tres dias do mez de 8bro de mil oitocentos e setenta e dous"
   python3 ferramentas/datas.py ler minha-familia/evidencias/1872_batismo_bento.txt      todas as datas do texto
   python3 ferramentas/datas.py ler "nascido a cinco do corrente" --do-papel 20/05/1880
+  python3 ferramentas/datas.py semana 12/02/1787                    em que dia da semana caiu
+  python3 ferramentas/datas.py semana segunda 12/02 --de 1780 --ate 1795      em que anos o dia 12/02 foi segunda
 
 Resolve também o que depende da data do papel: "a cinco do corrente", "do mez proximo passado", "falleceu hontem", "de idade
 de dous mezes". A data do papel é a primeira completa do texto, ou a de --do-papel.
@@ -99,8 +101,33 @@ class Texto:
         return " ".join(self.texto[self.p[i][1]:self.p[j][2]].split())
 
 
+def juliano(d, m, a):
+    """O mesmo dia no nosso calendário, para uma data escrita no calendário antigo."""
+    b = (14 - m) // 12
+    y, x = a + 4800 - b, m + 12 * b - 3
+    return datetime.date.fromordinal(d + (153 * x + 2) // 5 + 365 * y + y // 4 - 32083 - 1721425)
+
+
 def dia_da_semana(d):
-    return SEMANA[d.weekday()]
+    """Portugal e as colônias mudaram de calendário em 15 de outubro de 1582. Antes disso a conta é pelo antigo."""
+    return SEMANA[(d if d >= datetime.date(1582, 10, 15) else juliano(d.day, d.month, d.year)).weekday()]
+
+
+def anos_em_que_foi(semana, d, m, de, ate):
+    return [a for a in range(de, ate + 1) if valida(d, m, a) and dia_da_semana(valida(d, m, a)) == semana]
+
+
+def le_semana(palavras, sem_feira=False):
+    """O dia da semana escrito em uma lista de palavras: "segunda feira", "2.ª fr.ª", "sabbado". None se não houver.
+    No texto, "segunda" sozinha pode ser a segunda filha: só vale com "feira" ao lado."""
+    for i, x in enumerate(palavras):
+        x, seguinte = str(x), str(palavras[i + 1]) if i + 1 < len(palavras) else ""
+        if x in ("sabado", "sabbado", "sabb", "domingo"):
+            return "domingo" if x == "domingo" else "sábado"
+        n = next((n for n, y in enumerate("segunda terca quarta quinta sexta".split()) if x in (y, f"{n + 2}a", str(n + 2))), None)
+        if n is not None and (sem_feira and x.isalpha() or re.fullmatch(r"feira|fra|fa|feyra|fera", seguinte)):
+            return SEMANA[n]
+    return None
 
 
 def valida(d, m, a):
@@ -197,7 +224,12 @@ def ler(texto, do_papel=None):
             inicio, fim = (j if dia else i), (k if ano else i)
         if ano and dia:
             d = valida(dia, mes, ano)
-            r.append({"trecho": t.trecho(inicio, fim), "de": d, "ate": d, "como": "" if d else f"{dia} de {MESES[mes - 1]} de {ano} não existe. Releia o dia na foto", "onde": onde})
+            escrita = le_semana([x[0] for x in p[max(inicio - 4, 0):fim + 5]])
+            como = "" if d else f"{dia} de {MESES[mes - 1]} de {ano} não existe. Releia o dia na foto"
+            if d and escrita and escrita != dia_da_semana(d):
+                perto = sorted(anos_em_que_foi(escrita, dia, mes, ano - 11, ano + 11), key=lambda a: abs(a - ano))[:3]
+                como = f"mas o papel diz {escrita}. Releia o ano: {dia:02}/{mes:02} foi {escrita} em {', '.join(map(str, sorted(perto)))}"
+            r.append({"trecho": t.trecho(inicio, fim), "de": d, "ate": d, "como": como, "onde": onde})
         elif ano:
             r.append({"trecho": t.trecho(inicio, fim), "de": datetime.date(ano, mes, 1), "ate": datetime.date(ano + mes // 12, mes % 12 + 1, 1) - datetime.timedelta(1), "como": "sem o dia", "onde": onde})
         elif dia:
@@ -215,7 +247,7 @@ def ler(texto, do_papel=None):
                 x["de"] = x["ate"] = valida(x["dia"], x["mes"], base.year - depois)
                 x["como"] = ("o ano é o anterior ao do papel, por dedução" if depois else "o ano é o do papel") if x["de"] else x["como"]
         r = sorted(r + pelo_papel(t, base, usadas), key=lambda x: x["onde"])
-    return [{k: x[k] for k in ("trecho", "de", "ate", "como")} for x in r]
+    return [{k: x[k] for k in ("trecho", "de", "ate", "como", "dia", "mes") if k in x} for x in r]
 
 
 def mostra(x):
@@ -241,6 +273,26 @@ def cmd_ler(o):
         print(f"{mostra(x)}\n    \"{x['trecho']}\"")
 
 
+def cmd_semana(o):
+    pedido = " ".join(o.quando)
+    escrita, achadas = le_semana([x[0] for x in Texto(pedido).p], sem_feira=True), ler(pedido)
+    d = next((x["de"] for x in achadas if x["de"] and x["de"] == x["ate"]), None)
+    if d:
+        print(f"{d:%d/%m/%Y} foi {dia_da_semana(d)}." + ("" if not escrita or escrita == dia_da_semana(d) else f" Não foi {escrita}: releia o dia ou o ano."))
+        if d < datetime.date(1582, 10, 15):
+            print("A conta é pelo calendário antigo, que valia antes de 15/10/1582.")
+        return
+    m = re.search(r"\b(\d{1,2})[/.-](\d{1,2})\b", pedido)
+    dia, mes = map(int, m.groups()) if m else next(((x["dia"], x["mes"]) for x in achadas if "mes" in x), (0, 0))
+    if not escrita or not valida(dia, mes, 2000):
+        sys.exit('Diga a data inteira (12/02/1787), ou o dia da semana e o dia do mês (segunda 12/02), com --de e --ate.')
+    if o.ate < o.de or o.ate - o.de > 300:
+        sys.exit("O período vai de --de até --ate, com até 300 anos.")
+    anos = anos_em_que_foi(escrita, dia, mes, o.de, o.ate)
+    print(f"{dia:02}/{mes:02} foi {escrita} em: {', '.join(map(str, anos)) or 'nenhum ano deste período'}.")
+    print("A conta escolhe entre anos próximos. Não acha o ano sozinha: o mesmo dia costuma voltar a cada 5, 6 ou 11 anos.")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(required=True, metavar="o que fazer")
@@ -248,6 +300,11 @@ def main(argv=None):
     p.add_argument("texto", help="o texto, ou o arquivo .txt com a transcrição")
     p.add_argument("--do-papel", help="a data do papel, quando o texto só diz \"do corrente\" ou \"do dito anno\"")
     p.set_defaults(faz=cmd_ler)
+    p = sub.add_parser("semana", help="em que dia da semana caiu, ou em que anos ele cai naquele dia")
+    p.add_argument("quando", nargs="+", help="12/02/1787, ou segunda 12/02")
+    p.add_argument("--de", type=int, default=1700, help="primeiro ano (1700)")
+    p.add_argument("--ate", type=int, default=1950, help="último ano (1950)")
+    p.set_defaults(faz=cmd_semana)
     o = ap.parse_args(argv)
     o.faz(o)
 

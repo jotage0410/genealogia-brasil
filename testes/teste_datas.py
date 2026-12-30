@@ -126,5 +126,33 @@ class PelaDataDoPapel(unittest.TestCase):
             roda("ler", "a cinco do corrente", "--do-papel", "1880")
 
 
+class DiaDaSemana(unittest.TestCase):
+    def test_o_exemplo_do_guia(self):
+        """metodos/06-leitura-de-documentos.md: 12 de fevereiro foi segunda em 1787, 1781 e 1798, e quinta em 1789."""
+        self.assertIn("12/02/1787 foi segunda-feira.", roda("semana", "12/02/1787"))
+        self.assertIn("12/02/1789 foi quinta-feira. Não foi segunda-feira", roda("semana", "segunda", "12/02/1789"))
+        self.assertIn("12/02 foi segunda-feira em: 1781, 1787, 1798.", roda("semana", "segunda", "12/02", "--de", "1780", "--ate", "1800"))
+        self.assertIn("1781, 1787, 1798", roda("semana", "segunda feira, doze de fevereiro", "--de", "1780", "--ate", "1800"))
+
+    def test_o_ler_avisa_quando_nao_bate(self):
+        x = datas.ler("em huma segunda feira, doze de fevereiro de mil setecentos e oitenta e nove, se receberão Bento e Rita")[0]
+        self.assertIn("mas o papel diz segunda-feira", x["como"])
+        self.assertIn("1787", x["como"])
+        for certo in ("segunda feira, doze de fevereiro de 1787", "2.ª feira, doze de fevereiro de 1787", "doze de fevereiro de 1787, segunda-feira"):
+            self.assertEqual(datas.ler(certo)[0]["como"], "")
+        self.assertEqual(datas.ler("Domingos Jatobá, aos doze de fevereiro de 1789")[0]["como"], "")  # Domingos é nome
+        self.assertEqual(datas.ler("a segunda filha, aos doze de fevereiro de 1789")[0]["como"], "")
+
+    def test_calendario_antigo(self):
+        self.assertEqual(datas.juliano(4, 10, 1582), dia("14/10/1582"))
+        self.assertEqual(datas.dia_da_semana(dia("04/10/1582")), "quinta-feira")  # e o dia seguinte foi sexta, 15
+        self.assertEqual(datas.dia_da_semana(dia("15/10/1582")), "sexta-feira")
+
+    def test_pedido_incompleto(self):
+        for args in (("doze",), ("12/02",), ("segunda", "31/02"), ("segunda", "12/02", "--de", "1900", "--ate", "1800")):
+            with self.subTest(args=args), self.assertRaises(SystemExit):
+                roda("semana", *args)
+
+
 if __name__ == "__main__":
     unittest.main()
