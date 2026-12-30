@@ -7,6 +7,9 @@
   python3 ferramentas/datas.py idade 12/05/1870:45 1882:60            quando nasceu quem tinha 45 anos num papel e 60 no outro
   python3 ferramentas/datas.py semana 12/02/1787                    em que dia da semana caiu
   python3 ferramentas/datas.py semana segunda 12/02 --de 1780 --ate 1795      em que anos o dia 12/02 foi segunda
+  python3 ferramentas/datas.py festa 1850                           Cinzas, Ramos, Páscoa, Corpus Christi e as outras daquele ano
+  python3 ferramentas/datas.py festa "véspera de São João" 1870
+  python3 ferramentas/datas.py festa "domingo de Páscoa" 31/03 --de 1800 --ate 1900      em que anos a Páscoa foi em 31 de março
 
 Resolve também o que depende da data do papel: "a cinco do corrente", "do mez proximo passado", "falleceu hontem", "de idade
 de dous mezes". A data do papel é a primeira completa do texto, ou a de --do-papel.
@@ -116,6 +119,51 @@ def dia_da_semana(d):
 
 def anos_em_que_foi(semana, d, m, de, ate):
     return [a for a in range(de, ate + 1) if valida(d, m, a) and dia_da_semana(valida(d, m, a)) == semana]
+
+
+# As que andam com a Páscoa, em dias antes ou depois dela, e as de dia certo, pelo calendário que valia até 1969
+MOVEIS = {"Septuagésima": -63, "Sexagésima": -56, "Quinquagésima, domingo de Carnaval": -49, "Terça-feira de Carnaval, Entrudo": -47, "Quarta-feira de Cinzas": -46, "Domingo de Ramos": -7, "Quinta-feira Santa, Endoenças": -3,
+          "Sexta-feira Santa, da Paixão": -2, "Sábado de Aleluia": -1, "Páscoa, domingo da Ressurreição": 0, "Pascoela, Dominga in Albis": 7, "Ascensão": 39, "Pentecostes, Espírito Santo": 49, "Santíssima Trindade": 56, "Corpus Christi, Corpo de Deus": 60}
+FIXAS = {"Ano-Bom, Circuncisão": (1, 1), "Reis, Epifania": (6, 1), "São Sebastião": (20, 1), "Nossa Senhora das Candeias, Purificação": (2, 2), "São José": (19, 3), "Anunciação, Encarnação": (25, 3), "Santa Cruz": (3, 5), "Santo Antônio": (13, 6),
+         "São João": (24, 6), "São Pedro": (29, 6), "Santiago, São Tiago": (25, 7), "Santana, Santa Ana": (26, 7), "Bom Jesus, Transfiguração": (6, 8), "São Lourenço": (10, 8), "Assunção, Nossa Senhora da Glória": (15, 8), "São Bartolomeu": (24, 8),
+         "Natividade de Nossa Senhora": (8, 9), "São Miguel": (29, 9), "Todos os Santos": (1, 11), "Finados": (2, 11), "São Martinho": (11, 11), "Santa Catarina": (25, 11), "Santo André": (30, 11), "Conceição": (8, 12), "Santa Luzia": (13, 12),
+         "Natal": (25, 12), "Santo Estêvão": (26, 12), "Santos Inocentes": (28, 12), "São Silvestre": (31, 12)}
+
+ADVENTO = "Primeiro domingo do Advento"
+
+
+def pascoa(a):
+    """O domingo de Páscoa do ano. Até 1582 a conta e o dia são do calendário antigo."""
+    if a <= 1582:
+        d = (19 * (a % 19) + 15) % 30
+        n = d + (2 * (a % 4) + 4 * (a % 7) - d + 34) % 7 + 114
+    else:
+        b, c, x = a // 100, a % 100, a % 19
+        h = (19 * x + b - b // 4 - (b - (b + 8) // 25 + 1) // 3 + 15) % 30
+        k = (32 + 2 * (b % 4) + 2 * (c // 4) - h - c % 4) % 7
+        n = h + k - 7 * ((x + 11 * h + 22 * k) // 451) + 114
+    return datetime.date(a, n // 31, n % 31 + 1)
+
+
+def festas(a):
+    """{nome: dia} de todas as festas do ano, em ordem."""
+    r = {**{n: pascoa(a) + datetime.timedelta(d) for n, d in MOVEIS.items()}, **{n: datetime.date(a, m, d) for n, (d, m) in FIXAS.items()}}
+    natal = datetime.date(a, 12, 25)
+    r[ADVENTO] = natal - datetime.timedelta((natal.weekday() + 1) % 7 or 7) - datetime.timedelta(21)
+    return dict(sorted(r.items(), key=lambda x: x[1]))
+
+
+def acha_festa(pedido):
+    """(nome, dias a somar): "véspera de São João" é o dia anterior. Aceita grafia antiga: Paschoa, Annunciação, Assumpção."""
+    def palavras(x):
+        liso = re.sub(r"mp(?=[ct])", "n", re.sub(r"(?<=[cpt])h", "", "".join(y for y, _ in reta(x))))
+        return {som(y) for y in re.findall(r"[a-z]+", liso)}
+
+    dela = palavras(pedido) - palavras("dia de da do dos domingo festa santo santa sto sta são nossa senhora n s sra feira no na em véspera")
+    achadas = [n for n in [*MOVEIS, *FIXAS, ADVENTO] if dela and all(any(y.startswith(x) for y in palavras(n)) for x in dela)]
+    if len(achadas) != 1:
+        sys.exit((f"\"{pedido}\" pode ser: {'; '.join(achadas)}." if achadas else f"Não conheço a festa \"{pedido}\".") + " Veja os nomes com: datas.py festa 1850")
+    return achadas[0], -1 if re.search(r"v[ée]spera", pedido, re.I) else 0
 
 
 def le_semana(palavras, sem_feira=False):
@@ -330,6 +378,27 @@ def cmd_semana(o):
     print("A conta escolhe entre anos próximos. Não acha o ano sozinha: o mesmo dia costuma voltar a cada 5, 6 ou 11 anos.")
 
 
+def cmd_festa(o):
+    pedido = " ".join(o.qual)
+    ano = re.search(r"\b(1[4-9]\d\d|20\d\d)\b", pedido)
+    m = None if ano else re.search(r"\b(\d{1,2})[/.-](\d{1,2})\b", pedido)
+    nome = re.sub(r"[\d/.-]+", " ", pedido).strip()
+    if ano and not nome:
+        for n, d in festas(int(ano.group())).items():
+            print(f"{d:%d/%m}  {dia_da_semana(d):<14} {n}")
+    elif ano:
+        festa, soma = acha_festa(nome)
+        d = festas(int(ano.group()))[festa] + datetime.timedelta(soma)
+        print(f"{'Véspera de ' if soma else ''}{festa}, {ano.group()}: {d:%d/%m/%Y}, {dia_da_semana(d)}.")
+    elif m and nome:
+        festa, soma = acha_festa(nome)
+        dias = {a: festas(a)[festa] + datetime.timedelta(soma) for a in range(o.de, o.ate + 1)}
+        anos = [a for a, d in dias.items() if (d.day, d.month) == (int(m[1]), int(m[2]))]
+        print(f"{'Véspera de ' if soma else ''}{festa} em {int(m[1]):02}/{int(m[2]):02}: {', '.join(map(str, anos)) or 'nenhum ano deste período'}.")
+    else:
+        sys.exit("Diga o ano (festa 1850), a festa e o ano (festa ramos 1850), ou a festa e o dia (festa páscoa 31/03).")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(required=True, metavar="o que fazer")
@@ -345,6 +414,11 @@ def main(argv=None):
     p.add_argument("--de", type=int, default=1700, help="primeiro ano (1700)")
     p.add_argument("--ate", type=int, default=1950, help="último ano (1950)")
     p.set_defaults(faz=cmd_semana)
+    p = sub.add_parser("festa", help="o dia das festas da igreja em um ano")
+    p.add_argument("qual", nargs="+", help="1850, ou \"domingo de Ramos\" 1850, ou páscoa 31/03")
+    p.add_argument("--de", type=int, default=1700, help="primeiro ano (1700)")
+    p.add_argument("--ate", type=int, default=1950, help="último ano (1950)")
+    p.set_defaults(faz=cmd_festa)
     o = ap.parse_args(argv)
     o.faz(o)
 

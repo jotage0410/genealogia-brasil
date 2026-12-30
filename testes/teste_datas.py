@@ -188,5 +188,39 @@ class DiaDaSemana(unittest.TestCase):
                 roda("semana", *args)
 
 
+class Festas(unittest.TestCase):
+    def test_pascoas_conhecidas(self):
+        """Dos extremos, 22 de março (1818) e 25 de abril (1886 e 1943), às de hoje."""
+        for quer in ("10/04/1583", "22/03/1818", "31/03/1850", "25/04/1886", "15/04/1900", "23/03/1913", "25/04/1943", "23/04/2000", "31/03/2024", "20/04/2025", "05/04/2026"):
+            self.assertEqual(datas.pascoa(dia(quer).year), dia(quer))
+        self.assertEqual({datas.dia_da_semana(datas.pascoa(a)) for a in range(1450, 2100)}, {"domingo"})
+
+    def test_a_carta_de_caminha(self):
+        """Ela conta que os sinais de terra vieram na "terça-feira das Oitavas de Páscoa, que foram 21 dias de Abril", em 1500."""
+        self.assertEqual(datas.dia_da_semana(dia("21/04/1500")), "terça-feira")
+        self.assertEqual(datas.pascoa(1500), dia("19/04/1500"))
+
+    def test_o_nome_como_a_pessoa_escreve(self):
+        for nome, quer in (("domingo de Ramos", "24/03/1850"), ("Paschoa", "31/03/1850"), ("Espírito Santo", "19/05/1850"), ("quarta feira de cinza", "13/02/1850"), ("Assumpção de Nossa Senhora", "15/08/1850"),
+                           ("véspera de São João", "23/06/1850"), ("N. Sra. da Conceição", "08/12/1850"), ("Corpus Christi", "30/05/1850"), ("advento", "01/12/1850")):
+            with self.subTest(nome=nome):
+                self.assertIn(quer, roda("festa", nome, "1850"))
+        for nome in ("carnaval", "Nossa Senhora", "São Bento"):
+            with self.subTest(nome=nome), self.assertRaises(SystemExit):
+                roda("festa", nome, "1850")
+
+    def test_que_ano_e_este(self):
+        self.assertIn("31/03: 1839, 1850, 1861, 1872.", roda("festa", "domingo de Páscoa", "31/03", "--de", "1800", "--ate", "1900"))
+        self.assertIn("nenhum ano", roda("festa", "Páscoa", "31/05"))
+
+    def test_o_ano_inteiro_em_ordem(self):
+        linhas = roda("festa", "1850").splitlines()
+        self.assertEqual(len(linhas), len(datas.MOVEIS) + len(datas.FIXAS) + 1)
+        self.assertEqual(linhas, sorted(linhas, key=lambda x: (x[3:5], x[:2])))
+        for a in range(1700, 1950):  # o Advento começa entre 27/11 e 3/12, sempre num domingo
+            d = datas.festas(a)[datas.ADVENTO]
+            self.assertTrue(d.weekday() == 6 and (11, 27) <= (d.month, d.day) <= (12, 3), d)
+
+
 if __name__ == "__main__":
     unittest.main()
