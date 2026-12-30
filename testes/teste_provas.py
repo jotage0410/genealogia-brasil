@@ -195,14 +195,34 @@ class NomesDiferentes(Base):
         self.assertEqual((p["discorda"], p["papeis"]), ([], []))
         p = self.passo("Joana Bem-te-vi", descartados=[{"nome": "Joana Bem-te-vi", "papel": "tia"}])
         self.assertEqual(len(p["papeis"]), 1, "o descartado é outra pessoa com o mesmo nome")
+        p = self.grava(FAMILIA, [papel("Batismo", "batismo", {"o batizado": 16, "pai": "Raul Jatobá"}, ano=1820)], descartados=[{"nome": "Raul Jatobá"}])
+        self.assertEqual(p.fora_da_arvore(), [])
 
     def test_quem_ainda_nao_tem_nome_na_arvore(self):
         p = self.grava([*FAMILIA[:4], gente(8, "")], [papel("Batismo", "batismo", {"o batizado": 4, "pai": "Raul Jatobá"})])
-        self.assertEqual((len(p.passo(8)["papeis"]), p.passo(8)["discorda"]), (1, []))
+        self.assertEqual((len(p.passo(8)["papeis"]), p.passo(8)["discorda"], [x["nome"] for x in p.fora_da_arvore()]), (1, [], ["Raul Jatobá"]))
 
     def test_pai_incognito_nao_e_ninguem(self):
         for nome in ("incógnita", "não declarada", ""):
             self.assertEqual(self.passo(nome)["discorda"], [], nome)
+
+
+class AindaForaDaArvore(Base):
+    def test_o_nome_ja_esta_no_papel(self):
+        docs = [papel("Batismo de Gaspar", "batismo", {"o batizado": 16, "pai": "Raul Jatobá", "mãe": "incógnita"}, "resumo", 1820)]
+        self.grava(FAMILIA, docs)
+        self.assertIn("JÁ ESTÁ NO PAPEL, E AINDA NÃO ESTÁ NA ÁRVORE: 1\n  pai de Gaspar Jatobá: Raul Jatobá. Batismo de Gaspar (1820), só o índice ou o resumo.\n", self.roda())
+        self.grava([*FAMILIA, gente(32, "Raul Jatobá", "1790 a 1850")], docs)
+        self.assertNotIn("JÁ ESTÁ NO PAPEL", self.roda())
+
+    def test_ramo_de_fora_continua_de_fora(self):
+        (self.pasta / "familia.json").write_text('{"fora": [32]}', "utf-8")
+        self.assertEqual(self.grava(FAMILIA, [papel("Batismo", "batismo", {"o batizado": 16, "pai": "Raul Jatobá"}, ano=1820)]).fora_da_arvore(), [])
+
+    def test_nome_que_pode_ser_de_gente_viva(self):
+        for nasceu, papel_dele, certo in (("1925", "pai", "Raul Jatobá"), ("1950", "pai", ""), ("1950", "pai, já falecido", "Raul Jatobá"), ("cerca de 1927", "pai", "")):
+            p = self.grava([gente(1, "Clara Jatobá", "2000", vivo=True), gente(2, "Davi Jatobá", f"{nasceu} a 2001")], [papel("Casamento", "casamento", {"o noivo": 2, papel_dele: "Raul Jatobá"}, ano=1975)])
+            self.assertEqual([x["nome"] for x in p.fora_da_arvore()], [certo], (nasceu, papel_dele))
 
 
 class GenteViva(Base):
@@ -250,7 +270,7 @@ class NoExemplo(unittest.TestCase):
         self.assertEqual({k for k, v in s.items() if v == "sobe"}, {"Evaristo Sabiá", "Olívia Imbuia"})
         self.assertEqual({k for k, v in s.items() if v == "confere"}, {"Lucas Aroeira", "Ofélia Araucária"})
         self.assertEqual({k for k, v in s.items() if v == "um"}, {"Joaquim Jequitibá", "Benedita Jatobá", "Gaspar Jatobá", "Inácio Jequitibá"})
-        self.assertEqual([x for x in passos if x["discorda"]], [])
+        self.assertEqual((p.fora_da_arvore(), [x for x in passos if x["discorda"]]), ([], []))
         self.roda()
         self.assertEqual({f: f.read_bytes() for f in self.DADOS.iterdir() if f.is_file()}, antes)
 

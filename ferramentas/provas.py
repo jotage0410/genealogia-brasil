@@ -264,6 +264,17 @@ class Provas:
                 "papeis": separa(dizem), "discorda": discorda, "nao_dizem": [self.titulo(d) for k, d in os_dois.items() if k not in vistos], "acima": self.acima.get(dele, 0),
                 **{k: self.sem_vivo(prova.get(k)) for k in ("por_que", "contra", "falta")}}
 
+    def fora_da_arvore(self):
+        """Pai ou mãe que já está em um papel guardado e ainda não está na árvore."""
+        r = []
+        for c in self.a.mortos():
+            for g in (2 * c, 2 * c + 1):
+                if not self.a.e_fora(g) and not (self.a.p.get(g) or {}).get("nome"):
+                    d, x = next(((d, x) for d, _, x in self.ligados.get(c, []) if x["nome"] and mulher(x) == (g % 2 == 1) and not self.descartado(x)), (None, None))
+                    if d:
+                        r.append({"parente": "mãe" if g % 2 else "pai", "filho": self.a.nome(c), "nome": self.escrito(c, d, x), "titulo": self.titulo(d), "lido": leitura(d)[0]})
+        return r
+
 
 # ---------- o que a pessoa lê ----------
 
@@ -297,7 +308,7 @@ def notas(p, *quais):
     return [f"     {rotulos[k]}: {p[k]}" for k in quais if p[k]]
 
 
-def resumo(titulo, passos, quantos):
+def resumo(titulo, passos, novos, quantos):
     if not passos:
         return [f"{titulo}: ainda não há dois antepassados que já morreram, um filho do outro."]
     n, provam = len(passos), [p for p in passos if any(x["firme"] for x in p["papeis"])]
@@ -312,6 +323,8 @@ def resumo(titulo, passos, quantos):
             r.extend([f"  e mais {len(itens) - quantos}. Para ver: --quantos {len(itens)}"] if len(itens) > quantos else [])
             r.extend([depois] if depois else [])
     grupos = {x: sorted((p for p in passos if situacao(p) == x), key=lambda p: (-p["acima"], p["pos"])) for x in ("discorda", "sobe", "abre", "confere", "um")}
+    lista("JÁ ESTÁ NO PAPEL, E AINDA NÃO ESTÁ NA ÁRVORE",
+          [[f"  {x['parente']} de {x['filho']}: {x['nome'] or 'o nome está lá, e pode ser de gente viva'}. {x['titulo']}, {x['lido']}."] for x in novos])
     lista("OS PAPÉIS DISCORDAM", [[f"  {fala(p)}", *os_papeis(p)] for p in grupos["discorda"]])
     lista("O PAPEL ESTÁ EM CASA, E O NÍVEL PODE SUBIR", [[f"  {fala(p)}: está como {NIVEL[p['nivel']]}.", *os_papeis(p), *notas(p, "contra")] for p in grupos["sobe"]])
     lista("FALTA SÓ ABRIR A IMAGEM", [[f"  {fala(p)}: está como {NIVEL[p['nivel']]}.", *os_papeis(p), *notas(p, "contra")] for p in grupos["abre"]])
@@ -333,7 +346,7 @@ def main(argv=None, hoje=None):
     prov = Provas(o.dados, hoje or datetime.date.today().year)
     a, partes = prov.a, []
     if not o.pessoa:
-        print("\n".join(resumo(a.titulo, [prov.passo(q) for q in prov.passos()], max(o.quantos, 1))))
+        print("\n".join(resumo(a.titulo, [prov.passo(q) for q in prov.passos()], prov.fora_da_arvore(), max(o.quantos, 1))))
         return
     quem = [q for q in a.mortos() if q > 1 and faltam.tem_nome([o.pessoa], " ".join(a.nomes(q)))]
     if not quem:
