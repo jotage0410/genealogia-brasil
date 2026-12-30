@@ -12,6 +12,7 @@ Livros, almanaques, jornais e índices, um por um: [lista.md](lista.md).
 | [Hemeroteca Digital](https://memoria.bn.gov.br/hdb/uf.aspx) | Jornais de todo o país | Grátis, com código de verificação | usado |
 | [Registro Civil](https://www.registrocivil.org.br) | Pedir certidão | Pago | usado só para pedido |
 | [Cartórios do Brasil](https://transparencia.registrocivil.org.br/cartorios) | Achar o cartório da cidade | Grátis | conferido |
+| [Nomes no Brasil, IBGE](https://censo2022.ibge.gov.br/nomes/) | Escolher onde começar a busca quando se conhece o sobrenome, mas há dúvida sobre o município. No Censo de 2022, escolha **Sobrenome**, digite uma grafia por vez e compare a frequência em cada município com o tamanho da população. | Grátis. [Dados públicos do IBGE](https://servicodados.ibge.gov.br/api/v3/nomes/2022/localidade/0/ranking/sobrenome) sem cadastro nem código | Em 29/12/2026, conferimos a mesma grafia nas tabelas do país, do estado e de municípios. O censo indica residência em 2022. A família pode ter vindo de outro lugar e as frequências baixas podem ficar de fora. Dica de [lucasguerras](https://github.com/lucasguerras), no [PR 562](https://github.com/jotage0410/genealogia-brasil/pull/562) |
 | [CNF Brasil](https://www.falecidosnobrasil.org.br/) | Achar o óbito de quem morreu nos últimos anos, quando o FamilySearch ainda não indexou. Devolve cidade e UF do óbito, a data e o **primeiro nome da mãe**: uma geração acima, de graça | Grátis. Pede verificação humana, que é a pessoa quem faz. "Ver Cartório" vem desabilitado. **Só cobre óbito do ano 2000 para cá**, e a cobertura **muda muito de município para município**: antes de concluir algo de uma busca vazia, procure um primeiro nome muito comum na mesma cidade e veja quantos voltam. [Cuidado: são dois formulários](#cnf-brasil-cuidado-ele-tem-dois-formulários) | usado |
 
 ### CNF Brasil: cuidado, ele tem dois formulários
@@ -66,6 +67,7 @@ Mais três coisas vistas no mesmo teste:
 | [Diário Oficial da União](https://pesquisa.in.gov.br/imprensa/core/start.action) | Nomeação, aposentadoria, naturalização. **A [busca por texto](https://www.in.gov.br/consulta/-/buscar/dou) não acha nada de 1964 a 1990:** esses anos só se leem por data, página a página. Zero ali não quer dizer que a pessoa não saiu no diário | conferido. Em 28/12/2026, um nome de controle que saiu no diário nos anos 1970 deu zero de 1970 a 1990 e achou atos de 2018 a 2024 |
 | [*Brasil: Nunca Mais*](https://www.marxists.org/portugues/tematica/livros/nunca/03.htm), cópia em PDF dos tomos | Presos políticos e processos da Justiça Militar, 1964 a 1979: quadros com os denunciantes, os agentes citados e o número de cada processo ("BNM"), e trechos dos depoimentos. Serve para parente já falecido que foi preso, processado ou citado. Passo a passo em [Brasil: Nunca Mais](#brasil-nunca-mais-do-quadro-ao-depoimento) | pesquisado em 28/12/2026, com o site do BNM Digital fora do ar |
 | [Justiça Aberta, CNJ](https://justicaaberta.cnj.jus.br/produtividade-e-localizacao-de-serventias-extrajudiciais) | Todo cartório em funcionamento, inclusive os de distrito: endereço, telefone, e-mail, horário, **data de criação** e **que cartório fechado ele recolheu**. [Passo a passo](#justiça-aberta-para-onde-foi-o-livro-do-cartório-que-fechou) | testado em 29/12/2026. Grátis, sem login |
+| [CNEFE do IBGE](#cnefe-o-comércio-que-a-família-lembra) | Procurar um estabelecimento pelo nome ou pela rua nos censos de 2010 e 2022 | testado em 29/12/2026. Grátis, sem cadastro |
 | [ViaCEP](https://viacep.com.br) | As ruas com o sobrenome da família, em cada cidade. A lei que deu o nome costuma vir com uma biografia. [Passo a passo](#viacep-a-rua-com-o-sobrenome-da-família) | testado em 28/12/2026. Grátis, sem login |
 | [Dicionários biográficos do CPDOC, FGV](https://cpdoc.fgv.br/acervo/dicionarios) | Parente com cargo público de 1889 para cá: deputado, senador, ministro, governador, diplomata, militar. O verbete costuma dar nascimento, pais, casamento e a carreira. [Passo a passo](#cpdoc-o-parente-que-teve-cargo-público) | testado em 29/12/2026. Grátis, sem login |
 
@@ -87,6 +89,18 @@ Exemplo de verdade, sem família nenhuma: em Itapeva, São Paulo, a lista tem qu
 - Quadro vazio não prova que nenhum cartório fechou ali. Pergunte ao registro civil da sede.
 
 Testado em 29/12/2026, em três cidades: Diamantina, com 15 cartórios, e Jundiaí, com nove, não têm acervo recolhido; Itapeva tem quatro, um deles com o acervo de outro. Dica de [viniciusdsandrade](https://github.com/viniciusdsandrade), no [PR 313](https://github.com/jotage0410/genealogia-brasil/pull/313).
+
+### CNEFE, o comércio que a família lembra
+
+O Cadastro Nacional de Endereços para Fins Estatísticos do IBGE ajuda a localizar uma loja mesmo quando a família só lembra o ramo e a rua.
+
+1. No [CNEFE de 2022](https://ftp.ibge.gov.br/Cadastro_Nacional_de_Enderecos_para_Fins_Estatisticos/Censo_Demografico_2022/Arquivos_CNEFE/CSV/Municipio/), abra a pasta do estado e baixe o ZIP do município. Abra o CSV com ponto e vírgula como separador. Busque o nome ou a atividade em `DSC_ESTABELECIMENTO`. Confira a rua em `NOM_SEGLOGR` e o número em `NUM_ENDERECO`.
+2. No [CNEFE de 2010](https://ftp.ibge.gov.br/Cadastro_Nacional_de_Enderecos_para_Fins_Estatisticos/Censo_Demografico_2010/), abra a sigla do estado. Procure os ZIPs que começam pelos sete dígitos do código do município. Pode haver mais de um. No TXT de largura fixa, a descrição fica nas posições 474 a 513, conforme o [leiaute](https://ftp.ibge.gov.br/Cadastro_Nacional_de_Enderecos_para_Fins_Estatisticos/Censo_Demografico_2010/Layout.zip).
+3. Anote ano, arquivo e linha de cada estabelecimento. Descarte os dados das moradias.
+
+**Exemplo inventado.** A Sapataria do Ipê aparece em 2022. Em 2010, no mesmo número, está escrito só “sapataria”. Procure um anúncio da época para conferir o nome.
+
+**Teste de 29/12/2026.** A comparação por rua e número localizou um comércio com descrição genérica em um censo e nome no outro. Os arquivos abriram sem cadastro nem código. O endereço pode mudar de número. A coincidência, por si só, não demonstra quem era o dono nem que a loja funcionou ali durante todo o intervalo. Dica de [rhacius](https://github.com/rhacius), no [PR 558](https://github.com/jotage0410/genealogia-brasil/pull/558).
 
 ### ViaCEP: a rua com o sobrenome da família
 Serve para achar parente que virou nome de rua, no começo da pesquisa ou quando o ramo travou. O [ViaCEP](https://viacep.com.br) lista as ruas de uma cidade que têm CEP próprio.
@@ -146,6 +160,24 @@ São verbetes biográficos escritos por pesquisadores da FGV. Servem para achar 
 
 *Engana* porque a busca com aspas dá zero ou erra a pessoa, e o verbete usa grafia moderna e nome curto. É texto de pesquisador, não registro de época: vale como pista forte, e a data ainda pede o batismo ou o cartório. Quem só foi vereador ou funcionário quase nunca está lá. Dica de [saiintbrisson](https://github.com/saiintbrisson), no [PR 369](https://github.com/jotage0410/genealogia-brasil/pull/369).
 
+### Decretos federais: a busca lê o texto inteiro
+A [busca de legislação da Câmara](https://www.camara.leg.br/legislacao/busca) lê o corpo do decreto, e não só o resumo. Serve para achar **fazenda, córrego e povoado** em autorizações de pesquisa mineral, que descrevem o terreno e às vezes citam a casa de um morador como marco.
+
+1. Abra a busca e escreva **uma palavra só**, a mais rara: o nome do córrego, da fazenda ou um sobrenome incomum.
+2. Escolha o tipo "Decreto" e, se puder, o ano ou o intervalo de datas.
+3. Abra o resultado. Se vier só o resumo, clique em "Publicação Original": é onde está o texto inteiro.
+4. Ache a palavra com Ctrl+F e leia os marcos do terreno.
+
+**Exemplo inventado:** "Jatobazinho" traz um decreto de 1941 que mede o terreno "a partir da casa de Simão Curió". Ele morava ali naquele ano.
+
+*Engana* de três jeitos:
+
+- **Duas palavras não se somam.** O site traz o que tem uma **ou** outra. Para cruzar nome e lugar, busque um e procure o outro no texto.
+- **As aspas deram erro** nas vezes em que testei, em 27/12/2026.
+- **O decreto raramente diz o dono da terra.** Dos que li, quase todos falavam só em "terras de domínio particular" ou "devolutas".
+
+**O que testei:** "Papáyá", nome de um córrego, trouxe um decreto só, o certo, em 27/12/2026. Uma palavra inventada deu zero, em 29/12/2026. Dica de [olucasfarias](https://github.com/olucasfarias), no [PR 618](https://github.com/jotage0410/genealogia-brasil/pull/618).
+
 ## Escravidão
 
 | Fonte | Para quê | Situação |
@@ -168,10 +200,91 @@ Lista própria em [metodos/11-imigrantes.md](../metodos/11-imigrantes.md).
 | [Projeto Compartilhar](http://www.projetocompartilhar.org/) | Inventários e testamentos transcritos, São Paulo e Minas | conferido |
 | [IHGB](https://www.ihgb.org.br) | Revista desde 1839, arquivo | conferido |
 
+## Donos de fábrica e oficina em 1920
+
+O recenseamento de 1920 é conhecido pela lista dos donos de **terra**. Do mesmo censo saiu outra, a dos donos de **fábrica e oficina** do país inteiro: 13.336 estabelecimentos, em dois volumes. Serve para o antepassado que tinha serraria, olaria, curtume, sapataria, selaria, marcenaria, cervejaria ou tecelagem.
+
+Cada linha traz o dono, o nome da casa, o município, a localidade (na cidade, muitas vezes com **rua e número**) e o que se fabricava ali. "Viuva Fulano", "Herdeiros de" e "& Filhos" também aparecem, e já dizem algo da família.
+
+| Volume | Estado e página em que ele começa | Onde ler |
+|---|---|---|
+| I, de 1924 | Alagoas 4, Amazonas 24, Bahia 30, Ceará 60, Distrito Federal (a cidade do Rio) 78, Espírito Santo 176, Goiás 180, Maranhão 182, Mato Grosso 188, Minas 190, Pará 266, Paraíba 276, Paraná 292, Pernambuco 330, Piauí 356, Estado do Rio 360, Rio Grande do Norte 390 | [Internet Archive](https://archive.org/details/recensev1mento1924acr), com busca de palavra. Também em [PDF no IBGE](https://biblioteca.ibge.gov.br/visualizacao/livros/liv14642_1.pdf), só imagem |
+| II, de 1925 | Rio Grande do Sul 4, Santa Catarina 114, São Paulo 162, Sergipe 412, Acre 426 | [PDF no IBGE](https://biblioteca.ibge.gov.br/visualizacao/livros/liv14642_2.pdf), 31 MB, só imagem |
+
+Tudo grátis, sem login. O número da página é o impresso no alto do livro. No PDF, ela cai na mesma conta ou até três antes.
+
+1. **Volume I:** abra no Internet Archive, clique na lupa e procure o sobrenome. Acento não faz diferença. Repita com a grafia da época (Souza, Luiz, Castello) e, se o nome começa com **F**, também com **P**: a máquina leu "Prancisco" 17 vezes.
+2. Leia **duas páginas juntas**. A da esquerda tem o dono, a casa e o município. A da direita tem, na mesma altura, a rua e o que se fabricava.
+3. **Volume II:** não tem busca. Vá à página do estado. Dentro dele a ordem é por ramo: tecido, couro, madeira, metal, barro, química, comida e bebida, roupa e calçado, móvel, construção, carroça e sela. O índice das páginas 431 a 434 diz onde está cada ramo em cada estado.
+4. Achou? Com a rua e o número, procure o anúncio no almanaque e no jornal, e as escrituras no cartório de notas daquela cidade.
+
+**Exemplo inventado:** a família diz que Bento Jatobá "tinha uma sapataria". Na parte de Minas, em roupa e calçado, está "Viuva Bento Jatobá, Casa Curió, Vila das Aroeiras". Na página ao lado: "Rua do Commercio, 12, Calçados". Já se sabe que Bento morreu antes de setembro de 1920, e em que rua procurar.
+
+**Testei** em 29/12/2026. Li na imagem a primeira página de cada estado, nos dois volumes, e a tabela do livro soma mesmo 13.336. Depois procurei, no texto que a máquina fez do volume I, os 32 donos de uma página que eu já tinha lido na imagem: 30 vieram certos, e nos outros dois ela tinha trocado o F por P.
+
+*Engana* porque só mostra quem era dono naquele dia: empregado não aparece, e o livro não diz que tamanho de oficina entrou. Zero não prova que a família não tinha uma. Nome igual não prova parentesco. E o "Distrito Federal" dali é a cidade do Rio, não Brasília. Dica de [t1zzo](https://github.com/t1zzo), no [PR 443](https://github.com/jotage0410/genealogia-brasil/pull/443).
+
 ## Listas de moradores
 - São Paulo: [Maços de População](https://web.arquivoestado.sp.gov.br/web/digitalizado/textual/macos_populacao), 1765 a 1866, parte digitalizada. Casa por casa, com nome, idade, parentesco, cor e ocupação.
 - Minas Gerais: listas nominativas da década de 1830, estudadas pela UFMG (Cedeplar). O endereço da base não abriu no dia da conferência. Há transcrição de 351 lugares no Minhas Origens: veja o [guia de Minas](minas-gerais.md).
-- Recenseamento de 1920: donos de estabelecimentos rurais, por município. Impresso em volumes por estado. Os quatro de Minas estão em PDF pesquisável no IBGE: veja o [guia de Minas](minas-gerais.md). O do Estado do Rio também está lá, só como imagem: veja o [guia do Rio](rio-de-janeiro.md). Também há os de [Santa Catarina](santa-catarina.md), [Rio Grande do Sul](rio-grande-do-sul.md), [Rio Grande do Norte](rio-grande-do-norte.md), [Paraíba](paraiba.md), [Pernambuco](pernambuco.md#agreste-donos-de-terra-em-1920) e [Alagoas](alagoas.md). Do Espírito Santo, há o de [Cachoeiro do Itapemirim](espirito-santo.md).
+- Recenseamento de 1920: o nome de cada dono de sítio e fazenda, município por município. [O volume de cada estado](#donos-de-terra-em-1920-o-volume-de-cada-estado).
+
+### Donos de terra em 1920: o volume de cada estado
+
+O recenseamento de 1º de setembro de 1920 imprimiu o nome de cada dono de sítio e fazenda, com o nome da propriedade ou do lugar. Nas colônias do Sul, o lugar muitas vezes é a **linha** ou a **picada** em que a família morava. Os municípios estão em ordem alfabética. Tudo grátis, sem login.
+
+| Estado | Propriedades | Onde ler |
+|---|---|---|
+| Alagoas | 8.840, em 35 municípios | [Internet Archive](https://archive.org/details/recenseamento1920al) ou [IBGE](https://biblioteca.ibge.gov.br/visualizacao/livros/liv15299.pdf). [Guia](alagoas.md) |
+| Bahia | 65.181, em 136 | volume 1, de Abrantes a Curaçá: [Internet Archive](https://archive.org/details/recenseamento1920ba1) ou [IBGE](https://biblioteca.ibge.gov.br/visualizacao/livros/liv17715_v1.pdf); 2, de Doutor Seabra a Muritiba: [Internet Archive](https://archive.org/details/recenseamento1920ba2) ou [IBGE](https://biblioteca.ibge.gov.br/visualizacao/livros/liv17715_v2.pdf); 3, de Nazaré a Wagner: [Internet Archive](https://archive.org/details/recenseamento1920ba3) ou [IBGE](https://biblioteca.ibge.gov.br/visualizacao/livros/liv17715_v3.pdf) |
+| Ceará | 16.223, em 85 | [Internet Archive](https://archive.org/details/recenseamento1920ce) ou [IBGE](https://biblioteca.ibge.gov.br/visualizacao/livros/liv17714.pdf) |
+| Distrito Federal, que era a cidade do Rio | 2.088, em 11 distritos. Mais da metade em Guaratiba | [Internet Archive](https://archive.org/details/recenseamento1920df) ou [IBGE](https://biblioteca.ibge.gov.br/visualizacao/livros/liv15308.pdf) |
+| Espírito Santo | só achei o de Cachoeiro do Itapemirim | [Guia](espirito-santo.md) |
+| Goiás | 16.634, em 49 | [Internet Archive](https://archive.org/details/recenseamento1920go) ou [IBGE](https://biblioteca.ibge.gov.br/visualizacao/livros/liv16371.pdf). [Guia](goias.md) |
+| Mato Grosso | 3.484, em 21 | [Internet Archive](https://archive.org/details/recenseamento1920mt) ou [IBGE](https://biblioteca.ibge.gov.br/visualizacao/livros/liv15290.pdf) |
+| Minas Gerais | quatro volumes | IBGE. [Guia](minas-gerais.md) |
+| Pará | 26.907, em 54 | [Internet Archive](https://archive.org/details/recenseamento1920pa) ou [IBGE](https://biblioteca.ibge.gov.br/visualizacao/livros/liv15300.pdf) |
+| Paraíba | 18.378, em 39 | [Internet Archive](https://archive.org/details/recenseamento1920pb) ou [IBGE](https://biblioteca.ibge.gov.br/visualizacao/livros/liv17723.pdf). [Guia](paraiba.md) |
+| Pernambuco | 23.336, em 59 | [Internet Archive](https://archive.org/details/recenseamento1920pe) ou [IBGE](https://biblioteca.ibge.gov.br/visualizacao/livros/liv16382.pdf). [Guia](pernambuco.md#agreste-donos-de-terra-em-1920) |
+| Rio de Janeiro | o estado, sem a capital | IBGE, só imagem. [Guia](rio-de-janeiro.md) |
+| Rio Grande do Norte | 5.678, em 37 | [Internet Archive](https://archive.org/details/recenseamento1920rn) ou [IBGE](https://biblioteca.ibge.gov.br/visualizacao/livros/liv15289.pdf). [Guia](rio-grande-do-norte.md) |
+| Rio Grande do Sul | 124.990, em 71 | volume 1, de Alegrete a Erechim: [IBGE](https://biblioteca.ibge.gov.br/visualizacao/livros/liv16383_v1.pdf); 2, de Estrela a Passo Fundo: [Internet Archive](https://archive.org/details/recen211920bras) ou [IBGE](https://biblioteca.ibge.gov.br/visualizacao/livros/liv16383_v2.pdf); 3, de Pelotas a São João do Montenegro: [IBGE](https://biblioteca.ibge.gov.br/visualizacao/livros/liv16383_v3.pdf); 4, de São José do Norte a Viamão: [Internet Archive](https://archive.org/details/recenseamento1920rs4) ou [IBGE](https://biblioteca.ibge.gov.br/visualizacao/livros/liv16383_v4.pdf). [Guia](rio-grande-do-sul.md) |
+| Santa Catarina | 33.744, em 34 | [IBGE](https://biblioteca.ibge.gov.br/visualizacao/livros/liv16381.pdf). [Guia](santa-catarina.md) |
+| Sergipe | 8.202, em 34 | [Internet Archive](https://archive.org/details/recenseamento1920se) ou [IBGE](https://biblioteca.ibge.gov.br/visualizacao/livros/liv15309.pdf). [Guia](sergipe.md) |
+
+Não achei na internet os volumes do Acre, do Amazonas, do Maranhão, do Paraná, do Piauí e de São Paulo.
+
+**Estado que não existia ainda:** Mato Grosso do Sul está no volume de Mato Grosso, com Santo Antônio do Rio Madeira, que hoje é Rondônia. Tocantins, Planaltina e Luziânia ("Santa Luzia") estão no de Goiás. Macapá, Mazagão e Amapá ("Montenegro") estão no do Pará.
+
+1. Descubra o município **de 1920**: o sítio pode estar no nome de uma cidade vizinha. O `ferramentas/lugar.py` conta de quem o seu foi separado.
+2. Abra o volume no Internet Archive, clique na lupa e procure **só o sobrenome**, com a grafia da época.
+3. Não veio? **Leia as páginas do município.** O índice, quase sempre no fim do volume, diz em que página ele começa. São poucas: Corumbá tem três, Campo Grande tem doze.
+
+Vale ler mesmo, porque a máquina erra bastante. Peguei uma página de cada volume, li os nomes na imagem e procurei um por um no texto:
+
+| Página de | Vieram, no Internet Archive | Vieram, no PDF do IBGE |
+|---|---|---|
+| Cametá, Pará | 22 de 22 | 19 |
+| São Sebastião do Caí, Rio Grande do Sul, volume 4 | 21 de 22 | 17 |
+| Guaratiba, cidade do Rio | 24 de 28 | 20 |
+| Cachoeira, Bahia, volume 1 | 19 de 23 | 10 |
+| Couto Magalhães e Cristalina, Goiás | 16 de 20 | 12 |
+| Limoeiro, Ceará | 16 de 25 | 18 |
+| Santa Cruz, Rio Grande do Sul, volume 3 | não achei cópia | 13 de 23 |
+| Aquidauana, Mato Grosso | **8 de 47** | **1** |
+
+**Exemplo inventado:** a família veio da "Linha Aroeira", perto de Vila do Cedro. Na lista de Vila do Cedro estão Bento Jatobá, Pedro Jatobá e a viúva Rita Curió, um abaixo do outro, os três na "Linha Aroeira". Vizinho de lista costuma ser vizinho de cerca: procure os três no livro de batismos.
+
+*Engana* porque só mostra quem era dono naquele dia. Quem arrendava, trabalhava para outro ou vendeu antes não aparece. Não traz pais, idade nem cônjuge, e nome igual não prova que é a mesma pessoa. Um zero na busca não prova nada em Mato Grosso, e prova pouco nos outros.
+
+Testado em 29/12/2026. Dica de [t1zzo](https://github.com/t1zzo), no [PR 450](https://github.com/jotage0410/genealogia-brasil/pull/450).
 
 ## Sites pagos
 MyHeritage, Ancestry e Geneall têm árvores de outras famílias e alguns índices. Olhe o catálogo do Brasil antes de pagar: boa parte é cópia do índice de outro site. Trate como pista.
+
+**Geni e MyHeritage: quem abre é a pessoa, não o Claude.** Os [termos do Geni](https://www.geni.com/company/terms_of_use) proíbem agente de IA de acessar o site e proíbem dar a ele acesso à conta (seção de restrições a IA, letras B e C). Os do [MyHeritage](https://www.myheritage.com/terms-and-conditions) limitam a licença a uso pessoal, não comercial e humano (5.1). Para não pôr a conta em risco:
+1. Se o Claude achar um link desses, passe o endereço para a pessoa e diga o que olhar.
+2. Ela abre a ficha e conta o que leu.
+3. O Claude procura o papel em outra fonte.
+
+Exemplo inventado: uma árvore no Geni diz os pais de Bento Jatobá. A pessoa lê os nomes, e o Claude procura o batismo no FamilySearch. *Engana* porque termos mudam: confira a data. Lidos em 29/12/2026; do MyHeritage, só as seções 3 e 5. Dica de [AndreeBurlamaqui](https://github.com/AndreeBurlamaqui), no [PR 565](https://github.com/jotage0410/genealogia-brasil/pull/565).

@@ -22,7 +22,7 @@ Alvo: $ARGUMENTS
 2. **De que cidade era?** `python3 ferramentas/lugar.py "CIDADE, UF" --ano AAAA` diz de que município o lugar era naquele ano e com que nome. Muita cidade de hoje era distrito de outra, e o livro ficou lá. Pesquise pelos dois nomes.
 3. **O livro existe?** Veja no catálogo e em Imagens que livros daquela cidade há, e de que ano a que ano. Anote os buracos.
 4. **Do mais novo para o mais velho.** Certidão e registro civil primeiro. Nascimento civil traz os quatro avós.
-5. **A pessoa**: batismo, casamento, óbito, na igreja e no cartório.
+5. **A pessoa**: batismo, casamento, óbito, na igreja e no cartório. Casou com parente? `python3 ferramentas/parentesco.py casais` mostra quem, e o processo de dispensa costuma trazer a árvore dos noivos.
 6. **Os outros**: irmãos, filhos, padrinhos, testemunhas. Quando a pessoa trava, quem destrava é o irmão. A pessoa travou e a busca direta acabou? **Pergunte** se quem pesquisa quer tentar pelos lados: irmãos, cunhados, tios e primos, para achar os pais dela. É opcional e gasta mais. Com o sim, siga `metodos/22-pessoa-travou-lados.md`.
 7. **Fora da igreja**: inventário, escritura, jornal, diário oficial, relatório, patente.
 8. **Cidades vizinhas**, com a mesma lista de nomes.
@@ -32,6 +32,7 @@ Passe por todas as linhas de `metodos/01-caminhos.md` e marque na proposta: feit
 ## Como buscar sem se enganar
 
 - `python3 ferramentas/nomes.py formas "NOME"` dá grafias, abreviações, nome de casada e curinga (`?` uma letra, `*` várias). Só o sobrenome: `ferramentas/grafias.py`.
+- `python3 ferramentas/links.py --pessoa "NOME"` dá o endereço de cada busca que falta, já preenchido do jeito dos guias. Abra um por vez.
 - **Todo papel aberto passa pela lista inteira**, não só pelo nome deste ramo.
 - Busque pelos pais, sem o nome do filho.
 - Antes de aceitar zero, busque algo que você sabe que existe naquele livro. Se também der zero, a busca não valeu.

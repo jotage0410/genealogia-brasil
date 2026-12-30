@@ -125,7 +125,8 @@ def curingas(nome):
     for i, (atual, trocas) in enumerate(p):
         if not trocas or i == 0:
             continue
-        sinal = "?" if all(len(t) == len(atual) for t in trocas[:2]) else "*"
+        # um "?" por letra do pedaço: "gom??" acha Gomes e Gomez, e "gom?" não acha nenhum dos dois
+        sinal = "?" * len(atual) if all(len(t) == len(atual) for t in trocas[:2]) else "*"
         novo = "".join(sinal if j == i else x for j, (x, _) in enumerate(p))
         if len(re.sub(r"[?*]", "", novo)) >= 3 and novo not in saida:
             saida.append(novo)
