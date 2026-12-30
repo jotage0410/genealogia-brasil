@@ -272,9 +272,9 @@ async function testa(b, arq, [tela, width, height]) {
   ok(!fic.length, `ficha: ${fic}`);
   // no celular a ficha tem três alturas, e o dedo a leva de uma para a outra
   if (cel) {
-    await p.evaluate(() => { modo('leque'); abrePessoa(1); }); await esp(300); const alturas = [await p.evaluate(() => painel.dataset.altura)];
-    const puxa = async dy => { const y = await p.evaluate(() => painel.getBoundingClientRect().top + 60); await p.mouse.move(195, y); await p.mouse.down(); const passos = Math.ceil(Math.abs(dy) / 5); for (let k = 1; k <= passos; k++) await p.mouse.move(195, y + dy * k / passos); await esp(120); await p.mouse.up(); await esp(500); alturas.push(await p.evaluate(() => painel.hidden ? 'fechada' : painel.dataset.altura)); };
-    await puxa(-300); await puxa(330); await puxa(260); /* sem passar do alto: dali em diante, o dedo rola o texto da ficha */ ok(alturas.join() === 'metade,inteira,metade,espiada', `ficha no celular: ${alturas}`); await p.evaluate(() => fechaPainel());
+    await p.evaluate(() => { modo('leque'); abrePessoa(1); }); await esp(300); let marcado = ''; const alturas = [await p.evaluate(() => painel.dataset.altura)];
+    const puxa = async dy => { const y = await p.evaluate(() => painel.getBoundingClientRect().top + 60); await p.mouse.move(195, y); await p.mouse.down(); const passos = Math.ceil(Math.abs(dy) / 5); for (let k = 1; k <= passos; k++) await p.mouse.move(195, y + dy * k / passos); await esp(120); await p.mouse.up(); await esp(500); alturas.push(await p.evaluate(() => painel.hidden ? 'fechada' : painel.dataset.altura)); marcado += await p.evaluate(() => getSelection().toString()); };
+    await puxa(-300); await puxa(330); await puxa(260); /* sem passar do alto: dali em diante, o dedo rola o texto da ficha */ ok(alturas.join() === 'metade,inteira,metade,espiada', `ficha no celular: ${alturas}`); ok(!marcado, `ficha no celular: puxar marcou o texto "${marcado}"`); await p.evaluate(() => fechaPainel());
   }
 
   // a página volta como estava: a mesma vista, com a mesma pessoa no meio
@@ -311,7 +311,7 @@ async function testa(b, arq, [tela, width, height]) {
   const ver = await p.evaluate(async modos => {
     const r = [], tio = [...GENTE.values()].find(x => !x.pos && !x.mesmo && !x.vivo)?.id, espera = ms => new Promise(f => setTimeout(f, ms)), onde = { mapa: 'lugar' };
     for (const id of ['p2', tio].filter(Boolean)) { modo('familia'); abreGente(id); for (const m of modos) { modo(m); await espera(60); const l = $$('.acoesF [data-ver]', painel).map(b => b.dataset.ver); if (l.includes(m)) r.push(`${m}: a ficha de ${id} oferece a vista em que já se está`); if (!l.length) r.push(`${m}: a ficha de ${id} não oferece outra vista`); } }
-    const q = [...PES.keys()].find(q => q > 1 && !VIVOS.has(q) && !FORA.has(q)); if (q) { modo('leque'); abrePessoa(q); if (celular()) $('[data-alca]', painel).click(); await espera(60); const o = $('.rolo', painel); if (o.scrollHeight > o.clientHeight + 140) { o.scrollTop = 140; await espera(120); if (!$('.pnome', painel).textContent.includes(nome(q).split(' ')[0])) r.push('rolada, a ficha ficou sem o nome'); } }
+    const q = [...PES.keys()].find(q => q > 1 && !VIVOS.has(q) && !FORA.has(q)); if (q) { modo('leque'); abrePessoa(q); if (celular()) $('[data-alca]', painel).click(); await espera(60); const o = $('.rolo', painel); if (o.scrollHeight > o.clientHeight + 140) { o.scrollTop = 140; for (let i = 0; i < 25 && !$('.pnome', painel).textContent.includes(nome(q).split(' ')[0]); i++) await espera(60); if (!$('.pnome', painel).textContent.includes(nome(q).split(' ')[0])) r.push('rolada, a ficha ficou sem o nome'); } }
     fechaPainel(); return r;
   }, MODOS);
   ok(!ver.length, `ficha: ${ver.slice(0, 4)}`);

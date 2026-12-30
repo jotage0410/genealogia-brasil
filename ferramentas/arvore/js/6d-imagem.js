@@ -515,7 +515,7 @@ const imagem = (() => {
     if (!naHora) { if (celular()) foi = await new Promise(f => { desce.fim2 = () => f(true); desce.vai(alto + 20, { velocidade: v, resposta: .32 }); }); else { veuM.vai(0, { resposta: .24 }); foi = await fechaPara(fI, deOnde()); } }
     if (foi && folha.classList.contains('saindo')) folha.close();
   }
-  folha.addEventListener('close', () => { folha.classList.remove('saindo'); desce.poe(0); limpaCartas(); escolha.replaceChildren(); for (const e of [...$$('.miniI canvas', folha)]) e.width = e.height = 0; origem()?.focus({ preventScroll: true }); });
+  folha.addEventListener('close', () => { if (folha.open) return; /* o aviso chega um instante depois: se ela já abriu de novo, não é para esvaziar */ folha.classList.remove('saindo'); desce.poe(0); limpaCartas(); escolha.replaceChildren(); for (const e of [...$$('.miniI canvas', folha)]) e.width = e.height = 0; origem()?.focus({ preventScroll: true }); });
   folha.addEventListener('cancel', e => { if (e.target !== folha) return; e.preventDefault(); fecha(); }); veuI.addEventListener('click', () => fecha());
 
   /* ---------- Mandar, salvar, copiar ---------- */

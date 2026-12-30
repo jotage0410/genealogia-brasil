@@ -183,6 +183,7 @@ class Gaveta {
     el.addEventListener('touchmove', e => { const t = e.touches?.[0]; if (this.d && t && e.touches.length === 1) this.decide(t.clientX, t.clientY); if (this.d?.modo === 'puxa' && e.cancelable) e.preventDefault(); }, { passive: false }); // sem isto o navegador começa a rolar e toma o dedo
     el.addEventListener('click', e => { if (performance.now() < this.mudo) { e.stopPropagation(); e.preventDefault(); } }, true);
     el.addEventListener('wheel', () => { this.embalo = null; }, { passive: true });
+    el.addEventListener('dragstart', e => { if (this.d) e.preventDefault(); }); // com o mouse, quem anda é a folha, e não a letra marcada
   }
   paradas() {
     const H = innerHeight; this.topo = (parseFloat(getComputedStyle(this.el).getPropertyValue('--sat')) || 0) + 10;
@@ -227,7 +228,7 @@ class Gaveta {
   solta(e) {
     const d = this.d; if (!d || e.pointerId !== d.id) return; this.d = null;
     if (d.modo !== 'puxa') { if (d.andava) setTimeout(() => { if (this.ativa && !this.d && !this.mola.andando) this.vai(this.i); }, 90); return; } // o clique chega logo depois; se ele não mandar a folha para outro lugar, ela segue
-    if (d.foi) this.mudo = performance.now() + 60;
+    if (d.foi) { this.mudo = performance.now() + 60; getSelection()?.removeAllRanges(); } // puxar com o mouse marcava o texto por onde ele passou
     const v = e.type === 'pointercancel' ? 0 : this.rastro.velocidade(e.timeStamp).y, y = this.mola.valor, p = this.p;
     if (d.rolou) { this.i = 0; this.vai(0, { naHora: true }); if (v < -80 && !calmo()) this.rola(-v); return; }
     if (!d.foi) { this.vai(this.i); return; }
