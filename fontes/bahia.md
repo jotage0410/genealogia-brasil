@@ -88,7 +88,7 @@ A cúria de Salvador guarda também os processos de ordenação, no [Laboratóri
 
   Exemplo inventado: a família diz que Bento Jatobá nasceu em 1912 numa fazenda "de Ribeira do Amparo". Em 1912 não existia esse nome: o nascimento deve estar no cartório do município de Amparo. Já o irmão dele, de 1935, estará no distrito de Amparo, município de Cipó.
 
-  *Engana:* "Amparo" sozinho também é cidade de São Paulo e da Paraíba, então escreva sempre o estado. Testei só o histórico do IBGE, em dezembro de 2026. Ainda não conferi em que coleção do FamilySearch esses livros estão.
+  *Engana:* "Amparo" sozinho também é cidade de São Paulo e da Paraíba, então escreva sempre o estado. Testei só o histórico do IBGE, em dezembro de 2026. Ainda não conferi em que coleção do FamilySearch esses livros estão. Dica de [prenansantana](https://github.com/prenansantana), no [PR 623](https://github.com/jotage0410/genealogia-brasil/pull/623).
 - **São Félix, [Arquivo Municipal](https://arquivomunicipaldesaofelix.blogspot.com):** jornais e papéis do Recôncavo.
 
 ## Cuidados daqui
