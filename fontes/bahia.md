@@ -81,6 +81,14 @@ A cúria de Salvador guarda também os processos de ordenação, no [Laboratóri
   Exemplo inventado: Bento Jatobá some dos registros depois do casamento. A lista de imposto de 1921 traz "Bento Jatobá, engenho", no distrito do Ipê: ele continuava lá, e tinha engenho.
 
   *Engana:* a caixa "Termo" só procura etiqueta e anotação. "Casamento" deu zero no acervo inteiro. Em *A Penna* faltam 1906 a 1910 e 1934 a 1939. A data do site pode estar errada: a edição 96 aparece como 13/01/1991, e o cabeçalho diz 15 de janeiro de 1901. E a letra gasta confunde o leitor de texto: deu zero, olhe a página. Testado em 29/12/2026. Dica de [viniciusdsandrade](https://github.com/viniciusdsandrade), no [PR 344](https://github.com/jotage0410/genealogia-brasil/pull/344).
+- **Ribeira do Amparo (já foi Amparo, e passou por Pombal e Cipó):** antes de 1944 o lugar se chamava só "Amparo", e o livro onde o registro está depende do ano. Pelo [histórico do IBGE](https://biblioteca.ibge.gov.br/visualizacao/dtb/bahia/ribeiradoamparo.pdf): distrito de Pombal (hoje Ribeira do Pombal) de 1848 a 1890; município próprio, com o nome Amparo, de 1890 a 1931; distrito de Cipó de 1931 a 1958; município de novo, já como Ribeira do Amparo, desde 1958. A freguesia é Nossa Senhora do Amparo da Ribeira do Pau Grande, de 1848.
+  1. Veja o ano do registro que procura e ache, na lista acima, a quem o lugar pertencia.
+  2. Procure pelo nome da época: "Amparo" até 1943, e também o município de cima, Pombal ou Cipó.
+  3. Fazenda de divisa pode estar no vizinho: confira Itapicuru, Cipó e Soure (hoje Nova Soure) antes de dizer que não achou.
+
+  Exemplo inventado: a família diz que Bento Jatobá nasceu em 1912 numa fazenda "de Ribeira do Amparo". Em 1912 não existia esse nome: o nascimento deve estar no cartório do município de Amparo. Já o irmão dele, de 1935, estará no distrito de Amparo, município de Cipó.
+
+  *Engana:* "Amparo" sozinho também é cidade de São Paulo e da Paraíba, então escreva sempre o estado. Testei só o histórico do IBGE, em dezembro de 2026. Ainda não conferi em que coleção do FamilySearch esses livros estão.
 - **São Félix, [Arquivo Municipal](https://arquivomunicipaldesaofelix.blogspot.com):** jornais e papéis do Recôncavo.
 
 ## Cuidados daqui
