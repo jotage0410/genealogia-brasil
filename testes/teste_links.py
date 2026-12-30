@@ -19,7 +19,8 @@ import links  # noqa: E402
 import nomes  # noqa: E402
 
 EXEMPLO = RAIZ / "exemplo" / "arvore" / "dados"
-LUGARES = [{"slug": "ipe", "nome": "Vila do Ipê", "regiao": "Bahia"}, {"slug": "santos", "nome": "Santos", "regiao": "SP"}]
+LUGARES = [{"slug": "ipe", "nome": "Vila do Ipê", "regiao": "Bahia"}, {"slug": "santos", "nome": "Santos", "regiao": "SP"},
+           {"slug": "guimaraes", "nome": "Guimarães", "regiao": "Portugal"}, {"slug": "vicenza", "nome": "Vicenza", "regiao": "Vêneto, Itália"}, {"slug": "vigo", "nome": "Vigo", "regiao": "Espanha"}]
 
 
 def ficha(pos, nome, nasc=None, morte=None, **mais):
@@ -134,6 +135,28 @@ class Receitas(Base):
         b = self.buscas(4, "óbito", BENTO, AVOS[0])
         self.assertEqual(b["Pelo filho"]["q.givenName"], "Bento")
         self.assertIn("Pela filha", self.buscas(6, "óbito", RITA, AVOS[2]))
+
+    def test_quem_nasceu_na_italia(self):
+        b = self.buscas(2, "nascimento", ficha(2, "Luca Jatobello", {"ano": 1871, "texto": "03/02/1871", "lugar": "vicenza"}, {"ano": 1930, "lugar": "santos"}, fatos=[{"ano": 1895, "texto": "Chega ao Brasil", "lugar": "santos"}]))
+        self.assertEqual(b["Livros de nascimento de Vicenza, 1871"], {"localita": "Vicenza", "tipologia": "Nati", "anno": "1871", "site": "antenati.cultura.gov.it/search-registry/"})
+        self.assertEqual(b["Hospedaria de São Paulo"], {"sobrenome": "Jatobell", "chegada": "1895", "site": "www.museudaimigracao.org.br/acervo/registro-de-matricula"})
+        b = self.buscas(2, "nascimento", ficha(2, "Luca Jatobello", {"ano": 1871, "texto": "por volta de 1871", "lugar": "vicenza"}, {"ano": 1930, "lugar": "ipe"}))
+        self.assertNotIn("anno", b["Livros de nascimento de Vicenza"])  # ano incerto: a lista inteira
+        self.assertNotIn("Hospedaria de São Paulo", b)  # nada dele em São Paulo
+
+    def test_quem_nasceu_em_portugal(self):
+        b = self.buscas(2, "nascimento", ficha(2, "Bento Jatobá do Cedro", {"ano": 1880, "texto": "1880", "lugar": "guimaraes"}, {"ano": 1950}), ficha(4, "Simão Jatobá do Cedro", {"ano": 1850}))
+        self.assertEqual(b["Batismo no Digitarq"], {"query": '"Jatobá do Cedro"', "dateInitial": "1875-01-01", "dateFinal": "1885-12-31", "site": "digitarq.arquivos.pt/search"})
+        self.assertEqual(b["Passaporte no Digitarq"]["query"], "passaporte Bento Jatobá do Cedro Guimarães")
+        self.assertEqual(b["Pelo nome"]["q.birthLikePlace"], "Guimarães, Portugal")
+
+    def test_portugal_sem_nome_nenhum(self):
+        self.assertEqual(self.buscas(2, "nascimento", ficha(2, "", {"ano": 1880, "lugar": "guimaraes"}, {"ano": 1950})), {})
+
+    def test_de_outro_pais_nao_inventa_site(self):
+        b = self.buscas(2, "nascimento", ficha(2, "Bento Jatobá", {"ano": 1880, "lugar": "vigo"}, {"ano": 1950, "lugar": "ipe"}))
+        self.assertEqual({x["site"].split("/")[0] for x in b.values()}, {"www.familysearch.org"})
+        self.assertNotIn("Cemitérios do Brasil", self.buscas(2, "óbito", ficha(2, "Bento Jatobá", {"ano": 1880}, {"ano": 1950, "lugar": "vigo"})))
 
     def test_sigla_do_estado_vira_nome(self):
         self.assertEqual(self.buscas(2, "óbito", ficha(2, "Bento Jatobá", {"ano": 1880}, {"ano": 1950, "lugar": "santos"}))["Pelo nome"]["q.deathLikePlace"], "Santos, Sao Paulo, Brasil")

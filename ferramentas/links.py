@@ -26,6 +26,7 @@ import buscas  # noqa: E402
 import faltam  # noqa: E402
 import gedcom  # noqa: E402
 import grafias  # noqa: E402
+import monta  # noqa: E402
 import nomes  # noqa: E402
 
 CASA = AQUI.parent / "minha-familia"
@@ -34,7 +35,14 @@ CASA = AQUI.parent / "minha-familia"
 REGISTROS = "https://www.familysearch.org/pt/search/record/results"
 FOLHA = "https://www.familysearch.org/pt/search/full-text/results"
 CEMITERIOS = "2137269"  # a coleção "Brasil, Registros de Cemitérios, 1799-2024"
-SITES = {REGISTROS: "FamilySearch, registros", FOLHA: "FamilySearch, texto completo"}
+# Os de fora estão em metodos/11-imigrantes.md e fontes/sao-paulo.md
+ANTENATI = "https://antenati.cultura.gov.it/search-registry/"
+DIGITARQ = "https://digitarq.arquivos.pt/search"
+HOSPEDARIA = "https://www.museudaimigracao.org.br/acervo/registro-de-matricula"
+SITES = {REGISTROS: "FamilySearch, registros", FOLHA: "FamilySearch, texto completo",
+         ANTENATI: "Portale Antenati", DIGITARQ: "Digitarq", HOSPEDARIA: "Museu da Imigração"}
+NO_ANTENATI = {"nascimento": "Nati", "casamento": "Matrimoni", "óbito": "Morti"}
+CHEGOU = re.compile(r"\b(?:cheg|desembarc|imigr)", re.I)
 # No meio do nome, isto ainda é prenome: "Maria da Conceição Jatobá", "João Batista Jatobá"
 DEVOCAO = set("conceicao dores carmo gloria graca gracas rosario socorro penha luz lourdes fatima cassia aparecida anjos neves nazare piedade assuncao natividade ascensao encarnacao "
               "purificacao pilar remedios prazeres merces livramento amparo ajuda guia saude soledade sacramento trindade ceu batista baptista xavier evangelista nepomuceno".split())
@@ -145,8 +153,8 @@ def nascimento(c):
         r.append(folha(c.estado, limpa(c.pai), mae[1] or mae[0], "no batismo antigo a criança só tem o primeiro nome, e quem aparece por extenso é o pai"))
     elif mae[1]:
         r.append(folha(c.estado, limpa(c.mae), "", "no batismo antigo a criança só tem o primeiro nome, e quem aparece por extenso é a mãe"))
-    elif sobrenome:
-        r.append(folha(c.estado, limpa(c.quem), "", "o casamento e os papéis dos filhos também dizem os pais"))
+    elif sobrenome:  # quem veio de fora casou e teve os filhos aqui
+        r.append(folha("" if c.fora else c.estado, limpa(c.quem), "", "o casamento e os papéis dos filhos também dizem os pais"))
     return r
 
 
@@ -191,12 +199,36 @@ def obito(c):
     return r
 
 
+def de_fora(c):
+    """O papel de quem nasceu em Portugal ou na Itália está lá, e a chegada está aqui."""
+    r = []
+    if c.fora == "italia" and c.cidade:
+        cidade, ano = c.cidade.split(",")[0], c.de if c.de == c.ate else ""
+        r.append((f"Livros de {c.fato} de {cidade}" + (f", {ano}" if ano else ""), "no Portale Antenati, grátis e sem conta",
+                  endereco(ANTENATI, {"localita": cidade, "tipologia": NO_ANTENATI[c.fato], "anno": ano})))
+    do_pai = c.pai if separa(c.pai)[1] else c.quem
+    if c.fora == "portugal" and c.fato == "nascimento" and separa(do_pai)[1]:
+        sobrenomes = limpa(do_pai).partition(separa(do_pai)[0])[2].strip()
+        quando = {"dateInitial": f"{c.de - 5}-01-01", "dateFinal": f"{c.ate + 5}-12-31"} if c.de else {}
+        r.append(("Batismo no Digitarq", f"pelo sobrenome {'do pai' if do_pai == c.pai else 'da família'}, sem o nome da criança",
+                  endereco(DIGITARQ, {"query": f'"{sobrenomes}"', **quando})))
+    if c.fora == "portugal" and c.fato == "nascimento" and separa(c.quem)[1]:
+        quando = {"dateInitial": f"{c.de}-01-01", "dateFinal": f"{c.ate + 70}-12-31"} if c.de else {}
+        r.append(("Passaporte no Digitarq", "pode dizer os pais, a aldeia e quem foi junto",
+                  endereco(DIGITARQ, {"query": " ".join(filter(None, ["passaporte", limpa(c.quem), c.cidade])), **quando})))
+    if c.fora and c.fato == "nascimento" and c.em_sao_paulo and separa(c.quem)[1]:
+        sobrenome = re.sub(r"[aeiouáéíóúâêôãõ]+$", "", separa(c.quem)[1])  # a vogal do fim muda de uma língua para outra
+        r.append(("Hospedaria de São Paulo", "a família que veio junto, com idade, navio e destino",
+                  endereco(HOSPEDARIA, {"sobrenome": sobrenome, "chegada": c.chegou if 1881 <= (c.chegou or 0) <= 1958 else ""})))
+    return r
+
+
 RECEITAS = {"nascimento": nascimento, "casamento": casamento, "óbito": obito}
 
 
 def links(c):
     """[(rótulo, para que serve, endereço)], do mais certeiro para o mais aberto."""
-    return RECEITAS[c.fato](c)[:MAXIMO]
+    return (de_fora(c) + RECEITAS[c.fato](c))[:MAXIMO]
 
 
 # ---------- de onde vêm os nomes ----------
@@ -209,10 +241,11 @@ def caso(fato, hoje, lugar=None, **mais):
     if uf and len(regiao) == 2:
         regiao = faltam.UFS[regiao.lower()].replace("-", " ").title()
     brasil = ["Brasil"] if uf and "brasil" not in nomes.limpo(regiao) else []
-    vazio = dict.fromkeys("quem pai mae par filho filha noivo noiva mae_da_noiva de ate".split(), "")
-    return SimpleNamespace(**{**vazio, "outros": [], "mulher": False, **mais}, fato=fato, limite=hoje - nomes.VIVO,
+    fora = "" if uf is not None else next((x for x in ("italia", "portugal") if x in arquivos.apelido(regiao)), "outro")
+    vazio = dict.fromkeys("quem pai mae par filho filha noivo noiva mae_da_noiva chegou de ate".split(), "")
+    return SimpleNamespace(**{**vazio, "outros": [], "mulher": False, "em_sao_paulo": False, **mais}, fato=fato, limite=hoje - nomes.VIVO,
                            cidade=cidade, lugar=", ".join(filter(None, [cidade, regiao, *brasil])), estado=", ".join([regiao, *brasil]) if regiao else "",
-                           brasil=uf is not None, pais={} if cidade or regiao else {"f.recordCountry": "Brazil"})
+                           brasil=uf is not None, fora=fora, pais={} if cidade or regiao else {"f.recordCountry": "Brazil"})
 
 
 def da_arvore(a, pos, fato):
@@ -221,13 +254,19 @@ def da_arvore(a, pos, fato):
         d = a.dono(q)
         return str(a.p[d].get("nome") or "") if q > 0 and d in a.p and d not in a.vivas and not a.e_fora(q) else ""
 
+    def lugares(q):
+        p = a.p.get(a.dono(q)) if nome(q) else None
+        return [x.get("lugar") for x in (p.get("nasc"), p.get("morte"), *faltam.fatos_da_ficha(p)) if isinstance(x, dict)] if p else []
+
     def mulher(q):
         return a.p.get(a.dono(q), {}).get("sexo") == "F" or q > 1 and q % 2 == 1
     de, ate, _, lugar = faltam.janela(a, pos, fato)
     ele, ela = (pos & ~1, pos | 1) if pos > 1 else (0, 0)
-    return caso(fato, a.hoje, lugar, de=de, ate=ate, quem=nome(pos), outros=a.nomes(pos)[1:], mulher=mulher(pos),
+    chegou = next((monta.ano_de(f.get("ano")) for f in faltam.fatos_da_ficha(a.p[pos]) if CHEGOU.search(str(f.get("texto") or ""))), "")
+    return caso(fato, a.hoje, lugar, de=de, ate=ate, chegou=chegou or "", quem=nome(pos), outros=a.nomes(pos)[1:], mulher=mulher(pos),
                 pai=nome(2 * pos), mae=nome(2 * pos + 1), par=nome(pos ^ 1), **{"filha" if mulher(pos >> 1) else "filho": nome(pos >> 1)},
-                noivo=nome(ele), noiva=nome(ela), mae_da_noiva=nome(2 * ela + 1))
+                noivo=nome(ele), noiva=nome(ela), mae_da_noiva=nome(2 * ela + 1),
+                em_sao_paulo=any(s and faltam.no_brasil(a.lugar(s)) == "sao-paulo" for q in (pos, pos ^ 1) for s in lugares(q)))
 
 
 # ---------- o que a pessoa lê ----------
