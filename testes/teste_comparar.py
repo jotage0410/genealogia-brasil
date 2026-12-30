@@ -113,6 +113,28 @@ class OPrimo(ComArquivos):
             self.roda(str(self.pasta / "vazio.ged"))
 
 
+class AListaDeNomes(ComArquivos):
+    def test_o_exemplo_em_lista_bate_com_o_exemplo_em_arvore(self):
+        lista = self.pasta / "nomes.csv"
+        comparar.nomes.gravar(comparar.nomes.da_arvore(EXEMPLO)[0], lista)
+        saida = self.roda(str(EXEMPLO), com=str(lista))
+        self.assertRegex(saida, r"Na outra, (\d+) falecidos.* As mesmas pessoas: \1\.")  # a lista tem também os sobrinhos
+        self.assertNotIn("DISCORDAM", saida)
+        for vivo in ("Clara", "Renato", "Lúcia"):
+            self.assertNotIn(vivo, saida)
+
+    def test_pai_e_filho_de_mesmo_nome_e_conjuge_que_so_tem_nome(self):
+        lista, linha = self.pasta / "nomes.csv", comparar.nomes.linha
+        comparar.nomes.gravar([linha("Bento Jatobá", sexo="M", nasceu="1820", morreu="1890"), linha("Bento Jatobá", sexo="M", nasceu="c1850", morreu="1910", pais="Bento Jatobá|Clara Ipê", conjuge="Rita Curió"),
+                               linha("Tomé Jatobá", sexo="M", nasceu="1905", pais="Bento Jatobá"), linha("Outro Bento", tipo="não é")], lista)
+        a = comparar.Arvore(lista, 2026)
+        self.assertEqual([p["nome"] for p in a.p.values()], ["Bento Jatobá", "Bento Jatobá", "Tomé Jatobá", "Clara Ipê", "Rita Curió"])
+        self.assertEqual((a.p["@L1@"]["pai"], a.p[a.p["@L1@"]["mae"]]["nome"]), ("@L0@", "Clara Ipê"))
+        self.assertEqual(a.p["@L2@"]["pai"], "@L1@")  # o de 1820 teria 85 anos
+        self.assertEqual(a.p[a.p["@L1@"]["conjuges"][-1]]["nome"], "Rita Curió")
+        self.assertIn("volta", a.p["@L1@"]["nasc"]["texto"])
+
+
 class DuasVersoes(ComArquivos):
     def test_o_que_entrou_mudou_e_saiu(self):
         pessoas, familias = MINHA

@@ -3,12 +3,12 @@
 
   python3 ferramentas/comparar.py primo.ged                          com a sua árvore, em minha-familia/arvore/dados
   python3 ferramentas/comparar.py primo.ged --pessoa "Bento Jatobá"  só o que toca nesta pessoa
-  python3 ferramentas/comparar.py primo.ged --com outra.ged          duas árvores quaisquer: arquivo .ged ou pasta de dados
+  python3 ferramentas/comparar.py primo.ged --com outra.ged          duas quaisquer: arquivo .ged, pasta de dados ou nomes.csv
   python3 ferramentas/comparar.py em-outubro.ged --versao            a mesma árvore em outro dia: o que entrou, mudou e saiu de lá para cá
 
 Diz quem é a mesma pessoa nas duas e por quê, o que só a outra tem, e onde as duas discordam. Nome igual não basta: ele pede
 data, pai, mãe, cônjuge ou filho que combinem, e o que fica no meio do caminho vai para "talvez". Se as duas trazem o código
-do FamilySearch, é ele que decide.
+do FamilySearch, é ele que decide. Ainda não montou a árvore? Ele usa a lista de nomes, minha-familia/nomes.csv.
 
 Árvore dos outros é pista. Antes de pôr na sua, pergunte de que papel saiu. Gente viva não aparece, de nenhum dos dois lados.
 Não muda nenhum arquivo e não acessa a internet.
@@ -62,8 +62,48 @@ def bate(a, b):
     return melhor
 
 
+def da_lista(caminho):
+    """nomes.csv em formato GEDCOM. Pais e cônjuge ali são só nomes: ligam à linha de quem tem o nome e a idade certos."""
+    linhas = [x for x in nomes.ler(caminho) if x["tipo"] != "não é"]
+    por_nome, saida, familias, soltos = {}, ["0 HEAD"], {}, {}
+    for n, x in enumerate(linhas):
+        por_nome.setdefault(nomes.limpo(x["nome"]), []).append(n)
+
+    def quando_nasceu(n):  # "1850", "c1850" ou "12/05/1850"
+        achado = re.search(r"\d{4}", linhas[n]["nasceu"])
+        return int(achado.group()) if achado else None
+
+    def pessoa(nome, de_quem, cabe):
+        """O número de quem tem este nome e passa em `cabe`. Ninguém, ou mais de um? Fica só o nome."""
+        servem = [n for n in por_nome.get(nomes.limpo(nome), []) if n != de_quem and cabe(quando_nasceu(n))]
+        return f"@L{servem[0]}@" if len(servem) == 1 else soltos.setdefault(nomes.limpo(nome), (f"@S{len(soltos)}@", nome))[0]
+
+    def mulher(k, nome):
+        sexo = linhas[int(k[2:-1])]["sexo"] if k[1] == "L" else ""
+        return sexo == "F" if sexo else (nomes.palavras(nome) or ["?"])[0].endswith("a")
+    for n, x in enumerate(linhas):
+        saida += [f"0 @L{n}@ INDI"] + [f"1 NAME {y}" for y in [x["nome"], *nomes.partes(x["outras_formas"])]] + ([f"1 SEX {x['sexo']}"] if x["sexo"] else [])
+        for tag, valor in (("BIRT", x["nasceu"]), ("DEAT", x["morreu"])):
+            quando = gedcom.para_data_ged(texto=re.sub(r"^c\.? ?(?=\d{4})", "por volta de ", valor))
+            saida += [f"1 {tag}" + ("" if quando else " Y")] + ([f"2 DATE {quando}"] if quando else []) if quando or tag == "DEAT" else []  # na lista só entra falecido
+        nasceu, casal = quando_nasceu(n), [None, None]
+        for nome in nomes.partes(x["pais"])[:2]:
+            k = pessoa(nome, n, lambda v: not v or not nasceu or 12 <= nasceu - v <= 80)
+            casal[mulher(k, nome)] = k
+        if any(casal):
+            familias.setdefault(tuple(casal), []).append(f"@L{n}@")
+        for nome in nomes.partes(x["conjuge"]):
+            par = [f"@L{n}@", pessoa(nome, n, lambda v: not v or not nasceu or abs(nasceu - v) <= 40)]
+            familias.setdefault(tuple(par[::-1] if x["sexo"] == "F" or not x["sexo"] and mulher(par[0], x["nome"]) else par), [])
+    for k, nome in soltos.values():
+        saida += [f"0 {k} INDI", f"1 NAME {nome}"]
+    for n, ((h, w), filhos) in enumerate(familias.items()):
+        saida += [f"0 @F{n}@ FAM"] + ([f"1 HUSB {h}"] if h else []) + ([f"1 WIFE {w}"] if w else []) + [f"1 CHIL {k}" for k in filhos]
+    return "\n".join(saida)
+
+
 class Arvore:
-    """Uma árvore, venha de um .ged ou da pasta de dados: pessoas, com pai, mãe, cônjuges e filhos já ligados."""
+    """Uma árvore, venha de um .ged, da pasta de dados ou da lista de nomes: pessoas, com pai, mãe, cônjuges e filhos já ligados."""
 
     def __init__(self, caminho, hoje=HOJE):
         self.caminho = Path(caminho)
@@ -73,6 +113,8 @@ class Arvore:
             with tempfile.TemporaryDirectory() as t:
                 gedcom.exportar(self.caminho, Path(t) / "a.ged", sem_vivos=True, hoje=hoje)
                 texto = (Path(t) / "a.ged").read_text("utf-8")
+        elif self.caminho.suffix.lower() == ".csv" and self.caminho.is_file():
+            texto = da_lista(self.caminho)
         elif self.caminho.is_file():
             texto = gedcom.decodificar_gedcom(self.caminho.read_bytes())
         else:
@@ -370,7 +412,7 @@ def mostra_versoes(antes, agora, maximo):
 def main(argv=None, hoje=HOJE):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("outra", help="a outra árvore: arquivo .ged ou pasta de dados")
-    ap.add_argument("--com", default=str(DADOS), help="a sua (padrão: minha-familia/arvore/dados)")
+    ap.add_argument("--com", default=str(DADOS if DADOS.is_dir() or not nomes.LISTA.is_file() else nomes.LISTA), help="a sua (padrão: minha-familia/arvore/dados ou, sem ela, nomes.csv)")
     ap.add_argument("--pessoa", help="só o que toca nesta pessoa, pelo nome")
     ap.add_argument("--max", type=int, default=20, help="quantas linhas mostrar de cada lista (20)")
     ap.add_argument("--pares", action="store_true", help="mostra quem é quem nas duas, e o que combina")
