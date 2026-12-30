@@ -163,6 +163,8 @@ Vale arquivo, livro, jornal, índice, truque de busca, jeito de ler um papel. Va
 
 Você não precisa saber mexer no GitHub. Enquanto vocês conversam, o Claude percebe o que é novo e anota. Depois tira tudo o que é da sua família, mostra o texto e pergunta: "posso mandar para a lista?". Você diz sim e ele abre o pull request.
 
+**Pesquisa dentro de um Projeto, no site ou no celular?** Cole [este texto](modelos/INSTRUCOES-DE-PROJETO.md) nas instruções do Projeto. Assim o Claude lembra de perguntar o que dá para mandar e avisa o que entrou aqui de novo.
+
 **Fez um fork?** Ótimo, use e mude à vontade. Só não deixe a novidade parada lá: fonte, método, guia ou conserto que serve para qualquer família volta para cá em pull request. No seu fork ajuda você. Aqui ajuda todo mundo, e você recebe o que os outros descobriram.
 
 O que mais falta é **guia de estado**. Veja [CONTRIBUTING.md](CONTRIBUTING.md). Toda mudança passa por aprovação antes de entrar.
