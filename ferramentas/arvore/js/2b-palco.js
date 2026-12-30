@@ -1,5 +1,5 @@
 /* O que os quatro jeitos de ver têm em comum: mouse, toque, teclado, acender o caminho e trazer a pessoa para a tela. */
-const rotuloFala = pos => [nome(pos), pos > 1 ? grau(pos) : '', anos(PES.get(pos)), pos > 1 && !VIVOS.has(pos) ? NIVEIS[nivel(pos)].rot : ''].filter(Boolean).join(', ');
+const rotuloFala = pos => [nome(pos), pos > 1 ? grau(pos) : '', anos(PES.get(pos)), paisDe(pos) ? `nasceu fora do Brasil: ${paisDe(pos)}` : '', pos > 1 && !OCULTOS.has(pos) ? NIVEIS[nivel(pos)].rot : ''].filter(Boolean).join(', ');
 
 /* Mouse, toque e teclado dos jeitos desenhados em SVG (leque e árvore) */
 function ligaPalco(v) {

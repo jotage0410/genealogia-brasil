@@ -81,7 +81,7 @@ const imagem = (() => {
     const l = []; anda(quadro, c, 1, k, l); if (leg.open && leg.offsetWidth) anda(leg, c, 1, k, l);
     await Promise.all(l.map(t => t.pronta));
     const tela = document.createElement('canvas'); tela.width = Math.round(w * k); tela.height = Math.round((h + alto) * k);
-    const x = tela.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, tela.width, tela.height);
+    const x = tela.getContext('2d'); x.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--papel').trim() || '#fff'; x.fillRect(0, 0, tela.width, tela.height);
     const sT = getComputedStyle($('.topo h1')); let z = 34; x.setTransform(k, 0, 0, k, 0, 0); x.fillStyle = sT.color; x.textBaseline = 'middle';
     do { x.font = `700 ${z}px ${sT.fontFamily}`; } while (x.measureText(tit).width > w - 2 * BORDA && --z > 12); x.fillText(tit, BORDA, alto / 2);
     for (const t of l) { x.save(); x.setTransform(k, 0, 0, k, -c.l * k, (alto - c.t) * k); x.beginPath(); x.rect(t.corte.l, t.corte.t, t.corte.r - t.corte.l, t.corte.b - t.corte.t); x.clip(); x.globalAlpha = t.alfa; t.pinta(x); x.restore(); }
