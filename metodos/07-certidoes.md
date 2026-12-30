@@ -68,11 +68,19 @@ O casal casou só na igreja e foi ao cartório anos depois? Esse registro civil 
 | 1º/01/1889 | de onde era o morto, o cônjuge (vivo ou já morto), os pais e de onde eram, se havia testamento e **os filhos: quantos, nome e idade** (Decreto 9.886, art. 77) |
 | 1º/05/1929 | o mesmo, **o cartório do casamento** e se deixou bens e herdeiros menores, sinal de que pode haver inventário (Decreto 18.542, art. 91) |
 
+**Leia as observações do óbito até o fim.** Duas frases curtas dizem o que procurar depois:
+- **"Deixou três filhos"** diz quantos irmãos procurar naquela geração, mesmo sem os nomes.
+- **"Deixou bens"** é sinal de que pode haver inventário, e nele os herdeiros vêm um a um. Procure o processo na comarca onde a pessoa morava, do ano da morte em diante, e o edital no diário oficial dos dois anos seguintes. Como ler: [inventários](08-inventarios-e-escrituras.md).
+
+Exemplo inventado: o óbito de Rita Curió, de 1970, diz "deixou três filhos maiores, deixou bens". O inventário de 1971 dá o nome dos três. *Engana* porque muita família não abriu inventário, e porque a conta pode deixar de fora o filho que já tinha morrido. As frases foram vistas em óbitos do século 20, em 12/2026; o caminho até o inventário não testamos. Dica de [armand1m](https://github.com/armand1m).
+
 As regras seguintes, o [Decreto 4.857, de 1939](https://www.planalto.gov.br/ccivil_03/decreto/1930-1949/d4857.htm), e a [Lei 6.015, de 1973](https://www.planalto.gov.br/ccivil_03/leis/l6015compilada.htm), mantiveram esses itens.
 
 Exemplo inventado: Bento Jatobá morreu em 1936, em Cedro. O óbito cita o casamento "no cartório de Vila do Ipê" e cinco filhos, com idade. Dali saem a certidão de casamento e o ano em que cada filho nasceu.
 
 *Engana* porque a lei mandava, mas quem falava era o declarante: vizinho não sabe os avós, e o escrivão deixava em branco ou punha "ignorado". O pai de filho nascido fora do casamento civil podia ficar de fora. E a certidão comum corta quase tudo isso: peça o **inteiro teor**. Lemos as leis nos sites oficiais em 29/12/2026 e comparamos com papéis de uma pesquisa: num nascimento e num óbito do século 20 estavam lá os avós, os filhos e a cidade do casamento; noutro óbito, a certidão comum dizia só "deixou filhos". Dica de [viniciusdsandrade](https://github.com/viniciusdsandrade), no [PR 306](https://github.com/jotage0410/genealogia-brasil/pull/306).
+
+**Enquanto a certidão não vem, veja se há um passaporte guardado em casa.** O passaporte brasileiro traz data de nascimento, cidade e **filiação**, com o nome dos pais. Serve para saber em que cartório pedir a certidão. Compare a data com a do rodapé, que vem como ano, mês e dia: 700203 é 3 de fevereiro de 1970. Exemplo inventado: o passaporte antigo de Rita Curió diz que ela nasceu em Goiânia, filha de Simão Curió e Clara Sabiá. Peça a certidão em Goiânia. *Engana* porque repete os erros da certidão de onde foi copiado, e não diz os avós. Não mande a foto a ninguém: o número e o rodapé servem para fraude. Documento de gente viva fica só na pasta da família. Usado em um caso, em 12/2026. Dica de [armand1m](https://github.com/armand1m).
 
 ## Quem pode pedir
 Regra nacional: [Provimento 149/2023 do CNJ](https://atos.cnj.jus.br/atos/detalhar/5243), artigos 113 a 119, lido em 26/12/2026, e artigos 120 e 121, em 29/12/2026.
@@ -145,6 +153,32 @@ Testado em 29/12/2026: li cada lei no site oficial. Ainda não pedi uma escritur
 
 ## Certidão que dá outro avô
 Quando a certidão de um irmão traz um avô diferente, não troque a árvore na hora. Compare os sobrenomes: se o "avô" tem o sobrenome de solteira da avó, pode ser o pai dela. Aí o papel trocou o avô pelo bisavô.
+
+### Duas certidões do mesmo ato, dois sobrenomes para o avô
+
+A mesma certidão, pedida duas vezes em anos diferentes, pode voltar com filiações diferentes. Quem copia o assento à mão troca uma palavra sem perceber, e o erro passa para as cópias seguintes.
+
+1. Não escolha entre as duas. Peça o **inteiro teor**, que copia o assento como está no livro.
+2. Procure o **óbito** da própria pessoa: ele repete a filiação por outro caminho e costuma desempatar.
+3. Compare também o número da folha. Se as duas discordarem, peça pelo **termo e pela data**, que mudam menos que a folha, e confie na folha que dois papéis independentes repetem.
+
+Exemplo inventado: a certidão de 1969 do casamento de Bento Jatobá diz que ele é filho de "Simão Ipê Jatobá"; a de 2009, do mesmo livro e do mesmo termo, diz "Simão Ipê de Souza". Uma marca a folha 188, a outra, 118.
+
+*Engana* quando o sobrenome que apareceu é o da mãe ou o do avô materno: aí pode não ser erro de cópia, e sim o escrivão pegando outro nome da mesma família. E a certidão mais antiga costuma estar mais perto do livro, mas não sempre: a de 1969 pode ser uma cópia de cópia.
+
+Testado em 29/12/2026: li, na imagem, duas certidões de um mesmo casamento de 1950, tiradas em 1969 e em 2009. Elas dão sobrenomes diferentes para o pai do noivo e folhas diferentes para o mesmo termo. O inteiro teor **ainda não foi pedido**, então não sei qual das duas está certa. Dica de [felipecunha11-rgb](https://github.com/felipecunha11-rgb), no [PR 427](https://github.com/jotage0410/genealogia-brasil/pull/427).
+
+**O pai casou mais de uma vez? Confira se a avó materna não é a sogra do outro casamento.** Em registro feito muitos anos depois, quem fala é o pai, já velho, e às vezes já viúvo de duas mulheres. O nome da primeira sogra pode entrar no lugar do nome da segunda.
+
+1. Monte a lista dos casamentos do pai, com os pais de cada noiva.
+2. Compare a avó materna do papel com as duas sogras. É o nome da primeira num filho da segunda? Desconfie.
+3. Procure o batismo de um filho ou de uma filha de cada casal de avós. É papel feito na hora, por outra pessoa.
+4. Procure o casamento dos pais da criança. Ele costuma trazer os pais da noiva e resolve.
+5. Os irmãos trazem a mesma avó? Veja quem declarou, a data e as testemunhas. Se foi o mesmo pai, no mesmo dia, é **uma** fonte repetida, e não três que concordam.
+
+Exemplo inventado: Bento Jatobá ficou viúvo de Clara, filha de Joana Sabiá, e casou com Rita, filha de Ana Curió. Em 1932, já com mais de 70 anos, registrou os filhos de Rita e deu Joana Sabiá como avó materna de todos. O batismo de Clara mostra que Joana era a mãe dela, e não de Rita.
+
+*Engana* porque o papel pode estar certo e a árvore, errada. Também pode haver duas mulheres de mesmo nome. Até achar o casamento, guarde os dois nomes e não escolha. É o que vimos em 29/12/2026, em um caso do Ceará: a avó da certidão tardia tem o nome da mulher do primeiro sogro, lido num batismo da época. O casamento que decide **ainda não foi lido**, então isto é um alerta, não uma regra. Dica de [cassianoliveira](https://github.com/cassianoliveira), no [PR 509](https://github.com/jotage0410/genealogia-brasil/pull/509).
 
 ## Pai em branco no nascimento
 Só a mãe no papel, ou "filho ilegítimo", não quer dizer que ninguém sabia quem era o pai. Muitas vezes era a regra do cartório:

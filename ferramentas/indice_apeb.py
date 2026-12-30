@@ -120,6 +120,9 @@ def main():
 
 
 if __name__ == "__main__":
+    from pathlib import Path
+    # com "python3 -I" a pasta do script não vai para o caminho, e o saida.py mora nela
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
     from saida import acentos
     acentos()
     main()
