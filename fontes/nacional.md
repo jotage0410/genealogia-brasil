@@ -190,7 +190,7 @@ Tudo grátis, sem login. O número da página é o impresso no alto do livro. No
 
 **Testei** em 29/12/2026. Li na imagem a primeira página de cada estado, nos dois volumes, e a tabela do livro soma mesmo 13.336. Depois procurei, no texto que a máquina fez do volume I, os 32 donos de uma página que eu já tinha lido na imagem: 30 vieram certos, e nos outros dois ela tinha trocado o F por P.
 
-*Engana* porque só mostra quem era dono naquele dia: empregado não aparece, e o livro não diz que tamanho de oficina entrou. Zero não prova que a família não tinha uma. Nome igual não prova parentesco. E o "Distrito Federal" dali é a cidade do Rio, não Brasília.
+*Engana* porque só mostra quem era dono naquele dia: empregado não aparece, e o livro não diz que tamanho de oficina entrou. Zero não prova que a família não tinha uma. Nome igual não prova parentesco. E o "Distrito Federal" dali é a cidade do Rio, não Brasília. Dica de [t1zzo](https://github.com/t1zzo), no [PR 443](https://github.com/jotage0410/genealogia-brasil/pull/443).
 
 ## Listas de moradores
 - São Paulo: [Maços de População](https://web.arquivoestado.sp.gov.br/web/digitalizado/textual/macos_populacao), 1765 a 1866, parte digitalizada. Casa por casa, com nome, idade, parentesco, cor e ocupação.
