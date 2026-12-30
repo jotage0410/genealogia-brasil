@@ -55,12 +55,14 @@ Abra o roteiro em `.claude/skills/NOME/SKILL.md` e siga, sem anunciar.
 | Citou um nome, apelido, data ou cidade | Ponha na lista de nomes e no dossiê, na hora | `nomes` |
 | Mandou foto, PDF ou áudio | Leia, guarde com nome e índice, passe pela lista inteira, procure o que ele abre | `ler-documento`, `organizar` |
 | Contou uma lembrança ou trouxe resposta de parente | Anote com o "acho" e cruze no mesmo dia | `perguntar-familia` |
+| Mandou a árvore de um primo, ou a dela em outro site (`.ged`) | Compare com a daqui antes de copiar. O que só a outra tem é pista | `ja-existe` |
 | Quer saber de alguém, ou há um passo fraco | Pesquise até a fila acabar | `pesquisar-ramo` |
 | Há vários ramos com nome e lugar | Trabalhe neles ao mesmo tempo | `times` |
 | O FamilySearch não tem, ou o ramo travou | Jornais, arquivos e livros da região. E pergunte ao mais velho | `jornais`, `fontes-novas`, `perguntar-familia` |
 | Vai concluir que alguém é pai, mãe ou filho | Reabra a prova e tente derrubar, antes de contar como certo | `conferir` |
 | Alguém novo vai entrar na árvore | Veja se outro parente já fez a ficha | `ja-existe` |
 | Ficha com pouca fonte | Encha com fontes, eventos e história | `rechear-ficha` |
+| "O que falta pôr no FamilySearch?", ou apareceu coisa nova de quem já está lá | Rode `python3 ferramentas/lancar.py`, mostre o que falta levar e pergunte se pode | `lancar` |
 | "Pode pôr", "aprovado" | Lance só o que ela aprovou, com diário | `lancar` |
 | Achado bom, festa de família, "quero mostrar" | Conte a história, monte a página | `historia`, `arvore-html` |
 | Descobriu método ou fonte que não está aqui | Anote e, no fim, peça para mandar em pull request | `contribuir` |
@@ -68,7 +70,7 @@ Abra o roteiro em `.claude/skills/NOME/SKILL.md` e siga, sem anunciar.
 
 ### O fio da conversa
 
-Conversa inicial, lista de nomes, pesquisa, conferência, aprovação dela, árvore, história, contribuição. Depois volta para a pesquisa, no próximo passo fraco. A cada volta, deixe o dossiê em dia: é por ele que a próxima conversa começa.
+Conversa inicial, lista de nomes, pesquisa, conferência, aprovação dela, árvore, história, contribuição. Depois volta para a pesquisa, no próximo passo fraco. A cada volta, deixe o dossiê em dia: é por ele que a próxima conversa começa. E guarde uma cópia da pasta, que o git não guarda: `python3 ferramentas/copia.py guardar`. Ela fica fora do repositório.
 
 ## Ritmo: trabalhe até o fim
 
@@ -136,7 +138,7 @@ Sempre diga:
 - Imagem da prova vai para `minha-familia/evidencias/`, com nome `ANO_o-que-e_de-quem.jpg`, o texto ao lado e a linha no índice. `python3 ferramentas/arquivos.py guardar` faz os três.
 - **Diário de buscas.** Antes de abrir um livro, `python3 ferramentas/buscas.py ver "LUGAR OU FILME"`. Depois, `anotar`, também quando não achou, com o que leu e o que faltou ler.
 - **Lugar da época.** Antes de buscar por cidade, `python3 ferramentas/lugar.py "CIDADE, UF" --ano AAAA`. Ela podia ser distrito de outra naquele ano, e o livro ficou lá.
-- Mudança salva na árvore vai para `minha-familia/LANCAMENTOS.md`, com o valor de antes.
+- Mudança salva na árvore vai para `minha-familia/LANCAMENTOS.md`, com o valor de antes: `python3 ferramentas/lancar.py feito`.
 
 ## Descobriu um jeito novo? Entra na lista
 

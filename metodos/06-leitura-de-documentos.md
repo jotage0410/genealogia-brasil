@@ -33,6 +33,29 @@
 | pardo, crioulo, preto, cabra, branco | palavras do escrivão, não da pessoa. Transcreva entre aspas |
 | forro, liberto, coartado | quem saiu da escravidão, ou estava pagando por isso |
 
+## Óbito de igreja em latim (Itália)
+Serve para quem tem na mão um assento de morte italiano do século 19: dá para tirar pais, marido ou mulher, idade e enterro sem saber latim.
+
+| No papel | Quer dizer |
+|---|---|
+| *quondam*, *q.* | já falecido. Antes do nome do pai, o pai morreu antes do filho |
+| *quorundam* | antes dos dois pais, provavelmente os dois já tinham morrido |
+| *vir* ... *conjunctus* | marido de |
+| *annorum* 41 | de 41 anos |
+| *hodie ultimum diem habuit* | morreu hoje |
+| *sacramentis munitus* | recebeu os sacramentos: deu tempo de chamar o padre |
+| *altera die* ... *sepultus fuit* | foi sepultado no dia seguinte |
+| *Aloysius*, *Josephus*, *Franciscus* | Luigi, Giuseppe, Francesco |
+
+1. Ache primeiro o nome e a data, no alto do assento.
+2. Logo depois do nome vêm os pais, com *quondam* ou sem. Depois, o marido ou a mulher.
+3. O nome vem declinado: *Benedicti et Mariae* são Benedetto e Maria.
+4. Confira a mulher e os pais num papel civil da família, como o casamento de um filho.
+
+**Exemplo inventado:** *Jatobellus Antonius quondam Benedicti, vir Curiolae Ritae conjunctus, annorum 50* é Antonio Jatobello, filho do falecido Benedetto, marido de Rita Curiola, de 50 anos.
+
+*Engana* porque a idade pode ser a que a pessoa ia completar, "v" e "r" se confundem no sobrenome, e o primeiro nome da mulher pode não ser o do registro civil. Testado em 29/12/2026, num só assento, da segunda metade do século 19, do norte da Itália, lido na foto: o sobrenome da mulher bateu com um registro civil da família, mas o primeiro nome não. Dica de [Lzocatelli](https://github.com/Lzocatelli).
+
 ## Parentesco na dispensa de casamento
 - "Segundo grau igual": primos-irmãos.
 - "Terceiro grau igual": filhos de primos-irmãos.
@@ -46,6 +69,36 @@ Trocar um pelo outro transforma um irmão em filho. Desenhe antes de concluir.
 3. Compare cada cópia com o livro original. A cópia ajuda a ler tinta apagada.
 4. Separe o que é assento copiado do que a testemunha "ouviu dizer aos antigos". O segundo é memória: vale como provável até achar o assento.
 
+**O grau diz em que geração procurar.** "Terceiro grau atingente ao segundo" põe o casal em comum entre os 8 bisavós de um e os 4 avós do outro. O script lê a frase do papel e compara com a sua árvore:
+
+```bash
+python3 ferramentas/parentesco.py papel "no 3.º gráo attingente ao 2.º" --casal "Bento Jatobá"
+python3 ferramentas/parentesco.py casais
+```
+
+O primeiro diz se o antepassado comum já está na árvore. Se não está, mostra quem pode ser irmão de quem, e de quem falta achar os pais. O segundo passa a árvore inteira: quem casou com parente, e em que casamento transcrito há um grau que ninguém seguiu.
+
+**Exemplo inventado.** No casamento de Bento Jatobá e Rita Curió, de 1875: "dispensados no segundo gráo de consanguinidade". São primos-irmãos, então o pai ou a mãe dele era irmão do pai ou da mãe dela. O pai de Bento é Manoel Jatobá, e a mãe de Rita é Anna Jathobá. O casamento de Anna diz que ela é filha de Simão Jatobá e Thereza Sabiá, os pais de Manoel. Pronto: são os avós dos dois, e Rita ganhou uma geração.
+
+**Nem toda dispensa é de sangue**, e as outras também abrem caminho:
+
+| No papel | Quer dizer | Onde procurar |
+|---|---|---|
+| afinidade, primeiro grau | um era viúvo de um irmão ou irmã do outro | o primeiro casamento e o óbito do cônjuge |
+| afinidade ilícita | um teve relação, fora do casamento, com parente do outro | o processo, e batismo de filho natural |
+| cognação espiritual | um batizou ou foi padrinho do outro, ou de um filho do outro | os batismos, pelos padrinhos |
+| pública honestidade | casamento contratado antes com parente próximo do outro | proclamas e processos dos anos de antes |
+
+**Até que grau era preciso pedir licença** mudou com o tempo. Não achou dispensa? Veja se naquela data ela ainda existia:
+
+| Casamento | Sangue | Afinidade |
+|---|---|---|
+| até 18/05/1918 | até o quarto grau | até o quarto, e a ilícita até o segundo ([Constituições da Bahia, de 1707](https://archive.org/details/constituicoenspr00cath), livro 1, título 67, páginas 124 a 126) |
+| de 19/05/1918 a 26/11/1983 | até o terceiro | até o segundo ([Código de 1917](https://press.vatican.va/archive/aas/documents/AAS-09-II-1917-ocr.pdf), cânones 1076 e 1077) |
+| de 27/11/1983 em diante | até primos-irmãos | só sogros, genros e enteados ([Código de 1983](https://www.vatican.va/archive/cod-iuris-canonici/portuguese/codex-iuris-canonici_po.pdf), cânones 1091 e 1092) |
+
+*Engana* porque a Igreja e a lei contam diferente. Até 1983 a Igreja contava só o lado mais comprido (cânone 96 do Código de 1917): primos-irmãos são segundo grau. A lei soma os dois lados ([Código Civil](https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm), artigo 1.594): os mesmos primos são quarto grau. No inventário e no cartório, o grau é o da lei. E no cartório primo casa sem licença desde o [Decreto 181, de 1890](https://www.planalto.gov.br/ccivil_03/decreto/1851-1899/d181.htm), artigo 7º: a dispensa está no casamento da igreja. Textos lidos em 30/12/2026.
+
 ## Como ler
 1. Veja o livro: lugar, ano, o que é. O título no site pode estar errado. A página diz a paróquia dela.
 2. Leia dois ou três assentos vizinhos para aprender a letra e a fórmula do padre.
@@ -54,6 +107,7 @@ Trocar um pelo outro transforma um irmão em filho. Desenhe antes de concluir.
 5. Mancha no meio do sobrenome: anote só o que se vê. Só depois compare com outros papéis.
 6. Leia até as assinaturas. As correções vêm no fim.
 7. Confira o ano pelos vizinhos da folha. O padre também erra.
+8. Passe a data para número. `python3 ferramentas/datas.py ler "a cinco do corrente" --do-papel 20/05/1880` resolve data por extenso, mês abreviado, festa da igreja e idade ("de dois mezes").
 
 A máquina troca "sessenta" por "setenta". Toda data que pesa numa conclusão se lê na foto.
 
@@ -82,7 +136,7 @@ Serve quando o ano está manchado, ou quando a cópia datilografada e o manuscri
 
 1. Anote o dia, o mês e o dia da semana: "segunda feira, doze de fevereiro".
 2. Liste os anos possíveis: o da cópia, o que a letra parece dizer e os vizinhos.
-3. Calcule o dia da semana em cada ano: `python3 -c "import datetime; print(datetime.date(1787, 2, 12).weekday())"`. O 0 é segunda e o 6 é domingo.
+3. Veja em que anos aquele dia caiu ali: `python3 ferramentas/datas.py semana segunda 12/02 --de 1780 --ate 1800`.
 4. Fica o ano que bate. Depois confira pelos vizinhos da folha.
 
 Exemplo inventado: o casamento de Bento Jatobá e Rita Curió foi numa segunda, 12 de fevereiro. A cópia diz 1789, e a letra pode ser 1787. Em 1789 o dia 12 caiu numa quinta. Em 1787, numa segunda. O ano é 1787.
@@ -93,6 +147,19 @@ Exemplo inventado: o casamento de Bento Jatobá e Rita Curió foi numa segunda, 
 - **O calendário era outro.** A conta vale para Brasil, Portugal e Espanha depois de outubro de 1582. A Inglaterra só mudou em 1752 e a Rússia, em 1918.
 
 Dica de [gustafonciuu](https://github.com/gustafonciuu), na [issue 20](https://github.com/jotage0410/genealogia-brasil/issues/20), testada em duas datas do mesmo casal. Nós refizemos a conta do exemplo.
+
+## Assentos paroquiais em latim: detalhes que mudam a filiação
+Serve ao ler batismos e casamentos católicos europeus em latim, nos séculos XVIII e XIX. Pequenas marcas gramaticais e assinaturas evitam erros de filiação e separações falsas de pessoas.
+
+1. **Observe o singular e o plural em *defuncti*:** `filius defuncti` (no singular) costuma indicar que só o pai já morreu e a mãe segue viva; `defunctorum parentum` (no plural) indica ambos falecidos. Não dê a mãe como morta antes do casamento do filho só por causa do singular.
+2. **Prenome omitido no corpo do texto:** em alguns batismos o padre escreve apenas *filia legitima* ou *filius legitimus*, sem repetir o prenome do bebê no parágrafo. Leia a margem esquerda, o índice alfabético do volume e o nome da madrinha ou do padrinho antes de descartar o assento, e feche a identidade pela data exata com o casamento civil posterior.
+3. **Compare a assinatura original com o texto latim:** o mesmo sobrenome pode alternar forma curta e sufixos regionais ou patronímicos (`-es`, `-els`) ou trocar consoantes (`B`/`P`, `j`/`y`/`ÿ`) entre o casamento, o batismo do filho e a geração seguinte. Compare sempre a assinatura escrita de próprio punho no pé da folha com a grafia do padre antes de tratar duas variantes como pessoas diferentes.
+
+Exemplo inventado: em um casamento de 1815, o padre escreve `filia legitima defuncti Simão Sabiá e Rita Curió`, indicando mãe viva; no batismo da neta em 1816, a noiva aparece com sufixo `-els` no texto do padre, mas o irmão dela, que é o padrinho, assina no pé da folha a mesma forma usada no casamento civil de décadas depois.
+
+*Engana:* há padres que omitem a mãe ou usam o singular por descuido, e nem todo contraente ou padrinho sabia assinar. Trate a concordância como pista forte e confirme pelo óbito quando houver dúvida.
+
+Testado em 29/12/2026: em assentos latinos de casamento e batismo de 1806 a 1816 lidos na imagem, a assinatura original no pé da página reunificou uma variante de sobrenome tratada antes como homônimo distinto, e a fórmula no singular apontou corretamente a mãe viva. Dica de [joaoschlickmann](https://github.com/joaoschlickmann), no [PR 409](https://github.com/jotage0410/genealogia-brasil/pull/409).
 
 ## Tabelas
 Nunca confie no texto automático de uma tabela: ele lê por coluna e embaralha as linhas. Abra a imagem.
