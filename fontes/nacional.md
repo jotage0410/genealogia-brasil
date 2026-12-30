@@ -162,7 +162,7 @@ A [busca de legislação da Câmara](https://www.camara.leg.br/legislacao/busca)
 - **As aspas deram erro** nas vezes em que testei, em 27/12/2026.
 - **O decreto raramente diz o dono da terra.** Dos que li, quase todos falavam só em "terras de domínio particular" ou "devolutas".
 
-**O que testei:** "Papáyá", nome de um córrego, trouxe um decreto só, o certo, em 27/12/2026. Uma palavra inventada deu zero, em 29/12/2026.
+**O que testei:** "Papáyá", nome de um córrego, trouxe um decreto só, o certo, em 27/12/2026. Uma palavra inventada deu zero, em 29/12/2026. Dica de [olucasfarias](https://github.com/olucasfarias), no [PR 618](https://github.com/jotage0410/genealogia-brasil/pull/618).
 
 ## Escravidão
 
