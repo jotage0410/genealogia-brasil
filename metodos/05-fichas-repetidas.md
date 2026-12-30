@@ -31,6 +31,18 @@ Em árvore coletiva, outro parente pode ter feito a mesma pessoa com o nome erra
 
 Unir mexe no trabalho de outra pessoa. Por isso a decisão é sempre de quem é dono da pesquisa, par por par ou pela lista.
 
+## Antes de desfazer uma união
+O histórico sozinho engana: ligações feitas à mão no mesmo dia aparecem ao lado da união, e parece que veio tudo de uma vez.
+
+1. Abra a ficha que foi excluída pela união (ela mostra "Pessoa excluída").
+2. Clique em **Visualizar detalhes da unificação**.
+3. Compare as três colunas: excluída antes, remanescente antes e remanescente depois. Só o que não estava em "remanescente antes" veio da união.
+4. A tela tem o botão **Desfazer unificação**: olhe, não clique sem decidir.
+
+Exemplo inventado: o histórico de Bento Jatobá mostra, no mesmo dia, uma união e um filho novo; a tela de detalhes mostra que o filho já estava na ficha, e que a união só juntou duas cópias com a mesma esposa.
+
+Testado em 29/12/2026, em uma união. *Engana* porque a coluna "antes" é a foto do momento da união: não diz quem pôs cada ligação nem quando. Para isso, veja o histórico da ficha do filho. Dica de [virgiliojr94](https://github.com/virgiliojr94).
+
 ## Ao juntar dois arquivos GEDCOM, confira as fontes pelo evento
 
 Uma fonte pode continuar na lista de documentos e perder a ligação com o nascimento que ela comprova. Para descobrir se isso aconteceu, abra o nascimento na árvore que saiu da união e veja se consegue chegar aos dois documentos por ali.
