@@ -52,6 +52,18 @@ class Lista(Base):
         self.nomes("montar", DADOS)
         self.assertEqual(antes, self.lista.read_text("utf-8-sig"))
 
+    def test_montar_le_arquivo_com_marca_de_utf8(self):
+        dados = self.casa / "dados"
+        dados.mkdir()
+        (dados / "pessoas.json").write_text(json.dumps({"pessoas": [
+            {"pos": 1, "nome": "Clara Sabiá", "vivo": True},
+            {"pos": 4, "nome": "Bento Jatobá", "anos": "1700 a 1760", "nivel": "provado", "nasc": {"ano": 1700, "lugar": "ipe"}},
+        ]}, ensure_ascii=False), "utf-8-sig")  # o PowerShell 5.1 e o Bloco de Notas gravam assim
+        (dados / "lugares.json").write_text(json.dumps({"lugares": [{"slug": "ipe", "nome": "Vila do Ipê"}]}, ensure_ascii=False), "utf-8-sig")
+        self.nomes("montar", dados)
+        achados = {x["nome"]: x["lugares"] for x in nomes.ler(self.lista)}
+        self.assertEqual(achados, {"Bento Jatobá": "Vila do Ipê"})
+
     def test_excel_virgula_cp1252_e_formula_em_nomes(self):
         self.nomes("anotar", "Bento Jatobá", "--quem", "=nota")
         cru = self.lista.read_text("utf-8-sig")
