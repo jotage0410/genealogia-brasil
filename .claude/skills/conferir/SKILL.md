@@ -10,6 +10,8 @@ Alvo: $ARGUMENTS
 
 O seu trabalho aqui é tentar derrubar. Se não cair, é bom. Leia `metodos/02-prova.md`.
 
+Não disseram qual passo? `python3 ferramentas/provas.py` diz por onde começar: onde dois papéis discordam, o que está como provado sem papel lido e o que já pode subir.
+
 ## Para cada passo de filho para pai ou mãe
 
 1. **Leia a imagem às cegas.** Transcreva antes de olhar o que a proposta dizia. Conclusão importante? Peça a um agente que leia a mesma imagem sem saber a resposta e compare.
@@ -18,7 +20,7 @@ O seu trabalho aqui é tentar derrubar. Se não cair, é bom. Leia `metodos/02-p
 4. **A conta fecha?** Idade dos pais no nascimento, filhos com menos de nove meses entre si, mortos que assinam. Se os dados já estão em `minha-familia/arvore/dados/`, rode `python3 ferramentas/auditar.py minha-familia/arvore/dados` para conferir tudo de uma vez.
 5. **Homônimo.** Quantos com esse nome havia ali, nessa época? Faça a linha do tempo de cada um, com o estado civil.
 6. **O que pesa contra?** Escreva, mesmo que pequeno.
-7. **De que natureza é a prova?** Duas árvores que copiaram a mesma fonte são uma prova só.
+7. **De que natureza é a prova?** Duas árvores que copiaram a mesma fonte são uma prova só. `python3 ferramentas/provas.py --pessoa "NOME"` mostra em que papel guardado está escrito cada passo dela, e conta o índice e a imagem do mesmo registro uma vez.
 
 ## Resultado
 

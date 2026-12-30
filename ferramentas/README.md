@@ -9,6 +9,7 @@ Python 3.9 ou mais novo, sem instalar nada. No Windows, troque `python3` por `py
 | `nomes.py` | A lista de nomes da família: monta, anota formas novas e diz **quem dela aparece** em um papel, livro ou índice |
 | `arquivos.py` | Dá nome e pasta aos papéis, faz o índice, acha repetidos e mostra os papéis de cada pessoa |
 | `buscas.py` | O diário de buscas: diz se alguém já passou por um livro e até que página |
+| `provas.py` | Em que papel está escrito cada passo de filho para pai ou mãe, com as cópias contadas uma vez só: o que já pode subir de nível, o que falta conferir e **quanto vale o caminho até um antepassado** |
 | `faltam.py` | Que papel falta de cada pessoa (nascimento, casamento, óbito), o que já foi procurado e **por qual começar** |
 | `buscar_texto.py` | Procura uma palavra, frase ou expressão em livros e índices já em texto (`.txt`, `.md`, `.tsv`, `.csv`) |
 | `lugar.py` | De que município era um lugar em certo ano, com que nome, e onde procurar o papel. Aceita nome antigo e vila de hoje |

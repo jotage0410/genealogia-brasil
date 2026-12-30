@@ -5,6 +5,8 @@ O que liga você a um antepassado é cada passo de filho para pai ou mãe. A not
 
 Conserte primeiro o que está perto: avós e bisavós. Um erro ali derruba tudo o que vem acima.
 
+O caminho até um antepassado vale o que vale o passo mais fraco dele. Para ver o da sua árvore, `python3 ferramentas/provas.py --ate "Simão Jatobá"`: em que papel está escrito cada passo, se ele foi lido na imagem ou só no índice, e qual passo segura tudo. Sem nome nenhum, ele lista o que já pode subir de nível, o que está como provado sem papel lido e onde dois papéis discordam.
+
 ## Os níveis
 
 | Nível | Exemplo inventado |
