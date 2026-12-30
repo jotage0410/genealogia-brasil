@@ -12,6 +12,17 @@
 | **Inventário** | morto, viúva, filhos com idade, genros, bens, dívidas | a lista de herdeiros prova a família inteira ([em que folha ela está](08-inventarios-e-escrituras.md#em-que-folha-está-cada-coisa)) |
 | **Escritura** | partes, assunto, preço, testemunhas | "de herança de seu pai" conta a filiação |
 
+### O casamento que diz os avós
+Serve quando o batismo ou o casamento da pessoa não aparece. Em São Paulo, no século 18, alguns padres escreviam também de quem cada noivo era neto.
+
+1. Liste os filhos e os netos da pessoa e procure o casamento de cada um.
+2. Leia o assento até o fim. Procure "neto pella parte paterna" e "pella materna", ou só "neto de".
+3. No casamento de um filho, os avós citados são os pais da pessoa. No de um neto, ela mesma aparece como avó ou avô.
+
+**Exemplo inventado:** o casamento de Rita Curió não aparece. No da filha dela, de 1778, está "neta pella parte materna de Simão Curió e de Clara Sabiá". São os pais de Rita.
+
+*Engana* porque a maioria dos assentos não traz os avós, e o padre anotava o que ouviu dos noivos. Confira a parte, paterna ou materna, antes de ligar. Testado em dezembro de 2026, em três casamentos paulistas da segunda metade do século 18. Dica de [rafaelss95](https://github.com/rafaelss95).
+
 ## Abreviações e palavras
 
 | No papel | Quer dizer |
