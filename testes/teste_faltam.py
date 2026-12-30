@@ -152,11 +152,31 @@ class Faltam(unittest.TestCase):
                      ficha(10, "Ciro Ipê", 1840, 1900), ficha(11, "Rosa Sabiá", 1845, 1910), ficha(12, "Davi Curió", 1840, 1900), ficha(13, "Elza Angico", 1845, 1910)])
         self.assertEqual((self.item(r, 3, "nascimento")["peso"], self.item(r, 3, "nascimento")["porque"]), (0, []))  # pais e avós dela já têm nome e prova
 
+    def test_casamento_aparece_quando_par_de_posicao_par_tem_mesmo_que(self):
+        r = self.le([*self.bento(), ficha(3, "Rita Curió", 1903, 1980), ficha(4, "Tomé Jatobá", 1875, 1935),
+                     ficha(5, "Ana Ipê", 1878, 1940), ficha(6, "João Curió", 1850, 1915), ficha(7, "Rosa Sabiá", 1855, 1920),
+                     {"pos": 8, "nome": "João Curió", "mesmo_que": 6}, ficha(9, "Elza Angico", 1852, 1920)])
+        item = self.item(r, 9, "casamento")
+        self.assertIsNotNone(item)
+        self.assertEqual(item["titulo"], "Casamento de Elza Angico com João Curió")
+        elza = next(p for p in r["pessoas"] if p["pos"] == 9)
+        self.assertEqual(elza["papeis"]["casamento"], "nunca")
+        self.assertIn("casamento   0 de 4 em casa", "\n".join(faltam.resumo(r)))
+
     def test_lista_de_nomes_casamento_so_com_os_dois_mortos(self):
         bento, rita = nomes.linha("Bento Jatobá", nasceu="1870", morreu="1930", conjuge="Rita Curió"), nomes.linha("Rita Curió", nasceu="1880", conjuge="Bento Jatobá")
         titulos = lambda *linhas: [i["titulo"] for i in faltam.da_lista(linhas, hoje=2026)["papeis"] if i["fato"] == "casamento"]
         self.assertEqual(titulos(bento, rita), ["Casamento de Bento Jatobá com Rita Curió"])  # um papel só para os dois
         self.assertEqual(titulos(bento, {**rita, "nasceu": "1960"}), [], "ela pode estar viva")
+
+    def test_resumo_da_lista_de_nomes_com_casal_falecido(self):
+        bento = nomes.linha("Bento Jatobá", nasceu="1870", morreu="1930", conjuge="Rita Curió")
+        rita = nomes.linha("Rita Curió", nasceu="1880", conjuge="Bento Jatobá")
+        texto = "\n".join(faltam.resumo(faltam.da_lista((bento, rita), hoje=2026)))
+        self.assertIn("casamento   0 de 1 em casa", texto)
+        casamento = papel(arquivo="1898_casamento_bento-jatoba.jpg", ano="1898", tipo="casamento", pessoas="Bento Jatobá|Rita Curió", lido="imagem")
+        texto_com_papel = "\n".join(faltam.resumo(faltam.da_lista((bento, rita), indice=[casamento], hoje=2026)))
+        self.assertIn("casamento   1 de 1 em casa", texto_com_papel)
 
     def test_sem_arvore_usa_a_lista_de_nomes(self):
         linhas = [nomes.linha("Bento Jatobá", nasceu="1870", morreu="1930", lugares="Vila do Ipê, BA", pais="Tomé Jatobá e Ana Ipê"), nomes.linha("Rita Curió", nasceu="1880"),
