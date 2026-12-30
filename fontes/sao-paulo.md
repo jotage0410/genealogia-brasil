@@ -153,6 +153,32 @@ Em 28/12/2026, o catálogo do FamilySearch só tinha livros de cartório dessas 
 
 Lemos as páginas e o catálogo em 28/12/2026 e mandamos um pedido por e-mail à paróquia. Ainda não sabemos da resposta. Dica de [rckmath](https://github.com/rckmath).
 
+### Piracicaba: o livro com cadeado e o Arquivo Diocesano
+
+Serve para achar batismo, casamento ou óbito de igreja em Piracicaba quando o livro não abre de casa no FamilySearch.
+
+1. Veja no [catálogo](https://www.familysearch.org/pt/search/catalog/339183) qual livro cobre o ano. O título "Batismos 1856-1859, 1866-1872", por exemplo, está no filme 004632500, itens 4 a 6.
+2. Tente primeiro um [centro do FamilySearch](https://www.familysearch.org/pt/centers/locator), que é grátis. Antes de ir, pergunte se o filme abre lá e diga o número.
+3. Não deu? O [Arquivo Diocesano de Piracicaba](https://www.diocesedepiracicaba.org.br/pagina/centro-documental-arquivo-diocesano) recebe pedido pelo formulário "Pesquisa de Certidões", no menu do site da diocese. O e-mail é arquivo@diocesedepiracicaba.org.br, e o telefone está na página do arquivo.
+4. Cada pedido vale para uma pesquisa, num período de 5 anos, com resposta em até 30 dias. Valores do formulário em 29/12/2026: pesquisa R$ 200, paga antes e sem devolução; cópia digitalizada, mais R$ 200, só se acharem; pesquisa presencial, R$ 60. Confirme antes de pagar.
+
+**Exemplo inventado:** Bento Jatobá nasceu em Piracicaba por volta de 1868. Peça de 1866 a 1870, com o nome dos pais e as grafias do sobrenome.
+
+**Quando engana:** zero na busca não quer dizer nada nesses livros. No filme 004632500, até "Maria" e "Silva" deram zero, porque ele não está transcrito. E até 1877 a cidade se chamava Constituição ([IBGE](https://cidades.ibge.gov.br/brasil/sp/piracicaba/historico)): tente os dois nomes na busca por lugar.
+
+Em 29/12/2026, de casa e com conta grátis, também demos com cadeado nestes filmes da região. Abrimos só algumas imagens de cada um, então pode haver trecho aberto:
+
+| Cidade | Filme | O que olhamos |
+|---|---|---|
+| Piracicaba | 004632500 | imagens 1, 401 e 651, de 764 |
+| Piracicaba | 004632501 | imagens 1 e 201 |
+| Rio Claro | 004632514 | começo e meio |
+| São Pedro | 004000512 | começo e meio |
+| Santa Bárbara d'Oeste | 004004986 | começo e meio |
+| Capivari | 004001507 | só o começo |
+
+Lemos a página do arquivo e o formulário em 29/12/2026. Não fizemos pedido nem testamos o filme num centro.
+
 ## Cuidados daqui
 
 - **Cartões de imigração de São Paulo (1902 a 1980) no FamilySearch** estão com imagens restritas e a busca esconde boa parte dos nomes. Zero ali não descarta chegada por Santos; use a matrícula da Hospedaria no Museu da Imigração.
