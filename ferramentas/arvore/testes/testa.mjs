@@ -757,7 +757,8 @@ async function testaTema(b, arq, [tela, width, height]) {
   const m1 = await mira(); ok(m1, 'arvore: nenhum botão dentro de um ramo aberto para apertar');
   if (m1) {
     ok(!m1.ruins.length, `arvore: apertar um botão mexe em vários cartões de uma vez: ${m1.ruins}`);
-    const a = await ondeEsta(m1.q); await p.mouse.move(m1.x, m1.y); await p.mouse.down(); await esp(200); const z = await ondeEsta(m1.q), foge = Math.hypot(z[0] - a[0], z[1] - a[1]); ok(foge < 1.5, `arvore: apertado, o cartão fugiu ${Math.round(foge)} pontos`); await p.mouse.move(m1.x + 40, m1.y + 30); await p.mouse.move(m1.x + 60, m1.y + 40); await p.mouse.up(); await esp(500);
+    let a = await ondeEsta(m1.q); for (let i = 0; i < 40; i++) { await esp(100); const b = await ondeEsta(m1.q), parou = Math.hypot(b[0] - a[0], b[1] - a[1]) < .1; a = b; if (parou) break; } // o ramo aberto ainda pode estar chegando ao lugar
+    Object.assign(m1, await p.evaluate(q => { const b = $(`#svgArvore [data-seta="${q}"] .bola`).getBoundingClientRect(); return { x: b.x + b.width / 2, y: b.y + b.height / 2 }; }, m1.q)); await p.mouse.move(m1.x, m1.y); await p.mouse.down(); await esp(200); const z = await ondeEsta(m1.q), foge = Math.hypot(z[0] - a[0], z[1] - a[1]); ok(foge < 1.5, `arvore: apertado, o cartão fugiu ${Math.round(foge)} pontos`); await p.mouse.move(m1.x + 40, m1.y + 30); await p.mouse.move(m1.x + 60, m1.y + 40); await p.mouse.up(); await esp(500);
     const m2 = await mira(), era = await p.evaluate(q => estado.fechados.has(q), m2.q); await p.mouse.click(m2.x, m2.y); ok(await p.waitForFunction(([q, e]) => estado.fechados.has(q) !== e, [m2.q, era], { timeout: 2000 }).then(() => true, () => false), 'arvore: o clique no botão de um ramo aberto não pegou'); await esp(700);
   }
   // trocar de vista às pressas: só a última fica, inteira, e o voo não deixa nada para trás
@@ -783,7 +784,10 @@ async function testaPrimos(b, marcado) {
 
 const b = await chromium.launch({ headless: true, ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {}) });
 const quais = [...paginas]; // testaPrimos põe mais páginas na lista
-try { await Promise.all([...(!args.length && !so ? [testaPrimos(b, 1), testaPrimos(b, 0)] : []), ...quais.flatMap(a => TELAS.flatMap(t => [testa, testaTema].map(f => f(b, a, t).catch(e => falhas.push(`${path.basename(a)}, ${t[0]}: parou: ${e.message.split('\n')[0]}`)))))]); }
+const roda = (f, a, t) => () => f(b, a, t).catch(e => falhas.push(`${path.basename(a)}, ${t[0]}: parou: ${e.message.split('\n')[0]}`));
+const fila = [testa, testaTema].flatMap(f => quais.flatMap(a => TELAS.map(t => roda(f, a, t)))); if (!args.length && !so) fila.push(() => testaPrimos(b, 1), () => testaPrimos(b, 0));
+try { await Promise.all(Array.from({ length: 6 }, async () => { while (fila.length) await fila.shift()(); })); } // seis de cada vez: com mais, a máquina da checagem atrasa os movimentos, e o teste mede no meio deles
+
 finally { await b.close(); if (servidor) servidor.close(); }
 console.log(`${feitas} conferências em ${paginas.length} página(s) e ${TELAS.length} telas. Falhas: ${falhas.length}.`);
 falhas.forEach(f => console.log(' falhou:', f));
