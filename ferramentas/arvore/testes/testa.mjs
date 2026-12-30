@@ -101,6 +101,24 @@ async function testa(b, arq, [tela, width, height]) {
   }))).join(', ');
   ok(duvida === '1859 true 1921 -, 1859 true - 1921, 1859 false 1921 -, 1859 true - 1921, - false 1921 -', `datas: o resumo do irmão foi lido errado: ${duvida}`);
 
+  // na linha direta, morte com "antes de", "entre" ou "depois de" e ano preenchido fica como limite, não morte certa
+  const limMorte = (await p.evaluate(() => {
+    const casos = [
+      { pos: 999901, nome: 'Simão Teste', nasc: { ano: 1859, texto: '1859' }, morte: { ano: 1921, texto: 'antes de 1921' } },
+      { pos: 999902, nome: 'Clara Teste', nasc: { ano: 1859, texto: '1859' }, morte: { ano: 1921, texto: 'foi sepultada antes de 1921' } },
+      { pos: 999903, nome: 'Bento Teste', nasc: { ano: 1859, texto: '1859' }, morte: { ano: 1921, texto: 'entre 1910 e 1921' } },
+      { pos: 999904, nome: 'Rita Teste', nasc: { ano: 1859, texto: '1859' }, morte: { ano: 1915, texto: 'depois de 1915' } },
+      { pos: 999905, nome: 'Gaspar Teste', nasc: { ano: 1859, texto: '1859' }, morte: { ano: 1921, texto: '1921' } },
+    ];
+    const vd = datas.confere().vidaDe, a = t => t == null ? '-' : Math.floor(t);
+    return casos.map(c => {
+      PES.set(c.pos, c);
+      try { const v = vd(c.pos); return [a(v.morte), a(v.baixo), a(v.alto)].join(' '); }
+      finally { PES.delete(c.pos); }
+    });
+  })).join(', ');
+  ok(limMorte === '- - 1921, - - 1921, - 1910 1921, - 1915 -, 1921 - -', `datas: morte com limite foi lida errado: ${limMorte}`);
+
   // as abas e os botões dentro delas
   for (const a of n.abas) if (a !== 'arvore') {
     await p.click(`#abas [data-aba=${a}]`); await esp(150); await foto(a); await cabe(a); ok(await paginaAberta(a), `${a}: página vazia`);
