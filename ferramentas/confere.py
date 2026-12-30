@@ -62,7 +62,7 @@ def dados_pessoais(linha, codigo=True):
     for m in re.finditer(r"(?<![\d.])\d{3}\.?\d{3}\.?\d{3}-?\d{2}(?![\d.])", linha):
         if cpf_valido(m.group()):
             fora.append("CPF")
-    if re.search(r"(?<!\d)\(?\d{2}\)?\s?9?\d{4}-\d{4}(?!\d)", linha):
+    if re.search(r"(?<!\d)\(?\d{2}\)?\s?(?:9\s?)?\d{4}-\d{4}(?!\d)", linha):
         fora.append("telefone")
     for m in re.finditer(r"(?<![a-z0-9])[a-z0-9][\w.+-]*@[\w-]+(?:\.[\w-]+)*\.[a-z]{2,}(?![a-z0-9])", linha, re.I):
         if not EMAIL_OK.search(m.group()):
