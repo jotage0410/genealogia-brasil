@@ -134,7 +134,7 @@ O **Arquivo Eclesiástico da Arquidiocese de Mariana (AEAM)** ([arqmariana.com.b
   4. Na imagem, abra "Informações" e leia o "Criador": diz Sant'Ana, Brasília de Minas.
   5. No texto completo, busque o nome sem lugar. O resultado vem escrito "Sant'Ana, Resplendor".
 
-  Exemplo inventado: Bento Jatobá casou em Brasília de Minas em 1890. Pelo lugar, zero. Só pelo nome, ele vem num livro "Resplendor, 1839 a 1875". *Engana:* Resplendor existe, no vale do Rio Doce, e pode ter livros próprios: olhe o guardião e o criador antes de anotar a cidade. Visto em 29/12/2026: dois assentos lidos na imagem, um de casamento e um de batismo; os outros sete livros só vi na lista.
+  Exemplo inventado: Bento Jatobá casou em Brasília de Minas em 1890. Pelo lugar, zero. Só pelo nome, ele vem num livro "Resplendor, 1839 a 1875". *Engana:* Resplendor existe, no vale do Rio Doce, e pode ter livros próprios: olhe o guardião e o criador antes de anotar a cidade. Visto em 29/12/2026: dois assentos lidos na imagem, um de casamento e um de batismo; os outros sete livros só vi na lista. Dica de [fabfagundes10](https://github.com/fabfagundes10), no [PR 486](https://github.com/jotage0410/genealogia-brasil/pull/486).
 - **Minhas Origens:** o sobrenome da mesma pessoa pode sair diferente na lista e no índice de inventários. Confirme pelo cônjuge e pela idade.
 
 ## Não serviu
