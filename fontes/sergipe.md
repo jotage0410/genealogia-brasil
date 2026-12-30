@@ -87,6 +87,24 @@ Exemplo inventado: o índice diz que Rita Curió, filha de Bento Jatobá, está 
 
 *Engana* porque o acervo pode ter livro de outra paróquia: confira a matriz na página. No texto completo, dois filmes deram zero, então ali é preciso folhear. Algumas imagens não abrem. Testado em 29/12/2026: pelos índices vieram três assentos. Os livros não foram lidos inteiros. Dica de [anagrecco](https://github.com/anagrecco), na issue [281](https://github.com/jotage0410/genealogia-brasil/issues/281).
 
+**Casamentos pela coleção, com a cidade certa.** Na [coleção da igreja de Sergipe](https://www.familysearch.org/pt/search/collection/2177298), Lagarto aparece com o próprio nome. Entre nas imagens, escolha Lagarto e depois a pasta:
+
+| Pasta | Livro | Imagens | O que esperar |
+|---|---|---|---|
+| Lagarto | maio de 1862 a setembro de 1878 | 394 | papel em mau estado: cerca de 110 imagens não têm tabela de nomes |
+| Nossa Senhora da Piedade | novembro de 1878 a setembro de 1894 | 398 | tabela em quase todas; a imagem 1 tem cadeado |
+| Nossa Senhora da Piedade | setembro de 1894 a abril de 1901 | 200 | a primeira e a última têm cadeado |
+| Nossa Senhora da Piedade | fevereiro de 1901 a fevereiro de 1917 | 400 | só a imagem 1 tem cadeado; abriram a 2, a 60, a 135, a 270 e a 399, com tabela |
+| Nossa Senhora da Piedade | índice de 1900 a 1920 | 126 | abre inteiro; dá noivo, noiva e folha |
+
+1. Casou até 1901? Abra o livro e olhe a tabela embaixo da imagem, com os noivos e os pais. Não há tabela? Leia a página: a busca por nome não acha quem está nela.
+2. Casou de 1901 a 1917? Use o índice. Vá até o ano e procure o primeiro nome do **noivo**. A imagem 1 diz qual livro vale para cada ano.
+3. O livro de 1901 parece fechado, porque começa na página com cadeado. Entre pelo meio: busque na coleção o nome dos noivos, **sem** escrever Lagarto, porque o índice dá o lugar como "Estância". Abra a imagem do resultado e digite outro número no campo "Imagem".
+
+Exemplo inventado: Bento Jatobá casou com Rita Curió em 1906. A busca com o lugar "Lagarto" não traz nada. O índice de 1906, na letra B, dá os dois e a folha, e a busca sem lugar abre o livro.
+
+*Engana* porque o índice não traz os pais e encurta sobrenomes, e a tabela troca nomes. Testado em 29/12/2026: três casamentos de 1901 estavam no índice e no livro. Os três primeiros livros foram percorridos pela tabela, menos as imagens sem tabela e oito que não carregaram. Do índice, só algumas páginas de 1901 a 1912. Do livro de 1901 a 1917, cinco imagens; um casamento de 1906 estava na folha que o índice dizia. Dica de [jadsonalmeidac2-netizen](https://github.com/jadsonalmeidac2-netizen).
+
 ### Rótulo "Estância": confira a cidade pela coleção
 Achou o registro pelo nome, o título diz "Estância" e a folha só diz "nesta freguesia"? O mesmo livro, aberto pela coleção, mostra a cidade e a paróquia.
 
@@ -97,6 +115,28 @@ Achou o registro pelo nome, o título diz "Estância" e a folha só diz "nesta f
 Exemplo inventado: o índice diz que Bento Jatobá casou em Estância em 1932, mas a família é de Simão Dias. Pela coleção, Simão Dias tem um livro com os mesmos anos e o mesmo vigário. O casamento é de lá.
 
 *Engana:* a coleção também pode errar, então confira com outro papel. O número de imagens pode mudar um pouco de um caminho para o outro. Testado em 29/12/2026 com um livro só, de casamentos de 1930 a 1934: o título dizia Estância, e a coleção, Simão Dias. Dica de [erickfs17-spec](https://github.com/erickfs17-spec), na issue [396](https://github.com/jotage0410/genealogia-brasil/issues/396).
+
+### Simão Dias: os casamentos estão em três pastas
+Na [coleção da igreja de Sergipe](https://www.familysearch.org/pt/search/collection/2177298), a mesma paróquia está dividida em "Simão Dias", "Santa Ana" e "Annápolis". Serve para não dar por perdido um livro que está na pasta vizinha.
+
+| Casamentos | Pasta |
+|---|---|
+| agosto de 1899 a março de 1904 | Santa Ana |
+| abril de 1904 a maio de 1905 | Simão Dias |
+| **junho de 1905 a junho de 1911** | **não achei em nenhuma das três** |
+| julho de 1911 a janeiro de 1929, em dois livros | Annápolis |
+| novembro de 1930 a fevereiro de 1937, em dois livros | Simão Dias |
+| fevereiro de 1937 a novembro de 1939 | Santa Ana |
+| novembro de 1939 a fevereiro de 1944 | Annápolis |
+| fevereiro de 1944 a outubro de 1946 | Santa Ana. O título diz 1956 |
+
+1. Entre na conta grátis, abra a coleção, vá às imagens e escolha Simão Dias. Aparecem as três pastas.
+2. Abra a pasta e o livro do ano.
+3. Olhe a tabela embaixo da imagem. Em muitos livros ela já traz os noivos e os pais.
+
+Exemplo inventado: o casamento de Bento Jatobá, em 1941, não está na pasta "Simão Dias", e sim em "Annápolis".
+
+*Engana* porque a tabela demora a carregar e pode vir vazia: aí, leia a página. Imagem fechada no começo não quer dizer livro todo fechado: no de 1911 a 1922 a primeira não abriu, mas outras abriram por link direto. No de 1937 a 1939, as imagens de 196 em diante estavam fechadas, e no de 1944, as de 301 em diante. Testado em 29/12/2026: lida a tabela dos livros de 1904-05 e de 1930 a 1946, no que abre. Os de 1899 e de 1911 a 1929 não foram lidos inteiros. Dica de [jadsonalmeidac2-netizen](https://github.com/jadsonalmeidac2-netizen), no [PR 502](https://github.com/jotage0410/genealogia-brasil/pull/502).
 
 ### Simão Dias: índice de batismos de 1900 a 1924
 O livro de índice da paróquia de Santa Ana está no FamilySearch, [grupo 004319636](https://www.familysearch.org/search/film/004319636), com 402 imagens. Dá o nome da criança, um dos pais, o livro, a folha e o termo. Serve para achar o ano e o termo sem folhear cada livro.
@@ -113,6 +153,18 @@ O livro de índice da paróquia de Santa Ana está no FamilySearch, [grupo 00431
 Exemplo inventado: Joana, filha de Bento Jatobá, batizada em 1918, não está na letra J, e sim na Z.
 
 *Engana* porque só traz um dos pais, e o lugar aparece como "Estância" na busca de Imagens. Não estar no índice não prova que não houve batismo. Testado em 29/12/2026: lidas as imagens 342 a 349 e 383 a 402. O resto não foi folheado. Dica de [jadsonalmeidac2-netizen](https://github.com/jadsonalmeidac2-netizen), no [PR 243](https://github.com/jotage0410/genealogia-brasil/pull/243).
+
+### Simão Dias: índice de batismos de 1914 a 1922, com pai e mãe
+Outro caderno da mesma paróquia, com 200 imagens. Traz a criança, **o pai e a mãe**, o livro e a folha, por ano e por letra. Serve para separar crianças de nome igual, porque o índice de 1900 a 1924 só dá um dos pais.
+
+1. Entre na conta grátis e abra a [coleção da igreja de Sergipe](https://www.familysearch.org/pt/search/collection/2177298). Nas imagens, escolha Simão Dias, de novo Simão Dias, e "Índice de batismos 1914-1922".
+2. Ache o ano no alto da página da direita, depois a letra do nome da criança.
+3. Leia a coluna Filiação: "Jé" é José e "Mª" é Maria.
+4. Vai conferir no índice de 1900 a 1924? Some um ao número do livro. A folha é a mesma.
+
+Exemplo inventado: "Rita, Jé Jatobá e Mª Curió, livro 18, folha 40" aqui é a Rita do livro 19, folha 40, no outro índice.
+
+*Engana* porque começa na letra E de 1914 e acaba na J de 1922. As imagens 68 e 69 (letra D de 1917) não abrem, e delas a seta não passa: digite outro número a partir de uma página que abre. Não estar no índice não prova que não houve batismo. O índice irmão, de 1872 a 1931, abriu até a imagem 114, que está em 1882; as nove que testei adiante estavam fechadas. Testado em 29/12/2026: folheadas as outras 198 imagens atrás de um casal. A soma do livro bateu em duas crianças. Dica de [jadsonalmeidac2-netizen](https://github.com/jadsonalmeidac2-netizen), no [PR 490](https://github.com/jotage0410/genealogia-brasil/pull/490).
 
 ## Cuidados daqui
 - **Simão Dias já se chamou Anápolis**, de 1912 até o fim de 1943 ([ficha do IBGE](https://biblioteca.ibge.gov.br/visualizacao/dtb/sergipe/simaodias.pdf)). Papel dessa época que diz "Anápolis" pode ser daqui, e não de [Goiás](goias.md).
