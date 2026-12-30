@@ -16,6 +16,7 @@ Guia escrito a partir de pesquisa real, em dezembro de 2026. O aviso sobre os ca
 | [Anais do Arquivo Público](http://www.atom.fpc.ba.gov.br/index.php/anais-do-arquivo-publico/digitalobject/browse?sort=alphabetic) | 80 arquivos em PDF, sem código. Alguns trazem resumo de inventários e tutelas de uma vila inteira | O número no nome do arquivo não é o do volume |
 | [Escrituras de Salvador, projeto EAP703](https://eap.bl.uk/project/EAP703) | Livros de notas antigos, fotografados com a Biblioteca Britânica | O índice por nome é do Arquivo Público. Pede verificação humana uma vez; depois vá devagar |
 | [Acervo do Tribunal de Justiça](https://acervo.tjba.jus.br/ConsultaWeb) | Diário Oficial e Diário da Justiça antigos, com busca por frase | Edital de casamento, eleitor, nomeação, recurso trabalhista. Cada volume é um PDF: anote o volume e a página |
+| [Inventários sumários do Arquivo Público](https://www.ba.gov.br/fpc/inventarios-sumarios), em PDF | O que há em cada fundo, com o código para pedir. O da Agricultura traz escrituras de compra e venda de 1902 em diante, algumas com o nome das partes. O do Conselho Administrativo Municipal separa por prefeitura | Grátis, sem login. [Quais servem e quais enganam](#terra-no-século-20-editais-e-inventários-do-arquivo) |
 | [Hemeroteca, por estado](https://memoria.bn.gov.br/hdb/uf.aspx) | Jornais de Salvador e do interior | O nome do jornal pode não trazer a cidade |
 | [Jornais de Caetité](https://arquivocaetite.uneb.br/jornais), no Arquivo Público Municipal | *A Penna*, de 1897 a 1943, e mais sete jornais da cidade, até 1958. São 853 edições, com as páginas em foto | Grátis, sem login. A busca do site não lê o texto do jornal: veja o passo a passo em [Fora de Salvador](#fora-de-salvador) |
 | Braz do Amaral, [*Historia da Bahia do Imperio á Republica*](https://www2.senado.leg.br/bdsf/handle/id/660943) | O que aconteceu em cada governo | Para dar contexto à história |
@@ -39,6 +40,24 @@ Exemplo inventado: Bento Jatobá, português, já estava em Salvador em 1850. Co
 - Os acentos saem trocados no texto do PDF. Busque por pedaços sem acento, ou use o script.
 - O arquivo renumerou o índice entre uma versão e outra. Anote a versão, e também estante, caixa, maço e documento.
 - O índice de testamentos dá livro e folha.
+
+## Terra no século 20: editais e inventários do arquivo
+O registro de terras da igreja é dos anos 1850. Para o século 20, o Diário Oficial publicava editais de venda de terras devolutas (terras do Estado), com **requerente, lugar, área, município e número do processo**. Serve para achar quem era posseiro num povoado que não tem livro.
+
+1. Abra o [acervo do Tribunal](https://acervo.tjba.jus.br/ConsultaWeb) e busque `venda de terras devolutas`. Depois tente o nome do povoado, com e sem acento: são buscas diferentes.
+2. Veja a data de cada volume e escolha a época que interessa.
+3. Abra o PDF e procure o povoado com Ctrl+F. Leia a lista inteira: os outros requerentes do mesmo lugar podem ser vizinhos.
+4. Anote o edital, o processo, o volume e a página. O processo original pode ter planta com os confrontantes. Esse pedido eu não testei.
+
+**Exemplo inventado:** o edital traz "Bento Jatobá, Sítio Ipê, 50 hectares". Duas linhas abaixo está "Rita Curió", no mesmo lugar.
+
+*Engana* de três jeitos: o leitor automático estraga nomes, então zero não prova ausência; o mesmo nome de povoado existe em vários municípios; e o edital mostra quem pediu a terra, não quem recebeu.
+
+**Inventários sumários do Arquivo Público:** a [página](https://www.ba.gov.br/fpc/inventarios-sumarios) tem mais de 40 PDFs. Quase todos dizem a caixa e o assunto, e não o nome das pessoas. Alguns são só imagem, sem texto para o Ctrl+F.
+
+**Bases que parecem servir e enganam:** nas [bases de dados](https://www.ba.gov.br/fpc/base-de-dados), a de aposentadorias não tem município. As de certidão de nascimento e de óbito são quase só de Salvador. Nelas, "Bonfim" costuma ser o bairro ou o sobrenome, e não Senhor do Bonfim. A de processos de terras tem muita coisa do sul do cacau e quase nada do sertão norte: conte quantas linhas há do seu município antes de acreditar no zero.
+
+**O que testei, em 29/12/2026:** "venda de terras devolutas" trouxe 64 volumes, de 1915 a 1988, e uma palavra inventada, nenhum. Em 28/12/2026 conferi na imagem um edital de 1969, com os cinco dados. Li as bases inteiras em 27 e 28/12/2026.
 
 ## No Arquivo Público, em Salvador
 Protocolo de setembro de 2026. Confira antes de ir na [página de serviços](https://www.ba.gov.br/fpc/arquivo-publico-servicos).
