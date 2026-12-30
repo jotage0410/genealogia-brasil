@@ -54,6 +54,7 @@ Trocar um pelo outro transforma um irmão em filho. Desenhe antes de concluir.
 5. Mancha no meio do sobrenome: anote só o que se vê. Só depois compare com outros papéis.
 6. Leia até as assinaturas. As correções vêm no fim.
 7. Confira o ano pelos vizinhos da folha. O padre também erra.
+8. Passe a data para número. `python3 ferramentas/datas.py ler "a cinco do corrente" --do-papel 20/05/1880` resolve data por extenso, mês abreviado, festa da igreja e idade ("de dois mezes").
 
 A máquina troca "sessenta" por "setenta". Toda data que pesa numa conclusão se lê na foto.
 
