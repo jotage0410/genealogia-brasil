@@ -290,6 +290,20 @@ Exemplo inventado. Há duas noivas chamadas Rita Curió. Abra a imagem de cada c
 
 Testado em 27/12/2026 no Monte, Funchal. Os 12 livros de 1885 a 1896 somaram 253 títulos de casamentos. A contagem bateu com a coluna **Assent.** em cada ano. Conferimos duas imagens de casamento e uma de nascimento. O título pode abreviar um nome e omitir testemunhas. Conferir títulos não equivale a ler os manuscritos. Dica de [carloshbcabral](https://github.com/carloshbcabral), no [PR 58](https://github.com/jotage0410/genealogia-brasil/pull/58).
 
+#### Funchal, Santa Maria Maior (Calhau): os livros de antes de 1803 se perderam
+Serve quando o papel do Brasil diz que a pessoa era do **Calhau** ou de **Santa Maria Maior**, no Funchal, e o casamento ou batismo é antigo. No [Arquivo e Biblioteca da Madeira](https://arquivo-abm.madeira.gov.pt), os livros dessa paróquia começam em 1803. Notas do próprio catálogo dizem que registros anteriores se perderam no aluvião, a enchente, de 9 de outubro de 1803. Alguns batismos foram copiados depois, a pedido, no meio dos livros novos.
+
+1. Busque os nomes do pai e da mãe, **sem ano**. A cópia aparece com a data em que foi feita, não com a do batismo. A data verdadeira fica em "Outras informações".
+2. Busque também `registo perdeu-se aluvião outubro 1803`, que lista cópias já identificadas.
+3. Achou uma? Abra a foto e leia as vizinhas: um mesmo pedido pode ter recuperado mais de um registro da família.
+4. Procure no FamilySearch os batismos dos **netos** em outras freguesias da ilha. Eles podem trazer os quatro avós e de onde eram.
+
+Exemplo inventado: Bento Jatobá e Rita Curió casaram no Calhau em 1700, e o livro sumiu. O batismo de um filho, copiado em 1816, dá o nome dos dois. O de uma neta, em outra freguesia, repete os avós e diz que eram do Funchal.
+
+*Engana* porque só há cópia do que alguém pediu. Não achar não quer dizer que a pessoa não era dali. E cópia feita um século depois pode ter erro de leitura.
+
+Testado em 29/12/2026: a busca do passo 2 deu 7 resultados. Cinco eram batismos, um era o livro de 1803 a 1806, com outras cópias descritas na ficha, e um era um processo sem relação. Abrimos a foto de uma cópia de 1816 e a de um batismo de neto com os avós paternos.
+
 ### Espanha: por onde começar
 Serve quando você já sabe a **vila** de onde a pessoa saiu e procura os pais dela. Não sabe a vila? Volte aos papéis do Brasil.
 
