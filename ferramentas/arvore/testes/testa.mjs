@@ -1,6 +1,6 @@
 // Abre a página num navegador de verdade e confere se tudo funciona, na tela grande e no celular.
 //
-//   node testes/testa.mjs                 monta o exemplo (com e sem os nomes dos vivos) e testa os dois
+//   node testes/testa.mjs                 monta o exemplo (comum, --sem-vivos e --com-vivos) e testa os três
 //   node testes/testa.mjs pagina.html     testa uma página já montada
 //   node testes/testa.mjs --telas PASTA   também guarda fotos das telas
 //
@@ -23,13 +23,17 @@ const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'arvore-')), vivosDe = {};
 let paginas = args.map(a => path.resolve(a));
 if (!paginas.length) {
   const cru = JSON.parse(fs.readFileSync(path.join(EXEMPLO, 'pessoas.json'), 'utf8')).pessoas, nomes = [];
-  const junta = x => { if (x.vivo) nomes.push(x.nome); for (const k of ['irmaos', 'pares', 'filhos', 'irmaos_e_filhos']) (x[k] || []).forEach(junta); }; cru.forEach(junta);
+  // um meio-irmão inventado, com o outro lado dele: é o que abre a opção "Família de..." na caixa do alto
+  const meio = { nome: 'Davi Sabiá Cedro', sexo: 'M', vivo: true, lado: 'mae', par: 'Hugo Cedro', outro_lado: [{ pos: 2, nome: 'Hugo Cedro', sexo: 'M', vivo: true }, { pos: 4, nome: 'Abel Cedro', sexo: 'M', anos: '1925 a 1990', nota: 'Era ferreiro.' }, { pos: 5, nome: 'Rute Peroba', sexo: 'F', anos: '1930 a 2001' }] };
+  const um = cru.find(p => p.pos === 1); um.irmaos = [...(um.irmaos || []), meio]; um.outros_nomes = ['Beija-flor Inventada'];
+  const junta = x => { if (x.vivo) nomes.push(x.nome, ...(x.outros_nomes || [])); for (const k of ['irmaos', 'pares', 'filhos', 'irmaos_e_filhos', 'outro_lado']) (x[k] || []).forEach(junta); }; cru.forEach(junta);
   const fotosDir = fs.existsSync(EXEMPLO_FOTOS) ? EXEMPLO_FOTOS : path.join(tmp, 'fotos');
   // o exemplo, mais o botão para uma segunda árvore, que é o caso com mais botões no alto
   const dados = path.join(tmp, 'dados'), fam = path.join(dados, 'familia.json'); fs.cpSync(EXEMPLO, dados, { recursive: true });
   fs.writeFileSync(fam, JSON.stringify({ ...JSON.parse(fs.readFileSync(fam, 'utf8')), outra_arvore: { arquivo: 'outra.html', nome: 'Família de sangue' } }));
+  { const f = path.join(dados, 'pessoas.json'), j = JSON.parse(fs.readFileSync(f, 'utf8')); j.pessoas = cru; fs.writeFileSync(f, JSON.stringify(j)); }
   for (const f of ['outra.html', 'outra-sem-vivos.html']) fs.writeFileSync(path.join(tmp, f), '<title>outra</title>');
-  for (const [n, op] of [['exemplo', []], ['sem-vivos', ['--sem-vivos']]]) {
+  for (const [n, op] of [['exemplo', []], ['sem-vivos', ['--sem-vivos']], ['com-vivos', ['--com-vivos']]]) {
     const f = path.join(tmp, n + '.html'); execFileSync(process.env.PYTHON || 'python3', ['-B', path.join(FERRA, 'monta.py'), dados, fotosDir, f, ...op], { stdio: ['ignore', 'ignore', 'inherit'] });
     paginas.push(f); vivosDe[f] = nomes;
   }
@@ -101,6 +105,34 @@ async function testa(b, arq, [tela, width, height]) {
   }))).join(', ');
   ok(duvida === '1859 true 1921 -, 1859 true - 1921, 1859 false 1921 -, 1859 true - 1921, - false 1921 -', `datas: o resumo do irmão foi lido errado: ${duvida}`);
 
+  // na linha direta, morte com "antes de", "entre" ou "depois de" e ano preenchido fica como limite, não morte certa
+  const limMorte = (await p.evaluate(() => {
+    const casos = [
+      { pos: 999901, nome: 'Simão Teste', nasc: { ano: 1859, texto: '1859' }, morte: { ano: 1921, texto: 'antes de 1921' } },
+      { pos: 999902, nome: 'Clara Teste', nasc: { ano: 1859, texto: '1859' }, morte: { ano: 1921, texto: 'foi sepultada antes de 1921' } },
+      { pos: 999903, nome: 'Bento Teste', nasc: { ano: 1859, texto: '1859' }, morte: { ano: 1921, texto: 'entre 1910 e 1921' } },
+      { pos: 999904, nome: 'Rita Teste', nasc: { ano: 1859, texto: '1859' }, morte: { ano: 1915, texto: 'depois de 1915' } },
+      { pos: 999905, nome: 'Gaspar Teste', nasc: { ano: 1859, texto: '1859' }, morte: { ano: 1921, texto: '1921' } },
+    ];
+    const vd = datas.confere().vidaDe, a = t => t == null ? '-' : Math.floor(t);
+    return casos.map(c => {
+      PES.set(c.pos, c);
+      try { const v = vd(c.pos); return [a(v.morte), a(v.baixo), a(v.alto)].join(' '); }
+      finally { PES.delete(c.pos); }
+    });
+  })).join(', ');
+  ok(limMorte === '- - 1921, - - 1921, - 1910 1921, - 1915 -, 1921 - -', `datas: morte com limite foi lida errado: ${limMorte}`);
+
+  // irmão da raiz não é "tio", e gerações além de nonavô não geram "tio-" com hífen solto
+  const tios = await p.evaluate(() => {
+    const r = [tioDe({ pos: 1, sexo: 'M' }), tioDe({ pos: 2, sexo: 'M' }), tioDe({ pos: 3, sexo: 'F' }), tioDe({ pos: 4, sexo: 'M' }), tioDe({ pos: 1024, sexo: 'F' }), tioDe({ pos: 2048, sexo: 'M' })];
+    const par = h => /<p class="par">([^<]*)<\/p>/.exec(h)?.[1] || '';
+    const p1 = par(htmlIrmao({ pos: 1, i: 't0', nome: 'Irmão Teste', sexo: 'M', nivel: 'certo' }));
+    const p12 = par(htmlIrmao({ pos: 2048, i: 't1', nome: 'Irmã Teste', sexo: 'F', nivel: 'certo' }));
+    return { r, ruim1: !p1 || /\bTio\b/.test(p1) || /\.\./.test(p1), ruim12: !p12 || /\bTia-/.test(p12) };
+  });
+  ok(tios.r.join(',') === ',tio,tia,tio-avô,tia-nonavó,' && !tios.ruim1 && !tios.ruim12, `tioDe errado: ${JSON.stringify(tios)}`);
+
   // as abas e os botões dentro delas
   for (const a of n.abas) if (a !== 'arvore') {
     await p.click(`#abas [data-aba=${a}]`); await esp(150); await foto(a); await cabe(a); ok(await paginaAberta(a), `${a}: página vazia`);
@@ -163,7 +195,7 @@ async function testa(b, arq, [tela, width, height]) {
   await p.keyboard.press('Control+k'); await p.keyboard.press('Escape'); await esp(50); ok(await p.evaluate(() => !busca.open), 'Esc não fechou a busca');
 
   // esconder os vivos: nenhum nome pode sobrar em nenhum canto da tela
-  const vivos = vivosDe[arq] || await p.evaluate(() => { const r = [], v = x => { if (x.vivo) r.push(x.nome); for (const k of ['irmaos', 'pares', 'filhos', 'irmaos_e_filhos']) (x[k] || []).forEach(v); }; D.pessoas.forEach(v); return r; });
+  const vivos = vivosDe[arq] || await p.evaluate(() => { const r = [], v = x => { if (x.vivo) r.push(x.nome); for (const k of ['irmaos', 'pares', 'filhos', 'irmaos_e_filhos', 'outro_lado']) (x[k] || []).forEach(v); }; D.pessoas.forEach(v); return r; });
   if (n.sem) ok(await p.evaluate(() => !$('#bVivos').offsetWidth), 'o botão de esconder vivos devia sumir'); else { await p.click('#bVivos'); await esp(200); }
   const sobras = await p.evaluate(async ([vivos, modos, abas]) => {
     const mortos = D.pessoas.filter(x => !x.vivo).map(x => x.nome.split(' ')[0]), alvos = [...new Set(vivos.flatMap(v => [v, ...(mortos.includes(v.split(' ')[0]) ? [] : [v.split(' ')[0]])]))].filter(v => v !== 'Pessoa' && v !== 'Pessoa viva'), r = new Set();
@@ -185,11 +217,68 @@ async function testa(b, arq, [tela, width, height]) {
   }, [vivos, MODOS, n.abas]);
   ok(!sobras.length, `nome de gente viva à mostra: ${sobras.slice(0, 6).join('; ')}`); await p.evaluate(() => modo('leque')); await esp(300); await foto('escondidos');
 
+  // com --com-vivos, a ficha de quem está vivo entra inteira, e a pessoa conta como viva hoje
+  const inteira = await p.evaluate(() => {
+    if (!FAM.com_vivos) return null;
+    const { vidaDe, noAno, vidaIrm } = datas.confere(), hoje = new Date().getFullYear(), v = [...VIVOS], x = { pos: 1, i: 't9', nome: 'Irmã Teste', sexo: 'F', vivo: true, nivel: 'certo', anos: 'nasceu em 1990', nota: 'Mora perto.' };
+    return { hoje: v.length > 0 && v.every(q => noAno(vidaDe(q), hoje) === 'certo'), nivel: v.every(q => q === 1 || nivel(q) === 'certo'), irm: anosIrm(x) === 'nasceu em 1990' && noAno(vidaIrm(x), hoje) === 'certo' && htmlIrmao(x).includes('Mora perto'), nomes: !v.some(q => outrosNomes(q).length) };
+  });
+  ok(!inteira || Object.values(inteira).every(Boolean), `com-vivos: ${JSON.stringify(inteira)}`);
+
+  // busca e painel de outro parceiro não vazam nome de irmão vivo com "Esconder vivos" ativo
+  const vazaPar = await p.evaluate(() => {
+    const dono = [...PES.values()].find(x => !x.vivo);
+    if (!dono) return false;
+    const antes = dono.pares;
+    const parTeste = { nome: 'Parceiro Testevivo', sexo: 'M', vivo: true, nivel: 'familia', irmaos: [{ nome: 'Zuleica Testevivo', sexo: 'F', vivo: true }] };
+    dono.pares = [...(antes || []), parTeste];
+    try {
+      abreBusca();
+      bTxt.value = 'Zuleica';
+      achaTudo();
+      const naBusca = bLis.innerText.includes('Zuleica') || bLis.innerText.includes('Parceiro Testevivo');
+      busca.close();
+      const noPainel = htmlPar({ ...parTeste, pos: dono.pos, i: 'p99', epar: true }).includes('Zuleica');
+      return naBusca || noPainel;
+    } finally {
+      if (busca.open) busca.close();
+      dono.pares = antes;
+    }
+  });
+  ok(!vazaPar, 'busca ou painel de outro parceiro vazou nome de irmão vivo');
+
+  // bandeira: só de quem nasceu fora do Brasil e já morreu
+  const band = await p.evaluate(() => {
+    const q = [...PES.keys()].find(q => q > 1 && !VIVOS.has(q)), x = PES.get(q), antes = x.nasc, t = n => { x.nasc = n; return paisDe(q); };
+    const r = [t({ texto: '1844, em Trento, Itália' }), t({ texto: 'em Alemanha' }), t({ texto: '1830, em Pomerânia', pais: 'Polônia' }), t({ texto: '1899, em Juiz de Fora' }), t({ texto: '1901' }), t(null)];
+    t({ texto: 'em Itália' }); modo('arvore'); arvore.desenha(); r.push($$(`#svgArvore .cel[data-pos="${q}"] .band`).length); x.nasc = antes; arvore.desenha();
+    modo('leque'); const l = [...leque.geo.keys()].filter(q => q !== leque.raiz && PES.has(q) && !VIVOS.has(q)), a = l.map(q => PES.get(q).nasc); // no leque, todas as casas, até as estreitas
+    l.forEach(q => { PES.get(q).nasc = { texto: 'em Itália' }; }); leque.desenha(); r.push(l.length > 0 && l.every(q => $$(`#svgLeque .rot[data-de="${q}"] .band`).length === 1));
+    l.forEach((q, i) => { PES.get(q).nasc = a[i]; }); leque.desenha(); modo('arvore'); return r.join();
+  });
+  ok(band === 'Itália,Alemanha,Polônia,,,,1,true', `bandeira do país de nascimento: ${band}`);
+
   // a janela muda de tamanho sem quebrar
   for (const [w, h] of [[1100, 700], [768, 1024], [360, 640], [844, 390], [width, height]]) {
     await p.setViewportSize({ width: w, height: h }); await esp(120);
     for (const m of MODOS) { await p.evaluate(m => modo(m), m); await cabe(`${m} em ${w}x${h}`); }
   }
+  // um lado só, ou a família de um meio-irmão: a caixa do alto troca a árvore, o título muda e nada passa da tela. Depois volta para a família inteira
+  const inteiro = await p.evaluate(() => ({ lados: RECORTES, tit: $('#bInicio').textContent, n: PES.size }));
+  ok(inteiro.lados.length === await p.evaluate(() => $$('#sRecorte option').length - 1), 'a caixa de escolha não tem todas as opções');
+  for (const r of inteiro.lados) {
+    await p.selectOption('#sRecorte', r); await esp(900);
+    const v = await p.evaluate(() => ({ r: RECORTE, sel: $('#sRecorte').value, tit: $('#bInicio').textContent, n: PES.size, desce: (PES.get(1)?.filhos || []).length + (PES.get(1)?.irmaos || []).length, outro: [...PES.keys()].some(q => !INTEIRA.pessoas.some(x => x.nome === PES.get(q).nome)) }));
+    ok(v.r === r && v.sel === r, `escolha ${r}: não ficou guardada`);
+    ok(v.n > 1 && v.desce > 0 && (r[0] === 'i' ? v.outro : v.n < inteiro.n && !v.outro), `escolha ${r}: o recorte não trouxe as pessoas certas`);
+    ok(v.tit && v.tit !== inteiro.tit, `escolha ${r}: o título não mudou`);
+    for (const m of MODOS) { await p.evaluate(m => modo(m), m); await esp(300); await cabe(`escolha ${r}, ${m}`); ok(await p.evaluate(m => !palcoDe(JEITOS[m]).hidden && palcoDe(JEITOS[m]).childElementCount > 0, m), `escolha ${r}: a vista ${m} ficou vazia`); }
+    for (const a of await p.evaluate(() => $$('#abas [data-aba]').filter(b => b.offsetWidth && b.dataset.aba !== 'arvore').map(b => b.dataset.aba))) { await p.evaluate(a => aba(a), a); await esp(150); ok(await paginaAberta(a), `escolha ${r}: a aba ${a} ficou vazia`); }
+    await p.evaluate(() => { aba('arvore'); modo('arvore'); }); await esp(300);
+    if (vivos.length) { await p.evaluate(() => $('#bVivos').click()); await esp(300); const t = await p.evaluate(() => $('.topo').innerText + ' ' + $$('#sRecorte option').map(o => o.textContent).join(' ') + ' ' + $('#svgArvore').textContent); ok(!vivos.some(n => t.includes(n)), `escolha ${r}: nome de gente viva à mostra com os vivos escondidos`); await p.evaluate(() => $('#bVivos').click()); await esp(200); }
+    await foto('escolha-' + r);
+  }
+  if (inteiro.lados.length) { await p.selectOption('#sRecorte', ''); await esp(900); ok(await p.evaluate(n => !RECORTE && PES.size === n, inteiro.n), 'não voltou para a família inteira'); }
   ok(!erros.length, `erros no console: ${erros.slice(0, 4).join(' | ')}`); await c.close();
 }
 

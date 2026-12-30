@@ -33,7 +33,7 @@ from collections import OrderedDict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from buscar_texto import paginas  # noqa: E402
+from buscar_texto import ler_texto, paginas  # noqa: E402
 from grafias import curingas, expressao, variantes  # noqa: E402
 import tabela_csv  # noqa: E402
 
@@ -318,8 +318,20 @@ def gravar(linhas, caminho=LISTA):
     tabela_csv.gravar(caminho, linhas, COLUNAS)
 
 
+def regras_da_arvore():
+    """O monta.py, que tem a conta de quem pode estar vivo. A lista e a página usam a mesma."""
+    pasta = str(Path(__file__).resolve().parent / "arvore")
+    if pasta not in sys.path:
+        sys.path.insert(0, pasta)
+    import monta
+    return monta
+
+
 def pode_estar_viva(nasceu, morreu):
-    return not ano_de(morreu) and ano_de(nasceu) is not None and ano_de(nasceu) > HOJE - VIVO
+    """Sem óbito, e pode ter nascido há menos de 110 anos: "entre 1900 e 1950" vale 1950, e "c1950" também."""
+    regras = regras_da_arvore()
+    ultimo = regras.nasceu_ate(HOJE, None, nasceu)
+    return not regras.ano_de(morreu) and ultimo is not None and ultimo > HOJE - VIVO
 
 
 def mesma(a, b):
@@ -370,8 +382,9 @@ def anos_do_resumo(texto):
     todos = [int(a) for a in re.findall(ano, t)]
     if not todos:
         return None, None
-    fim = re.search(r"\b(?:morr|falec)\w*[^,;.]*", t, re.I)
-    outro = re.match(r"\W*(?:(?:já )?(?:morr|falec)|citad|casad|casou|viveu|vivia)", t, re.I)
+    morrer = r"(?:morr(?:e|eu|em|er|era|eram|endo|ia|iam|id[oa]s?)|falec\w*)\b"  # só o verbo: Morretes e Morrinhos são cidades
+    fim = re.search(rf"\b{morrer}[^,;.]*", t, re.I)
+    outro = re.match(rf"\W*(?:(?:já )?{morrer}|citad|casad|casou|viveu|vivia)", t, re.I)
     faixa = re.search(rf"({ano})\??\s*(?:a|até|-|\u2013)\s*(?:(?:por volta|cerca|antes|depois) de |após |c\. ?)?({ano})", t)
     no_fim = [int(a) for a in re.findall(ano, fim.group())] if fim else []
     if no_fim:
@@ -387,13 +400,9 @@ def da_arvore(pasta):
     """Lê pessoas.json, documentos.json, lugares.json e familia.json. Devolve (linhas, vivos, juntos)."""
     def abre(nome, vazio):
         p = Path(pasta) / nome
-        return json.loads(p.read_text("utf-8")) if p.exists() else vazio
+        return json.loads(p.read_text("utf-8-sig")) if p.exists() else vazio  # com ou sem a marca de UTF-8, como monta.le
 
-    arvore_dir = str(Path(__file__).resolve().parent / "arvore")
-    if arvore_dir not in sys.path:
-        sys.path.insert(0, arvore_dir)
-    import monta as _monta
-
+    _monta = regras_da_arvore()
     dados = abre("pessoas.json", {})
     docs = abre("documentos.json", {}).get("documentos", [])
     lugares = {x["slug"]: x["nome"] for x in abre("lugares.json", {}).get("lugares", [])}
@@ -811,8 +820,9 @@ def cmd_anotar(args):
                 print("  " + Pessoa(x).rotulo())
             sys.exit("Há mais de uma pessoa com esse nome. Mude no arquivo, ou use --novo se for outra.")
         if pode_estar_viva(args.nasceu, args.morreu):
-            obito = ano_de(iguais[0]["morreu"]) if iguais else None
-            if not obito or obito < ano_de(args.nasceu):
+            ano = regras_da_arvore().ano_de
+            obito = ano(iguais[0]["morreu"]) if iguais else None
+            if not obito or obito < ano(args.nasceu):
                 sys.exit(f"{args.nome} nasceu há menos de {VIVO} anos e não tem óbito compatível. Pode estar viva: não entra na lista.")
         if iguais:
             nova["nome"] = iguais[0]["nome"]
@@ -883,7 +893,7 @@ def cmd_texto(args):
             sys.exit("Ninguém da lista com esse nome.")
     vistos = 0
     for arquivo in arquivos_de_texto(args.arquivos):
-        texto = arquivo.read_text("utf-8", errors="replace")
+        texto = ler_texto(arquivo)
         tabela = arquivo.suffix.lower() in (".tsv", ".csv")  # cada linha é um registro, cada coluna um nome
         folhas = [(n, re.sub(r"[\t;]", " | ", x)) for n, x in enumerate(texto.split("\n"), 1) if x.strip()] if tabela else paginas(texto)
         sinal = "linha" if tabela else "p."

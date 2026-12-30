@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex,nofollow">
+<title>O que procurar agora</title>
+<style>
+:root{--fundo:#eff3f5;--cartao:#fff;--linha:#d9e2e7;--texto:#182a34;--cinza:#52646e;--link:#07657f;--toque:#e5f1f5;--bom:#1f7d46;--nada:#8a5200}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;padding-bottom:104px;font:16px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--texto);background:var(--fundo);overflow-wrap:anywhere}
+h1,h2,p,ul{margin:0;padding:0}ul{list-style:none}h1{font-size:24px;line-height:1.2}h2{font-size:19px;line-height:1.3}
+button,input{font:inherit;color:inherit}:focus-visible{outline:3px solid #ffd84d;outline-offset:1px;box-shadow:0 0 0 1.5px #06344b}
+.topo{background:var(--cartao);border-bottom:1px solid var(--linha);padding:18px 24px}.topo>*{max-width:912px;margin-inline:auto}.topo p{color:var(--cinza);margin-top:4px}
+main{max-width:960px;margin:0 auto;padding:20px 24px}
+.campo{width:100%;min-height:42px;padding:6px 12px;border:1px solid #9fb0b9;border-radius:9px;background:#fff}
+.cartao{background:var(--cartao);border:1px solid var(--linha);border-radius:14px;padding:18px 22px 8px;margin-top:16px}
+.situacao,.porque{color:var(--cinza);font-size:15px}
+.busca{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:12px 0;border-top:1px solid var(--linha)}.busca:first-of-type{margin-top:12px}
+.busca>div:first-child{border-left:4px solid transparent;margin-left:-22px;padding-left:18px}.busca.achei>div:first-child{border-color:var(--bom)}.busca.nada>div:first-child{border-color:var(--nada)}
+.botoes{display:flex;flex-wrap:wrap;gap:8px}.busca .campo{grid-column:1/3}
+.bt{min-height:38px;padding:4px 15px;border:1px solid var(--linha);border-radius:9px;background:var(--cartao);color:var(--link);font-weight:600;font-size:15px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.bt:hover{background:var(--toque);border-color:var(--link)}.cheio{background:var(--link);border-color:var(--link);color:#fff}.cheio:hover{background:#054c61}.cheio:disabled{opacity:.45;cursor:default}
+.bt[aria-pressed=true]{color:#fff;background:var(--bom);border-color:var(--bom)}.bt.nao[aria-pressed=true]{background:var(--nada);border-color:var(--nada)}
+.barra{position:fixed;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;gap:10px 16px;justify-content:center;align-items:center;padding:12px 24px;background:#06344b;color:#fff}
+@media (max-width:640px){main{padding:14px}.busca{grid-template-columns:1fr}.busca .campo{grid-column:1}}
+</style>
+</head>
+<body>
+<header class="topo"><h1>O que procurar agora</h1><p id="resumo"></p><p id="dicas"></p></header>
+<main><input class="campo" id="procura" type="search" placeholder="Procurar pessoa ou cidade" aria-label="Procurar pessoa ou cidade"><div id="lista"></div></main>
+<div class="barra"><span id="conta" role="status"></span><button type="button" class="bt cheio" id="recado" style="border-color:#fff">Copiar o recado para o Claude</button></div>
+<noscript>Esta página precisa do JavaScript ligado.</noscript>
+<script type="application/json" id="dados">/*DADOS*/</script>
+<script>
+const D = JSON.parse(document.getElementById('dados').textContent), $ = id => document.getElementById(id), tudo = [...D.fichas, ...D.papeis];
+// o que já foi marcado fica só neste navegador
+let marcas = {};
+try { marcas = JSON.parse(localStorage.getItem('links') || '{}'); } catch {}
+const guarda = () => { try { localStorage.setItem('links', JSON.stringify(marcas)); } catch {} };
+const semAcento = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+// todo texto entra como texto, nunca como HTML
+function el(tag, classe, texto, ...filhos) {
+  const e = document.createElement(tag);
+  if (classe) e.className = classe;
+  if (texto) e.textContent = texto;
+  e.append(...filhos);
+  return e;
+}
+
+function busca(b, papel) {
+  const abre = el('a', 'bt cheio', 'Abrir'), achei = el('button', 'bt', 'Achei'), nada = el('button', 'bt nao', 'Não achei'), nota = el('input', 'campo');
+  abre.href = b.url; abre.target = '_blank'; abre.rel = 'noopener noreferrer';
+  abre.setAttribute('aria-label', 'Abrir a busca: ' + b.rotulo + ', ' + papel.titulo);
+  achei.type = nada.type = 'button';
+  nota.placeholder = D.fichas.includes(papel) ? 'O código da ficha e o que combina' : 'O que achou? O dia, o livro ou o endereço da imagem';
+  nota.setAttribute('aria-label', 'O que achou em ' + b.rotulo + ', ' + papel.titulo);
+  const caixa = el('li', 'busca', '', el('div', '', '', el('b', '', b.rotulo), el('p', 'porque', b.onde + (b.porque ? ': ' + b.porque : ''))), el('div', 'botoes', '', abre, nada, achei), nota);
+  const mostra = () => {
+    const m = marcas[b.url];
+    caixa.className = 'busca' + (m ? m.achei ? ' achei' : ' nada' : '');
+    achei.setAttribute('aria-pressed', String(!!m && m.achei));
+    nada.setAttribute('aria-pressed', String(!!m && !m.achei));
+    nota.hidden = !m || !m.achei;
+    nota.value = m && m.nota || '';
+  };
+  const marca = sim => {
+    const m = marcas[b.url];
+    if (m && m.achei === sim) delete marcas[b.url]; else marcas[b.url] = { achei: sim, nota: m && m.nota || '' };
+    guarda(); mostra(); conta();
+  };
+  achei.onclick = () => marca(true);
+  nada.onclick = () => marca(false);
+  nota.oninput = () => { marcas[b.url].nota = nota.value.trim(); guarda(); };
+  mostra();
+  return caixa;
+}
+
+function lista() {
+  const q = semAcento($('procura').value.trim()), dela = tudo.filter(p => semAcento(p.titulo + ' ' + p.lugar).includes(q));
+  $('lista').replaceChildren(...(dela.length ? dela.map(p => el('section', 'cartao', '', el('h2', '', p.titulo), el('p', 'situacao', p.situacao), el('ul', '', '', ...p.buscas.map(b => busca(b, p))))) : [el('p', 'cartao', tudo.length ? 'Nada com esse nome.' : 'Não falta nenhum papel.')]));
+}
+
+const feitas = () => tudo.flatMap(p => p.buscas.filter(b => marcas[b.url]).map(b => [p, b, marcas[b.url]]));
+function conta() {
+  const n = feitas().length;
+  $('conta').textContent = n ? n + (n === 1 ? ' busca feita. Mande o recado para ela ir ao diário.' : ' buscas feitas. Mande o recado para elas irem ao diário.') : 'Abra uma busca por vez e marque o que deu.';
+  $('recado').disabled = !n;
+}
+$('recado').onclick = async () => {
+  const texto = 'Fiz estas buscas. Anote cada uma no diário, com buscas.py anotar:\n' + feitas().map(([p, b, m]) =>
+    '- ' + p.procurei + [p.lugar, p.anos].filter(Boolean).map(x => ', ' + x).join('') + '. ' + b.onde + ', ' + b.rotulo.toLowerCase() + ': ' + (m.achei ? 'achei' + (m.nota ? ', ' + m.nota : '') : 'não achei') + '.').join('\n');
+  let foi = true;
+  try { await navigator.clipboard.writeText(texto); } catch {
+    const t = el('textarea'); // navegador sem a função nova, ou página aberta do disco
+    t.value = texto; document.body.append(t); t.select(); foi = document.execCommand('copy'); t.remove();
+  }
+  $('recado').textContent = foi ? 'Copiado' : 'Não deu para copiar';
+  setTimeout(() => { $('recado').textContent = 'Copiar o recado para o Claude'; }, 1600);
+};
+
+const n = D.papeis.length;
+$('resumo').textContent = D.familia + ': ' + (n < D.total ? n + ' de ' + D.total : n) + (n === 1 ? ' papel que falta' : ' papéis que faltam') + '. O que tira mais dúvida vem primeiro.';
+$('dicas').textContent = D.dicas;
+$('procura').oninput = lista;
+lista(); conta();
+</script>
+</body>
+</html>

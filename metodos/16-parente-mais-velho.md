@@ -33,6 +33,18 @@ Pergunte antes da primeira busca, ou assim que ela der zero no lugar e no ano em
 
 Exemplo inventado: ninguém achava o nascimento de Simão Jatobá na Vila do Ipê, em 1907. A sobrinha contou que ele "se registrou para casar". O casamento foi em Cedro, em 1939. O nascimento pode estar em Cedro, nesse ano ou um pouco antes. Dica de [viniciusdsandrade](https://github.com/viniciusdsandrade), no [PR 328](https://github.com/jotage0410/genealogia-brasil/pull/328).
 
+## Peça o papel pelo nome: certificado de reservista
+Quando se pede "algum documento", as pessoas pensam em certidão. O **certificado de reservista**, de quem passou pelo alistamento militar, costuma ficar esquecido na gaveta. Ele pode trazer foto, dia e lugar de nascimento e o **nome do pai e da mãe**. Serve quando não se acha nascimento, casamento nem óbito.
+
+1. Peça assim: "alguém guardou o certificado de reservista ou a carteira de trabalho dele?".
+2. Peça foto de tudo: frente, verso e as partes dobradas. A data de emissão, a profissão e o endereço podem ter ficado fora da primeira foto.
+3. Compare os pais com os óbitos dos irmãos, e a data com o registro de nascimento.
+4. Anote quem guardava o papel. Isso ajuda a mostrar que é da pessoa certa, e não de alguém de mesmo nome.
+
+Exemplo inventado: ninguém achava os pais de Zeca Sabiá. O certificado dele, da classe de 1920, diz "filho de Bento Sabiá e de Rita Jatobá". O óbito de um irmão dá o mesmo casal.
+
+*Engana* de dois jeitos. A data pode diferir da do registro civil. E o nome da mãe pode vir em outra forma. Testado em 30/12/2026 com um certificado de 3ª categoria. Dica de [bruschu](https://github.com/bruschu).
+
 ## Cruzar cada lembrança com um papel
 
 | Se ele disser | Procure | O que o papel pode dar |
