@@ -4,6 +4,7 @@
   python3 ferramentas/parentesco.py papel "no terceiro grau de consanguinidade atingente ao segundo"
   python3 ferramentas/parentesco.py papel "terceiro atingente ao segundo grau" --casal "Bento Jatobá"
   python3 ferramentas/parentesco.py casais
+  python3 ferramentas/parentesco.py entre "Bento Jatobá" "Rita Curió"     o que um é do outro. A raiz da árvore é "eu"
 
 Com --casal, põe o papel ao lado da sua árvore: diz se o antepassado comum já está lá e, se não está, quem pode ser irmão de
 quem e de quem ainda faltam os pais. O `casais` passa a árvore inteira: acha quem casou com parente, e deve ter processo de
@@ -176,6 +177,7 @@ class Familia:
 
     def __init__(self, caminho, hoje=HOJE):
         caminho, self.casou, self.papeis = Path(caminho), {}, {}
+        self.raiz = caminho.is_dir()
         if caminho.is_dir():
             with tempfile.TemporaryDirectory() as t:
                 gedcom.exportar(caminho, Path(t) / "a.ged", sem_vivos=True, hoje=hoje)
@@ -210,8 +212,10 @@ class Familia:
 
     def acha(self, nome):
         """Quem se chama assim, com qualquer grafia. Gente viva não entra."""
-        pedido = {buscas.som(x) for x in nomes.palavras(nome)}
-        return [k for k in self.p if k not in self.vivas and any(pedido <= set(s) for s in self.sons(k))]
+        ano = re.search(r"\b\d{4}\b", nome)
+        pedido = {buscas.som(x) for x in nomes.palavras(re.sub(r"\d+", " ", nome))}
+        return [k for k in self.p if k not in self.vivas and any(pedido <= set(s) for s in self.sons(k))
+                and (not ano or int(ano[0]) in [(self.p[k][e] or {}).get("ano") for e in ("nasc", "morte")])]
 
     def geracao(self, k, n):
         """Os caminhos de k até quem está n gerações acima. O último é a pessoa, ou None quando a árvore não sabe quem é."""
@@ -221,7 +225,8 @@ class Familia:
         return linha
 
     def lacos(self, a, b, teto=4):
-        """Os parentescos de sangue que a árvore mostra: [(gerações de a, gerações de b, [o casal ou a pessoa em comum])], do mais perto ao mais longe."""
+        """Os parentescos de sangue que a árvore mostra, do mais perto ao mais longe: (gerações de a, gerações de b, [o casal ou a pessoa em comum],
+        caminho de a, caminho de b)."""
         subidas = []
         for k in (a, b):
             todos, linha = {}, [(k,)]
@@ -236,7 +241,7 @@ class Familia:
                 for d in subidas[1][q]:
                     if not set(c) & set(d):  # os dois caminhos só se encontram ali
                         achados.setdefault((c, d), []).append(q)
-        return sorted(((len(c), len(d), troncos) for (c, d), troncos in achados.items()), key=lambda x: (max(x[:2]), x[0] + x[1]))
+        return sorted(((len(c), len(d), troncos, c, d) for (c, d), troncos in achados.items()), key=lambda x: (max(x[:2]), x[0] + x[1]))
 
 
 def junta(nomes_todos):
@@ -285,10 +290,10 @@ def na_arvore(f, a, b, x):
     """As linhas que põem um grau do papel ao lado do que a árvore já sabe do casal."""
     m, n = x["graus"]
     lacos = f.lacos(a, b, max(4, m))
-    batem = [t for i, j, t in lacos if (max(i, j), min(i, j)) in servem(x)]
+    batem = [t for i, j, t, *_ in lacos if (max(i, j), min(i, j)) in servem(x)]
     if batem:
         return [f"Já está na árvore: os dois descendem de {junta([f.nome(q) for q in t])}. O papel e a árvore combinam." for t in batem] + (["Mas o papel diz que são parentes por mais de um lado. Falta achar o outro."] if x["vezes"] > len(batem) else [])
-    linhas = [f"A árvore mostra outro parentesco: {nome_do_grau(max(i, j), min(i, j))}, por {junta([f.nome(q) for q in t])}. Um dos dois está errado, ou eles são parentes por mais de um lado." for i, j, t in lacos if i and j]
+    linhas = [f"A árvore mostra outro parentesco: {nome_do_grau(max(i, j), min(i, j))}, por {junta([f.nome(q) for q in t])}. Um dos dois está errado, ou eles são parentes por mais de um lado." for i, j, t, *_ in lacos if i and j]
     if not lacos:
         linhas.append("O antepassado comum ainda não está na árvore.")
     for (de, sobe), (para, desce) in [((a, m), (b, n))] + ([((b, m), (a, n))] if m != n else []):
@@ -318,7 +323,7 @@ def cmd_casais(o):
     for casal in mortos:
         a, b = casal
         ano, papeis = f.casou[casal], f.papeis.get(casal, [])
-        lacos = [(max(i, j), min(i, j), t) for i, j, t in f.lacos(a, b) if i and j]
+        lacos = [(max(i, j), min(i, j), t) for i, j, t, *_ in f.lacos(a, b) if i and j]
         lidos = [(str(d.get("titulo") or d.get("slug")), x) for d in papeis for x in le_graus(str(d.get("transcricao") or d.get("explicacao") or ""))]
         iguais = [(d, x) for d, x in lidos if x["tipo"] == "sangue" and {*servem(x)} & {(m, n) for m, n, _ in lacos}]
         faltam_na_arvore = [i for i in lidos if i not in iguais]
@@ -345,6 +350,80 @@ def cmd_casais(o):
         print() if casos else None
     if not pela_arvore and not pelo_papel:
         print(f"Casais que olhei: {len(mortos)}. Nenhum mostra parentesco até o quarto grau, nem na árvore nem nos casamentos transcritos.")
+
+
+def o_que_e(f, k, m, n):
+    """O que k é do outro, com k a m gerações do antepassado comum, e o outro a n."""
+    sexo = {"F": 1, "M": 0}.get(f.p[k]["sexo"], 0)
+    if not m or not n:
+        nomes_ = [*zip(("pai", "avô", "bisavô", "trisavô", "tataravô"), ("mãe", "avó", "bisavó", "trisavó", "tataravó"))] if not m else [(x, x[:-1] + "a") for x in DESCE[1:]]
+        g = m or n
+        return nomes_[g - 1][sexo] if g <= len(nomes_) else f"{'antepassado' if not m else 'descendente'} de {g} gerações {'acima' if not m else 'abaixo'}"
+    if min(m, n) > 1:
+        return None
+    longe = max(m, n) - 1
+    if not longe:
+        return ("irmão", "irmã")[sexo]
+    if n > m:  # irmão de um antepassado do outro
+        return ("tio", "tia")[sexo] + ("" if longe == 1 else "-" + SOBE[longe].split(" ou ")[sexo] if longe < len(SOBE) else f" de {longe} gerações acima")
+    return ("sobrinho", "sobrinha")[sexo] + ("" if longe == 1 else "-" + (DESCE[longe][:-1] + "oa"[sexo]) if longe < len(DESCE) else f" de {longe} gerações abaixo")
+
+
+def uma(f, nome):
+    """A pessoa de quem se fala. "eu" é a raiz da árvore, a única gente viva que se pode pedir."""
+    if nomes.limpo(nome) == "eu":
+        return "@I1@" if "@I1@" in f.p and f.raiz else sys.exit('"eu" só vale na pasta de dados da árvore, e não em arquivo .ged.')
+    achados = f.acha(nome)
+    exatos = [k for k in achados if nomes.limpo(f.p[k]["nome"]) == nomes.limpo(nome)]
+    achados = exatos or achados
+    if not achados:
+        sys.exit(f"Não achei {nome} na árvore, entre os falecidos.")
+    if len(achados) > 1:
+        sys.exit(f"Há {len(achados)} pessoas com esse nome: " + "; ".join(f"{f.nome(k)} ({(f.p[k]['nasc'] or {}).get('ano') or '?'} a {(f.p[k]['morte'] or {}).get('ano') or '?'})" for k in achados[:10]) + ". Escreva o nome inteiro, ou acrescente o ano: \"Bento Jatobá 1850\".")
+    return achados[0]
+
+
+def cmd_entre(o):
+    f = Familia(o.dados, o.hoje)
+    a, b = uma(f, o.um), uma(f, o.outro)
+    if a == b:
+        sys.exit("São a mesma pessoa na árvore.")
+    eu = "@I1@" if f.raiz else None
+
+    def e_o_que(k, titulo, outro):
+        """"Rita Curió é sua bisavó", "Rita Curió é tia de Bento Jatobá"."""
+        return f"{f.nome(k)} é {('sua ' if f.p[k]['sexo'] == 'F' else 'seu ') + titulo if outro == eu else f'{titulo} de {f.nome(outro)}'}"
+    lados = {}
+    for m, n, troncos, c, d in f.lacos(a, b, 12):
+        lados.setdefault((m, n, tuple(troncos)), []).append((c, d))
+    for (m, n, troncos), caminhos in lados.items():
+        por = f", por {junta([f.nome(q) for q in troncos])}" if m and n else ""
+        if min(m, n) < 2:
+            troca = b != eu and (m > n or a == eu)  # quem é mais velho vem primeiro: "Bento é avô de Rita". Mas quem fala é sempre "você"
+            print((e_o_que(b, o_que_e(f, b, n, m), a) if troca else e_o_que(a, o_que_e(f, a, m, n), b)) + por + ".")
+        else:
+            print(f"{junta(['Você' if k == eu else f.nome(k) for k in sorted((a, b), key=lambda k: k != eu)])}: {hoje_se_diz(max(m, n), min(m, n))}{por}.")
+        for c, d in caminhos:
+            for k in (c, d):
+                if k:
+                    print("  " + " > ".join("você" if q == eu else f.nome(q) for q in (*k, troncos[0])))
+        if m and n:
+            print(f"  Na conta da Igreja até 1983: {nome_do_grau(max(m, n), min(m, n)) if max(m, n) < len(ORDINAL) else f'{max(m, n)}º grau'}. Na da lei: {m + n}º grau.")
+    if sum(map(len, lados.values())) > 1:
+        print(f"\nSão parentes por {sum(map(len, lados.values()))} lados.")
+    if lados:
+        return
+    achou = False
+    for k, outro in ((a, b), (b, a)):
+        for par in [q for c in f.casais if k in c for q in c if q != k]:
+            if par == outro:
+                print(f"{f.nome(a)} e {f.nome(b)} são marido e mulher." if eu not in (a, b) else "São marido e mulher.")
+                return
+            for m, n, *_ in f.lacos(par, outro, 6)[:1]:
+                achou = True
+                print(f"{'Você' if k == eu else f.nome(k)} casou com {f.nome(par)}. " + (e_o_que(par, o_que_e(f, par, m, n), outro) if min(m, n) < 2 else f"{f.nome(par)} e {f.nome(outro) if outro != eu else 'você'}: {hoje_se_diz(max(m, n), min(m, n))}") + ".")
+    if not achou:
+        print("Não achei parentesco entre os dois nesta árvore.")
 
 
 def casais_de(f, nome):
@@ -391,6 +470,11 @@ def main(argv=None, hoje=HOJE):
     p = sub.add_parser("casais", help="quem casou com parente, pela árvore e pelos casamentos transcritos")
     p.add_argument("--dados", default=str(DADOS), help="pasta de dados ou arquivo .ged (padrão: minha-familia/arvore/dados)")
     p.set_defaults(func=cmd_casais)
+    p = sub.add_parser("entre", help="o que uma pessoa da árvore é da outra")
+    p.add_argument("um", help='nome da primeira, ou "eu"')
+    p.add_argument("outro", help='nome da segunda, ou "eu"')
+    p.add_argument("--dados", default=str(DADOS), help="pasta de dados ou arquivo .ged (padrão: minha-familia/arvore/dados)")
+    p.set_defaults(func=cmd_entre)
     o = ap.parse_args(argv)
     o.hoje = hoje
     o.func(o)

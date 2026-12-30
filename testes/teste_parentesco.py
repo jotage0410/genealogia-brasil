@@ -210,5 +210,40 @@ class OsCasais(ComArvore):
         self.assertIn("Nenhum mostra parentesco", roda("casais", "--dados", str(EXEMPLO)))
 
 
+class Entre(ComArvore):
+    def entre(self, um, outro, dados=None):
+        return roda("entre", um, outro, "--dados", dados or self.ged("A+B>\nC+D>A\nE+F>C H\nG+H>B"))
+
+    def test_primos_tio_e_antepassado(self):
+        self.assertEqual(self.entre("Bento Jatobá", "Rita Curió").splitlines(), [
+            "Bento Jatobá e Rita Curió: primos-irmãos, por Simão Jatobá e Thereza Sabiá.", "  Bento Jatobá > Manoel Jatobá > Simão Jatobá", "  Rita Curió > Anna Jathobá > Simão Jatobá",
+            "  Na conta da Igreja até 1983: segundo grau igual. Na da lei: 4º grau."])
+        for um, outro, frase in (("Bento", "Anna", "Anna Jathobá é tia de Bento Jatobá, por Simão Jatobá e Thereza Sabiá."), ("Anna", "Bento", "Anna Jathobá é tia de Bento Jatobá, por Simão Jatobá e Thereza Sabiá."),
+                                 ("Rita", "Thereza", "Thereza Sabiá é avó de Rita Curió."), ("Manuel", "Ana", "Manoel Jatobá é irmão de Anna Jathobá, por Simão Jatobá e Thereza Sabiá.")):
+            self.assertEqual(self.entre(um, outro).splitlines()[0], frase)
+
+    def test_por_casamento(self):
+        self.assertEqual(self.entre("Gaspar", "Manoel"), "Gaspar Curió casou com Anna Jathobá. Anna Jathobá é irmã de Manoel Jatobá.\n")
+        self.assertEqual(self.entre("Gaspar", "Anna"), "Gaspar Curió e Anna Jathobá são marido e mulher.\n")
+        self.assertIn("Não achei parentesco", self.entre("Gaspar", "Clara", self.ged("A+B>\nC+D>A\nG+H>B")))
+
+    def test_eu(self):
+        saida = roda("entre", "eu", "Inácio Jequitibá", "--dados", str(EXEMPLO))
+        self.assertEqual(saida, "Inácio Jequitibá é seu tataravô.\n  você > pessoa viva > Otávio Jequitibá > Joaquim Jequitibá > Manuel Jequitibá > Inácio Jequitibá\n")
+        self.assertIn("Alípio Jequitibá é seu tio-bisavô", roda("entre", "Alípio Jequitibá", "eu", "--dados", str(EXEMPLO)))
+        with self.assertRaisesRegex(SystemExit, "só vale na pasta de dados"):
+            self.entre("eu", "Bento")
+
+    def test_por_dois_lados(self):
+        saida = roda("entre", "eu", "Simão Jatobá", "--dados", OsCasais.dados(self))
+        self.assertEqual(saida.splitlines(), ["Simão Jatobá é seu bisavô.", "  você > Bento Jatobá > Manoel Jatobá > Simão Jatobá", "  você > Rita Curió > Anna Jatobá > Simão Jatobá", "", "São parentes por 2 lados."])
+
+    def test_dois_com_o_mesmo_nome(self):
+        dados = self.ged("A+B>K\nC+D>A", GENTE + "K|Bento /Jatobá/|M|1880|1950")
+        with self.assertRaisesRegex(SystemExit, r"Há 2 pessoas com esse nome: Bento Jatobá \(1850 a 1910\); Bento Jatobá \(1880 a 1950\)"):
+            self.entre("Bento Jatobá", "Manoel", dados)
+        self.assertIn("Manoel Jatobá é avô de Bento Jatobá", self.entre("Bento Jatobá 1880", "Manoel", dados))
+
+
 if __name__ == "__main__":
     unittest.main()
