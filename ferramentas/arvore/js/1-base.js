@@ -222,13 +222,13 @@ function defsPadroes(pre) {
   const d = S('defs');
   for (const r of [0, 4, 5, 6, 7]) {
     const p = S('pattern', { id: `${pre}h${r}`, width: 7, height: 7, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' },
-      S('rect', { width: 7, height: 7, fill: '#fff' }), S('rect', { width: 2.6, height: 7, class: `t${r} lista` }));
+      S('rect', { width: 7, height: 7, fill: 'var(--papel)' }), S('rect', { width: 2.6, height: 7, class: `t${r} lista` }));
     d.append(p);
   }
   return d;
 }
 let nAm = 0;
-const amostra = (n, r = 0) => { const id = 'am' + (++nAm); return `<svg class="amostra t${r}" viewBox="0 0 30 18" aria-hidden="true">${n === 'pista' ? `<defs><pattern id="${id}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#fff"/><rect width="2.4" height="6" class="t${r} lista"/></pattern></defs>` : ''}<rect x="1.5" y="1.5" width="27" height="15" class="casa n-${n}"${n === 'pista' ? ` style="fill:url(#${id})"` : ''}/>${n === 'falta' ? '<text x="15" y="13" text-anchor="middle">?</text>' : ''}</svg>`; };
+const amostra = (n, r = 0) => { const id = 'am' + (++nAm); return `<svg class="amostra t${r}" viewBox="0 0 30 18" aria-hidden="true">${n === 'pista' ? `<defs><pattern id="${id}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="var(--papel)"/><rect width="2.4" height="6" class="t${r} lista"/></pattern></defs>` : ''}<rect x="1.5" y="1.5" width="27" height="15" class="casa n-${n}"${n === 'pista' ? ` style="fill:url(#${id})"` : ''}/>${n === 'falta' ? '<text x="15" y="13" text-anchor="middle">?</text>' : ''}</svg>`; };
 
 /* Dica que segue o mouse */
 const dica = $('#dica');

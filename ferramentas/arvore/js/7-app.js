@@ -17,7 +17,7 @@ function botoes() {
   $('#gNum').textContent = plu(estado.geracoes, 'geração', 'gerações'); $('#gMenos').disabled = estado.geracoes <= 3; $('#gMais').disabled = estado.geracoes >= MAXG; $('#gTodas').disabled = estado.geracoes >= MAXG;
   $('#bPistas').setAttribute('aria-checked', estado.pistas);
   $('#bIrmaos').hidden = estado.modo !== 'arvore'; $('#bIrmaos').setAttribute('aria-checked', estado.irmaos);
-  $('#bVivos').setAttribute('aria-pressed', estado.esconder); $('#bVivos span').textContent = estado.esconder ? 'Mostrar vivos' : 'Esconder vivos';
+  $('#bVivos').setAttribute('aria-pressed', estado.esconder); $('#bVivos span').textContent = estado.esconder ? 'Mostrar vivos' : 'Esconder vivos'; $('#bVivos').setAttribute('aria-label', $('#bVivos span').textContent); $('#bVivos').title = $('#bVivos span').textContent;
 }
 function entra() { // primeira vez em cada jeito: a árvore sobe
   const v = atual();
@@ -71,6 +71,19 @@ $('#bIrmaos').addEventListener('click', () => {
   const t = arvore.vista.tocado; arvore.desenha('muda', t ? estado.sel || 1 : null); if (!t) arvore.cabe();
   avisa(estado.irmaos ? 'Os irmãos estão à mostra.' : 'Os irmãos foram escondidos.');
 });
+/* Modo escuro: segue o computador até a pessoa escolher. No papel sai sempre claro */
+const raizTema = document.documentElement, sistemaEscuro = matchMedia('(prefers-color-scheme: dark)');
+function poeTema(t, lembra) {
+  raizTema.dataset.tema = t; const b = $('#bTema'), e = t === 'escuro';
+  b.setAttribute('aria-pressed', e); b.title = e ? 'Voltar para o modo claro' : 'Modo escuro';
+  if (lembra) guarda.poe('tema', t);
+  if (estado.aba === 'arvore' && atual() === mapa) mapa.repinta(); // o mapa é um canvas: precisa pintar de novo
+}
+$('#bTema').addEventListener('click', () => poeTema(raizTema.dataset.tema === 'escuro' ? 'claro' : 'escuro', true));
+sistemaEscuro.addEventListener('change', e => { if (!guarda.le('tema')) poeTema(e.matches ? 'escuro' : 'claro'); });
+let temaTela = null;
+addEventListener('beforeprint', () => { temaTela = raizTema.dataset.tema; raizTema.dataset.tema = 'claro'; });
+addEventListener('afterprint', () => { if (temaTela) raizTema.dataset.tema = temaTela; temaTela = null; });
 $('#bVivos').addEventListener('click', () => { estado.esconder = !estado.esconder; refaz(); avisa(estado.esconder ? 'Os nomes de quem está vivo estão escondidos.' : 'Os nomes de quem está vivo voltaram.'); });
 $('#zMais').addEventListener('click', () => { const V = atual().vista; V.tocado = true; zoomSuave(V, 1.45); });
 $('#zMenos').addEventListener('click', () => { const V = atual().vista; V.tocado = true; zoomSuave(V, 1 / 1.45); });

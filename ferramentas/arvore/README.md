@@ -287,6 +287,12 @@ Ideia de [rodrigoleonessa](https://github.com/rodrigoleonessa), na [issue 68](ht
 
 As fotos vão dentro da página. Se o arquivo passar de 15 MB, o programa tenta encolher as fotos usando o que estiver instalado no computador: `sips` (no macOS), `magick` ou `convert` (ImageMagick) ou `ffmpeg`. Se nenhum deles estiver disponível, ele avisa e deixa as fotos no tamanho original. Nesse caso, encolha as fotos antes.
 
+## Modo escuro
+
+O botão da lua, no alto da página, troca entre claro e escuro. Na primeira vez a página segue o que está no computador ou no celular; depois lembra a escolha. A imagem salva sai no modo que está na tela. No papel sai sempre claro.
+
+As cores ficam em variáveis no começo de `estilo.css`, e as do escuro em `css/tema.css`. Vai mexer no desenho? Use as variáveis (`--papel`, `--texto`, `--borda`, `--toque`), não cor fixa. `--branco` é texto em cima da capa; `--sobre` é texto em cima de botão ou casa pintada, e no escuro vira tinta escura.
+
 ## Salvar como imagem
 
 O botão **Salvar imagem**, na barra de baixo, guarda um PNG grande do que está na tela: o mesmo jeito de ver, o mesmo zoom, os mesmos ramos abertos. A legenda vai junto se estiver aberta. Os botões não vão. Para a árvore inteira, clique antes em **Tudo**.

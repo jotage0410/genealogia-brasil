@@ -40,7 +40,7 @@ const leque = {
 
   monta() {
     const s = this.svg, d = S('defs');
-    for (const r of [0, 4, 5, 6, 7]) d.append(S('pattern', { id: 'lq' + r, width: 5, height: 5, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' }, S('rect', { width: 5, height: 5, fill: '#fff' }), S('rect', { width: 1.5, height: 5, class: `t${r} risca` })));
+    for (const r of [0, 4, 5, 6, 7]) d.append(S('pattern', { id: 'lq' + r, width: 5, height: 5, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' }, S('rect', { width: 5, height: 5, fill: 'var(--papel)' }), S('rect', { width: 1.5, height: 5, class: `t${r} risca` })));
     s.append(d);
     s.setAttribute('aria-label', 'Árvore em leque. Use as setas para andar, Enter para abrir a pessoa e espaço para abrir o leque a partir dela.');
     this.g = S('g', { class: 'mundo' });
@@ -590,7 +590,7 @@ const leque = {
   /* ---- Legenda ---- */
   amostraL(n, r = 0) {
     const id = 'aq' + (++nAm);
-    return `<svg class="amostra-l t${r}" viewBox="0 0 30 18" aria-hidden="true">${n === 'pista' ? `<defs><pattern id="${id}" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#fff"/><rect width="1.5" height="5" class="t${r} risca"/></pattern></defs>` : ''}${n === 'falta' ? '<rect x="1" y="1" width="28" height="16" rx="3" class="folha"/><g class="broto-l"><circle cx="15" cy="9" r="3"/></g>' : n === 'segue' ? '<path class="segue" d="M7 9h16"/>' : `<rect x="1" y="1" width="28" height="16" rx="3" class="casa n-${n}"${n === 'pista' ? ` style="fill:url(#${id})"` : ''}/>`}${n === 'certo' ? '<rect x="3.6" y="3.6" width="22.8" height="10.8" rx="1.6" class="filete"/>' : ''}</svg>`;
+    return `<svg class="amostra-l t${r}" viewBox="0 0 30 18" aria-hidden="true">${n === 'pista' ? `<defs><pattern id="${id}" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="var(--papel)"/><rect width="1.5" height="5" class="t${r} risca"/></pattern></defs>` : ''}${n === 'falta' ? '<rect x="1" y="1" width="28" height="16" rx="3" class="folha"/><g class="broto-l"><circle cx="15" cy="9" r="3"/></g>' : n === 'segue' ? '<path class="segue" d="M7 9h16"/>' : `<rect x="1" y="1" width="28" height="16" rx="3" class="casa n-${n}"${n === 'pista' ? ` style="fill:url(#${id})"` : ''}/>`}${n === 'certo' ? '<rect x="3.6" y="3.6" width="22.8" height="10.8" rx="1.6" class="filete"/>' : ''}</svg>`;
   },
   legenda() {
     const li = ['provado', 'certo', 'provavel', 'familia', ...(estado.pistas ? ['pista'] : []), 'falta'].map(n => `<li>${this.amostraL(n)}${NIVEIS[n].rot}</li>`).join('');
