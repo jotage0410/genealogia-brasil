@@ -168,5 +168,79 @@ class Guardar(ComPasta):
             copia.main(["guardar", "--casa", str(self.base / "vazia"), "--em", str(self.pen)])
 
 
+class Voltar(ComPasta):
+    def test_perdeu_a_pasta_inteira(self):
+        os.utime(self.casa / "evidencias" / "1871_casamento_bento-jatoba.jpg", (1.7e9, 1.7e9))
+        self.roda("guardar", "--em", self.pen)
+        self.poe("DOSSIE.md", "Rita Curió nasceu no Cedro.\n")
+        self.poe("fotos/repetida.jpg", FOTO)
+        self.dia += datetime.timedelta(1)
+        self.roda("guardar")
+        antes = {p.relative_to(self.casa).as_posix(): p.read_bytes() for p in self.casa.rglob("*") if p.is_file() and p.name != "copias.csv"}
+        self.casa.rename(self.base / "perdida")
+        saida = self.roda("voltar", copia.copias(self.pen)[-1])  # em um computador novo, só há o endereço do arquivo
+        self.assertIn("4 arquivos da cópia de 30/12/2026 às 10h15", saida)
+        self.assertEqual({p.relative_to(self.casa).as_posix(): p.read_bytes() for p in self.casa.rglob("*") if p.is_file()}, antes)
+        self.assertEqual(int((self.casa / "evidencias" / "1871_casamento_bento-jatoba.jpg").stat().st_mtime), 1_700_000_000)
+
+    def test_um_arquivo_so_vem_ao_lado(self):
+        self.roda("guardar", "--em", self.pen)
+        self.poe("DOSSIE.md", "Apagaram o que eu tinha escrito.\n")
+        saida = self.roda("voltar", "--so", "dossiê")
+        veio = self.casa / "voltou" / "2026-12-29_10h15" / "DOSSIE.md"
+        self.assertIn("1 arquivo da cópia de 29/12/2026 às 10h15", saida)
+        self.assertEqual(veio.read_text("utf-8"), "Rita Curió nasceu na Vila do Ipê.\n")
+        self.assertIn("Apagaram", (self.casa / "DOSSIE.md").read_text("utf-8"))
+        veio.write_text("mexi aqui", "utf-8")
+        self.assertIn("1 arquivo já estava em", self.roda("voltar", "--so", "dossie"))
+        self.assertEqual(veio.read_text("utf-8"), "mexi aqui")
+        self.roda("guardar")
+        self.assertFalse([n for n in self.dentro(copia.copias(self.pen)[-1]) if "voltou" in n])
+
+    def test_a_copia_de_um_dia(self):
+        self.roda("guardar", "--em", self.pen)
+        self.dia += datetime.timedelta(1)
+        self.poe("DOSSIE.md", "Segundo dia\n")
+        self.roda("guardar")
+        self.roda("voltar", "29/12/2026", "--so", "DOSSIE")
+        self.assertIn("Vila do Ipê", (self.casa / "voltou" / "2026-12-29_10h15" / "DOSSIE.md").read_text("utf-8"))
+        with self.assertRaisesRegex(SystemExit, "Não achei cópia de 01/01/2020"):
+            self.roda("voltar", "01/01/2020")
+        with self.assertRaisesRegex(SystemExit, "não há arquivo com \"sabiá\""):
+            self.roda("voltar", "--so", "sabiá")
+
+    def test_copia_com_defeito(self):
+        self.roda("guardar", "--em", self.pen)
+        velha = copia.copias(self.pen)[0]
+        dados = bytearray(velha.read_bytes())
+        dados[dados.index(FOTO) + 1000] ^= 1  # um bit errado no meio da foto
+        velha.write_bytes(dados)
+        self.casa.rename(self.base / "perdida")
+        with self.assertRaisesRegex(SystemExit, "(?s)Não consegui trazer 1 arquivo.*bento-jatoba.jpg"):
+            self.roda("voltar", velha)
+        self.assertEqual(sorted(p.name for p in self.casa.rglob("*") if p.is_file()), ["1871_casamento_bento-jatoba.txt", "DOSSIE.md"])
+        velha.write_bytes(b"isto nao e um zip")
+        with self.assertRaisesRegex(SystemExit, "não abre"):
+            self.roda("voltar", velha)
+
+    def test_nada_sai_da_pasta(self):
+        """Uma cópia mexida por outra pessoa não escreve fora da pasta da família."""
+        ruim = self.base / "minha-familia_2026-01-01_00h00.zip"
+        nomes = ["../fora-daqui.txt", "/fora-daqui.txt", "a/../../../../fora-daqui.txt", "bom.txt"] + ["..\\..\\..\\fora-daqui2.txt", "C:/fora-daqui.txt"] * (os.name == "nt")
+        with zipfile.ZipFile(ruim, "w") as z:
+            for n in nomes:
+                z.writestr("minha-familia/" + n, "x")
+            z.writestr("copia.json", json.dumps({"arquivos": {n: {"tamanho": 1, "hora": 0, "marca": copia.marca(io.BytesIO(b"x")), "aqui": True} for n in nomes}}))
+        with contextlib.suppress(SystemExit):
+            self.roda("voltar", ruim)
+        self.assertTrue((self.casa / "voltou" / "2026-01-01_00h00" / "bom.txt").exists())
+        self.assertEqual([p for p in self.base.rglob("*.txt") if self.casa not in p.parents], [])
+        self.assertFalse(Path(self.base.anchor, "fora-daqui.txt").exists())
+
+    def test_nome_que_o_windows_nao_aceita(self):
+        self.assertEqual(copia.nome_aqui("fotos/Rita: 1902?.jpg", windows=True), "fotos/Rita_ 1902_.jpg")
+        self.assertEqual(copia.nome_aqui("fotos/Rita: 1902?.jpg", windows=False), "fotos/Rita: 1902?.jpg")
+
+
 if __name__ == "__main__":
     unittest.main()

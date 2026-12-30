@@ -6,6 +6,9 @@ ou um texto for apagado sem querer, não há de onde trazer. Este script guarda 
 
   python3 ferramentas/copia.py guardar                     em Copias-da-familia, na pasta do seu usuário
   python3 ferramentas/copia.py guardar --em E:/Copias      também em outro lugar, como um pendrive. Ele lembra
+  python3 ferramentas/copia.py voltar --so DOSSIE.md       traz o arquivo da última cópia e põe ao lado, em minha-familia/voltou/
+  python3 ferramentas/copia.py voltar --so DOSSIE.md 20/12/2026                  da última cópia daquele dia
+  python3 ferramentas/copia.py voltar E:/Copias/minha-familia_2026-12-29_10h15.zip      perdeu a pasta: refaz inteira
 
 Cada cópia é um .zip comum. Texto e planilha vão em todas. Foto, PDF e áudio pesam e não mudam: vão uma vez só, e por isso
 as cópias ficam juntas na mesma pasta. Nada mudou desde a última? Ele não faz outra. Os lugares ficam em
@@ -18,10 +21,13 @@ import datetime
 import hashlib
 import json
 import os
+import re
 import shutil
 import sys
 import tempfile
+import unicodedata
 import zipfile
+import zlib
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -32,11 +38,14 @@ CASA = RAIZ / "minha-familia"
 PADRAO = Path.home() / "Copias-da-familia"
 LUGARES = "copias.csv"  # em minha-familia/. É deste computador, e não entra na cópia
 DENTRO = "minha-familia/"  # a pasta, dentro do .zip
+VOLTOU = "voltou"  # onde fica o que veio de uma cópia, em minha-familia/. Também não entra na próxima
 PEQUENO = 100_000  # até este tamanho, em bytes, o arquivo vai em toda cópia
 LIXO = {".DS_Store", "Thumbs.db", "desktop.ini"}
 APERTADO = set(".jpg .jpeg .png .webp .heic .gif .mp3 .m4a .ogg .opus .aac .mp4 .mov .pdf .zip".split())  # comprimir de novo só gasta tempo
 NUVEM = ("onedrive", "dropbox", "google drive", "googledrive", "meu drive", "my drive", "icloud", "mobile documents", "cloudstorage")
 LEIA = """Cópia de segurança da pasta minha-familia, do projeto Genealogia Brasil.
+
+Com o projeto baixado: python3 ferramentas/copia.py voltar ENDEREÇO-DESTE-ARQUIVO.zip
 
 Sem programa nenhum: extraia todas as cópias desta pasta no mesmo lugar, da mais velha para a mais nova, e deixe a mais nova
 substituir. Foto, PDF e áudio estão só na primeira cópia em que apareceram.
@@ -97,7 +106,7 @@ def retrato(casa, antes):
     """({nome: {caminho, tamanho, hora, marca}}, [o que não deu para ler]) da pasta de hoje. Arquivo grande com o tamanho e a hora de `antes` não é lido de novo."""
     hoje, fora = {}, []
     for pasta, pastas, nomes in os.walk(casa):
-        pastas[:] = sorted(p for p in pastas if p != "__pycache__")
+        pastas[:] = sorted(p for p in pastas if p != "__pycache__" and (Path(pasta), p) != (Path(casa), VOLTOU))
         for n in sorted(nomes):
             p = Path(pasta) / n
             nome = p.relative_to(casa).as_posix()
@@ -229,6 +238,92 @@ def cmd_guardar(o):
         sys.exit("Não consegui ler, e ficou fora da cópia: " + ", ".join(sorted(set(fora))))
 
 
+def liso(texto):
+    return "".join(x for x in unicodedata.normalize("NFKD", texto).lower() if not unicodedata.combining(x))
+
+
+def dia_da(copia):
+    """O dia e a hora que estão no nome da cópia. Trocaram o nome? Vale a data do arquivo."""
+    m = re.search(r"\d{4}-\d\d-\d\d_\d\dh\d\d", copia.name)
+    return datetime.datetime.strptime(m.group(), "%Y-%m-%d_%Hh%M") if m else datetime.datetime.fromtimestamp(copia.stat().st_mtime)
+
+
+def escolhe(casa, pedido=None):
+    """A cópia pedida: o endereço dela, um dia, ou a mais nova dos lugares conhecidos."""
+    if pedido and Path(pedido).expanduser().is_file():
+        return Path(pedido).expanduser().resolve()
+    todas = sorted((c for x in lugares(casa) or [{"pasta": PADRAO}] for c in copias(x["pasta"])), key=dia_da)
+    if pedido:
+        dia = re.sub(r"^(\d\d)/(\d\d)/(\d{4})$", r"\3-\2-\1", pedido.strip())
+        todas = [c for c in todas if dia in c.name]
+    if not todas:
+        sys.exit(f"Não achei cópia{' de ' + pedido if pedido else ''}. Se ela está em outro lugar, dê o endereço do arquivo .zip.")
+    return todas[-1]
+
+
+def nome_aqui(nome, windows=os.name == "nt"):
+    """O Windows não aceita alguns sinais que o Mac e o Linux aceitam em nome de arquivo."""
+    return re.sub(r'[<>:"|?*]', "_", nome) if windows else nome
+
+
+def traz(qual, pedidos, para):
+    """Tira da cópia, ou da anterior que tem o conteúdo, e compara. Devolve ([veio], [já estava lá], [não deu])."""
+    veio, estava, falta, abertos, onde, raiz = [], [], [], {}, guardados(qual.parent), para.resolve()
+    try:
+        for nome, x in pedidos.items():
+            destino = (raiz / nome_aqui(nome)).resolve()
+            copia, la = (qual, nome) if x["aqui"] else onde.get(x["marca"], (None, None))
+            if raiz not in destino.parents or not copia:
+                falta.append(nome)
+                continue
+            if destino.exists():
+                estava.append(nome)
+                continue
+            parte = destino.with_name(destino.name + ".parte")
+            try:
+                z = abertos.get(copia) or abertos.setdefault(copia, zipfile.ZipFile(copia))
+                destino.parent.mkdir(parents=True, exist_ok=True)
+                with z.open(DENTRO + la) as f, open(parte, "wb") as g:
+                    inteiro = marca(f, g) == x["marca"]
+                if inteiro:
+                    os.utime(parte, (x["hora"], x["hora"]))
+                    os.replace(parte, destino)
+                (veio if inteiro else falta).append(nome)
+            except (OSError, KeyError, zipfile.BadZipFile, zlib.error):
+                falta.append(nome)
+            finally:
+                if parte.exists():
+                    parte.unlink()
+    finally:
+        for z in abertos.values():
+            z.close()
+    return veio, estava, falta
+
+
+def cmd_voltar(o):
+    casa = Path(o.casa).resolve()
+    qual = escolhe(casa, o.copia)
+    tudo, dia = indice(qual), f"{dia_da(qual):%d/%m/%Y às %Hh%M}"
+    if not tudo:
+        sys.exit(f"{qual} não abre, ou não foi feita por este programa.")
+    pedidos = {n: x for n, x in tudo.items() if liso(o.so or "") in liso(n)}
+    if not pedidos:
+        sys.exit(f"Na cópia de {dia} não há arquivo com \"{o.so}\" no nome.")
+    perdeu = not casa.is_dir() or not any(casa.iterdir())
+    para = casa if perdeu else casa / VOLTOU / f"{dia_da(qual):%Y-%m-%d_%Hh%M}"
+    veio, estava, falta = traz(qual, pedidos, para)
+    if veio:
+        print(f"{tantos(len(veio))} da cópia de {dia}, em {para}")
+        for n in veio[:10] if o.so else []:
+            print(f"  {n}")
+        if not perdeu:
+            print(f"O que está na pasta hoje continua como estava. Compare e traga o que precisa. Depois a pasta {VOLTOU}/ pode sair: tudo segue na cópia.")
+    if estava:
+        print(f"{tantos(len(estava))} já estava{'m' * (len(estava) != 1)} em {para}, e não mexi.")
+    if falta:
+        sys.exit(f"Não consegui trazer {tantos(len(falta))}: a cópia que tinha o conteúdo foi apagada ou está com defeito.\n  " + "\n  ".join(falta[:20]))
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     comum = argparse.ArgumentParser(add_help=False)
@@ -237,6 +332,10 @@ def main(argv=None):
     p = sub.add_parser("guardar", parents=[comum], help="faz uma cópia da pasta da família")
     p.add_argument("--em", help="pasta de fora do repositório, como a de um pendrive. Vale também para as próximas vezes")
     p.set_defaults(faz=cmd_guardar)
+    p = sub.add_parser("voltar", parents=[comum], help="traz de volta a pasta inteira ou um arquivo, sem escrever por cima")
+    p.add_argument("copia", nargs="?", help="o endereço do .zip, ou um dia (20/12/2026). Sem nada, a cópia mais nova")
+    p.add_argument("--so", help="só os arquivos com este pedaço no nome")
+    p.set_defaults(faz=cmd_voltar)
     o = ap.parse_args(argv)
     o.faz(o)
 
