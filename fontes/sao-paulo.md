@@ -18,6 +18,8 @@ Quem conferiu e quando: brunomartinsmv, dezembro de 2026. O aviso sobre nomes de
 | FamilySearch, [Igreja Católica em São Paulo](https://www.familysearch.org/search/collection/2177299) | Batismos, casamentos e óbitos paroquiais, 1640 a 2013 | Conta grátis no navegador (bloqueia robôs). Cobre também paróquias antigas do Paraná até 1892. Procure também no Catálogo e em Imagens por município | exige login no navegador; não testado aqui |
 | FamilySearch, [livros da igreja de Pirassununga](https://www.familysearch.org/pt/search/catalog/koha:266779) | Batismos de 1855 a 1920, casamentos de 1851 a 1921 e óbitos de 1855 a 1920, com buracos (anos do catálogo). O filme 004632462, item 5, traz filhos livres de mães escravizadas, de 1871 a 1888. O 004632467 traz óbitos de pessoas escravizadas, de 1869 a 1888 | Conta grátis. Abre de casa. [Passo a passo](#pirassununga-os-livros-da-igreja-de-casa) | batismos e casamentos pesquisados por [rckmath](https://github.com/rckmath) em 28/12/2026; óbitos, só no catálogo |
 | FamilySearch, Registro Civil e Cemitérios de São Paulo | Nascimentos, casamentos, óbitos e declarações do Serviço Funerário da capital. Nos resultados de Texto Completo essas coleções aparecem como **"Cemitério São Paulo"** ou **"Cemitérios São Paulo"**, seguidas de *Declarações de Óbito* ou *Certidões de óbito* e do ano. Vimos folhas de vários anos entre 1942 e 2018, mas não conferimos ano por ano. A folha traz o **nome do pai e da mãe**, a data de nascimento, a naturalidade, o hospital, o cemitério e o cartório | Conta grátis no navegador. Em Texto Completo, buscar `+"Cidade Natal" +Sobrenome` acha declarações de óbito de quem migrou para a capital (caminho 103 de [01-caminhos.md](../metodos/01-caminhos.md)). Vale também quando o índice do registro civil traz a pessoa sem os pais: a declaração do cemitério costuma trazer. Passa de 1977, ano em que para o pedido ao Arquivo Histórico Municipal. Papel recente cita gente viva: veja os [cuidados](#cuidados-daqui). **Morte recente, sem índice:** as *Declarações de Óbito* de 2021 vêm em volumes por dia ("7 de set. de 2021", umas 400 imagens). Muitos volumes não têm índice, não entram no texto completo, e dentro deles a ordem não é alfabética nem por número. Sabendo o dia da morte, abra em [Explorar imagens](https://www.familysearch.org/pt/records/images/) o município de São Paulo com a data da morte e a do dia seguinte, e leia em cada folha a linha "Falecido/a", no alto. Uma imagem em duas é verso em branco. Vá devagar, e pare se o site deixar de mostrar as imagens | testado por [imptrck](https://github.com/imptrck) em 27/12/2026; anos e campos vistos por [araujogbs](https://github.com/araujogbs) em 28/12/2026. Volumes por dia lidos por [helommr](https://github.com/helommr) em 28/12/2026: depois de umas 200 imagens seguidas, o site deixou de mostrar qualquer imagem, inclusive as já vistas, por horas |
+| FamilySearch, coleção "Brasil, São Paulo, Registro Civil, 1925-2023" | Nascimento, casamento e óbito. O índice traz nome, data, lugar, pais e cônjuge. Serve para montar a família do século 20 antes de pagar certidão | Conta grátis. Busque pelo nome do **pai** ou da **mãe**: assim aparecem os irmãos. A imagem deu "Imagem com restrição", mas o nome do livro e o número da certidão aparecem. Com eles e o ano, peça o inteiro teor ao cartório do distrito | testado em 29/12/2026, com três registros de 1930 a 1941: os três com os pais e o número, e os três com a imagem fechada. *Engana:* o índice erra muito (1930 pode virar "1740"), então ele é pista. Dica de [benjenheiro](https://github.com/benjenheiro), na issue [392](https://github.com/jotage0410/genealogia-brasil/issues/392) |
+| FamilySearch, texto completo: "Óbitos: Diocese de São Carlos. Listas de óbitos 1995" | Apesar do nome, a folha vista é a declaração de óbito do Ministério da Saúde, de São Carlos, em 1995: dia e **cidade de nascimento**, pai e mãe. São 1.282 imagens | Conta grátis. Ache o óbito no índice do registro civil e busque a pessoa e o pai entre aspas, cada um com `+`: `+"Rita Curió" +"Bento Jatobá"`. Serve quando a imagem do cartório só abre em centro FamilySearch. A folha traz endereço: guarde só o que é de quem já morreu | testado em 29/12/2026, com um óbito: a imagem abriu de casa e dizia a cidade, que o índice não dava. Outros anos, falta testar. Dica de [nonaime](https://github.com/nonaime), na issue [323](https://github.com/jotage0410/genealogia-brasil/issues/323) |
 | FamilySearch, livros católicos de Santo Amaro (hoje bairro da capital), em Imagens ou no Catálogo, lugar "Santo Amaro, São Paulo" | "Santo Amaro. Registros de casamento 1841–1924" (703 imagens) e "Santo Amaro. Batismos 1914–1919" (filme 004624424, item 4). Servem para a **colônia alemã de Santo Amaro e Itapecerica** (famílias do Hunsrück e da região de Kusel e Baumholder, assentadas em 1828–1829) e para qualquer família do lugar | Conta grátis no navegador. Os dois livros abrem em casa. O casamento dá os pais do noivo e da noiva; o batismo dá o dia do nascimento e o bairro. O botão "Transcrição" ajuda a varrer a página, mas confira na imagem | lidos na imagem em 29/12/2026: casamentos de 1870 e 1902 e batismos de 1917 e 1918. Dica de [tmoreiradev](https://github.com/tmoreiradev), no [PR 242](https://github.com/jotage0410/genealogia-brasil/pull/242) |
 | FamilySearch, "São Paulo. Batismos 1838–1849" (filme 004624423, item 2) | Batismos da década de 1840, citados em índices de famílias de Santo Amaro | Em casa aparece "Imagem com restrição". Tente em um centro do FamilySearch ou biblioteca afiliada | testado em 29/12/2026: imagem fechada em casa. Dica de [tmoreiradev](https://github.com/tmoreiradev), no [PR 242](https://github.com/jotage0410/genealogia-brasil/pull/242) |
 | [Projeto Compartilhar](http://www.projetocompartilhar.org/) | Transcrições de inventários, testamentos e genealogias antigas de São Paulo e Minas Gerais | Grátis, sem login. Trate como pista e confira no documento original quando possível | endereço abriu em 27/12/2026; falta busca de controle |
@@ -76,6 +78,51 @@ Testado em 28/12/2026, com busca nos filmes 004632461 a 004632466 e imagens aber
 
 Exemplo inventado: Tiziano Jatobello, nascido por volta de 1850, chegou "lá por 1890". `sobrenome=Jatobel&chegada=1890` dá quatro nomes; o chefe de 40 anos está no livro 21, página 152; `L021_152.pdf` mostra a mulher e cinco filhos, o navio e a fazenda de destino. *Engana:* a lista repete nomes de uma página para outra; o navio do livro pode não ser o do passaporte; destino em branco é comum. Em 28/12/2026, o filtro de ano achou duas famílias que a busca sem ano não mostrava, conferidas pelas idades e pelos nomes dos filhos. No mesmo dia, o "Ver Mais" deu erro 500 numa ficha: aí o PDF resolve. Dica de [helommr](https://github.com/helommr), no [PR 165](https://github.com/jotage0410/genealogia-brasil/pull/165).
 
+### Santa Rita do Passa Quatro: o nome do fazendeiro cortado na matrícula
+
+Serve quando a coluna Destino da matrícula da Hospedaria traz o nome do fazendeiro cortado ou ilegível.
+
+1. Anote o que dá para ler do nome.
+2. Abra a [lista de fazendas de Santa Rita do Passa Quatro](http://www.imigrantesitalianos.com.br/FAZENDAS_SANTARITADOPASSAQUATRO.html), grátis e sem login. Ela reproduz o livro *Imagens da Época do Café*, de Carlos Alberto Del Bel Belluz (1991): fazendas e donos em 1887, e uma lista posterior de donos com os pés de café.
+3. Procure por um pedaço do sobrenome com Ctrl+F.
+
+**Exemplo inventado:** a matrícula diz "João Jatobá de Oliv...". A lista tem um só João Jatobá, de Oliveira.
+
+**Quando engana:** a lista com os pés de café não dá o nome da fazenda, e pai e filho podem ter o mesmo nome. É pista para saber em que fazenda procurar, não prova de que a família morou lá.
+
+Testado em 29/12/2026 com um nome cortado, que a lista completou. Não vimos o livro impresso. Dica de [bzangi](https://github.com/bzangi).
+
+### Ibitinga e Ibaté: dois livros de óbitos com o título errado
+
+Serve para achar óbito da igreja nessas cidades, e para não dizer "não achei" por ter aberto o livro errado. Os dois estão no FamilySearch, em **Imagens**, e pedem conta grátis.
+
+| O catálogo diz | O que é |
+|---|---|
+| Filme 004004570, item 7: "Ibitinga, casamentos paroquiais, 1886 a 1923" | **Óbitos** de Ibitinga, livro 1. Imagens 5 a 67: 1886 a abril de 1902. Imagens 68 a 102: 1920 a 1923. No fim está escrito "Continua no livro nº 2" |
+| Filme 004004569, item 1: "Ibitinga, óbitos paroquiais, 1906 a 1949" | Óbitos de **Ibaté**, em todas as imagens que abrimos |
+
+1. Abra o livro e leia as primeiras linhas de um registro: elas dizem a matriz e se é óbito, batismo ou casamento.
+2. Está em ordem de data. Pule de dez em dez imagens até chegar perto do ano.
+
+**Exemplo inventado:** Rita Curió morreu em Ibitinga em 1921. Procure no livro que o catálogo chama de casamentos, entre as imagens 68 e 102.
+
+**Quando engana:** de 1902 a 1920 não há óbito de Ibitinga nesses dois livros. Em 1922 o bispo autorizou copiar assentos de folhas soltas, então pode haver registro fora de ordem. Sete imagens do primeiro têm cadeado. Do segundo só abrimos quatro (7, 60, 90 e 120, de 150), e pode haver um trecho de Ibitinga.
+
+Testado em 29/12/2026, por amostra: 14 imagens do primeiro e 4 do segundo. Dica de [bzangi](https://github.com/bzangi).
+
+### A rua mudou de nome: o endereço antigo no Diário da Justiça
+Serve quando a certidão diz "Rua X, nº 3" e ninguém sabe qual é a casa de hoje. O edital de processo de imóvel costuma trazer o endereço novo e o antigo, a matrícula e o cartório de imóveis.
+
+1. Abra a [pesquisa avançada do Diário da Justiça](https://dje.tjsp.jus.br/cdje/consultaAvancada.do). Ela vai de 2007 até hoje. Marque todos os cadernos.
+2. Escreva o nome antigo da rua entre aspas e o bairro, com `E` no meio: `"Rua da Esperança" E "Vila Sabiá"`. Repita com o nome de hoje e o número, com e sem vírgula. Não ponha "nº".
+3. Abra a página pelo ícone do PDF e procure "EDITAL DE CITAÇÃO". Anote a matrícula e o cartório.
+4. Com o número do processo, veja as partes na [consulta do Tribunal](https://esaj.tjsp.jus.br/cpopg/open.do). Processo antigo se busca na opção "Outros".
+5. A certidão da matrícula, no cartório de imóveis, é paga. Ela conta quem foram os donos.
+
+Exemplo inventado: o óbito de Gaspar Jatobá, de 1938, diz "Rua da Esperança, 3". Um edital de 2009 fala da "Rua Rita Curió, n. 40 (antiga Rua da Esperança, n. 3)" e dá a matrícula.
+
+*Engana* porque só aparece casa que teve processo de 2007 para cá. E o edital cita herdeiro vivo: use só o endereço e quem já morreu. Testado em 29/12/2026, com uma rua da capital: o nome antigo com o bairro trouxe dois editais, os dois com o endereço velho e a matrícula. Dica de [helommr](https://github.com/helommr), na issue [264](https://github.com/jotage0410/genealogia-brasil/issues/264).
+
 ## Presencial
 
 **Arquivo Público do Estado de São Paulo (APESP)**, em São Paulo ([arquivoestado.sp.gov.br](https://www.arquivoestado.sp.gov.br)). Guarda séries originais de maços de população, registro de terras, processos judiciais históricos, polícia (DEOPS) e documentos coloniais. Confirme regras de agendamento e reprodução na página oficial antes de ir e leve o pedido pronto (`modelos/PEDIDO-ARQUIVO.md`).
@@ -89,6 +136,8 @@ Exemplo inventado: Tiziano Jatobello, nascido por volta de 1850, chegou "lá por
 A Diocese de São Paulo foi criada em **1745** e cobria todo o território paulista atual e o Paraná até 1892. No começo do século 20 surgiram as dioceses do interior (Campinas, Botucatu, Taubaté, São Carlos e Ribeirão Preto em **1908**), seguidas de dezenas de novos desmembramentos.
 
 Por isso, um livro do século 19 de uma cidade do interior pode estar no arquivo da diocese antiga ou no Arquivo Metropolitano em São Paulo, e não na diocese criada depois. Confira a árvore de dioceses em [Catholic Hierarchy](https://catholic-hierarchy.org/country/dbr.html) e veja o passo a passo em [toponímia e desmembramentos](../metodos/19-toponimia-e-desmembramentos.md).
+
+**Vale do Paraíba: cidade que não está na coleção.** A coleção da igreja de São Paulo no FamilySearch ([2177299](https://www.familysearch.org/search/collection/2177299)) tem Guaratinguetá, Aparecida, Roseira e Lagoinha. Não tem Pindamonhangaba, Taubaté, Lorena, Cachoeira Paulista nem Cruzeiro. Ali o zero não prova nada: tente o cartório, os inventários no texto completo e a cúria. Exemplo inventado: Rita Curió nasceu em Cruzeiro em 1895 e a busca dá zero, porque o livro não está lá. *Engana:* a "Bocaina" da lista não parece ser a antiga Bocaina, que hoje é Cachoeira Paulista. A lista pode crescer. Lida inteira em 27/12/2026. Dica de [pedroapsm](https://github.com/pedroapsm), na issue [268](https://github.com/jotage0410/genealogia-brasil/issues/268).
 
 ### Santa Cruz das Palmeiras e Casa Branca: a quem pedir
 

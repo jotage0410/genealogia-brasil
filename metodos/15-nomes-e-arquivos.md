@@ -24,7 +24,7 @@ Vivos não entram. A lista vai para cada agente e cada busca.
 
 ## Um nome tem muitas caras
 - **Grafia**: Teresa, Thereza, Theresa. O escrivão escrevia de ouvido.
-- **Abreviação**: M.el (Manoel), Ant.º (Antônio), Fran.co (Francisco), Joaq.m (Joaquim), M.ª (Maria), J.e (José).
+- **Abreviação**: M.el (Manoel), Ant.º (Antônio), Fran.co (Francisco), Joaq.m (Joaquim), M.ª (Maria), J.e (José). E de sobrenome: Ferr.ª (Ferreira), Nogr.ª (Nogueira), Guim.es (Guimarães). Copie com o ponto e a maiúscula: é assim que o `nomes.py` reconhece o sobrenome.
 - **De casada**: o sobrenome do marido no fim, ou no lugar do dela.
 - **Devoção**: "Maria de Jesus" num papel, "Maria da Conceição" no outro. Mesma mulher.
 - **Só o primeiro nome**: mãe no batismo, escravizado no inventário, criança.
@@ -61,6 +61,7 @@ Uma lista só do que já foi procurado, por todos. Sem ela, outro agente abre o 
 - **O site falhou? Isso não é zero.** Escreva "erro do site" no resultado, e ele fica na lista para refazer.
 - **Leu o resto?** Anote de novo com o mesmo livro, nome, anos e modo. A linha nova fecha a velha.
 - `python3 ferramentas/buscas.py faltando` mostra o que ficou pela metade, o que o site não abriu e os zeros sem teste.
+- `python3 ferramentas/buscas.py placar` conta o que rendeu, por jeito de procurar e por site. Serve para decidir o próximo passo: se a imagem achou em 7 de 9 e a busca solta em 1 de 26, abra primeiro as fichas que ainda não têm imagem lida. Comece o resultado pelo que achou: linha que começa com "não achei", "nada" ou "zero" conta como zero. *Engana* com poucas buscas: menos de dez não provam nada.
 
 ## Arquivos
 

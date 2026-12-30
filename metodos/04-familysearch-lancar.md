@@ -59,6 +59,19 @@ Exemplo inventado: o batismo de Rosa Jatobá, de 1883, está na ficha dela e na 
 
 Testado em 87 fichas, em 29/12/2026. **Quando engana:** no mesmo ano pode haver o registro de um irmão. O índice às vezes erra o dia. Fonte sem data pede abrir o registro para comparar. Dica de [bruschu](https://github.com/bruschu), no [PR 233](https://github.com/jotage0410/genealogia-brasil/pull/233).
 
+### O que falta na ficha: o "índice de qualidade"
+Embaixo do nome, a ficha tem uma etiqueta: "Índice de qualidade", com "Médio" ou "Alta". Ela serve para achar dado sem prova e para completar a ficha sem adivinhar.
+
+1. Clique na etiqueta. Abrem quatro partes: integridade dos dados, marcação da fonte, consistência da fonte e dados sem conflitos.
+2. Abra cada uma. O site diz o que falta: "está faltando o local do casamento", "não há fontes marcadas para o falecimento".
+3. Volte aos papéis que já estão na ficha e preencha só o que eles dizem. O óbito costuma dar o lugar da morte e o cemitério, e muita gente não põe isso.
+4. Marque a fonte em cada dado: "Marcar fontes", "Selecionar a fonte", a caixinha, "Salvar". O dado é novo? Salve o dado primeiro e marque depois. Marcada antes, a fonte não fica.
+5. O nome escrito de outro jeito, num papel lido, entra como nome alternativo.
+
+Exemplo inventado: a ficha de Rita Curió tem 7 fontes e nota "Médio". Faltam o lugar do casamento, o lugar da morte e o enterro, e os três estão nos papéis já anexados.
+
+*Engana* porque a nota mede ficha preenchida, e não ficha certa: uma ficha com os pais errados também chega a "Alta". Papel de família que ninguém leu conta ponto do mesmo jeito, então escreva na fonte que ele não foi lido. O site também reclama de grafia diferente quando a pessoa é a mesma. Testado em 29/12/2026, em duas fichas: as duas foram de "Médio" para "Alta". Dica de [rodrigoleonessa](https://github.com/rodrigoleonessa).
+
 ## Datas, nomes e lugares
 - Todo dado leva **motivo**: o que o papel mostra e o que é dedução.
 - "Antes de", "por volta de" e "entre" só valem se você escolher a opção que aparece na lista. Confira na ficha depois.

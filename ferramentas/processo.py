@@ -50,6 +50,8 @@ def conferir(numero):
 
 
 if __name__ == "__main__":
+    from saida import acentos
+    acentos()
     a = sys.argv[1:]
     try:
         if len(a) == 5:
