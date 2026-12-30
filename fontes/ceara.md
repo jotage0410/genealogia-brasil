@@ -11,7 +11,8 @@ Guia montado pelo Claude em 26/12/2026 e conferido nas páginas oficiais. Em 12/
 | [Registros da Igreja Católica no Ceará](https://www.familysearch.org/search/collection/2175764), FamilySearch | Batismo, casamento e óbito | Conta grátis. Muito registro está indexado só como "Ceará, Brasil", sem a cidade | testado em 12/2026: batismos de Acaraú (1910), Monsenhor Tabosa (1918) e do século 19 apareceram, quase todos com lugar "Ceará, Brasil". O de 1910 foi lido na imagem; os outros, só no índice |
 | [Papéis de casamento do Arquivo Público](https://www.familysearch.org/pt/records/images/), FamilySearch | Habilitações do casamento civil: pedido assinado, certidão de batismo ou declaração dos pais, nomes dos pais dos noivos, proclamas. Na lista há caixas de 1900 a 1945 | Sem índice de nomes, mas a busca por texto lê parte das folhas. Veja [como achar](#habilitações-de-casamento-do-arquivo-público) | testado em 27/12/2026: 805 grupos de imagens no estado, 18 deles do cartório de Acaraú. Abrimos caixas de Tamboril e de Acaraú em casa, com conta grátis |
 | [Portal História de Boa Viagem](https://www.historiadeboaviagem.com.br) | Verbetes históricos e genealógicos de famílias, fazendas, capelas e autoridades do sertão central (Boa Viagem, Quixeramobim, Baturité e migrações da Paraíba), desde o século 18 | Grátis, sem cadastro. Busque pelo sobrenome ou nome completo e use pais, cônjuges e fazendas do verbete como pista para localizar o assento original na igreja ou no cartório | testado em 27/12/2026: buscas por troncos tradicionais de Boa Viagem trouxeram verbetes com filiação, avós, cônjuges e sítios rurais; é obra secundária, a confirmar na imagem do registro. Dica de [davimaciel1](https://github.com/davimaciel1), no [PR 180](https://github.com/jotage0410/genealogia-brasil/pull/180) |
-| [Instituto do Ceará](https://www.institutodoceara.org.br) | Revista em PDF, com testamentos e inventários transcritos | Leitura direta. Boa para entender como um inventário cearense é escrito | não se aplica |
+| [Instituto do Ceará](https://www.institutodoceara.org.br) | Revista em PDF, com testamentos e inventários transcritos, e também genealogias | Leitura direta. Boa para entender como um inventário cearense é escrito. Veja [como achar o volume](#revista-do-instituto-do-ceará-a-página-de-cada-ano) | não se aplica |
+| [Portal Genealogia do Ceará](https://genealogiadoceara.net) | Tabelas abertas com índices de inventários, partilhas, testamentos e órfãos do Arquivo Público (APEC), batismos e casamentos dos séculos 18 e 19 (sertão central, Vale do Jaguaribe e Inhamuns) e datas de sesmarias, além de calculadora de dispensas matrimoniais | Grátis, sem cadastro. Abra [Índices](https://genealogiadoceara.net/indices), escolha o município e a série, filtre por nome ou ano e anote pacote e processo (na APEC) ou data e folha (na igreja) para ir ao documento original | testado em 29/12/2026: consultadas as tabelas de inventários (1722 a 1949), batismos (1800 a 1815), casamentos (1756 a 1795) e sesmarias; voltaram linhas com filiação, cônjuges e números de caixa e processo da APEC. É índice transcrito, a confirmar no original. Dica de [davimaciel1](https://github.com/davimaciel1), no [PR 659](https://github.com/jotage0410/genealogia-brasil/pull/659) |
 | [Hemeroteca, por estado](https://memoria.bn.gov.br/hdb/uf.aspx) | Jornais do Ceará | Busca por nome | não feito |
 | Leis municipais que dão nome a rua, praça ou escola | Uma biografia curta da pessoa homenageada: cargo, datas, às vezes os pais | Busque o nome com "lei" e "denomina", ou no site da câmara municipal da cidade. Serve para quem teve cargo ou foi líder local (veja [gente com cargo](../metodos/12-gente-com-cargo.md)) | testado em 12/2026: achou a lei de uma rua de Bela Cruz com a biografia do homenageado |
 | [Sobral na História: "Homens e vultos de Sobral, 1841-1941"](http://sobralnahistoria.blogspot.com/2017/05/homens-e-vultos-de-sobral-1841-1941.html), blog | Verbetes curtos de gente de Sobral nascida ou ativa de 1841 a 1941: padres, jornalistas, juízes, militares, professores. Cada um costuma dar dia e lugar de nascimento, pai e mãe, estudos, cargos, dia do casamento, nome da esposa, lista de filhos e irmãos. Vários falam no presente: foram escritos com a pessoa viva, por volta de 1941 | Grátis, sem conta. É uma página só, muito longa: use a busca do navegador (Ctrl+F) com o sobrenome. Procure também o nome do jornal ou da escola da pessoa, porque ela aparece citada no verbete dos colegas. Serve para quem teve cargo ou escreveu em jornal (veja [gente com cargo](../metodos/12-gente-com-cargo.md)). É pista forte, não prova: o blog não diz de que livro copiou a lista, tem erro de digitação em nome e sobrenome encurtado, e uma data de casamento saiu três anos diferente da que estava numa árvore on-line. Confirme no batismo e no casamento | testado em 28/12/2026: um jornalista do fim do século 19, que já estava numa árvore on-line, tinha verbete com pais, esposa, filhos e irmãos. Lido em trechos por um leitor de página; a página inteira não foi lida. Dica de [drjucie-debug](https://github.com/drjucie-debug), no [PR 192](https://github.com/jotage0410/genealogia-brasil/pull/192) |
@@ -31,6 +32,17 @@ Pistas boas, com página para conferir. Os autores copiam uns dos outros: duas o
 
 Blogs de história local de Acaraú e de Bela Cruz às vezes citam livro e folha da freguesia. Use a citação para achar a imagem, não como prova.
 
+### Revista do Instituto do Ceará: a página de cada ano
+A revista sai desde 1887, e cada artigo é um PDF separado, grátis. Alguns volumes trazem genealogias de famílias do estado, com filhos, cônjuges e anos de morte. O de 1946 tem "Minha Árvore de Família", do padre Azarias Sobreira, sobre famílias do Cariri, e um estudo dos Bezerra de Menezes.
+
+1. Procure o sobrenome da família nos [índices da revista](https://www.institutodoceara.org.br/indices-das-revistas/). Eles dizem o ano ou o tomo.
+2. Abra a página do ano. A de 1946 é `https://www.institutodoceara.org.br/1946-2/`. Para outro ano, troque o número.
+3. Clique no título do artigo. O PDF de 1946 é só imagem, sem texto: a busca de palavras não funciona. Leia as páginas com os olhos ou passe por leitura automática.
+
+Exemplo inventado: o índice dá "Jatobá, família" no volume de 1946. A página desse ano leva direto ao PDF, e lá estão os filhos de Simão Jatobá.
+
+*Engana* porque é memória de família publicada, sem documento ao lado. O autor escreve "de tal" quando não sabe um sobrenome. Use como pista e confira no registro. O endereço antigo do banco de imagens por ano está quebrado. Testado em 30/12/2026, só no ano de 1946: a página e o PDF abriram sem código, e foram lidas 22 das 32 páginas de um artigo. Os índices não foram testados. Dica de [IgorCifer](https://github.com/IgorCifer), no [PR 656](https://github.com/jotage0410/genealogia-brasil/pull/656).
+
 ## Contatos dos cartórios do Ceará
 
 O [Tribunal de Justiça do Ceará (TJCE)](https://www.tjce.jus.br/corregedoria/extrajudicial/whatsapp-business-serventias-extrajudiciais/) publica uma planilha com o WhatsApp e o horário de atendimento dos cartórios do estado. A consulta é gratuita e abriu sem cadastro ou código. Ela ajuda a escolher o cartório certo quando há vários ofícios na mesma cidade.
@@ -45,7 +57,7 @@ Exemplo inventado: a certidão de Rita Curió diz "2º Ofício de Sobral". Na pl
 [Página oficial](https://www.ce.gov.br/secult/2013/01/02/arquivo-publico/) e [ficha no CONARQ](https://www.gov.br/conarq/pt-br/servicos-1/consulta-as-entidades-custodiadoras-de-acervos-arquivisticos-cadastradas/entidades-custodiadoras-no-estado-do-ceara/arquivo-publico-do-estado-do-ceara), com telefone e e-mail.
 - Inventários, processos, sesmarias, papéis das câmaras municipais e da Guarda Nacional.
 - Documento só com agendamento, segundo [reportagem de dezembro de 2024](https://mais.opovo.com.br/jornal/cidades/2024/12/11/documentos-do-periodo-colonial-sao-restaurados-no-arquivo-publico-do-ceara.html).
-- Não achamos busca pela internet.
+- Não achamos busca oficial no site do arquivo, mas o [Portal Genealogia do Ceará](https://genealogiadoceara.net/indices) traz tabelas abertas de inventários, testamentos, partilhas e cartório de órfãos de várias comarcas da APEC, com ano, pacote e número do processo.
 
 ### Habilitações de casamento do Arquivo Público
 Parte desses papéis já está no FamilySearch, fora da busca por nome. Servem quando o casamento na igreja não diz quem eram os pais, o que é comum com noivo viúvo.
@@ -146,6 +158,18 @@ Onde está escrito o item, fique em **Ver somente o item**: o número é o de de
 Exemplo inventado: Rita Curió nasceu em Sobral por volta de junho de 1860. No filme 005190603, leia da imagem 2110 à 2140.
 
 *Engana* porque há assento copiado meses ou anos depois: não achou no mês, siga em frente. A máquina erra muito nome, então confira na imagem. E a busca por texto só com o número do filme deu zero no 005190620 para um prenome que está escrito na página. Páginas abertas em 29/12/2026; as datas vieram da transcrição automática, quase sempre de uma página só em cada trecho. Dica de [tsirlucas](https://github.com/tsirlucas), no [PR 572](https://github.com/jotage0410/genealogia-brasil/pull/572).
+
+## Livros da igreja de Itapipoca
+
+Na coleção de [registros da Igreja no Ceará](https://www.familysearch.org/search/collection/2175764), do FamilySearch, Itapipoca tem batismos de 1779 a 1952, casamentos de 1762 a 1954 e óbitos de 1870 a 1959, com lacunas. O site também chama a paróquia de Imperatriz, nome antigo da cidade. Servem para subir famílias dali: o casamento dos anos 1940 diz os pais dos dois noivos.
+
+1. Na [busca por texto completo](https://www.familysearch.org/pt/search/full-text), ponha o nome do pai entre aspas, com `+` na frente, o sobrenome no campo dele e o lugar "Itapipoca, Ceará, Brasil".
+2. Abra os casamentos de 1932 a 1950 e anote o pai e a mãe do noivo.
+3. Com os dois nomes, procure os batismos dos irmãos.
+
+Exemplo inventado: "Bento Jatobá" como pai traz o casamento de um filho em 1945, que diz a mãe, Rita Curió. Com o casal, aparecem os batismos dos outros filhos.
+
+*Engana:* pela lista da coleção, o livro de casamentos de 1911 a 1917 deu "Imagem com restrição" na primeira imagem, mas as páginas dele abriram pelos resultados da busca por texto, na mesma conta. Tente os dois caminhos antes de anotar "fechado". Os casamentos vistos de 1902 a 1911 não trazem os pais dos noivos. O índice às vezes guarda a criança sem nome e com o ano errado: leia a imagem. Testado em 29/12/2026, com conta grátis: as imagens abriram em casa, e a busca por um pai trouxe casamentos e batismos de vários filhos. Dica de [IgorCifer](https://github.com/IgorCifer).
 
 ## Cuidados daqui
 

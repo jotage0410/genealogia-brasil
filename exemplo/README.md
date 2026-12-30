@@ -1,6 +1,6 @@
 # Uma família inventada
 
-Clara Sabiá Jequitibá não existe. Os papéis dela também não. Servem para mostrar como fica cada coisa.
+Marina Sabiá Jequitibá não existe. Os papéis dela também não. Servem para mostrar como fica cada coisa.
 
 ## A árvore em HTML
 
@@ -20,7 +20,7 @@ Junta a árvore, a lista de nomes, os papéis e o diário de buscas do exemplo e
 
 ## Quem aparece sem ser procurado
 
-Clara foi atrás do casamento de Gaspar Jatobá. O papel, inventado, dizia:
+Marina foi atrás do casamento de Gaspar Jatobá. O papel, inventado, dizia:
 
 > recebi em matrimonio a Gaspar Jatubá, natural de Guimarães, e Carolina de tal, filha de Thomé Cambuci. Foram testemunhas M.el Jiquitibá, casado, e Ign.co Gequitibá.
 

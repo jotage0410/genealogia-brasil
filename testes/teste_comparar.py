@@ -121,7 +121,7 @@ class AListaDeNomes(ComArquivos):
         saida = self.roda(str(EXEMPLO), com=str(lista))
         self.assertRegex(saida, r"Na outra, (\d+) falecidos.* As mesmas pessoas: \1\.")  # a lista tem também os sobrinhos
         self.assertNotIn("DISCORDAM", saida)
-        for vivo in ("Clara", "Renato", "Lúcia"):
+        for vivo in ("Marina", "Renato", "Lúcia"):
             self.assertNotIn(vivo, saida)
 
     def test_pai_e_filho_de_mesmo_nome_e_conjuge_que_so_tem_nome(self):
@@ -165,12 +165,12 @@ class DuasVersoes(ComArquivos):
 class OExemplo(ComArquivos):
     def test_a_mesma_arvore_nao_tem_novidade_e_ninguem_vivo_aparece(self):
         comparar.gedcom.exportar(EXEMPLO, self.pasta / "exemplo.ged", hoje=2026)
-        self.assertIn("Clara", (self.pasta / "exemplo.ged").read_text("utf-8"))
+        self.assertIn("Marina", (self.pasta / "exemplo.ged").read_text("utf-8"))
         saida = self.roda(str(self.pasta / "exemplo.ged"), "--pares", "--max", "99", com=str(EXEMPLO))
         self.assertRegex(saida, r"Na sua, (\d+) falecidos .* As mesmas pessoas: \1\.")
         self.assertNotIn("SÓ A OUTRA", saida)
         self.assertNotIn("DISCORDAM", saida)
-        for vivo in ("Clara", "Renato", "Lúcia"):
+        for vivo in ("Marina", "Renato", "Lúcia"):
             self.assertNotIn(vivo, saida)
 
 

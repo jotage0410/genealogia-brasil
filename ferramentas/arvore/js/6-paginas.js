@@ -1,121 +1,276 @@
-/* Dúvidas, Documentos, Ano a ano e Resumo */
-const cabeca = (t, s) => `<div class="cap"><h2>${t}</h2>${s ? `<p>${s}</p>` : ''}</div>`;
+/* As páginas de leitura: Resumo, Documentos, Ano a ano e Dúvidas. As Histórias moram em 6c-historias.js e usam as peças daqui.
+   Cada página se refaz inteira por PAGINAS[nome](); os filtros só mexem no que mudou. */
 const filtro = { ramo: 0, tipo: '', tramo: 0, pessoa: 0, dec: 0 };
-const ordemDocs = () => [...DOCS.values()].sort((a, b) => (a.ano || 9999) - (b.ano || 9999) || dataNum(a.data) - dataNum(b.data));
+const PAGINAS = {};
 const dataNum = s => { const m = /^(?:(\d{1,2})\/)?(\d{1,2})\/(\d{4})$/.exec(s || ''); return m ? +m[3] * 10000 + +m[2] * 100 + +(m[1] || 0) : (parseInt(s, 10) || 9999) * 10000; };
-const chipsRamo = (at, qual) => `<div class="chips" role="group" aria-label="Filtrar por ramo"><button type="button" data-fr="0" data-q="${qual}" aria-pressed="${!at}">Todos os ramos</button>${RAMOS_SIM.map(r => `<button type="button" class="t${r}" data-fr="${r}" data-q="${qual}" aria-pressed="${at === r}"><i></i>${esc(RAMOS[r].nome)}</button>`).join('')}</div>`;
-
-/* ---------- Dúvidas ---------- */
-function listaDuvidas() {
-  const it = [];
-  for (const [f] of PES) {
-    if (ePista(f) || ePonteiro(f) || acimaDePonteiro(f)) continue;
-    const ps = [2 * f, 2 * f + 1].filter(q => PES.has(q) && !VIVOS.has(q) && !firme(q));
-    if (!ps.length) continue;
-    const pista = ps.some(ePista), dep = ps.filter(q => !ePista(q)).reduce((a, q) => a + 1 + pendurados(q), 0);
-    it.push({ f, ps, pista, dep, peso: pista ? 4.5 : VIVOS.has(f) ? dep / 20 : dep });
-  }
-  return it.sort((a, b) => b.peso - a.peso || ger(a.f) - ger(b.f) || a.f - b.f);
-}
-const doc1 = (slug, txt) => DOCS.has(slug) ? `<a href="#" class="lk" data-doc="${slug}">${txt}</a>` : txt;
-const semTitulo = q => { const t = PES.get(q)?.titulo, n = nome(q); return t && n.startsWith(t + ' ') ? n.slice(t.length + 1) : n; };
-const tituloDuv = x => x.pista ? `Quem ${x.ps.length > 1 ? 'são os pais' : x.ps[0] % 2 ? 'é a mãe' : 'é o pai'} de ${T(semTitulo(x.f))}?` : `${x.ps.length > 1 ? 'Os pais' : x.ps[0] % 2 ? 'A mãe' : 'O pai'} de ${T(semTitulo(x.f))}`;
-function htmlGuardar() {
-  const l = [...PES.keys()].filter(q => !VIVOS.has(q) && !acimaDePonteiro(q) && nivel(q) === 'certo' && passoDe(q).falta).sort((a, b) => a - b), g = new Map();
-  for (const q of l) { const k = passoDe(q).falta; if (!g.has(k)) g.set(k, []); g.get(k).push(q); }
-  return l.length ? `<section class="ln extra"><b class="mg">Papéis</b><article><h3>Certos para a família, sem a foto do papel</h3><p>Aqui não há dúvida de parentesco. O papel serve para guardar e para abrir a geração de cima.</p>${[...g].map(([k, qs]) => `<div class="guardar"><p class="quem">${qs.map(q => chipPessoa(q)).join('')}</p><p>${T(k)}</p></div>`).join('')}</article></section>` : '';
-}
-function pagDuvidas() {
-  const it = listaDuvidas(), igual = (a, b, k) => (passoDe(a)[k] || '') === (passoDe(b)[k] || '');
-  const parte = (ps, k, t) => {
-    const l = ps.filter(q => passoDe(q)[k]); if (!l.length) return '';
-    if (l.length === 2 && igual(l[0], l[1], k)) return `<h4>${t}</h4><p>${T(passoDe(l[0])[k])}</p>`;
-    return `<h4>${t}</h4>${l.map(q => `<p>${l.length > 1 ? `<b>${T(primeiro(q))}.</b> ` : ''}${T(passoDe(q)[k])}</p>`).join('')}`;
-  };
-  $('#aba-duvidas').innerHTML = `<div class="folha">${cabeca('Dúvidas', 'O que ainda não está firme na árvore, em ordem do que mais vale resolver. Primeiro, os passos que seguram mais gente. No fim, quem a família já conhece e só falta guardar a foto do papel.')}
-  <p class="acoesP"><button type="button" class="bt impr" data-imprimir>Imprimir esta lista</button></p>
-  ${it.length ? `<details class="guia guiaD"${largo.matches ? ' open' : ''}><summary>${it.length > 1 ? `A lista das ${it.length} dúvidas` : 'A lista de dúvidas'}</summary><ol>${it.map((x, i) => `<li><b>${i + 1}</b><a href="#" class="lk" data-duvida="${x.f}">${tituloDuv(x)}</a></li>`).join('')}</ol></details>` : '<p class="vazio">Nenhum passo em aberto por enquanto.</p>'}
-  <ol class="duvidas">${it.map((x, i) => `<li class="ln" id="duv-${x.f}"><b class="mg">${i + 1}</b><article>
-    <h3>${tituloDuv(x)}</h3>
-    <p class="quem">${x.ps.map(q => chipPessoa(q, NIVEIS[nivel(q)].rot)).join('')}</p>
-    <div class="dtx"><div>${parte(x.ps, 'por_que', 'O que se sabe')}</div><div>${parte(x.ps, 'contra', 'O que pesa contra')}</div><div>${parte(x.ps, 'falta', 'O que falta e onde procurar')}</div></div>
-    <p class="dep">${x.pista ? 'É pista: ainda não entra na conta.' : x.dep > x.ps.length ? `${x.dep} pessoas da árvore dependem deste passo, contando ${x.ps.length > 1 ? 'os dois' : 'esta'}.` : 'Ninguém mais depende deste passo.'}</p></article></li>`).join('')}</ol>${htmlGuardar()}</div>`;
-}
-
-/* ---------- Documentos ---------- */
-/* Largura dividida pela altura, lida do começo do arquivo: a galeria nasce no lugar certo e não pula quando a foto carrega */
-const props = new Map();
-function proporcao(d) {
-  if (props.has(d.foto)) return props.get(d.foto);
-  const s = foto(d), i0 = s.indexOf(',') + 1, b = atob(s.slice(i0, i0 + 80000)), c = i => b.charCodeAt(i), be = i => c(i) * 256 + c(i + 1), le = i => c(i) + c(i + 1) * 256;
-  let w = 3, h = 2;
-  if (b.startsWith('RIFF')) {
-    const t = b.slice(12, 16);
-    if (t === 'VP8X') { w = le(24) + c(26) * 65536 + 1; h = le(27) + c(29) * 65536 + 1; }
-    else if (t === 'VP8L') { const v = le(21) + le(23) * 65536; w = v % 16384 + 1; h = Math.floor(v / 16384) % 16384 + 1; }
-    else { w = le(26) % 16384; h = le(28) % 16384; }
-  } else if (b.slice(1, 4) === 'PNG') { w = be(18); h = be(22); }
-  else for (let i = 2; i < b.length - 9 && c(i) === 255; i += 2 + be(i + 2)) { const m = c(i + 1); if (m >= 192 && m < 208 && m !== 196 && m !== 200 && m !== 204) { h = be(i + 5); w = be(i + 7); break; } }
-  const r = w > 0 && h > 0 ? w / h : 1.5; props.set(d.foto, r); return r;
-}
-/* Miniatura cortada mostra o pedaço com mais escrita, e não o canto vazio do papel */
-const lupa = document.createElement('canvas').getContext('2d', { willReadFrequently: true }), cortes = new Map();
-function enquadra(img) {
-  const bw = img.clientWidth, bh = img.clientHeight, p = img.naturalWidth / img.naturalHeight; if (!bw || !bh || !p) return;
-  const q = bw / bh, k = (img.closest('[data-doc]')?.dataset.doc || '') + '|' + q.toFixed(1);
-  if (Math.abs(p - q) < .04) return;
-  if (!cortes.has(k)) {
-    const W = 140, H = Math.max(10, Math.min(420, Math.round(W / p))), deitado = p > q, n = deitado ? W : H, soma = new Float64Array(n + 1);
-    lupa.canvas.width = W; lupa.canvas.height = H; lupa.drawImage(img, 0, 0, W, H);
-    const d = lupa.getImageData(0, 0, W, H).data, g = (x, y) => d[(y * W + x) * 4 + 1];
-    for (let y = 0; y < H - 1; y++) for (let x = 0; x < W - 1; x++) soma[(deitado ? x : y) + 1] += Math.min(50, Math.abs(g(x, y) - g(x + 1, y)) + Math.abs(g(x, y) - g(x, y + 1)));
-    for (let i = 1; i <= n; i++) soma[i] += soma[i - 1];
-    const jan = Math.min(n - 1, Math.round(deitado ? W * q / p : H * p / q)); let m = -1, at = 0;
-    for (let i = 0; i + jan <= n; i++) { const v = (soma[i + jan] - soma[i]) * (1 - .12 * i / n); if (v > m) { m = v; at = i; } }
-    const pc = Math.round(at / (n - jan) * 100); cortes.set(k, deitado ? `${pc}% 50%` : `50% ${pc}%`);
-  }
-  img.style.objectPosition = cortes.get(k);
-}
-document.addEventListener('load', e => { if (e.target.matches?.('.ft img,.selo img,.mini img,.papeisH img')) enquadra(e.target); }, true);
-
+const ordemDocs = () => [...DOCS.values()].sort((a, b) => (a.ano || 9999) - (b.ano || 9999) || dataNum(a.data) - dataNum(b.data));
 const plu = (n, um, mais) => `${n} ${n === 1 ? um : mais}`;
 const decada = a => Math.floor(a / 10) * 10;
-const comPapel = [...PES.keys()].filter(q => !acimaDePonteiro(q) && docsDe(q).length);
-function pagDocumentos() {
-  if (filtro.pessoa && filtro.ramo && ramo(filtro.pessoa) !== filtro.ramo) filtro.pessoa = 0;
-  const dela = filtro.pessoa ? new Set(docsDe(filtro.pessoa).map(d => d.slug)) : null, todos = ordemDocs();
-  const teste = { ramo: d => !filtro.ramo || ramosDoDoc(d).includes(filtro.ramo), pessoa: d => !dela || dela.has(d.slug), tipo: d => !filtro.tipo || d.tipo === filtro.tipo, dec: d => !filtro.dec || decada(d.ano) === filtro.dec };
-  const passa = (d, menos) => Object.keys(teste).every(k => k === menos || teste[k](d));
-  const l = todos.filter(d => passa(d)), com = l.filter(foto), sem = l.filter(d => !foto(d));
-  const conta = (k, de) => { const m = new Map(todos.filter(d => de(d)).map(d => [de(d), 0])); for (const d of todos) if (m.has(de(d)) && passa(d, k)) m.set(de(d), m.get(de(d)) + 1); return [...m]; };
-  const op = (v, t, n, at) => `<option value="${esc(v)}"${at ? ' selected' : ''}${n || at ? '' : ' disabled'}>${t}${at ? '' : ` (${n})`}</option>`;
-  const gente = RAMOS_SIM.map(r => { const q = comPapel.filter(x => ramo(x) === r && (estado.pistas || !ePista(x))).sort((a, b) => nome(a).localeCompare(nome(b), 'pt')); return q.length ? `<optgroup label="${esc(RAMOS[r].nome)}">${q.map(x => op(x, T(nome(x)) + (ePista(x) ? ', pista' : ''), docsDe(x).length, filtro.pessoa === x)).join('')}</optgroup>` : ''; }).join('');
-  const marca = d => `<span class="tintas">${ramosDoDoc(d).map(r => `<i class="t${r}"></i>`).join('')}</span>`;
-  const ep = new Map(); for (const d of com) { const k = d.ano ? Math.floor(d.ano / 50) * 50 : 0; if (!ep.has(k)) ep.set(k, []); ep.get(k).push(d); }
-  const ligado = filtro.ramo || filtro.pessoa || filtro.tipo || filtro.dec;
-  $('#aba-documentos').innerHTML = `<div class="folha">${cabeca('Documentos', !DOCS.size ? 'Nenhum papel anotado ainda.' : `${DOCS.size > 1 ? `São ${DOCS.size} papéis` : 'É um papel'}: ${[...new Set(todos.map(d => tipoNome(d.tipo).toLowerCase()))].slice(0, 5).join(', ')}${new Set(todos.map(d => d.tipo)).size > 5 ? ' e outros' : ''}. ${todos.some(foto) ? `Temos aqui a foto de ${todos.filter(foto).length}.` : 'Ainda sem fotos aqui.'}`)}
-    <div class="filtros">${chipsRamo(filtro.ramo, 'ramo')}<div class="escolhas"><label>Pessoa <select id="fPessoa"><option value="">Todas</option>${gente}</select></label><label>Década <select id="fDec"><option value="">Todas</option>${conta('dec', d => d.ano && decada(d.ano)).map(([k, n]) => op(k, `${k} a ${k + 9}`, n, filtro.dec === k)).join('')}</select></label><label>Tipo <select id="fTipo"><option value="">Todos</option>${conta('tipo', d => d.tipo).sort((a, b) => b[1] - a[1]).map(([t, n]) => op(t, esc(tipoNome(t)), n, filtro.tipo === t)).join('')}</select></label></div></div>
-    ${ligado ? `<p class="achou">${l.length ? plu(l.length, 'papel', 'papéis') + (!com.length ? ', sem foto aqui' : sem.length ? `, ${com.length} com foto` : l.length > 1 ? ', todos com foto' : ', com foto') : 'Nenhum papel com esse filtro'}. <button type="button" class="lk" data-limpa>Ver todos</button></p>` : ''}
-    ${[...ep].map(([k, v]) => `<section class="epoca"><div class="mgA"><h3>${k ? `${k}<small>a ${k + 49}</small>` : 'Sem data'}</h3></div><div class="galeria">${v.map(d => `<button type="button" class="papel" data-doc="${esc(d.slug)}" style="--p:${n2(Math.max(1.55, Math.min(4.2, proporcao(d))))}"><span class="ft"><img src="${foto(d)}" alt="" loading="lazy" decoding="async"></span><span class="lg"><b>${esc(d.ano ?? '')}</b><span>${T(d.titulo)}</span>${marca(d)}</span></button>`).join('')}</div></section>`).join('')}
-    ${sem.length ? `<h3 class="sub">Papéis sem foto aqui</h3><p class="subp">O que cada um diz está na página. ${sem.some(d => d.link) ? 'O original abre no site de origem.' : ''}</p><ul class="lista">${sem.map(d => `<li><button type="button" data-doc="${esc(d.slug)}"><b>${esc(d.ano ?? '')}</b><span>${T(d.titulo)}<small>${T([tipoNome(d.tipo), lugarNome(d.lugar)].filter(Boolean).join(', '))}</small></span>${marca(d)}</button></li>`).join('')}</ul>` : ''}</div>`;
-}
+
+/* ==================== Peças das páginas ==================== */
+const pagina = (() => {
+  const cabeca = (t, s, mais = '') => `<header class="pgC"><h2>${t}</h2>${s ? `<p>${s}</p>` : ''}${mais}</header>`;
+  const pessoa = (pos, extra = '') => `<button type="button" class="pgP t${ramo(pos)}" data-abre="${pos}">${pos > 1 && !oculto(pos) ? selo(nivel(pos), ramo(pos)) : '<i class="ponto"></i>'}<span><b>${T(nome(pos))}</b>${extra ? `<small>${extra}</small>` : ''}</span></button>`;
+  const elo = (slug, txt) => DOCS.has(slug) ? `<a href="#" class="lk" data-doc="${esc(slug)}">${txt}</a>` : txt;
+  const ramos = (at, qual) => RAMOS_SIM.length < 2 ? '' : `<button type="button" class="pil" data-fr="0" data-q="${qual}" aria-pressed="${!at}">Todos</button>${RAMOS_SIM.map(r => `<button type="button" class="pil t${r}" data-fr="${r}" data-q="${qual}" aria-pressed="${at === r}"><i></i><span>${esc(RAMOS[r].nome)}</span></button>`).join('')}`;
+
+  /* ---------- O papel, no formato dele ---------- */
+  /* Largura e altura da foto, lidas do começo do arquivo: tudo nasce no lugar certo e nada pula quando ela carrega */
+  const props = new Map();
+  function medidas(d) {
+    if (props.has(d.foto)) return props.get(d.foto);
+    const s = foto(d), i0 = s.indexOf(',') + 1, le0 = n => atob(s.slice(i0, i0 + n)); let b = le0(64), w = 0, h = 0; const c = i => b.charCodeAt(i), be = i => c(i) * 256 + c(i + 1), le = i => c(i) + c(i + 1) * 256;
+    if (b.startsWith('RIFF')) {
+      const t = b.slice(12, 16);
+      if (t === 'VP8X') { w = le(24) + c(26) * 65536 + 1; h = le(27) + c(29) * 65536 + 1; }
+      else if (t === 'VP8L') { const v = le(21) + le(23) * 65536; w = v % 16384 + 1; h = Math.floor(v / 16384) % 16384 + 1; }
+      else { w = le(26) % 16384; h = le(28) % 16384; }
+    } else if (b.slice(1, 4) === 'PNG') { w = be(18); h = be(22); }
+    else { b = le0(80000); for (let i = 2; i < b.length - 9 && c(i) === 255; i += 2 + be(i + 2)) { const m = c(i + 1); if (m >= 192 && m < 208 && m !== 196 && m !== 200 && m !== 204) { h = be(i + 5); w = be(i + 7); break; } } }
+    const m = w > 0 && h > 0 ? { w, p: w / h } : { w: 1e4, p: 1.5 }; props.set(d.foto, m); return m;
+  }
+  const proporcao = d => medidas(d).p, largo = d => medidas(d).w; // largura dividida pela altura, e a largura em pontos
+  const FORMA = [.52, 4.2], TIRA = .74; // tira muito comprida é cortada: enquadra() escolhe o pedaço com escrita
+  const forma = d => foto(d) ? Math.max(FORMA[0], Math.min(FORMA[1], proporcao(d))) : TIRA;
+  /* A caixa vem sem a foto. Quem põe é olha(), quando ela chega perto da tela. --l e --a: lados de um papel de área 1. */
+  const papel = (d, classe = '') => { const p = forma(d), at = `style="--p:${n2(p)};--l:${n2(Math.sqrt(p))};--a:${n2(1 / Math.sqrt(p))}"`; return foto(d) ? `<span class="pap ${classe}" data-foto="${esc(d.slug)}" ${at}></span>` : `<span class="pap pap-t ${classe}" aria-hidden="true" ${at}><i>${esc(tipoNome(d.tipo))}</i>${d.transcricao ? `<span${d.transcricao.length < 130 ? ' class="curto"' : ''}>${T(d.transcricao.slice(0, 420))}</span>` : '<em>Ainda sem foto e sem texto</em>'}</span>`; };
+
+  /* Miniatura cortada mostra o pedaço com mais escrita, e não o canto vazio do papel */
+  const lupa = document.createElement('canvas').getContext('2d', { willReadFrequently: true }), cortes = new Map();
+  function enquadra(img) {
+    const bw = img.clientWidth, bh = img.clientHeight, p = img.naturalWidth / img.naturalHeight; if (!bw || !bh || !p) return;
+    const q = bw / bh, de = img.closest('[data-foto],[data-doc]')?.dataset, k = (de?.foto || de?.doc || '') + '|' + q.toFixed(1);
+    if (Math.abs(p - q) < .04) return;
+    if (!cortes.has(k)) {
+      const W = 140, H = Math.max(10, Math.min(420, Math.round(W / p))), deitado = p > q, n = deitado ? W : H, soma = new Float64Array(n + 1);
+      lupa.canvas.width = W; lupa.canvas.height = H; lupa.drawImage(img, 0, 0, W, H);
+      const d = lupa.getImageData(0, 0, W, H).data, g = (x, y) => d[(y * W + x) * 4 + 1];
+      for (let y = 0; y < H - 1; y++) for (let x = 0; x < W - 1; x++) soma[(deitado ? x : y) + 1] += Math.min(50, Math.abs(g(x, y) - g(x + 1, y)) + Math.abs(g(x, y) - g(x, y + 1)));
+      for (let i = 1; i <= n; i++) soma[i] += soma[i - 1];
+      const jan = Math.min(n - 1, Math.round(deitado ? W * q / p : H * p / q)); let m = -1, at = 0;
+      for (let i = 0; i + jan <= n; i++) { const v = (soma[i + jan] - soma[i]) * (1 - .12 * i / n); if (v > m) { m = v; at = i; } }
+      const pc = Math.round(at / (n - jan) * 100); cortes.set(k, deitado ? `${pc}% 50%` : `50% ${pc}%`);
+    }
+    img.style.objectPosition = cortes.get(k);
+  }
+  document.addEventListener('load', e => { if (e.target.matches?.('.pap img,.selo img,.mini img')) enquadra(e.target); }, true);
+
+  /* A foto só entra quando está perto da tela e sai quando fica longe: uma família pode ter centenas delas */
+  const poe = (e, ja) => { if (e.firstElementChild) return; const i = new Image(); i.alt = ''; i.draggable = false; i.decoding = ja ? 'sync' : 'async'; i.src = foto(DOCS.get(e.dataset.foto)); e.append(i); };
+  const tira = e => { const i = e.firstElementChild; if (i && i.style.visibility !== 'hidden') i.remove(); };
+  const olheiros = new Map();
+  function olha(sec) {
+    if (!olheiros.has(sec)) olheiros.set(sec, new IntersectionObserver(l => { if (!sec.hidden) for (const x of l) x.isIntersecting ? poe(x.target) : tira(x.target); }, { root: sec, rootMargin: '900px 0px' }));
+    const o = olheiros.get(sec); o.disconnect(); $$('[data-foto]', sec).forEach(e => o.observe(e));
+  }
+  /* A barra dos filtros, quando gruda no alto, tapa o que passa por trás dela até a beira da tela */
+  const presas = new Map();
+  function prende(sec) {
+    presas.get(sec)?.disconnect(); const b = $('.filtrosP', sec); if (!b) return; const s = document.createElement('i'); s.className = 'fimP'; b.before(s);
+    const o = new IntersectionObserver(l => { const x = l[l.length - 1]; if (x.rootBounds) b.classList.toggle('presa', !x.isIntersecting && x.boundingClientRect.top < x.rootBounds.top + 9); }, { root: sec, rootMargin: `-${parseFloat(getComputedStyle(sec).paddingTop) + 2}px 0px 0px 0px` }); o.observe(s); presas.set(sec, o);
+  }
+  const aberta = () => estado.aba !== 'arvore' && !visor.open && $('#aba-' + estado.aba);
+  addEventListener('beforeprint', () => { const s = aberta(); if (s) $$('[data-foto]', s).forEach(e => poe(e, true)); });
+  addEventListener('afterprint', () => { const s = aberta(); if (s) olha(s); });
+
+  /* ---------- Movimento ---------- */
+  /* Troca de lugar com anda(). Quem está fora da tela não atravessa a página inteira: só aparece no lugar novo. */
+  function rearruma(caixa, mexe) {
+    for (const e of $$('[data-chave]', caixa)) { const r = e.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) { e.dataset.longe = e.dataset.chave; delete e.dataset.chave; } }
+    const fim = anda(caixa, () => { for (const e of $$('[data-longe]', caixa)) { e.dataset.chave = e.dataset.longe; delete e.dataset.longe; } mexe(); });
+    for (const e of $$('[inert]', caixa)) for (const x of [e, ...$$('[data-doc]', e)]) x.removeAttribute('data-doc'); // o que está saindo já não é um papel da lista
+    return fim;
+  }
+  /* A entrada de uma página acontece só na primeira vez que ela é aberta */
+  const vistas = new Set();
+  function estreia(sec) { if (vistas.has(sec.id) || calmo()) return; vistas.add(sec.id); sec.classList.add('estreia'); setTimeout(() => sec.classList.remove('estreia'), 1300); }
+  /* Diz em que parte da página a pessoa está enquanto rola */
+  function segue(sec, alvos, marca) {
+    let t = 0; const l = $$(alvos, sec);
+    const ve = () => { if (sec.hidden) return; const y = sec.getBoundingClientRect().top + 190; let at = null; if (l.length && sec.scrollTop > 40 && sec.scrollTop + sec.clientHeight >= sec.scrollHeight - 4) at = l[l.length - 1]; else for (const e of l) { if (e.getBoundingClientRect().top > y) break; at = e; } marca(at); };
+    sec.onscroll = () => { cancelAnimationFrame(t); t = requestAnimationFrame(ve); }; ve();
+  }
+  const rola = () => calmo() ? 'auto' : 'smooth';
+  /* Botão que copia e conta o que aconteceu. O texto sai de f() na hora do clique */
+  async function copiaDe(b, f, foi) {
+    const s = $('span', b) || b, era = b._era ||= s.textContent; b.setAttribute('aria-live', 'polite'); s.textContent = await copia(f()) ? foi : 'Não consegui copiar'; clearTimeout(b._volta); b._volta = setTimeout(() => { s.textContent = era; }, 4000);
+  }
+  const btCopia = (at, t) => `<button type="button" class="bt btC" ${at}>${icone('copiar')}<span>${t}</span></button>`;
+  return { cabeca, pessoa, elo, ramos, proporcao, largo, forma, papel, olha, prende, rearruma, estreia, segue, rola, copiaDe, btCopia };
+})();
+
+/* As contas da família. O Resumo e os cartazes dizem os mesmos números porque saem daqui. */
+const contas = (() => {
+  const ANT = q => !ePista(q) && !acimaDePonteiro(q) && !FORA.has(q);
+  const gente = () => [...GENTE.values()].filter(n => !n.mesmo && n.nivel !== 'pista' && (!n.pos || ANT(n.pos))); // todo mundo da árvore, uma vez só, sem as pistas
+  const quando = n => { const l = [n.nasc?.ano, n.morte?.ano, ...(fichaDe(n.id)?.fatos || []).map(f => f.ano)].filter(Boolean); return l.length ? Math.min(...l) : null; };
+  const desde = l => { const a = Math.min(...l.filter(x => !x.vivo).map(x => quando(x) || Infinity)); return a < Infinity ? a : 0; }; // o ano mais antigo de alguém da árvore, e não de um papel qualquer
+  const geracoes = () => { const l = gente().map(n => gerDe(n.id)).filter(g => g != null); return l.length ? Math.max(...l) - Math.min(...l) + 1 : 1; }; // da mais antiga à mais nova, contando filhos e sobrinhos
+  const fundo = () => Math.max(1, ...[...PES.keys()].filter(ANT).map(ger)); // só a pessoa 1 e os antepassados: é o que o leque desenha
+  return { ANT, gente, quando, desde, geracoes, fundo };
+})();
+
+/* ==================== Resumo ==================== */
+PAGINAS.resumo = (() => {
+  const sec = $('#aba-resumo'), { ANT, gente, quando } = contas;
+  let texto = '';
+  const deQuem = n => n.pos ? parentesco(n.pos).replace(/\. São \d+ gerações acima$/, '') : maiuscula(relacaoCom(n.id)) + daRaiz();
+  const ponto = (n, cl = '') => `<i class="pt t${n.ramo ?? 0} ${cl}" data-g="${esc(n.id)}"></i>`;
+
+  /* A copa: cada geração é uma fila, da mais antiga, em cima, até a pessoa 1, embaixo */
+  function copa(todos) {
+    const cs = [...casas(contas.fundo(), false).values()].filter(c => c.tipo !== 'vazia'), lado = new Map(); let h = '';
+    for (const n of todos) if (!n.pos) { const g = gerDe(n.id); if (!lado.has(g)) lado.set(g, []); lado.get(g).push(n); }
+    for (let g = Math.max(contas.fundo() - 1, ...lado.keys()); g >= Math.min(0, ...lado.keys()); g--) {
+      const c = cs.filter(x => ger(x.pos) === g + 1).sort((a, b) => a.pos - b.pos), l = lado.get(g) || [], sim = c.filter(x => x.tipo === 'pessoa'), nao = c.length - sim.length, n = sim.length + l.length;
+      const rot = g < 0 ? 'Mais novos' : g ? maiuscula(GRUPO[g] || `${g} gerações acima`) : semRaiz() ? ESCONDIDO : esc(primeiro(1));
+      const cachos = [0, ...RAMOS_SIM].map(r => { const a = c.filter(x => ramo(x.pos) === r).map(x => x.tipo === 'pessoa' ? `<i class="pt mor t${r}" data-abre="${x.pos}" data-t="pessoa"></i>` : `<i class="pt nao" data-abre="${x.pos >> 1}" data-t="falta" data-p="${x.pos}"></i>`), b = l.filter(x => (x.ramo ?? 0) === r).map(x => ponto(x)), m = b.length >> 1; return a.length + b.length ? `<span>${[...b.slice(0, m), ...a, ...b.slice(m)].join('')}</span>` : ''; }).join('');
+      h += `<li style="--i:${g + 1}"><b>${rot}</b><div role="img" aria-label="${rot}: ${plu(n, 'pessoa', 'pessoas')}${nao ? `, ${plu(nao, 'lugar', 'lugares')} por descobrir` : ''}">${cachos}</div><small aria-hidden="true">${n}</small></li>`;
+    }
+    return `<ol class="copa">${h}</ol>`;
+  }
+  function ramosR(q0) {
+    const l = RAMOS_SIM.map(r => { const q = q0.filter(x => ramo(x) === r), g = Math.max(...q.map(ger)); return { r, n: q.length, g, topo: q.filter(x => ger(x) === g) }; }).filter(x => x.n); if (!l.length) return '';
+    return `<ul class="rsR">${l.map(x => `<li class="t${x.r}"><h3><i></i>${esc(RAMOS[x.r].nome)}</h3><p>${maiuscula(RAMOS[x.r].de)}. ${plu(x.n, 'antepassado', 'antepassados')}, até os ${GRUPO[x.g - 1] || 'mais antigos'}.</p>${x.topo.slice(0, 2).map(q => pagina.pessoa(q)).join('')}${x.topo.length > 2 ? `<p class="mais">e mais ${x.topo.length - 2} nesta altura</p>` : ''}</li>`).join('')}</ul>`;
+  }
+  function origens() {
+    const r = resumoOrigens(), l = [...r.estados, ...r.paises]; if (!l.length) return '';
+    const est = r.estados.filter(x => x.codigo !== 'BR'), fora = r.paises.map(x => esc(x.nome)), la = fora.length > 3 ? `${fora.length} países` : fora.join(', ').replace(/, ([^,]+)$/, ' e $1'), tit = est.length ? plu(est.length, 'estado do Brasil', 'estados do Brasil') + (la ? ` e, de fora, ${la}` : '') : la && `De fora do Brasil: ${la}`;
+    const conta = x => [x.certas ? plu(x.certas, 'certa', 'certas') : '', x.provaveis ? plu(x.provaveis, 'provável', 'prováveis') : ''].filter(Boolean).join(' e ');
+    return `<section class="rs"><h3>De onde viemos</h3><p class="rsL">${tit ? `${tit}. ` : ''}Cada ponto é uma pessoa: o cheio nasceu ali, o vazado deve ter nascido ali.${r.sem ? ` De ${r.sem === 1 ? 'uma pessoa' : `${r.sem} pessoas`} ainda não sabemos.` : ''}</p>
+      <ul class="rsO">${l.map(x => { const o = x.ids.map(id => [noDe(id), origemDe(id).provavel]).sort((a, b) => a[1] - b[1] || (a[0].ramo ?? 0) - (b[0].ramo ?? 0)); return `<li>${bandeira(x.codigo, { provavel: !x.certas, tam: 56 })}<div class="rsNm"><b>${esc(x.nome)}</b><small>${conta(x)}</small></div><div class="pts" aria-hidden="true">${o.map(([n, p]) => ponto(n, p ? 'pr' : '')).join('')}</div></li>`; }).join('')}</ul>
+      <p><button type="button" class="bt" data-vista="mapa">${icone('lugar')}Ver no mapa</button></p></section>`;
+  }
+  /* Quem viveu mais: só com nascimento e morte. Com os dois dias escritos a idade é exata */
+  function idade(n) {
+    const a = n.nasc, b = n.morte; if (!a?.ano || !b?.ano) return null; const dia = z => /\d{1,2}\/\d{1,2}\/\d{4}/.exec(z.texto || '')?.[0], x = dia(a), y = dia(b);
+    return { n, exata: !!(x && y), a: b.ano - a.ano - (x && y && dataNum(y) % 10000 < dataNum(x) % 10000 ? 1 : 0) };
+  }
+  function maiores(todos, ev) {
+    const mortos = todos.filter(n => !n.vivo), l = mortos.map(n => [quando(n), n]).filter(x => x[0]), a = l.length ? Math.min(...l.map(x => x[0])) : 0, no = l.filter(x => x[0] === a).map(x => x[1]).sort((p, q) => (gerDe(q.id) || 0) - (gerDe(p.id) || 0) || (p.pos || 1e6) - (q.pos || 1e6));
+    const v = mortos.map(idade).filter(x => x && x.a > 0 && x.a < 116).sort((p, q) => q.a - p.a || q.exata - p.exata)[0], docs = ordemDocs().filter(d => d.ano), d = docs.find(foto) || docs[0], pr = no[0], doc = pr && ev.find(e => e.ano === a && e.doc && pr.pos && e.gente.includes(pr.pos)), de = !pr ? '' : pr.nasc?.ano === a ? (/cerca|volta|prov|segundo|\?/i.test(pr.nasc.texto || '') ? ' Nasceu por volta desse ano.' : ' Nasceu nesse ano.') : doc ? ` Aparece em: ${T(doc.titulo)}.` : pr.morte?.ano === a ? ' Morreu nesse ano.' : '';
+    const cartao = (rot, num, nm, tx, at, x = '') => `<div class="rsM"><h4>${rot}</h4><button type="button" ${at}><strong>${num}</strong><b>${nm}</b></button><p>${tx}</p>${x}</div>`;
+    texto = [v && `Quem viveu mais: ${nomeDe(v.n.id)}, ${v.exata ? '' : 'uns '}${v.a} anos.`, no.length && `A pessoa mais antiga: ${nomeDe(no[0].id)}, já em ${a}.`].filter(Boolean).join('\n');
+    if (!no.length && !v && !d) return '';
+    return `<section class="rs"><h3>Os mais velhos</h3><div class="rsV">${d ? `<button type="button" class="rsD" data-doc="${esc(d.slug)}">${pagina.papel(d)}<span><small>${d === docs[0] ? 'O papel mais velho' : 'O papel mais velho com foto'}</small><b>${T(d.titulo)}</b><small>${T([dataBonita(d.data) || d.ano, lugarNome(d.lugar)].filter(Boolean).join(', '))}</small></span></button>` : ''}
+      ${no.length ? cartao('A pessoa mais antiga', a, T(nomeDe(no[0].id)), `${T(deQuem(no[0]))}.${de}`, `data-g="${esc(no[0].id)}"`, no.length > 1 ? `<p class="mais">No mesmo ano: ${no.slice(1, 4).map(n => `<button type="button" class="lk" data-g="${esc(n.id)}">${T(nomeDe(n.id))}</button>`).join(', ')}${no.length > 4 ? ` e mais ${no.length - 4}` : ''}.</p>` : '') : ''}
+      ${v ? cartao('Quem viveu mais', `${v.exata ? '' : '<small>uns</small> '}${v.a} <small>anos</small>`, T(nomeDe(v.n.id)), `${T(deQuem(v.n))}, de ${v.n.nasc.ano} a ${v.n.morte.ano}.`, `data-g="${esc(v.n.id)}"`) : ''}</div></section>`;
+  }
+  /* Anna e Ana, Manoel e Manuel são o mesmo nome. Só conta quem já morreu. */
+  const som = s => chato(s).replace(/ph/g, 'f').replace(/th/g, 't').replace(/y/g, 'i').replace(/z/g, 's').replace(/oe(?=l)/, 'ue').replace(/(.)\1+/g, '$1');
+  function nomes(todos) {
+    const m = new Map(); for (const n of todos) { const w = n.nome.split(' ')[0]; if (n.vivo || w.length < 3) continue; const k = som(w); if (!m.has(k)) m.set(k, []); m.get(k).push([w, n]); }
+    let l = [...m.values()].sort((a, b) => b.length - a.length); const min = l[0]?.length > 5 ? 3 : 2; l = l.filter(x => x.length >= min).slice(0, 9); if (l.length < 2) return '';
+    const jeito = x => { const c = new Map(); for (const [w] of x) c.set(w, (c.get(w) || 0) + 1); return [...c].sort((a, b) => b[1] - a[1])[0][0]; }, max = l[0].length; texto += `\nO nome que mais se repete: ${jeito(l[0])}, ${max} vezes.`;
+    return `<section class="rs"><h3>Os nomes que voltam</h3><p class="rsL">${jeito(l[0])} é o nome que mais se repete: são ${max} pessoas. As escritas de cada época contam juntas, como Anna e Ana.</p><ul class="rsN">${l.map(x => `<li style="--n:${n2(Math.sqrt(x.length / max))}"><b>${esc(jeito(x))}</b><span aria-hidden="true">${x.map(([, n]) => ponto(n)).join('')}</span><small>${plu(x.length, 'pessoa', 'pessoas')}</small></li>`).join('')}</ul></section>`;
+  }
+  /* Os vivos não entram nesta conta, e a frase diz isso: o número do alto da página e o daqui têm de fechar */
+  function firmeza(ant, vivos, n, f) {
+    const um = f === 1, bom = f ? `: ${um ? 'tem' : 'têm'} registro lido ou ${um ? 'é' : 'são'} certeza da família.` : '.', quantos = f ? `${f}${vivos ? '' : ` de ${n}`} ${um ? 'está firme' : 'estão firmes'}` : 'Nenhum está firme ainda';
+    if (!vivos) return `Conferimos a ligação de cada antepassado com o filho ou a filha. <b>${quantos}</b>${bom}`;
+    return `Dos ${ant} antepassados, ${vivos === 1 ? '1 está vivo ou sem notícia da morte e fica' : `${vivos} estão vivos ou sem notícia da morte e ficam`} fora desta conta. ${n === 1 ? 'Do outro' : `Dos outros ${n}`}, conferimos a ligação com o filho ou a filha. <b>${quantos}</b>${bom}`;
+  }
+  function mostra() {
+    const todos = gente(), q0 = [...PES.keys()].filter(ANT), pistas = [...PES.keys()].filter(q => ePista(q) && !acimaDePonteiro(q)), passos = q0.filter(q => q > 1 && !VIVOS.has(q) && !ePonteiro(q)), G = contas.geracoes(), rep = q0.filter(ePonteiro).length, ev = eventos(), docs = ordemDocs(), n = todos.length, ant = q0.length - rep - 1, de = n - ant - 1, vivos = ant - passos.length;
+    const nv = ['provado', 'certo', 'provavel', 'familia'].map(k => [k, passos.filter(q => nivel(q) === k).length]), firmes = nv[0][1] + nv[1][1], pontas = q0.filter(q => !ePonteiro(q) && [2 * q, 2 * q + 1].some(x => !FORA.has(x) && (!PES.has(x) || ePista(x)))).length, duv = listaDuvidas(), desde = contas.desde(todos);
+    const frase = n < 2 ? 'Uma pessoa, por enquanto' : `São ${n} pessoas em ${plu(G, 'geração', 'gerações').replace(' ', '\u00a0')}${desde ? `, desde\u00a0${desde}` : ''}`, r = resumoOrigens();
+    const papeis = docs.length ? `${docs.length > 1 ? `de ${docs.length} papéis` : 'de um papel'} e da memória da família` : 'da memória da família';
+    const tM = maiores(todos, ev), tN = nomes(todos); texto = [`*${semLinks(FAM.titulo)}*\n${frase.replace(/\u00a0/g, ' ')}.`, [...r.estados, ...r.paises].length && `De onde viemos: ${[...r.estados, ...r.paises].map(x => `${x.nome} (${x.total})`).join(', ')}.`, texto, 'O que se sabe vem ' + papeis + '.'].filter(Boolean).join('\n\n');
+    sec.innerHTML = `<div class="pg rsP"><header class="rsC"><h2>${frase}</h2><p>${semRaiz() ? 'Uma pessoa viva' : esc(primeiro(1))}, ${plu(ant, 'antepassado', 'antepassados')}${de ? ` e ${plu(de, 'parente', 'parentes')} de lado: irmãos, tios e primos` : ''}. O que se sabe vem ${docs.length ? `de <a href="#" class="lk" data-ir="documentos">${plu(docs.length, 'papel', 'papéis')}</a> e ` : ''}da memória da família.</p></header>
+      ${copa(todos)}<p class="rsG"><span><i class="pt mor"></i>Antepassado</span>${de ? '<span><i class="pt"></i>Irmão, tio ou primo</span>' : ''}<span><i class="pt nao"></i>Falta descobrir</span>${rep ? `<span>${plu(rep, 'ponto repete', 'pontos repetem')} alguém de outro ramo</span>` : ''}</p>
+      ${ramosR(q0)}${origens()}${tM}${tN}
+      <section class="rs"><h3>O que está firme</h3><p class="rsL">${passos.length ? firmeza(ant, vivos, passos.length, firmes) : 'Ainda não há ligações para contar.'}</p>
+        ${passos.length ? `<div class="rsF" aria-hidden="true">${nv.filter(x => x[1]).map(([k, x]) => `<i class="f-${k}" style="flex-grow:${x}"></i>`).join('')}</div>` : ''}
+        <ul class="rsK">${[...nv, ['pista', pistas.length]].filter(x => x[1]).map(([k, x]) => `<li>${selo(k)}<strong>${x}</strong><h4>${NIVEIS[k].rot}</h4><p>${NIVEIS[k].diz}</p></li>`).join('')}</ul></section>
+      <section class="rs"><h3>O que falta descobrir</h3><p class="rsL">${pontas ? `${pontas === 1 ? 'Em uma ponta' : `Em ${pontas} pontas`} da árvore ainda não sabemos quem vem antes. ` : ''}${duv.length ? `E ${duv.length === 1 ? 'há uma pergunta aberta. Você sabe a resposta?' : `há ${duv.length} perguntas abertas. Você sabe alguma?`}` : 'Não há pergunta aberta por enquanto.'}</p>
+        ${duv.length ? `<ul class="rsQ">${duv.slice(0, 3).map(x => `<li><a href="#" data-duvida="${x.f}"><span>${perguntaDe(x)}</span>${icone('seta')}</a></li>`).join('')}</ul>${duv.length > 3 ? `<p><button type="button" class="bt" data-ir="duvidas">Ver as ${duv.length} perguntas</button></p>` : ''}` : ''}</section>
+      ${D.descartados?.length ? `<section class="rs"><h3>Quem saiu da conta</h3><p class="rsL">Estes nomes foram estudados e não entraram na árvore.</p><ul class="rsX">${D.descartados.map(d => `<li><h4>${T(d.nome)}</h4>${d.papel ? `<p>${/^m[ãa]e/i.test(d.papel) ? 'Foi pensada' : 'Foi pensado'} como ${T(d.papel)}.${d.situacao ? ' ' + T(maiuscula(d.situacao)) + '.' : ''}</p>` : ''}<p>${T(d.motivo || d.por_que || '')}</p>${(d.docs || []).filter(k => DOCS.has(k)).map(k => `<p>${pagina.elo(k, T(DOCS.get(k).titulo))}</p>`).join('')}</li>`).join('')}</ul></section>` : ''}
+      <footer class="pgF"><div>${pagina.btCopia('data-copia-resumo', 'Copiar o texto')}<button type="button" class="bt impr" data-imprimir>${icone('imprimir')}Imprimir o resumo</button></div>${FAM.feita ? `<p>Página montada em ${esc(FAM.feita)}.</p>` : ''}</footer></div>`;
+    pagina.olha(sec); pagina.estreia(sec);
+  }
+  function dica(e) {
+    const c = e.target.closest('.pt'), n = c?.dataset.g && noDe(c.dataset.g); if (!c || !c.dataset.g && !c.dataset.abre) { escondeDica(); return; }
+    const o = n && c.closest('.rsO') && origemDe(n.id); mostraDica(n && !n.pos || o ? `<b>${T(nomeDe(n.id))}</b><span>${T(deQuem(n))}</span>${o ? `<span>${T(o.porque)}</span>` : ''}` : htmlDica(n ? { pos: n.pos, tipo: 'pessoa' } : { pos: +(c.dataset.p || c.dataset.abre), tipo: c.dataset.t }), e.clientX, e.clientY);
+  }
+  sec.addEventListener('mousemove', dica); sec.addEventListener('mouseleave', escondeDica);
+  sec.addEventListener('click', e => { const b = e.target.closest('[data-copia-resumo]'), g = e.target.closest('[data-g]'); if (b) pagina.copiaDe(b, () => troca(texto), 'Copiado. Cole na conversa'); else if (g) abreGente(g.dataset.g); });
+  return mostra;
+})();
+
+/* ==================== Documentos ==================== */
+const pagDocumentos = PAGINAS.documentos = (() => {
+  const sec = $('#aba-documentos'), papeis = new Map(), marcos = new Map(); let feito = -1, todos = [];
+  const comPapel = () => [...PES.keys()].filter(q => !acimaDePonteiro(q) && !FORA.has(q) && docsDe(q).length);
+  const cartao = d => `<button type="button" class="dcP" data-doc="${esc(d.slug)}" data-chave="${esc(d.slug)}" style="--l:${n2(Math.sqrt(pagina.forma(d)))};--g:${n2(pagina.forma(d) ** .64)}">${pagina.papel(d)}<span class="dcL"><b>${T(d.titulo)}</b><small>${esc([d.ano, tipoNome(d.tipo)].filter(Boolean).join(', '))}${ramosDoDoc(d).map(r => `<i class="t${r}"></i>`).join('')}</small></span></button>`;
+  const epoca = d => d.ano ? Math.floor(d.ano / 50) * 50 : 0, escolha = (id, rot) => `<label class="pil"><span></span>${icone('seta')}<select id="${id}" aria-label="${rot}"></select></label>`;
+  const de = h => { const t = document.createElement('template'); t.innerHTML = h; return [...t.content.children]; };
+  function oQueTem() { // quantos dá para ver, quantos dá para ler e quantos ainda não têm nada
+    const f = todos.filter(foto).length, t = todos.filter(d => !foto(d) && d.transcricao).length, s = todos.length - f - t;
+    if (f === todos.length) return 'Toque em um para ver de perto.'; if (t === todos.length) return 'Ainda sem foto, mas dá para ler o texto.'; if (s === todos.length) return 'Ainda sem foto e sem texto.';
+    return [f && `${f} com foto`, t && `${t} só com o texto`, s && `${s} ainda sem ${f && t ? 'um nem outro' : 'foto e sem texto'}`].filter(Boolean).join(', ').replace(/, ([^,]+)$/, ' e $1') + '.';
+  }
+  function monta() {
+    feito = refeita; todos = ordemDocs(); papeis.clear(); marcos.clear(); const com = todos.filter(d => d.ano);
+    sec.innerHTML = `<div class="pg">${pagina.cabeca('Documentos', !todos.length ? 'Nenhum papel anotado ainda.' : `${plu(todos.length, 'papel', 'papéis')}${com.length > 1 ? `, de ${com[0].ano} a ${com[com.length - 1].ano}` : ''}. ${oQueTem()}`)}
+      ${todos.length ? `<div class="filtrosP" role="group" aria-label="Filtrar os papéis"><div>${pagina.ramos(filtro.ramo, 'ramo')}${escolha('fPessoa', 'Pessoa')}${escolha('fDec', 'Década')}${escolha('fTipo', 'Tipo de papel')}<button type="button" class="pil limpa" data-limpa hidden>${icone('fecha')}<span>Limpar</span></button></div></div><div class="galeria"></div><p class="vazioP" hidden>Nenhum papel com essa escolha. <button type="button" class="lk" data-limpa>Ver todos</button></p>` : ''}</div>`;
+    de(todos.map(cartao).join('')).forEach(e => papeis.set(e.dataset.doc, e));
+    for (const k of new Set(todos.map(epoca))) marcos.set(k, de(`<section class="dcE"><h3 class="dcM" data-chave="m${k}">${k ? `${k}<small>a ${k + 49}</small>` : 'Sem data'}</h3></section>`)[0]);
+  }
+  function passa() {
+    if (filtro.pessoa && filtro.ramo && ramo(filtro.pessoa) !== filtro.ramo) filtro.pessoa = 0;
+    const dela = filtro.pessoa ? new Set(docsDe(filtro.pessoa).map(d => d.slug)) : null;
+    const teste = { ramo: d => !filtro.ramo || ramosDoDoc(d).includes(filtro.ramo), pessoa: d => !dela || dela.has(d.slug), tipo: d => !filtro.tipo || d.tipo === filtro.tipo, dec: d => !filtro.dec || decada(d.ano) === filtro.dec };
+    return (d, menos) => Object.keys(teste).every(k => k === menos || teste[k](d));
+  }
+  /* As pílulas dizem o que está escolhido, e cada lista conta quantos papéis sobram em cada opção */
+  function pilulas(ok) {
+    const conta = (k, f) => { const m = new Map(todos.filter(f).map(d => [f(d), 0])); for (const d of todos) if (m.has(f(d)) && ok(d, k)) m.set(f(d), m.get(f(d)) + 1); return [...m]; };
+    const op = (v, t, n, at) => `<option value="${esc(v)}"${at ? ' selected' : ''}${n || at ? '' : ' disabled'}>${t}${at ? '' : ` (${n})`}</option>`, poe = (id, tudo, rot, h, dito) => { const s = $('#' + id), p = s.closest('.pil'); s.innerHTML = `<option value="">${tudo}</option>${h}`; $('span', p).textContent = dito || rot; p.classList.toggle('sim', !!dito); };
+    const donos = RAMOS_SIM.map(r => { const q = comPapel().filter(x => ramo(x) === r && (estado.pistas || !ePista(x))).sort((a, b) => nome(a).localeCompare(nome(b), 'pt')); return q.length ? `<optgroup label="${esc(RAMOS[r].nome)}">${q.map(x => op(x, T(nome(x)) + (ePista(x) ? ', pista' : ''), docsDe(x).length, filtro.pessoa === x)).join('')}</optgroup>` : ''; }).join('');
+    poe('fPessoa', 'Todas as pessoas', 'Pessoa', donos, filtro.pessoa ? nome(filtro.pessoa) : '');
+    poe('fDec', 'Todas as décadas', 'Década', conta('dec', d => d.ano && decada(d.ano)).map(([k, n]) => op(k, `${k} a ${k + 9}`, n, filtro.dec === k)).join(''), filtro.dec ? `${filtro.dec} a ${filtro.dec + 9}` : '');
+    poe('fTipo', 'Todos os tipos', 'Tipo', conta('tipo', d => d.tipo).sort((a, b) => b[1] - a[1]).map(([t, n]) => op(t, esc(tipoNome(t)), n, filtro.tipo === t)).join(''), filtro.tipo ? tipoNome(filtro.tipo) : '');
+    $$('[data-fr]', sec).forEach(b => b.setAttribute('aria-pressed', +b.dataset.fr === filtro.ramo)); $('.limpa', sec).hidden = !(filtro.ramo || filtro.pessoa || filtro.tipo || filtro.dec);
+  }
+  return function () {
+    const novo = feito !== refeita || !$('.pg', sec); if (novo) monta(); if (!todos.length) return;
+    const ok = passa(), l = todos.filter(d => ok(d)), g = $('.galeria', sec), epocas = new Map(); pilulas(ok);
+    for (const d of l) { const k = epoca(d); if (!epocas.has(k)) epocas.set(k, []); epocas.get(k).push(papeis.get(d.slug)); }
+    const mexe = () => { g.replaceChildren(...[...epocas].map(([k, x]) => { const s = marcos.get(k); s.replaceChildren(s.firstElementChild, ...x); return s; })); $('.vazioP', sec).hidden = !!l.length; const y = g.offsetTop - $('.filtrosP', sec).offsetHeight - 12; if (!novo && sec.scrollTop > y) sec.scrollTop = Math.max(0, y); };
+    if (novo) { mexe(); pagina.prende(sec); pagina.estreia(sec); } else { pagina.rearruma(g, mexe); avisa(l.length === todos.length ? 'Todos os papéis.' : plu(l.length, 'papel', 'papéis') + '.'); }
+    pagina.olha(sec);
+  };
+})();
 document.addEventListener('change', e => {
   const k = { fPessoa: 'pessoa', fDec: 'dec' }[e.target.id]; if (!k) return;
-  filtro[k] = +e.target.value || 0; if (k === 'pessoa' && filtro.pessoa) filtro.ramo = 0;
-  pagDocumentos(); $('#' + e.target.id).focus(); avisa($('#aba-documentos .achou')?.firstChild.textContent || 'Todos os papéis.');
+  filtro[k] = +e.target.value || 0; if (k === 'pessoa' && filtro.pessoa) filtro.ramo = 0; pagDocumentos();
 });
 
-/* ---------- Ano a ano ---------- */
+/* ==================== Ano a ano ==================== */
+/* O fato foi escrito dentro da ficha de alguém: "Nasce em Vicenza." Fora dela, o título tem de dizer de quem se fala. */
+const VIDA = /^(nasce|nasceu|morre|morreu|falece|faleceu)(?=\s+(?:em|n[oa]s?|aos?|com|de)\s|\s*[,.;]|$)/i, CASOU = /^(?:casa|casou)(?:-se)? com /i;
+const FRASE = /(?<!\b(?:D|N|S|R|Pe|Fr|Sr|Dr|Sra|Dra|Srta|St[oa]|Exm[oa]|Ilm[oa]|Cap|Ten|Cel|Maj|Prof|Rev|Av))\.\s+(?=[A-ZÀ-Ú"\u201c])/, semPonto = s => FRASE.test(s) ? s : s.replace(/\.$/, ''); // FRASE: onde a primeira frase acaba. Com duas, o ponto fica
+const palavra1 = s => s.split(/[\s,.]/)[0];
+let proprios = null; // as primeiras palavras dos nomes de gente e de lugar não perdem a maiúscula no meio da frase
+function tituloDe(fato, quem) {
+  const t = fato.trim(), l = quem.map(nomeCru), n = l.length > 2 ? `${l[0]} e mais ${l.length - 1}` : l.join(' e '), v = VIDA.exec(t);
+  if (quem.some(q => t.includes(PES.get(q).nome) || palavra1(t) === palavra1(PES.get(q).nome))) return semPonto(t);
+  if (v) return semPonto(`${v[1]} ${n}${t.slice(v[1].length)}`);
+  if (CASOU.test(t)) return semPonto(`Casamento de ${n} com ${t.replace(CASOU, '')}`);
+  proprios ||= new Set([...D.pessoas, ...D.lugares].map(x => palavra1(x.nome)));
+  return semPonto(`${n}: ${proprios.has(palavra1(t)) ? t : t.charAt(0).toLowerCase() + t.slice(1)}`);
+}
 function eventos() {
   const ev = [];
   for (const d of DOCS.values()) if (d.ano) ev.push({ ano: d.ano, data: d.data, doc: d, titulo: d.titulo, gente: [...new Set((d.papeis || []).map(x => x.pos))].filter(q => PES.has(q) && !FORA.has(q) && !acimaDePonteiro(q)), lugar: d.lugar });
   const vistos = new Map();
   for (const p of D.pessoas) {
-    if (VIVOS.has(p.pos) || ePonteiro(p.pos) || acimaDePonteiro(p.pos)) continue;
+    if (oculto(p.pos) || ePonteiro(p.pos) || acimaDePonteiro(p.pos)) continue;
     const temDoc = (ano, r) => [...DOCS.values()].some(d => d.ano === ano && (d.papeis || []).some(x => x.pos === p.pos && r.test(x.papel)));
     for (const f of p.fatos || []) if (f.ano && !(f.docs || []).some(k => DOCS.has(k))) {
-      const k = f.ano + '|' + f.texto; if (vistos.has(k)) { vistos.get(k).gente.push(p.pos); continue; }
-      const e = { ano: f.ano, data: f.data, titulo: f.texto, gente: [p.pos], lugar: f.lugar, fato: true }; vistos.set(k, e); ev.push(e);
+      const k = [f.ano, f.texto, VIDA.test(f.texto) || CASOU.test(f.texto) ? p.pos : ''].join('|'); let e = vistos.get(k); // nascer, casar e morrer é de cada um; o resto pode ser o mesmo fato em duas fichas
+      if (!e) { e = { ano: f.ano, data: f.data, gente: [], lugar: f.lugar, fato: true }; vistos.set(k, e); ev.push(e); }
+      e.gente.push(p.pos); e.titulo = tituloDe(f.texto, e.gente);
     }
     const tem = (ano, r) => (p.fatos || []).some(f => f.ano === ano && r.test(f.texto));
     for (const [c, v, r1, r2] of [['nasc', 'Nasce', /nasc/i, /registrad/], ['morte', 'Morre', /morr|óbito|falec/i, /falecid/]]) {
@@ -126,93 +281,138 @@ function eventos() {
   }
   return ev.sort((a, b) => a.ano - b.ano || dataNum(a.data) - dataNum(b.data));
 }
-function pagTempo() {
-  const todos = eventos(); if (!todos.length) { $('#aba-tempo').innerHTML = `<div class="folha">${cabeca('Ano a ano', 'Nenhum fato com ano anotado ainda.')}</div>`; return; }
-  const ev = todos.filter(e => !filtro.tramo || e.gente.some(q => ramo(q) === filtro.tramo || outrosLugares(q).some(o => ramo(o) === filtro.tramo)));
-  const dec = new Map(), ano = new Map(), por = (m, k, e) => { if (!m.has(k)) m.set(k, []); m.get(k).push(e); };
-  for (const e of ev) { por(dec, decada(e.ano), e); por(ano, e.ano, e); }
-  const d0 = decada(todos[0].ano), d1 = decada(todos[todos.length - 1].ano), alto = Math.max(...[...dec.values()].map(l => l.length));
-  let regua = '';
-  for (let k = d0; k <= d1; k += 10) {
-    const l = dec.get(k) || [];
-    regua += `<button type="button" data-dec="${k}" ${l.length ? '' : 'disabled'} aria-label="Década de ${k}, ${plu(l.length, 'fato', 'fatos')}"><span class="pilha">${l.map(e => `<i class="t${filtro.tramo || ramo(e.gente[0] || 0)}${e.doc ? '' : ' oco'}"></i>`).join('')}</span><em${k % 50 ? ' class="meio"' : ''}>${k}</em></button>`;
+const pagTempo = PAGINAS.tempo = (() => {
+  const sec = $('#aba-tempo'); let feito = -1, todos = [];
+  /* Num fato da ficha, o lugar que a linha de baixo já diz sai do título, e a segunda frase vira letra miúda */
+  function escrito(e) {
+    if (!e.fato) return [e.titulo, e.obs]; let t = e.titulo; const l = lugarNome(e.lugar);
+    if (l && /^(nasce|morre|falece|casamento de )/i.test(t)) for (const liga of ['em', 'no', 'na', 'nos', 'nas']) {
+      const i = t.indexOf(` ${liga} ${l}`), f = i + liga.length + l.length + 2; if (i > 0 && (f === t.length || /[,.;]/.test(t[f]))) { t = t.slice(0, i).replace(/,$/, '') + t.slice(f); break; }
+    }
+    const m = FRASE.exec(t); return m ? [t.slice(0, m.index), t.slice(m.index + m[0].length)] : [t, ''];
   }
-  let antD = 0;
-  const fato = e => {
-    const f = e.doc && foto(e.doc), dm = diaMes(e.data);
-    return `<li>${dm ? `<small class="dia">${esc(dm)}</small>` : ''}<div class="ev">${f ? `<button type="button" class="selo" data-doc="${esc(e.doc.slug)}" tabindex="-1" aria-hidden="true"><img src="${f}" alt="" loading="lazy" decoding="async"></button>` : ''}
-      ${e.doc ? `<button type="button" class="tit" data-doc="${esc(e.doc.slug)}">${T(e.titulo)}</button>` : `<p class="tit">${T(e.titulo)}</p>`}${e.obs ? `<p class="obs">${T(maiuscula(e.obs))}</p>` : ''}
-      <p class="quem">${e.gente.map(q => `<button type="button" class="nomezinho t${ramo(q)}" data-abre="${q}"><i></i>${T(nome(q))}</button>`).join('')}${e.lugar && LUG.has(e.lugar) ? `<button type="button" class="nomezinho lug" data-lugar="${esc(e.lugar)}">${T(lugarNome(e.lugar))}</button>` : ''}</p></div></li>`;
+  function fato(e, k) {
+    const dm = diaMes(e.data), t = `<span class="tpD">${esc(dm)}</span>`, [tit, obs] = escrito(e);
+    return `<li class="tpE t${ramo(e.gente[0] || 0)}${e.doc ? '' : ' semP'}" data-chave="${k}"><div>${e.doc ? `<button type="button" class="tpT" data-doc="${esc(e.doc.slug)}">${T(tit)}</button>` : `<p class="tpT">${T(tit)}</p>`}${obs ? `<p class="tpO">${T(maiuscula(obs))}</p>` : ''}
+      <p class="qm">${dm ? t : ''}${e.lugar && LUG.has(e.lugar) ? `<button type="button" data-lugar="${esc(e.lugar)}">${T(lugarNome(e.lugar))}</button>` : ''}${e.gente.map(q => `<button type="button" class="qmP t${ramo(q)}" data-abre="${q}">${T(nome(q))}</button>`).join('')}</p></div>${e.doc && foto(e.doc) ? `<button type="button" class="tpF" data-doc="${esc(e.doc.slug)}" tabindex="-1" aria-hidden="true">${pagina.papel(e.doc)}</button>` : ''}</li>`;
+  }
+  /* A régua: uma linha por década, um ponto por fato. No celular ela fica na beira da tela, e o dedo corre por ela. */
+  function regua(ev) {
+    const dec = new Map(); for (const e of ev) { const k = decada(e.ano); if (!dec.has(k)) dec.set(k, []); dec.get(k).push(e); }
+    const d0 = decada(todos[0].ano), d1 = decada(todos[todos.length - 1].ano), alto = Math.max(1, ...[...dec.values()].map(l => l.length)); let h = '';
+    for (let k = d0; k <= d1; k += 10) { const l = dec.get(k) || []; h += `<button type="button" data-dec="${k}" ${l.length ? '' : 'disabled'} aria-label="Década de ${k}, ${plu(l.length, 'fato', 'fatos')}"><em${k % 50 && k !== d0 ? ' class="rg0"' : ''}>${k}</em><span style="--q:${n2(l.length / alto)}">${l.map(e => `<i class="t${filtro.tramo || ramo(e.gente[0] || 0)}${e.doc ? '' : ' semP'}"></i>`).join('')}</span></button>`; }
+    return `<div class="tpR" style="--alto:${alto};--dec:${(d1 - d0) / 10 + 1}" role="group" aria-label="Ir para uma década">${h}<output hidden></output></div>`;
+  }
+  function lista(ev, novo) {
+    const ano = new Map(); for (const e of ev) { if (!ano.has(e.ano)) ano.set(e.ano, []); ano.get(e.ano).push(e); } let ant = 0;
+    return [...ano].map(([a, l], i) => { const k = decada(a), id = k !== ant ? ` id="dec-${k}"` : ''; ant = k; return `<li class="tpA${novo && i > 11 ? ' longe' : ''}" style="--n:${l.length}"${id}><h3 data-chave="a${a}">${a}</h3><ol>${l.map(e => fato(e, esc(`${a}${e.titulo}${e.gente[0] || ''}`))).join('')}</ol></li>`; }).join('');
+  }
+  /* A lista nasce inteira, mas o navegador só arruma os anos perto da tela (.longe no css). Os outros entram logo depois, uns poucos por quadro.
+     Quem já desceu não vê nada pular: o ano que está no alto da tela fica onde está. Sem content-visibility, tudo entra de uma vez. */
+  let fila = [], vez = 0;
+  function arruma(n = Infinity) {
+    if (!fila.length) return; const y = sec.getBoundingClientRect().top + 60, a = sec.scrollTop > 40 && $$('.tpA', sec).find(e => e.getBoundingClientRect().bottom > y), era = a && a.getBoundingClientRect().top;
+    fila.splice(0, n).forEach(e => e.classList.remove('longe')); if (a) { const d = a.getBoundingClientRect().top - era; if (Math.abs(d) > .5) sec.scrollTop += d; }
+  }
+  function aosPoucos() {
+    cancelAnimationFrame(vez); fila = $$('.longe', sec); if (!CSS.supports('content-visibility', 'auto')) { arruma(); return; }
+    let t0 = 0; const passo = t => { // o começo é da entrada da página. Quem abriu já pulando para um ano (as Datas fazem isso) recebe tudo na hora
+      if (!fila.length) return; if (sec.hidden || !sec.contains(fila[0]) || !t0 && sec.scrollTop > 40) arruma(); else if (t0 && t - t0 > (calmo() ? 0 : 360)) arruma(8); t0 ||= t; vez = requestAnimationFrame(passo);
+    }; vez = requestAnimationFrame(passo);
+  }
+  for (const q of ['pointerdown', 'keydown', 'click']) sec.addEventListener(q, () => arruma(), true); // ir para uma década pede as alturas certas
+  addEventListener('beforeprint', () => arruma());
+  return function () {
+    const novo = feito !== refeita || !$('.pg', sec); if (novo) { feito = refeita; todos = eventos(); } if (!todos.length) { sec.innerHTML = `<div class="pg">${pagina.cabeca('Ano a ano', 'Nenhum fato com ano anotado ainda.')}</div>`; return; }
+    const ev = todos.filter(e => !filtro.tramo || e.gente.some(q => ramo(q) === filtro.tramo || outrosLugares(q).some(o => ramo(o) === filtro.tramo)));
+    if (novo) sec.innerHTML = `<div class="pg tpP">${pagina.cabeca('Ano a ano', `De ${todos[0].ano} a ${todos[todos.length - 1].ano}, ${plu(todos.length, 'acontecimento', 'acontecimentos')}. O ponto cheio tem papel. O vazado ainda não. Para ver uma vida ao lado da outra, <a href="#" class="lk" data-ir="datas">abra as Datas</a>.`)}
+      ${RAMOS_SIM.length > 1 ? `<div class="filtrosP" role="group" aria-label="Filtrar por ramo"><div>${pagina.ramos(filtro.tramo, 'tramo')}</div></div>` : ''}<div class="tpG"></div></div>`;
+    const g = $('.tpG', sec), mexe = () => { g.innerHTML = `<ol class="tpL">${lista(ev, novo)}</ol>${regua(ev)}`; $$('[data-fr]', sec).forEach(b => b.setAttribute('aria-pressed', +b.dataset.fr === filtro.tramo)); if (novo) return; const y = g.offsetTop - ($('.filtrosP', sec)?.offsetHeight || 0) - 12; if (sec.scrollTop > y) sec.scrollTop = Math.max(0, y); };
+    if (novo) { mexe(); aosPoucos(); pagina.prende(sec); pagina.estreia(sec); } else { arruma(); pagina.rearruma(g, mexe); avisa(plu(ev.length, 'acontecimento', 'acontecimentos') + '.'); }
+    pagina.olha(sec); pagina.segue(sec, '[id^=dec-]', e => { const k = e ? e.id.slice(4) : ''; for (const b of $$('.tpR button', sec)) b.dataset.dec === k ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'); });
   };
-  $('#aba-tempo').innerHTML = `<div class="folha tempoF">${cabeca('Ano a ano', `De ${todos[0].ano} a ${todos[todos.length - 1].ano}. Cada tracinho é um fato: o cheio tem papel, o vazado ainda não. Para ver uma vida ao lado da outra, <a href="#" class="lk" data-ir="datas">abra as Datas</a>.`)}
-    <div class="filtros">${chipsRamo(filtro.tramo, 'tramo')}</div>
-    <div class="reguaC" style="--alto:${alto}"><div class="regua" role="group" aria-label="Ir para uma década">${regua}</div></div>
-    <ol class="tempo">${[...ano].map(([a, l]) => { const k = decada(a), id = k !== antD ? ` id="dec-${k}"` : ''; antD = k; return `<li class="anoG"${id}><div class="mgA"><b>${a}</b></div><ol>${l.map(fato).join('')}</ol></li>`; }).join('')}</ol></div>`;
-  segue($('#aba-tempo'), '[id^=dec-]', e => { const l = $$('.regua button', $('#aba-tempo')), k = e ? +e.id.slice(4) : 0; marcaUm(l, b => +b.dataset.dec === k); for (const b of l) b.dataset.longe = k ? Math.min(5, Math.abs(b.dataset.dec - k) / 10) : 5; });
+})();
+/* O dedo corre pela régua e a lista vai junto. O balão diz a década. */
+{
+  const sec = $('#aba-tempo'); let vai = null;
+  const corre = e => {
+    const r = vai.getBoundingClientRect(), l = $$('button', vai), i = Math.max(0, Math.min(l.length - 1, Math.floor((e.clientY - r.top) / r.height * l.length))), o = $('output', vai); let b = l[i];
+    for (let d = 1; b?.disabled && d < l.length; d++) b = [l[i - d], l[i + d]].find(x => x && !x.disabled) || b; if (!b || b.disabled) return;
+    o.hidden = false; o.textContent = b.dataset.dec; o.style.top = b.offsetTop + b.offsetHeight / 2 + 'px'; if (vai.dec !== b) { vai.dec = b; $('#dec-' + b.dataset.dec)?.scrollIntoView({ block: 'start' }); }
+  };
+  sec.addEventListener('pointerdown', e => { const r = e.button ? null : e.target.closest('.tpR'); if (!r) return; vai = r; r.dec = null; r.dataset.anda = ''; try { r.setPointerCapture(e.pointerId); } catch { /* o dedo já saiu */ } corre(e); });
+  sec.addEventListener('pointermove', e => { if (vai) corre(e); });
+  for (const q of ['pointerup', 'pointercancel']) sec.addEventListener(q, () => { if (!vai) return; $('output', vai).hidden = true; delete vai.dataset.anda; vai = null; });
 }
-/* Diz em que parte da página a pessoa está enquanto rola */
-function segue(sec, alvos, marca) {
-  let t = 0; const l = $$(alvos, sec);
-  const ve = () => { const y = sec.getBoundingClientRect().top + 160; let at = null; if (l.length && sec.scrollTop > 40 && sec.scrollTop + sec.clientHeight >= sec.scrollHeight - 4) at = l[l.length - 1]; else for (const e of l) { if (e.getBoundingClientRect().top > y) break; at = e; } marca(at); };
-  sec.onscroll = () => { cancelAnimationFrame(t); t = requestAnimationFrame(ve); }; ve();
+
+/* ==================== Dúvidas ==================== */
+function listaDuvidas() {
+  const it = [];
+  for (const [f] of PES) {
+    if (ePista(f) || ePonteiro(f) || acimaDePonteiro(f)) continue;
+    const ps = [2 * f, 2 * f + 1].filter(q => PES.has(q) && !oculto(q) && !firme(q)); if (!ps.length) continue;
+    const pista = ps.some(ePista), dep = ps.filter(q => !ePista(q)).reduce((a, q) => a + 1 + pendurados(q), 0);
+    it.push({ f, ps, pista, dep, peso: pista ? 4.5 : oculto(f) ? dep / 20 : dep });
+  }
+  return it.sort((a, b) => b.peso - a.peso || ger(a.f) - ger(b.f) || a.f - b.f);
 }
-const marcaUm = (l, qual) => { for (const b of l) qual(b) ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'); };
-/* No celular cada década tem poucos milímetros: o dedo corre pela régua e a lista vai junto */
-$('#aba-tempo').addEventListener('pointermove', e => {
-  const r = e.buttons && e.target.closest('.regua'); if (!r) return;
-  const c = r.getBoundingClientRect(), b = document.elementFromPoint(e.clientX, getComputedStyle(r).flexDirection === 'column' ? e.clientY : c.bottom - 6)?.closest('[data-dec]:not(:disabled)');
-  if (b && !b.hasAttribute('aria-current')) $('#dec-' + b.dataset.dec)?.scrollIntoView({ block: 'start' });
-});
+const semTitulo = q => { if (estado.esconder && VIVOS.has(q)) return 'uma pessoa da família'; const t = PES.get(q)?.titulo, n = nome(q); return t && n.startsWith(t + ' ') ? n.slice(t.length + 1) : n; };
+const perguntaCrua = x => `Quem ${x.ps.length > 1 ? 'são os pais' : x.ps[0] % 2 ? 'é a mãe' : 'é o pai'} de ${semTitulo(x.f)}?`, perguntaDe = x => T(perguntaCrua(x));
+PAGINAS.duvidas = (() => {
+  const sec = $('#aba-duvidas'), abertas = new Set(), junta = l => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' e ' + l[l.length - 1];
+  const igual = (a, b, k) => (passoDe(a)[k] || '') === (passoDe(b)[k] || '');
+  function parte(ps, k, t) {
+    const l = ps.filter(q => passoDe(q)[k]); if (!l.length) return ''; if (l.length === 2 && igual(l[0], l[1], k)) return `<div><h4>${t}</h4><p>${T(passoDe(l[0])[k])}</p></div>`;
+    return `<div><h4>${t}</h4>${l.map(q => `<p>${ps.length > 1 ? `<b>${T(primeiro(q))}.</b> ` : ''}${T(passoDe(q)[k])}</p>`).join('')}</div>`;
+  }
+  /* Certos para a família, mas sem o papel: juntos por quem tem o mesmo papel a procurar */
+  function semPapel() {
+    const l = [...PES.keys()].filter(q => !oculto(q) && !acimaDePonteiro(q) && !FORA.has(q) && nivel(q) === 'certo' && passoDe(q).falta).sort((a, b) => a - b), g = new Map();
+    for (const q of l) { const k = passoDe(q).falta; if (!g.has(k)) g.set(k, []); g.get(k).push(q); } return { l, g };
+  }
+  /* O recado que se manda para um parente: diz a pergunta, o que já se acha e o que ajuda */
+  function recadoDe(x) {
+    const p = PES.get(x.f), a = oculto(x.f) ? '' : p.anos, q = perguntaCrua(x), l = x.ps.map(semTitulo);
+    return troca(`Oi! Estou juntando a história da nossa família e parei nesta pergunta:\n\n*${q}*${a ? `\n(${a})` : ''}\n\n${x.ps.length > 1 ? 'Podem ser' : 'Pode ser'} ${junta(l)}, mas ainda falta confirmar.\n\nVocê lembra de um nome, um apelido, uma cidade? Tem alguma foto, santinho ou certidão guardada? Qualquer pedaço já ajuda.`);
+  }
+  const recadoPapel = l => troca(`Oi! Estou juntando os papéis da nossa família. Você tem guardada alguma certidão, foto ou carta destas pessoas?\n\n${l.slice(0, 14).map(q => `- ${semTitulo(q)}`).join('\n')}\n\nPode ser foto de celular mesmo. Obrigado!`);
+  const corpo = x => parte(x.ps, 'por_que', 'O que se sabe') + parte(x.ps, 'contra', 'O que pesa contra') + parte(x.ps, 'falta', 'O que falta e onde procurar');
+  function abre(f, sim, andando) {
+    const li = $('#duv-' + f), c = $('.dvX', li), b = $('[data-sabe]', li); if (!c || c.hidden !== sim) return; sim ? abertas.add(f) : abertas.delete(f);
+    const mexe = () => { c.hidden = !sim; li.classList.toggle('dvAb', sim); }; b.setAttribute('aria-expanded', sim); if (andando) { anda($('.dvL', sec), mexe); if (sim && !calmo()) c.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: 'ease-out' }); } else mexe();
+  }
+  function pinta() {
+    const it = listaDuvidas(), sp = semPapel();
+    sec.innerHTML = `<div class="pg dvP">${pagina.cabeca('Dúvidas', it.length ? `${it.length === 1 ? 'Uma pergunta que ainda não tem' : `${it.length} perguntas que ainda não têm`} resposta certa. ${it.length > 1 ? 'Primeiro, as que seguram mais gente na árvore. ' : ''}Um nome, uma foto ou uma lembrança de um parente pode resolver.` : 'Nenhuma pergunta aberta por enquanto.')}
+      ${it.length ? `<ol class="dvL">${it.map(x => { const c = corpo(x), ab = abertas.has(x.f); return `<li id="duv-${x.f}" class="t${ramo(x.f)}${ab ? ' dvAb' : ''}" data-chave="${x.f}"><h3 tabindex="-1">${perguntaDe(x)}</h3><div class="dvQ"><span>${x.ps.length > 1 ? 'Podem ser' : 'Pode ser'}</span>${x.ps.map(q => pagina.pessoa(q, NIVEIS[nivel(q)].rot)).join('')}</div>
+        <p class="dvN">${x.pista ? 'É só pista: ainda não entra na conta.' : x.dep > x.ps.length ? `${x.dep} pessoas da árvore dependem desta resposta.` : 'Ninguém mais da árvore depende desta resposta.'}</p>
+        <div class="dvB">${pagina.btCopia(`data-pergunta="${x.f}"`, 'Perguntar a um parente')}${c ? `<button type="button" class="bt liso" data-sabe="${x.f}" aria-expanded="${ab}" aria-controls="sab-${x.f}">O que já sabemos${icone('seta')}</button>` : ''}</div>${c ? `<div class="dvX" id="sab-${x.f}"${ab ? '' : ' hidden'}>${c}</div>` : ''}</li>`; }).join('')}</ol>` : ''}
+      ${sp.l.length ? `<section class="dvG"><h3>Falta só a foto do papel</h3><p>${sp.l.length === 1 ? 'Desta pessoa' : `Destas ${sp.l.length} pessoas`} a família tem certeza. O papel serve para guardar e para chegar na geração de cima.</p><div class="dvB">${pagina.btCopia('data-pergunta="papel"', 'Perguntar a um parente')}</div>${[...sp.g].map(([k, qs]) => `<div class="dvK"><div>${qs.map(q => pagina.pessoa(q)).join('')}</div><p>${T(k)}</p></div>`).join('')}</section>` : ''}
+      ${it.length || sp.l.length ? `<footer class="pgF"><div><button type="button" class="bt impr" data-imprimir>${icone('imprimir')}Imprimir a lista</button></div></footer>` : ''}</div>`;
+    pagina.estreia(sec);
+  }
+  sec.addEventListener('click', e => {
+    const p = e.target.closest('[data-pergunta]'), s = e.target.closest('[data-sabe]');
+    if (p) pagina.copiaDe(p, () => p.dataset.pergunta === 'papel' ? recadoPapel(semPapel().l) : recadoDe(listaDuvidas().find(x => x.f === +p.dataset.pergunta)), 'Copiado! Agora é só mandar');
+    else if (s) abre(+s.dataset.sabe, s.getAttribute('aria-expanded') !== 'true', !!e.detail);
+  });
+  pinta.vai = f => { aba('duvidas'); const li = $('#duv-' + f); if (!li) return; abre(f, true); li.scrollIntoView({ block: 'start' }); $('h3', li).focus({ preventScroll: true }); };
+  return pinta;
+})();
 
-/* ---------- Resumo ---------- */
-function pagResumo() {
-  const gente = [...PES.keys()].filter(q => !ePista(q) && !acimaDePonteiro(q)), pistas = [...PES.keys()].filter(q => ePista(q) && !acimaDePonteiro(q)), passos = gente.filter(q => q > 1 && !VIVOS.has(q));
-  const repetidas = gente.filter(ePonteiro);
-  const unicas = gente.length - repetidas.length;
-  const nv = ['provado', 'certo', 'provavel', 'familia'].map(n => [n, passos.filter(q => nivel(q) === n).length]), firmes = nv[0][1] + nv[1][1];
-  const anoDe = q => { const p = PES.get(q), l = [p.nasc?.ano, p.morte?.ano, ...(p.fatos || []).map(f => f.ano)].filter(Boolean); return l.length ? Math.min(...l) : null; };
-  const longe = r => { const l = gente.filter(q => ramo(q) === r), g = Math.max(...l.map(ger)); return { g, q: l.filter(x => ger(x) === g), n: l.length }; };
-  const antigo = s => { const l = gente.filter(q => ger(q) > 2 && (q >> (ger(q) - 2)) === s).map(q => [anoDe(q), q]).filter(x => x[0]).sort((a, b) => a[0] - b[0]); if (!l.length) return null; const a = l[0][0]; return [a, l.filter(x => x[0] === a).map(x => x[1])]; };
-  const ap = antigo(2), am = antigo(3), ev = eventos(), oq = (a, qs) => ev.find(e => e.ano === a && qs.some(q => e.gente.includes(q)))?.titulo || '';
-  const cs = [...casas(MAXG, false).values()].filter(c => c.tipo !== 'vazia'), pontas = gente.filter(q => !ePonteiro(q) && [2 * q, 2 * q + 1].some(x => !FORA.has(x) && (!PES.has(x) || ePista(x)))).length;
-  const fila = g => { const l = cs.filter(c => ger(c.pos) === g).sort((a, b) => a.pos - b.pos), sim = l.filter(c => c.tipo === 'pessoa'), nao = l.filter(c => c.tipo === 'falta'), rot = g === 1 ? (semRaiz() ? ESCONDIDO : esc(primeiro(1))) : maiuscula(GRUPO[g - 1] || `${g - 1} gerações acima`);
-    return `<li class="ln"><span class="mg">${rot}</span><div class="casasR" role="img" aria-label="${rot}: ${plu(sim.length, 'pessoa', 'pessoas')}${nao.length ? `, ${plu(nao.length, 'lugar', 'lugares')} por descobrir` : ''}">${sim.map(c => `<span class="cs" data-abre="${c.pos}" data-t="pessoa" data-p="${c.pos}">${amostra(c.pos === 1 ? 'raiz' : nivel(c.pos), ramo(c.pos))}</span>`).join('')}${nao.map(c => `<span class="cs" data-abre="${c.pos >> 1}" data-t="falta" data-p="${c.pos}">${amostra('falta')}</span>`).join('')}</div></li>`; };
-  const duv = listaDuvidas(), chave = (n, k) => `<li>${amostra(n)}<div><b class="nu">${k}</b><h4>${NIVEIS[n].rot}</h4><p>${NIVEIS[n].diz}</p></div></li>`;
-  $('#aba-resumo').innerHTML = `<div class="folha">${cabeca(`${plu(unicas, 'pessoa', 'pessoas')} em ${plu(MAXG, 'geração', 'gerações')}`, `${semRaiz() ? 'Uma pessoa e os antepassados dela' : `${esc(primeiro(1))} e os antepassados ${eMulher(1) ? 'dela' : 'dele'}`}${ev.length ? `. O fato mais antigo é de ${ev[0].ano}` : ''}.${repetidas.length ? ` ${plu(repetidas.length, 'posição repete', 'posições repetem')} alguém que aparece em mais de um ramo.` : ''}${pistas.length ? ` Fora essas, ${pistas.length > 1 ? `${pistas.length} pessoas são` : 'uma pessoa é'} só pista.` : ''}`)}
-    <p class="acoesP"><button type="button" class="bt impr" data-imprimir>Imprimir resumo</button></p>
-    <ol class="tamanho">${Array.from({ length: MAXG }, (_, i) => fila(i + 1)).join('')}</ol>
-    <ul class="tint tintR">${RAMOS_SIM.map(r => `<li class="t${r}"><i></i>${esc(RAMOS[r].nome)}</li>`).join('')}<li>${amostra('falta')}Falta descobrir</li></ul>
-    <section class="ln"><b class="mg">Firmeza</b><div><h3>${passos.length ? `${firmes} de ${passos.length} passos ${firmes === 1 ? 'está firme' : 'estão firmes'}` : 'Ainda não há passos para contar'}</h3><p>Um passo é a ligação entre um filho e o pai ou a mãe, sem contar os de quem está vivo. Firme é o que tem registro lido ou é certeza da família.</p>
-      <div class="firme t0" aria-hidden="true">${nv.map(([n, k]) => `<i class="n-${n}" style="flex-grow:${k}"></i>`).join('')}</div>
-      <ul class="chaves">${nv.map(([n, k]) => chave(n, k)).join('')}${chave('pista', pistas.length)}</ul></div></section>
-    <section class="ln"><b class="mg">Falta</b><div><h3>O que falta descobrir</h3><p>${pontas === 1 ? 'Em uma ponta' : `Em ${pontas} pontas`} da árvore ainda não sabemos quem vem acima. ${duv.length ? `E há ${plu(duv.length, 'dúvida aberta', 'dúvidas abertas')}. ${duv.length > 3 ? 'As que mais valem resolver:' : 'São estas:'}` : 'Não há outra dúvida aberta.'}</p>
-      ${duv.length ? `<ol class="tresD">${duv.slice(0, 3).map(x => `<li><a href="#" class="lk" data-duvida="${x.f}">${tituloDuv(x)}</a></li>`).join('')}</ol><p><button type="button" class="bt" data-ir="duvidas">${duv.length > 1 ? `Ver as ${duv.length} dúvidas` : 'Ver a dúvida'}</button></p>` : ''}</div></section>
-    ${RAMOS_SIM.some(r => longe(r).n) ? `<section class="ln"><b class="mg">Ramos</b><div><h3>Até onde cada ramo chegou</h3><div class="ramos">${RAMOS_SIM.filter(r => longe(r).n).map(r => { const x = longe(r); return `<section class="t${r}"><h4><i></i>${esc(RAMOS[r].nome)}</h4><p>${maiuscula(RAMOS[r].de)}. ${plu(x.n, 'pessoa', 'pessoas')}, até os ${GRUPO[x.g - 1] || 'mais antigos'}.</p><p class="quem">${x.q.map(q => chipPessoa(q)).join('')}</p></section>`; }).join('')}</div></div></section>` : ''}
-    ${ap || am ? `<section class="ln"><b class="mg">Mais antigos</b><div><h3>O registro mais antigo de cada lado</h3><div class="lados">${[['Lado do pai', ap], ['Lado da mãe', am]].map(([t, x]) => x ? `<div class="antigo"><b>${x[0]}</b><div><h4>${t}</h4><p>${T(oq(x[0], x[1]))}</p><p class="quem">${x[1].map(q => chipPessoa(q)).join('')}</p></div></div>` : '').join('')}</div></div></section>` : ''}
-    <section class="ln"><b class="mg">De onde vem</b><div><h3>De onde saiu tudo isto</h3><p>${DOCS.size ? `De <a href="#" class="lk" data-ir="documentos">${plu(DOCS.size, 'papel', 'papéis')}, ${ordemDocs().some(foto) ? `${ordemDocs().filter(foto).length} com foto aqui` : 'ainda sem foto aqui'}</a>, e da memória da família.` : 'Por enquanto, só da memória da família.'}${FAM.feita ? ` Página montada em ${esc(FAM.feita)}.` : ''}</p></div></section>
-    ${D.descartados?.length ? `<section class="ln"><b class="mg">Fora</b><div><h3>Quem saiu da conta, e por quê</h3><p>Estes nomes não aparecem na árvore.</p><div class="saiu">${D.descartados.map(d => `<div class="desc"><h4>${T(d.nome)}</h4>${d.papel ? `<p class="reg">${/^m[ãa]e/i.test(d.papel) ? 'Foi pensada' : 'Foi pensado'} como ${T(d.papel)}.${d.situacao ? ' ' + T(maiuscula(d.situacao)) + '.' : ''}</p>` : ''}<p>${T(d.motivo || d.por_que || '')}</p>${(d.docs || []).filter(k => DOCS.has(k)).map(k => `<a href="#" class="lk" data-doc="${esc(k)}">${T(DOCS.get(k).titulo)}</a>`).join('<br>')}</div>`).join('')}</div></div></section>` : ''}</div>`;
-}
-$('#aba-resumo').addEventListener('mousemove', e => { const c = e.target.closest('.cs'); c ? mostraDica(htmlDica({ pos: +c.dataset.p, tipo: c.dataset.t }), e.clientX, e.clientY) : escondeDica(); });
-$('#aba-resumo').addEventListener('mouseleave', escondeDica);
-
-const PAGINAS = { duvidas: pagDuvidas, documentos: pagDocumentos, tempo: pagTempo, resumo: pagResumo };
-
-/* Atalhos entre as páginas */
+/* ==================== Atalhos entre as páginas ==================== */
 $$('.pagina').forEach(s => { s.tabIndex = -1; });
 document.addEventListener('click', e => {
-  const b = e.target.closest('[data-ir],[data-duvida],[data-limpa]'); if (!b) return;
+  const b = e.target.closest('[data-ir],[data-duvida],[data-limpa],[data-vista]'); if (!b) return;
   if (b.matches('a')) e.preventDefault();
-  if (b.dataset.limpa !== undefined) { Object.assign(filtro, { ramo: 0, pessoa: 0, tipo: '', dec: 0 }); pagDocumentos(); $('#fPessoa').focus({ preventScroll: true }); }
-  else if (b.dataset.duvida) { aba('duvidas'); const d = $('#duv-' + b.dataset.duvida); d.scrollIntoView({ block: 'start' }); $('h3', d).tabIndex = -1; $('h3', d).focus({ preventScroll: true }); }
-  else if (b.dataset.ir === 'datas') { if (estado.aba !== 'arvore') aba('arvore'); modo('datas'); }
+  if (b.dataset.limpa !== undefined) { Object.assign(filtro, { ramo: 0, pessoa: 0, tipo: '', dec: 0 }); pagDocumentos(); $('#aba-documentos [data-fr="0"],#fPessoa').focus({ preventScroll: true }); }
+  else if (b.dataset.duvida) PAGINAS.duvidas.vai(+b.dataset.duvida);
+  else if (b.dataset.vista || b.dataset.ir === 'datas') { if (estado.aba !== 'arvore') aba('arvore'); modo(b.dataset.vista || 'datas'); }
   else { aba(b.dataset.ir); $('#aba-' + b.dataset.ir).focus({ preventScroll: true }); }
 });
 /* A aba leva o foco para a página, e as teclas de rolar funcionam na hora. Tocar de novo na aba aberta volta ao começo. */
 $('#abas').addEventListener('click', e => {
   const b = e.target.closest('[data-aba]'), s = b && b.dataset.aba !== 'arvore' && $('#aba-' + b.dataset.aba); if (!s) return;
   const ja = b.hasAttribute('aria-current');
-  setTimeout(() => { s.focus({ preventScroll: true }); if (ja) s.scrollTo({ top: 0, behavior: calmo() ? 'auto' : 'smooth' }); });
+  setTimeout(() => { s.focus({ preventScroll: true }); if (ja && !s.volta?.()) s.scrollTo({ top: 0, behavior: pagina.rola() }); });
 });
-/* Guias de página: abertas na tela larga, recolhidas no celular */
-const largo = matchMedia('(min-width:1000px)');
-largo.addEventListener('change', () => $$('details.guia').forEach(d => { d.open = largo.matches; }));

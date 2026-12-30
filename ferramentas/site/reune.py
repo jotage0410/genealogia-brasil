@@ -48,21 +48,29 @@ def le_arvore(casa, sem_vivos, hoje):
     return json.loads(dentro[1]), pagina, avisos
 
 
-def gente_viva(pacote):
-    """({nome: sexo} de quem está vivo, {nomes de quem já morreu}), com irmãos, tios e sobrinhos."""
-    vivos, mortos = {}, set()
+def gente_viva(casa, pacote, hoje):
+    """({nome: sexo} de quem está vivo, {nomes de quem já morreu}), com os parentes de todos os arquivos, como parentes.json."""
+    vivos, mortos = monta.quem_vive(casa / "arvore" / "dados", hoje) if pacote else ({}, set())
+    vivos, mortos = dict(vivos), set(mortos)
 
     def anota(x):
         if x.get("vivo"):
             vivos[x["nome"]] = x.get("sexo")
         else:
             mortos.update([x["nome"], *x.get("outros_nomes", [])])
-        for campo in ("irmaos", "pares", "irmaos_e_filhos", "conjuge", "filhos"):
+        for campo in monta.DENTRO:
             for y in x.get(campo) or []:
                 anota(y)
-    for p in pacote.get("pessoas", []):
+    for p in [*pacote.get("pessoas", []), *pacote.get("parentes", [])]:
         anota(p)
     return vivos, mortos
+
+
+def textos(x):
+    """Todos os textos que há dentro de um pacote."""
+    if isinstance(x, str):
+        return {x}
+    return set().union(*map(textos, x.values() if isinstance(x, dict) else x)) if isinstance(x, (dict, list)) else set()
 
 
 # ---------- lugares ----------
@@ -310,10 +318,10 @@ def reune(casa, saida, sem_vivos=False, hoje=None):
         raise SystemExit("A versão sem os vivos sai da árvore, e ainda não há árvore. Monte primeiro com o roteiro arvore-html.")
     linhas, vivas = todos_os_nomes(casa, sem_vivos)
     completo = le_arvore(casa, False, hoje)[0] if sem_vivos else pacote
-    vivos, mortos = gente_viva(completo)
+    vivos, mortos = gente_viva(casa, completo, hoje)
     esconde = None
     if sem_vivos:
-        esconde = monta.Esconde(vivos, mortos, {str(x[k]) for x in completo["lugares"] for k in ("nome", "regiao") if x.get(k)})
+        esconde = monta.Esconde(vivos, mortos, {str(x[k]) for x in completo["lugares"] for k in ("nome", "regiao") if x.get(k)}, ditos=())
         linhas = [{k: v if k in ("nome", "outras_formas") else esconde.texto(v) for k, v in x.items()} for x in linhas]
     falecidos = {nomes.limpo(n) for n in mortos}
     vivas = [n for n in vivas if nomes.limpo(n) not in falecidos]  # na lista falta o óbito, mas a árvore já sabe dele
@@ -336,7 +344,8 @@ def reune(casa, saida, sem_vivos=False, hoje=None):
         avisos.append(f"{len(vivas)} {'pessoa da lista de nomes pode estar viva' if len(vivas) == 1 else 'pessoas da lista de nomes podem estar vivas'}, ficou de fora")
     if esconde:
         r["falta"] = esconde.tudo(r["falta"])
-        sobrou = esconde.restos(json.dumps(r, ensure_ascii=False), True)
+        esconde.velhos |= textos(pacote)  # estes o monta.py já conferiu, com a regra dos papéis antigos
+        sobrou = esconde.restos(r)
         if sobrou:
             raise SystemExit(f"Não gravei: ainda há nome de gente viva no site. Confira nos dados: {', '.join(sorted(set(sobrou)))}")
     return r, arvore, avisos

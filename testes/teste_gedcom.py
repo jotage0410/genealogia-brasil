@@ -184,7 +184,7 @@ class Gedcom(unittest.TestCase):
         pub = self.pasta / "publica.ged"
         gedcom.exportar(EXEMPLO, pub, sem_vivos=True, hoje=HOJE)
         txt2 = pub.read_text("utf-8")
-        for vivo in ("Clara", "Renato", "Lúcia", "Marcos"):
+        for vivo in ("Marina", "Renato", "Lúcia", "Marcos"):
             self.assertNotIn(vivo, txt2)
         self.assertIn("Pessoa /viva/", txt2)
         self.assertIn("Otávio /Jequitibá/", txt2)

@@ -18,6 +18,7 @@ Quem conferiu e quando: brunomartinsmv, dezembro de 2026. Endereços verificados
 | [Digitarq, Inquisição de Lisboa](https://digitarq.arquivos.pt) | Processos da visitação do Santo Ofício a Pernambuco e Itamaracá (1593 a 1595) e processos posteriores de cristãos-novos | Grátis, sem login. Passo a passo em [Inquisição](../metodos/18-inquisicao.md) | testado em [18-inquisicao.md](../metodos/18-inquisicao.md) |
 | Clóvis Beviláqua, *História da Faculdade de Direito do Recife* | Listas de bacharéis formados no Recife (desde Olinda, 1828), de todas as províncias do Norte e Nordeste | Procure no Google Livros, Internet Archive ou bibliotecas digitais. Ótimo para localizar filhos de famílias do Nordeste que estudaram Direito | citado em [lista.md](lista.md) |
 | Fr. Antonio de Santa Maria Jaboatão, *Catálogo genealógico das principais famílias* (Revista do IHGB, t. 52, 1889) | Famílias da Bahia e de Pernambuco até 1768 | Obra antiga focada em famílias ricas; use apenas como pista e confirme nos assentos originais | pesquisado em [lista.md](lista.md) |
+| Borges da Fonseca, *Nobiliarchia Pernambucana*, século 18, no Internet Archive: [volume 1](https://archive.org/details/nobiliarchia-pernambucana-vol-1) e [volume 2](https://archive.org/details/nobiliarquia-pernambucana-vol.-2-borges-da-fonseca_202211) | Famílias antigas de Pernambuco e as que foram para o Ceará, a Paraíba e a Bahia, de 1535 até cerca de 1777. Muitas vezes diz de que papel tirou o dado | Grátis, sem conta. Em "Full text", procure com Ctrl+F o **casal**, na grafia antiga (Vasconcellos, Accioly, Thereza), e confira na imagem. "Em titulo de" manda para outra parte do livro. Exemplo inventado: Bento Jatobá está no título dos Curiós, e os pais dele, no dos Jatobás. *Engana:* é genealogia, e não registro. O livro se contradiz: vi a mesma pessoa com duas mães | pesquisado em 30/12/2026: três gerações bateram com registros de igreja já lidos. Dica de [luancavalcanti11](https://github.com/luancavalcanti11), na issue [586](https://github.com/jotage0410/genealogia-brasil/issues/586) |
 | [Genealogia Pernambucana](https://www.genealogiapernambucana.com.br) (Famílias Sertanejas) | Nove livros genealógicos em PDF, cerca de 1,7 milhão de palavras somadas, e um banco consultável com mais de cem mil pessoas: pai, mãe, datas e, em muitas fichas, o **ID do FamilySearch** | Grátis, sem login. Os livros ficam em `livros.asp` e baixam inteiros. Para o banco, abra `pesquisa.asp`, escolha o campo no seletor **>> Selecione onde...** (nome, início do nome, profissão, notas, local de nascimento, de batismo, de falecimento, de sepultamento, Family Search ID, data de nascimento ou de falecimento) e tecle Enter. Veja o cuidado em [Como ler o Genealogia Pernambucana](#como-ler-o-genealogia-pernambucana) | testado em 29/12/2026: baixei os nove PDFs e procurei neles uma lista inteira de nomes; consultei o banco por nome e por local de nascimento, com nome inventado de controle em toda rodada |
 
 ## Como ler o Genealogia Pernambucana
@@ -95,6 +96,13 @@ A Diocese de Olinda foi criada em **1676** (mesmo ano do Rio de Janeiro) e cobri
 
 No interior, surgiram depois Pesqueira (**1918**), Garanhuns (**1918**), Nazaré (**1918**), Petrolina (**1923**), Caruaru (**1948**) e outras. Livros paroquiais mais antigos ou processos matrimoniais de cidades desmembradas podem estar no arquivo da Arquidiocese de Olinda e Recife ou na primeira diocese criada para aquela região.
 
+**Olinda antes de 1700: o que existe e o que não achamos.** Genealogia antiga cita o "livro velho da Sé" e os termos de irmão da Misericórdia de Olinda. Procurei os dois em 30/12/2026:
+- O [inventário do Arquivo Dom Lamartine](https://www.arquidioceseolindarecife.org/wp-content/uploads/2019/05/Invent%C3%A1rio-Arquivo-Dom-Lamartine-AOR.pdf), da Arquidiocese, tem 216 páginas com texto. Da Sé há estatutos e contas, e nenhum livro de batismo, casamento ou óbito. Ele serve para igrejas e irmandades do Recife, do século 18 em diante.
+- No FamilySearch, as [habilitações de casamento](https://www.familysearch.org/pt/search/catalog/olib:2058226) se dizem de 1535 a 1986, mas o rolo mais antigo é de 1800.
+- O arquivo antigo da Misericórdia desapareceu, segundo um [artigo de 2015](https://periodicos.uem.br/ojs/index.php/RbhrAnpuh/article/download/26901/15669).
+
+Para essa época, vá aos processos da Inquisição e às [habilitações da Ordem de Cristo](lista.md#portugal). Exemplo inventado: a genealogia diz que Bento Jatobá morreu em 1614, "livro velho da Sé". O livro não aparece, mas ele pode ser testemunha nas visitações de 1593 a 1595. *Engana:* o livro pode estar em outro lugar. Não perguntei ao arquivo. Dica de [luancavalcanti11](https://github.com/luancavalcanti11), na issue [610](https://github.com/jotage0410/genealogia-brasil/issues/610).
+
 ## Agreste: lugares que mudaram de nome
 
 Quem procura pelo nome de hoje perde o registro antigo. Datas das fichas do IBGE, lidas em 28/12/2026.
@@ -120,6 +128,15 @@ Quem procura pelo nome de hoje perde o registro antigo. Datas das fichas do IBGE
 - O ano da lei não é o ano em que o escrivão trocou o nome. Aceite os dois nomes por alguns anos.
 - Para Caldeirões, o IBGE só mostra Taquari sumindo e Caldeirões aparecendo entre 1911 e 1933. A ligação vem dos livros: os guardados como Caldeirões dizem "2º distrito, Taquary" por dentro.
 - A divisa com Alagoas é perto, e a família podia casar de um lado e registrar do outro. Veja [Alagoas](alagoas.md).
+
+**Pesqueira antes de 1871: procure em Cimbres.** Quem consta como "natural de Pesqueira" e é de antes disso está nos livros da freguesia de Cimbres.
+
+| Paróquia | O que o catálogo diz |
+|---|---|
+| [Nossa Senhora das Montanhas, Cimbres](https://www.familysearch.org/pt/search/catalog/989449) | Batismos de 1842 a 1914 e óbitos de 1843 a 1889 (filme 004683305); casamentos de 1816 a 1829, de 1843 a 1882 e de 1894 em diante (004683306) |
+| [Santa Águeda, Pesqueira](https://www.familysearch.org/pt/search/catalog/999276) | De 1871 em diante: óbitos (004683306), casamentos (004683307) e batismos (004683308 e 004683309) |
+
+Abra o filme, pule de ano pelo campo "Imagem" e leia a transcrição ao lado. Exemplo inventado: Bento Jatobá, natural de Pesqueira, nasceu em 1857. O batismo se procura em Cimbres, no livro de 1855 a 1859. *Engana* porque a transcrição erra muito nome, e o índice erra o ano: um batismo de 1853 está como 1850. O filme 004683306 mistura livros de Brejo da Madre de Deus. Testado em 29/12/2026: 48 imagens de casamentos de 1869 a 1876 lidas na transcrição, e um batismo na imagem. Dica de [nonaime](https://github.com/nonaime), na issue [472](https://github.com/jotage0410/genealogia-brasil/issues/472).
 
 ## Agreste: livros de cartório no FamilySearch
 

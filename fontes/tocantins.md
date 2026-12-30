@@ -48,9 +48,32 @@ Exemplo inventado: Bento Jatobá fazia anos em 12 de agosto. Abra as edições d
 
 *Engana* porque a busca do site quase não enxerga este jornal. "Pium" está no cabeçalho, e a busca só trouxe 4 das 101 edições. A de 10/08/1957 traz "Araguacema" duas vezes e não veio na busca por essa palavra. Muita gente citada ali pode estar viva: use só com a sua família.
 
+## Arraias, Campos Belos, Paranã e Aurora: onde o papel ficou em cada ano
+O papel fica no município da época. Quem procura pelo nome de hoje recebe um zero falso. Antes de 1988, ponha Goiás no estado. As datas são das fichas do IBGE, lidas em 29/12/2026; os livros ainda não foram abertos.
+
+| Lugar | Onde procurar |
+|---|---|
+| Cana Brava e Novo Alegre | Em [Arraias](https://biblioteca.ibge.gov.br/biblioteca-catalogo.html?id=33840&view=detalhes): só viraram distrito em 1965, e Novo Alegre é município desde 1991 |
+| [Campos Belos](https://biblioteca.ibge.gov.br/biblioteca-catalogo.html?id=33449&view=detalhes), que ficou em Goiás | Até 1906, Arraias; de 1906 a 1936, Chapéu; de 1936 a 1947, Arraias; de 1947 a 1953, Chapéu, depois Monte Alegre de Goiás; de 1954 em diante, Campos Belos |
+| [Paranã](https://biblioteca.ibge.gov.br/biblioteca-catalogo.html?id=33902&view=detalhes) | São João da Palma desde 1814, Palma desde 1857, e Paranã só em 31/12/1943 |
+| [Aurora do Tocantins](https://biblioteca.ibge.gov.br/biblioteca-catalogo.html?id=33842&view=detalhes) | Antes de 1855, São Domingos e Arraias. De 1855 a 1963, [Taguatinga](https://biblioteca.ibge.gov.br/biblioteca-catalogo.html?id=33929&view=detalhes), menos de 1863 a 1868, que é Arraias. O distrito se chamou Bonfim da Aurora, Aurora e, de 1943 a 1963, Manhã. De 1964 a 1989, Aurora do Norte |
+
+Arraias aparece também como **Arrayas** e **Arraial**.
+
+**Igreja.** A paróquia de Campos Belos só existe desde [09/05/1963](https://dioceseportonacional.org.br/cinquentenario-da-paroquia-n-sra-da-conceicao-campos-belos-2/). Antes, padres de Arraias atendiam a capela, então procure nos livros de [Nossa Senhora dos Remédios, em Arraias](https://dioceseportonacional.org.br/paroquia-de-nossa-senhora-dos-remedios/): Praça da Matriz, 23, CEP 77330-000. Veja antes o catálogo do FamilySearch, nos dois lugares. O telefone da página é de 2013 e pode ter mudado.
+
+**Cartório.** O de [Arraias](https://justicaaberta.cnj.jus.br/produtividade-serventia-extrajudicial/129114) foi criado em 1890, e o de [Campos Belos](https://justicaaberta.cnj.jus.br/produtividade-serventia-extrajudicial/026591), em 1950. O contato do dia está nessas fichas do CNJ. O pedido é pago, no cartório ou no [Registro Civil](https://www.registrocivil.org.br).
+
+**Notícia recente.** O blog [Dinomar Miranda](https://dinomarmiranda.com) tem notas de falecimento e festas de Campos Belos e Arraias, de 2013 em diante. A busca é `https://dinomarmiranda.com/?s=NOME`. É pista, e muita gente citada está viva: essa não se pesquisa.
+
+Exemplo inventado: Rita Curió nasceu em Campos Belos em 1940. O nascimento se procura em Arraias, e o batismo também, porque a paróquia de Campos Belos ainda não existia.
+
+*Engana* porque há outras cidades chamadas Palma, Cana Brava e Taguatinga: confira o estado. Quem morreu em hospital de Goiânia ou de Brasília foi registrado lá. Dicas de [flaviohlm](https://github.com/flaviohlm), nas issues [515](https://github.com/jotage0410/genealogia-brasil/issues/515), [516](https://github.com/jotage0410/genealogia-brasil/issues/516), [517](https://github.com/jotage0410/genealogia-brasil/issues/517), [519](https://github.com/jotage0410/genealogia-brasil/issues/519), [523](https://github.com/jotage0410/genealogia-brasil/issues/523), [526](https://github.com/jotage0410/genealogia-brasil/issues/526), [527](https://github.com/jotage0410/genealogia-brasil/issues/527) e [528](https://github.com/jotage0410/genealogia-brasil/issues/528).
+
 ## Presencial
 - **Goiânia, Arquivo Histórico Estadual de Goiás:** tem caixas separadas por município. Só de Tocantinópolis são cinco, de 1837 a 1899, segundo a [tese de Regina Padovan](https://files.cercomp.ufg.br/weby/up/6/o/Tese_Regina_Padovan.pdf) (páginas 214 e 215). Peça a caixa pelo nome de hoje e pelo antigo. Não conferimos endereço nem horário: ligue antes.
 - **Palmas, Tribunal de Justiça do Tocantins:** guarda [137 documentos do século 19](https://www.tjmg.jus.br/portal-tjmg/noticias/comitiva-do-tjto-visita-laboratorio-de-conservacao-do-tjmg-8ACC815995CB200F0195D3DBEF8A64E6-00.htm), das comarcas de Paranã e de Porto Nacional. Em março de 2025, o tribunal queria pôr tudo na internet. Não achei essa página: pergunte ao tribunal.
+- **Natividade, Cartório Cível do Fórum:** a [tese de Watila Bonfim](https://repositorio.unb.br/bitstream/10482/54016/1/WatilaMislaFernandesBonfim_TESE.pdf), da UnB, achou ali 88 inventários e 30 testamentos de 1797 a 1850, em caixas por ano. Veja primeiro se a tese já cita o seu. Exemplo inventado: o inventário de Bento Jatobá, de 1810, lista a mulher, os filhos e os bens. *Engana:* parte dos papéis se perdeu. Só li a tese, em 29/12/2026, e não testei o pedido. Dica de [flaviohlm](https://github.com/flaviohlm), na issue [518](https://github.com/jotage0410/genealogia-brasil/issues/518).
 
 ## Igreja
 - **Porto Nacional, Catedral de Nossa Senhora das Mercês:** tem batismos e casamentos desde 1812, de Porto Nacional e de Monte do Carmo. Os livros de óbito se perderam, e parte do resto está ilegível, segundo [Maiara Muniz](https://congressohistoriaeconomica.fflch.usp.br/sites/congressohistoriaeconomica.fflch.usp.br/files/inline-files/%23-X-congresso-2019-anais-eletronicos-Maiara-Muniz.pdf), que leu os livros para a USP. Só de crianças escravizadas, ela contou 187 batismos até 1870. Não está na internet: peça à paróquia ou à [diocese](https://dioceseportonacional.org.br).

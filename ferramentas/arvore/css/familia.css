@@ -1,0 +1,179 @@
+/* Família: a casa de uma pessoa. Quem monta é o js/4c-familia.js.
+   Tudo em em, para o zoom ser só o tamanho da letra. O cartão (.cx) tem a folha (.fd) separada do texto (.cc): a folha estica quando o cartão muda de tamanho. */
+#palcoFamilia.palcoV{overflow:hidden auto;height:auto;overflow-anchor:none;overscroll-behavior:contain; /* sem âncora: senão o navegador rola atrás do cartão que anda */scrollbar-width:thin;scrollbar-color:var(--fio2) transparent}
+.famV{--linha:#cfcfd5;--cw:13em;position:relative;display:flex;flex-direction:column;min-height:100%;font-size:calc(16px*var(--k,1));padding:0 calc(20px + var(--dir,0px)) calc(var(--faixa) + 28px) 20px}
+.saiF{position:absolute;z-index:0;inset:0 auto auto 0;font-size:16px} /* quem sai some por baixo de quem fica */
+.fiosF{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.fiosF path{fill:none;stroke:var(--linha);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.fiosF .talvez{stroke-dasharray:4 5}
+.fiosF .volta{stroke:var(--t);stroke-width:2}
+
+/* A trilha: por onde se passou. Fica presa no alto, e a página some por baixo dela */
+.trilhaF{position:sticky;z-index:6;top:0;flex:none;display:flex;align-items:center;gap:10px;height:calc(var(--topo) + 60px);margin:0 calc(-20px - var(--dir,0px)) -16px -20px;padding:var(--topo) calc(18px + var(--dir,0px)) 16px 18px;font-size:14.5px;color:var(--tinta2);background:linear-gradient(var(--fundo) calc(100% - 18px),transparent);pointer-events:none}
+.trilhaF>*{pointer-events:auto}
+.trilhaF .volta{flex:none;padding:6px 15px 6px 10px;gap:4px;font-size:14.5px}
+.trilhaF ol{display:flex;align-items:center;min-width:0;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+.trilhaF ol::-webkit-scrollbar{display:none}
+.trilhaF li{display:flex;align-items:center;flex:none;font-family:var(--nome);font-size:15.5px}
+.trilhaF li .ic{width:13px;height:13px;opacity:.6}
+.trilhaF li button{padding:7px 8px;border-radius:9px;color:var(--tinta2);transition:background-color .15s,color .15s}
+.trilhaF li[aria-current]{padding:7px 8px;font-weight:600;color:var(--tinta)}
+.trilhaF .ajuda{margin:0 auto;transform:translateY(-2px)}
+
+.corpoF{position:relative;display:flex;flex-direction:column;align-items:center;flex:1;width:100%;max-width:600px;margin:0 auto;padding-top:12px}
+.corpoF::before,.corpoF::after{content:"";flex:3}.corpoF::after{flex:4} /* com pouca gente, a família fica um pouco acima do meio */
+.corpoF.largo{max-width:1480px}
+
+/* O cartão */
+.cx{position:relative;z-index:1;width:var(--cw);max-width:100%}
+.fd{position:absolute;inset:0;border-radius:14px;border:0 solid var(--t);background:var(--c);transform-origin:0 0;transition:background-color .15s}
+.cp{position:relative;display:block;width:100%;border-radius:14px;color:var(--f);transform-origin:50% 50%}
+.cp:focus-visible{outline-offset:2px}
+.cc{position:relative;display:flex;gap:.55em;padding:.6em .8em .62em .72em;transform-origin:0 0}
+.cc .selo-f{width:.82em;height:.82em;margin-top:.24em}
+.tx{min-width:0;flex:1;line-height:1.25}
+.tx b{display:inline;font:600 1em/1.25 var(--nome);letter-spacing:-.005em;overflow-wrap:break-word;text-wrap:balance}
+.tx small{display:block;margin-top:.1em;font-size:.8125em;line-height:1.35;color:color-mix(in srgb,var(--f) 82%,var(--c));text-wrap:balance}
+.tx small.dir{font-weight:500;color:var(--f)}
+.n-provavel .fd{background:var(--c2)}
+.n-familia .fd{background:var(--folha);border-width:1.2px}
+.n-pista .fd{background:var(--fundo);border-width:1.2px;border-style:dashed}
+.nq{white-space:nowrap}
+.fora:not(.foco){--c:var(--folha);--c2:var(--folha);--f:var(--tinta)} /* entrou por casamento: folha branca */
+.fora:not(.foco) .fd{border:1px solid var(--fio2)}.fora.n-pista:not(.foco) .fd{border:1.2px dashed var(--tinta2)}
+.n-raiz .fd{background:var(--tinta)}.n-raiz:not(.foco) :is(.cp,.nf),.n-raiz:not(.foco) .tx small{color:var(--fundo)}
+.vivo .cc{padding-left:.9em}
+.orgF{position:absolute;right:0;top:0;z-index:2;overflow:visible;pointer-events:none}
+.cx.tem .cc,.cx:not(.foco) .tx{padding-right:.2em}
+@media (hover:hover){.cx:not(.foco):has(.cp:hover) .fd{background:color-mix(in srgb,var(--t) 11%,var(--c))}.n-familia:not(.foco):has(.cp:hover) .fd,.n-pista:not(.foco):has(.cp:hover) .fd{background:var(--c2)}.n-raiz:not(.foco):has(.cp:hover) .fd{background:color-mix(in srgb,var(--tinta) 84%,var(--fundo))}
+  .trilhaF li button:hover{background:var(--toque);color:var(--tinta)}.nf:hover,.maisI:hover{color:var(--tinta)}.convite:hover{color:var(--tinta);border-color:var(--tinta2)}.foco:hover .verF{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}}
+.cx,.convite{transition:scale .12s var(--sai)}
+.cx:not(.foco):has(.cp:active){scale:.97}.foco:has(.cp:active){scale:.99}.convite:active,.nf:active,.maisI:active{scale:.97}
+
+/* Avós: cada casal em cima do filho ou da filha */
+.avos{display:flex;justify-content:center;gap:1.8em;width:100%;margin-bottom:1.5em}
+.av{display:flex;justify-content:center;gap:.6em;width:15.8em}
+.av .cx{width:7.6em}
+.avo .cc{gap:.45em;padding:.5em .6em .55em}.avo .tx{font-size:.86em}.avo .tx small{font-size:.9em}.avo .cc .selo-f{width:.7em;height:.7em;margin-top:.2em}
+
+/* Pais: um casal */
+.pais{display:flex;justify-content:center;align-items:stretch;gap:2.6em;width:100%;min-height:3.4em}
+.pais .cx{width:15em;display:flex}.pais .convite{align-self:center}
+.pp{white-space:normal}
+
+/* A pessoa no meio */
+.meio{width:100%;margin-top:2.75em}
+.largo .meio{display:grid;grid-template-columns:minmax(0,1fr) 29em minmax(0,1fr);gap:0 2em;align-items:start}
+.foco{z-index:3;width:100%;text-align:center}
+.foco>.fd{border-radius:26px;background:var(--folha);border:1px solid var(--fio);box-shadow:var(--sombra)}
+.foco.n-pista>.fd{border:1.4px dashed var(--t)}
+.foco>.cc{display:block;padding:1.5em 1.9em 1.15em}
+.foco .cp{position:static;display:inline;color:var(--tinta);text-align:center;letter-spacing:inherit;line-height:inherit}
+.foco .cp::after{content:"";position:absolute;inset:0;border-radius:26px;cursor:pointer}
+.foco .cp:focus-visible{outline:none}.foco .cp:focus-visible::after{outline:2.5px solid var(--acao);outline-offset:2px}
+.foco.dito>.cc{padding-block:1em .9em}.foco.dito h2{font-size:2em}
+.rel span{display:inline-block}
+.rel{font-size:.95em;line-height:1.4;font-weight:500;color:var(--f);text-wrap:balance}
+.foco h2{margin:.12em 0 .1em;font-size:2.75em;line-height:1.06;letter-spacing:-.01em;overflow-wrap:break-word}
+.foco h2.m{font-size:2.375em}.foco h2.p{font-size:2em;letter-spacing:-.01em}
+.meta{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.1em 1.1em;margin-top:.45em;font-size:1.03em;line-height:1.5;color:var(--tinta2)}
+.lg-o{display:inline-flex;align-items:center;gap:.5em}
+.frase{max-width:25.5em;margin:.75em auto 0;font:400 1.06em/1.5 var(--nome);color:var(--tinta);text-wrap:pretty}
+.pe{display:flex;justify-content:center;align-items:center;gap:1.4em;margin-top:1.05em;font-size:.905em;line-height:1.4;color:var(--tinta2)}
+.fz{display:inline-flex;align-items:center;gap:.5em}
+.verF{font-weight:500;color:var(--acao)}
+
+/* Irmãos, dos lados */
+.lado{display:flex;gap:1.1em}.lado.esq{justify-content:flex-end}
+.gi{min-width:0}
+.gi h3{margin:0 0 .55em;font:500 .84em/1.3 var(--ui);letter-spacing:0;text-align:center;color:var(--tinta2)}
+.lado .gi{flex:0 1 auto}
+.lado .gl{display:grid;grid-template-columns:repeat(var(--col,1),minmax(0,12.8em));gap:.55em;justify-content:center;align-items:start}
+.irm .cx,.irm{width:100%}
+.lado .cx{width:100%}
+.irm .cc{padding-block:.5em .52em}.irm .tx b{font-size:.95em}
+.maisI{min-height:3em;border-radius:14px;font-size:.9em;font-weight:500;text-align:center;color:var(--acao);transition:scale .12s var(--sai)}
+
+/* Irmãos no celular: dentro da mesma folha da pessoa, em duas colunas. O js mede a altura e põe em --tira */
+.com-faixa .foco{padding-bottom:var(--tira,6.1em)}
+.faixaI{position:relative;z-index:4;margin-top:calc(-1*var(--tira,6.1em));padding:0 1em 1.1em}
+.faixaI .gi{position:relative}.faixaI .gi+.gi{padding-top:1em}
+.faixaI .gi h3{width:max-content;margin-bottom:.6em;line-height:2em;text-align:left}
+.faixaI .redondo{position:absolute;right:0;top:-.1em}
+.faixaI .gl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6em .5em}
+.faixaI .gl>:only-child{grid-column:1/-1}
+.faixaI .maisI{width:100%;min-height:44px;margin-top:.4em}
+
+/* Um bloco por casamento */
+.unioes{display:flex;flex-direction:column;gap:2.4em 1em;align-items:center;width:100%;margin-top:1.9em}
+.largo .unioes{flex-direction:row;justify-content:center;align-items:flex-start}
+.un{display:flex;flex-direction:column;align-items:center;min-width:0;width:100%}
+.largo .un{width:auto;flex:0 1 auto;min-width:13em}
+.rotU{position:relative;z-index:1;margin-bottom:.55em;padding:.25em .8em .3em;background:var(--fundo);font-size:.875em;line-height:1.35;font-weight:500;text-align:center;color:var(--tinta)}
+.rotU small{display:block;font-size:.93em;font-weight:400;color:var(--tinta2)}
+.par{width:max-content;min-width:13em;max-width:min(100%,21em)}
+.filhos{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:1.9em .9em;width:100%;max-width:70em;margin-top:2.1em}
+.largo .filhos{padding-inline:2.9em} /* o lugar do "+", dos dois lados: os filhos ficam no meio, embaixo do casal */
+.un.so .filhos:empty{display:none}
+.fl-c{position:relative;width:var(--cw);max-width:100%}
+.fl-c .cx{width:100%}
+.nf{position:relative;z-index:2;display:flex;align-items:center;gap:.25em;width:100%;min-height:2.3em;padding:0 .8em .3em calc(2.09em/.84);font-size:.84em;font-weight:500;color:color-mix(in srgb,var(--f) 86%,var(--c));transition:color .15s,scale .12s var(--sai)}
+.vivo .nf{padding-left:calc(.9em/.84)}
+.nf .ic{width:1.05em;height:1.05em;rotate:90deg;transition:rotate .25s var(--sai)}
+.nf[aria-expanded=true] .ic{rotate:-90deg}
+.cx.tem .cc{padding-bottom:.2em}
+.netos{display:grid;gap:.45em;margin:.6em 0 .2em;padding-left:1.9em}
+.neto .cc{padding:.38em .7em .42em .6em}.neto .tx b{font-size:.9em}.neto .tx small{font-size:.77em;margin-top:0}.neto .cc .selo-f{width:.72em;height:.72em}
+
+/* O que falta e o que se pode anotar */
+.semPar{padding:.4em 1em;font-size:.94em;color:var(--tinta2);text-align:center;background:var(--fundo);position:relative;z-index:1}
+.unioes.nada{margin-top:1.6em}
+.convite{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:3em;padding:.4em 1.1em;border:1.2px dashed var(--fio2);border-radius:14px;background:var(--fundo);font-size:.94em;color:var(--tinta2)}
+.convite .ic{width:1.15em;height:1.15em}
+.pais .convite{min-width:10.5em}
+/* "Mais um": pequeno, no fim da fila de quem já está. Fora da conta do meio */
+.convite.redondo{width:2em;height:2em;min-width:0;min-height:0;padding:0;border:0;background:var(--folha2)}
+.redondo::after{content:"";position:absolute;inset:-6px}
+.fl-c>.redondo{position:absolute;left:calc(100% + .5em);top:.7em}
+.lado .redondo{display:flex;margin:.7em auto 0}
+.peF{flex:0 0 100%;display:flex;justify-content:center;margin-top:-.7em}
+.convitesF{display:flex;flex-wrap:wrap;justify-content:center;gap:.7em;margin-top:2em}
+
+/* O cartão velho, por um instante, enquanto o novo toma o lugar */
+.fant{position:absolute;inset:0 auto auto 0;pointer-events:none;color:var(--f)}
+.fant .fd{z-index:auto;inset:0 auto auto 0}.fant.n-raiz:not(.foco) .tx{color:var(--fundo)}
+.fant .cc{position:absolute;left:0;top:0;overflow:hidden;text-align:left}
+.cz.foco .cc{text-align:center}
+.andando .cx{will-change:translate}
+
+@media screen and (prefers-color-scheme:dark){.famV{--linha:#48484d}}
+/* O que rola some antes de chegar na barra de baixo: atrás do vidro, as letras se misturavam com as dos botões */
+@media (min-width:760px){body[data-aba=arvore][data-modo=familia] .barra::before{opacity:1}body.com-painel[data-modo=familia] .barra::before{right:var(--larg)}}
+
+/* No celular. É uma classe, e não a largura da tela, para o papel sair com o mesmo desenho em que os fios foram medidos */
+.fone.famV{--cw:calc(50% - .4em);padding-inline:calc(16px + env(safe-area-inset-left)) calc(16px + env(safe-area-inset-right))}
+.fone .trilhaF{margin-inline:-16px;padding-inline:12px;gap:4px}
+.fone .trilhaF .volta{position:relative;min-height:36px}.fone .trilhaF .volta::after{content:"";position:absolute;inset:-4px 0}
+.fone .trilhaF li[aria-current],.fone .trilhaF li:has(+[aria-current]) .ic{display:none}
+.fone .trilhaF li button{min-height:44px}
+.fone .corpoF::after{flex:9}
+.fone .pais{gap:1.4em}.fone .pais .tx b{font-size:.96em}.fone .pais .cx{width:calc(50% - .7em)}.fone .pais .convite{min-width:0;flex:0 1 calc(50% - .7em)}
+.fone :is(.meio,.unioes){margin-top:2em}
+.fone .foco>.cc{padding:1.25em 1.2em .95em}
+.fone .foco h2{font-size:2.125em}.fone .foco h2.m{font-size:1.875em}.fone .foco h2.p{font-size:1.65em}
+.fone .filhos{gap:1.7em .8em;margin-top:1.8em}
+.fone .nf{min-height:44px;margin-top:-6px;padding-bottom:0}
+.fone .neto .cp{min-height:44px;display:flex;align-items:center}
+.fone .netos{padding-left:1.5em}
+.fone .par{max-width:100%}
+.fone .avos{gap:1.4em;margin-bottom:1.3em}.fone .av{gap:.4em;width:calc(50% - .7em)}.fone .av .cx{width:calc(50% - .2em)}.fone .avo .cp{min-height:44px}.fone .avo .cc{padding:.5em .2em;text-align:center}.fone .avo .tx{padding:0;font-size:.8em}.fone .avo.longo .tx b{font-size:.86em;letter-spacing:-.02em}.fone .avo .cc .selo-f{display:none}
+.fone .rotU{margin-bottom:.4em}
+
+/* Papel: a família inteira, e não só o pedaço que está na tela. O js mede os fios já com a classe .papel */
+.papel.famV{min-height:0;padding-bottom:12px}
+.papel :is(.trilhaF,.convitesF,.convite:not(.falta),.verF){display:none}
+.papel :is(.maisI,.nf .ic){visibility:hidden}
+.papel .semPar{background:none}
+@media print{
+  #palcoFamilia.palcoV{position:static;overflow:visible}
+}

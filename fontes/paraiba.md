@@ -43,6 +43,35 @@ Exemplo inventado: um livro diz que Bento Jatobá teve inventário em 1825. Baix
 
 *Engana* porque a caixa traz processo de outros anos, há folhas rasgadas e parte das caixas não foi catalogada. Testado em 29/12/2026 em três caixas: de quatro inventários citados num livro, três apareceram. Dica de [mandradegonzaga-glitch](https://github.com/mandradegonzaga-glitch), na issue [291](https://github.com/jotage0410/genealogia-brasil/issues/291).
 
+### Esperança, Alagoa Nova e Pocinhos: o índice à mão, e o rótulo errado
+Serve para percorrer um livro de igreja inteiro em poucas páginas. Antes de 1925, Esperança era de Alagoa Nova: olhe as duas. Abra `https://www.familysearch.org/pt/search/film/` e o número, com conta grátis.
+
+| Lugar | Filme |
+|---|---|
+| Esperança, N. S. do Bom Conselho | índice de casamentos de 1908 a 1948 em 102062472 e de 1949 a 1979 em 102062468; de batismos de 1908 a 1913 em 102062476 e de 1915 a 1926 em 102062473 |
+| Alagoa Nova | índice de batismos por ano e letra, com pai, mãe e folha, em 004815986. Os assentos de 1918 a 1935 estão em 004815987 |
+| Pocinhos, N. S. da Conceição | batismos de 1922 a 1925 em 102167743, índice de batismos de 1908 a 1931 em 102167748 e óbitos de 1908 a 1937 em 102164652 |
+
+A lista de Esperança segue o livro e, dentro dele, a letra do **primeiro nome** do noivo ou da criança. **Pocinhos não aparece pelo lugar:** o site guarda os livros como "Nova Fátima, Bahia" ou como "Queimadas, Paraíba". Abra pelo número e confira o alto da página.
+
+Exemplo inventado: Rita Curió, batizada em 1920, está na letra R do livro daquele ano, com os pais e a folha.
+
+*Engana:* em Esperança há muito noivo sem sobrenome, e quase tudo depois de 1951 tem cadeado. Em Alagoa Nova cada ano tem dois livros, e a letra aparece uma vez em cada. Testado em 29/12/2026: em Alagoa Nova, o batismo estava na folha que o índice dizia. Dica de [ummatias](https://github.com/ummatias), na issue [569](https://github.com/jotage0410/genealogia-brasil/issues/569).
+
+### Uiraúna: o nascimento no cartório diz os quatro avós
+Na coleção de [registro civil](https://www.familysearch.org/search/collection/2015754) do FamilySearch, o nascimento de Uiraúna dá o sítio, os pais e os avós dos dois lados. O edital de casamento dá os pais dos noivos. Com um papel só, você sobe duas gerações.
+
+O que foi visto: nascimentos de 1920 a 1923 e casamentos de 1900 a 1905 (filme 004117329), e óbitos de 1959 a 1966 (filme 004116932). Nas buscas, o índice mostrou nascimentos de 1898 a 1925 e óbitos até 2003.
+
+1. Saiba o nome antigo. O papel diz povoação ou distrito de **Belém**, do termo de São João do Rio do Peixe, na comarca de Sousa. No site, o livro está como Uiraúna.
+2. Na busca de registros, ponha **só o primeiro nome** da criança, o lugar de nascimento Uiraúna e um intervalo de dois ou três anos. Junte `&f.collectionId=2015754` no fim do endereço. O índice guarda a criança sem sobrenome.
+3. Compare o dia do nascimento com o que a família lembra.
+4. Abra a imagem e leia até o fim. Os avós ficam nas últimas linhas, às vezes na página seguinte.
+
+Exemplo inventado: a família sabe que Bento Jatobá nasceu em 5 de março de 1921. A busca por "Bento", de 1920 a 1922, traz uma criança desse dia, filha de Simão Jatobá e Rita Curió, com os quatro avós.
+
+*Engana* porque o índice erra os sobrenomes: a busca pelo nome completo deu zero, e o registro existia. Ele pode ter sido feito mais de um ano depois do parto. De 1930 não apareceu nascimento nas buscas feitas, e isso não prova que o livro não exista. Testado em 30/12/2026, com conta grátis: as imagens abriram em casa, e um nascimento da década de 1920 deu os pais e os avós, confirmados por outros papéis. Dica de [IgorCifer](https://github.com/IgorCifer), no [PR 657](https://github.com/jotage0410/genealogia-brasil/pull/657).
+
 ## Presencial
 - **Arquivo Histórico Waldemar Bispo Duarte (FUNESC, João Pessoa):** acervo provincial, sesmarias, ofícios de câmaras municipais e jornais antigos. A ficha institucional está no [CONARQ](https://www.gov.br/conarq/pt-br/servicos-1/consulta-as-entidades-custodiadoras-de-acervos-arquivisticos-cadastradas/entidades-custodiadoras-no-estado-da-paraiba). As sesmarias dele estão fotografadas na internet (veja acima). Não fui presencialmente.
 - **Fóruns e arquivos do TJPB (comarcas do sertão e brejo):** inventários, testamentos e processos cíveis/criminais antigos. Não testei online.

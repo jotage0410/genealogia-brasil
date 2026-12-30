@@ -19,7 +19,7 @@ import reune  # noqa: E402
 import tabela_csv  # noqa: E402
 
 EXEMPLO = RAIZ / "exemplo"
-VIVOS = ("Clara", "Renato", "Lúcia")
+VIVOS = ("Marina", "Renato", "Lúcia")
 
 
 def dados(html):
@@ -209,13 +209,22 @@ class Privacidade(Base):
 
     def test_papel_de_quem_esta_vivo_fica_de_fora(self):
         self.exemplo()
-        self.tabela(arquivos, {"arquivo": "evidencias/1985.jpg", "ano": "1985", "tipo": "nascimento", "pessoas": "Clara Sabiá Jequitibá", "resumo": "Registro com endereço."},
-                    {"arquivo": "evidencias/1951.jpg", "ano": "1951", "tipo": "escritura", "pessoas": "Manuel Jequitibá | Clara Sabiá Jequitibá"})
+        self.tabela(arquivos, {"arquivo": "evidencias/1985.jpg", "ano": "1985", "tipo": "nascimento", "pessoas": "Marina Sabiá Jequitibá", "resumo": "Registro com endereço."},
+                    {"arquivo": "evidencias/1951.jpg", "ano": "1951", "tipo": "escritura", "pessoas": "Manuel Jequitibá | Marina Sabiá Jequitibá"})
         d, html, tela = self.monta()
         self.assertNotIn("Registro com endereço", html)
         self.assertIn("1 papel pode ser de gente viva", tela)
         escritura = next(p for p in d["papeis"] if p.get("tipo") == "escritura" and p["ano"] == 1951)
         self.assertEqual([x["nome"] for x in escritura["papeis"]], ["Manuel Jequitibá"], "no papel de outra pessoa, o nome de quem está vivo sai")
+
+    def test_vale_tambem_para_quem_esta_em_parentes_json(self):
+        self.arvore({"pos": 1, "nome": "Rosa Jatobá", "nasc": {"ano": 1930}, "morte": {"ano": 2001}, "nota": "Quem guardou o retrato foi Iara Sapucaia."})
+        (self.casa / "arvore" / "dados" / "parentes.json").write_text(json.dumps({"parentes": [{"slug": "iara", "nome": "Iara Sapucaia", "sexo": "F", "vivo": True, "filho_de": ["p1"]}]}), "utf-8")
+        self.tabela(arquivos, {"arquivo": "evidencias/iara.jpg", "ano": "1985", "tipo": "nascimento", "pessoas": "Iara Sapucaia", "resumo": "Registro com endereço."})
+        self.assertNotIn("Registro com endereço", self.monta()[1])
+        html = self.monta("--sem-vivos")[1]
+        self.assertNotIn("Iara", html)
+        self.assertIn("uma pessoa viva", html)
 
     def test_versao_sem_os_vivos(self):
         self.exemplo()

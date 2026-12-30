@@ -1,41 +1,83 @@
-/* Histórias: o texto comprido, com os papéis, o que cada palavra queria dizer e o que ainda é só versão de um lado */
-const HIST = D.historias || [], HORD = [...HIST].sort((a, b) => parseInt(a.anos, 10) - parseInt(b.anos, 10)); // no índice, da mais antiga para a mais nova
-let histSel = HIST.some(h => h.slug === guarda.le('historia')) ? guarda.le('historia') : HIST[0]?.slug;
-const comLinks = s => T(s).replace(/\[\[([\w-]+)\|([^\]]+)\]\]/g, (_, k, t) => doc1(k, t));
-const paraH = l => l.map(x => `<p>${comLinks(x)}</p>`).join('');
-const BLOCO = {
-  cap: b => `<h4 class="ln capH"><span class="mg">${esc(b.data)}${b.sub ? `<small>${esc(b.sub)}</small>` : ''}</span>${T(b.tit)}</h4>`,
-  p: b => paraH(b.x),
-  cita: b => `<figure class="citaH"><blockquote class="pautado">${b.x.map(x => `<p>${T(x)}</p>`).join('')}</blockquote><figcaption>${T(b.de)}${b.doc && DOCS.has(b.doc) ? `${/[.!?]$/.test(b.de) ? '' : '.'} ${doc1(b.doc, foto(DOCS.get(b.doc)) ? 'Ver a página' : 'Ver o papel')}` : ''}</figcaption></figure>`,
-  saiba: b => `<aside class="saibaH"><h5>${T(b.tit)}</h5>${paraH(b.x)}</aside>`,
-  papel: b => `<div class="papeisH">${b.docs.map(k => DOCS.get(k)).filter(d => d && foto(d)).map(d => `<button type="button" data-doc="${esc(d.slug)}"><img src="${foto(d)}" alt="" loading="lazy" decoding="async"><span>${T(d.titulo)}</span></button>`).join('')}</div>`,
-  candidatos: b => `<div class="homensH">${b.l.map((x, i) => `<section class="h-${i % 3 + 1}"><h5>${T(x.n)}</h5><p><b>${T(x.f)}</b></p><p>${T(x.x)}</p><small>${T(x.v)}</small></section>`).join('')}</div>`,
-  linha: b => `<ol class="linhaH">${b.l.map(x => `<li class="ln h-${x.h || 0}${x.fraco ? ' fraco' : ''}"><span class="mg">${esc(x.data)}${x.sub ? `<small>${esc(x.sub)}</small>` : ''}</span>${x.h && b.nomes?.[x.h - 1] ? `<b class="deH">${T(b.nomes[x.h - 1])}${x.duv ? '?' : ''}</b>` : ''}<p>${comLinks(x.x)}</p>${x.como ? `<small>${comLinks(x.como)}</small>` : ''}</li>`).join('')}</ol>`,
-  conta: b => `<div class="contaH"><table><caption class="so-fala">${T(b.tit || 'Conta')}</caption>${b.l.map(([a, n]) => `<tr><th scope="row">${T(a)}</th><td>${esc(n)}</td></tr>`).join('')}</table>${(b.f || []).map(x => `<p>${T(x)}</p>`).join('')}</div>`
-};
-function pagHistorias() {
-  const h = HIST.find(x => x.slug === histSel) || HIST[0]; if (!h) return;
-  const i = HORD.indexOf(h), prox = HORD[(i + 1) % HORD.length], caps = h.blocos.filter(b => b.t === 'cap'), col = (t, l) => `<div><h4>${t}</h4>${l.map(x => `<p>${T(x)}</p>`).join('')}</div>`;
-  $('#aba-historias').innerHTML = `<div class="folha histF">${cabeca('Histórias', 'O que os papéis contam quando a gente lê até o fim. O texto azul, na pauta, é o original, com a escrita da época. O resto é explicação de quem pesquisou.')}
-    <ul class="indiceH">${HORD.map(x => `<li class="ln"><span class="mg">${esc(x.anos.split(' ')[0])}</span><button type="button" data-hist="${esc(x.slug)}"${x === h ? ' aria-current="true"' : ''}><b>${T(x.titulo)}</b><span>${T(x.resumo)}</span></button></li>`).join('')}</ul>
-    <article class="histA" id="hist" aria-labelledby="histT"><header><h3 id="histT" tabindex="-1">${T(h.titulo)}</h3><p class="ondeH">${T(h.lugar)}, ${esc(h.anos)}</p>
-      <div class="quem">${h.quem.filter(([q]) => PES.has(q)).map(([q, t]) => chipPessoa(q, T(t))).join('')}</div>
-      <p class="copiaP"><button type="button" class="bt copiaH" data-copiar>Copiar para o WhatsApp</button></p></header>
-      <details class="guia partesH"${largo.matches ? ' open' : ''}><summary>Partes desta história</summary><ol>${caps.map((b, n) => `<li><button type="button" data-parte="${n}"><b>${esc(b.data)}</b><span>${T(b.tit)}</span></button></li>`).join('')}</ol><button type="button" class="lk voltaH" data-indice>Todas as histórias</button></details>
-      <div class="textoH">${h.blocos.map(b => BLOCO[b.t]?.(b) || '').join('')}</div>
-      <footer class="fimH"><div class="tres">${col('O que está firme', h.firme)}${col('O que é versão ou lembrança', h.lado)}${col('O que falta achar', h.falta)}</div>
-        <h4>De onde veio</h4>${h.fontes.map(x => `<p>${T(x)}</p>`).join('')}
-        <p class="proxH">${prox !== h ? `<button type="button" class="bt" data-hist="${esc(prox.slug)}">Próxima: ${T(prox.titulo)}</button>` : ''}<button type="button" class="bt" data-indice>Todas as histórias</button><button type="button" class="bt copiaH" data-copiar>Copiar para o WhatsApp</button><button type="button" class="bt impr" data-imprimir>Imprimir esta história</button></p></footer></article></div>`;
-  segue($('#aba-historias'), '.capH', e => { const n = $$('#hist .capH').indexOf(e); marcaUm($$('.partesH [data-parte]'), b => +b.dataset.parte === n); });
-}
+/* Histórias: uma capa para cada uma e, dentro, a leitura: o texto, as palavras do papel, as fotos e o que ainda é só versão de um lado */
+const HIST = D.historias || [], HORD = [...HIST].sort((a, b) => parseInt(a.anos, 10) - parseInt(b.anos, 10)); // da mais antiga para a mais nova
+let histSel = HIST.length === 1 ? HIST[0].slug : null; // sem escolha, a página mostra as capas
+const { pagHistorias, vaiHist } = (() => {
+  const sec = $('#aba-historias'), comLinks = s => T(s).replace(/\[\[([\w-]+)\|([^\]]+)\]\]/g, (_, k, t) => pagina.elo(k, t)), paras = l => l.map(x => `<p>${comLinks(x)}</p>`).join(''), so1 = HIST.length === 1;
+  const docsDaH = h => [...new Set([...h.blocos.flatMap(b => [...(b.docs || []), b.doc]), ...[...JSON.stringify(h.blocos).matchAll(/\[\[([\w-]+)\|/g)].map(m => m[1])])].map(k => DOCS.get(k)).filter(foto);
+  const gente = h => h.quem.filter(([q]) => PES.has(q)), corDe = h => 't' + (gente(h).map(([q]) => ramo(q)).find(Boolean) || 0);
+  const nomesDe = h => gente(h).map(([q]) => T(primeiro(q))).join(', ').replace(/, ([^,]*)$/, ' e $1');
+
+  /* A capa: um pedaço de um papel da história, na cor do ramo. Sem foto, são as palavras de alguém que estava lá. */
+  const docDaCapa = h => docsDaH(h).map(d => [Math.abs(Math.log(pagina.proporcao(d) / 1.7)) + Math.max(0, Math.log(1120 / pagina.largo(d))) / 2, d]).sort((a, b) => a[0] - b[0])[0]?.[1]; // perto do formato da capa e grande o bastante para não borrar
+  function capa(h) {
+    const d = docDaCapa(h), c =h.blocos.find(b => b.t === 'cita')?.x[0] || h.resumo;
+    return `<span class="capaF ${corDe(h)}">${d ? `<span class="pap" data-foto="${esc(d.slug)}"></span>` : `<q>${T(c.length > 130 ? c.slice(0, 120).replace(/\s+\S*$/, '') + '\u2026' : c)}</q>`}</span>`;
+  }
+  const cartao = (h, forte) => `<li${forte ? ' class="forte"' : ''}><button type="button" data-hist="${esc(h.slug)}">${capa(h)}<span class="hsTx"><small>${esc(h.anos)}</small><b>${T(h.titulo)}</b><span>${T(h.resumo)}</span>${gente(h).length ? `<em class="${corDe(h)}"><i></i>${nomesDe(h)}</em>` : ''}</span></button></li>`;
+  const capas = () => `<div class="pg">${pagina.cabeca('Histórias', 'O que os papéis contam quando a gente lê até o fim.')}<ul class="hsL">${[HIST[0], ...HORD.filter(h => h !== HIST[0])].map((h, i) => cartao(h, !i)).join('')}</ul></div>`;
+
+  /* ---------- A leitura ---------- */
+  function fotos(ds) { // em fileiras da mesma altura, cada papel no seu formato
+    const l = ds.map(k => DOCS.get(k)).filter(d => d && foto(d)), filas = []; let soma = 9; for (const d of l) { const p = pagina.forma(d); if (soma + p > 5.4 && soma > 1.4) { filas.push([]); soma = 0; } filas[filas.length - 1].push(d); soma += p; }
+    return filas.map(f => `<div class="hsF" style="--s:${n2(f.reduce((a, d) => a + pagina.forma(d), 0))}">${f.map(d => `<button type="button" data-doc="${esc(d.slug)}" style="--p:${n2(pagina.forma(d))}">${pagina.papel(d)}<span>${T(d.titulo)}</span></button>`).join('')}</div>`).join('');
+  }
+  let mostrados; // papéis que já apareceram nesta leitura: a mesma foto não se repete ao lado da citação
+  const BLOCO = {
+    cap: b => `<h3 class="hsC"><small>${esc(b.data)}${b.sub ? `, ${esc(b.sub)}` : ''}</small>${T(b.tit)}</h3>`,
+    p: b => paras(b.x),
+    cita: b => { const d = DOCS.get(b.doc), f = d && foto(d) && !mostrados.has(d.slug); if (f) mostrados.add(d.slug); return `<figure class="hsQ"><blockquote>${b.x.map(x => `<p>${T(x)}</p>`).join('')}</blockquote>${f ? `<button type="button" class="hsM" data-doc="${esc(d.slug)}" tabindex="-1" aria-hidden="true">${pagina.papel(d)}</button>` : ''}<figcaption>${T(b.de)}${d ? `${/[.!?]$/.test(b.de) ? '' : '.'} ${pagina.elo(b.doc, foto(d) ? 'Ver a página' : 'Ver o papel')}` : ''}</figcaption></figure>`; },
+    saiba: b => `<aside class="hsS"><h4>${T(b.tit)}</h4>${paras(b.x)}</aside>`,
+    papel: b => { b.docs.forEach(k => mostrados.add(k)); return fotos(b.docs); },
+    candidatos: b => `<div class="hsH">${b.l.map((x, i) => `<section class="h-${i % 3 + 1}"><h4>${T(x.n)}</h4><p><b>${T(x.f)}</b></p><p>${T(x.x)}</p><small>${T(x.v)}</small></section>`).join('')}</div>`,
+    linha: b => `<ol class="hsT">${b.l.map(x => `<li class="h-${x.h && b.nomes?.[x.h - 1] ? (x.h - 1) % 3 + 1 : 0}${x.fraco ? ' hsDuv' : ''}"><span>${esc(x.data)}${x.sub ? `<small>${esc(x.sub)}</small>` : ''}</span><div>${x.h && b.nomes?.[x.h - 1] ? `<b>${T(b.nomes[x.h - 1])}${x.duv ? '?' : ''}</b>` : ''}<p>${comLinks(x.x)}</p>${x.como ? `<small>${comLinks(x.como)}</small>` : ''}</div></li>`).join('')}</ol>`,
+    conta: b => `<div class="hsN"><table><caption class="so-fala">${T(b.tit || 'Conta')}</caption>${b.l.map(([a, n]) => `<tr><th scope="row">${T(a)}</th><td>${esc(n)}</td></tr>`).join('')}</table>${(b.f || []).map(x => `<p>${T(x)}</p>`).join('')}</div>`
+  };
+  function leitura(h) {
+    const caps = h.blocos.filter(b => b.t === 'cap'), prox = HORD[(HORD.indexOf(h) + 1) % HORD.length], col = (t, s, l) => l?.length ? `<section>${selo(s)}<h4>${t}</h4>${l.map(x => `<p>${T(x)}</p>`).join('')}</section>` : ''; mostrados = new Set();
+    return `<div class="pg hsP">${so1 ? '' : `<button type="button" class="bt hsV" data-capas>${icone('volta')}Todas as histórias</button>`}<article id="hist" aria-labelledby="histT">
+      <header class="hsA"><p>${T(h.lugar)}, ${esc(h.anos)}</p><h2 id="histT" tabindex="-1">${T(h.titulo)}</h2><p class="rs1">${T(h.resumo)}</p>
+        ${gente(h).length ? `<div class="hsG" role="group" aria-label="Quem aparece">${gente(h).map(([q, t]) => pagina.pessoa(q, T(t))).join('')}</div>` : ''}<div class="hsB">${pagina.btCopia('data-copiar', 'Copiar o texto')}</div></header>
+      ${docsDaH(h).length ? `<div class="hsK"></div>` : ''}
+      <div class="hsX">${caps.length > 1 ? `<nav class="hsI" aria-label="Partes desta história"><button type="button" data-partes aria-expanded="false"><span>Partes desta história</span>${icone('seta')}</button><ol>${caps.map((b, n) => `<li><button type="button" data-parte="${n}"><small>${esc(b.data)}</small><span>${T(b.tit)}</span></button></li>`).join('')}</ol></nav>` : ''}
+        <div class="hsY">${h.blocos.map(b => BLOCO[b.t]?.(b) || '').join('')}</div></div>
+      <footer class="hsZ"><div class="hs3">${col('O que está firme', 'provado', h.firme)}${col('O que é versão ou lembrança', 'provavel', h.lado)}${col('O que falta achar', 'falta', h.falta)}</div>
+        ${h.fontes?.length ? `<div class="hsO"><h4>De onde veio</h4>${h.fontes.map(x => `<p>${T(x)}</p>`).join('')}</div>` : ''}
+        <div class="pgF"><div>${pagina.btCopia('data-copiar', 'Copiar o texto')}<button type="button" class="bt impr" data-imprimir>${icone('imprimir')}Imprimir esta história</button></div></div></footer></article>
+      ${prox !== h ? `<div class="hsW"><p>Próxima história</p><ul class="hsL">${cartao(prox, true)}</ul></div>` : ''}</div>`;
+  }
+  /* Na leitura, a capa vai de ponta a ponta quando a foto aguenta. A foto menor não é esticada: aparece o papel inteiro, solto, no tamanho dele. A conta muda com a janela. */
+  function poeCapa() {
+    const k = $('.hsK', sec), h = k?.clientWidth && HIST.find(x => x.slug === histSel); if (!h) return; const d = docDaCapa(h), w = pagina.largo(d), cheia = String(w * 1.2 >= k.clientWidth); if (k.dataset.cheia === cheia) return;
+    k.dataset.cheia = cheia; k.innerHTML = cheia === 'true' ? capa(h) : `<span class="hsSo" style="--p:${n2(pagina.forma(d))};--w:${w}px">${pagina.papel(d)}</span>`; pagina.olha(sec);
+  }
+  addEventListener('resize', poeCapa);
+  let yCapas = 0; // onde a pessoa estava nas capas, para voltar ao mesmo lugar
+  const partes = abre => { const n = $('.hsI', sec); if (!n) return; n.classList.toggle('hsAb', abre); $('[data-partes]', n).setAttribute('aria-expanded', abre); };
+  function pinta() {
+    const h = HIST.find(x => x.slug === histSel); if (!HIST.length) return; sec.innerHTML = h ? leitura(h) : capas(); sec.onscroll = null;
+    pagina.estreia(sec); pagina.olha(sec); if (!h) return; poeCapa();
+    const caps = h.blocos.filter(b => b.t === 'cap'), dito = $('[data-partes] span', sec), l = $$('.hsI [data-parte]', sec), alvos = $$('.hsC', sec), ol = $('.hsI ol', sec); if (!l.length) return;
+    pagina.segue(sec, '.hsC', e => {
+      const n = alvos.indexOf(e); if (ol.dataset.n === String(n)) return; ol.dataset.n = n; dito.textContent = n < 0 ? 'Partes desta história' : troca(caps[n].tit); l.forEach((b, i) => i === n ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
+      const b = l[n]; if (b && ol.scrollHeight > ol.clientHeight) ol.scrollTop = b.offsetTop - ol.clientHeight / 2;
+    });
+  }
+  function mostra(k, y = 0) { // troca de capas para leitura e de volta, dentro da mesma página
+    if (!histSel && estado.aba === 'historias') yCapas = sec.scrollTop; histSel = k;
+    if (estado.aba === 'historias') { pinta(); if (!calmo()) $('.pg', sec).animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.23,1,.32,1)' }); } else { feitas.delete('historias'); aba('historias'); }
+    sec.scrollTop = y;
+  }
+  sec.volta = () => { if (!histSel || so1 || sec.scrollTop > 40) return false; const k = histSel; mostra(null, yCapas); $(`[data-hist="${CSS.escape(k)}"]`, sec)?.focus({ preventScroll: true }); return true; }; // tocar de novo na aba sobe; já no alto, volta para as capas
+  sec.addEventListener('click', e => {
+    const b = e.target.closest('[data-parte],[data-partes],[data-capas]'); if (!b) { partes(false); return; }
+    if (b.dataset.capas !== undefined) { sec.scrollTop = 0; sec.volta(); } else if (b.dataset.partes !== undefined) partes(b.getAttribute('aria-expanded') !== 'true');
+    else { partes(false); $$('.hsC', sec)[+b.dataset.parte].scrollIntoView({ block: 'start', behavior: pagina.rola() }); }
+  });
+  sec.addEventListener('keydown', e => { if (e.key === 'Escape' && $('.hsI.hsAb', sec)) { partes(false); $('[data-partes]', sec).focus(); } });
+  return { pagHistorias: pinta, vaiHist(k) { if (visor.open) visor.close(); mostra(k); $('#histT')?.focus({ preventScroll: true }); } };
+})();
 PAGINAS.historias = pagHistorias;
-function vaiHist(k) { if (visor.open) visor.close(); histSel = k; guarda.poe('historia', k); feitas.delete('historias'); if (estado.aba === 'historias') { pagHistorias(); feitas.add('historias'); } else aba('historias'); $('#hist')?.scrollIntoView({ block: 'start' }); $('#histT')?.focus({ preventScroll: true }); }
 document.addEventListener('click', e => { const b = e.target.closest('[data-hist]'); if (b && !b.closest('#busca')) { e.preventDefault(); vaiHist(b.dataset.hist); } });
-document.addEventListener('click', e => {
-  const b = e.target.closest('[data-parte],[data-indice]'), anda = calmo() ? 'auto' : 'smooth'; if (!b) return;
-  if (b.dataset.parte) { const g = b.closest('details'); if (!largo.matches) g.open = false; $$('#hist .capH')[+b.dataset.parte].scrollIntoView({ block: 'start', behavior: anda }); }
-  else { $('#aba-historias').scrollTo({ top: 0, behavior: anda }); $('.indiceH [aria-current]')?.focus({ preventScroll: true }); }
-});
 const histDe = pos => HIST.filter(h => h.liga.includes(pos));
 
 /* O texto da história pronto para colar no WhatsApp: *negrito*, _itálico_ e > citação, sem os links dos papéis */
@@ -61,8 +103,6 @@ async function copia(t) { // aberto direto do disco, alguns navegadores não tê
   let foi = false; try { foi = document.execCommand('copy'); } catch { /* sem jeito */ }
   c.remove(); foco?.focus({ preventScroll: true }); return foi;
 }
-document.addEventListener('click', async e => {
-  const b = e.target.closest('[data-copiar]'), h = b && HIST.find(x => x.slug === histSel); if (!h) return;
-  b.setAttribute('aria-live', 'polite'); b.textContent = await copia(textoZap(h)) ? 'Copiado! Agora cole no WhatsApp' : 'Não consegui copiar';
-  clearTimeout(b._volta); b._volta = setTimeout(() => { b.textContent = 'Copiar para o WhatsApp'; }, 4000);
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-copiar]'), h = b && HIST.find(x => x.slug === histSel); if (h) pagina.copiaDe(b, () => textoZap(h), 'Copiado. Cole na conversa');
 });

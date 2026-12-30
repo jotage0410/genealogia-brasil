@@ -1,0 +1,204 @@
+/* Pôr parente: a janela em passos, a lista "Anotados aqui", o aviso com Desfazer e o selo na ficha e no cartão.
+   A janela é um <dialog> do tamanho da tela, transparente: o véu e a folha são dela, para os dois andarem juntos. */
+#anota{position:fixed;inset:0;width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;overflow:hidden;overflow:clip;background:none;color:var(--tinta)}
+#anota[open]{display:grid;place-items:center}
+#anota::backdrop{background:none}
+.veuA{position:absolute;inset:0;background:var(--veu);animation:aparece .24s var(--sai);transition:opacity .22s}
+.saindo .veuA{opacity:0;pointer-events:none}
+.fA{position:relative;display:flex;flex-direction:column;width:min(528px,calc(100vw - 32px));height:min(632px,calc(100dvh - 32px));overflow:hidden;border-radius:28px;background:var(--folha);box-shadow:var(--sombraG)}
+.altoA{flex:none;display:flex;align-items:center;justify-content:space-between;padding:14px 14px 0}
+.alcaA{display:none}
+.redA{position:relative;flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:999px;background:var(--folha2);color:var(--tinta2);transition:transform .12s var(--sai),background-color .15s,opacity .15s}
+.redA::after{content:"";position:absolute;inset:-5px}
+.redA .ic{width:18px;height:18px;stroke-width:2}
+.redA:active{transform:scale(.92);background:var(--aperta)}
+.redA.sem{opacity:0;visibility:hidden}
+.miolo{flex:1;min-height:0;display:flex;flex-direction:column;padding:4px 32px 28px;overflow:hidden auto;overscroll-behavior:contain}
+.perg h2{font-size:30px;line-height:1.1;letter-spacing:-.01em;text-wrap:balance}
+.perg h2:focus-visible{outline:none}
+.subA{margin-top:8px;font-size:16px;line-height:1.42;color:var(--tinta2);text-wrap:balance}
+#anota .lk{position:relative;font-weight:500;line-height:inherit}#anota .lk::after{content:"";position:absolute;inset:-11px -6px}
+.resp{flex:1 0 auto;display:flex;flex-direction:column}
+
+/* O desenho da ligação. Os cartões seguem os da árvore: a cor é do ramo, a borda diz a firmeza */
+.ligA{position:relative;flex:none;margin:24px 0 22px}
+.ligA>svg{position:absolute;inset:0;overflow:visible}
+.ligA>svg path{fill:none}
+.ligA>svg path{stroke:var(--fio2);stroke-width:1.5;stroke-linecap:round}
+.ligA>svg .nv{stroke:var(--t)}
+.noA{position:absolute;display:flex;flex-direction:column;justify-content:center;gap:1px;padding:5px 12px;border-radius:14px;background:var(--c);color:var(--f);text-align:center;line-height:1.2}
+.noA b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font:600 15px/1.2 var(--nome);letter-spacing:-.005em;overflow-wrap:break-word;text-wrap:balance}
+.noA small{font-size:12.5px;opacity:.85}
+.noA.n-raiz{background:var(--tinta);color:var(--fundo)}
+.noA.n-provavel{background:var(--c2)}
+.noA.n-familia{background:var(--folha);box-shadow:inset 0 0 0 1.2px var(--t)}
+.noA.n-pista{background:none;border:1.2px dashed var(--t)}
+.vagoA{align-items:center;gap:3px;border:1.4px dashed var(--t);background:var(--folha);color:var(--f);font-size:14.5px;font-weight:500;text-wrap:balance;transition:transform .12s var(--sai),background-color .15s}
+.vagoA .ic{width:18px;height:18px;stroke-width:2}
+.vagoA:active{transform:scale(.96);background:var(--c)}
+.novoA{border:1.4px dashed var(--t);background:var(--folha)}
+.novoA i{font:600 19px/1 var(--nome)}
+.novoA span{font-size:13px}
+.novoA.tem{flex-direction:row;align-items:center;gap:8px;border-style:solid;text-align:left}
+.novoA .selo-f{width:15px;height:15px}
+
+/* Campos. 17 pontos: abaixo de 16 o iPhone aumenta a página inteira ao tocar */
+.cpA{display:block}
+.cpA+.cpA{margin-top:14px}
+.cpA label{display:block;margin:0 2px 6px;font-size:14.5px;font-weight:500}
+.cpA :is(input,textarea),.buscaA input{display:block;width:100%;height:50px;margin:0;padding:0 16px;border:0;border-radius:14px;background:var(--folha2);color:var(--tinta);font:400 17px/1.35 var(--ui);-webkit-appearance:none;appearance:none;transition:box-shadow .15s}
+.cpA textarea{height:auto;min-height:50px;padding:13px 16px;resize:none}
+.cpA .nomeA{height:58px;font:600 21px/1.2 var(--nome);letter-spacing:-.01em}
+.cpA ::placeholder,.buscaA ::placeholder{color:var(--tinta2);opacity:.8}
+.cpA .nomeA::placeholder{font-weight:400;font-size:18px}
+#anota :is(input,textarea):focus-visible{outline:none;box-shadow:0 0 0 2.5px var(--acao)}
+.nomeA[aria-invalid]{box-shadow:0 0 0 2px var(--t,var(--acao))}
+.dizA{display:flex;align-items:center;gap:7px;min-height:26px;padding:5px 2px 0;font-size:14px;line-height:1.35;color:var(--tinta2)}
+.dizA .ic{width:16px;height:16px;stroke-width:2;color:var(--acao)}
+.dizA.olha{color:var(--tinta)}.dizA.olha .ic{color:#c27a12}
+.resp>.seg{align-self:flex-start;margin-top:14px}
+.resp>.seg button{min-width:96px;min-height:36px;font-size:15px}
+.sobreA{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.sobreA button{min-height:36px;padding:0 15px;border-radius:999px;background:var(--escolha);color:var(--acao);font-size:15px;font-weight:500;transition:transform .12s var(--sai)}
+.sobreA button::before{content:"+ "}
+.sobreA button:active{transform:scale(.96)}
+.jaA{display:flex;align-items:center;gap:14px;margin-top:16px;padding:13px 14px 13px 18px;border-radius:18px;background:var(--folha2);font-size:15px;line-height:1.38;animation:aparece .2s var(--sai)}
+.jaA p{flex:1}
+.jaA b{font:600 16px/1.3 var(--nome)}
+.jaA .bt{background:var(--folha);box-shadow:0 0 0 .5px var(--fio2)}
+.perA{display:block;padding:14px 16px 14px 18px}
+.perA .seg{margin-top:11px;background:var(--folha)}.perA .seg button{min-width:0;min-height:38px;padding:0 16px;font-size:15px}.perA .seg button[aria-pressed=true]{background:var(--acao);color:var(--naAcao);box-shadow:none}
+
+/* Respostas prontas: um toque responde e segue */
+.ops{display:grid;gap:10px}
+.ligA[hidden]+.resp{margin-top:22px}
+[data-tela=como] .ligA{margin-block:clamp(22px,7vh,64px) auto}[data-tela=como] .resp{display:none}
+.op2{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:10px 16px 10px 18px;border-radius:18px;background:var(--folha2);line-height:1.3;transition:transform .12s var(--sai),background-color .15s}
+.op2>span{flex:1;min-width:0}
+.op2 b{display:block;font-size:17px;font-weight:600;letter-spacing:-.005em}
+.op2[data-outro] b{font-family:var(--nome)}.op2[data-outro=""] b{font-family:var(--ui)}
+.op2 small{display:block;margin-top:2px;font-size:14px;color:var(--tinta2)}
+.op2>.ic{width:18px;height:18px;color:var(--tinta2)}
+.op2:active{transform:scale(.98);background:var(--aperta)}
+.op2.era{box-shadow:inset 0 0 0 2px var(--acao)}
+.cor{flex:none;width:12px;height:12px;border-radius:6px;background:var(--t)}
+.cor.vazia{background:none;border:1.5px dashed var(--tinta2)}
+
+/* De quem? */
+[data-tela=quem] .miolo{padding-bottom:0;overflow:hidden}
+[data-tela=quem] .resp{flex:1;min-height:0}
+.buscaA{position:relative;flex:none}
+.buscaA .ic{position:absolute;left:16px;top:15px;color:var(--tinta2);pointer-events:none}
+.buscaA input{padding-left:46px}
+#anotaL{flex:1;min-height:0;margin:6px -12px 0;padding:0 0 12px;overflow-y:auto;overscroll-behavior:contain}
+#anotaL .gr{top:0}
+#anotaL .vazio{padding:26px 16px;text-align:center;color:var(--tinta2);text-wrap:balance}
+
+/* O pé: a resposta principal */
+.peA{flex:none;display:grid;gap:8px;padding:12px 32px 28px}
+.peA .bt{min-height:50px;font-size:17px;font-weight:600;border-radius:16px}
+.peA .bt:not(.forte){font-weight:500}
+.peA .leveA{min-height:40px;background:none;color:var(--acao);font-size:16px}
+[data-tela=quem] .peA{padding:0;border-top:1px solid var(--fio)}
+.pilhaA{display:flex;align-items:center;gap:12px;min-height:60px;padding:0 24px 0 32px;font-size:16px;font-weight:500;transition:background-color .15s}
+.pilhaA span{flex:1}.pilhaA b{min-width:26px;padding:0 8px;border-radius:999px;background:var(--folha2);font-size:14px;line-height:26px;text-align:center;font-variant-numeric:tabular-nums}
+.pilhaA .ic{color:var(--tinta2)}.pilhaA .ic:last-child{width:18px;height:18px}
+.pilhaA:active{background:var(--toque)}
+
+/* Anotados aqui */
+.listaA{margin:0 -12px}
+.listaA li{display:flex;align-items:center;gap:8px;padding-right:12px;border-radius:16px}
+.listaA li+li .vaiA{box-shadow:0 -1px 0 var(--fio)}
+.vaiA{flex:1;min-width:0;display:flex;align-items:center;gap:14px;min-height:62px;padding:8px 0 8px 14px;line-height:1.3}
+.vaiA b{display:block;font:600 17px/1.25 var(--nome)}
+.vaiA small{display:block;margin-top:2px;font-size:14px;color:var(--tinta2)}
+.vaiA:active{opacity:.6}
+.avisoA{display:flex;gap:10px;margin:14px 0;padding:12px 16px;border-radius:16px;background:var(--folha2);font-size:15px;line-height:1.4;color:var(--tinta)}
+.avisoA .ic{color:#c27a12}
+.arqA{position:relative;align-self:flex-start;margin-top:14px;cursor:pointer}
+.arqA input{position:absolute;inset:0;opacity:0;font-size:16px;cursor:pointer}
+.arqA:focus-within{outline:2.5px solid var(--acao);outline-offset:2px}
+
+/* O aviso com botões, no lugar do recado */
+#avisoA{position:fixed;z-index:47;left:50%;bottom:calc(var(--faixa) + 8px);transform:translateX(-50%);display:flex;align-items:center;gap:6px;width:max-content;max-width:calc(100vw - 24px);padding:10px 10px 10px 22px;border-radius:26px;background:var(--tinta);color:var(--fundo);box-shadow:var(--sombraG);transition:opacity .22s var(--sai),transform .3s var(--sai)}
+#avisoA p{min-width:0;margin-right:10px;line-height:1.3}
+.folgaA::after{content:"";display:block;height:var(--folga)} /* o espaço que deixa o cartão novo sair de baixo do aviso */
+#avisoA b{display:block;font-size:15px;font-weight:600}
+#avisoA small{display:block;font-size:13px;opacity:.72}
+#avisoA button{flex:none;min-height:36px;padding:0 15px;border-radius:999px;background:color-mix(in srgb,var(--fundo) 16%,transparent);font-size:14.5px;font-weight:600;white-space:nowrap;transition:transform .12s var(--sai)}
+#avisoA button:active{transform:scale(.95)}
+#avisoA button:focus-visible{outline-color:var(--luz)}
+#avisoA.foi{opacity:0;transform:translate(-50%,12px)}
+@starting-style{#avisoA{opacity:0;transform:translate(-50%,12px)}}
+#anota #avisoA{bottom:24px}
+.anelA{position:fixed;z-index:24;border-radius:16px;box-shadow:0 0 0 3px var(--acao);pointer-events:none;opacity:0}
+
+/* Na ficha e no cartão da Família */
+.minhaA{margin:20px 0 4px;padding:14px 16px 16px;border-radius:18px;background:var(--escolha)}
+.minhaA p{display:flex;align-items:center;gap:12px;margin:0;font-size:15.5px;line-height:1.35}
+.minhaA p .ic{color:var(--acao)}
+.minhaA b{font-weight:600}
+.minhaA small{display:block;font-size:13.5px;color:var(--tinta2)}
+.minhaA>div{display:flex;gap:8px;margin-top:12px}
+.minhaA .bt{flex:1;padding-inline:8px;background:var(--folha)}
+.cx .tx::after,.cx.foco .rel::after{display:block;color:var(--acao);font:500 .8em/1.35 var(--ui)}
+.cx.foco .rel::after{margin-top:2px;font-size:.88em}.cx.foco .tx::after{content:none}
+#bAnotados small{display:block;margin-top:1px;font-size:12.5px;color:var(--tinta2)}
+
+@media (hover:hover) and (pointer:fine){
+  .redA:hover,.op2:hover{background:var(--aperta)}
+  .vagoA:hover{background:var(--c2)}
+  .pilhaA:hover,.listaA li:hover{background:var(--toque)}
+  .jaA .bt:hover:not(:disabled),.minhaA .bt:hover:not(:disabled){background:var(--folha2)}
+}
+@media (max-height:640px) and (min-width:760px){.miolo{padding-bottom:16px}.ligA{margin:16px 0}.perg h2{font-size:26px}}
+
+/* Celular: folha inteira. --vv e --vt dizem o pedaço que o teclado deixou livre */
+@media (max-width:759px){
+  #anota[open]{place-items:end stretch;height:var(--vv,100dvh);top:var(--vt,0);bottom:auto}
+  .veuA{inset:-50vh 0;animation:none;transition:none}.saindo .veuA{opacity:1}
+  .fA{width:100%;height:calc(100% - 10px - env(safe-area-inset-top));border-radius:28px 28px 0 0;will-change:transform}
+  .fA::after{content:"";position:absolute;top:100%;left:0;right:0;height:50vh;background:var(--folha)}
+  .altoA{position:relative;padding:14px 14px 2px;touch-action:none}
+  .alcaA{display:block;position:absolute;top:8px;left:50%;width:38px;height:5px;margin-left:-19px;border-radius:3px;background:var(--fio2)}
+  .redA{width:36px;height:36px}.redA::after{inset:-4px}
+  .miolo{padding:6px 20px 24px}.perg h2{font-size:28px}
+  .peA{padding:10px 20px calc(16px + env(safe-area-inset-bottom))}
+  .baixa .peA{padding-bottom:12px}
+  .baixa:is([data-tela=nome],[data-tela=datas]) .ligA{display:none}.baixa .perg h2{font-size:24px}.baixa .perg{margin-bottom:14px}
+  .resp>.seg{align-self:stretch}.resp>.seg button{min-height:44px;font-size:16px}
+  .sobreA button{min-height:44px;font-size:16px}.perA .seg{display:flex}.perA .seg button{flex:1;min-height:44px}
+  .op2{min-height:68px}
+  .noA{padding:5px 8px}
+  .pilhaA{padding:0 16px 0 20px;min-height:calc(60px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom)}
+  .minhaA .bt{min-height:44px}
+  #avisoA{left:12px;right:12px;bottom:calc(var(--faixa) + 10px);width:auto;max-width:none;transform:none;padding:8px 8px 8px 18px;border-radius:24px}
+  #avisoA p{flex:1;margin-right:2px}#avisoA b{font-size:14.5px}#avisoA button{min-height:44px;padding:0 12px;font-size:14px}
+  #avisoA.foi{transform:translateY(12px)}
+  @starting-style{#avisoA{opacity:0;transform:translateY(12px)}}
+  #anota #avisoA{bottom:calc(16px + env(safe-area-inset-bottom))}#anota:not(.rasa) #avisoA{bottom:calc(var(--pe,16px) + 6px)}
+}
+@media (prefers-contrast:more){.fA{box-shadow:0 0 0 1px var(--fio2)}.op2,.cpA :is(input,textarea){box-shadow:inset 0 0 0 1px var(--fio2)}}
+@media print{.folgaA::after,#anota,#avisoA,.anelA,.minhaA>div{display:none!important}}
+/* Pouca altura, como no celular deitado com o teclado aberto: a folha toma a tela toda, o título sobe para a linha dos botões, o desenho sai e "Continuar" fica ao lado do campo.
+   Quem põe a classe é o js/5b-adicionar.js: no iPhone o teclado não muda o tamanho da página, só o do pedaço que se vê. */
+#anota.rasa[open]{place-items:stretch;height:var(--vv,100dvh);top:var(--vt,0);bottom:auto}
+.rasa .fA{display:grid;grid-template:46px minmax(0,1fr)/minmax(0,1fr) auto;width:100%;height:100%;border-radius:0}
+.rasa .altoA{grid-column:1/-1;padding:5px max(10px,env(safe-area-inset-right)) 5px max(10px,env(safe-area-inset-left))}
+.rasa .alcaA{display:none}
+.rasa .perg h2{position:absolute;top:0;left:56px;right:56px;overflow:hidden;font-size:19px;line-height:46px;text-align:center;text-overflow:ellipsis;white-space:nowrap}
+.rasa .miolo{padding:2px 14px 12px max(16px,env(safe-area-inset-left))}
+.rasa .perg{margin-bottom:8px}
+.rasa .subA{margin-top:0;font-size:14.5px}
+.rasa .resp>.avisoA:first-child{margin-top:0}
+.rasa:not([data-tela=como]) .ligA{display:none}
+.rasa[data-tela=como] .ligA{margin-block:4px auto}
+.rasa .ligA[hidden]+.resp{margin-top:0}
+.rasa .cpA .nomeA{height:50px;font-size:19px}
+.rasa .cpA :is(input,textarea){scroll-margin:6px}
+.rasa .peA{align-content:start;width:min(236px,38vw);padding:2px max(16px,env(safe-area-inset-right)) 12px 0;overflow-y:auto}
+.rasa[data-tela=nome] .peA{padding-top:31px}
+.rasa .peA .bt{padding-inline:12px;line-height:1.2}
+.rasa[data-tela=quem] .miolo{padding-bottom:0}
+.rasa[data-tela=quem] .peA{border-top:0;padding:2px max(16px,env(safe-area-inset-right)) 0 0}
+.rasa .pilhaA{min-height:50px;padding:0 14px;border-radius:14px;background:var(--folha2)}

@@ -1,0 +1,225 @@
+/* A casca: o que fica em volta da árvore. Tudo flutua em vidro sobre o desenho, em três cantos em cima e três embaixo.
+   As duas barras são grades de três colunas, "1fr auto 1fr": o meio fica no meio e nenhum lado consegue passar por cima dele. */
+.vd{background:var(--vidro);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);box-shadow:var(--sombra);border-radius:999px}
+.vistas.vd,.partes.vd{background:var(--trilho)}
+.topo,.barra{position:fixed;z-index:30;left:0;right:0;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;padding:12px var(--bordaD) 12px var(--bordaE);pointer-events:none}
+.topo{top:0}.barra{bottom:0}
+.topo>*,.barra>*{position:relative}
+.topo .vd,.barra .vd{pointer-events:auto}
+/* nas páginas de texto, as letras somem por baixo dos comandos em vez de bater neles */
+.topo::before,.barra::before{content:"";position:absolute;inset:0 0 -14px;background:linear-gradient(var(--fundo) 45%,transparent);opacity:0;transition:opacity .2s}
+.barra::before{inset:-14px 0 0;background:linear-gradient(transparent,var(--fundo) 55%)}
+body:not([data-aba=arvore]) :is(.topo,.barra)::before{opacity:1}
+body:not([data-aba=arvore]) #controles,body:not([data-aba=arvore]) .ctlL{display:none}
+body:not([data-aba=arvore]) .topo-acoes{grid-column:3}
+body:not([data-aba=arvore]) .partes{grid-column:2}
+.so-cel{display:none!important}
+
+/* A página que não roda (prévia de arquivo, navegador velho) mostra só o aviso. Nada de botão que não responde */
+html:not([data-js]) body>:not(.semjs),[data-js] .semjs{display:none!important}
+html:not([data-js]) body{position:static;height:auto;overflow:auto}
+.semjs{max-width:620px;margin:0 auto;padding:max(40px,9vh) 24px 48px;font-size:19px;line-height:1.5;color:var(--tinta2)}
+.semjs h1{margin-bottom:14px;font-size:38px;line-height:1.12;letter-spacing:-.01em;color:var(--tinta);text-wrap:balance}
+.semjs .semjs1{margin-bottom:6px;font-size:23px;line-height:1.35;font-weight:600;color:var(--tinta)}
+.semjs ul{margin:26px 0;padding:0;list-style:none;border-top:1px solid var(--fio)}
+.semjs li{padding:14px 0;border-bottom:1px solid var(--fio)}
+.semjs li b{display:block;font-weight:600;color:var(--tinta)}
+
+/* Pelo teclado, o primeiro Tab da página: pula a lista de nomes */
+.pula{position:fixed;z-index:60;top:12px;left:50%;transform:translateX(-50%);display:flex;gap:8px}
+.pula:not(:focus-within){width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.pula button{min-height:44px;padding:0 18px;border-radius:999px;background:var(--folha);box-shadow:var(--sombraG);font-size:15px;font-weight:600;white-space:nowrap}
+
+/* Título */
+.titulo-p{justify-self:start;display:flex;align-items:center;max-width:100%;min-width:0;height:44px;padding:0 6px}
+.topo h1{min-width:0;font-size:19px;line-height:1.1;letter-spacing:-.015em}
+.topo h1 button{display:block;max-width:100%;padding:8px 13px;border-radius:999px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:transform .12s var(--sai)}
+.topo h1 button:active{transform:scale(.98)}
+.topo h1.duas button{padding-block:3px;white-space:normal;font-size:14.5px;line-height:1.16;letter-spacing:-.005em}
+.topo h1.duas span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;text-wrap:balance}
+#aOutra,#bInteira{flex:none;display:flex;align-items:center;gap:7px;height:32px;padding:0 10px;border-radius:999px;background:var(--toque);color:var(--tinta);font-size:14px;font-weight:500;white-space:nowrap;-webkit-user-select:none;user-select:none;transition:background-color .15s,transform .12s var(--sai)}
+#aOutra:active,#bInteira:active{transform:scale(.96)}#aOutra .ic,#bInteira .ic{width:18px;height:18px}
+#aOutra span,#bInteira span{max-width:210px;overflow:hidden;text-overflow:ellipsis}
+.titulo-p.so-desenho :is(#aOutra,#bInteira) span{display:none}.titulo-p.so-desenho :is(#aOutra,#bInteira){padding:0 7px}
+#aOutra[hidden],#bInteira[hidden]{display:none}
+
+/* As cinco vistas: a peça clara desliza até a escolhida */
+.vistas{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(76px,1fr);height:44px;padding:4px}
+.vistas .dedo{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/5);border-radius:999px;background:var(--dedo);box-shadow:0 0 0 .5px var(--fio),0 2px 6px rgba(0,0,0,.12)}
+.vistas button,.partes button{position:relative;border-radius:999px;padding:0 12px;font-size:14.5px;font-weight:500;text-align:center;white-space:nowrap;transition:transform .12s var(--sai),background-color .15s,color .15s}
+.vistas button::after{content:"";position:absolute;inset:-4px 0}
+.vistas button:active,.partes button:active{transform:scale(.96)}
+.vistas button:focus-visible,.partes button:focus-visible,.lupa button:focus-visible,.ctl button:focus-visible{outline-offset:-2px}
+
+/* Buscar e os redondos */
+.topo-acoes{justify-self:end;display:flex;gap:8px}
+.red,.lup{height:44px;display:flex;align-items:center;justify-content:center;transition:transform .12s var(--sai)}
+.red{width:44px}
+.lup{gap:9px;padding:0 16px 0 14px;font-size:14.5px;color:var(--tinta2)}
+.lup .ic{color:var(--tinta)}.lup kbd{margin-left:18px;font-size:12.5px;letter-spacing:.02em}
+.red:active,.lup:active{transform:scale(.95)}
+.red[aria-expanded=true]{background:var(--dedo)}
+
+/* Embaixo: comandos da vista, partes da página e zoom */
+.ctlL{justify-self:start;min-width:0;max-width:100%}
+.ctl{display:flex;align-items:center}
+.ctlL .ctl{height:44px;padding:0 4px;width:max-content;max-width:100%}
+.passos,.ctlV{display:flex;align-items:center;gap:2px}
+.passos button{display:grid;place-items:center;height:36px;min-width:36px;padding:0 13px;border-radius:999px;font-size:14.5px;font-weight:500;white-space:nowrap;transition:background-color .15s,transform .12s var(--sai)}
+.passos button:has(.ic){padding:0}
+.passos button:active:not(:disabled){transform:scale(.95)}
+.passos button:disabled{opacity:.35}
+.passos output{min-width:84px;font-size:14.5px;text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap}
+.um #ctlArvore:not(.aberta) #aFechar,.um #ctlArvore.aberta #aAbrir{display:none}
+.ctlL .dt-ramo span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.menu .dt-ramo{flex:1;padding-left:10px;font-size:15px}.menu .dt-ramo span{display:block}
+.ctlL select{min-height:36px;background-color:transparent}
+.ctlL .chave{padding:0 10px;font-size:14.5px}
+.partes{display:flex;height:44px;padding:4px}
+.partes .ic{display:none}
+.partes button{padding:0 14px}
+.partes button[aria-current]{background:var(--dedo);box-shadow:0 0 0 .5px var(--fio),0 2px 6px rgba(0,0,0,.12)}
+.lupa{justify-self:end;grid-column:3;display:flex;align-items:center;height:44px;padding:0 4px}
+.lupa button{display:grid;place-items:center;width:38px;height:36px;border-radius:999px;transition:background-color .15s,transform .12s var(--sai)}
+.lupa button:active{transform:scale(.94)}
+#zTudo{width:58px;font-size:14px;font-weight:500;font-variant-numeric:tabular-nums;text-align:center}
+#zTudo output{pointer-events:none}
+
+@media (hover:hover) and (pointer:fine){
+  .passos button:hover:not(:disabled),.lupa button:hover,.topo h1 button:hover,.partes button:hover:not([aria-current]),.linhaM:hover,.menu .chave:hover,.op:hover{background:var(--toque)}
+  #aOutra:hover{text-decoration:none;background:var(--aperta)}
+  .red:hover,.lup:hover{background:var(--dedo)}
+}
+
+/* Mapinha e legenda */
+.mapinha{position:absolute;z-index:9;left:var(--bordaE);bottom:var(--faixa);background:var(--folha);border-radius:var(--rCasa);box-shadow:var(--sombra);line-height:0;overflow:hidden}
+.mapinha.sobra{visibility:hidden}
+.mapinha svg{display:block;cursor:pointer;touch-action:none}
+#legenda{position:absolute;z-index:24;top:auto;left:auto;right:var(--bordaD);bottom:var(--faixa);width:max-content;max-width:min(290px,calc(100vw - 24px));padding:0;border:0;border-radius:var(--rCartao);background:var(--folha);box-shadow:var(--sombraG);font-size:14px;line-height:1.35}
+#legenda:not([open]){display:none}
+.com-painel #legenda{right:calc(var(--larg) + 12px)}
+#legenda summary{float:none;display:flex;align-items:center;justify-content:space-between;margin:0;padding:12px 12px 4px 16px;line-height:1.4;font-weight:600;color:var(--tinta);cursor:pointer;list-style:none}
+#legenda summary::-webkit-details-marker{display:none}
+#legenda summary .ic{width:18px;height:18px;color:var(--tinta2)}
+body #legenda #legendaCorpo{position:static;width:auto;max-height:min(56vh,440px);overflow-y:auto;padding:2px 16px 14px;border:0;background:none;overscroll-behavior:contain}
+#legenda li{display:flex;align-items:center;gap:11px;padding:4px 0}
+#legenda .tint{margin-top:8px;padding-top:8px;border-top:1px solid var(--fio)}
+#legenda .tint li{gap:14px;padding-left:9px}
+.casaL{width:30px;height:20px;flex:none;display:block;overflow:visible}
+
+/* Menu: nasce do botão tocado. No celular é uma folha que sobe de baixo */
+.menu{position:fixed;z-index:50;width:316px;max-width:calc(100vw - 24px);max-height:calc(100dvh - 90px);overflow-y:auto;padding:8px;background:var(--folha);border-radius:var(--rFolha);box-shadow:var(--sombraG);overscroll-behavior:contain}
+.menu h2{padding:9px 12px 7px;font:600 14px/1.3 var(--ui);letter-spacing:0;color:var(--tinta2)}
+.menu .chave,.linhaM{display:flex;width:100%;min-height:44px;padding:7px 12px;border-radius:14px;font-size:15px;line-height:1.3;transition:background-color .15s}
+.menu .chave{justify-content:space-between}
+.menu .chave:active,.linhaM:active{background:var(--aperta)}
+.menu .chave small{display:block;margin-top:1px;font-size:12.5px;color:var(--tinta2)}
+.linhaM{align-items:center;gap:13px}
+.linhaM:disabled{opacity:.6}
+.linhaE{padding:9px 12px 8px}
+.linhaE>span{display:block;margin-bottom:7px;font-size:15px}
+.menu .chave+.linhaE,.menu .chave+.linhaE[hidden]+.linhaE{margin-top:4px;border-top:1px solid var(--fio);padding-top:13px}
+.menu .seg button{padding:0 6px}
+/* Quem aparece: a família inteira, um lado só ou a família de um meio-irmão */
+.linhaR{display:flex;align-items:center;gap:14px;margin-bottom:4px;padding-bottom:12px;border-bottom:1px solid var(--fio)}.linhaR[hidden]{display:none}.linhaR>span{flex:none;margin:0}
+.linhaR select{flex:1;min-width:0;height:36px;padding:0 30px 0 12px;border:0;border-radius:10px;background:var(--toque) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='16' fill='none' stroke='%238e8e93' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6l3-3 3 3M3 10l3 3 3-3'/%3E%3C/svg%3E") no-repeat right 10px center;color:var(--tinta);font:inherit;font-size:15px;text-overflow:ellipsis;-webkit-appearance:none;appearance:none;cursor:pointer}
+.menu .ctl{justify-content:center;margin:0 4px 6px;padding:4px;border-radius:18px;background:var(--toque)}
+.menu .ctl .passos,.menu .ctl .ctlV{flex:1;justify-content:space-between}
+.menu .ctl .passos button{min-height:40px;flex:0 1 auto}
+.menu #ctlDatas{flex-wrap:wrap}.menu #ctlDatas>*{flex:1 1 100%}
+.menu .ctl .chave{width:100%;padding-inline:10px;flex-direction:row-reverse;justify-content:space-between}
+.menu .ctl select{flex:1;min-width:0;background-color:transparent}
+.veu{position:fixed;z-index:48;inset:0;background:var(--veu)}
+
+/* Busca */
+#busca{width:min(640px,calc(100vw - 24px));margin:max(12px,11vh) auto auto;border-radius:var(--rFolha);overflow:hidden;background:var(--folha);box-shadow:var(--sombraG)}
+.busca-topo{display:flex;align-items:center;gap:13px;padding:0 10px 0 20px;border-bottom:1px solid var(--fio)}
+.busca-topo .ic{width:22px;height:22px;color:var(--tinta2)}
+.busca-topo input{flex:1;min-width:0;height:62px;padding:0;border:0;font-size:20px;letter-spacing:-.01em;background:none;color:var(--tinta)}
+.busca-topo input:focus-visible{outline:none}
+.busca-topo input::placeholder{color:var(--tinta2);opacity:.85}
+#buscaFecha{min-height:34px;padding:0 13px;border-radius:999px;background:var(--toque);font-size:14px;font-weight:500}
+#buscaLista{max-height:min(62vh,560px);overflow-y:auto;padding:4px 8px 10px;overscroll-behavior:contain}
+.gr{position:sticky;top:-4px;z-index:1;padding:12px 12px 6px;background:var(--folha);font-size:13px;font-weight:500;color:var(--tinta2)}
+.op{display:flex;gap:13px;align-items:center;min-height:50px;padding:6px 12px;border-radius:14px;cursor:pointer;line-height:1.3;content-visibility:auto;contain-intrinsic-size:auto 50px}
+.op[aria-selected=true]{background:var(--escolha)}
+.op>span:last-of-type{min-width:0;flex:1}
+.op .nm-b{display:block;font:600 17px/1.25 var(--nome);letter-spacing:-.005em}
+.op.leve .nm-b{font:500 15px/1.35 var(--ui);letter-spacing:0}
+.op small{display:block;margin-top:1px;font-size:13px;color:var(--tinta2)}
+.op mark{background:none;color:var(--acao)}
+.op .fig{flex:none;width:40px;height:40px;display:grid;place-items:center;border-radius:12px;background:var(--c,var(--folha2));color:var(--tinta2);overflow:hidden}
+.op .fig img{width:100%;height:100%;object-fit:cover;object-position:0 0;display:block}
+.op .fig .selo-f{width:17px;height:17px}
+#buscaVazio{display:grid;justify-items:center;gap:16px;padding:26px 20px 28px;text-align:center;color:var(--tinta2);text-wrap:balance}#buscaVazio[hidden]{display:none}#buscaVazio p{overflow-wrap:anywhere}
+
+/* Recado curto, que some sozinho */
+#recado{position:fixed;z-index:40;left:50%;bottom:calc(var(--faixa) + 6px);transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);padding:11px 18px;border-radius:999px;background:var(--tinta);color:var(--fundo);font-size:14.5px;line-height:1.35;text-align:center;text-wrap:balance;pointer-events:none;box-shadow:var(--sombraG);transition:opacity .3s var(--sai),transform .3s var(--sai)}
+#recado.comBt{display:flex;align-items:center;gap:14px;max-width:min(620px,calc(100vw - 24px));padding:10px 10px 10px 20px;border-radius:22px;text-align:left;text-wrap:pretty;pointer-events:auto}#recado.comBt[hidden]{display:none}
+#recado button{flex:none;min-height:40px;padding:0 15px;border-radius:999px;background:var(--fundo);color:var(--tinta);font-size:14.5px;font-weight:600}
+#recado.dica1{bottom:calc(var(--faixa) - 5px);padding-block:8px}
+#recado.foi{opacity:0;transform:translate(-50%,10px)}
+@starting-style{#recado{opacity:0;transform:translate(-50%,10px)}}
+
+@media (max-width:1240px){.lup kbd{display:none}}
+@media (max-width:1100px){.lup{width:44px;padding:0}.lup span{display:none}.com-painel #legenda{display:none}}
+@media (max-width:900px){.vistas{grid-auto-columns:minmax(66px,1fr)}.vistas button{padding:0 8px;font-size:14px}.partes button{padding:0 10px;font-size:14px}.topo-acoes{gap:6px}#zMenos,#zMais{display:none}}
+@media (min-width:760px) and (max-width:900px){:root{--larg:400px}}
+
+@media (max-width:759px){
+  :root{--topo:calc(112px + env(safe-area-inset-top));--faixa:calc(56px + env(safe-area-inset-bottom))}
+  body:not([data-aba=arvore]){--topo:calc(60px + env(safe-area-inset-top))}
+  .so-mesa{display:none!important}.so-cel{display:grid!important}
+  .topo{grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:calc(8px + env(safe-area-inset-top)) var(--bordaD) 8px var(--bordaE)}
+  .topo .vistas{grid-column:1/-1;grid-row:2;grid-auto-columns:1fr}
+  .vistas button{padding:0 4px;font-size:14.5px}
+  body:not([data-aba=arvore]) .topo-acoes{grid-column:2}
+  .topo-acoes{gap:8px}
+  .topo h1 button{padding-inline:11px}
+  .barra{display:block;padding:0}
+  .ctlL{display:none}
+  body[data-aba=arvore][data-modo=arvore]:not(.com-painel) .ctlL{display:block;position:absolute;right:90px;bottom:calc(100% + 10px)}
+  .partes.vd{height:calc(56px + env(safe-area-inset-bottom));padding:4px 4px calc(2px + env(safe-area-inset-bottom));border-radius:0;box-shadow:0 -.5px 0 var(--fio);background:var(--folha);-webkit-backdrop-filter:none;backdrop-filter:none}
+  .partes button:not([hidden]),.partes button.so-cel{flex:1 1 0;min-width:0;display:grid!important;grid-template-rows:26px auto;justify-items:center;align-content:center;gap:1px;padding:0;border-radius:14px;font-size:12px;line-height:1.2;font-weight:500;color:var(--tinta2)}
+  .partes button.so-mesa{display:none!important}
+  .partes .ic{display:block;width:25px;height:25px;stroke-width:1.65}
+  .partes button[aria-current]{background:none;box-shadow:none;color:var(--acao)}
+  .lupa.vd{position:absolute;right:12px;bottom:calc(100% + 10px);padding:0}
+  .lupa button:not(#zTudo){display:none}#zTudo{width:auto;min-width:60px;height:44px;padding:0 14px}
+  body:not([data-modo=arvore]) .lupa:not(.mexeu){opacity:0;visibility:hidden}.lupa{transition:opacity .2s,visibility .2s}
+  body[data-modo=datas] .lupa{bottom:calc(100% + 122px)}body[data-modo=mapa] .lupa{bottom:calc(100% + 64px)}
+  .com-painel .lupa,.com-painel .ctlL,.com-painel .mapinha,.com-painel #legenda,.dt-aberta .lupa,.com-ano .lupa{display:none}
+  #legenda{left:12px;right:12px;bottom:calc(var(--faixa) + 10px);max-width:none;width:auto;border-radius:var(--rFolha)}
+  body:has(#legenda[open]) :is(.lupa,.ctlL,.mapinha){display:none!important}
+  .menu .ctl .chave{font-size:16.5px}
+  body #legenda #legendaCorpo{max-height:42vh}
+  .mapinha{bottom:calc(var(--faixa) + 10px)}
+  #recado{max-width:calc(100vw - 24px);border-radius:22px}#recado.comBt{width:calc(100vw - 24px);flex-direction:column;align-items:stretch;gap:12px;padding:16px 14px 14px;text-align:center}#recado.comBt button{min-height:44px;justify-content:center;text-align:center}
+  body[data-modo=arvore] #recado.dica1{padding:8px 14px;font-size:13.5px;bottom:calc(var(--faixa) + 64px)}
+  .menu{left:0!important;right:0;top:auto!important;bottom:0;width:auto;max-width:none;max-height:82dvh;padding:26px 12px calc(16px + env(safe-area-inset-bottom));border-radius:28px 28px 0 0;touch-action:pan-y}
+  .menu::before{content:"";position:absolute;top:9px;left:50%;width:38px;height:5px;margin-left:-19px;border-radius:3px;background:var(--fio2)}
+  .menu h2{padding:4px 12px 8px;font:600 21px/1.2 var(--nome);letter-spacing:-.015em;color:var(--tinta)}
+  .menu .chave,.linhaM{min-height:52px;font-size:16.5px}.menu .dt-ramo{font-size:16.5px}.menu .chave small{font-size:13.5px}.linhaE>span{font-size:16.5px}
+  .menu .seg button{min-height:40px;font-size:15px}.linhaR select{height:44px;font-size:16px}
+  .menu select{font-size:16px;min-height:44px}
+  #busca{width:auto;margin:calc(8px + env(safe-area-inset-top)) 8px auto;max-width:none}
+  .busca-topo{padding:0 8px 0 16px;gap:10px}.busca-topo input{height:56px;font-size:18px}
+  #buscaFecha{min-height:44px;background:none;color:var(--acao);font-size:16px}
+  #buscaLista{max-height:calc(100dvh - 90px)}
+}
+
+/* Celular deitado: a altura é pouca. As barras encolhem, sem diminuir o lugar do dedo, e o mapinha dá a vez aos cartões */
+@media (max-height:520px) and (min-width:760px){
+  :root{--topo:54px;--faixa:calc(50px + env(safe-area-inset-bottom)/2)}
+  .topo{padding-block:6px 8px}.barra{padding-block:4px calc(6px + env(safe-area-inset-bottom)/2)}
+  .titulo-p,.vistas,.partes,.lupa,.ctlL .ctl,.red,.lup{height:40px}.vistas,.partes{padding:3px}.vistas .dedo{top:3px;bottom:3px;left:3px;width:calc((100% - 6px)/5)}
+  .red,.lup{width:40px}.red,.lup,.partes button{position:relative}
+  :is(.red,.lup,.partes button,.lupa button,.passos button)::after{content:"";position:absolute;inset:-3px 0}.lupa button,.passos button{position:relative}
+  .mapinha{display:none}
+  .menu{max-height:calc(100dvh - 24px)}#busca{margin-top:8px}#buscaLista{max-height:calc(100dvh - 90px)}.busca-topo input{height:50px}
+}
+
+@media (max-width:374px){.partes button,.partes button.so-cel{flex:1 1 auto}}
+
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more){.vd,.vistas.vd,.partes.vd{background:var(--folha);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 0 0 1px var(--fio2)}.vistas.vd,.partes.vd{background:var(--folha2)}}
+@media print{.topo-acoes,.vistas,.barra,.menu,.veu,#recado,#aOutra,#bInteira{display:none!important}.topo{position:static!important;display:block!important;padding:0 0 12px!important}.topo::before{content:none}.titulo-p{height:auto;padding:0;background:none;box-shadow:none}.topo h1 button{padding:0;font-size:24px!important;white-space:normal;display:block!important}}

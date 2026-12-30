@@ -1,42 +1,39 @@
-/* Botão de impressão na tela e folha limpa para papel ou PDF */
-.acoesP{margin:-12px 0 22px}
-.ficha .impr{margin-left:14px}
-
+/* No papel: A4, sempre claro, só com o que interessa. As vistas saem deitadas e as páginas em pé.
+   As medidas --pkE (folha em pé) e --pkD (deitada) vêm do js/6d-imagem.js, na hora de imprimir. O que é só de uma vista ou página fica no css dela. */
 @media print{
-  @page{margin:16mm 14mm}
-  *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  @page{margin:15mm 14mm}
+  :root{color-scheme:light;--fundo:#fff}
+  *{print-color-adjust:exact;-webkit-print-color-adjust:exact;animation:none!important;transition:none!important}
   html,body{height:auto!important;overflow:visible!important;background:#fff!important}
-  .topo-acoes,.faixa,.controles,.zoom,.mapinha,.legenda,.filtros,.reguaC,.indiceH,.partesH,.irP,.vbt,.zoomF,.proxH,.copiaP,.fecha,.impr,.acoesP,#dica,#lequeAbre,#lequeVolta,#lequeCartao,#busca{display:none!important}
-  .topo{position:static!important;padding:0 0 12px!important;border-bottom:1.4px solid var(--azul);margin-bottom:16px}
-  .topo h1{width:auto!important;font-size:24px!important}
-  main{position:static!important;inset:auto!important}
-  main>section{position:static!important;inset:auto!important}
+  .legenda,.ptopo,#dica,#busca,#folhaI,[data-imprimir]{display:none!important}
+
+  /* O alto da folha: só o nome da família, pequeno, com um fio fino */
+  .topo{border:0!important;box-shadow:inset 0 -.5px var(--fio2)!important;margin-bottom:18px;padding-bottom:9px!important;background:none!important}
+  .topo h1{width:auto!important}
+  .topo h1,.topo h1 button{font-size:15px!important;color:var(--tinta2)!important}
+  main,main>section{position:static!important;inset:auto!important}
   .pagina{overflow:visible!important;padding:0!important}
-  .folha{--m:96px;max-width:none!important;padding-left:calc(var(--m) + 22px)!important}
-  .folha::before{top:0!important;bottom:0!important}
-  .mg,.mgA{font-size:16px!important}
-  .mgA>*{position:static!important;margin-top:0!important;padding-top:0!important}
-  .histA,.tempoF{display:block!important}
-  .dtx,.tres{grid-template-columns:1fr 1fr!important}
-  .duvidas>li,.anoG,.desc,.citaH,.saibaH,.contaH,.epoca{break-inside:avoid}
-  .quadro{position:static!important;height:82vh!important}
 
-  /* Quando uma ficha está aberta no painel, imprime só a ficha */
-  body.com-painel .topo,body.com-painel main{display:none!important}
+  /* As vistas: do maior tamanho que couber, no meio da folha. Com zoom, e não transform, a caixa também encolhe e não sobra folha em branco */
+  #quadro{position:relative!important;inset:auto!important;width:var(--pw,100%)!important;height:var(--ph,82vh)!important;margin:0 auto!important;overflow:hidden;zoom:var(--pkE,1)}
+  main #quadro::before,main #quadro::after{content:none}
+
+  /* As páginas: o que se clica vira texto */
+  .pagina :is(a,button){text-decoration:none!important}
+  :is(.hsY,.rsC,.dvK) :is(a,button){color:inherit!important;box-shadow:none!important;border:0!important;background:none!important}
+  .hsQ blockquote p:first-child::before{position:static!important}
+  .folhinha{background:repeating-linear-gradient(#fff 0 6%,#d5d5da 6% 8%) center/64% 72% no-repeat,#fff!important;box-shadow:0 0 0 .5px #aaa!important}
+  /* O que não pode partir no meio da folha. Dentro de grade o Safari não respeita a regra, por isso o ano a ano vira bloco */
+  .rs:has(>.rsV),.rs:has(>.rsQ),.tpA{break-inside:avoid}.rsQ .ic{display:none}
+  .tpA{display:block;position:relative;padding-left:96px}.tpA h3{position:absolute!important;left:0;top:0}
+  p,li{orphans:3;widows:3}
+
+  /* Com uma ficha aberta, só a ficha. Com um documento aberto, só o documento */
+  body.com-painel :is(.topo,main),body:has(#visor[open]) :is(.topo,main,#painel){display:none!important}
   body.com-painel #painel{display:block!important;position:static!important;width:auto!important;height:auto!important;border:0!important;box-shadow:none!important}
-  body.com-painel .ptopo{display:none!important}
-  body.com-painel .rolo{height:auto!important;overflow:visible!important;padding:0 0 0 72px!important;background-position:56px 0!important}
-  body.com-painel .pcab{padding-right:0!important}
-
-  /* Quando um documento está aberto no visor, imprime só o documento */
-  body:has(#visor[open]) .topo,body:has(#visor[open]) main,body:has(#visor[open]) #painel{display:none!important}
-  #visor[open]{display:block!important;position:static!important;width:auto!important;height:auto!important;background:#fff!important;color:var(--texto)!important;overflow:visible!important}
-  #visor[open] .vcab{color:var(--azul)!important;padding:0 0 10px!important;border-bottom:1.4px solid var(--azul);margin-bottom:14px}
-  #visor[open] .vcab h2{color:var(--azul)!important;font-size:22px!important}
-  #visor[open] .vcorpo{display:block!important}
-  #visor[open] .vfoto{background:#fff!important;height:auto!important;margin-bottom:16px}
-  #visor[open] .palco{position:static!important;overflow:visible!important}
-  #visor[open] .palco img{position:static!important;transform:none!important;max-width:100%!important;height:auto!important;border:1px solid #b9c2d2}
-  #visor[open] .vtexto{display:block!important;overflow:visible!important;padding:0!important}
-  #visor[open] .trans{border:0!important;padding:0!important;margin-bottom:18px}
+  #visor[open]{position:static!important;width:auto!important;height:auto!important;max-width:none!important;max-height:none!important;overflow:visible!important;background:#fff!important;color:var(--tinta)!important}
+}
+@media print and (orientation:landscape){
+  .topo{margin-bottom:10px}
+  #quadro{zoom:var(--pkD,1)}
 }

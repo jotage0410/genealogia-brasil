@@ -2,15 +2,64 @@
  "pessoas": [
   {
    "pos": 1,
-   "nome": "Clara Sabiá Jequitibá",
+   "nome": "Marina Sabiá Jequitibá",
    "sexo": "F",
-   "vivo": true
+   "vivo": true,
+   "irmaos": [
+    {
+     "nome": "Elias Sabiá Jequitibá",
+     "sexo": "M",
+     "vivo": true,
+     "nivel": "certo",
+     "pares": [
+      {
+       "nome": "Dora Umburana",
+       "sexo": "F",
+       "vivo": true
+      }
+     ],
+     "filhos": [
+      {
+       "nome": "Otto Umburana Jequitibá",
+       "sexo": "M",
+       "vivo": true
+      }
+     ]
+    }
+   ]
   },
   {
    "pos": 2,
    "nome": "Renato Jequitibá",
    "sexo": "M",
-   "vivo": true
+   "vivo": true,
+   "irmaos": [
+    {
+     "nome": "Caetano Jequitibá",
+     "sexo": "M",
+     "anos": "1961 a 2017",
+     "nivel": "certo",
+     "pares": [
+      {
+       "nome": "Yara Cajueiro",
+       "sexo": "F",
+       "vivo": true
+      }
+     ],
+     "filhos": [
+      {
+       "nome": "Breno Cajueiro Jequitibá",
+       "sexo": "M",
+       "vivo": true
+      },
+      {
+       "nome": "Tainá Cajueiro Jequitibá",
+       "sexo": "F",
+       "vivo": true
+      }
+     ]
+    }
+   ]
   },
   {
    "pos": 3,
@@ -82,6 +131,18 @@
      "sexo": "F",
      "anos": "1928 a 2001",
      "nivel": "certo",
+     "nota": "Foi costureira.",
+     "pares": [
+      {
+       "nome": "Genival Andiroba",
+       "sexo": "M",
+       "anos": "1924 a 1989",
+       "casamento": {
+        "ano": 1950,
+        "texto": "Casa com Genival Andiroba, em São Paulo."
+       }
+      }
+     ],
      "filhos": [
       {
        "nome": "Marcos Andiroba",
@@ -93,14 +154,64 @@
        "sexo": "F",
        "anos": "1955 a 2019"
       }
-     ],
-     "nota": "Foi costureira."
+     ]
     },
     {
      "nome": "Hélio Jequitibá",
      "sexo": "M",
      "anos": "1937 a 2010",
-     "nivel": "certo"
+     "nivel": "certo",
+     "nota": "Tocou a oficina do pai até 1990. Ficou viúvo cedo e casou de novo.",
+     "pares": [
+      {
+       "nome": "Aurora Guabiroba",
+       "sexo": "F",
+       "anos": "1939 a 1971",
+       "casamento": {
+        "ano": 1960
+       }
+      },
+      {
+       "nome": "Celina Mangaba",
+       "sexo": "F",
+       "anos": "1945 a 2016",
+       "casamento": {
+        "ano": 1974
+       }
+      }
+     ],
+     "filhos": [
+      {
+       "nome": "Ivo Guabiroba Jequitibá",
+       "sexo": "M",
+       "anos": "1962 a 2020",
+       "par": "Aurora Guabiroba",
+       "filhos": [
+        {
+         "nome": "Mirela Jequitibá",
+         "sexo": "F",
+         "vivo": true
+        },
+        {
+         "nome": "Tadeu Jequitibá",
+         "sexo": "M",
+         "vivo": true
+        }
+       ]
+      },
+      {
+       "nome": "Noemi Guabiroba Jequitibá",
+       "sexo": "F",
+       "vivo": true,
+       "par": "Aurora Guabiroba"
+      },
+      {
+       "nome": "Saulo Mangaba Jequitibá",
+       "sexo": "M",
+       "vivo": true,
+       "par": "Celina Mangaba"
+      }
+     ]
     }
    ],
    "duvidas": [],
@@ -399,6 +510,18 @@
      "nota": "Era filha do segundo casamento do pai. Já tinha morrido em 1970."
     }
    ],
+   "irmaos_e_filhos": [
+    {
+     "nome": "Zulmira Jequitibá",
+     "relacao": "filha",
+     "nota": "1928 a 2001. Foi costureira."
+    },
+    {
+     "nome": "Hélio (ou Élio) Jequitibá",
+     "relacao": "filho",
+     "nota": "1937 a 2010"
+    }
+   ],
    "duvidas": [],
    "alerta": null
   },
@@ -455,6 +578,18 @@
      "texto": "Morre em São Paulo.",
      "lugar": "sao-paulo",
      "docs": []
+    }
+   ],
+   "irmaos_e_filhos": [
+    {
+     "nome": "Zulmira Jequitibá",
+     "relacao": "filha",
+     "nota": "1928 a 2001. Foi costureira."
+    },
+    {
+     "nome": "Hélio (ou Élio) Jequitibá",
+     "relacao": "filho",
+     "nota": "1937 a 2010"
     }
    ],
    "duvidas": [],
@@ -572,6 +707,13 @@
      "docs": []
     }
    ],
+   "irmaos_e_filhos": [
+    {
+     "nome": "Ondina e Edgar",
+     "relacao": "filhos",
+     "nota": "são os irmãos de Nestor. Edgar morreu bebê"
+    }
+   ],
    "duvidas": [],
    "alerta": null
   },
@@ -616,6 +758,13 @@
      "docs": [
       "batismo-1928-nestor"
      ]
+    }
+   ],
+   "irmaos_e_filhos": [
+    {
+     "nome": "Ondina e Edgar",
+     "relacao": "filhos",
+     "nota": "são os irmãos de Nestor. Edgar morreu bebê"
     }
    ],
    "duvidas": [
@@ -803,7 +952,11 @@
      "nivel": "provavel",
      "anos": "morreu em 1941",
      "por_que": "A família conta que Manuel ficou viúvo e casou de novo. Um batismo de 1909 parece ser da filha deles.",
-     "falta": "O registro do segundo casamento."
+     "falta": "O registro do segundo casamento.",
+     "casamento": {
+      "ano": 1908,
+      "texto": "Casa com Eulália Pitanga por volta de 1908, segundo a família."
+     }
     }
    ],
    "duvidas": [],
@@ -908,9 +1061,9 @@
    "vivo": false,
    "sexo": "F",
    "nasc": {
-    "texto": "cerca de 1878",
+    "texto": "cerca de 1878, em Guimarães, em Portugal, segundo a família",
     "ano": 1878,
-    "lugar": null
+    "lugar": "guimaraes"
    },
    "morte": {
     "texto": "1950, segundo a família",
@@ -926,7 +1079,9 @@
     "falta": "O batismo de Benedita, de 1904, em Campinas.",
     "docs": []
    },
-   "historia": [],
+   "historia": [
+    "A família conta que Carolina era da mesma terra de Gaspar, e que os dois vieram casados."
+   ],
    "fatos": [],
    "duvidas": [],
    "alerta": null
@@ -1009,6 +1164,61 @@
      ]
     }
    ],
+   "irmaos": [
+    {
+     "nome": "Piero Aroeira",
+     "sexo": "M",
+     "anos": "vivia em 1909",
+     "nivel": "provado",
+     "nota": "Ficou em Vicenza. É para ele a carta de 1909."
+    }
+   ],
+   "duvidas": [],
+   "alerta": null
+  },
+  {
+   "pos": 29,
+   "id": null,
+   "nome": "Gema Ginestra",
+   "titulo": null,
+   "outros_nomes": [
+    "Gema Aroeira"
+   ],
+   "vivo": false,
+   "sexo": "F",
+   "nasc": {
+    "texto": "por volta de 1874, em Vicenza",
+    "ano": 1874,
+    "lugar": "vicenza"
+   },
+   "morte": {
+    "texto": "1941, em Caxias do Sul",
+    "ano": 1941,
+    "lugar": "caxias-do-sul"
+   },
+   "anos": "cerca de 1874 a 1941",
+   "nivel": "provado",
+   "passo": {
+    "filho_pos": 14,
+    "por_que": "A lista de chegada de 1908 diz que ela era a mulher de Guido e vinha com o filho Lucas.",
+    "contra": null,
+    "falta": "O casamento com Guido, em Vicenza, que deve dizer o nome dos pais dela.",
+    "docs": [
+     "chegada-1908-familia-aroeira"
+    ]
+   },
+   "historia": [],
+   "fatos": [
+    {
+     "ano": 1908,
+     "data": "18/09/1908",
+     "texto": "Está na lista de chegada de um navio, com o marido e o filho.",
+     "lugar": "caxias-do-sul",
+     "docs": [
+      "chegada-1908-familia-aroeira"
+     ]
+    }
+   ],
    "duvidas": [],
    "alerta": null
   },
@@ -1021,9 +1231,9 @@
    "vivo": false,
    "sexo": "M",
    "nasc": {
-    "texto": "cerca de 1835",
+    "texto": "cerca de 1835, provavelmente em Ouro Preto",
     "ano": 1835,
-    "lugar": null
+    "lugar": "ouro-preto"
    },
    "morte": null,
    "anos": "casado em 1868",

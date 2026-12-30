@@ -4,7 +4,7 @@ Este programa junta tudo o que está em `minha-familia/` em um site. É um arqui
 
 ![O início do site de uma família inventada: o mapa com os caminhos de Portugal e da Itália até o Brasil, a árvore de casais, a ficha de uma pessoa e a tela do celular.](../../docs/site.png)
 
-A página da [árvore](../arvore/README.md) mostra quem é filho de quem. O site mostra a pesquisa inteira, e abre a página da árvore pelo botão **Leque**.
+A página da [árvore](../arvore/README.md) mostra quem é filho de quem. O site mostra a pesquisa inteira, e abre a página da árvore pelo botão **Leque**. Quem está em `parentes.json` ou foi posto pelo botão **+** aparece só na página da árvore.
 
 | Parte | O que mostra |
 |---|---|
@@ -51,7 +51,7 @@ A mesma pessoa ou o mesmo papel em dois arquivos aparece uma vez só. O programa
 O botão no alto, ou **Mais** no celular, troca na hora:
 
 - **Claro**: cartões brancos e árvore de casais, parecido com os sites de árvore mais usados, como o FamilySearch. É o que abre primeiro.
-- **Caderno**: papel branco e tinta azul, igual à página da árvore.
+- **Caderno**: papel branco e tinta azul, como um caderno de família.
 
 O navegador lembra a sua escolha. Este projeto não tem ligação com o FamilySearch.
 

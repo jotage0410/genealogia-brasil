@@ -1,27 +1,44 @@
-/* O que os quatro jeitos de ver têm em comum: mouse, toque, teclado, acender o caminho e trazer a pessoa para a tela. */
-const rotuloFala = pos => [nome(pos), pos > 1 ? grau(pos) : '', anos(PES.get(pos)), pos > 1 && !VIVOS.has(pos) ? NIVEIS[nivel(pos)].rot : ''].filter(Boolean).join(', ');
+/* O que os jeitos de ver têm em comum: a dica, o mouse, o toque, o teclado, acender o caminho e trazer a pessoa para a tela. */
+const rotuloFala = pos => [nome(pos), pos > 1 ? grau(pos) : '', anos(PES.get(pos)), pos > 1 && !oculto(pos) ? NIVEIS[nivel(pos)].rot : ''].filter(Boolean).join(', ');
 
-/* Mouse, toque e teclado dos jeitos desenhados em SVG (leque e árvore) */
+/* Dica: aparece em cima da casa e escorrega de uma casa para a outra. `baixo` é o pé da casa, para quando não há lugar em cima. */
+const dica = $('#dica'), dicaM = { html: '', w: 0, h: 0 };
+for (const e of ['x', 'y']) dicaM[e] = new Mola({ resposta: .2, aoMudar: () => { dica.style.transform = dicaM.x.valor || dicaM.y.valor ? `translate(${n1(dicaM.x.valor)}px,${n1(dicaM.y.valor)}px)` : ''; } });
+function mostraDica(html, x, y, baixo) {
+  const nova = dica.hidden, l0 = parseFloat(dica.style.left) || 0, t0 = parseFloat(dica.style.top) || 0;
+  if (nova || html !== dicaM.html) { dica.innerHTML = dicaM.html = html; dica.hidden = false; dicaM.w = dica.offsetWidth; dicaM.h = dica.offsetHeight; }
+  const l = Math.max(10, Math.min(innerWidth - dicaM.w - 10, x - dicaM.w / 2)), t = y - dicaM.h - 14 < 10 ? (baixo ?? y + 10) + 12 : y - dicaM.h - 14;
+  dica.style.left = l + 'px'; dica.style.top = t + 'px';
+  if (nova) { dicaM.x.poe(0); dicaM.y.poe(0); return; }
+  for (const [m, d] of [[dicaM.x, l0 - l], [dicaM.y, t0 - t]]) if (d) { m.valor += d; m.vai(0); }
+}
+const escondeDica = () => { dica.hidden = true; };
+function htmlDica(c) {
+  if (c.tipo === 'falta') { const f = c.pos >> 1; return `<b>Falta descobrir</b><span>${c.dois ? 'os pais' : c.pos % 2 ? 'a mãe' : 'o pai'} de ${esc(nome(f))}</span>`; }
+  const p = PES.get(c.pos);
+  return `<b>${esc(nome(c.pos))}</b><span>${[c.pos === 1 ? '' : maiuscula(grau(c.pos)), anos(p)].filter(Boolean).map(esc).join(', ')}</span>${c.pos > 1 && !oculto(c.pos) ? `<span class="dn">${selo(nivel(c.pos), ramo(c.pos))}${esc(NIVEIS[nivel(c.pos)].rot)}</span>` : ''}`;
+}
+/* Casa pequena: a dica fica presa em cima dela. Casa grande, como as do leque: acompanha o mouse */
+function dicaEm(alvo, html, e) {
+  const r = alvo.getBoundingClientRect();
+  if (r.width < 260 && r.height < 130) mostraDica(html, r.left + r.width / 2, r.top + 4, r.bottom - 4); else mostraDica(html, e.clientX, e.clientY - 6);
+}
+
+/* Mouse, toque e teclado do leque. A árvore, a família, as datas e o mapa têm os seus. */
 function ligaPalco(v) {
   const s = v.svg;
   const cela = e => e.target.closest && e.target.closest('[data-pos]');
   s.addEventListener('pointermove', e => {
     if (e.pointerType === 'touch' || v.vista.arrastou) return;
-    const irm = e.target.closest?.('[data-irm]'), xi = irm && doIrm(irm.dataset.irm);
-    if (xi) { v.apaga(); mostraDica(htmlDicaIrm(xi), e.clientX, e.clientY); v.dicaIrm = true; return; }
-    if (v.dicaIrm) { v.dicaIrm = false; escondeDica(); }
     const c = cela(e), pos = c ? +c.dataset.pos : 0, info = pos && v.C.get(pos);
     if (!info || info.tipo === 'vazia') { v.apaga(); return; }
     if (v.sobre !== pos) { v.sobre = pos; acende(v, info.tipo === 'falta' ? pos >> 1 : pos); }
-    mostraDica(htmlDica({ ...info, dois: c.dataset.dois }), e.clientX, e.clientY);
+    dicaEm(c, htmlDica({ ...info, dois: c.dataset.dois }), e);
   });
   v.apaga = () => { if (!v.sobre) return; v.sobre = 0; escondeDica(); acende(v, 0); };
-  s.addEventListener('pointerleave', () => { v.apaga(); if (v.dicaIrm) { v.dicaIrm = false; escondeDica(); } });
+  s.addEventListener('pointerleave', v.apaga);
+  s.addEventListener('wheel', v.apaga, { passive: true }); // a casa sai debaixo do mouse, e a dica ficaria para trás
   s.addEventListener('click', e => {
-    const seta = e.target.closest('[data-seta]');
-    if (seta) { v.alterna(+seta.dataset.seta); return; }
-    const pil = e.target.closest('[data-pilula]'); if (pil) { alternaIrm(+pil.dataset.pilula); return; }
-    const irm = e.target.closest('[data-irm]'); if (irm) { e.stopPropagation(); escondeDica(); abreIrmao(irm.dataset.irm); return; }
     const c = cela(e); if (!c) return;
     const pos = +c.dataset.pos, info = v.C.get(pos);
     if (info.tipo === 'vazia') return;
@@ -48,13 +65,14 @@ function focaCasa(v, pos) {
   $$('.cel[tabindex="0"]', v.svg).forEach(x => x.setAttribute('tabindex', -1));
   e.setAttribute('tabindex', 0); e.focus({ preventScroll: true }); traz(v, pos, false);
 }
-/* Acende o caminho até a pessoa da posição 1 e apaga o resto um pouco */
+/* Acende o caminho até a pessoa 1, uma geração depois da outra, e apaga o resto um pouco */
 function acende(v, pos) {
   if (v.acende) { v.acende(pos || estado.sel || 0); return; }
   v.svg.classList.toggle('foco', !!pos);
   $$('.aceso', v.svg).forEach(e => e.classList.remove('aceso'));
   if (pos) for (const q of [...caminho(pos), 1]) $$(`[data-pos="${q}"], [data-rot="${q}"], [data-fio="${q}"]${q > 1 ? `, [data-tronco="${q >> 1}"]` : ''}`, v.svg).forEach(e => e.classList.add('aceso'));
   v.marcaCaminho(pos || estado.sel);
+  if (v.marca) for (const c of ['.mf', '.mc']) $$(c, v.marca).forEach((e, i) => e.style.setProperty('--i', i));
 }
 /* Leva a vista até a pessoa, se ela estiver fora do pedaço livre da tela */
 function traz(v, pos, perto) {
@@ -70,8 +88,12 @@ function traz(v, pos, perto) {
   const nx = Math.max(livre.l + f * 1.6, Math.min(livre.r - f * 1.6, px)), ny = Math.max(livre.t + f * 1.4, Math.min(livre.b - f * 1.2, py));
   V.vai(V.x + nx - px, V.y + ny - py, k);
 }
+/* O pedaço do quadro que nada tapa: o desenho usa a tela inteira e passa por baixo dos comandos e da ficha. */
+const casca = { t: 68, b: 68, e: 0, d: 0, mede() { // e e d: o recorte do iPhone deitado, à esquerda e à direita
+  this.t = $('#topo').offsetHeight; this.b = $('.barra').offsetHeight; const c = getComputedStyle($('#topo')); this.e = Math.max(0, parseFloat(c.paddingLeft) - 12); this.d = Math.max(0, parseFloat(c.paddingRight) - 12);
+} };
 function areaLivre(w, h) {
-  const p = $('#painel'), aberto = !p.hidden;
-  if (celular()) return { l: 0, r: w, t: 0, b: aberto ? Math.max(120, h - p.offsetHeight) : h };
-  return { l: 0, r: aberto ? w - p.offsetWidth : w, t: 0, b: h };
+  const p = $('#painel'), aberto = !p.hidden, t = casca.t, b = h - casca.b;
+  if (celular()) return { l: casca.e, r: w - casca.d, t, b: aberto ? Math.max(t + 120, Math.min(b, p.offsetTop)) : b };
+  return { l: casca.e, r: aberto ? p.offsetLeft - 12 : w - casca.d, t, b };
 }

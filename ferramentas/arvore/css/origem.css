@@ -1,0 +1,17 @@
+/* A bandeira de onde a pessoa nasceu. A certa tem aro fino; a provável é mais clara, dentro de um aro tracejado. Redonda ou retangular, é o mesmo desenho. O desenho sai do js/1d-origem.js. */
+.bandeira{display:block;flex:none;overflow:visible}
+.bd{pointer-events:none}
+.bandeira.bd{pointer-events:auto}
+.bd .bd-base{fill:var(--folha);stroke:none}
+.bd .bd-arte{stroke:none}
+.bd .bd-aro{fill:none;stroke:var(--fio2)}
+.bd-p .bd-aro{stroke:var(--tinta2)}
+.bd-p .bd-arte{opacity:.62}
+.bd .bd-neutro{fill:var(--folha2);stroke:none}
+.bd .bd-sigla{fill:var(--tinta2);stroke:none;font-family:var(--ui);font-weight:600}
+@media screen and (prefers-color-scheme:dark){.bd-p .bd-arte{opacity:.74}}
+/* Na ficha e na legenda */
+.origem{display:flex;align-items:center;gap:12px;line-height:1.35}
+.origem small{display:block;font-size:14px;color:var(--tinta2)}
+.casaL.orB{display:grid;place-items:center}
+#legenda .origemL{margin-top:8px;padding-top:8px;border-top:1px solid var(--fio)}

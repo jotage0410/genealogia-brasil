@@ -106,8 +106,9 @@ class Fila:
                 vivos[str(x["nome"])] = x.get("sexo")
             else:
                 mortos.add(str(x["nome"]))
-            for y in [*monta.lista(x.get("filhos")), *monta.lista(x.get("irmaos"))]:
-                anota(y)
+            for k in monta.DENTRO:
+                for y in monta.lista(x.get(k)):
+                    anota(y)
 
         for p in monta.fichas(monta.le(Path(pasta), "pessoas.json", "pessoas", []), "pessoas", "pessoas.json", []):
             pos = p.get("pos")
@@ -118,10 +119,12 @@ class Fila:
                 vivos.update(dict.fromkeys(dela, p.get("sexo")))
             else:
                 mortos.update(dela)
-            for campo in ("irmaos", "pares", "irmaos_e_filhos", *monta.DESCENDENTES):
-                for x in monta.lista(p.get(campo)):
-                    if isinstance(x, dict) and x.get("nome"):
-                        anota(monta.parente(x, monta.ger(pos), self.hoje, []))
+            for campo in monta.DE_LADO:  # vale também o ramo que a família deixou de fora
+                for x in monta.fichas_de(p, campo):
+                    anota(monta.parente(x, monta.ger(pos), self.hoje, [], vivos))
+        de_lado, falecidos = monta.quem_vive(pasta, self.hoje)  # e os de parentes.json e anotados.json
+        vivos = {**de_lado, **vivos}
+        mortos |= falecidos
         return monta.Esconde(vivos, mortos, {str(x[k]) for x in a.lugares.values() for k in ("nome", "regiao") if x.get(k)})
 
     def _solto(self, d, x):

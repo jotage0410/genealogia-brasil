@@ -116,6 +116,22 @@ Exemplo inventado: o índice diz que Bento Jatobá casou em Estância em 1932, m
 
 *Engana:* a coleção também pode errar, então confira com outro papel. O número de imagens pode mudar um pouco de um caminho para o outro. Testado em 29/12/2026 com um livro só, de casamentos de 1930 a 1934: o título dizia Estância, e a coleção, Simão Dias. Dica de [erickfs17-spec](https://github.com/erickfs17-spec), na issue [396](https://github.com/jotage0410/genealogia-brasil/issues/396).
 
+### Arauá e Santa Luzia do Itanhy: livros guardados como Estância
+O site mostra estes livros com o lugar "Estância, Estância, Sergipe". Quem lê só o rótulo procura a família na cidade errada.
+
+| Filme | O que é | Imagens | Anos que vimos |
+|---|---|---|---|
+| [004262048](https://www.familysearch.org/search/film/004262048) | Casamentos de Arauá | 101 | 1923 |
+| [004264957](https://www.familysearch.org/search/film/004264957) | Sepultamentos de Arauá | 297 | 1896 |
+| [004285227](https://www.familysearch.org/search/film/004285227) | Casamentos de Santa Luzia | 202 | 1940 a 1943 |
+
+1. Leia a primeira linha do assento. Ela diz "desta freguesia de Arauá", "nesta Matriz de Santa Luzia" ou "nesta Matriz de N. S. de Guadalupe". Só a última é a cidade de Estância.
+2. Anote o número do filme e folheie o mesmo livro atrás dos irmãos. Os nomes ficam na margem.
+
+Exemplo inventado: o índice diz que Bento Jatobá casou em Estância em 1923, e o padre escreveu "desta freguesia de Arauá". Procure ali também o batismo dos filhos.
+
+*Engana* porque pode haver outra paróquia no mesmo filme, e no livro de sepultamentos a data é a do enterro. Testado em 29/12/2026: quatro registros lidos na imagem, todos com o rótulo errado. Os livros não foram folheados inteiros, e o endereço direto do filme não foi testado. Dica de [rafaelfranca](https://github.com/rafaelfranca), na issue [646](https://github.com/jotage0410/genealogia-brasil/issues/646).
+
 ### Simão Dias: os casamentos estão em três pastas
 Na [coleção da igreja de Sergipe](https://www.familysearch.org/pt/search/collection/2177298), a mesma paróquia está dividida em "Simão Dias", "Santa Ana" e "Annápolis". Serve para não dar por perdido um livro que está na pasta vizinha.
 

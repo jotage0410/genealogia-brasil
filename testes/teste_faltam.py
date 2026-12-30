@@ -57,7 +57,7 @@ class Faltam(unittest.TestCase):
 
     def test_exemplo(self):
         r = faltam.da_arvore(EXEMPLO, hoje=2026)
-        self.assertEqual((len(r["pessoas"]), r["vivos"]), (20, 3))
+        self.assertEqual((len(r["pessoas"]), r["vivos"]), (21, 3))
         self.assertEqual(r["papeis"][0]["titulo"], "Registro de nascimento de Nestor Sabiá")
         self.assertEqual(r["papeis"][0]["situacao"], "indice")  # só há o resumo do batismo
         gaspar = self.item(r, 18, "casamento")

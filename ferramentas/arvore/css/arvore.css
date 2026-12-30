@@ -1,0 +1,116 @@
+/* Árvore em casais. As peças vêm de js/4-arvore.js e js/4b-irmaos.js. Cor só por token: o escuro sai de graça. */
+
+/* Faixas das gerações: quase nada de cor, e o nome preso à beira da tela */
+.faixaG{fill:transparent}.faixaG.listra{fill:var(--toque);fill-opacity:.55}
+.nomeG{pointer-events:none;transition:opacity .16s,visibility .16s}.nomeG.so .an{display:none}
+.nomeG rect{fill:var(--fundo)}
+/* O desenho some antes de chegar às letras dos comandos, em cima e, na mesa, embaixo */
+body[data-modo=arvore] .quadro::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(var(--fundo) 46px,transparent var(--topo)) no-repeat,linear-gradient(0deg,var(--fundo) 46px,transparent var(--faixa)) no-repeat}
+@media (max-width:759px){body[data-modo=arvore] .quadro::after{background:linear-gradient(var(--fundo) calc(var(--topo) - 24px),transparent calc(var(--topo) + 4px))}}
+.nomeG .nm{font-family:var(--ui);font-weight:600;fill:var(--tinta)}
+.nomeG .an{font-family:var(--ui);font-weight:400;fill:var(--tinta2);font-variant-numeric:tabular-nums}
+
+/* O casal: uma cápsula clara com os dois cartões dentro */
+.capsula{fill:var(--folha);stroke:var(--fio);stroke-width:1}
+.anoC{pointer-events:none}
+.anoC rect{fill:var(--folha);stroke:var(--fio2);stroke-width:1}
+.anoC text{font-family:var(--ui);font-weight:500;fill:var(--tinta2);font-variant-numeric:tabular-nums}
+
+/* Cartão do antepassado: a cor do ramo, nome forte */
+#svgArvore .cel{transition:none}
+#svgArvore .mi{transform-box:fill-box;transform-origin:center;transition:transform .12s var(--sai)}
+#svgArvore :is(.cel,.deLado,.seta,.pilula):active .mi{transform:scale(.97)}
+#svgArvore text{pointer-events:none;text-rendering:geometricPrecision} /* sem isto o Safari mede cada letra de novo a cada passo do zoom */
+#svgArvore .cel text.nm{font-family:var(--nome);font-weight:600;fill:var(--f);letter-spacing:-.005em}
+#svgArvore .cel text.an{font-family:var(--ui);font-weight:400;fill:var(--f);fill-opacity:.86;font-variant-numeric:tabular-nums}
+#svgArvore .cel.n-raiz text{fill:var(--fundo)}
+#svgArvore .casa.n-certo{stroke:none}
+#svgArvore .casa.n-familia{stroke-opacity:.75}
+#svgArvore .casa.n-pista{stroke-dasharray:5 4}
+.longeT{display:none}
+.longeT text{font-family:var(--nome);font-weight:600;fill:var(--f,var(--tinta));letter-spacing:-.01em}
+.longe .longeT{display:inline}
+.longe :is(.txt,.anoC,.broto,.pilula>.mi>text,.pilula .subG,.pilula .v,.seta .v,.pilula.fam){display:none}
+/* De longe, o que precisa ser reconhecido cresce: a bandeira, a conta dos irmãos e o "+10" de quem ainda está fechado */
+.longe .bdC{transform:scale(1.7)}.bemLonge .bdC{transform:scale(2.3)}.bemLonge .deLado .bdC{transform:scale(1.9)}
+.longe .mi:has(.bdC) .longeT{transform:translateY(4px)}
+#svgArvore.longe .seta.fechada .mi{transform:translateY(-4px) scale(1.7)}
+.vaga .duvida{font-family:var(--ui);font-weight:500;fill:var(--tinta2)}
+.vaga .alvo,.seta .alvo,.broto .alvo,.pilula .alvo{fill:transparent}
+
+/* Parente de lado: folha clara com um fio, letra leve */
+.deLado{cursor:pointer}
+.deLado .folhaL{fill:var(--folha);stroke:var(--fio2);stroke-width:1}
+.deLado.i-familia .folhaL{stroke:var(--t);stroke-opacity:.55}
+.deLado.i-pista .folhaL{fill:transparent;stroke:var(--t);stroke-opacity:.7;stroke-dasharray:4 3.4}
+.deLado text.nm{font-family:var(--nome);font-weight:500;fill:var(--tinta)}
+.deLado text.an{font-family:var(--ui);fill:var(--tinta2);font-variant-numeric:tabular-nums}
+.deLado .longeT text{font-weight:500;fill:var(--tinta)}
+
+/* Botões: abrir os antepassados, abrir um grupo, abrir uma família */
+.seta,.pilula,.broto{cursor:pointer}
+.seta .bola{fill:var(--folha);stroke:var(--fio2);stroke-width:1}
+.seta .v,.pilula .v{fill:none;stroke:var(--tinta2);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.seta text{font-family:var(--ui);font-weight:600;fill:var(--f)}
+.seta.fechada .bola{fill:var(--c);stroke:none}.seta.fechada .v{stroke:var(--f)}
+.broto circle{fill:var(--fundo);stroke:var(--fio2);stroke-width:1}
+.broto text{font-family:var(--ui);font-weight:500;fill:var(--tinta2)}
+.pilula text{font-family:var(--ui);font-weight:500;fill:var(--tinta)}
+.pilula .longeT text{font-weight:600;fill:var(--tinta2)}
+.pilula .subG{font-weight:400;fill:var(--tinta2)}
+.pilula .fundo{fill:var(--folha);stroke:var(--fio2);stroke-width:1}
+.pilula.fam .fundo{fill:var(--toque);stroke:none}
+.pilula .v{transform:rotate(0deg);transition:transform .28s var(--sai)}.pilula.aberta .v{transform:rotate(180deg)}
+
+/* Linhas: finas, da cor do ramo. Provado é cheia, provável é mais clara, pista é tracejada */
+#svgArvore :is(.fio,.fino){fill:none;stroke:var(--t);stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+#svgArvore .fio{stroke-width:2}
+#svgArvore .f-provavel{stroke-opacity:.5}
+#svgArvore .f-familia{stroke-width:1.4;stroke-opacity:.5}
+#svgArvore .f-pista{stroke-width:1.5;stroke-dasharray:5 5.5}
+#svgArvore .fino{stroke-width:1.25;stroke-opacity:.5}
+#svgArvore .fino.pista{stroke-dasharray:4 5}
+#svgArvore .mf{fill:none;stroke:var(--luz);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+#svgArvore .mc{fill:none;stroke:var(--luz);stroke-width:3}
+#svgArvore .mc.alvo{stroke:var(--acao);stroke-width:2.5}
+#svgArvore .marca>*{animation:aparece .2s both;animation-delay:calc(var(--i,0)*24ms)}
+
+@media (hover:hover) and (pointer:fine){
+  #svgArvore .cel:not(.vaga):hover .casa:not(.n-raiz){stroke:var(--t);stroke-opacity:.8;stroke-width:1.2}
+  .deLado:hover .folhaL{stroke:var(--t);stroke-opacity:.8}
+  .seta:hover .bola,.pilula.grupo:hover .fundo{stroke:var(--t)}
+  .pilula.fam:hover .fundo{fill:var(--aperta)}
+  .broto:hover circle{stroke:var(--tinta2)}
+}
+#svgArvore [data-ch]:focus{outline:none}
+#svgArvore .cel:focus-visible .casa{stroke:var(--acao);stroke-opacity:1;stroke-width:3;stroke-dasharray:none}
+#svgArvore .deLado:focus-visible .folhaL,#svgArvore .pilula:focus-visible .fundo,#svgArvore .seta:focus-visible .bola{stroke:var(--acao);stroke-opacity:1;stroke-width:2.5;stroke-dasharray:none}
+
+#svgArvore .sai{pointer-events:none}
+#svgArvore{transform-origin:0 0}
+/* Na troca do desenho inteiro, as faixas e os nomes delas esperam: eles são da tela, não da árvore */
+#svgArvore :is(.faixas,.nomesG){transition:opacity .2s}#svgArvore.voa :is(.faixas,.nomesG){opacity:0;transition:none}
+.sobeA{animation:arvEntra .5s var(--at,0ms) both var(--sai)}.sobeF{animation:arvFio .45s var(--at,0ms) both ease-out}
+@keyframes arvEntra{from{opacity:0;translate:0 18px}}
+@keyframes arvFio{from{opacity:0}}
+
+/* Mapinha */
+@media (max-width:759px){.mapinha{transition:opacity .25s,visibility .25s}.mapinha:not(.anda){opacity:0;visibility:hidden}}
+#svgMapinha .mp{fill:var(--t);stroke:none;opacity:1}
+#svgMapinha .mp.n-raiz{fill:var(--tinta)}
+#svgMapinha .mp.n-provavel{opacity:.6}
+#svgMapinha .mp.n-familia,#svgMapinha .mp.n-pista{opacity:.42}
+#svgMapinha .mp.mi{opacity:.26}
+.janela{fill:var(--acao);fill-opacity:.1;stroke:var(--acao);stroke-width:1.4}
+
+/* Quem pede mais contraste: contorno em toda casa, e linha de irmão cheia */
+@media (prefers-contrast:more){
+  .deLado .folhaL,.pilula .fundo,.pilula.fam .fundo,.capsula,.seta .bola,.broto circle,.anoC rect{stroke:var(--tinta2);stroke-opacity:1;stroke-width:1.5}
+  .deLado:is(.i-familia,.i-pista) .folhaL{stroke:var(--t);stroke-opacity:1;stroke-width:1.5}
+  #svgArvore .casa:not(.n-raiz){stroke:var(--t);stroke-opacity:1;stroke-width:1.5}
+  #svgArvore :is(.fino,.fio){stroke-opacity:1}#svgArvore .fino{stroke-width:1.5}
+  #svgArvore .cel text.an{fill-opacity:1}
+}
+
+/* Na legenda */
+#legenda .tint .casaL{margin:0 -4px 0 -9px}

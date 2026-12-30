@@ -1,0 +1,82 @@
+{
+ "parentes": [
+  {
+   "slug": "mateus-sapucaia",
+   "nome": "Mateus Sapucaia",
+   "sexo": "M",
+   "vivo": true,
+   "casou_com": [
+    "p1"
+   ]
+  },
+  {
+   "slug": "alice-sapucaia",
+   "nome": "Alice Jequitibá Sapucaia",
+   "sexo": "F",
+   "vivo": true,
+   "filho_de": [
+    "p1",
+    "mateus-sapucaia"
+   ]
+  },
+  {
+   "slug": "sofia-andiroba",
+   "nome": "Sofia Andiroba",
+   "sexo": "F",
+   "vivo": true,
+   "filho_de": [
+    "p4>Zulmira>Marcos",
+    "?"
+   ]
+  },
+  {
+   "slug": "durval-guabiroba",
+   "nome": "Durval Guabiroba",
+   "sexo": "M",
+   "anos": "1936 a 1994",
+   "nota": "Trabalhou com Hélio na oficina.",
+   "irmao_de": "p4>Hélio>Aurora"
+  },
+  {
+   "slug": "silvino-cabreuva",
+   "nome": "Silvino Cabreúva",
+   "sexo": "M",
+   "nasc": {
+    "texto": "1920, no Recife",
+    "ano": 1920,
+    "lugar": "recife"
+   },
+   "morte": {
+    "texto": "1985, no Recife",
+    "ano": 1985,
+    "lugar": "recife"
+   },
+   "casou_com": [
+    {
+     "com": "p6>Ondina",
+     "ano": 1948,
+     "texto": "Casa com Ondina Sabiá, no Recife."
+    }
+   ]
+  },
+  {
+   "slug": "jonas-cabreuva",
+   "nome": "Jonas Cabreúva",
+   "sexo": "M",
+   "anos": "1950 a 2008",
+   "nivel": "provavel",
+   "por_que": "Uma foto de 1955 traz o nome dele e o de Ondina no verso. Falta o registro.",
+   "filho_de": [
+    "p6>Ondina",
+    "silvino-cabreuva"
+   ],
+   "filhos": [
+    {
+     "nome": "Nina Cabreúva",
+     "sexo": "F",
+     "vivo": true
+    }
+   ]
+  }
+ ]
+}

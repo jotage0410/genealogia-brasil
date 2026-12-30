@@ -12,6 +12,17 @@
 | **Inventário** | morto, viúva, filhos com idade, genros, bens, dívidas | a lista de herdeiros prova a família inteira ([em que folha ela está](08-inventarios-e-escrituras.md#em-que-folha-está-cada-coisa)) |
 | **Escritura** | partes, assunto, preço, testemunhas | "de herança de seu pai" conta a filiação |
 
+### O casamento que diz os avós
+Serve quando o batismo ou o casamento da pessoa não aparece. Em São Paulo, no século 18, alguns padres escreviam também de quem cada noivo era neto.
+
+1. Liste os filhos e os netos da pessoa e procure o casamento de cada um.
+2. Leia o assento até o fim. Procure "neto pella parte paterna" e "pella materna", ou só "neto de".
+3. No casamento de um filho, os avós citados são os pais da pessoa. No de um neto, ela mesma aparece como avó ou avô.
+
+**Exemplo inventado:** o casamento de Rita Curió não aparece. No da filha dela, de 1778, está "neta pella parte materna de Simão Curió e de Clara Sabiá". São os pais de Rita.
+
+*Engana* porque a maioria dos assentos não traz os avós, e o padre anotava o que ouviu dos noivos. Confira a parte, paterna ou materna, antes de ligar. Testado em dezembro de 2026, em três casamentos paulistas da segunda metade do século 18. Dica de [rafaelss95](https://github.com/rafaelss95), no [PR 636](https://github.com/jotage0410/genealogia-brasil/pull/636).
+
 ## Abreviações e palavras
 
 | No papel | Quer dizer |
@@ -139,6 +150,12 @@ Quando engana:
 - A tira não diz o ano. Confira a data em uma página a cada tantas, para saber onde você está no livro.
 
 Testado em 29/12/2026, num livro de óbitos de colônia de 1819 a 1821: 66 páginas varridas em poucas rodadas, com mais de 150 sobrenomes legíveis só pela margem. Dica de [gabiliberato](https://github.com/gabiliberato), no [PR 535](https://github.com/jotage0410/genealogia-brasil/pull/535).
+
+**Em livro de batismos, procure pelo primeiro nome e junte várias tiras numa tela.** Muitos párocos escreviam na margem o nome da criança, e não o sobrenome. Para não abrir imagem por imagem, recorte a margem das duas páginas de cinco imagens seguidas e ponha as tiras lado a lado, cada uma com o número da imagem. Lê-se uma tela no lugar de cinco, e só se abre inteira a imagem onde o nome aparecer. Quem usa o Claude no navegador pode pedir que ele monte essas telas.
+
+Exemplo inventado: você procura Jacinto, nascido por volta de 1840. Em 60 imagens são 12 telas. Numa delas aparece "Jacintho" na tira da imagem 37, e só essa é lida inteira, para conferir os pais.
+
+*Engana* porque há muitos meninos com o mesmo nome (confira sempre os pais no assento), o nome é pequeno numa tela cheia e passa batido (releia a tela antes de avançar), e "não vi" não prova que não está. Testado em 29/12/2026, num livro de batismos português do começo do século 19, no [Digitarq](https://digitarq.arquivos.pt): 60 imagens vistas em 12 telas, e o assento procurado apareceu, confirmado pelos nomes dos pais. Dica de [erickrusty](https://github.com/erickrusty), no [PR 642](https://github.com/jotage0410/genealogia-brasil/pull/642).
 
 ## Quando há dois livros do mesmo ato
 

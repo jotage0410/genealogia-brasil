@@ -1,45 +1,46 @@
-// Primos (filhos de tios) têm de ficar todos no mesmo andar.
+// Primos (filhos de tios) têm de ficar todos no mesmo andar, sem um cartão em cima do outro.
 //   node --test testes/testa_sobrinhos.mjs      (não precisa de navegador)
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
 const fonte = fs.readFileSync(new URL('../js/4b-irmaos.js', import.meta.url), 'utf8');
-const trecho = fonte.slice(fonte.indexOf('const largFilhos'), fonte.indexOf('/* A altura de cada linha'));
-const IL = 86, IC = 8, largura = n => n * (IL + IC) - IC;
-const ger = p => Math.floor(Math.log2(p)) + 1;
+const trecho = fonte.slice(fonte.indexOf('const L_ABAIXO'), fonte.indexOf('/* Por onde o trilho de uma coluna passa'));
+const L_LARG = 140, L_PAR = 112, ALTO = 44;
 
-/* A mãe (posição 3) tem irmãos lado a lado, separados por IC, a partir de `inicio`. */
-function apertados(filhosDeCada, inicio = 200) {
-  let c = inicio;
-  const r = filhosDeCada.map((n, i) => { const w = n ? Math.max(IL, largura(n)) : IL, q = { x: { i, filhos: Array(n).fill({}) }, cx: c + w / 2 }; c += w + IC; return q; });
-  const geo = new Map([[1, { x: 0, w: 124, id: 102 }], [3, { x: 0, w: 100 }]]);
-  const f = new Function('lugaresIrm', 'ger', 'IC', 'IL', trecho + '; return sobrinhosApertados;')(p => (p === 3 ? { r } : null), ger, IC, IL);
-  return [...f(geo)].sort();
+/* casas: { id: [[par, [filhos]], ...] }. abre: quem está com a família à mostra. repetido: quem já tem lugar na árvore. Devolve o lugar de cada cartão e a fileira dele */
+function desenha(ids, casas, { abre = Object.keys(casas), k = 6, repetido = [] } = {}) {
+  const arvore = { postos: new Set() }, familiaDe = id => (casas[id] || []).map(([par, filhos], i) => ({ par, filhos, ordem: i + 1 }));
+  const nomes = { arvore, familiaDe, temLugar: id => repetido.includes(id), famAberta: ch => abre.includes(ch.split('>').pop().replace(/'+$/, '')), medeLado: () => ({ h: ALTO }), noDe: id => ({ id, ramo: 4 }), nomeDe: id => id, rotFamilia: () => '', rotUniao: () => '', celular: () => false,
+    L_LARG, L_PAR, A_PAD: 6, A_JUNTO: 5, L_ENTRE: 10, L_TRILHO: 12 };
+  const { conjunto, espalha } = new Function(...Object.keys(nomes), trecho + '; return { conjunto, espalha };')(...Object.values(nomes));
+  const r = { nos: [], caps: [], fam: [], longe: [] }, s = conjunto(3, ids, k, 'p3', []); espalha(s, 0, r);
+  const abaixo = []; for (const f of r.longe) { const q = { nos: [], caps: [], fam: [], longe: [] }; espalha(f.set, 0, q); abaixo.push(...q.nos); }
+  return { nos: r.nos, abaixo, fileira: Object.fromEntries([...r.nos, ...abaixo].map(n => [n.id, n.k])) };
 }
+const encosta = nos => nos.flatMap((a, i) => nos.slice(i + 1).filter(b => a.k === b.k && Math.abs(a.x - b.x) < (a.w + b.w) / 2 - .5 && Math.abs(a.y - b.y) < (a.h + b.h) / 2 - .5).map(b => `${a.id} em ${b.id}`));
 
-test('filhos de tios vizinhos cabem na linha de baixo', () => {
-  assert.deepEqual(apertados([0, 1, 2]), []);
-  assert.deepEqual(apertados([0, 2, 1]), []);
-  assert.deepEqual(apertados([3, 2, 4]), []);
+test('os filhos de todos os tios ficam na mesma fileira, tenham eles um filho ou seis', () => {
+  for (const filhos of [[1, 2], [2, 1], [3, 2, 4], [1, 6], [0, 1, 2]]) {
+    const casas = Object.fromEntries(filhos.map((n, i) => [`t${i}`, n ? [[`par${i}`, Array.from({ length: n }, (_, j) => `primo${i}.${j}`)]] : []])), r = desenha(Object.keys(casas), casas);
+    assert.deepEqual([...new Set(r.nos.filter(n => /^t\d/.test(n.id)).map(n => n.k))], [6]);
+    assert.deepEqual([...new Set(r.nos.filter(n => /^primo/.test(n.id)).map(n => n.k))], [5], `${filhos}`);
+    assert.equal(r.nos.filter(n => /^primo/.test(n.id)).length, filhos.reduce((a, b) => a + b, 0)); assert.deepEqual(encosta(r.nos), [], `${filhos}`);
+  }
 });
 
-test('se um grupo de primos não cabe, todos ficam no mesmo andar', () => {
-  // o primeiro tio fica em cima dos cartões da pessoa 1: os filhos dele não podem descer
-  assert.deepEqual(apertados([1, 2], 100), ['3:0', '3:1']);
+test('a fileira dos primos é só deles: os casais ficam na de baixo', () => {
+  const r = desenha(['t0'], { t0: [['par', ['primo']]], primo: [['p2', ['filho do primo']]] });
+  assert.equal(r.fileira.primo, 5); assert.ok(r.fileira['filho do primo'] < 5); assert.notEqual(r.fileira['filho do primo'], 4);
 });
 
-test('quem não tem filhos não entra na conta', () => {
-  assert.deepEqual(apertados([0, 0]), []);
+test('quem casou duas vezes tem os filhos dos dois casamentos na mesma fileira', () => {
+  const r = desenha(['t0', 't1'], { t0: [['a', ['a1', 'a2']], ['b', ['b1']]], t1: [['c', ['c1']]] });
+  assert.deepEqual(['a1', 'a2', 'b1', 'c1'].map(q => r.fileira[q]), [5, 5, 5, 5]); assert.deepEqual(encosta(r.nos), []);
 });
 
-test('quem tem filhos ganha espaço ao redor, sem o cartão esticar', () => {
-  const lugares = fonte.slice(fonte.indexOf('function lugaresIrm'), fonte.indexOf('/* Os pares ficam do lado de fora'));
-  const filhos = [{ i: 0, filhos: [] }, { i: 1, filhos: [{}, {}, {}] }, { i: 2, filhos: [] }];
-  const f = new Function('gruposIrm', 'ladoDe', 'lugaresPar', 'arvore', 'IL', 'IH', 'IC', 'IVAO', 'GVAO', 'CY',
-    'const largFilhos = n => n * (IL + IC) - IC;' + lugares + '; return lugaresIrm;')(
-    () => [{ filhos }], () => 1, () => null, { aperto: new Set() }, IL, 42, IC, 16, 18, 88);
-  const { r } = f(3, 100);
-  assert.deepEqual(r.map(q => q.w), [IL, IL, IL]);
-  assert.equal(r[1].cx - r[0].cx, IL / 2 + IC + largura(3) / 2);
+test('fechado, só o tio aparece. E quem já tem lugar na árvore não traz a família de novo', () => {
+  const casas = { t0: [['par', ['primo']]] };
+  assert.deepEqual(desenha(['t0'], casas, { abre: [] }).nos.map(n => n.id), ['t0']);
+  assert.deepEqual(desenha(['t0'], casas, { repetido: ['t0'] }).nos.map(n => n.id), ['t0']);
 });

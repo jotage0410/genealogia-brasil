@@ -44,7 +44,7 @@ class Lista(Base):
     def test_montar_nao_poe_vivo_nem_repete(self):
         self.nomes("montar", DADOS)
         antes = self.lista.read_text("utf-8-sig")
-        for vivo in ("Clara", "Renato", "Lúcia"):
+        for vivo in ("Marina", "Renato", "Lúcia"):
             self.assertNotIn(vivo, antes)
         self.assertIn("Olívia Embuia", antes)
         self.assertIn("Sílvia Andiroba", antes, "sobrinha falecida em irmaos[].filhos deve entrar")
