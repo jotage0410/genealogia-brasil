@@ -158,7 +158,7 @@ Exemplo inventado: a certidão de 1969 do casamento de Bento Jatobá diz que ele
 
 *Engana* quando o sobrenome que apareceu é o da mãe ou o do avô materno: aí pode não ser erro de cópia, e sim o escrivão pegando outro nome da mesma família. E a certidão mais antiga costuma estar mais perto do livro, mas não sempre: a de 1969 pode ser uma cópia de cópia.
 
-Testado em 29/12/2026: li, na imagem, duas certidões de um mesmo casamento de 1950, tiradas em 1969 e em 2009. Elas dão sobrenomes diferentes para o pai do noivo e folhas diferentes para o mesmo termo. O inteiro teor **ainda não foi pedido**, então não sei qual das duas está certa.
+Testado em 29/12/2026: li, na imagem, duas certidões de um mesmo casamento de 1950, tiradas em 1969 e em 2009. Elas dão sobrenomes diferentes para o pai do noivo e folhas diferentes para o mesmo termo. O inteiro teor **ainda não foi pedido**, então não sei qual das duas está certa. Dica de [felipecunha11-rgb](https://github.com/felipecunha11-rgb), no [PR 427](https://github.com/jotage0410/genealogia-brasil/pull/427).
 
 ## Pai em branco no nascimento
 Só a mãe no papel, ou "filho ilegítimo", não quer dizer que ninguém sabia quem era o pai. Muitas vezes era a regra do cartório:
