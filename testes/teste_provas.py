@@ -1,0 +1,172 @@
+"""provas.py: que papel diz quem é filho de quem. As famílias são inventadas."""
+import contextlib
+import io
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+CASA = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(CASA / "ferramentas"))
+import provas  # noqa: E402
+
+HOJE = 2026
+
+
+def gente(pos, nome, anos="1850 a 1910", nivel="provado", **mais):
+    return {"pos": pos, "nome": nome, "anos": anos, "nivel": nivel, **mais}
+
+
+def papel(titulo, tipo, papeis, lido="foto", ano=1880, **mais):
+    """papeis: {"o batizado": 4, "pai": 8, "padrinho": "Alípio Pau-Brasil"}. Número é gente da árvore; texto é só o nome."""
+    citados = [{"papel": k, **({"pos": v} if isinstance(v, int) else {"nome": v})} for k, v in papeis.items()]
+    return {"slug": titulo.lower().replace(" ", "-"), "titulo": titulo, "tipo": tipo, "papeis": citados, "lido": lido, "ano": ano, **mais}
+
+
+FAMILIA = [gente(1, "Clara Jatobá", "", vivo=True), gente(2, "Davi Jatobá", "1950", "certo", vivo=True), gente(4, "Bento Jatobá", "1880 a 1950"), gente(5, "Rita Curió", "1885 a 1960"),
+           gente(8, "Simão Jatobá"), gente(9, "Joana Bem-te-vi"), gente(16, "Gaspar Jatobá", "1820 a 1890")]
+
+
+class Base(unittest.TestCase):
+    def setUp(self):
+        t = tempfile.TemporaryDirectory()
+        self.addCleanup(t.cleanup)
+        self.pasta = Path(t.name)
+
+    def grava(self, pessoas, docs=(), **pessoas_json):
+        (self.pasta / "pessoas.json").write_text(json.dumps({"pessoas": pessoas, **pessoas_json}, ensure_ascii=False), "utf-8")
+        (self.pasta / "documentos.json").write_text(json.dumps({"documentos": list(docs)}, ensure_ascii=False), "utf-8")
+        return provas.Provas(self.pasta, HOJE)
+
+    def roda(self, *args):
+        s = io.StringIO()
+        with contextlib.redirect_stdout(s):
+            provas.main(["--dados", str(self.pasta), *args], hoje=HOJE)
+        return s.getvalue()
+
+    def liga(self, papeis, pessoas=FAMILIA, tipo="papel"):
+        """{(filho, pai ou mãe)} que um papel com essas pessoas diz."""
+        p = self.grava(pessoas, [papel("Papel", tipo, papeis)])
+        return {(y["quem"], x["quem"]) for y, x in p.filiacoes(p.a.docs[0])}
+
+
+class QuemOPapelLiga(Base):
+    def test_o_que_cada_um_e_no_papel(self):
+        for texto, certo in {"pai": "pais", "mãe, já falecida": "pais", "pai da noiva e testemunha": "pais", "testemunha e pai da noiva": "pais", "avó materna": "avos", "filha, quem declarou": "filho",
+                             "quem declarou, filha": "filho", "filha batizada": "dono", "o noivo": "casal", "cônjuge": "casal", "a falecida": "dono", "chefe da família, 38 anos": "dono",
+                             "padrinho": "outro", "viúva": "outro", "o padrasto": "outro", "dono da oficina": "outro", "o nomeado": "", None: "", 7: ""}.items():
+            self.assertEqual(provas.classe(texto), certo, texto)
+
+    def test_batismo_diz_os_pais_e_nao_os_padrinhos(self):
+        self.assertEqual(self.liga({"o batizado": 4, "pai": 8, "mãe": 9, "padrinho": 16}), {(4, 8), (4, 9)})
+
+    def test_no_casamento_o_pai_da_noiva_nao_e_pai_do_noivo(self):
+        pessoas = [*FAMILIA, gente(10, "Lauro Curió")]
+        self.assertEqual(self.liga({"o noivo": 4, "a noiva": 5, "pai do noivo": 8, "pai da noiva": 10}, pessoas), {(4, 8), (5, 10)})
+        self.assertEqual(self.liga({"o noivo": 4, "a noiva": 5, "pai": 8}, pessoas), set(), "de qual dos dois?")
+
+    def test_o_falecido_e_pai_da_filha_e_o_pai_dele_nao(self):
+        self.assertEqual(self.liga({"o falecido": 8, "pai": 16, "viúva": 9, "filho": 4}), {(8, 16), (4, 8)})
+
+    def test_lista_de_chegada(self):
+        self.assertEqual(self.liga({"chefe da família, 38 anos": 8, "mulher, 34 anos": 9, "filho, 10 anos": 4}), {(4, 8)}, "a mulher do chefe pode ser madrasta")
+        self.assertEqual(self.liga({"pai": 8, "mãe": 9, "filho": 4, "passageiro": 16}), {(4, 8), (4, 9)})
+
+    def test_pelo_nome_e_pelos_avos(self):
+        self.assertEqual(self.liga({"testemunha": 4, "pai de Bento": 8, "pai de Rita": 16}), {(4, 8)})
+        self.assertEqual(self.liga({"a registrada": "Alice Jatobá", "pai": 4, "mãe": 5, "avô paterno": 8, "avó paterna": 9, "avô materno": 16}), {(None, 4), (None, 5), (4, 8), (4, 9), (5, 16)})
+
+    def test_estar_no_mesmo_papel_nao_basta(self):
+        for papeis in ({"testemunha": 8, "padrinho": 4}, {"o batizado": 4, "pai da madrinha": 8}, {"quem escreve": 8, "quem recebe": 4}, {"o inventariado": 16, "a inventariada": 9, "filho": 4}):
+            self.assertEqual({x for x in self.liga(papeis) if x[0] == 4}, set(), papeis)
+
+
+class Leitura(Base):
+    def test_como_foi_lido(self):
+        for lido, certo in {"foto": ("lido na imagem", True), "transcricao": ("lido na transcrição", True), "jornal": ("lido no jornal", True), "resumo": ("só o índice ou o resumo", False), "Índice do site": ("só o índice ou o resumo", False),
+                            "transcrição automática": ("só o índice ou o resumo", False), "": ("sem dizer como foi lido", False), None: ("sem dizer como foi lido", False), "não": ("ainda não lido", False), "no arquivo": ("lido: no arquivo", True)}.items():
+            self.assertEqual(provas.leitura({"lido": lido}), certo)
+
+    def test_os_dois_no_papel_sem_dizer(self):
+        self.grava([{**x, "passo": {"por_que": "A carta fala do filho.", "contra": "Havia outro Simão na vila."}} if x["pos"] == 8 else x for x in FAMILIA], [papel("Carta", "carta", {"quem escreve": 8, "sobrinho": 4})])
+        self.assertIn("Simão Jatobá, pai de Bento Jatobá: provado.\n     Carta (1880): não está escrito nele que um é filho do outro.\n     A ficha diz: A carta fala do filho.\n     Pesa contra: Havia outro Simão na vila.",
+                      self.roda("--pessoa", "Simão Jatobá"))
+        self.assertIn("     Nenhum papel guardado diz isso.", self.roda("--pessoa", "Gaspar Jatobá"))
+
+
+class NomesDiferentes(Base):
+    def passo(self, nome, ano=1880, **mais):
+        p = self.grava(FAMILIA, [papel("Batismo", "batismo", {"o batizado": 4, "mãe": nome}, ano=ano)], **mais)
+        return p.passo(9)
+
+    def test_outra_grafia_e_a_mesma_pessoa(self):
+        self.assertEqual([x["firme"] for x in self.passo("Joanna Bentevi, digo, Bem-te-vy")["papeis"]], [True])
+
+    def test_outro_sobrenome_e_ressalva(self):
+        x = self.passo("Joana Maria de Jesus")["papeis"][0]
+        self.assertEqual((x["firme"], x["ressalva"]), (False, "lá está escrito Joana Maria de Jesus"))
+        self.assertIn('"mãe" (lá está escrito Joana Maria de Jesus)', self.roda("--pessoa", "Joana Bem-te-vi"))
+
+    def test_quem_ainda_nao_tem_nome_na_arvore(self):
+        p = self.grava([*FAMILIA[:4], gente(8, "")], [papel("Batismo", "batismo", {"o batizado": 4, "pai": "Raul Jatobá"})])
+        self.assertEqual(len(p.passo(8)["papeis"]), 1)
+
+    def test_pai_incognito_nao_e_ninguem(self):
+        for nome in ("incógnita", "não declarada", ""):
+            self.assertEqual(self.passo(nome)["papeis"], [], nome)
+
+
+class GenteViva(Base):
+    def test_nenhum_modo_diz_o_nome(self):
+        docs = [papel("Nascimento de Davi Jatobá", "nascimento", {"o registrado": 2, "pai": 4, "mãe": 5, "avô paterno": 8}, ano=1950), papel("Casamento", "casamento", {"o noivo": 4, "pai do noivo": 8}, ano=1905),
+                papel("Festa da Clara Jatobá", "foto", {"padrinho": 4, "testemunha": 8}, ano=1990)]
+        self.grava([{**x, "passo": {"por_que": "Quem contou foi Davi Jatobá.", "docs": ["festa-da-clara-jatobá"]}} if x["pos"] in (8, 9) else x for x in FAMILIA], docs)
+        for args in (["--pessoa", "Simão Jatobá"], ["--pessoa", "Joana Bem-te-vi"]):
+            s = self.roda(*args)
+            self.assertNotRegex(s, "Davi|Clara", args)
+        self.assertIn('     Papel de uma pessoa viva (1950), lido na imagem: "avô paterno"', self.roda("--pessoa", "Simão Jatobá"))
+        self.assertIn("     Festa de uma pessoa viva (1990): não está", self.roda("--pessoa", "Joana Bem-te-vi"))
+        self.assertIn("A ficha diz: Quem contou foi uma pessoa viva.", self.roda("--pessoa", "Joana Bem-te-vi"))
+        with self.assertRaisesRegex(SystemExit, "não está entre os antepassados que já morreram"):
+            self.roda("--pessoa", "Davi Jatobá")
+
+    def test_irmao_vivo_ramo_de_fora_e_quem_so_esta_no_papel(self):
+        (self.pasta / "familia.json").write_text('{"fora": [3]}', "utf-8")
+        pessoas = [{**x, "irmaos": [{"nome": "Noel Jatobá", "anos": "1920 a 1990", "filhos": [{"nome": "Íris Jatobá", "vivo": True}]}]} if x["pos"] == 4 else x for x in FAMILIA]
+        avos = {"pai": 4, "mãe": 5, "avô paterno": 8}
+        p = self.grava([*pessoas, gente(3, "Flora Ipê", "1955")], [papel("Nascimento de Noel", "nascimento", {"o registrado": "Noel Jatobá", **avos}, ano=1920), papel("Batismo da Íris", "batismo", {"madrinha": "Íris Jatobá", **avos}, ano=1960),
+                        papel("Bodas de Flora Ipê", "foto", avos, ano=1980), papel("Nascimento de Ciro Jatobá", "nascimento", {"o registrado": "Ciro Jatobá", **avos}, ano=1925),
+                        papel("Nascimento de Davi Curió", "nascimento", {"o registrado": "Davi Curió", **avos}, ano=1915)])
+        self.assertEqual({x["titulo"] for x in p.passo(8)["papeis"]}, {"Nascimento de Noel (1920)", "Batismo de uma pessoa viva (1960)", "Bodas de uma pessoa viva (1980)", "Nascimento de uma pessoa viva (1925)", "Nascimento de Davi Curió (1915)"})
+
+    def test_neto_vivo_com_o_nome_do_avo(self):
+        p = self.grava([*FAMILIA[:1], gente(2, "Bento Jatobá", "1950", vivo=True), *FAMILIA[2:]], [papel("Batismo de Bento Jatobá", "batismo", {"o batizado": 4, "pai": 8})])
+        self.assertEqual(p.passo(8)["papeis"][0]["titulo"], "Batismo de Bento Jatobá (1880)")
+
+
+class NoExemplo(unittest.TestCase):
+    DADOS = CASA / "exemplo" / "arvore" / "dados"
+
+    def roda(self, *args):
+        s = io.StringIO()
+        with contextlib.redirect_stdout(s):
+            provas.main(["--dados", str(self.DADOS), *args], hoje=HOJE)
+        return s.getvalue()
+
+    def test_familia_do_exemplo(self):
+        antes = {f: f.read_bytes() for f in self.DADOS.iterdir() if f.is_file()}
+        p = provas.Provas(self.DADOS, HOJE)
+        passos = [p.passo(q) for q in p.passos()]
+        self.assertEqual({x["nome"]: len(x["papeis"]) for x in passos if x["papeis"]}, {"Joaquim Jequitibá": 1, "Benedita Jatobá": 1, "Evaristo Sabiá": 2, "Olívia Imbuia": 2, "Lucas Aroeira": 1, "Manuel Jequitibá": 2, "Firmina Bem-te-vi": 1,
+                                                                                         "Gaspar Jatobá": 1, "Guido Aroeira": 2, "Jandira Curió": 2, "Inácio Jequitibá": 1})
+        self.roda("--pessoa", "Nestor Sabiá")
+        self.assertEqual({f: f.read_bytes() for f in self.DADOS.iterdir() if f.is_file()}, antes)
+
+    def test_erros_dizem_o_que_fazer(self):
+        with tempfile.TemporaryDirectory() as t, self.assertRaisesRegex(SystemExit, "ferramentas/arvore/README.md"):
+            provas.main(["--dados", t, "--pessoa", "Bento Jatobá"])
+
+
+if __name__ == "__main__":
+    unittest.main()
