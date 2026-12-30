@@ -153,6 +153,7 @@ class Provas:
         self.esconde = esconde(pasta, a)
         self.vivos = {p[0] for p in map(palavras, self.esconde.vivos) if p}
         self.ligados, self.citam, self.lugares, self.acima = {}, {}, {}, {}
+        self.descartados = [str(x["nome"]) for x in monta.fichas(monta.le(Path(pasta), "pessoas.json", "pessoas", []), "descartados", "", []) if x.get("nome")]
         self.por_slug = {d["slug"]: d for d in a.docs if isinstance(d.get("slug"), str)}
         for d in a.docs:
             for x in d["papeis"]:
@@ -207,6 +208,14 @@ class Provas:
         t = "Papel de uma pessoa viva" if any(x["quem"] in self.a.vivas for x in donos(d)) else self.sem_vivo(t)
         return t if not ano or str(ano) in t else f"{t} ({ano})"
 
+    def escrito(self, c, d, x):
+        """O nome que o papel dá ao pai ou à mãe de c. "" quando ainda pode ser gente viva: sem óbito e com menos de 110 anos."""
+        if x["quem"] in self.a.p:
+            return "" if x["quem"] in self.a.vivas else self.a.nome(x["quem"])
+        nasceu, mais_ou_menos = faltam.ano(self.a.p[c].get("nasc"), self.a.p[c].get("anos"))
+        anos = [monta.ano_de(d.get("ano")), nasceu and nasceu - 12 + 5 * mais_ou_menos]
+        return x["nome"] if "falecid" in nomes.limpo(x["papel"]) or any(n and n <= self.a.hoje - nomes.VIVO for n in anos) else ""
+
     # ----- os passos
 
     def passos(self):
@@ -220,6 +229,10 @@ class Provas:
         if x["quem"] or not self.a.p[q].get("nome") or faltam.tem_nome(dela, x["nome"]):
             return x["quem"] in (q, None), ""
         return mesmo_nome(x["nome"], dela), f"lá está escrito {x['nome']}"  # "Maria de Jesus" e "Maria Curió" podem ser a mesma
+
+    def descartado(self, x):
+        """A família já viu que este nome era engano: ele não volta."""
+        return not x["quem"] and any(faltam.tem_nome([n], x["nome"]) for n in self.descartados)
 
     def achado(self, d, y, x, ressalva):
         """Um papel que diz o passo, com o que serve para saber se é cópia de outro."""
@@ -235,18 +248,20 @@ class Provas:
     def passo(self, q):
         """O que os papéis guardados dizem do passo de q para o filho."""
         a, c, dele, p = self.a, self.a.dono(q >> 1), self.a.dono(q), self.a.p[q]
-        dizem, vistos = [], set()
+        dizem, discorda, vistos = [], [], set()
         for d, y, x in self.ligados.get(c, []):
             if mulher(x) == (q % 2 == 1):
                 vistos.add(id(d))
                 e_ela, ressalva = self.e_ela(dele, x)
                 if e_ela:
                     dizem.append(self.achado(d, y, x, ressalva))
+                elif not self.descartado(x):
+                    discorda.append(f"{self.titulo(d)}, {leitura(d)[0]}: \"{self.sem_vivo(x['papel'])}\" é {self.escrito(c, d, x) or 'outra pessoa'}")
         prova = p.get("passo") if isinstance(p.get("passo"), dict) else {}
         os_dois = {k: d for k, d in self.citam.get(c, {}).items() if k in self.citam.get(dele, {})}
         os_dois.update({id(d): d for d in (self.por_slug.get(str(s)) for s in monta.lista(prova.get("docs"))) if d})
         return {"pos": q, "nome": a.nome(dele), "parente": "mãe" if q % 2 else "pai", "filho": a.nome(c), "nivel": p.get("nivel") if p.get("nivel") in FORCA else "familia",
-                "papeis": separa(dizem), "nao_dizem": [self.titulo(d) for k, d in os_dois.items() if k not in vistos], "acima": self.acima.get(dele, 0),
+                "papeis": separa(dizem), "discorda": discorda, "nao_dizem": [self.titulo(d) for k, d in os_dois.items() if k not in vistos], "acima": self.acima.get(dele, 0),
                 **{k: self.sem_vivo(prova.get(k)) for k in ("por_que", "contra", "falta")}}
 
 
@@ -255,6 +270,8 @@ class Provas:
 def situacao(p):
     """Quando o nível diz uma coisa e os papéis dizem outra. "" quando está tudo de acordo."""
     firmes = [x for x in p["papeis"] if x["firme"]]
+    if p["discorda"]:
+        return "discorda"
     if FORCA[p["nivel"]] < 3:
         return "sobe" if firmes else "abre" if any(not x["imagem"] and not x["ressalva"] for x in p["papeis"]) else ""
     if p["nivel"] == "certo":  # a família conhece a pessoa, mesmo sem papel
@@ -271,6 +288,7 @@ def os_papeis(p):
     for x in p["papeis"]:
         extra = ([x["ressalva"]] if x["ressalva"] not in ("", x["diz"]) else []) + ([f"mais {x['copias']} {'cópia' if x['copias'] == 1 else 'cópias'} do mesmo papel"] if x["copias"] else [])
         r.append(f"     {x['titulo']}, {x['lido']}: \"{x['diz']}\"" + (f" ({'; '.join(extra)})" if extra else ""))
+    r += [f"     Discorda: {x}" for x in p["discorda"]]
     return r or [f"     {x}: não está escrito nele que um é filho do outro." for x in p["nao_dizem"]] or ["     Nenhum papel guardado diz isso."]
 
 
@@ -293,7 +311,8 @@ def resumo(titulo, passos, quantos):
             r.extend(["", f"{cabeca}: {len(itens)}", *(linha for i in itens[:quantos] for linha in i)])
             r.extend([f"  e mais {len(itens) - quantos}. Para ver: --quantos {len(itens)}"] if len(itens) > quantos else [])
             r.extend([depois] if depois else [])
-    grupos = {x: sorted((p for p in passos if situacao(p) == x), key=lambda p: (-p["acima"], p["pos"])) for x in ("sobe", "abre", "confere", "um")}
+    grupos = {x: sorted((p for p in passos if situacao(p) == x), key=lambda p: (-p["acima"], p["pos"])) for x in ("discorda", "sobe", "abre", "confere", "um")}
+    lista("OS PAPÉIS DISCORDAM", [[f"  {fala(p)}", *os_papeis(p)] for p in grupos["discorda"]])
     lista("O PAPEL ESTÁ EM CASA, E O NÍVEL PODE SUBIR", [[f"  {fala(p)}: está como {NIVEL[p['nivel']]}.", *os_papeis(p), *notas(p, "contra")] for p in grupos["sobe"]])
     lista("FALTA SÓ ABRIR A IMAGEM", [[f"  {fala(p)}: está como {NIVEL[p['nivel']]}.", *os_papeis(p), *notas(p, "contra")] for p in grupos["abre"]])
     lista("ESTÁ COMO PROVADO, E NENHUM PAPEL LIDO DIZ ISSO", [[f"  {fala(p)}", *os_papeis(p), *notas(p, "por_que")] for p in grupos["confere"]],

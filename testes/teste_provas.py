@@ -178,13 +178,31 @@ class NomesDiferentes(Base):
         self.assertEqual((x["firme"], x["ressalva"]), (False, "lá está escrito Joana Maria de Jesus"))
         self.assertIn('"mãe" (lá está escrito Joana Maria de Jesus)', self.roda("--pessoa", "Joana Bem-te-vi"))
 
+    def test_outra_pessoa_discorda(self):
+        p = self.passo("Iara Ipê")
+        self.assertEqual((provas.situacao(p), p["discorda"]), ("discorda", ['Batismo (1880), lido na imagem: "mãe" é Iara Ipê']))
+        self.assertIn("OS PAPÉIS DISCORDAM: 1", self.roda())
+
+    def test_quem_pode_estar_vivo_fica_sem_nome(self):
+        pessoas = [gente(1, "Clara Jatobá", "1990 a 2010"), gente(3, "Rosa Ipê", "1960 a 2012")]
+        self.assertEqual(self.grava(pessoas, [papel("Nascimento", "nascimento", {"a registrada": 1, "mãe": "Iara Pitanga"}, ano=1990)]).passo(3)["discorda"], ['Nascimento (1990), lido na imagem: "mãe" é outra pessoa'])
+        self.assertNotIn("Pitanga", self.roda())
+        p = self.grava(FAMILIA, [papel("Batismo de 1880", "batismo", {"o batizado": 4, "pai": 2})])  # o número da posição saiu trocado
+        self.assertEqual(p.passo(8)["discorda"], ['Batismo de 1880, lido na imagem: "pai" é outra pessoa'])
+
+    def test_o_que_a_familia_ja_descartou_nao_volta(self):
+        p = self.passo("Iara Ipê", descartados=[{"nome": "Iara Ipê", "papel": "mãe de Bento", "motivo": "O índice juntou dois batismos."}])
+        self.assertEqual((p["discorda"], p["papeis"]), ([], []))
+        p = self.passo("Joana Bem-te-vi", descartados=[{"nome": "Joana Bem-te-vi", "papel": "tia"}])
+        self.assertEqual(len(p["papeis"]), 1, "o descartado é outra pessoa com o mesmo nome")
+
     def test_quem_ainda_nao_tem_nome_na_arvore(self):
         p = self.grava([*FAMILIA[:4], gente(8, "")], [papel("Batismo", "batismo", {"o batizado": 4, "pai": "Raul Jatobá"})])
-        self.assertEqual(len(p.passo(8)["papeis"]), 1)
+        self.assertEqual((len(p.passo(8)["papeis"]), p.passo(8)["discorda"]), (1, []))
 
     def test_pai_incognito_nao_e_ninguem(self):
         for nome in ("incógnita", "não declarada", ""):
-            self.assertEqual(self.passo(nome)["papeis"], [], nome)
+            self.assertEqual(self.passo(nome)["discorda"], [], nome)
 
 
 class GenteViva(Base):
@@ -232,6 +250,7 @@ class NoExemplo(unittest.TestCase):
         self.assertEqual({k for k, v in s.items() if v == "sobe"}, {"Evaristo Sabiá", "Olívia Imbuia"})
         self.assertEqual({k for k, v in s.items() if v == "confere"}, {"Lucas Aroeira", "Ofélia Araucária"})
         self.assertEqual({k for k, v in s.items() if v == "um"}, {"Joaquim Jequitibá", "Benedita Jatobá", "Gaspar Jatobá", "Inácio Jequitibá"})
+        self.assertEqual([x for x in passos if x["discorda"]], [])
         self.roda()
         self.assertEqual({f: f.read_bytes() for f in self.DADOS.iterdir() if f.is_file()}, antes)
 
