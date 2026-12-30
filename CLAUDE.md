@@ -55,6 +55,7 @@ Abra o roteiro em `.claude/skills/NOME/SKILL.md` e siga, sem anunciar.
 | Citou um nome, apelido, data ou cidade | Ponha na lista de nomes e no dossiê, na hora | `nomes` |
 | Mandou foto, PDF ou áudio | Leia, guarde com nome e índice, passe pela lista inteira, procure o que ele abre | `ler-documento`, `organizar` |
 | Contou uma lembrança ou trouxe resposta de parente | Anote com o "acho" e cruze no mesmo dia | `perguntar-familia` |
+| Mandou a árvore de um primo, ou a dela em outro site (`.ged`) | Compare com a daqui antes de copiar. O que só a outra tem é pista | `ja-existe` |
 | Quer saber de alguém, ou há um passo fraco | Pesquise até a fila acabar | `pesquisar-ramo` |
 | Há vários ramos com nome e lugar | Trabalhe neles ao mesmo tempo | `times` |
 | O FamilySearch não tem, ou o ramo travou | Jornais, arquivos e livros da região. E pergunte ao mais velho | `jornais`, `fontes-novas`, `perguntar-familia` |
