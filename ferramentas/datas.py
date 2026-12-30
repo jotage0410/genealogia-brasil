@@ -10,6 +10,9 @@
   python3 ferramentas/datas.py festa 1850                           Cinzas, Ramos, Páscoa, Corpus Christi e as outras daquele ano
   python3 ferramentas/datas.py festa "véspera de São João" 1870
   python3 ferramentas/datas.py festa "domingo de Páscoa" 31/03 --de 1800 --ate 1900      em que anos a Páscoa foi em 31 de março
+  python3 ferramentas/datas.py converte "3 floréal an onze"         calendário da Revolução Francesa: França, Bélgica e parte da Itália
+  python3 ferramentas/datas.py converte "明治三十七年五月十二日"       ano japonês, em letra de lá ou em "Meiji 37"
+  python3 ferramentas/datas.py converte 12/05/1880 --juliano        calendário antigo: Rússia até 1918, igreja ortodoxa
 
 Resolve também o que depende da data do papel: "a cinco do corrente", "do mez proximo passado", "falleceu hontem", "de idade
 de dous mezes". A data do papel é a primeira completa do texto, ou a de --do-papel.
@@ -164,6 +167,62 @@ def acha_festa(pedido):
     if len(achadas) != 1:
         sys.exit((f"\"{pedido}\" pode ser: {'; '.join(achadas)}." if achadas else f"Não conheço a festa \"{pedido}\".") + " Veja os nomes com: datas.py festa 1850")
     return achadas[0], -1 if re.search(r"v[ée]spera", pedido, re.I) else 0
+
+
+# Os meses da Revolução Francesa, em francês e em italiano. O 13 são os dias que sobravam no fim do ano
+REVOLUCAO = {n: m for m, nomes in enumerate("vendemiaire vendemmiale vendemmiaio|brumaire brumale brumaio|frimaire frimale frimaio|nivose nevoso|pluviose piovoso|ventose ventoso|germinal germile germinale|floreal fiorile floreale|"
+             "prairial pratile|messidor messidoro|thermidor termidoro|fructidor fruttidoro|complementaire complementaires complementare".split("|"), 1) for n in nomes.split()}
+FRANCES = {p: n for n, grafias in {1: "un premier primo", 2: "deux", 3: "trois", 4: "quatre", 5: "cinq cinquieme", 6: "six", 7: "sept", 8: "huit", 9: "neuf neuvieme", 10: "dix", 11: "onze", 12: "douze", 13: "treize", 14: "quatorze", 15: "quinze", 16: "seize",
+           20: "vingt", 30: "trente"}.items() for g in grafias.split() for p in (g, re.sub(r"e$", "", g) + "ieme")}
+ROMANOS = {x: n for n, x in enumerate("i ii iii iv v vi vii viii ix x xi xii xiii xiv".split(), 1)}
+# O que somar ao ano de cada imperador, e o último ano dele. Os mais velhos aparecem nos avós de quem embarcou
+ERAS = {"tenpo 天保": (1829, 15), "koka 弘化": (1843, 5), "kaei 嘉永": (1847, 7), "ansei 安政": (1853, 7), "manen 万延 萬延": (1859, 2), "bunkyu 文久": (1860, 4), "genji 元治": (1863, 2), "keio 慶応 慶應": (1864, 4),
+        "meiji 明治": (1867, 45), "taisho 大正": (1911, 15), "showa 昭和": (1925, 64), "heisei 平成": (1988, 31), "reiwa 令和": (2018, 99)}
+ALGARISMOS = {x: n for n, grafias in {0: "〇零", 1: "一壱壹元", 2: "二弐貳", 3: "三参參", 4: "四", 5: "五伍", 6: "六", 7: "七", 8: "八", 9: "九", 10: "十拾", 20: "廿", 30: "卅"}.items() for x in grafias}
+
+
+def da_revolucao(texto):
+    """"3 floréal an onze", "trois floréal an XI" ou "3 fiorile anno XI" vira data. None se não for desse calendário."""
+    p = re.findall(r"[a-z]+|\d+", "".join(x for x, _ in reta(texto)))
+    mes = next((i for i, x in enumerate(p) if x in REVOLUCAO), None)
+    if mes is None:
+        return None
+
+    def valor(palavras):
+        return sum(int(x) if x.isdigit() else FRANCES.get(x, 0) for x in palavras)
+
+    an = next((i for i, x in enumerate(p[:-1]) if x in ("an", "anno", "annee", "lan")), None)
+    ano = 0 if an is None else ROMANOS.get(p[an + 1]) or valor(p[an + 1:an + 2])
+    i = mes
+    while i and (p[i - 1] in FRANCES or p[i - 1].isdigit() or p[i - 1] in ("et", "jour", "jours", "giorno", "du", "mois", "de")):
+        i -= 1
+    dia, m = valor(p[i:mes]), REVOLUCAO[p[mes]]
+    if not 1 <= ano <= 14 or not 1 <= dia <= (30 if m < 13 else 6 if ano in (3, 7, 11) else 5):
+        sys.exit(f"Reconheci o mês em \"{texto}\", mas não o dia ou o ano. Escreva assim: 3 floréal an 11. O calendário foi do ano 1 ao 14.")
+    return datetime.date(1792, 9, 22) + datetime.timedelta((ano - 1) * 365 + ano // 4 + (m - 1) * 30 + dia - 1)
+
+
+def do_japao(texto):
+    """(ano, mês, dia) do ano do imperador. Mês e dia são None se não vierem. None se não houver era no texto."""
+    liso = unicodedata.normalize("NFKC", texto).lower().replace("'", "")
+    liso = "".join(x for x in unicodedata.normalize("NFD", liso) if x != "\u0304")  # Taishō e Shōwa sem o traço
+    numero = f"([{''.join(ALGARISMOS)}]+|\\d+)"
+    for nomes, (soma, ultimo) in ERAS.items():
+        m = re.search(rf"(?:{'|'.join(nomes.split())})\s*{numero}(?:\s*[年/.-]\s*{numero}\s*[月/.-]\s*{numero})?", liso)
+        if m:
+            n, mes, dia = (x if x is None else int(x) if x.isdigit() and x.isascii() else algarismo(x) for x in m.groups())
+            if not 1 <= n <= ultimo:
+                sys.exit(f"{nomes.split()[0].title()} foi até o ano {ultimo}. Releia o número.")
+            return soma + n, mes, dia
+    return None
+
+
+def algarismo(x):
+    """三十七 é 37, 廿一 é 21, 拾弐 é 12."""
+    total, unidade = 0, 0
+    for n in map(ALGARISMOS.get, x):
+        total, unidade = (total + max(unidade, 1) * 10, 0) if n == 10 else (total + n, 0) if n > 10 else (total, unidade * 10 + n)
+    return total + unidade
 
 
 def le_semana(palavras, sem_feira=False):
@@ -399,6 +458,31 @@ def cmd_festa(o):
         sys.exit("Diga o ano (festa 1850), a festa e o ano (festa ramos 1850), ou a festa e o dia (festa páscoa 31/03).")
 
 
+def cmd_converte(o):
+    pedido = " ".join(o.data)
+    if o.juliano:
+        d = next((x["de"] for x in ler(pedido) if x["de"] and x["de"] == x["ate"]), None)
+        if not d:
+            sys.exit("Diga a data inteira, como 12/05/1880.")
+        novo = juliano(d.day, d.month, d.year)
+        print(f"{d:%d/%m/%Y} no calendário antigo é {novo:%d/%m/%Y} no nosso, {SEMANA[novo.weekday()]}. Anote as duas.")
+        return
+    d, japao = da_revolucao(pedido), do_japao(pedido)
+    if d:
+        print(f"{pedido}: {d:%d/%m/%Y}, {dia_da_semana(d)}.")
+    elif japao:
+        ano, mes, dia = japao
+        if not mes:
+            print(f"{pedido}: {ano}." + (" No ano da troca de imperador, o mesmo ano tem dois nomes." if ano in (1868, 1912, 1926, 1989, 2019) else ""))
+        elif ano < 1873:
+            print(f"{pedido}: {ano}, dia {dia} do mês {mes} do calendário antigo do Japão. O dia e o mês não batem com os nossos, e o fim daquele ano já pode ser janeiro ou fevereiro de {ano + 1}.")
+        else:
+            d = valida(dia, mes, ano)
+            print(f"{pedido}: {d:%d/%m/%Y}, {dia_da_semana(d)}." if d else f"{pedido}: o dia {dia:02}/{mes:02}/{ano} não existe. Releia.")
+    else:
+        sys.exit("Não reconheci o calendário. Exemplos: \"3 floréal an 11\", \"Showa 5\", ou 12/05/1880 --juliano.")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(required=True, metavar="o que fazer")
@@ -419,6 +503,10 @@ def main(argv=None):
     p.add_argument("--de", type=int, default=1700, help="primeiro ano (1700)")
     p.add_argument("--ate", type=int, default=1950, help="último ano (1950)")
     p.set_defaults(faz=cmd_festa)
+    p = sub.add_parser("converte", help="data de outro calendário: Revolução Francesa, Japão, Rússia")
+    p.add_argument("data", nargs="+", help="\"3 floréal an 11\", \"Showa 5\", \"明治37年5月12日\", ou 12/05/1880 com --juliano")
+    p.add_argument("--juliano", action="store_true", help="a data está no calendário antigo, usado na Rússia até 1918")
+    p.set_defaults(faz=cmd_converte)
     o = ap.parse_args(argv)
     o.faz(o)
 

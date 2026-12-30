@@ -568,7 +568,7 @@ Serve quando o papel do Brasil diz "natural da Bélgica" e dá o nome dos pais, 
 
 Exemplo inventado: Bento Jatobá casa no Sul em 1894, "natural da Bélgica", filho de Simão e Rita Curió. A lista de 1861 da aldeia traz o nascimento dele. O casamento dos pais, de 1860, dá os quatro avós.
 
-*Engana:* a idade dita no Brasil pode errar em cinco anos ou mais, então olhe dez anos de listas. O sobrenome muda de grafia de um livro para o outro. Entre 1793 e 1805 as datas estão no calendário da Revolução Francesa (*floréal an onze*) e precisam ser convertidas. Filho "natural" pode ter o pai citado, se ele o reconheceu.
+*Engana:* a idade dita no Brasil pode errar em cinco anos ou mais, então olhe dez anos de listas. O sobrenome muda de grafia de um livro para o outro. Entre 1793 e 1805 as datas estão no calendário da Revolução Francesa (*floréal an onze*) e precisam ser convertidas: `python3 ferramentas/datas.py converte "3 floréal an onze"`. Filho "natural" pode ter o pai citado, se ele o reconheceu.
 
 Testado em 28/12/2026 em uma aldeia da província de Namur, [Orchimont](https://www.familysearch.org/pt/records/images/search-results?place=6735712&page=1): há registro civil de 1796 a 1900 e livros de igreja de 1655 a 1796. Lidos nascimentos de 1861 a 1870 e três casamentos, de 1826 a 1860. Os livros da igreja e as outras aldeias não foram testados. Dica de [math251](https://github.com/math251), no [PR 176](https://github.com/jotage0410/genealogia-brasil/pull/176).
 
@@ -900,7 +900,7 @@ Com o endereço da lista, o pedido vai à prefeitura da cidade atual. Para regis
 
 #### O ano no papel japonês
 
-O papel conta os anos pelo imperador. Some ao número: **Meiji** (明治) + 1867, **Taisho** (大正) + 1911, **Showa** (昭和) + 1925. Exemplo inventado: Bento Jatobá nasceu em Showa 5, que é 1930. *Engana* o ano da troca, que tem dois nomes: 1912 é Meiji 45 e Taisho 1, e 1926 é Taisho 15 e Showa 1. Até 1872, o Japão usava outro calendário, e o dia e o mês não batem com os nossos. É regra geral, ainda não usada num papel nosso. Dica de [Takasss](https://github.com/Takasss), na issue [403](https://github.com/jotage0410/genealogia-brasil/issues/403).
+O papel conta os anos pelo imperador. Some ao número: **Meiji** (明治) + 1867, **Taisho** (大正) + 1911, **Showa** (昭和) + 1925. Exemplo inventado: Bento Jatobá nasceu em Showa 5, que é 1930. `python3 ferramentas/datas.py converte "Showa 5"` faz a conta, e aceita a data inteira em letra japonesa. *Engana* o ano da troca, que tem dois nomes: 1912 é Meiji 45 e Taisho 1, e 1926 é Taisho 15 e Showa 1. Até 1872, o Japão usava outro calendário, e o dia e o mês não batem com os nossos. É regra geral, ainda não usada num papel nosso. Dica de [Takasss](https://github.com/Takasss), na issue [403](https://github.com/jotage0410/genealogia-brasil/issues/403).
 
 #### Outras fontes
 

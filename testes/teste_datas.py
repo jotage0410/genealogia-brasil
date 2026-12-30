@@ -222,5 +222,36 @@ class Festas(unittest.TestCase):
             self.assertTrue(d.weekday() == 6 and (11, 27) <= (d.month, d.day) <= (12, 3), d)
 
 
+class OutrosCalendarios(unittest.TestCase):
+    def test_revolucao_francesa(self):
+        """Dias que estão em qualquer livro de história: 9 de termidor, 18 de brumário, a coroação e o último dia do calendário."""
+        for texto, quer in (("1er vendémiaire an I", "22/09/1792"), ("9 thermidor an II", "27/07/1794"), ("13 vendémiaire an IV", "05/10/1795"), ("18 brumaire an VIII", "09/11/1799"), ("11 frimaire an XIII", "02/12/1804"), ("10 nivôse an XIV", "31/12/1805"),
+                            ("le trois floréal an onze", "23/04/1803"), ("vingt-cinquième jour du mois de germinal an six", "14/04/1798"), ("vingt et un messidor an dix", "10/07/1802"), ("3 fiorile anno XI", "23/04/1803"), ("l'an onze, le trois floréal", "23/04/1803"),
+                            ("sixième jour complémentaire an III", "22/09/1795")):
+            with self.subTest(texto=texto):
+                self.assertEqual(datas.da_revolucao(texto.replace("1er", "1")), dia(quer))
+        for ruim in ("31 floréal an 11", "3 floréal an 20", "sixième jour complémentaire an IV", "floréal"):
+            with self.subTest(ruim=ruim), self.assertRaises(SystemExit):
+                datas.da_revolucao(ruim)
+
+    def test_ano_japones(self):
+        for texto, quer in (("Showa 5", (1930, None, None)), ("Shōwa 5", (1930, None, None)), ("明治三十七年五月十二日", (1904, 5, 12)), ("明治参拾七年五月拾弐日", (1904, 5, 12)), ("大正元年", (1912, None, None)), ("昭和廿一年十月卅日", (1946, 10, 30)),
+                            ("Meiji 41/6/18", (1908, 6, 18)), ("明治４１年６月１８日", (1908, 6, 18)), ("嘉永五年", (1852, None, None))):
+            with self.subTest(texto=texto):
+                self.assertEqual(datas.do_japao(texto), quer)
+        self.assertIn("12/05/1904, quinta-feira", roda("converte", "明治三十七年五月十二日"))
+        self.assertIn("não batem com os nossos", roda("converte", "明治二年三月五日"))
+        self.assertIn("dois nomes", roda("converte", "Meiji", "45"))
+        with self.assertRaisesRegex(SystemExit, "Meiji foi até o ano 45"):
+            roda("converte", "Meiji 50")
+
+    def test_juliano(self):
+        """A Revolução de Outubro: 25 de outubro de 1917 lá, 7 de novembro aqui. A diferença era de 12 dias no século 19 e de 11 no 18."""
+        for antigo, novo in (("25/10/1917", "07/11/1917"), ("12/05/1880", "24/05/1880"), ("12/05/1780", "23/05/1780"), ("29/02/1880", "12/03/1880")):
+            self.assertIn(f"é {novo} no nosso", roda("converte", antigo, "--juliano"))
+        with self.assertRaisesRegex(SystemExit, "Não reconheci o calendário"):
+            roda("converte", "12/05/1880")
+
+
 if __name__ == "__main__":
     unittest.main()
