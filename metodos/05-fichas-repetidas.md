@@ -14,6 +14,8 @@ Em árvore coletiva, outro parente pode ter feito a mesma pessoa com o nome erra
 
 **Vai criar um filho?** Antes, abra a ficha do pai e a da mãe, aba **Detalhes**, parte **Outros parentescos**. Às vezes o filho já existe, ligado só como "Parente", e não aparece entre os filhos. Abra essa ficha e compare cônjuge e datas com o registro. Bateu? Ligue por **Acrescentar Filho(a)**, aba **Por Número de ID**, em vez de criar outra. Exemplo inventado: o casamento diz que Rita Curió é filha de Bento Jatobá; há uma "Rita Curió" como parente dele, com o marido certo. *Engana* porque "Parente" também guarda sobrinhos, afilhados e homônimos: só ligue com um registro que diga a filiação. Testado em 29/12/2026, um caso. Dica de [uaijoaopaulo](https://github.com/uaijoaopaulo), no [PR 241](https://github.com/jotage0410/genealogia-brasil/pull/241).
 
+**Vai criar uma pessoa nova, ou pagar uma certidão?** Antes, compare o código da imagem, o número do termo e a data com os que você já tem. O índice e a leitura automática podem dar dois nomes ao mesmo registro. Bateu tudo? É uma pessoa só, lida de dois jeitos. Fique com o nome que se lê na imagem e guarde o outro como forma do nome. Exemplo inventado: a lista tem duas irmãs, Olívia e Otília Jatobá. As duas casaram em 12 de maio de 1921, no termo 48, na imagem 120. É uma só, e a certidão também. *Engana* porque uma imagem pode ter vários registros, e irmãs podiam casar no mesmo dia: quem separa é o número do termo. Testado em dezembro de 2026: aconteceu duas vezes na nossa pesquisa, com dois agentes lendo o mesmo registro, e numa delas quase pedimos duas certidões. Dica de [viniciusdsandrade](https://github.com/viniciusdsandrade), no [PR 362](https://github.com/jotage0410/genealogia-brasil/pull/362).
+
 ## Decidir
 - Dois dados raros que combinem: nome raro e o mesmo cônjuge, ou os mesmos pais e a data.
 - O **histórico de alterações** mostra a conta, o dia e quem mais ela criou. Ficha vazia pode virar prova assim: a mesma conta, no mesmo dia, criou o cônjuge.
@@ -28,6 +30,26 @@ Em árvore coletiva, outro parente pode ter feito a mesma pessoa com o nome erra
 5. Corrija data errada que veio junto. Já vimos o ano do filho no lugar do ano do pai.
 
 Unir mexe no trabalho de outra pessoa. Por isso a decisão é sempre de quem é dono da pesquisa, par por par ou pela lista.
+
+## Chegou a árvore de um parente: compare antes de juntar
+
+Um primo mandou o arquivo `.ged`, ou a árvore que você tem em outro site ficou diferente da daqui. Antes de copiar qualquer coisa, veja onde as duas se encontram:
+
+```bash
+python3 ferramentas/comparar.py minha-familia/entrada/primo.ged
+```
+
+1. **Só a outra tem.** O pai e a mãe que faltam na sua vêm primeiro, com quanta gente há acima deles. É pista: pergunte de que papel saiu e procure o papel.
+2. **As duas discordam.** Data, lugar, mãe trocada. Uma das duas está errada, e às vezes é a sua. Volte ao documento.
+3. **Talvez seja a mesma pessoa.** O nome bate e mais alguma coisa também, mas não o bastante. Abra as duas fichas e decida.
+
+`--pessoa "Rita Curió"` mostra só o que toca nela, com o motivo de serem a mesma.
+
+**Exemplo inventado.** Na sua, a mãe de Rita Curió é Clara Ipê. Na do primo, é Firmina Gameleira. Ele conta que tirou do casamento de Rita, de 1875. Você abre o registro, e está lá: "filha de Manoel Curió e de Firmina Gameleira". Clara era a segunda mulher.
+
+**A mesma árvore, em dois dias.** Outras pessoas mexem nela? Guarde a exportação de hoje e, daqui a um mês, rode `python3 ferramentas/comparar.py em-outubro.ged --versao`. Ele diz quem entrou, quem saiu, que data trocaram e que pai alguém desligou.
+
+*Engana* de dois jeitos. Avô, pai e filho com o mesmo nome e sem data nenhuma ficam em "talvez", e só o papel separa. E duas árvores que concordam não são duas provas: uma pode ter sido copiada da outra. Testado em 30/12/2026, só com árvores inventadas.
 
 ## Ao juntar dois arquivos GEDCOM, confira as fontes pelo evento
 

@@ -75,9 +75,10 @@ const datas = (() => {
     const semFonte = /sem fonte/i.test(nt), cerca = /^(?:batizad[oa] )?(?:por volta|cerca)/i.test(nt), nasc = p.nasc?.ano ? quando(nt, p.nasc.ano) : null;
     if (nasc != null) { v.nasc = nasc; v.nascTipo = semFonte ? 'fraco' : cerca ? 'cerca' : 'firme'; v.margem = cerca ? (/de \p{L}+ de \d{4}/iu.test(nt) ? 1 : 5) : 0; }
     // morte: com data, ou só um limite
-    if (p.morte?.ano) v.morte = quando(mt, p.morte.ano);
+    const mtLim = mt.replace(/^(?:foi )?(?:sepultad|enterrad)[oa]\s+/i, '');
+    if (p.morte?.ano && !/^(?:entre|antes|depois)\b/i.test(mtLim)) v.morte = quando(mt, p.morte.ano);
     else {
-      const l = datasNo(mt); if (/^entre/i.test(mt) && l.length > 1) { v.baixo = l[0]; v.alto = l[1]; } else if (/^antes/i.test(mt) && l.length) v.alto = l[0];
+      const l = datasNo(mtLim); if (/^entre\b/i.test(mtLim) && l.length > 1) { v.baixo = l[0]; v.alto = l[1]; } else if (/^antes\b/i.test(mtLim) && l.length) v.alto = l[0]; else if (/^depois\b/i.test(mtLim) && l.length) v.baixo = l[0];
       const m = /já falecid[oa] em (\d{4})|morreu antes de (\d{4})/i.exec(an); if (v.alto == null && m) v.alto = +(m[1] || m[2]);
     }
     // depois da morte, tudo é citação. Papel que só tem o ano é comparado só pelo ano
@@ -130,11 +131,13 @@ const datas = (() => {
     const k = `${x.pos}:${x.i}`; if (memoI.has(k)) return memoI.get(k);
     if (x.vivo) { const v = { vivo: true, it: [] }; memoI.set(k, v); return v; }
     const s = x.anos || '', p = { pos: x.pos, solto: true, nivel: x.nivel, anos: s }; let m;
+    // o fim do texto. "morreu antes de 1950" é fecha() que lê
+    if ((m = /(?:^|, )morreu (?:em |(por volta de ))(\d{4})$/i.exec(s))) p.morte = { ano: +m[2], texto: (m[1] || '') + m[2] };
+    const ini = s.replace(/(?:^|, )morreu (?:em|antes de|por volta de) \d{4}$/i, '');
     if ((m = /^(cerca de )?(\d{4}) a (\d{4})$/i.exec(s))) { p.nasc = { ano: +m[2], texto: (m[1] || '') + m[2] }; p.morte = { ano: +m[3], texto: m[3] }; }
     else if ((m = /^(\d{4}), morreu bebê$/i.exec(s))) { p.nasc = { ano: +m[1], texto: m[1] }; p.morte = { texto: `antes de ${+m[1] + 2}` }; }
-    else if ((m = /^(?:nasceu em |cerca de )(\d{4})$/i.exec(s))) p.nasc = { ano: +m[1], texto: /cerca/.test(s) ? s : m[1] };
-    else if ((m = /^morreu em (\d{4})$/i.exec(s))) p.morte = { ano: +m[1], texto: m[1] };
-    const it = []; if ((m = /^(batizad[oa] em (\d{4}))(?:, morreu em (\d{4}))?$/i.exec(s))) { it.push({ t: +m[2] + .5, ano: +m[2], texto: maiuscula(m[1]) + '.', docs: [], cl: 'vida' }); if (m[3]) p.morte = { ano: +m[3], texto: m[3] }; }
+    else if ((m = /^(?:nasceu em |(cerca de |batizad[oa] por volta de ))(\d{4})$/i.exec(ini))) p.nasc = { ano: +m[2], texto: (m[1] || '') + m[2] };
+    const it = []; if ((m = /^batizad[oa] em (\d{4})$/i.exec(ini))) it.push({ t: +m[1] + .5, ano: +m[1], texto: maiuscula(ini) + '.', docs: [], cl: 'vida' });
     if ((m = /^citad[oa] em (\d{4})$/i.exec(s))) it.push({ t: +m[1] + .5, ano: +m[1], texto: maiuscula(s) + '.', docs: [], cl: 'cita' });
     const v = fecha(p, it, it.length > 0); memoI.set(k, v); return v;
   }

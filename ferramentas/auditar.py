@@ -33,6 +33,14 @@ POS_MORTE_OK = re.compile(r"(morr|falec|óbito|obito|enterr|sepult|invent[áa]ri
 TITULAR_NASC = re.compile(r"^(?:[oa]\s+)?(?:registrad|batizad|nascid|rec[ée]m|beb[êe]|crian[çc]a)", re.I)
 TITULAR_OBITO = re.compile(r"^(?:[oa]\s+)?(?:falecid|defunt|mort|enterrad|sepultad)", re.I)
 APROX = re.compile(r"(cerca|por volta|aprox|prov[áa]vel|antes de|depois de|entre|\?)", re.I)
+ANTES_DE = re.compile(r"\bantes\s+de\b", re.I)
+DEPOIS_DE = re.compile(r"\bdepois\s+de\b", re.I)
+ENTRE_ANOS = re.compile(
+    r"\bentre\b[^,.;]*?(?<!\d)(\d{4})(?!\d)[^,.;]*?(?:\s+(?:e|a)\s+|\s*[-\u2013]\s*)[^,.;]*?(?<!\d)(\d{4})(?!\d)",
+    re.I,
+)
+CL_MORTE = re.compile(r"[,;]?\s*\b(?:morr|falec|óbito|obito)", re.I)
+SEP_RESUMO = re.compile(r"\s+(?:a|até|-|\u2013)\s+(?=(?:cerca|por volta|aprox|prov[áa]vel|antes de|depois de|entre|\d{4}))", re.I)
 
 
 def data_exata(texto):
@@ -62,6 +70,46 @@ def _ano_e_aprox(bloco, texto_anos="", tipo="nasc"):
     t = str(texto_anos or "")
     ano = nomes.anos_do_resumo(t)[tipo == "morte"]
     return (ano, bool(APROX.search(t)), None) if ano else (None, False, None)
+
+
+def _pedaco_anos(texto_anos, tipo):
+    """Separa a metade de nascimento ou de morte em resumos como 'cerca de 1859, morreu antes de 1921'."""
+    t = str(texto_anos or "")
+    m = CL_MORTE.search(t)
+    if m:
+        return t[m.start():] if tipo == "morte" else t[:m.start()]
+    for m in reversed(list(SEP_RESUMO.finditer(t))):
+        antes = t[:m.start()]
+        if not re.match(r"\s*entre\b", antes, re.I) or ENTRE_ANOS.search(antes):
+            return t[m.end():] if tipo == "morte" else antes
+    return t
+
+
+def _limites_data(bloco, texto_anos="", tipo="nasc"):
+    """Devolve (ano, aprox, dt, ano_min, ano_max) respeitando 'antes de', 'depois de' e 'entre A e B'."""
+    ano, aprox, dt = _ano_e_aprox(bloco, texto_anos, tipo)
+    if ano is None:
+        return None, False, None, None, None
+    if isinstance(bloco, dict) and (monta.ano_de(bloco.get("ano")) or monta.ano_de(bloco.get("texto"))):
+        txt = str(bloco.get("texto") or "")
+    elif isinstance(bloco, (str, int)) and not isinstance(bloco, bool) and monta.ano_de(bloco):
+        txt = str(bloco)
+    else:
+        txt = _pedaco_anos(texto_anos, tipo)
+        aprox = bool(APROX.search(txt))
+    m_entre = ENTRE_ANOS.search(txt)
+    if m_entre:
+        a1, a2 = int(m_entre.group(1)), int(m_entre.group(2))
+        return ano, True, dt, min(a1, a2), max(a1, a2)
+    tem_antes = bool(ANTES_DE.search(txt))
+    tem_depois = bool(DEPOIS_DE.search(txt))
+    if tem_antes and not tem_depois:
+        return ano, True, dt, None, ano
+    if tem_depois and not tem_antes:
+        return ano, True, dt, ano, None
+    if aprox:
+        return ano, True, dt, ano - 5, ano + 5
+    return ano, False, dt, ano, ano
 
 
 def auditar(pasta_dados, hoje=None):
@@ -139,16 +187,16 @@ def auditar(pasta_dados, hoje=None):
     for pos, p in sorted(pessoas.items()):
         canon = resolve(pos) or p
         if canon.get("vivo") is True:
-            info[pos] = (None, False, None, None, False, None)
+            info[pos] = (None, False, None, None, None, None, False, None, None, None)
             continue
-        na, na_ap, nd = _ano_e_aprox(canon.get("nasc"), canon.get("anos"), "nasc")
-        ma, ma_ap, md = _ano_e_aprox(canon.get("morte"), canon.get("anos"), "morte")
-        info[pos] = (na, na_ap, nd, ma, ma_ap, md)
+        na, na_ap, nd, n_min, n_max = _limites_data(canon.get("nasc"), canon.get("anos"), "nasc")
+        ma, ma_ap, md, m_min, m_max = _limites_data(canon.get("morte"), canon.get("anos"), "morte")
+        info[pos] = (na, na_ap, nd, n_min, n_max, ma, ma_ap, md, m_min, m_max)
         if p.get("mesmo_que") is not None:
             continue
         nome = p.get("nome", f"pos {pos}")
         if na and ma:
-            if ma < na or (nd and md and md < nd):
+            if (n_min is not None and m_max is not None and m_max < n_min) or (not (na_ap or ma_ap) and nd and md and md < nd):
                 erros.append(f"pos {pos} ({nome}): morte ({ma}) antes do nascimento ({na})")
             elif ma - na > 110:
                 avisos.append(f"pos {pos} ({nome}): idade muito alta ({ma - na} anos, {na} a {ma}); confira se não misturou dois homônimos")
@@ -165,11 +213,9 @@ def auditar(pasta_dados, hoje=None):
             ft = str(f.get("texto") or "")
             if not fa:
                 continue
-            margem_n = 5 if na_ap else 0
-            margem_m = 5 if ma_ap else 0
-            if na and fa < na - margem_n:
+            if n_min is not None and fa < n_min:
                 erros.append(f"pos {pos} ({nome}): fato em {fa} antes do nascimento ({na}): {ft[:60]}")
-            if ma and fa > ma + margem_m and not POS_MORTE_OK.search(ft):
+            if m_max is not None and fa > m_max and not POS_MORTE_OK.search(ft):
                 avisos.append(f"pos {pos} ({nome}): fato em {fa} depois da morte ({ma}): {ft[:60]}")
 
         # Irmãos nascidos perto demais (quando há datas completas)
@@ -194,7 +240,7 @@ def auditar(pasta_dados, hoje=None):
     for pos, p in sorted(pessoas.items()):
         if p.get("mesmo_que") is not None:
             continue
-        f_na, f_na_ap, f_nd, _, _, _ = info.get(pos, (None, False, None, None, False, None))
+        f_na, f_na_ap, f_nd, f_n_min, f_n_max, _, _, _, _, _ = info.get(pos, (None, False, None, None, None, None, False, None, None, None))
         if not f_na:
             continue
         fnome = p.get("nome", f"pos {pos}")
@@ -204,30 +250,30 @@ def auditar(pasta_dados, hoje=None):
             gp = resolve(gpos) or pessoas[gpos]
             if gp.get("vivo") is True:
                 continue
-            g_na, g_na_ap, g_nd, g_ma, g_ma_ap, g_md = info.get(gpos, (None, False, None, None, False, None))
+            g_na, g_na_ap, g_nd, g_n_min, g_n_max, g_ma, g_ma_ap, g_md, g_m_min, g_m_max = info.get(gpos, (None, False, None, None, None, None, False, None, None, None))
             gnome = gp.get("nome", f"pos {gpos}")
             if g_na:
                 idade = f_na - g_na
-                folga = 5 if (f_na_ap or g_na_ap) else 0
-                if idade + folga <= 0:
-                    erros.append(f"pos {gpos} ({gnome}, {papel} de {fnome}): nasceu em {g_na}, depois ou no mesmo ano do filho ({f_na})")
-                elif idade + folga < 13:
-                    erros.append(f"pos {gpos} ({gnome}, {papel} de {fnome}): teria apenas {idade} anos no nascimento do filho ({g_na} -> {f_na})")
-                elif papel == "pai" and idade + folga < 15:
-                    avisos.append(f"pos {gpos} ({gnome}, pai de {fnome}): teria {idade} anos no nascimento do filho ({g_na} -> {f_na})")
-                elif papel == "mãe" and idade - folga > 55:
+                if g_n_min is not None and f_n_max is not None:
+                    idade_max = f_n_max - g_n_min
+                    if idade_max <= 0:
+                        erros.append(f"pos {gpos} ({gnome}, {papel} de {fnome}): nasceu em {g_na}, depois ou no mesmo ano do filho ({f_na})")
+                    elif idade_max < 13:
+                        erros.append(f"pos {gpos} ({gnome}, {papel} de {fnome}): teria apenas {idade} anos no nascimento do filho ({g_na} -> {f_na})")
+                    elif papel == "pai" and idade_max < 15:
+                        avisos.append(f"pos {gpos} ({gnome}, pai de {fnome}): teria {idade} anos no nascimento do filho ({g_na} -> {f_na})")
+                if papel == "mãe" and g_n_max is not None and f_n_min is not None and f_n_min - g_n_max > 55:
                     avisos.append(f"pos {gpos} ({gnome}, mãe de {fnome}): teria {idade} anos no nascimento do filho ({g_na} -> {f_na})")
-            if g_ma:
-                folga_m = 5 if (f_na_ap or g_ma_ap) else 0
+            if g_ma and g_m_max is not None and f_n_min is not None:
                 if papel == "mãe":
                     if g_md and f_nd and not (f_na_ap or g_ma_ap) and g_md < f_nd:
                         erros.append(f"pos {gpos} ({gnome}, mãe de {fnome}): morreu em {g_md.strftime('%d/%m/%Y')}, antes do nascimento do filho ({f_nd.strftime('%d/%m/%Y')})")
-                    elif g_ma < f_na - folga_m:
+                    elif g_m_max < f_n_min:
                         erros.append(f"pos {gpos} ({gnome}, mãe de {fnome}): morreu em {g_ma}, antes do nascimento do filho ({f_na})")
                 else:
                     if g_md and f_nd and not (f_na_ap or g_ma_ap) and (f_nd - g_md).days > 310:
                         erros.append(f"pos {gpos} ({gnome}, pai de {fnome}): morreu em {g_md.strftime('%d/%m/%Y')}, mais de 10 meses antes do filho ({f_nd.strftime('%d/%m/%Y')})")
-                    elif g_ma + 1 < f_na - folga_m:
+                    elif g_m_max + 1 < f_n_min:
                         erros.append(f"pos {gpos} ({gnome}, pai de {fnome}): morreu em {g_ma}, mais de um ano antes do filho ({f_na})")
 
     # 4. Divergência de anos entre ficha e documento (régua de 5 anos de metodos/02-prova.md)
@@ -245,18 +291,22 @@ def auditar(pasta_dados, hoje=None):
             p = resolve(pos) or pessoas[pos]
             if p.get("vivo") is True:
                 continue
-            na, na_ap, _, ma, ma_ap, _ = info.get(pos, (None, False, None, None, False, None))
+            na, na_ap, _, n_min, n_max, ma, ma_ap, _, m_min, m_max = info.get(pos, (None, False, None, None, None, None, False, None, None, None))
             papel = str(item.get("papel") or "")
             nome = p.get("nome", f"pos {pos}")
-            if tipo in ("nascimento", "batismo", "certidão") and TITULAR_NASC.match(papel) and na and abs(da - na) > 5:
-                avisos.append(f"pos {pos} ({nome}): nascimento na ficha ({na}) difere {abs(da - na)} anos de {slug} ({da}); confira se não é registro tardio ou outra pessoa")
-            if tipo in ("óbito", "obito") and TITULAR_OBITO.match(papel) and ma and abs(da - ma) > 5:
-                avisos.append(f"pos {pos} ({nome}): morte na ficha ({ma}) difere {abs(da - ma)} anos de {slug} ({da})")
-            folga_n = 5 if na_ap else 1
-            folga_m = 5 if ma_ap else 1
-            if na and da < na - folga_n:
+            folga_div_n = 0 if na_ap else 5
+            folga_div_m = 0 if ma_ap else 5
+            if tipo in ("nascimento", "batismo", "certidão") and TITULAR_NASC.match(papel) and na:
+                if (n_min is not None and da < n_min - folga_div_n) or (n_max is not None and da > n_max + folga_div_n):
+                    avisos.append(f"pos {pos} ({nome}): nascimento na ficha ({na}) difere {abs(da - na)} anos de {slug} ({da}); confira se não é registro tardio ou outra pessoa")
+            if tipo in ("óbito", "obito") and TITULAR_OBITO.match(papel) and ma:
+                if (m_min is not None and da < m_min - folga_div_m) or (m_max is not None and da > m_max + folga_div_m):
+                    avisos.append(f"pos {pos} ({nome}): morte na ficha ({ma}) difere {abs(da - ma)} anos de {slug} ({da})")
+            folga_n = 0 if na_ap else 1
+            folga_m = 0 if ma_ap else 1
+            if n_min is not None and da < n_min - folga_n:
                 erros.append(f"pos {pos} ({nome}): citado em {slug} ({da}) antes de nascer ({na})")
-            if ma and da > ma + folga_m and tipo not in ("óbito", "obito", "inventário", "inventario", "testamento") and not POS_MORTE_OK.search(papel):
+            if m_max is not None and da > m_max + folga_m and tipo not in ("óbito", "obito", "inventário", "inventario", "testamento") and not POS_MORTE_OK.search(papel):
                 avisos.append(f"pos {pos} ({nome}): citado em {slug} ({da}) como '{papel}' depois da morte ({ma})")
 
     # 4b. Passo marcado provado ou certo, mas apoiado só em documento lido de resumo ou índice

@@ -208,6 +208,29 @@ class Gedcom(unittest.TestCase):
         self.assertNotIn("0 @I6@ INDI", txt)
         self.assertEqual(txt.count("1 HUSB @I4@"), 2)
 
+    def test_data_em_duvida_continua_em_duvida_no_resumo(self):
+        def evento(tag, ged):
+            ano, _, texto = gedcom.parse_data_ged(ged)
+            return {"tag": tag, "ano": ano, "texto": texto} if ged else None
+
+        for nasc, morte, resumo, volta in (
+            ("1859", "1921", "1859 a 1921", ("1859", "1921")),
+            ("1859", "", "nasceu em 1859", ("1859", "")),
+            ("ABT 1859", "", "cerca de 1859", ("ABT 1859", "")),
+            ("ABT 1859", "1921", "cerca de 1859 a 1921", ("ABT 1859", "1921")),
+            ("", "BEF 1921", "morreu antes de 1921", ("", "BEF 1921")),
+            ("1859", "BEF 1921", "nasceu em 1859, morreu antes de 1921", ("1859", "BEF 1921")),
+            ("ABT 1859", "BEF 1921", "cerca de 1859, morreu antes de 1921", ("ABT 1859", "BEF 1921")),
+            ("ABT 1859", "ABT 1921", "cerca de 1859, morreu por volta de 1921", ("ABT 1859", "ABT 1921")),
+            # antes de 12 de novembro de 1921 ainda pode ser em 1921
+            ("1859", "BEF 12 NOV 1921", "nasceu em 1859, morreu antes de 1922", ("1859", "BEF 1922")),
+        ):
+            pessoa = {"sexo": "M", "nasc": evento("BIRT", nasc), "morte": evento("DEAT", morte)}
+            self.assertEqual(gedcom._anos_resumo(pessoa), resumo)
+            self.assertEqual(gedcom._anos_para_ged(resumo), (*volta, False), resumo)
+        batizada = {"sexo": "F", "nasc": evento("CHR", "ABT 1859"), "morte": evento("DEAT", "BEF 1921")}
+        self.assertEqual(gedcom._anos_resumo(batizada), "batizada por volta de 1859, morreu antes de 1921")
+
     def test_decodificar_ansel(self):
         bruto = b"0 HEAD\n1 CHAR ANSEL\n0 @I1@ INDI\n1 NAME Jo\xe4ao /Curi\xe2o/\n0 TRLR\n"
         txt = gedcom.decodificar_gedcom(bruto)
@@ -738,6 +761,54 @@ class Privacidade(unittest.TestCase):
         csv = self.pasta / "nomes.csv"
         self.importa("0 HEAD\n0 @I1@ INDI\n1 NAME Inácio /Curió/\n1 DEAT Y\n0 TRLR\n".encode("utf-16"), para_nomes=csv)
         self.assertEqual(nomes.ler(csv)[0]["nome"], "Inácio Curió")
+
+    def test_importar_morte_com_limite_nao_gera_fato_morre(self):
+        ged = """0 HEAD
+0 @I1@ INDI
+1 NAME Simão /Jatobá/
+1 SEX M
+1 DEAT
+2 DATE BEF 1921
+1 FAMC @F1@
+0 @I2@ INDI
+1 NAME Bento /Jatobá/
+1 SEX M
+1 BURI
+2 DATE BET 1910 AND 1920
+1 FAMC @F2@
+1 FAMS @F1@
+0 @I3@ INDI
+1 NAME Rita /Curió/
+1 SEX F
+1 DEAT
+2 DATE AFT 1915
+1 FAMS @F1@
+0 @I4@ INDI
+1 NAME Gaspar /Jatobá/
+1 SEX M
+1 DEAT
+2 DATE 1921
+1 FAMS @F2@
+0 @F1@ FAM
+1 HUSB @I2@
+1 WIFE @I3@
+1 CHIL @I1@
+0 @F2@ FAM
+1 HUSB @I4@
+1 CHIL @I2@
+0 TRLR
+"""
+        dados = self.pasta / "arvore" / "dados"
+        self.importa(ged, para_arvore=dados, raiz_id="@I1@")
+        por_pos = {p["pos"]: p for p in json.loads((dados / "pessoas.json").read_text("utf-8"))["pessoas"]}
+        self.assertEqual(por_pos[1]["morte"]["texto"], "antes de 1921")
+        self.assertEqual(por_pos[1]["fatos"], [])
+        self.assertEqual(por_pos[2]["morte"]["texto"], "foi sepultado entre 1910 e 1920")
+        self.assertEqual(por_pos[2]["fatos"], [])
+        self.assertEqual(por_pos[3]["morte"]["texto"], "depois de 1915")
+        self.assertEqual(por_pos[3]["fatos"], [])
+        self.assertEqual(por_pos[4]["morte"]["texto"], "1921")
+        self.assertEqual([f["texto"] for f in por_pos[4]["fatos"]], ["Morre."])
 
 
 if __name__ == "__main__":
