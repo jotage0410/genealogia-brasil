@@ -4,8 +4,9 @@
 A nota é do passo (metodos/02-prova.md). O script abre um por um e mostra em que papel guardado está escrito quem é filho
 de quem, como ele foi lido e quantos são diferentes de verdade: o índice e a imagem do mesmo batismo contam uma vez.
 
+  python3 ferramentas/provas.py                          o que pode subir de nível, o que falta conferir, o que tem um papel só
   python3 ferramentas/provas.py --pessoa "Bento Jatobá"  os papéis dos passos de uma pessoa: para o filho e para os pais
-  python3 ferramentas/provas.py --pessoa "Nestor Sabiá" --dados exemplo/arvore/dados
+  python3 ferramentas/provas.py --dados exemplo/arvore/dados
 
 Lê minha-familia/arvore/dados/. Não muda nenhum arquivo e não acessa a internet. De gente viva, nem o nome. Quem decide
 o nível é você, com a imagem aberta: o script não sabe se o papel é de um homônimo.
@@ -151,7 +152,7 @@ class Provas:
                            for x in monta.lista(d.get("papeis")) if isinstance(x, dict)]
         self.esconde = esconde(pasta, a)
         self.vivos = {p[0] for p in map(palavras, self.esconde.vivos) if p}
-        self.ligados, self.citam, self.lugares = {}, {}, {}
+        self.ligados, self.citam, self.lugares, self.acima = {}, {}, {}, {}
         self.por_slug = {d["slug"]: d for d in a.docs if isinstance(d.get("slug"), str)}
         for d in a.docs:
             for x in d["papeis"]:
@@ -161,6 +162,9 @@ class Provas:
                     self.ligados.setdefault(y["quem"], []).append((d, y, x))
         for q in sorted(a.p):
             self.lugares.setdefault(a.dono(q), []).append(q)
+            while q > 1:
+                q >>= 1
+                self.acima[q] = self.acima.get(q, 0) + 1
 
     # ----- o que está escrito
 
@@ -242,11 +246,21 @@ class Provas:
         os_dois = {k: d for k, d in self.citam.get(c, {}).items() if k in self.citam.get(dele, {})}
         os_dois.update({id(d): d for d in (self.por_slug.get(str(s)) for s in monta.lista(prova.get("docs"))) if d})
         return {"pos": q, "nome": a.nome(dele), "parente": "mãe" if q % 2 else "pai", "filho": a.nome(c), "nivel": p.get("nivel") if p.get("nivel") in FORCA else "familia",
-                "papeis": separa(dizem), "nao_dizem": [self.titulo(d) for k, d in os_dois.items() if k not in vistos],
+                "papeis": separa(dizem), "nao_dizem": [self.titulo(d) for k, d in os_dois.items() if k not in vistos], "acima": self.acima.get(dele, 0),
                 **{k: self.sem_vivo(prova.get(k)) for k in ("por_que", "contra", "falta")}}
 
 
 # ---------- o que a pessoa lê ----------
+
+def situacao(p):
+    """Quando o nível diz uma coisa e os papéis dizem outra. "" quando está tudo de acordo."""
+    firmes = [x for x in p["papeis"] if x["firme"]]
+    if FORCA[p["nivel"]] < 3:
+        return "sobe" if firmes else "abre" if any(not x["imagem"] and not x["ressalva"] for x in p["papeis"]) else ""
+    if p["nivel"] == "certo":  # a família conhece a pessoa, mesmo sem papel
+        return ""
+    return "confere" if not firmes else "um" if len(p["papeis"]) == 1 else ""
+
 
 def fala(p):
     return f"{p['nome']}, {p['parente']} de {p['filho']}"
@@ -265,15 +279,43 @@ def notas(p, *quais):
     return [f"     {rotulos[k]}: {p[k]}" for k in quais if p[k]]
 
 
+def resumo(titulo, passos, quantos):
+    if not passos:
+        return [f"{titulo}: ainda não há dois antepassados que já morreram, um filho do outro."]
+    n, provam = len(passos), [p for p in passos if any(x["firme"] for x in p["papeis"])]
+    outros = sum(bool(p["papeis"]) for p in passos) - len(provam)
+    r = [f"{titulo}: {n} {'passo' if n == 1 else 'passos'} de filho para pai ou mãe, entre gente que já morreu.",
+         f"  {len(provam)} com papel lido que diz isso, {sum(len(p['papeis']) > 1 for p in provam)} deles com mais de um papel diferente; {outros} só com índice, resumo ou ressalva; "
+         f"{n - len(provam) - outros} sem papel que diga."]
+
+    def lista(cabeca, itens, depois=""):
+        if itens:
+            r.extend(["", f"{cabeca}: {len(itens)}", *(linha for i in itens[:quantos] for linha in i)])
+            r.extend([f"  e mais {len(itens) - quantos}. Para ver: --quantos {len(itens)}"] if len(itens) > quantos else [])
+            r.extend([depois] if depois else [])
+    grupos = {x: sorted((p for p in passos if situacao(p) == x), key=lambda p: (-p["acima"], p["pos"])) for x in ("sobe", "abre", "confere", "um")}
+    lista("O PAPEL ESTÁ EM CASA, E O NÍVEL PODE SUBIR", [[f"  {fala(p)}: está como {NIVEL[p['nivel']]}.", *os_papeis(p), *notas(p, "contra")] for p in grupos["sobe"]])
+    lista("FALTA SÓ ABRIR A IMAGEM", [[f"  {fala(p)}: está como {NIVEL[p['nivel']]}.", *os_papeis(p), *notas(p, "contra")] for p in grupos["abre"]])
+    lista("ESTÁ COMO PROVADO, E NENHUM PAPEL LIDO DIZ ISSO", [[f"  {fala(p)}", *os_papeis(p), *notas(p, "por_que")] for p in grupos["confere"]],
+          "  O papel diz, e só falta anotar? Complete \"papeis\" em documentos.json: ferramentas/arvore/README.md")
+    lista("PROVADO, COM UM PAPEL SÓ. Já vale; um segundo protege quem está acima",
+          [[f"  {fala(p)}" + (f" ({p['acima']} acima)" if p["acima"] else ""), *os_papeis(p)] for p in grupos["um"]])
+    return [*r, "", "Quem decide é você, com a imagem aberta. O script não sabe se o papel é de um homônimo."]
+
+
 def main(argv=None, hoje=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--dados", type=Path, default=CASA / "arvore" / "dados", help="pasta com pessoas.json")
-    ap.add_argument("--pessoa", required=True, help="os papéis dos passos de uma pessoa")
+    ap.add_argument("--quantos", type=int, default=8, help="quantos mostrar em cada lista (8)")
+    ap.add_argument("--pessoa", help="os papéis dos passos de uma pessoa")
     o = ap.parse_args(argv)
     if not (o.dados / "pessoas.json").is_file():
         sys.exit(f"Não achei {o.dados / 'pessoas.json'}. Este script lê a árvore: veja ferramentas/arvore/README.md")
     prov = Provas(o.dados, hoje or datetime.date.today().year)
     a, partes = prov.a, []
+    if not o.pessoa:
+        print("\n".join(resumo(a.titulo, [prov.passo(q) for q in prov.passos()], max(o.quantos, 1))))
+        return
     quem = [q for q in a.mortos() if q > 1 and faltam.tem_nome([o.pessoa], " ".join(a.nomes(q)))]
     if not quem:
         sys.exit(f"\"{o.pessoa}\" não está entre os antepassados que já morreram desta família.")
