@@ -104,6 +104,8 @@ Espere a contagem terminar. Enquanto carrega, a tela mostra 0 em tudo, e isso n�
 
 Achou? Confirme com um segundo dado, porque a casa e a firma tinham mais gente.
 
+**Imposto, rua por rua.** O *Correio Paulistano* dos anos 1920 publicava a lista de impostos da capital por rua: número do prédio, nome, ramo e valor. Diz onde a pessoa morava ou trabalhava. Exemplo inventado: "Rua do Ipê, 12, Bento Jatobá, cocheira". *Engana* o homônimo: compare o ano com a idade. Uma obra estava em nome de alguém que, se fosse o parente, teria só 18 anos. Visto em 29/12/2026. Dica de [Takasss](https://github.com/Takasss), na issue [466](https://github.com/jotage0410/genealogia-brasil/issues/466).
+
 ## Onde está a gente comum
 - **Agradecimentos, missas e convites de enterro** rendem mais que notícia: data da morte, apelido, nome de casada.
 - **Páginas 2 e 3**: editais, jurados, eleitores, dívidas, anúncios.
@@ -140,6 +142,27 @@ Exemplo inventado: a lista de 1878 diz "Bento Jatobá, 41 annos, casado, lavrado
 
 *Engana* porque falta muita gente. Mulher não entra. Pela [lei de 1846](https://www2.camara.leg.br/legin/fed/leimp/1824-1899/lei-387-19-agosto-1846-555122-publicacaooriginal-83186-pl.html), ficavam fora os menores de 25 anos (menos os casados maiores de 21 e alguns outros), o filho que morava com o pai, o criado e quem não tinha a renda mínima. O homônimo pode estar na paróquia vizinha. Testado em 28/12/2026: uma lista em duas edições seguidas, com mais de 400 nomes lidos um a um, e a idade e o pai bateram com um batismo. Chegamos ao jornal por uma transcrição já pronta. Em 29/12/2026 a busca do passo 2 foi testada **só até a contagem**, no *Diario de Pernambuco*, com um município do Agreste: `"qualificados votantes"` e o nome do município deram 93 páginas, 51 delas nos anos 1860, e `"lista geral"` com `votantes` e o município, 47. Nenhuma página foi aberta, e as palavras podem estar em notícias diferentes da mesma folha. Mas as décadas já dizem por onde começar. A contagem é de [gabrielfirminus-cmd](https://github.com/gabrielfirminus-cmd), no [PR 295](https://github.com/jotage0410/genealogia-brasil/pull/295). Dica de [felipewilliam2](https://github.com/felipewilliam2), na issue [167](https://github.com/jotage0410/genealogia-brasil/issues/167).
 
+**De 1881 em diante, a lista de eleitores.** Ela costuma trazer só o nome, o número e a seção, sem idade nem pai. Mesmo assim mostra que a pessoa estava viva e em que município votava.
+1. Na Hemeroteca, escolha o estado e busque o sobrenome entre aspas. Procure os títulos "Alistamento eleitoral", "Eleitores alistados", "Qualificação" e "Revisão do anno de".
+2. Leia a coluna inteira. A marca do site às vezes cai na coluna errada.
+3. Anote o dia do jornal, o município, a seção e o número. Duas listas de anos diferentes dão um pedaço da vida da pessoa.
+4. Na revisão, veja também quem foi excluído e por quê.
+
+Exemplo inventado: Simão Jatobá está na revisão de 1890 em Olinda e numa lista de 1904 no Recife. Se for o mesmo homem, mudou de cidade nesse meio tempo. *Engana* porque nome igual pode ser outra pessoa, e a lista não ajuda a separar. Quem não aparece não estava por isso morto nem ausente: mulher e analfabeto ficavam de fora. Testado em 29/12/2026, em jornais de Alagoas: o mesmo nome apareceu em duas listas, de 1883 e de 1905. Dica de [armand1m](https://github.com/armand1m).
+
+## Sociedade de socorro mútuo: o dia da morte e quem era sócio
+Serve para achar o dia da morte quando o óbito não aparece, e para descobrir nomes em volta da família. Entre o fim do século 19 e os anos 1940, muita gente pagava a uma sociedade para a família receber um dinheiro quando o sócio morresse, o **pecúlio**. Para cobrar a cota dos outros, a sociedade punha um aviso no jornal.
+
+1. Na Hemeroteca, escolha o estado e busque o sobrenome entre aspas.
+2. Procure os títulos "Pecúlio n.", "Montepio", "Socorros Mútuos", "Previdência" e "Caixa Beneficente".
+3. Anote o nome do morto e o dia da morte. Com o dia, procure o óbito no cartório.
+4. Anote os sócios da lista, com o dia do jornal. Sobrenome igual ao da família é pista para procurar.
+5. A sociedade virou sindicato, clube ou hospital? Pergunte se guardaram as fichas dos sócios. Elas podem dizer idade, terra, profissão e quem ia receber.
+
+Exemplo inventado: a busca por "Jatobá" traz, em 1912, "Pecúlio n. 47, Bento Jatobá, fallecido no dia 3 de Maio". Na lista de sócios está um Simão Jatobá que ninguém conhecia. O óbito de Bento se procura em maio de 1912; o parentesco com Simão, em outro papel.
+
+*Engana* porque o aviso não diz parentesco, e estar na mesma lista não faz de ninguém parente. Havia sócio de outra cidade. O nome pode vir abreviado ou com erro. Testado em 29/12/2026 num jornal de Maceió de 1910: um aviso trazia o dia da morte de um sócio e nove nomes. O arquivo de uma sociedade, passo 5, não testamos. Dica de [armand1m](https://github.com/armand1m).
+
 ## Data da morte pelo jornal
 - **"Faleceu ontem"** conta a partir da carta ou da notícia, não do jornal. Suba a coluna até achar a data da carta: o jornal pode ser de semanas depois.
 - **Alguém com cargo público some dos óbitos da cidade?** Pode ter morrido fora. Procure nos jornais da capital do país, inclusive nas cartas do estrangeiro. Quem tirava licença de saúde muitas vezes ia para a Europa, e o óbito de lá pode trazer o nome dos pais.
@@ -158,6 +181,8 @@ Serve para achar homenagem, nota de falecimento, nome de rua e história de fam�
 Exemplo inventado: "Jatobá homenagem" traz a notícia da praça Bento Jatobá, com o ano em que ele chegou à cidade.
 
 Engana porque matéria de jornal erra data e parentesco: é pista. Notícia recente fala de gente viva: não anote nem pesquise. Testado em 28/12/2026, no site de um jornal do interior de São Paulo: veio o texto inteiro das notícias. Horas depois o mesmo site passou a recusar programa. Se acontecer com você, abra no navegador e vá devagar. Dica de [pedronalis](https://github.com/pedronalis), no [PR 174](https://github.com/jotage0410/genealogia-brasil/pull/174).
+
+**Biblioteca municipal também guarda jornal.** A de Lençóis Paulista (SP) tem *O Éco* em PDF, [grátis e sem login](https://bmol.lencoispaulista.sp.gov.br/xmlui/), com mortes e acidentes também das cidades vizinhas. Abra pela data: em 29/12/2026, a busca do site deu zero para um nome que estava na página. Dica de [Takasss](https://github.com/Takasss), na issue [466](https://github.com/jotage0410/genealogia-brasil/issues/466).
 
 ## Jornal da diocese: que paróquia atendia o povoado
 Serve quando você sabe o povoado, mas não sabe em que igreja pedir o batismo ou o casamento. Ajuda ainda mais se o povoado mudou de nome ou não existe mais.

@@ -21,6 +21,7 @@ Quem conferiu e quando: brunomartinsmv, dezembro de 2026. Os passo a passo com d
 | [Catálogos do APERS em PDF](https://www.apers.rs.gov.br/publicacoes): "O escravo deixado como herança" (quatro volumes, inventários) e "Compra e venda de escravos" (dois volumes) | Inventários e vendas do século 19, de todo o estado: nome, ano, localidade e número do processo | Grátis, sem login. Abra o volume no navegador e procure o sobrenome com Ctrl+F. Também ajuda a separar duas pessoas de mesmo nome. Só entra papel que cita pessoas escravizadas: não achar não quer dizer que não existe | testado em 28/12/2026: cinco inventários de um sobrenome, nos volumes 2 e 3 do primeiro. Dica de [jefterxavier](https://github.com/jefterxavier) |
 | FamilySearch, livros de notas de Cachoeira do Sul, 1820 a 1888, com falhas | Vendas de campo, hipotecas e procurações, em livros com o título "Registros de escravidão" | Conta grátis. [Passo a passo](#cachoeira-do-sul-livros-de-notas-com-outro-título) | testado em 28/12/2026 em um livro |
 | [Portal do TJRS](https://www.tjrs.jus.br) | Consulta processual, Diário da Justiça Eletrônico e informações do Memorial do Judiciário | Grátis no navegador para processos recentes e busca de editais | endereço abriu em 27/12/2026; falta busca de controle |
+| [Açorianos em Porto Alegre: história, genealogia e cultura](https://chcsantacasa.org.br/wp-content/uploads/2025/07/24.-Acorianos-em-porto-Alegre-historia-genealogia-e-cultura.pdf), Casa dos Açores do RS, 2022 | Livro de 614 páginas. A parte de genealogia traz casais das ilhas que passaram por Porto Alegre, com pais, filhos, netos e bisnetos, dos anos 1750 até cerca de 1850 | PDF aberto, sem conta. [Passo a passo](#açorianos-em-porto-alegre-o-livro-das-famílias) | lido em 30/12/2026: cinco casais conferidos |
 | [Memorial do Tempo](https://memorialdotempo.blogspot.com/), blog de uma genealogista | Genealogias de famílias de colonos alemães, e algumas italianas, com ramos em Tupandi, Bom Princípio, Harmonia, Montenegro e vizinhança: nascimento, casamento, morte e filhos. Há postagens só de lápides, de obituários e de fotos antigas | Grátis, sem conta. Escreva no fim do endereço `search?q=` e o sobrenome, ou uma cidade entre aspas **com acento**. Abra a postagem do ramo e use Ctrl+F. Depois veja se há a de "Lápides" do mesmo ramo. Exemplo inventado: `search?q=Jatobá`. *Engana:* é trabalho de outra pessoa, então vale como pista até achar o registro. A família pode estar dentro da postagem de outro sobrenome, o do cônjuge. Ramos recentes podem citar gente viva: não use | testado em 28/12/2026: achei um casal que eu procurava, com os filhos e a foto da lápide. `"Bom Princípio"` trouxe postagens e `"Bom Principio"`, sem acento, deu zero. Dica de [gfbengel](https://github.com/gfbengel), no [PR 143](https://github.com/jotage0410/genealogia-brasil/pull/143) |
 | [Arquivo Histórico Municipal de Caxias do Sul](https://arquivomunicipal.caxias.rs.gov.br/) | Mapas estatísticos da colônia, de 1875 a 1882, com as famílias e os lotes, índices em PDF e plantas dos travessões | Grátis. Em **Buscar**, digite `DIR 022`. Procure o sobrenome no PDF do índice, abra o mapa de mesmo código na página indicada e busque o travessão para comparar com a planta. Exemplo inventado: ache Jatobá no índice e confira a família e o lote de Bento | testado em 29/12/2026: três índices, dois livros e uma planta; a divisão de um lote bateu. *Engana:* há falhas, nomes riscados e dependentes fora do índice, e a data de chegada à Diretoria não é a do desembarque. Dica de [lucianolbasso-svg](https://github.com/lucianolbasso-svg), na issue [209](https://github.com/jotage0410/genealogia-brasil/issues/209) |
 | [Centro de Memória da Câmara de Caxias do Sul](https://liquid.camaracaxias.rs.gov.br/portalliquid/Pasta/SubPastas/15) | Jornais, entre eles *O Momento* (1933 a 1951) e *A Época* (1938 a 1958), com editais e anúncios | Grátis, sem cadastro. Em **Pesquisa**, escreva o sobrenome sem aspas em **Pesquisar Texto**, e abra **Trechos encontrados** no ícone ao lado do título. Exemplo inventado: procure Jatobá e veja se Bento está no mesmo anúncio | testado em 29/12/2026. *Engana:* a busca mistura colunas e perde nomes. Um edital que ela não trouxe foi achado pelo jornal, ano e dia. Dica de [lucianolbasso-svg](https://github.com/lucianolbasso-svg), na issue [207](https://github.com/jotage0410/genealogia-brasil/issues/207) |
@@ -28,10 +29,11 @@ Quem conferiu e quando: brunomartinsmv, dezembro de 2026. Os passo a passo com d
 | [Cemitério João XXIII](https://www.cemiteriojoao.com.br/localizacao), Porto Alegre | Localização do jazigo pelo nome | Grátis, sem cadastro. Busque o sobrenome e compare a referência das fichas | testado em 29/12/2026: sem pais e sem data. *Engana:* mesmo jazigo sugere parentesco, não prova. Dica de [lucianolbasso-svg](https://github.com/lucianolbasso-svg), na issue [212](https://github.com/jotage0410/genealogia-brasil/issues/212) |
 | [Jornais do MuseCom de A a Z](https://biblio.cultura.rs.gov.br/cgi-bin/koha/opac-detail.pl?biblionumber=246053), Museu da Comunicação, Porto Alegre | Catálogo em PDF: que jornais o museu guarda, por cidade e ano | Serve para escolher o jornal antes de ir ou de pedir. Não traz o texto. Exemplo inventado: para uma nota de 1949, veja se há *Correio do Povo* daquele ano | três séries da capital conferidas no catálogo em 29/12/2026; pode faltar exemplar. Dica de [lucianolbasso-svg](https://github.com/lucianolbasso-svg), na issue [209](https://github.com/jotage0410/genealogia-brasil/issues/209) |
 | [Museu Antropológico Diretor Pestana](https://madp.unijui.edu.br/acervo/fundos-e-colecoes/), Ijuí | Noroeste do estado: índices de sobrenomes em PDF (fotos e papéis de família), o *Cotrijornal* (1973 a 1994) para ler na tela, e o *Correio Serrano* (1917 a 1988) e o *Die Serra Post* (1921 a 1978) por pedido | Grátis para buscar, sem conta. [Passo a passo](#ijuí-e-o-noroeste-índices-de-sobrenomes-e-jornais-do-museu) | testado em 29/12/2026: os três índices abriram com texto, e um sobrenome que estava em uma edição do jornal voltou na busca. Pedido ao museu não testado |
+| [Acervo Documental da Diocese de Osório](https://acervodocumental.diocesedeosorio.org/pesquisa/) | Livros originais de batismo, casamento e óbito das paróquias do litoral norte, como Santo Antônio da Patrulha, Osório (antiga Conceição do Arroio) e Torres. O site diz que vão de 1773 a 1930, com falhas; na lista há um de óbitos que começa em 1761 | Grátis, sem login. [Passo a passo](#litoral-norte-livros-originais-da-igreja-abertos-no-site-da-diocese-de-osório) | testado em 29/12/2026: três assentos do século 18 lidos no livro 1 de batismos da Patrulha |
 | [Hemeroteca Digital Brasileira](https://memoria.bn.gov.br/hdb/uf.aspx), Biblioteca Nacional | Jornais históricos gaúchos (Porto Alegre, Rio Grande, Pelotas, Bagé, Santa Maria e interior, séculos 19 e 20) | Grátis no navegador; pede código de verificação ao abrir páginas | exige navegador e código; não testado aqui |
 
 ### APERS: achar o inventário e o testamento pelo sobrenome
-A [plataforma de busca](https://www.apers.rs.gov.br/pesquisa-acervo-plataforma-aap) é um índice, grátis e sem login. Ela dá o número do processo, a comarca e o município, que é o que se usa para pedir a cópia. Não mostra a imagem.
+A [plataforma de busca](https://www.apers.rs.gov.br/pesquisa-acervo-plataforma-aap) é um índice, grátis e sem login. Ela dá o número do processo, a comarca e o município, que é o que se usa para pedir a cópia. Parte dos papéis tem as [fotos na própria ficha](#apers-ver-as-imagens-da-habilitação-de-casamento).
 
 1. Em **Pesquisa Livre**, escreva só o sobrenome em **Busca por palavra** e deixe os anos em branco.
 2. No resultado, marque à esquerda, em **Espécies de Documentos**, `Processo judicial / Inventário` e `Processo judicial / Testamento`.
@@ -54,6 +56,35 @@ Exemplo inventado: Bento Jatobá morreu por volta de 1870. A busca de 1868 a 188
 **Para pedir a cópia**, escreva para tele-apers@spgg.rs.gov.br, com número, ano, comarca e nomes. Para marcar visita: saladepesquisa@spgg.rs.gov.br. O arquivo também copia registros de cartório de 1929 a 1975, só para informação: mande nome, data do registro e cartório. O preço não está na página; pergunte.
 
 Testado em 29/12/2026: o mesmo sobrenome abriu com 19 anos (245 registros) e travou com 20. Comparamos com um sobrenome só, e o site pode mudar. Dica de [bruschu](https://github.com/bruschu).
+
+### APERS: ver as imagens da habilitação de casamento
+A mesma busca mostra as fotos de parte dos papéis, de graça e sem login. A habilitação é o processo que os noivos entregavam no cartório e pode trazer a certidão de nascimento dos dois, com pais e avós.
+
+1. Abra a [busca do APERS](https://buscadocumentos.apers.rs.gov.br/pesquisa-documentos). Em **Busca por palavra**, escreva `habilitação` e o sobrenome.
+2. O resultado vem separado por cartório, com o noivo, a noiva, o ano e o município. Clique na linha.
+3. Desça a ficha até **Arquivos disponíveis**. O número ao lado diz quantas fotos há. Logo acima fica o link do PDF com todas.
+4. Leia todas as folhas: certidões, autorização dos pais, testemunhas. Leia também o campo **Observação**, que pode dizer como o noivo assinava.
+5. A ficha não tem fotos? Anote cartório, ano e nomes e peça à Sala de Pesquisa. O e-mail e o telefone estão na página da busca.
+
+Exemplo inventado: a busca por `habilitação Jatobá` traz Bento Jatobá e Rita Curió, de 1911. Entre as folhas está o nascimento de Bento, com os quatro avós.
+
+*Engana* porque o arquivo não está todo no índice nem todo fotografado: zero não prova nada. A busca é por som e mistura sobrenomes. O dia `01/01` é só preenchimento. E há processos até os anos 1980, de gente que pode estar viva: esses não se pesquisam.
+
+Testado em 29/12/2026, no navegador: um sobrenome italiano trouxe 20 habilitações, de 1901 a 1980, em quatro cartórios, e a primeira ficha tinha 14 arquivos e o PDF. Em outra pesquisa do mesmo dia, as fotos traziam as certidões de nascimento dos noivos, com pais e avós. Dica de [Avila237](https://github.com/Avila237).
+
+### APERS: ver se há habilitação de casamento da sua cidade
+Serve para saber em dois minutos se vale procurar ali o casamento da família. A [busca do APERS](https://buscadocumentos.apers.rs.gov.br/pesquisa-documentos), grátis e sem login, traz habilitações de casamento, mas só de alguns cartórios.
+
+1. Em **Busca por palavra**, escreva `habilitação` e um sobrenome comum na sua região, como Silva ou Müller. Preencha o ano inicial e o final com intervalo curto.
+2. Clique em **Pesquisar**. No teste, a tecla Enter não funcionou.
+3. No resultado, leia a lista **Classificação**, nos filtros: ela diz os cartórios que têm papel naquela busca.
+4. A sua cidade não apareceu? Repita com outro sobrenome e outros anos.
+
+Exemplo inventado: Bento Jatobá casou em Ijuí em 1945. `habilitação Silva`, em 1945, mostra Ijuí na lista. Então vale buscar `habilitação Jatobá`.
+
+Nos anos 1940, apareceram Antônio Prado, Caçapava do Sul, Cachoeira do Sul, Camaquã, Encantado, Flores da Cunha, Ijuí, Montenegro, Palmeira das Missões, Santa Maria, Santiago, Santo Ângelo, São Borja, São Vicente do Sul e Tapes. Novo Hamburgo e São Leopoldo não apareceram.
+
+*Engana* porque a lista só mostra os cartórios daquela busca, e não o acervo inteiro. Papel que não foi indexado pode existir: pergunte ao arquivo. Escrever o nome da cidade na busca não resolve, porque ela procura nome de gente: "São Leopoldo" trouxe um noivo chamado Leopoldo. Habilitação recente pode ser de gente viva: essa não se pesquisa. Testado em 29/12/2026 com Silva, Schmidt, Müller e Santos, entre 1940 e 1950. Dica de [bruschu](https://github.com/bruschu).
 
 ### Colonos chegados a Porto Alegre de 1857 a 1863
 O livro diz o dia da chegada e a colônia de destino. Tem um índice datilografado por sobrenome. A busca comum por nome pode não mostrar este livro, mas a busca por texto entra no filme: [comece por ela](#o-mesmo-filme-pela-busca-de-texto) e folheie se vier zero.
@@ -154,6 +185,33 @@ Exemplo inventado: `+"JATOBÁ" +lote` traz Bento Jatobá, 40 anos, a mulher Rita
 
 *Engana* porque sobrenome igual não basta: compare a mulher, os filhos e as idades. Testado em 28/12/2026: duas famílias já conhecidas voltaram, com chegada em 1887, e o lote de uma delas apareceu também no livro de colonização. Dica de [pauli-cc](https://github.com/pauli-cc), na [issue 92](https://github.com/jotage0410/genealogia-brasil/issues/92).
 
+### Chegada de 1892 a 1909: que livro abrir para Ijuí, Guarani, Guaporé e Jaguari
+Serve para achar a família que veio direto da Europa para as colônias do Noroeste e da Serra, quando falta o navio. Os livros estão em dois filmes do FamilySearch, com conta grátis: o [008019302](https://www.familysearch.org/pt/search/film/008019302) e, para 1896 a 1899, o [008162683](https://www.familysearch.org/pt/search/film/008162683).
+
+1. **Ache o intervalo.** Junte o último registro da família na Europa e o primeiro filho nascido no Rio Grande do Sul.
+2. **Escolha o livro pelo ano.** O item é a parte do filme 008019302 onde ele está:
+
+| Anos | Livro | Item |
+|---|---|---|
+| 1892 a 1896 | C-201, [Hospedaria do Rio Grande](https://www.familysearch.org/pt/search/catalog/1182251) | 12 |
+| 1896 a 1899 | C-344, no outro filme (008162683) | logo depois do C-206, que é o item 14 de lá |
+| 1900 e 1901 | SA-077 | 22 |
+| 1902 | SA-078 | 28 |
+| 1903 e 1904 | C-345 | 14 |
+| 1905 e 1906 | C-346 | 9 |
+| 1907 e 1908 | SA-079 | 26 |
+| 1909 | SA-082, Guarani | 31 |
+
+Os de 1900 em diante vêm desta [ficha do catálogo](https://www.familysearch.org/pt/search/catalog/1148361), que diz as colônias de cada livro.
+
+3. **Tente o sobrenome no filme.** Troque `Sobrenome` neste endereço: `https://www.familysearch.org/pt/search/full-text/results?q.groupName=008019302&q.surname=Sobrenome`. Depois folheie o livro do ano.
+4. **No C-344, vá pela letra.** Ele é dividido pela primeira letra do sobrenome e, dentro da letra, por ano. A linha dá nome, idade, profissão, nacionalidade, o dia da entrada, o vapor, o dia da saída e a colônia.
+5. **Foi para Ijuí?** O museu de lá guarda [378 registros de lotes](https://atom.unijui.edu.br/index.php/documentos-textuais-3) da colônia, até 1912. Peça pelo formulário [Pesquise](https://madp.unijui.edu.br/pesquise/).
+
+Exemplo inventado: Bento Jatobá casou na Itália em 1897 e teve a primeira filha gaúcha em 1901. Comece pela letra J do C-344 e siga para o SA-077, no item 22.
+
+*Engana* a busca por sobrenome: ela pode responder "Faça sua busca novamente", que é erro, e não zero. E a leitura automática não garante a letra de mão. O sobrenome também pode ter perdido a última letra. Testado em 29/12/2026: uma família foi achada no C-344 e lida na imagem, sem a cidade de origem. Do C-201, lemos só 1895. Os outros livros, só vimos na ficha do catálogo, e o pedido ao museu não foi testado. Dica de [Avila237](https://github.com/Avila237).
+
 ### Ijuí e o Noroeste: índices de sobrenomes e jornais do museu
 O Museu Antropológico Diretor Pestana, em Ijuí, guarda fotos, jornais e papéis doados por famílias da região. Serve para saber, sem sair de casa, se há ali algo com o sobrenome procurado.
 
@@ -237,6 +295,51 @@ Exemplo inventado: "Jatobá" dá zero no filme. "Italia" traz vinte folhas, e nu
 
 *Engana* porque o óbito pode não dizer o nome da mulher nem dos pais: sem outro papel, é provável, não provado. E a transcrição também erra a palavra da origem. Testado em 29/12/2026: o sobrenome deu zero, "Italia" trouxe 20 resultados, e o óbito estava numa das quatro folhas lidas. Dica de [rarf](https://github.com/rarf), no [PR 483](https://github.com/jotage0410/genealogia-brasil/pull/483).
 
+### Rio Grande: batismos e óbitos de 1738 a 1763, para família açoriana
+Serve para quem desceu das ilhas até 1763, quando os espanhóis tomaram a vila. Os livros da Matriz de São Pedro estão no FamilySearch, com conta grátis. O óbito diz a freguesia e a ilha; o batismo diz os avós e, às vezes, que um deles já tinha morrido.
+
+| Livro | Filme | Onde está |
+|---|---|---|
+| Batismos, 1738 a 1763 | [004016009](https://www.familysearch.org/search/film/004016009) | 653 imagens; 1761 está na 585 |
+| Óbitos, 1738 a 1763 | [004005008](https://www.familysearch.org/search/film/004005008) | começo de 1750 na 480, janeiro de 1754 na 498, dezembro de 1754 na 502, 1759 na 530; termina antes da 555 |
+| Óbitos, de 1776 em diante | o mesmo filme | 1788 está na 641 |
+| Casamentos, 1756 a 1763 | [004634173](https://www.familysearch.org/search/film/004634173) | item 3; visto só no catálogo |
+
+1. Nos batismos, prenda a busca de texto ao livro: `https://www.familysearch.org/pt/search/full-text/results?q.text=%2BSOBRENOME&q.groupName=004016009&count=100`.
+2. Nos óbitos, folheie pela data, com a tabela acima. As margens trazem o nome do morto.
+3. Leia também os padrinhos: tio e avô costumam estar ali.
+
+Exemplo inventado: o óbito de Bento Curió, de 1747, diz que ele era de Pedro Miguel, na Ilha do Faial. O batismo de uma neta, de 1758, repete o nome dele e o da mulher.
+
+*Engana* porque a busca às vezes responde "Inclua o sobrenome para evitar esta mensagem" mesmo com sobrenome, e mostra "(0)" enquanto carrega. Nenhum dos dois é zero: espere e tente de novo. Testado em 29/12/2026: um batismo de 1761 e um óbito de 1754 lidos na imagem; não há número de imagem conferido fora dos anos da tabela. Dica de [henriquedpl](https://github.com/henriquedpl).
+
+### Rio Grande e Povo Novo: casamentos em livro com outro nome
+Serve para casamento de antes de 1864 que a busca por nome não traz. Os dois livros estão no FamilySearch, com conta grátis.
+
+| Onde casou | Filme | O que o título diz | Onde está |
+|---|---|---|---|
+| Matriz de São Pedro, Rio Grande | 004005007 | "Baptism Records" | casamentos de 1844 a 1852 nas imagens 391 a 415, e de 1853 a cerca de 1863 da 460 à 527. A 480 é 1857, a 485 é 1858, a 490 é 1859 e a 500 é 1860 |
+| Povo Novo | 004634177, item 7 | "Religious Death Records 1815-1853" | casamentos de 1832 a abril de 1851 nas imagens 34 a 57. De maio de 1851 em diante, item 3 |
+
+1. Na Matriz, troque "View item by itself" por "View image group", para a numeração valer para o rolo inteiro.
+2. Digite o número da imagem e leia os nomes na margem.
+3. Leia as testemunhas: cunhado e irmão aparecem ali.
+
+Exemplo inventado: Bento Jatobá casou na Matriz em 1857. A busca não traz nada, e o casamento está perto da imagem 480.
+
+*Engana* porque a transcrição erra muito nome: confira a margem na foto. Algumas imagens estão fechadas. Testado em 29/12/2026: da imagem 391 à 504 da Matriz pela transcrição, e da 34 à 57 do Povo Novo, parte na foto. Dica de [ju-bi0207](https://github.com/ju-bi0207), na issue [611](https://github.com/jotage0410/genealogia-brasil/issues/611) e na [612](https://github.com/jotage0410/genealogia-brasil/issues/612).
+
+### Rio Grande: livros do cartório que a busca por nome não alcança
+Serve para o casamento ou o nascimento no cartório de Rio Grande que não vem na busca do FamilySearch.
+
+1. Com conta grátis, abra o filme em Imagens. O [004092670](https://www.familysearch.org/pt/records/images/search-results?imageGroupNumbers=004092670) tem dez livros de casamentos, de 1900 a 1914. O [004092654](https://www.familysearch.org/pt/records/images/search-results?imageGroupNumbers=004092654) tem nascimentos, de 1890 a 1897.
+2. Abra o livro do ano e vá às **últimas imagens**. Alguns têm índice à mão, por letra do primeiro nome.
+3. Sem índice, folheie pela data.
+
+Exemplo inventado: Bento Jatobá casou por volta de 1910. No fim do livro daquele ano, a letra B dá a folha.
+
+*Engana* porque nem todo livro tem índice: vimos nos itens 8 e 9 dos casamentos e no item 3 (1892) dos nascimentos; os itens 1, 2 e 4 dos nascimentos não têm. O filme de nascimentos está catalogado na coleção do Rio de Janeiro e não tem transcrição, então a busca de texto dá zero para qualquer nome. Testado em 29/12/2026: só esses livros foram abertos. Dica de [AndreeBurlamaqui](https://github.com/AndreeBurlamaqui), no [PR 564](https://github.com/jotage0410/genealogia-brasil/pull/564).
+
 ### Três Forquilhas: livro luterano com cópia em português
 Serve para família alemã do Litoral Norte e para católico que casou com moça evangélica.
 
@@ -259,6 +362,20 @@ O registro civil uruguaio começa em 1879, dez anos antes do nosso. Serve para g
 Exemplo inventado: o batismo de João Jatobá não está no Rio Grande do Sul. Procure como Juan Jatoba, e em Melo se a família vivia perto de Jaguarão ou Aceguá.
 
 *Engana* porque o título diz 1879 a 2020, e cada lugar tem só alguns anos. Não achar não quer dizer nada para quem nasceu em Cerro Largo ou Rivera. Lida a tabela em 28/12/2026; os livros de Cerro Largo, ninguém abriu. Dica de [mvpsaraiva](https://github.com/mvpsaraiva), na issue [127](https://github.com/jotage0410/genealogia-brasil/issues/127).
+
+### Montevidéu, 1816 a 1828: quem veio com a tropa portuguesa
+Serve para a família daqui que diz "natural de Montevidéu" ou "da Espanha" antes de 1830. Oficial e soldado português casaram lá nesses anos. O assento diz posto, terra e pais, e o batismo traz os quatro avós.
+
+Os livros são da Matriz de Montevidéu, hoje Catedral, no [catálogo do FamilySearch](https://www.familysearch.org/en/search/catalog/koha:961086), com conta grátis: batismos de 1816 a 1828 (filmes 007713375 e 007713376) e casamentos de março de 1805 a abril de 1819 (filme 007713382, item 12).
+
+1. No índice, ponha só o nome do **pai**, em espanhol, com as três primeiras letras do sobrenome e um asterisco. No lugar, ponha Uruguay. O sobrenome sai torto, e é o asterisco que acha.
+2. Repita com o sobrenome da mãe em espanhol: Cunha vira Acuña, Lopes vira López.
+3. Achou um batismo? Use os avós e os padrinhos para a busca seguinte.
+4. O casamento quase não está no índice. Abra o item 12 do filme e folheie: a margem traz o nome dos noivos, e um ano cabe em cerca de 15 imagens. Comece nove meses antes do primeiro filho e volte no tempo.
+
+Exemplo inventado: Bento Jatobá tem filhos no Rio Grande "com Rita da Cunha, de Montevidéu". Busque o pai como Benito Jat*, em Uruguay. Vem um batismo de 1819, com a mãe Rita de Acuña e os avós. O casamento está no livro, em 1818.
+
+*Engana* porque o índice é feito por computador e troca nomes: abra sempre a imagem. Às vezes ele chama a Catedral de "Unión". Testado em 29/12/2026 com um casal só: quatro batismos vieram pelo índice, e o casamento, folheando 19 imagens. A busca pelo sobrenome inteiro, em português, dava zero. Os casamentos depois de fevereiro de 1818 não foram folheados. Dica de [AndreeBurlamaqui](https://github.com/AndreeBurlamaqui), no [PR 604](https://github.com/jotage0410/genealogia-brasil/pull/604).
 
 ### Repertório Genealógico Sul-Riograndense: resumos de inventários antigos
 Serve para subir uma geração antes do registro civil e para saber de que ilha ou vila a pessoa veio.
@@ -295,6 +412,21 @@ Exemplo inventado: "Bento Jatobá c/c Maria Curió. 456" leva ao verbete 456, qu
 
 *Engana* porque filho e neto citados dentro do verbete podem não estar no índice. As imagens 13 a 82 e as do fim não têm transcrição, e a busca de texto não as acha. A primeira imagem tem cadeado. Testado em 29/12/2026: li parte do índice na imagem e as letras de I a X na transcrição, e os números levaram aos verbetes certos. Dica de [bruschu](https://github.com/bruschu).
 
+### Açorianos em Porto Alegre: o livro das famílias
+Serve para achar a ilha, os pais e os descendentes de um casal açoriano que passou por Porto Alegre, Viamão, Gravataí ou Taquari. Alguns ramos chegam a São Leopoldo.
+
+1. Abra o [PDF](https://chcsantacasa.org.br/wp-content/uploads/2025/07/24.-Acorianos-em-porto-Alegre-historia-genealogia-e-cultura.pdf). São 18 MB.
+2. Veja a lista de casais, nas páginas 226 a 229. Cada um tem um capítulo, em ordem alfabética pelo nome do marido.
+3. Procure o nome no texto. Se vier zero, tente só um pedaço: muita palavra está partida no fim da linha.
+4. Entenda os sinais: `*` é nascimento, `b.` batismo, `∞` casamento, `†` morte. `F.` é filho, `N.` neto, `Bn.` bisneto.
+5. Siga o "v." entre parênteses. Ele leva ao capítulo da família do marido ou da mulher.
+
+Exemplo inventado: "∞ Rita Jatobá (v. Bento Jatobá, F.3)" quer dizer que Rita é a terceira filha no capítulo de Bento Jatobá.
+
+A parte de história, da página 120 à 127, conta como foram repartidos os 60 lotes dos casais em Porto Alegre, com alguns nomes.
+
+*Engana* porque não dá a fonte de cada data: use para saber qual livro abrir, e leia a imagem. Quem não tem capítulo pode estar dentro do capítulo de outro. Testado em 30/12/2026: cinco casais bateram com registros da igreja e resumos de inventário já lidos, e uma dúvida sobre duas esposas do mesmo homem se resolveu. Dica de [bruschu](https://github.com/bruschu).
+
 ### Novo Hamburgo: casamentos do cartório de 1942 a 1951, pela transcrição
 Serve para achar casamento que a busca por nome não mostra, e irmãos, pelos pais do noivo. O papel costuma trazer o nascimento dos noivos, os pais e onde eles moravam.
 
@@ -329,6 +461,24 @@ Exemplo inventado: na margem do óbito de Bento Jatobá está "nome retificado p
 *Engana* porque nem toda anotação traz o número, e a cópia pode depender de autorização do juiz. O processo pode citar parentes vivos: não divulgue.
 
 Testado em 29/12/2026, com um número antigo: vieram o número novo, a vara, as datas e a situação. A cópia foi pedida à vara no mesmo dia e **ainda não houve resposta**: o tribunal está em recesso até 06/01/2027. Dica de [Avila237](https://github.com/Avila237).
+
+### Novo Hamburgo: casamentos de Hamburgo Velho e de Lomba Grande, em livros à parte
+Serve para não dar por perdido um casamento que só foi procurado nos filmes da tabela de cima. A 2ª zona (Hamburgo Velho) e o distrito de Lomba Grande têm filmes próprios. O papel costuma trazer os pais dos noivos e onde eles moravam. Grátis, com conta do FamilySearch.
+
+| Cartório | Filme | Anos |
+|---|---|---|
+| Hamburgo Velho | 005350678 | outubro de 1944 a setembro de 1947 |
+| Hamburgo Velho | 005350679 | setembro de 1947 a novembro de 1949 |
+| Lomba Grande | 107303572 | fevereiro de 1938 a outubro de 1945 |
+| Lomba Grande | 107303573 | novembro de 1945 a janeiro de 1952 |
+
+1. Copie este endereço e troque o número do filme: `https://www.familysearch.org/pt/records/images/search-results?imageGroupNumbers=005350678`.
+2. Abra o livro e o painel de transcrição, e passe página por página. O campo "Imagem" leva direto a um número.
+3. Achou um nome parecido? Leia a imagem.
+
+Exemplo inventado: o casamento de Bento Jatobá e Rita Curió, de 1946, não está nos filmes da 1ª zona. Procure no 005350678 e, se moravam na área rural, no 107303573.
+
+*Engana* porque é letra de mão, e a transcrição erra nomes: zero não prova ausência. No 107303573, as imagens de 172 em diante estão fechadas. O 107303574 (1952 a 1957) estava fechado em todas as páginas que tentei. Quem casou nesses anos pode estar vivo: use só para quem já morreu. Testado em 29/12/2026: li a transcrição dos quatro filmes da tabela, menos as páginas fechadas. Dica de [bruschu](https://github.com/bruschu).
 
 ## Presencial
 
@@ -430,6 +580,25 @@ Exemplo inventado: o texto diz "folha 30, 2 de maio de 1753, Rita, filha de Bent
 
 O livro de casamentos de 1748 a 1777 também tem a primeira imagem fechada e as outras que testamos abertas. No de óbitos que começa em 1748, abriram as duas páginas que procuramos. Um dos óbitos dizia de quem a pessoa era viúva.
 
+**Batismos de 1782 a 1799, já em texto.** O [Quarto Livro de Batismos de Viamão](https://archive.org/details/quarto-livro-de-batismos-viamao-2) está transcrito no Internet Archive, grátis e sem conta: folha, criança, pais, avós, a terra de cada um e padrinhos.
+
+1. Em "Full text", procure o sobrenome na grafia de hoje: "Manuel", "Isabel". Anote a folha. "V" é o verso.
+2. No FamilySearch, abra o filme 004637173, item 7. A frente da folha N fica perto da imagem 2N + 8, e o verso, da 2N + 9.
+3. Leia também o batismo dos irmãos: um diz só a ilha, e o outro, a freguesia.
+
+Exemplo inventado: "Fl. 30; Rita, filha de Bento Jatobá". Procure perto da imagem 68. *Engana* porque folha rasgada vira [corr.], e a máquina gruda números. Testado em 29/12/2026: três batismos achados assim e lidos na imagem. Dica de [felipedavila](https://github.com/felipedavila), na issue [505](https://github.com/jotage0410/genealogia-brasil/issues/505).
+
+### Gravataí: a continuação dos batismos, de 1805 a 1811
+Serve para não concluir que falta um batismo em Nossa Senhora dos Anjos, em Gravataí. No FamilySearch, o item 7 do filme 004637140 aparece como 1765 a 1816, mas acaba em 1805. A continuação está em outro filme: 004637141, item 1, de abril de 1805 a novembro de 1811. Grátis, com conta.
+
+1. Abra [este filme](https://www.familysearch.org/pt/records/images/search-results?imageGroupNumbers=004637141) e escolha o item 1. São 117 imagens.
+2. Passe página por página, com o painel de transcrição aberto. Muitos registros trazem os pais, a terra deles e os avós.
+3. Precisa de anos depois de 1811? A lista mostra os itens 2 a 4 indo até 1850. Esses eu não abri.
+
+Exemplo inventado: Rita Curió nasceu em Gravataí por volta de 1809. O título do primeiro filme sugere que ela estaria lá, mas o lugar certo é o item 1 do segundo.
+
+*Engana* porque há folhas manchadas no pé, onde o nome da criança some, e as imagens 47, 56 e 82 não têm transcrição. Às vezes o registro começa em uma folha e termina na outra. Testado em 29/12/2026: li pela transcrição as imagens 9 a 114, e uma delas na imagem. Dica de [bruschu](https://github.com/bruschu).
+
 ### Habilitação de casamento: os papéis dos noivos, por município
 O processo pode ter o que a certidão não conta, como o batismo do noivo estrangeiro. O Arquivo Público gaúcho guarda, e o FamilySearch fotografou por município. Vimos na lista: Camaquã, 1890 a 1948; Caçapava do Sul, 1892; Bagé, 8º distrito, 1916 a 1922; Rio Grande, 1905 a 1920; e uma ficha de "diverso municípios", 1896 a 1924.
 
@@ -440,6 +609,35 @@ O processo pode ter o que a certidão não conta, como o batismo do noivo estran
 Exemplo inventado: Bento Jatobá casou em Rio Grande em 1910. Folheie o filme das letras A a L, de 1905 a 1920.
 
 *Engana* porque a busca pelo lugar deu zero, embora a ficha exista. Em 29/12/2026 só abrimos as listas e um filme, em que muitas folhas tinham cadeado. Dica de [ju-bi0207](https://github.com/ju-bi0207), na issue [368](https://github.com/jotage0410/genealogia-brasil/issues/368).
+
+**Santiago (antiga Santiago do Boqueirão): pela busca de imagens.** Ali não precisei do catálogo.
+
+1. Com a conta aberta, abra a [busca de imagens de Santiago](https://www.familysearch.org/pt/records/images/search-results?place=3052072&startDate=1925-01-01&endDate=1925-12-31). Para outra época, troque o ano no endereço.
+2. Procure as linhas **Habilitações de casamento**. O título diz a caixa e as letras, como `Fundo-50-Caixa-11-Letra-D-F`.
+3. Abra as caixas com a letra do **sobrenome do noivo**. A mesma letra aparece em mais de uma caixa.
+
+Exemplo inventado: Bento Jatobá casou em Santiago em 1915. Abra as caixas que têm o J.
+
+*Engana:* os processos não estão em ordem de data, e a caixa que abri (D a F, grupo 100994972) tem 1.316 imagens, muitas com cadeado. Não há texto automático: a busca de texto nela volta zero. Testado em 29/12/2026: li a lista das caixas (1896 a 1948) e abri três processos, de noivos com sobrenome em E e em F.
+
+Na mesma lista estão os livros de casamento. No de julho de 1922 a janeiro de 1926 (grupo 004101294, item 1), as últimas imagens são um índice pelo **primeiro** nome do noivo, uma letra por página, com a folha. Li as letras D, E, G e J. Dica de [brunoomf1](https://github.com/brunoomf1), no [PR 547](https://github.com/jotage0410/genealogia-brasil/pull/547).
+
+**Santa Maria:** em Imagens, o lugar ["Santa Maria da Boca do Monte"](https://www.familysearch.org/pt/records/images/search-results?place=10980636) tem habilitações de cerca de 1890 a 1942, em caixas. Não há índice, nem ordem de nome ou de data.
+
+1. A coluna **Volume** diz a caixa e a letra, que é a do **sobrenome do noivo**. Exemplo inventado: Bento Jatobá e Rita Curió estão na letra J.
+2. **Conte as caixas em todas as páginas.** A lista mostra 50 linhas por vez, e Santa Maria tinha 104 resultados. Ponha `&page=2` e `&page=3` no fim do endereço. A letra P, por exemplo, tem nove caixas, e quatro só aparecem na página 2.
+3. Abra a caixa em miniaturas e diminua até caber 11 por linha. Procure pelo desenho da capa e abra só as da sua época:
+
+| Anos, mais ou menos | Como é a capa |
+|---|---|
+| 1892 a 1901 | Não tem: começa pelo pedido escrito à mão, com selo |
+| 1901 a 1908 | "Habilitação" à mão, no alto, e "Autuação" em letra gótica |
+| 1909 a 1917 | "Habilitação" impresso, grande, no meio, e "Contrahentes" ao lado dos nomes |
+| 1919 em diante | "Juizo da Provedoria e de Casamentos" |
+
+Exemplo inventado: para o casamento de Bento Jatobá, em 1912, bastam as capas com "Habilitação" impresso no meio, em vez das mil imagens da caixa.
+
+*Engana* porque os anos das capas são aproximados, e processo sem capa ou imagem com cadeado escapam. Em cinco caixas, a busca de texto por um sobrenome comum deu zero. E nem todo processo traz certidão de nascimento: às vezes a idade foi só jurada por testemunhas. Testado em 29/12/2026: seis caixas da letra P, cerca de 7.200 miniaturas; o processo procurado, de 1913, estava na sexta. Dica de [AndreeBurlamaqui](https://github.com/AndreeBurlamaqui), no [PR 564](https://github.com/jotage0410/genealogia-brasil/pull/564).
 
 ### Porto Alegre: qual livro de batismo abrir, 1844 a 1858
 Serve para não procurar a criança no livro errado, nem concluir que o livro não existe. A Matriz (Madre de Deus) e o Rosário tinham livros separados para crianças livres e para escravizadas, e o título no FamilySearch não avisa.
@@ -460,6 +658,18 @@ Serve para não procurar a criança no livro errado, nem concluir que o livro n�
 Exemplo inventado: Bento Jatobá batizou um filho no Rosário em 1852. A irmã Rita não está lá. Antes de desistir, procure no livro da Matriz de 1849 a 1858.
 
 *Engana* porque a transcrição erra: zero na busca não prova ausência. "Faça sua busca novamente" é erro do site, não é zero. Testado em 29/12/2026: abri os cinco livros. No de 1850 a 1856 do Rosário, folheei quase todas as margens. No da Matriz, li cerca de 25 das 347 imagens. Nos de escravizados, só páginas de amostra. Dica de [bruschu](https://github.com/bruschu).
+
+### Litoral norte: livros originais da igreja, abertos no site da Diocese de Osório
+Serve para família de Santo Antônio da Patrulha, Osório (antiga Conceição do Arroio), Torres e vizinhança. É a foto do livro, com a letra do padre. Ajuda quando o FamilySearch só tem cópia datilografada ou a folha está ilegível.
+
+1. Abra a [pesquisa do acervo](https://acervodocumental.diocesedeosorio.org/pesquisa/), escreva só a cidade, como `Torres`, e clique em **Pesquisar**. Nome de pessoa não funciona.
+2. Veja o **Título** e o **Período** de cada livro e passe as páginas até achar o seu ano.
+3. Em **Downloads**, clique no PDF. Ele abre no navegador, e livro grande vem em partes.
+4. Procure pela data ou pela folha.
+
+Exemplo inventado: a cópia diz que Bento Jatobá foi batizado na Patrulha em 1780, "Fls. 40". Abra o livro 1 de batismos, de 1773 a 1797, e vá à folha 40.
+
+*Engana:* a busca mistura. `Casamento Santo Antônio da Patrulha` trouxe 568 livros, e os primeiros eram de batismo e óbito. A marca-d'água cobre parte das palavras. O site avisa que há falhas e que os livros de 1931 em diante só se consultam na sede, com hora marcada. Testado em 29/12/2026: três assentos do século 18 bateram com a cópia datilografada. Dica de [nicksauro](https://github.com/nicksauro), no [PR 630](https://github.com/jotage0410/genealogia-brasil/pull/630).
 
 ## Cuidados daqui
 
@@ -501,6 +711,26 @@ Exemplo inventado: Bento Jatobá não está na letra B do índice. É sinal de q
 Em Canguçu, nos óbitos da sede (filme 004197444, itens 8 e 9, 1923 a 1932), o índice por letra fica no **começo** do livro.
 
 *Testado* em 28/12/2026: a letra J dos itens 7 e 8 e dos dois livros de Canguçu, na imagem, e parte das transcrições. *Engana* porque não achei no site o livro de 07/11/1921 a maio de 1929: para esse intervalo, pergunte ao cartório. A busca por nome também mostra em 1922 ou 1925 óbitos que estão em livros de 1920 e de 1895: confira os anos no título do livro. Dica de [henriquedpl](https://github.com/henriquedpl).
+
+### Cartas de alforria de Porto Alegre, 1748 a 1888, pelo nome do senhor
+O livro *Que com seu trabalho nos sustenta: as cartas de alforria de Porto Alegre* resume as cartas de liberdade dos tabelionatos da cidade. Cada resumo traz a pessoa libertada, muitas vezes a mãe, a nação e a idade, o senhor, o motivo ou o preço, as datas, o livro e a folha. No FamilySearch, com conta grátis, ele está no filme **005345178** (403 imagens), com o título **Porto Alegre. Registros de escravidão 1748–1888**. Os livros originais estão em outros filmes, como o 005345943.
+
+1. No casamento ou no batismo, procure a frase "escrava que foi de" e anote o nome do senhor.
+2. Abra a [busca de texto do FamilySearch](https://www.familysearch.org/en/search/full-text/) e escreva o nome dele entre aspas, com o sinal de mais: `+"Bento Jatobá Velho"`. Não ponha a cidade: com ela, o resultado pode sumir.
+3. Abra os resultados com aquele título e leia todas as cartas do mesmo senhor. Mãe, irmãos e filhos podem estar em cartas separadas, às vezes de anos diferentes.
+4. Leia também o original, no filme do livro citado. A carta inteira pode dizer mais que o resumo.
+
+Exemplo inventado: o casamento de um filho, de 1825, diz que Rita "foi escrava de Bento Jatobá Velho". Uma carta de 1801 liberta Joana, de nação Angola, e os filhos dela, e um deles é Rita. Outra, de 1812, mostra que Rita ainda pagou pela liberdade.
+
+*Testado* em 29/12/2026: dois nomes de senhores levaram a nove cartas nos resumos, lidas na imagem ou na transcrição, e duas delas foram abertas também no livro original. *Engana* porque o resumo erra: numa carta, o ano do registro era outro no original. A mesma pessoa pode ter duas cartas, e duas pessoas da mesma casa podem ter o mesmo nome: compare a mãe e o senhor. O pai, só diga se a carta disser. Algumas imagens têm cadeado. Veja também [pesquisar pessoas escravizadas](../metodos/10-escravidao.md). Dica de [bruschu](https://github.com/bruschu), no [PR 631](https://github.com/jotage0410/genealogia-brasil/pull/631).
+
+### Pelotas: o casamento de 1850 a 1870 está numa planilha da universidade
+Os livros antigos de igreja de Pelotas não estão no FamilySearch: em Imagens, de 1812 a 1860, vêm 13 conjuntos, e nenhum é católico. Um grupo da Universidade Federal de Pelotas fotografou os casamentos de livres da Paróquia São Francisco de Paula, de 1844 a 1870, e já tinha 1.399 deles em planilha, de 1850 a 1870, com pais, terra e testemunhas.
+
+1. Leia o [resumo de 2021](https://anais-siiepe.ufpel.edu.br/2021/CH_04247.pdf). O endereço dos autores está na primeira página.
+2. Escreva com o nome do casal e os anos.
+
+Exemplo inventado: Bento Jatobá casou em Pelotas em 1852. A busca dá zero, mas ele pode estar na planilha. *Engana:* a planilha não está publicada, e não sei se o grupo atende pedidos. Só li os resumos, em 29/12/2026. Dica de [ju-bi0207](https://github.com/ju-bi0207), na issue [614](https://github.com/jotage0410/genealogia-brasil/issues/614).
 
 ## Não serviu
 

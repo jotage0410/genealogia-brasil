@@ -42,6 +42,18 @@ Exemplo inventado: as fotos do processo de Simão Jatobá começam no verso da f
 - **De 1940 em diante:** o inventariante declarava o dia e o lugar da morte, e o nome, a idade, o estado civil e a residência de cada herdeiro ([Código de Processo Civil de 1939, art. 471](https://www.planalto.gov.br/ccivil_03/decreto-lei/1937-1946/del1608.htm)).
 - **Hoje:** tudo isso e o grau de parentesco ([art. 620](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm)). O código de 1973 já pedia.
 
+### O casamento copiado dentro do inventário do sogro
+Serve para achar os pais de um genro, de uma nora ou de um neto quando o livro de casamento não abre. O marido que pedia a herança da mulher juntava a certidão do casamento.
+
+1. No [texto completo](https://www.familysearch.org/pt/search/full-text), busque o nome do **sogro** ou do **avô** entre aspas, com `+` na frente, e ponha o sobrenome no campo próprio.
+2. No inventário, ache a petição do marido de uma herdeira. Ela costuma falar em "certidão junta".
+3. Vire até umas dez páginas: a certidão copiada traz idade, terra e pais dos noivos.
+4. Leia o "título de herdeiros", com filhos e netos. Veja também cobrança contra os herdeiros, que repete a lista.
+
+Exemplo inventado: Bento Jatobá casou com Rita Curió, órfã de mãe, e pede a parte dela na herança do avô. Poucas páginas depois está o casamento, com os pais dos dois.
+
+*Engana* porque a transcrição troca letras e datas, e o título traz um ano só. "Inclua o sobrenome" não é zero: tente com menos palavras. Testado em 29/12/2026, em Minas: a certidão estava em dois inventários, e um casamento que o índice dizia de 1900 era de 1907. Dica de [gustoleao](https://github.com/gustoleao), na issue [627](https://github.com/jotage0410/genealogia-brasil/issues/627).
+
 ### O tio que morreu solteiro
 Sem filhos e sem pais vivos, os herdeiros costumam ser os irmãos e os **sobrinhos**. O inventário lista cada um, diz de quem é filho e às vezes dá a idade, o lugar onde mora e com quem casou. Serve quando o registro do seu antepassado não diz os pais.
 
@@ -149,6 +161,8 @@ Exemplo inventado: no sítio Lagoa, Rita Curió declara "herança de meu falecid
 Testado em 28/12/2026 no Piauí: no registro estadual de terras de um município (1898 e 1899), lido na imagem, as declarações de um mesmo sítio mostraram os filhos de um mesmo pai, a viúva e o inventário. No registro paroquial de 1854 a 1858, duas declarações diziam quem eram os avós.
 
 Engana: "compra" não diz parentesco, mesmo quando é entre parentes. Índice e relatório digitado podem trocar compra por herança: confira na imagem. Quem não registrou a terra não aparece. Dica de [virgiliojr94](https://github.com/virgiliojr94), no [PR 189](https://github.com/jotage0410/genealogia-brasil/pull/189).
+
+**Meação de viúvo dá o nome de quem morreu.** Nos livros do Piauí, o viúvo pode declarar a meação "no inventário por falecimento de sua mulher", com o nome dela. Depois procure, no mesmo livro e no mesmo ano, quem declara "legítima materna" nas terras de mesmo nome: são candidatos a filhos. Netos aparecem como "herança da avó materna". Exemplo inventado: Bento Jatobá declara meação pela morte de Rita; três pessoas declaram legítima materna do mesmo ano na lagoa Curió. Testado em 29/12/2026, em um município: a meação deu o nome da falecida e apareceram vários herdeiros. *Engana* porque mesma terra e mesmo ano não provam o mesmo inventário, e já vi relatório digitado pôr "meação" onde o livro diz "compra". Dica de [virgiliojr94](https://github.com/virgiliojr94), no [PR 628](https://github.com/jotage0410/genealogia-brasil/pull/628).
 
 ## Padre na família
 Para se ordenar, o padre provava renda. Quase sempre há uma escritura em que um tio ou o pai dá terra a ele, e um processo em que a Igreja investigou pais e avós. Procure também entre sobrinhos e primos.

@@ -54,6 +54,14 @@ Exemplo inventado: a carteira de Bento Jatobá parecia dizer que ele chegou em 1
 
 **Registro de estrangeiro em recibo da prefeitura.** Passado o primeiro ano do regulamento, o [art. 157 do Decreto 3.010, de 1938](https://www2.camara.leg.br/legin/fed/decret/1930-1939/decreto-3010-20-agosto-1938-348850-publicacaooriginal-1-pe.html), mandava a repartição pedir a prova de registro do estrangeiro antes de receber imposto, e anotar isso. Procure o contribuinte no livro de lançamentos da prefeitura. Com a data e o número da guia, procure o recibo ou o requerimento. Exemplo inventado: Bento Jatobá, lavrador, pagou imposto em 1943. Veja se o canhoto cita a carteira de estrangeiro, e quem pagou. *Engana* porque o livro pode ter só o nome e o valor. Lemos a lei e um catálogo municipal em 29/12/2026. A anotação num recibo, ainda não vimos. Dica de [rugged97](https://github.com/rugged97), no [PR 273](https://github.com/jotage0410/genealogia-brasil/pull/273).
 
+**Registro de estrangeiro, de 1938 a 1940, no seu estado.** Depois do Decreto 3.010, o imigrante preencheu uma ficha com a aldeia, os pais, a profissão, onde morava e quando chegou. Vale para quem vivia fora do Rio e de São Paulo.
+1. Entre no [SIAN](https://sian.an.gov.br), com o login grátis, e abra "Fundos/Coleções", "Pesquisa Livre".
+2. Em "Termo", ponha só o sobrenome usado no Brasil. Teste várias grafias.
+3. No filtro **COD DE REFERENCIA**, ponha o código da polícia marítima do estado. `BR DFANBSB E1` é o do Amazonas. Outros fundos parecidos (E3, E5, E8) aparecem nos resultados, e o nome diz o estado.
+4. Clique em "Arquivo Digital". O PDF tem de 4 a 7 páginas.
+
+Exemplo inventado: "Jatobá" sozinho traz milhares de papéis de outros órgãos. Com o código do Amazonas, vêm só as fichas dos Jatobá de lá, com a aldeia e os pais. *Engana* porque quem já era naturalizado em 1938 não fez a ficha. Testado em 29/12/2026: 133 fichas de um sobrenome no Amazonas, e duas lidas na imagem. Dica de [saidph32](https://github.com/saidph32), na issue [478](https://github.com/jotage0410/genealogia-brasil/issues/478).
+
 **A folha da hospedaria traz outra família?** O índice de São Paulo pode ter dado o livro errado.
 1. Leia a data escrita no alto da folha. Compare com o dia da chegada que o índice dá.
 2. Não bateu? Deixe o número da folha como está e troque só o livro, um para trás e um para a frente, no endereço `https://www.museudaimigracao.org.br/uploads/portal/acervo/livros/pdfs/LNNN_FFF.pdf`. O livro e a folha têm três algarismos cada.
@@ -72,6 +80,28 @@ Exemplo inventado: o índice manda Bento Jatobá para o livro 40, folha 118. A f
 Exemplo inventado: Rita aparece como "Curió" no casamento e "Corió" no batismo do filho. O óbito, de 1936, diz que era de Cremona, filha de João Curiol. O nascimento é de Rita Curiol, em 1874. *Engana* a idade, que erra por dois ou três anos, e quem declarou nem sempre sabia os nomes. O óbito sozinho costuma dar os pais, não a aldeia. Testado em 28/12/2026, com duas mulheres da mesma cidade paulista: um óbito levou à aldeia e a mais três gerações, e o outro deu os pais que faltavam. Dica de [pedronalis](https://github.com/pedronalis), no [PR 175](https://github.com/jotage0410/genealogia-brasil/pull/175).
 
 A [certidão de naturalização](https://www.gov.br/pt-br/servicos/obter-certidao-positiva-de-naturalizacao), positiva ou negativa, é do Ministério da Justiça e é grátis.
+
+### Navio: achar a lista do porto do Rio pela data, de 1895 a 1898
+Serve quando a busca por nome não acha o navio, mas você sabe mais ou menos o dia em que a família entrou no estado. Quem ia para o Sul podia chegar ao Rio e seguir em um vapor da costa. O livro do estado dá esse vapor, e não o navio da Europa.
+
+1. **Ache o dia da entrada no estado.** No Rio Grande do Sul, ele está nos livros de registro de imigrantes. Anote os nomes, as idades e o vapor.
+2. **Abra as listas do Arquivo Nacional pelo número.** Cada navio é um PDF, sem login. Troque as duas vezes o número, com cinco algarismos: `http://imagem.sian.an.gov.br/acervo/derivadas/BR_RJANRIO_OL/0/RPV/PRJ/05544/BR_RJANRIO_OL_0_RPV_PRJ_05544_d0001de0001.pdf`. Os números seguem a ordem das datas:
+
+| Números | Chegada ao Rio |
+|---|---|
+| 05327 a 05543 | 1895 |
+| 05544 a 05769 | 1896 |
+| 05770 a 06070 | fim de 1896 e 1897 |
+| 06071 a 06340 | janeiro a julho de 1898 |
+
+3. **Leia de trás para a frente.** Comece no dia da entrada no estado e volte, lista por lista. No caso testado, a família estava quatro semanas antes.
+4. **Compare a família inteira.** Nomes, idades e parentesco têm de bater, não só o sobrenome.
+
+Exemplo inventado: Bento Jatobá, 30 anos, entrou no Rio Grande do Sul em 20 de agosto de 1896 com a mulher Rita e uma filha de 5. Procure os três nas listas do Rio de agosto e, depois, de julho.
+
+*Engana* de três jeitos. **Ler em miniatura:** passamos pela página certa, em tamanho pequeno, e anotamos que a família não estava. Amplie, sobretudo na letra do sobrenome. **O sobrenome:** no livro do estado faltava a última letra, e no navio ele estava inteiro. **Os buracos:** não achamos quase nenhuma lista de janeiro a março, maio e agosto de 1895, de fevereiro e março de 1896 e de janeiro a junho de 1897.
+
+A lista prova a chegada, não o nascimento, e a que lemos não dizia a cidade. Abra poucos PDFs por vez, no navegador. Testado em 29/12/2026, com uma família: nomes iguais, e uma idade com um ano de diferença. Dica de [Avila237](https://github.com/Avila237).
 
 ### Espírito Santo: a ficha diz a comuna, e o zero pode ser falso
 O [Projeto Imigrantes](https://imigrantes.es.gov.br/), do Arquivo Público do estado, é grátis e não pede login. Serve quando a família foi para o Espírito Santo e falta saber de que lugar da Europa saiu.
@@ -111,13 +141,13 @@ Testado em 29/12/2026: um sobrenome italiano comum, com **Brasile** marcado, tro
 | País | Comece por |
 |---|---|
 | Portugal | [Digitarq](https://digitarq.arquivos.pt), [tombo.pt](https://tombo.pt) (acha os livros de cada freguesia), [Nós, Portugueses](https://nosportugueses.pt/pt/paroquiais), [Repositório Genealógico Nacional](https://porgener.csarmento.uminho.pt/) (famílias já montadas, em poucas regiões). [Passaportes](#portugal-o-registro-de-passaporte) nos arquivos distritais e na [base do CEPESE](https://www.remessas.cepese.pt/remessas/mod/itsdatabase/view.php?n=1&v=1). Falta o batismo? [Anos quase vazios](#portugal-o-livro-de-batismo-tem-anos-quase-vazios). Évora? [Do índice ao livro](#portugal-évora-do-índice-ao-livro-e-os-enterros-da-misericórdia) |
-| Itália | [Portale Antenati](https://antenati.cultura.gov.it), registro civil por província, grátis e sem login. [Passo a passo](#itália-descobrir-o-comune-e-usar-o-portale-antenati). Não sabe a província? [Mapa de sobrenomes](#itália-em-que-província-começar-pelo-mapa-de-sobrenomes). Não sabe o comune, ou ele não tem livro? [Busca por nome](#itália-a-busca-por-nome-do-antenati-e-o-comune-sem-livro). Vicenza sem livros principais? [Índices, *allegati* e ARSAS](#itália-vicenza-quando-só-há-índice-decenal-allegati-e-listas-militares). Província de Pádua: [no FamilySearch](#itália-registro-civil-de-pádua-no-familysearch-com-imagem) |
+| Itália | [Portale Antenati](https://antenati.cultura.gov.it), registro civil por província, grátis e sem login. [Passo a passo](#itália-descobrir-o-comune-e-usar-o-portale-antenati). Não sabe a província? [Mapa de sobrenomes](#itália-em-que-província-começar-pelo-mapa-de-sobrenomes). Não sabe o comune, ou ele não tem livro? [Busca por nome](#itália-a-busca-por-nome-do-antenati-e-o-comune-sem-livro). Vicenza sem livros principais? [Índices, *allegati* e ARSAS](#itália-vicenza-quando-só-há-índice-decenal-allegati-e-listas-militares). Província de Pádua: [no FamilySearch](#itália-registro-civil-de-pádua-no-familysearch-com-imagem). Cidade de Bolonha antes de 1866: [batismos da catedral](#itália-bolonha-todo-batismo-da-cidade-está-na-catedral) |
 | França: Córsega | [Arquivo da ilha](#frança-registro-civil-da-córsega), registro civil por comuna, grátis e sem cadastro |
 | Bélgica | [Registro civil por aldeia](#bélgica-registro-civil-por-aldeia), de 1796 a 1900, com lista de nomes por ano. Grátis, com conta. A mãe muda de nome? [Registro de moradores](#bélgica-o-registro-de-moradores-por-casa) |
 | Suíça | [Recenseamentos do Valais](#suíça-recenseamentos-do-valais-casa-por-casa), casa por casa, de 1829 a 1880. Grátis e sem cadastro |
 | Espanha | Registro civil da vila, de 1871 em diante, e o arquivo da diocese. [Passo a passo](#espanha-por-onde-começar). [E se a diocese não está no FamilySearch?](#espanha-a-diocese-não-está-no-familysearch) |
 | Argentina | [Buenos Aires](#argentina-italianos-que-passaram-por-buenos-aires-antes-de-são-paulo): italianos que passaram por lá antes de São Paulo |
-| Uruguai | [Fronteira com o Rio Grande do Sul](../fontes/rio-grande-do-sul.md#fronteira-com-o-uruguai-o-que-o-índice-não-cobre): o que o índice cobre e o que não cobre |
+| Uruguai | [Fronteira com o Rio Grande do Sul](../fontes/rio-grande-do-sul.md#fronteira-com-o-uruguai-o-que-o-índice-não-cobre): o que o índice cobre e o que não cobre. Século 20: [certidão, edital e aviso fúnebre](#uruguai-parente-do-século-20-que-o-índice-não-tem) |
 | Alemanha | [Renânia do Norte-Vestfália](#alemanha-renânia-do-norte-vestfália), registro civil com foto. [Hesse Renano](#alemanha-hesse-renano-da-aldeia-ao-livro-da-igreja), lista de imigrantes e livros de igreja. Mosela e Sarre: [listas de quem emigrou](#alemanha-mosela-e-sarre-listas-de-quem-emigrou). Para o resto, [comece pela religião da família](#alemanha-o-resto-do-país). Já estava no Brasil? [Matrícula no consulado](#alemanha-ele-se-inscreveu-no-consulado) |
 | Holanda | [Open Archives](#holanda-quem-morreu-no-porto-antes-de-embarcar): óbito de emigrante que morreu no porto. [Alemães anotados na fronteira](#holanda-alemães-anotados-na-fronteira-de-1823-a-1828), de 1823 a 1828 |
 | França | [FranceArchives](#frança-uma-busca-só-em-muitos-arquivos), uma busca por nome em muitos arquivos |
@@ -148,7 +178,19 @@ Testado em 27/12/2026: [imptrck](https://github.com/imptrck) leu batismos e casa
 
 O índice foi testado em 28/12/2026 em uma freguesia do distrito de Setúbal: três batismos e três casamentos achados por ele e lidos na imagem. Dica de [henriquedpl](https://github.com/henriquedpl), no [PR 88](https://github.com/jotage0410/genealogia-brasil/pull/88).
 
-**Vai baixar as fotos do Digitarq?** Vá devagar e baixe só o que for usar. Depois de várias imagens seguidas, o site respondeu erro 429, que quer dizer pedidos demais. Vai pôr a foto num site da família? Veja a licença: nas do Arquivo Distrital do Porto que foram usadas, era a CC BY-SA 4.0, que pede o crédito ao arquivo. Visto em dezembro de 2026. Não sabemos quantas fotos disparam o erro, nem quanto ele dura. Dica de [Takasss](https://github.com/Takasss), na issue [401](https://github.com/jotage0410/genealogia-brasil/issues/401).
+**Vai baixar as fotos do Digitarq?** Vá devagar e baixe só o que for usar. Depois de várias imagens seguidas, o site respondeu erro 429, que quer dizer pedidos demais. Vai pôr a foto num site da família? Veja a licença: nas do Arquivo Distrital do Porto que foram usadas, era a CC BY-SA 4.0, que pede o crédito ao arquivo. Visto em dezembro de 2026. Não sabemos quantas fotos disparam o erro, nem quanto ele dura. Quatro pedidos ao mesmo tempo já bastaram, em 29/12/2026, e no lugar da foto ficou um arquivo de 178 bytes: confira o tamanho do que baixou. Dica de [Takasss](https://github.com/Takasss), na issue [401](https://github.com/jotage0410/genealogia-brasil/issues/401).
+
+**Distrito do Porto: procure a série "Índices".** No Arquivo Distrital do Porto, algumas paróquias têm, ao lado dos batismos (001), casamentos (002) e óbitos (003), uma série **027, Índices**. No livro que abrimos, o índice é datilografado, um por ano, com a criança, o pai, a mãe, o número do registo, o livro, a folha e o dia.
+1. No [Digitarq](https://digitarq.arquivos.pt), procure a freguesia, abra o fundo da paróquia e veja se há a série 027.
+2. Abra o livro e leia o título de cada tabela, "Índice dos registos de Baptismos", com o ano. Na freguesia que vimos, cada ano ocupava umas sete imagens.
+3. A ordem é a do **primeiro nome** da criança. Não sabe o nome? Desça pela coluna dos pais.
+4. Com o número e a folha, abra o batismo na série 001: é ele que traz os avós.
+
+Exemplo inventado: Rita, filha de Bento Curió, nasceu por volta de 1895. No índice de 1895, leia todas as Ritas e veja se algum pai é Bento Curió. Depois faça o mesmo em 1894 e 1896.
+
+*Engana* porque nem toda paróquia tem essa série, e a que vimos ia só de 1880 a 1911. Nome composto fica depois: "Rita Aparecida" vem depois de todas as "Rita". Não estar no índice não prova que não nasceu ali. Testado em 29/12/2026 numa freguesia de Vila Nova de Gaia: lemos 1894, 1895 e 1896, com dezenas de nomes, e a pessoa procurada não estava. Dica de [armand1m](https://github.com/armand1m).
+
+**Leia a margem até o fim.** O batismo português pode ter notas escritas décadas depois, com o casamento e a morte. Anote o número e o ano e abra esses livros. Exemplo inventado: o batismo de Bento Jatobá, de 1870, tem na margem o casamento em 1895 e a morte em 1948. *Engana:* margem vazia não quer dizer que a pessoa não casou nem morreu ali. Testado em 29/12/2026 em livros da Póvoa de Varzim, de 1863 a 1898: havia mortes de 1946 e 1959. No Brasil é parecido: veja o [caminho 115](01-caminhos.md). Dica de [AndreeBurlamaqui](https://github.com/AndreeBurlamaqui), no [PR 564](https://github.com/jotage0410/genealogia-brasil/pull/564).
 
 ### Portugal: buscar o batismo pelo sobrenome do pai
 Serve para achar o batismo sem folhear, quando o arquivo já fez uma ficha para cada criança. Vimos isso no Arquivo Distrital de Aveiro. Ajuda também quando o FamilySearch não mostra o livro da freguesia.
@@ -169,6 +211,31 @@ Testado em 29/12/2026: vimos fichas por batismo em quatro freguesias do concelho
 
 **O batismo não diz os avós? Leia o dos irmãos.** Procure dez anos para cada lado, no mesmo livro e nas paróquias vizinhas, e compare os pais. Exemplo inventado: no batismo de Bento Jatobá, de 1810, o padre diz que ignora os avós. No de Rita, irmã dele, de 1825, na paróquia ao lado, estão os quatro e a aldeia do pai. *Engana:* o índice pode trocar a criança pela madrinha, e o pai pode aparecer sem o último sobrenome. Testado em 28/12/2026 em uma família do distrito do Porto. Dica de [pedroapsm](https://github.com/pedroapsm), na issue [269](https://github.com/jotage0410/genealogia-brasil/issues/269).
 
+### Portugal: livro do Minho, folheado no novo Digitarq
+Serve quando é preciso ler o livro da freguesia, e os endereços antigos não abrem.
+
+1. Link antigo, como `digitarq.advct.arquivos.pt`, dá erro 404. Busque de novo no [Digitarq](https://digitarq.arquivos.pt) pelo nome da freguesia: "Paróquia de Ribeira".
+2. Abra o fundo da paróquia e a série: 001 é batismo, 002 é casamento e 003 é óbito.
+3. No batismo do século 19, o nome da criança está na margem. Ache o "Anno de 18.." e siga dali.
+4. No casamento de antes de 1860, a margem pode trazer só o lugar. Aí é preciso ler cada assento.
+5. Não sabe onde os pais casaram? Leia o batismo de um filho: "naturais de X, e **nesta** recebidos" quer dizer que casaram na freguesia do batismo.
+6. O casamento dos pais não aparece? Procure o de um irmão deles, que dá os mesmos avós.
+
+Exemplo inventado: em 1863, Bento Jatobá e Rita Curió batizam um filho na Ribeira, "naturaes de Cedro, e nesta recebidos". O casamento está na Ribeira, e não em Cedro.
+
+*Engana* porque um ano pode estar num caderno à parte, com outro número na série. O mesmo nome de criança se repete muito: confira pais e avós. Testado em dezembro de 2026, em livros de 1849 a 1896 lidos na imagem. Dica de [oprprfbio](https://github.com/oprprfbio), na issue [554](https://github.com/jotage0410/genealogia-brasil/issues/554).
+
+### Portugal: o rapaz que fugiu do serviço militar
+Quem não se apresentava ganhava um processo no tribunal da comarca. A ficha no [Digitarq](https://digitarq.arquivos.pt) traz o nome, a profissão, o pai, a mãe, a freguesia e, às vezes, "ausente no Brasil". Serve para quem saiu moço, sem passaporte, e aqui só aparece como "natural de Portugal".
+
+1. Busque o sobrenome junto com a freguesia ou o concelho.
+2. Procure "Autos de infração ao recrutamento contra" ou "Autos de execução de refratário contra". O título pode ter só o primeiro nome.
+3. Leia "Âmbito e conteúdo". Inventário da mesma família costuma vir na mesma lista: abra também.
+
+Exemplo inventado: Bento, lavrador, filho de Joaquim Jatobá e Rita Curió, da Ribeira, julgado em 1895, "ausente em parte incerta do Brasil". No óbito daqui ele era só "português".
+
+*Engana* porque a data é a do julgamento, e não a da viagem, e muita ficha não tem imagem. Só entra rapaz em idade de recrutamento. Testado em 29/12/2026, em Monção: um processo de 1896 deu os pais e a freguesia, e os mesmos pais estavam no casamento de uma irmã em São Paulo. Dica de [oprprfbio](https://github.com/oprprfbio), na issue [551](https://github.com/jotage0410/genealogia-brasil/issues/551).
+
 ### Portugal: o livro de batismo tem anos quase vazios
 Serve quando a pessoa não está no livro da freguesia, e o padre deixou anos sem escrever.
 
@@ -182,6 +249,8 @@ Exemplo inventado: Bento Jatobá nasceu em 1884 e não tem batismo. A lista de 1
 *Engana* porque a lista não traz todo mundo. Quem emigrou antes de 1911 pode nunca ter sido registrado.
 
 Testado em 28/12/2026 em um livro de uma freguesia de Portugal, do fim do século 19, lido na imagem: quatro anos estavam quase vazios e cinco tinham a lista. A pessoa procurada não estava nela, e não pedimos nenhum registro à conservatória. Dica de [eloynunes](https://github.com/eloynunes), no [PR 156](https://github.com/jotage0410/genealogia-brasil/pull/156).
+
+**As datas do catálogo não contam os buracos.** Um livro descrito como 1730 a 1776 pulava nove anos no meio, dentro da mesma imagem. Confira o ano folha a folha antes de dizer que a pessoa não foi batizada ali. Há também livro que está no catálogo e não tem foto nenhuma. Exemplo inventado: Bento Jatobá nasceu em 1750, e o livro vai de 1748 direto a 1757. O que falta é o ano, e não o Bento. E abra a janela: a idade dita no Brasil pode errar em cinco anos. Testado em 29/12/2026, em livros de uma freguesia do distrito de Bragança. Dica de [armand1m](https://github.com/armand1m).
 
 **O mesmo livro em dois arquivos.** Muitas freguesias têm livros num arquivo distrital (código `PT/AD...`) e outros na Torre do Tombo (código `PT/TT/PRQ/...`), com o mesmo final de código e anos diferentes. No Digitarq, busque a freguesia nos dois e junte os anos. Um livro só pode guardar mais de cem anos de casamentos, e o de batismos pode começar muito depois. Exemplo inventado: Vila do Cedro tem no arquivo distrital casamentos de 1706 a 1858 num livro de 448 imagens, e batismos só de 1873 em diante; na Torre do Tombo, o mesmo final de código traz 1753 a 1911. *Engana* porque o site de um arquivo não avisa que o outro tem mais anos. Testado em 28/12/2026 em duas freguesias do Norte: nos casamentos dos anos 1660 já vinham os pais dos noivos. Dica de [helommr](https://github.com/helommr), no [PR 165](https://github.com/jotage0410/genealogia-brasil/pull/165).
 
@@ -216,6 +285,18 @@ Exemplo inventado: Bento Jatobá some dos livros da freguesia em 1702. No volume
 
 Testado em 28/12/2026, na imagem: um batismo da Sé achado pelo índice; batismos e casamentos do fim do século 17 e começo do 18 na Sé, em outras freguesias da cidade e em aldeias; e dois volumes da Misericórdia, lidos pela margem, em que a pessoa procurada não apareceu. Os volumes 0014 e 0015 abriram sem login; os outros, só vimos no catálogo. As listas de livros foram conferidas de novo em 29/12/2026. Dica de [JvChaveiro](https://github.com/JvChaveiro), no [PR 447](https://github.com/jotage0410/genealogia-brasil/pull/447).
 
+### Portugal: Olivença, a vila que hoje é da Espanha
+Olivença foi de Portugal até 1801. No FamilySearch, os livros de igreja estão em **Portalegre, Portugal**, e não na Espanha. Serve para a família de militar português que veio para o Sul do Brasil e dizia ser do Alentejo.
+
+1. Na coleção "Portugal, Portalegre, Registros Paroquiais, 1532-1928", com conta grátis, siga Portalegre, **Olivença** e a freguesia.
+2. **Olhe as duas paróquias da vila.** Santa Maria do Castelo, a Matriz, tem batismos até 1797 e casamentos também. Santa Maria Madalena tem batismos até 1796 e casamentos até 1786. Irmãos podem estar um em cada.
+3. Na Matriz, os batismos de 1785 a 1790 (filme 005440818) e de 1790 a 1797 (005440819) têm busca de texto. Procure pelos nomes dos **avós**.
+4. Na Madalena, os batismos de 1792 a 1796 (005444454) não têm transcrição. Folheie pela margem, onde está o nome da criança: são 153 imagens.
+
+**Exemplo inventado:** o batismo de Rita Curió, de 1789, está na Matriz. O de Bento, irmão dela, de 1794, não está. Ele aparece na Madalena, com os mesmos quatro avós.
+
+**Quando engana:** a transcrição da Matriz erra muito, e a busca na Madalena dá zero até para nome que está no livro. Zero, ali, não prova nada. Testado em 29/12/2026: o livro da Matriz de 1790 a 1797 foi folheado de outubro de 1790 ao fim, e o da Madalena, em cerca de um terço. Os dois trazem os quatro avós, com a terra de cada um. Dica de [AndreeBurlamaqui](https://github.com/AndreeBurlamaqui), no [PR 564](https://github.com/jotage0410/genealogia-brasil/pull/564).
+
 ### Portugal: o registro de passaporte
 Serve quando você sabe o **concelho** de onde a pessoa saiu e quer os pais, a aldeia ou a família que veio junto. O registro pode trazer pais, terra, idade, ofício, altura, porto e os filhos.
 
@@ -228,6 +309,17 @@ Serve quando você sabe o **concelho** de onde a pessoa saiu e quer os pais, a a
 Exemplo inventado: Belmiro Curió saiu da Vila do Cedro com a mulher e quatro filhos. A busca `Belmiro Curió Vila do Cedro` traz dois passaportes: o da família e outro, de seis anos antes, só dele.
 
 *Engana* porque tirar passaporte não prova que a pessoa embarcou, e o registro que vimos não diz o navio. Num deles a descrição dava 9 anos a uma criança, e a imagem diz 9 meses. O site também recusa por um tempo quem abre páginas rápido demais: vá devagar.
+
+**Só sabe o distrito, e não o concelho?** Dá para pedir a ficha ao Digitarq por endereço, sem login, e ler nela a aldeia da pessoa. Serve quando o documento do Brasil diz só "natural de Leiria", por exemplo.
+
+1. Abra no navegador, trocando o nome: `https://digitarq.arquivos.pt/api/docs/search?query="Passaporte de Bento Jatobá"&dateInitial=1890-01-01&dateFinal=1930-12-31&fromIndex=0`. Vêm 10 resultados por vez: para os próximos, troque `fromIndex` por 10, 20.
+2. Fique com os itens cuja referência (`referenceCode`) começa pela sigla do arquivo do distrito. Em Leiria é `PT/ADLRA/`.
+3. Copie o `id` do item e abra `https://digitarq.arquivos.pt/api/docs/details/ID`. O campo `description` pode trazer idade, filiação, naturalidade, residência e destino.
+4. Tente também `Registo de passaporte de Bento Jatobá`: o título muda de um arquivo para outro.
+
+Exemplo inventado: a busca de `Passaporte de Bento Jatobá` volta um item `PT/ADLRA/...` de 1913. A ficha diz 20 anos, natural da aldeia do Cedro, destino Santos.
+
+*Engana* porque a busca traz nomes parecidos junto, a ficha pode não ter imagem, e nome comum pode ser de outra pessoa. Zero não prova que não houve passaporte. Testado em 29/12/2026 no distrito de Leiria: a busca de um nome real trouxe um só item de lá, e a ficha abriu com a idade, a aldeia e o destino. Outros distritos, não testamos por este caminho. Dica de [brunommon](https://github.com/brunommon), no [PR 613](https://github.com/jotage0410/genealogia-brasil/pull/613).
 
 **Veio do Minho?** O Digitarq tem a [série de passaportes de Viana do Castelo](https://digitarq.arquivos.pt/documentDetails/d5f2921799f540d5bd59958ff03afe5e), de 1835 em diante. Parte dela tem ficha por nome: vimos fichas de 1842 a 1858 e de junho de 1912 a dezembro de 1919. Dica de [danielaraujoadv](https://github.com/danielaraujoadv), no [PR 95](https://github.com/jotage0410/genealogia-brasil/pull/95).
 1. Na busca do Digitarq, escreva `Registo de passaporte` e a **freguesia**. Ou `passaporte`, o concelho e o sobrenome. Use a grafia de hoje: Manuel, não Manoel.
@@ -280,7 +372,9 @@ Testado em 28/12/2026 com um sobrenome: vieram duas páginas, e os pais juntaram
 ### Açores: a família já montada e o passaporte
 Serve quando o papel do Brasil diz só a ilha, ou quando a foto do livro não abre.
 
-**1. A família.** O [Repositório Genealógico Nacional](https://porgener.csarmento.uminho.pt/), da Universidade do Minho, juntou batismo, casamento e óbito de cada pessoa. Cobre só algumas regiões. No nosso teste havia gente do Pico, do Faial e de Guimarães, e nada em Angra (Terceira), Ponta Delgada (São Miguel) e Velas (São Jorge).
+**1. A família.** O [Repositório Genealógico Nacional](https://porgener.csarmento.uminho.pt/), da Universidade do Minho, juntou batismo, casamento e óbito de cada pessoa. Cobre só algumas regiões. Em 29/12/2026 achamos gente do Pico, do Faial, de São Jorge (Calheta e Velas) e de freguesias da Terceira, no concelho da Praia da Vitória, como Vila Nova. Em 27/12/2026 vieram também nomes de Guimarães, e nada em Angra e em Ponta Delgada (São Miguel).
+
+**Tem também o Sul do Brasil.** Há batismos e casamentos do século 18 de **Rio Grande, Rio Pardo, Viamão e Desterro (Florianópolis)**, às vezes já ligados à família que ficou na ilha. Esses lugares aparecem na mesma lista do campo **Local**. Procure o casal aqui e lá: se Bento Jatobá casou em Rio Pardo, a ficha dele pode trazer os pais, da ilha. A cobertura é parcial: não achar ali não quer dizer que não exista. Dica de [henriquedpl](https://github.com/henriquedpl), no [PR 514](https://github.com/jotage0410/genealogia-brasil/pull/514).
 
 1. Em **Nível**, toque em **Concelho**. O nível Distrito não terminou de carregar.
 2. Em **Local**, escreva três letras e **toque no nome da lista**. A lista mostra também lugar sem nenhum dado: teste com um nome comum antes de acreditar no zero.
@@ -288,16 +382,27 @@ Serve quando o papel do Brasil diz só a ilha, ou quando a foto do livro não ab
 4. Passe o mouse no desenho laranja para ver pai, mãe e datas. No verde, o casamento e os filhos.
 5. Em **Filho**, dá para procurar o casal: nome `%Jatobá%`, filho `Bento%`.
 
-Três cuidados:
+Cinco cuidados:
 - **Quem foi embora costuma ficar sem casamento e sem óbito.** É sinal, não prova.
 - **A idade bateu? Veja se a criança não morreu.** Os pais costumavam dar o mesmo nome ao filho seguinte. Dois irmãos chamados Bento Jatobá é aviso.
 - **Repita sem o ano.** Se o livro de batismos começa tarde, quem nasceu antes fica sem data e a busca por ano não pega. Os anos de cada livro estão no [tombo.pt](https://tombo.pt).
+- **A lista de filhos pode estar incompleta.** O casal certo às vezes aparece sem o filho que você procura.
+- **Nome curto trava.** Só `Ana%` ou `Francisco%` num lugar grande não respondeu. Ponha um sobrenome, o cônjuge ou o nome de um filho.
 
-É transcrição de pesquisador, não a foto do livro. Com um candidato só pelo nome e pela época, o nível é **pista**.
+É transcrição de pesquisador, não a foto do livro. Com um candidato só pelo nome e pela época, o nível é **pista**. Leia depois a imagem do assento.
 
 **2. O passaporte.** O [índice da São Jorge Genealogical Society](https://saojorgegenealogy.org/resources/passports/) tem 36.575 passaportes: Horta, 1836 a 1908, e Angra, 1832 a 1839 e 1860 a 1869. Traz idade, terra, destino e às vezes o navio. Alguns de Angra dão os pais. Procure um pedaço seguido do nome, como `Bento Jatobá`: ali o `%` deu zero até para nome que existe. Os primeiros costumam dizer só a ilha e "Brasil". Não achou? Pode ter saído antes, com outro nome ou sem passaporte.
 
 Testado em 27/12/2026. No mesmo dia o site do governo dos Açores, onde ficam as fotos, barrou a nossa conexão, e os filmes de lá que tentamos no FamilySearch só abrem em centro parceiro. Se acontecer com você, não tente contornar: anote o livro e peça ao arquivo.
+
+**Deu zero numa freguesia? Veja quanto dela já foi trabalhado.** O mapa da página inicial do [Repositório Genealógico Nacional](https://porgener.csarmento.uminho.pt/) mostra o número de registros de cada freguesia. Serve para separar "não está aqui" de "esta freguesia quase não foi feita".
+
+1. No mapa, aproxime até a freguesia e leia o número.
+2. Número alto? O zero vale um pouco mais. Busque de novo pelo casal: `Bento%Jatobá%` em **Nome** e `Rita%` no cônjuge.
+3. Número baixo? O zero não diz nada. Volte ao livro de igreja.
+4. Procure na ilha e também no Brasil. A mesma pessoa pode ter duas fichas, cada uma com filhos diferentes.
+
+*Engana* porque uma ficha pode juntar dois homens de mesmo nome ou trazer data impossível. Compare com o papel do Brasil. Testado em 29/12/2026: Cedros, no Faial, tinha mais de 29 mil registros, e Santa Bárbara, na Terceira, 90. Mesmo assim, havia famílias de Santa Bárbara, por causa dos filhos batizados em Rio Grande. Dica de [bruschu](https://github.com/bruschu).
 
 ### Madeira: o livro de igreja com foto
 Serve quando você sabe a **freguesia** da Madeira e quer ver o livro.
@@ -320,6 +425,20 @@ Em [Nós, Portugueses](https://nosportugueses.pt/pt/paroquiais/20/madeira), siga
 Exemplo inventado. Há duas noivas chamadas Rita Curió. Abra a imagem de cada casamento e anote os pais. Se o nascimento de um filho trouxer os quatro avós e a data do casamento, confira qual casal reúne esses dados.
 
 Testado em 27/12/2026 no Monte, Funchal. Os 12 livros de 1885 a 1896 somaram 253 títulos de casamentos. A contagem bateu com a coluna **Assent.** em cada ano. Conferimos duas imagens de casamento e uma de nascimento. O título pode abreviar um nome e omitir testemunhas. Conferir títulos não equivale a ler os manuscritos. Dica de [carloshbcabral](https://github.com/carloshbcabral), no [PR 58](https://github.com/jotage0410/genealogia-brasil/pull/58).
+
+#### Funchal, Santa Maria Maior (Calhau): os livros de antes de 1803 se perderam
+Serve quando o papel do Brasil diz que a pessoa era do **Calhau** ou de **Santa Maria Maior**, no Funchal, e o casamento ou batismo é antigo. No [Arquivo e Biblioteca da Madeira](https://arquivo-abm.madeira.gov.pt), os livros dessa paróquia começam em 1803. Notas do próprio catálogo dizem que registros anteriores se perderam no aluvião, a enchente, de 9 de outubro de 1803. Alguns batismos foram copiados depois, a pedido, no meio dos livros novos.
+
+1. Busque os nomes do pai e da mãe, **sem ano**. A cópia aparece com a data em que foi feita, não com a do batismo. A data verdadeira fica em "Outras informações".
+2. Busque também `registo perdeu-se aluvião outubro 1803`, que lista cópias já identificadas.
+3. Achou uma? Abra a foto e leia as vizinhas: um mesmo pedido pode ter recuperado mais de um registro da família.
+4. Procure no FamilySearch os batismos dos **netos** em outras freguesias da ilha. Eles podem trazer os quatro avós e de onde eram.
+
+Exemplo inventado: Bento Jatobá e Rita Curió casaram no Calhau em 1700, e o livro sumiu. O batismo de um filho, copiado em 1816, dá o nome dos dois. O de uma neta, em outra freguesia, repete os avós e diz que eram do Funchal.
+
+*Engana* porque só há cópia do que alguém pediu. Não achar não quer dizer que a pessoa não era dali. E cópia feita um século depois pode ter erro de leitura.
+
+Testado em 29/12/2026: a busca do passo 2 deu 7 resultados. Cinco eram batismos, um era o livro de 1803 a 1806, com outras cópias descritas na ficha, e um era um processo sem relação. Abrimos a foto de uma cópia de 1816 e a de um batismo de neto com os avós paternos. Dica de [liviahpalma](https://github.com/liviahpalma), no [PR 605](https://github.com/jotage0410/genealogia-brasil/pull/605).
 
 ### Espanha: por onde começar
 Serve quando você já sabe a **vila** de onde a pessoa saiu e procura os pais dela. Não sabe a vila? Volte aos papéis do Brasil.
@@ -381,7 +500,7 @@ Quase nada anda na Itália sem o nome do **comune** (município) ou da **frazion
 
 `https://antenati.cultura.gov.it/search-registry/?localita=COMUNE&tipologia=Nati&anno=ANO`
 
-Espaço no nome vira `%20`. No teste, com um livro só naquele ano, o site abriu direto nele. Deu moldura vermelha com erro? Abra o mesmo endereço de novo. Confira o ano na capa. Testamos só com `Nati`; `Matrimoni` e `Morti` devem seguir a mesma regra.
+Espaço no nome vira `%20`. No teste, com um livro só naquele ano, o site abriu direto nele. Deu moldura vermelha com erro? Abra o mesmo endereço de novo. Confira o ano na capa. Testamos com `Nati`; `Matrimoni` também funcionou, em 29/12/2026; `Morti` deve seguir a mesma regra.
 
 **A página veio cinza, ou com "Si è verificato un errore"?** O livro continua lá:
 1. Avance uma página por vez e anote o endereço de cada uma, sem esperar a imagem. Ele muda a cada página.
@@ -410,6 +529,12 @@ Exemplo inventado: em vez de ler 60 páginas atrás de Bento Jatobá, leia a tab
 
 *Engana* porque a tabela é só índice: confira o assento. Apesar do nome, em alguns anos ela segue a data, e não o alfabeto: leia até o fim. E a imagem dela pode vir cinza: abra de novo pelo endereço da página, como está acima. Testado em 29/12/2026, num comune do sul, em livros de 1832 a 1840: a tabela era sempre a terceira imagem. Lemos seis anos, dois deles só na segunda tentativa; nos outros três ela não abriu inteira. Dica de [leandrorsampaio](https://github.com/leandrorsampaio).
 
+**O comune tem índice de dez anos? Veja antes de procurar.** Ele pode estar com mais de um nome, como `Indici decennali` ou `Matrimoni, indici decennali`: olhe também a lista de tipos no filtro do site. Abra `https://antenati.cultura.gov.it/search-registry/?localita=COMUNE&tipologia=Indici%20decennali`. Veio "Nessun risultato trovato"? Tire o `&tipologia=Indici%20decennali` e abra de novo. Se agora aparecem livros, falta só o índice de dez anos: vá ano a ano, com `&tipologia=Matrimoni&anno=ANO`, e leia o índice de cada livro. Se continua vazio, confira a grafia do comune.
+
+Exemplo inventado: o casamento de Bento Curiolo, entre 1900 e 1909. Sem índice de dez anos, são dez livros, mas basta ler as últimas páginas de cada um.
+
+*Engana* de quatro jeitos. Dentro da letra, os nomes podem seguir o número do ato, e não o alfabeto: leia a letra inteira. O sobrenome pode estar na letra de outra grafia, como Sciabica em C, de Chiabica. A imagem abre borrada e só depois fica nítida: espere antes de dizer que não dá para ler. E no fim do livro pode haver ato celebrado fora da Itália e copiado ali: leia o ato antes de dizer que casou no comune. Testado em 29/12/2026, num comune do sul com 107 livros de casamento e nenhum índice de dez anos: num livro de 170 imagens, o índice do ano começava na 166. Dica de [armand1m](https://github.com/armand1m).
+
 ### Itália: a busca por nome do Antenati, e o comune sem livro
 Serve em duas horas: quando você tem um sobrenome pouco comum e não sabe o comune, e quando sabe o comune, mas o portal não mostra os livros dele.
 
@@ -420,6 +545,17 @@ Serve em duas horas: quando você tem um sobrenome pouco comum e não sabe o com
 4. Repita com outras grafias. A [regra de quem faz o índice](https://antenati.cultura.gov.it/wp-content/uploads/2024/07/Linee-guida-indicizzazione_20240709.pdf?lang=it) é copiar o nome como está no papel, com o erro junto. A mulher entra primeiro com o sobrenome de solteira.
 
 O [mapa de sobrenomes](#itália-em-que-província-começar-pelo-mapa-de-sobrenomes) mostra as famílias de hoje. Esta busca mostra os registros da época.
+
+**A conta já vem pronta.** No resultado, a coluna da esquerda tem o filtro **Località**, com o número de registros em cada comune. Dá para ir direto pelo endereço, trocando o sobrenome: `https://antenati.cultura.gov.it/search-nominative/?cognome=SOBRENOME`. Anote os primeiros comuni e a província de cada um. Repita com outro sobrenome raro da mesma família, como o da mãe, e veja onde as duas listas se encontram.
+
+Exemplo inventado: "Curiolo" aparece em três províncias e "Imbuiari" em duas. Só Ferrara está nas duas listas. Comece por lá.
+
+*Engana*, e muito, porque a lista mostra o que já foi indexado:
+- **Compare com outro índice.** No FamilySearch, 198 de 199 registros de um sobrenome eram de uma província só. No Antenati, que cobre o país, outra província tinha peso parecido. O FamilySearch tinha muitos livros daquela diocese, e não a família inteira.
+- **O sobrenome lido errado leva para a cidade errada.** Num caso nosso, um sobrenome mal lido no Brasil apontou para a Sicília. O casamento estava na Calábria. Resolveu buscar o noivo na grafia italiana, com letra dobrada, e o sobrenome certo da noiva.
+- **Algum registro de parente já diz a cidade? Teste essa primeiro.** Naquele caso ela estava anotada e foi deixada de lado.
+
+Testado em 29/12/2026, com dois sobrenomes no Antenati e no FamilySearch. Dica de [armand1m](https://github.com/armand1m).
 
 **2. O zero não prova nada.** O próprio portal diz que [só a minoria dos livros](https://antenati.cultura.gov.it/the-site/instructions/?lang=en) está no índice de nomes. Veja se o comune tem livro daquele ano em **Esplora gli archivi**. Tem? Folheie.
 
@@ -436,6 +572,18 @@ Exemplo inventado: ninguém sabe de onde veio Bento Curiolo. A busca só por `Cu
 *Engana* de três jeitos. Os resultados se juntam onde o índice já foi feito, e não só onde a família morava. Sobrenome comum traz gente demais. E nome igual é pista: confira os pais na imagem.
 
 Testado em 23/12/2026, no navegador, sem login. Um sobrenome raro trouxe 75 resultados, a maioria em três comuni do nordeste, e entre eles um filho já conhecido do casal procurado. Vimos esse só no índice. Num comune do norte, o nome deu zero, e o portal também não mostrou livro nenhum de lá. No comune vizinho havia casamentos de 1866 a 1868 e nada de 1869 a 1876; lemos os sete atos de um ano e o índice dos outros dois, e o casal não apareceu. As regras de publicação e a quem escrever, só lemos: não fizemos nenhum pedido. Dica de [guiqui-24](https://github.com/guiqui-24).
+
+### Itália: o livro existe no FamilySearch, mas a busca não mostra
+Serve quando o nome dá zero e você não sabe em qual cidade vizinha procurar.
+
+1. No [texto completo](https://www.familysearch.org/search/full-text), busque só `+Sobrenome +Comune`. Repita com cada cidade vizinha e compare quantas páginas vêm. Comece pela que tem mais.
+2. Veja os anos dos livros que apareceram. Falta a sua época? Pode ser livro sem transcrição, e o zero não vale.
+3. Abra a coleção do registro civil daquele tribunal e "Procurar todas as imagens". Escolha a província, o comune, *Nati* e os anos.
+4. O índice costuma ficar no fim do ano, depois da Parte II. Ele dá o número do registro.
+
+Exemplo inventado: "Curió" dá 700 páginas em Vila Tal e 12 na cidade ao lado, mas só de 1904 em diante. Rita nasceu em 1896. O volume "Nati 1866-1904" está lá, e no fim de 1896 há o índice com a letra C.
+
+*Engana* porque um ano pode ter dois volumes, cada um com o seu índice, e há livro sem índice. A contagem mostra onde o sobrenome é comum, e não onde a pessoa nasceu. Testado em 29/12/2026, em três cidades da Calábria: os índices abriram; a pessoa procurada não estava neles. Dica de [yan-provenzano](https://github.com/yan-provenzano), na issue [457](https://github.com/jotage0410/genealogia-brasil/issues/457).
 
 ### Itália: o arquivo do comune, quando o Antenati não tem o livro
 O [Portale Antenati](https://antenati.cultura.gov.it) mostra livros guardados nos arquivos de Estado. O comune tem os dele, e o arquivo histórico municipal pode guardar mais do que nascimentos: o cadastro de moradores e a lista de quem foi embora.
@@ -500,6 +648,29 @@ Exemplo inventado: Bento Jatobá e Rita Curió casaram em 1876. O papel diz que 
 Testado em 28/12/2026 no FamilySearch, com dois casais de duas províncias do Vêneto. Os casamentos, de 1874 e 1875, abriram na imagem, e os óbitos deram mais uma geração em cada um. Um livro de anexos de 1874 também abriu. Dica de [pedronalis](https://github.com/pedronalis), no [PR 175](https://github.com/jotage0410/genealogia-brasil/pull/175).
 
 **Veio casado de pouco?** Na lista da Hospedaria, a mulher do filho pode estar anotada como nora do chefe da família. O casal pode ter casado pouco antes de embarcar. Procure no comune, nas semanas e nos meses antes da chegada: o casamento traz os pais dos dois. Exemplo inventado: a família de Bento Jatobá chega em julho, com a nora, e o casamento está no comune em junho. *Engana* porque eles podem ter casado anos antes. Testado em um caso só, com cerca de um mês entre o casamento e a chegada. Dica de [Takasss](https://github.com/Takasss), na issue [400](https://github.com/jotage0410/genealogia-brasil/issues/400).
+
+### Itália: o filho nasceu antes do casamento civil dos pais
+Serve quando o nascimento não aparece com o sobrenome do pai. De 1866 em diante, a lei italiana só reconhecia o casamento civil. O filho de quem tinha casado só na igreja era registrado como ilegítimo, e isso muda o sobrenome a procurar.
+
+1. **Veja se era comum na região.** O [relatório italiano de 1894](https://ebiblio.istat.it/digibib/Demografia/Movimentostatocivile/TO00191232Mov_stat_civ_1894.pdf) traz os nascidos ilegítimos por província (Tavola I). Naquele ano eram quase 7 em cada 100 no país, com números altos na Romanha, em Roma e em Perúgia e baixos na Lombardia. Para outro ano, troque o número no fim do endereço. Leia na imagem, porque o texto automático do PDF erra.
+2. **Procure por mais de um sobrenome.** O registro só podia nomear o pai ou a mãe que se declarasse ([Código Civil de 1865](https://it.wikisource.org/wiki/Codice_civile_(1865)/Libro_I/Titolo_XII), art. 376):
+
+| Quem se declarou | O que tentar primeiro |
+|---|---|
+| O pai, sozinho ou com a mãe | O sobrenome do pai |
+| Só a mãe | O sobrenome da mãe |
+| Nenhum dos dois (*genitori ignoti*) | O nome e a data, porque o sobrenome pode ser inventado |
+
+3. **Leia a margem do nascimento.** O reconhecimento feito depois era anotado ali (art. 382).
+4. **Peça o casamento em cópia integral** (*copia integrale*), não o extrato. Os pais podiam reconhecer o filho ao casar, e isso ficava escrito dentro do ato ([Regio Decreto 2602 de 1865, art. 100](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1865-11-15;2602~art100!vig=1900-01-01)). O extrato pode não contar.
+5. **Peça também os atos transcritos no livro de nascimentos.** Ali entravam os reconhecimentos e as entregas a asilos ([art. 53](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1865-11-15;2602~art53!vig=1900-01-01)).
+6. **Procure o batismo.** Se os pais já eram casados na igreja, o padre pode ter anotado os dois.
+
+**Para ler a lei antiga** no Normattiva, junte `!vig=1900-01-01` ao fim do endereço do artigo, como acima. Sem isso, a página só diz que a norma foi revogada.
+
+Exemplo inventado: Bento Jatobá e Rosa Curió casaram no civil em 1895, e a filha é de 1893. Procure a menina como Jatobá e como Curió, e peça a cópia integral do casamento.
+
+*Engana* a idade: o filho pode ter nascido depois do casamento, então confira em mais de um papel. E extrato sem filhos não prova que não houve reconhecimento. Lido em 29/12/2026: os artigos e o relatório de 1894. **Ainda não achamos um nascimento por este caminho**, e o passo 6 é dedução. Dica de [Avila237](https://github.com/Avila237).
 
 ### Itália: Vicenza, quando só há índice decenal, *allegati* e listas militares
 Serve quando o comune da província de Vicenza (Vêneto) não tem os livros principais de 1871 a 1900 no [Portale Antenati](https://antenati.cultura.gov.it). Em várias comunas desse fundo (*Archivio di Stato di Vicenza*, *Stato civile italiano*, a partir de setembro de 1871), estão publicados apenas os *indici decennali* (1871 a 1901), alguns anos soltos depois de 1900 e os volumes de anexos (*Nati, allegati*, *Matrimoni, allegati* e *Morti, allegati*).
@@ -570,11 +741,26 @@ Exemplo inventado: Bento Jatobello chegou em 1888 com um tio e dois primos. Busc
 
 *Engana:* mulher não entra, o sobrenome da mãe muda de um irmão para outro, e quem tinha dois nomes pode estar só com o segundo. É transcrição: confirme no ato de nascimento. Testado em 29/12/2026: vieram irmãos e primos já conhecidos, e três idades bateram com uma lista da Hospedaria. Dica de [luis-braghin](https://github.com/luis-braghin), na issue [300](https://github.com/jotage0410/genealogia-brasil/issues/300).
 
+**A ficha pode dizer que ele emigrou.** Em "Leggi tutto", procure *Segnalazione dell'emigrazione* (por exemplo, "Brasile") e o ano, nas notas. Quando aparece, separa a família que veio para cá dos homônimos. Dica de [Takasss](https://github.com/Takasss), na issue [466](https://github.com/jotage0410/genealogia-brasil/issues/466).
+
 ### Itália: o ano que falta no Trentino
 
 Se o papel brasileiro diz “Áustria” e a aldeia fica no Trentino, consulte o [Nati in Trentino](https://www.natitrentino.mondotrentino.net/) (1815 a 1923). Antes de mudar a grafia do sobrenome, procure a paróquia em [I registri mancanti](https://www.natitrentino.mondotrentino.net/I-registri-parrocchiali/I-registri-mancanti). Leia *Anni mancanti* (anos que faltam). Em Campi di Riva faltam 1815 a 1823 e um ano isolado, 1844. Encontrar irmãos em 1843 e 1845 não resolve essa lacuna.
 
 Na busca, leia os termos e, se concordar, marque *Accetto*. Preencha *Cognome* (sobrenome) e o intervalo em *Anno di nascita*. As [instruções](https://www.natitrentino.mondotrentino.net/Istruzioni-e-termini-d-uso) pedem apóstrofo no lugar do acento. Para separar homônimos, acrescente *Nome del padre* (nome do pai) ou *Cognome della madre* (sobrenome da mãe). Dica de [carloshbcabral](https://github.com/carloshbcabral), no [PR 354](https://github.com/jotage0410/genealogia-brasil/pull/354).
+
+### Itália: Bolonha, todo batismo da cidade está na catedral
+Serve quando o antepassado nasceu na cidade de Bolonha antes de 1866 e você quer subir para os pais e avós dele. Não é preciso saber a paróquia: a catedral de San Pietro foi a única pia batismal de Bolonha e arredores de 1459 a 1918, diz o [inventário dos livros](https://www.archivio-arcivescovile-bo.it/wp-content/uploads/Battistero-della-Cattedrale-di-Bologna-1.pdf) (PDF grátis, sem login). Os livros estão no [Archivio Generale Arcivescovile di Bologna](https://www.archivio-arcivescovile-bo.it/), fundo *Registri battesimali della Cattedrale*.
+
+1. **Confira a certidão.** A certidão de batismo da catedral traz "vol. N, pag. N". Abra o inventário, procure o número do volume e veja o ano e os meses daquele livro. Tem de bater com a data do batismo.
+2. **Faça a conta dos pais.** Eles nasceram uns 20 a 45 anos antes do filho. Se eram da cidade, o batismo deles está na mesma série.
+3. **Conte com os índices.** De 1690 a 1854 há um índice por sobrenome para cada ano. De 1855 a 1894 os índices juntam vários anos sob o mesmo sobrenome (*indici complessivi*).
+4. **Peça a busca.** Em 29/12/2026 não achamos foto desses livros na internet. Escreva ao arquivo pela página [Contatti](https://www.archivio-arcivescovile-bo.it/contatti/), com o nome, os pais e os anos prováveis. A sala de consulta abre às quintas e sextas.
+5. **Registro civil da cidade:** só existe de 1806 a 1815 e de 1866 em diante. O Archivio di Stato di Bologna diz, no [guia de pesquisa](https://archiviodistatobologna.it/wp-content/uploads/2024/05/GUIDA-RICERCHE-ANAGRAFICHE-E-MILITARI.pdf), que esses anos (até 1899) estão no Portale Antenati e que ele não faz pesquisa genealógica por encomenda. Depois de 1899, é com o Comune.
+
+Exemplo inventado: a certidão de Bento Jatobello diz "vol. 370 pag. 7v", batismo em janeiro de 1859. No inventário, o volume 370 é "1859/1, gennaio - giugno": bate. O pai, Pietro, teria nascido entre 1814 e 1839. O pedido ao arquivo é a busca de "Jatobello, Pietro" nos índices desses anos.
+
+*Engana:* os pais podem ter nascido fora da cidade, e aí não estão nesses livros. Casamento e óbito não ficam na catedral, e sim na paróquia de cada um. Os *strazzetti* (rascunhos) têm outra numeração: o mesmo número cai em outro ano. O arquivo fecha no fim do ano (em 2026, de 19/12 a 13/01). Testado em 29/12/2026: o volume de uma certidão de 1859 bateu com o inventário. Não testamos o pedido por e-mail nem os índices. Dica de [leonardocapraranetwork](https://github.com/leonardocapraranetwork), no [PR 538](https://github.com/jotage0410/genealogia-brasil/pull/538).
 
 ### Cabo Verde: o título do livro e as folhas que ele contém
 
@@ -591,7 +777,66 @@ Muita família italiana casou e batizou os primeiros filhos em Buenos Aires, nos
 
 **Exemplo inventado:** o batismo de Ana Imbuia, em São Paulo, em 1895, diz que a mãe era "natural de Buenos Ayres". Em Buenos Aires está o casamento dos pais, de 1888, com os avós que ficaram na Itália.
 
-**Quando engana:** o índice argentino pode errar o ano (1888 lido como 1880): confira na imagem. O nome pode vir traduzido para o espanhol (Vincenzo vira Vicente). A consulta do Archivo não cobre antes de 1882. Usado em 28/12/2026 numa família italiana: o ano do índice estava errado, e a imagem corrigiu. Na mesma data, a página da consulta do Archivo abriu, mas o servidor da busca não respondeu, nem no navegador. Tente outro dia. Dica de [helommr](https://github.com/helommr), no [PR 165](https://github.com/jotage0410/genealogia-brasil/pull/165).
+**Quando engana:** o índice argentino pode errar o ano (1888 lido como 1880): confira na imagem. O nome pode vir traduzido para o espanhol (Vincenzo vira Vicente). A consulta do Archivo não cobre antes de 1882. Usado em 28/12/2026 numa família italiana: o ano do índice estava errado, e a imagem corrigiu. Na mesma data, o servidor da busca do Archivo não respondeu; no dia seguinte, respondeu. Dica de [helommr](https://github.com/helommr), no [PR 165](https://github.com/jotage0410/genealogia-brasil/pull/165).
+
+**Travou em Buenos Aires? Vá pela mãe e pelos sogros.**
+1. Na busca de registros, procure pela **mãe**, com o nome em espanhol e um asterisco: Concetta vira Concepción, então `Con*`.
+2. Anote os quatro pais dos noivos, no casamento da igreja.
+3. Procure as crianças no "Argentina, National Census, 1895". Leia também a folha de antes: a casa pode começar nela.
+4. O batismo não veio? A paróquia de **Balvanera** tem índices à mão, de 1874 a 1904, por letra, com o livro e a folha.
+5. Leve os **sogros** para o índice da Itália, com o nome em italiano. Vários filhos do mesmo casal na mesma cidade apontam o lugar.
+
+Exemplo inventado: o casamento de Bento Jatobá dá os sogros, Pascual Curió e Rosa Ipê. Na Itália, três filhos de Pasquale e Rosa nasceram na mesma vila. *Engana* porque a cidade é a dos sogros, e não a do noivo. O índice quase não traz óbitos da cidade de 1901 a 1909. Testado em 29/12/2026: um casamento, um batismo e duas folhas do censo lidos na imagem. Dica de [ju-bi0207](https://github.com/ju-bi0207), na issue [608](https://github.com/jotage0410/genealogia-brasil/issues/608).
+
+### Argentina: quanto vale o zero na lista de desembarque
+Serve para quem procurou a família na [consulta do Archivo General de la Nación](https://www.argentina.gob.ar/interior/archivo-general-de-la-nacion/consulta-de-antecedentes-migratorios) e não achou. Muitos livros de desembarque de Buenos Aires se perderam, e em alguns anos o zero não diz nada.
+
+1. Preencha só o sobrenome e a faixa de anos. A busca aceita um pedaço da palavra: `Imbui` acha Imbuia e Imbuias.
+2. Teste a grafia espanhola: V pode virar B, e LL pode virar L.
+3. A resposta para em 500 nomes e mostra os anos mais recentes. Sobrenome comum? Procure um ano por vez.
+4. Só o nome do navio e o ano também funcionam, e mostram quem veio junto.
+5. Deu zero? Veja na tabela quantos nomes daquele ano se salvaram.
+
+| Ano | Chegaram | Nomes que restam | Parte salva |
+|---|---|---|---|
+| 1882 a 1887 | 384.017 | 375.352 | 98% |
+| 1888 | 129.115 | 56.550 | 44% |
+| 1889 | 218.744 | 44.996 | 21% |
+| 1890 | 77.815 | 60.103 | 77% |
+| 1891 | 28.266 | 13.805 | 49% |
+| 1892 | 39.973 | 34.084 | 85% |
+| 1893 | 52.067 | 11.078 | 21% |
+| 1894 | 54.720 | 186 | menos de 1% |
+| 1895 | 61.226 | 23.181 | 38% |
+| 1896 | 102.673 | 20.706 | 20% |
+| 1897 | 72.978 | 37.953 | 52% |
+| 1898 | 67.130 | 66.345 | 99% |
+
+Os números são do inventário do CEMLA até 1991, na revista [Altreitalie, nº 7](https://www.altreitalie.it/pubblicazioni/rivista/numeri_arretrati/n_7/saggi/le_liste_di_sbarco_degli_immigrati_in_argentina.kl). As porcentagens são conta nossa.
+
+**Teste rápido:** procure no mesmo ano um sobrenome muito comum, como Rossi. Zero também? O ano está vazio.
+
+**Exemplo inventado:** Bento Imbuia teria chegado em 1894, e a busca dá zero. Rossi também dá zero naquele ano. Não anote "não passou pela Argentina": anote "ano sem lista" e procure o casamento na igreja.
+
+*Engana* o homônimo: nas fichas antigas aparece só "italiana", sem a cidade. Sem outro papel, é pista. O buscador do CEMLA parte dos mesmos livros, então não deve preencher os buracos, mas isso não testamos, porque ele pede CAPTCHA. Testado em 29/12/2026, sem login: Rossi, Ferrari e García deram zero em 1894. Dica de [Avila237](https://github.com/Avila237).
+
+### Uruguai: parente do século 20 que o índice não tem
+Serve para achar os pais, a data da morte ou a cidade de um uruguaio já falecido, quando o FamilySearch não ajuda. Comece pelo que é grátis.
+
+1. **Diário Oficial.** Na [busca de avisos do IMPO](https://www.impo.com.uy/cgi-bin/bases/consultaBasesBS.cgi?tipoServicio=3), em **Búsqueda aplicable a**, escolha **Avisos** e depois o tipo, ou **Todos**. Escreva o nome como frase, sem o segundo sobrenome. O `+` soma palavras, como sobrenome e cidade. **Ver Imagen del D.O.** abre a página do jornal. Há edital de casamento (idade, estado civil, profissão e endereço dos noivos), inventário, que lá é *sucesión*, chamado de juiz e retificação de certidão. Vimos avisos de 1979 a 2026, do país todo.
+2. **Avisos fúnebres.** O [Montevideo Portal](https://www.montevideo.com.uy/funebres/) busca por sobrenome e período, e dá a data da morte, o velório e o cemitério. Escolha as datas no calendário: o campo não aceita digitar.
+3. **Eleitores falecidos.** A [Corte Electoral](https://www.gub.uy/corte-electoral/cancelados-fallecimiento) publica, por departamento, a lista em PDF das credenciais canceladas por morte. O clique já baixa o arquivo.
+4. **Certidão.** Com a data exata, peça a de [nascimento](https://www.gub.uy/tramites/solicitud-partidas-nacimiento) ou a de [óbito](https://www.gub.uy/tramites/solicitud-partidas-defuncion). A busca é por cédula, ou por nomes, sobrenomes e data. O que foi inscrito de 2022 em diante é digital e grátis. Antes disso, eram 153 pesos no pedido comum e 612 no urgente, mais a taxa do pagamento. Falta um dado? O campo **Enviar una consulta**, no fim da página do trâmite, aceita pergunta grátis.
+
+**Exemplo inventado:** a família só sabe que Juan Jatoba morava em Montevidéu. A frase "juan jatoba", em Todos, traz o edital de casamento, com a idade dele, e anos depois a *sucesión*, com os dois sobrenomes. Com os sobrenomes e o ano, dá para perguntar pela certidão.
+
+**Quando engana:**
+- **Diário Oficial:** a busca leva uns 20 segundos, e a tela mostra o resultado anterior até acabar. A palavra também acha nome de escrivão. Edital não prova que o casamento aconteceu, e nem toda morte tem inventário.
+- **Avisos fúnebres:** o calendário aceita 2022, mas o aviso mais antigo que veio era de junho de 2026. Só há duas funerárias na lista.
+- **Eleitores:** a página mostra só a última leva, sem a data da morte, e vale o departamento da credencial, não o da morte.
+- **Certidão:** só o ano não basta. Cada busca tem teste de robô, que é com a pessoa. Sem resultado, o site passa sozinho para o pedido em papel, que é pago: é só fechar. A página não diz se manda para fora do Uruguai, nem se o óbito traz os pais.
+
+Testado em 29/12/2026: no Diário Oficial, buscas por frase e por palavras somadas, com dois avisos conferidos na imagem. Nos fúnebres, um sobrenome comum trouxe sete nomes. Na Corte Electoral, uma lista de 80 nomes lida inteira. No pedido de óbito, cinco buscas por nome e data, sem achar; nenhuma certidão foi comprada. Dica de [AndreeBurlamaqui](https://github.com/AndreeBurlamaqui), no [PR 563](https://github.com/jotage0410/genealogia-brasil/pull/563).
 
 ### França: registro civil da Córsega
 Serve quando o papel do Brasil diz "natural da França", mas o sobrenome soa italiano. A Córsega é uma ilha francesa de língua próxima do italiano, e muita família de lá parece italiana pelo nome.
@@ -631,7 +876,7 @@ Serve quando o papel do Brasil diz "natural da Bélgica" e dá o nome dos pais, 
 
 Exemplo inventado: Bento Jatobá casa no Sul em 1894, "natural da Bélgica", filho de Simão e Rita Curió. A lista de 1861 da aldeia traz o nascimento dele. O casamento dos pais, de 1860, dá os quatro avós.
 
-*Engana:* a idade dita no Brasil pode errar em cinco anos ou mais, então olhe dez anos de listas. O sobrenome muda de grafia de um livro para o outro. Entre 1793 e 1805 as datas estão no calendário da Revolução Francesa (*floréal an onze*) e precisam ser convertidas. Filho "natural" pode ter o pai citado, se ele o reconheceu.
+*Engana:* a idade dita no Brasil pode errar em cinco anos ou mais, então olhe dez anos de listas. O sobrenome muda de grafia de um livro para o outro. Entre 1793 e 1805 as datas estão no calendário da Revolução Francesa (*floréal an onze*) e precisam ser convertidas: `python3 ferramentas/datas.py converte "3 floréal an onze"`. Filho "natural" pode ter o pai citado, se ele o reconheceu.
 
 Testado em 28/12/2026 em uma aldeia da província de Namur, [Orchimont](https://www.familysearch.org/pt/records/images/search-results?place=6735712&page=1): há registro civil de 1796 a 1900 e livros de igreja de 1655 a 1796. Lidos nascimentos de 1861 a 1870 e três casamentos, de 1826 a 1860. Os livros da igreja e as outras aldeias não foram testados. Dica de [math251](https://github.com/math251), no [PR 176](https://github.com/jotage0410/genealogia-brasil/pull/176).
 
@@ -825,6 +1070,15 @@ O consulado alemão mantinha um livro com os alemães que moravam na região, a 
 
 Exemplo inventado: Bento Jatobá procura o bisavô Karl Kurió e lê toda a letra K, porque Kurió pode vir antes de Kaiser. Acha "Kurió, Karl, Bd. II, S. 40".
 
+**Era de Santa Catarina?** Veja antes se o livro da região ainda existe, e só depois pense em pagar assessoria.
+1. Abra o [invenio](https://politisches-archiv.diplo.de/invenio/login.xhtml) e clique em **Direktzugang: Suche ohne Anmeldung** (sem cadastro). Feche o aviso.
+2. À esquerda, abra *3. Amtsbücher*, *AB 2 Matrikel und Passregister des Deutschen Reiches*, *Amerika*, *Brasilien* e o grupo com a letra da cidade.
+3. Clique na cidade para ver os anos. *Digitalisat anzeigen* abre as imagens, em outra janela.
+
+De Santa Catarina só há Joinville (matrículas de 1914 a 1939 e passaportes de 1934 a 1939) e São Francisco do Sul (passaportes de 1928 a 1942). Blumenau, Desterro e Florianópolis não estão na lista. Exemplo inventado: Rita Curió, de Blumenau, abre o grupo A-D, só vê Bahia e Belém e já sabe que o livro de lá não está ali.
+
+O livro sumiu? Isso não livra a família de provar a inscrição: foi o que decidiu um [tribunal alemão em 06/06/2012](https://de.openlegaldata.io/case/ovgnrw-2012-06-06-19-a-117011) (OVG NRW, 19 A 1170/11), no caso de uma família de Brusque. Para o filho nascido no Brasil, os 10 anos contaram dos 21 anos dele. Visto em 29/12/2026: abrimos os grupos A-D, E-K e S-Z e as fichas das duas cidades; as imagens, não lemos. Dica de [patrickbatista42](https://github.com/patrickbatista42).
+
 *Engana* porque muita gente nunca se inscreveu, e livros de vários consulados se perderam. Não achar não quer dizer que a pessoa não era alemã. E achar não garante cidadania: quem decide é o órgão alemão.
 
 Testado em 28/12/2026: três letras inteiras do índice de Porto Alegre, lidas na imagem. Os nomes procurados não estavam lá. Os outros consulados e o pedido do livro original, não testamos. Dica de [jefterxavier](https://github.com/jefterxavier).
@@ -971,13 +1225,30 @@ Exemplo inventado: a busca por Sato Hanako traz o navio, a chegada em 1913, a fa
 
 **Exemplo inventado:** 佐藤花子 (Sato Hanako), filha do chefe da família, numa aldeia que hoje faz parte de outra cidade.
 
+#### Que volume abrir, e em que página
+A lista de embarque tem um volume por viagem, de 1917 a 1941, com quase 200 páginas cada. Os volumes de viagem abrem sem login.
+
+**Sabe o dia da saída de Kobe?** O museu mostra no campo "Partida", como mês, dia e ano.
+1. No [dl.ndl.go.jp](https://dl.ndl.go.jp), abra o volume "伯剌西爾行移民名簿 〔索引〕〔第1冊〕", quadros 14 e 15. A tabela dá ano Showa, mês, dia, navio e número da viagem: "8. 11. 30 あらびあ丸 212" é 30 de novembro de 1933, viagem 212.
+2. Busque "伯剌西爾行移民名簿 第２１２回", com os algarismos largos, e anote o número `pid` do endereço.
+3. Abra `https://lab.ndl.go.jp/dl/api/book/fulltext-json/PID`. Vem o texto lido por máquina, com o número de cada quadro. Procure o chefe da família ou a aldeia, em ideogramas.
+4. Abra a página em `https://dl.ndl.go.jp/api/iiif/PID/R0000NNN/full/3000,/0/default.jpg`, trocando `NNN` pelo quadro, e leia na imagem.
+
+**Não sabe o dia, ou é de antes de 1929?** Procure o sobrenome no índice de nomes, [de ア a ソ](https://lab.ndl.go.jp/dl/api/book/fulltext-json/2222419) ou [de タ a ワ](https://lab.ndl.go.jp/dl/api/book/fulltext-json/2222607). O número da viagem está ao lado do nome. Confira a capa do volume com o navio e a data do museu.
+
+**Não lê japonês?** Salte pelo campo "Frame Number". Na margem estão a categoria (家族移民 é família; 呼寄移民, gente chamada por parente) e a província. Procure o carimbo em letras latinas com o destino no Brasil, como "Estação Cedro".
+
+Exemplo inventado: 佐藤太郎 (Sato Taro) chegou em 1927. O índice dá "88", a capa do volume 88 diz o navio dele, e o quadro 56 mostra a filha 佐藤花子 como 長女, a mais velha.
+
+*Engana* porque a máquina erra muito nome: procure também pelo endereço. No índice, os números sobem de cima para baixo, o que separa 88 de 98. A lista dá o parentesco com o chefe, e não a mãe de sangue. Carimbo e ordem das partes podem variar. Testado em 29/12/2026, com três famílias de 1927 e 1933, lidas na imagem; o carimbo, num volume só. Dica de [oprprfbio](https://github.com/oprprfbio), na issue [552](https://github.com/jotage0410/genealogia-brasil/issues/552). O jeito sem japonês é de [johnnytaira](https://github.com/johnnytaira), na issue [626](https://github.com/jotage0410/genealogia-brasil/issues/626).
+
 #### Pedir o koseki
 
 Com o endereço da lista, o pedido vai à prefeitura da cidade atual. Para registros antigos, peça o 除籍謄本 (registro encerrado). Confira na prefeitura quem pode pedir e que documentos exige.
 
 #### O ano no papel japonês
 
-O papel conta os anos pelo imperador. Some ao número: **Meiji** (明治) + 1867, **Taisho** (大正) + 1911, **Showa** (昭和) + 1925. Exemplo inventado: Bento Jatobá nasceu em Showa 5, que é 1930. *Engana* o ano da troca, que tem dois nomes: 1912 é Meiji 45 e Taisho 1, e 1926 é Taisho 15 e Showa 1. Até 1872, o Japão usava outro calendário, e o dia e o mês não batem com os nossos. É regra geral, ainda não usada num papel nosso. Dica de [Takasss](https://github.com/Takasss), na issue [403](https://github.com/jotage0410/genealogia-brasil/issues/403).
+O papel conta os anos pelo imperador. Some ao número: **Meiji** (明治) + 1867, **Taisho** (大正) + 1911, **Showa** (昭和) + 1925. Exemplo inventado: Bento Jatobá nasceu em Showa 5, que é 1930. `python3 ferramentas/datas.py converte "Showa 5"` faz a conta, e aceita a data inteira em letra japonesa. *Engana* o ano da troca, que tem dois nomes: 1912 é Meiji 45 e Taisho 1, e 1926 é Taisho 15 e Showa 1. Até 1872, o Japão usava outro calendário, e o dia e o mês não batem com os nossos. É regra geral, ainda não usada num papel nosso. Dica de [Takasss](https://github.com/Takasss), na issue [403](https://github.com/jotage0410/genealogia-brasil/issues/403).
 
 #### Outras fontes
 

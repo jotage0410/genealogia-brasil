@@ -11,11 +11,14 @@ Quem conferiu e quando: brunomartinsmv, dezembro de 2026. Endereços verificados
 | FamilySearch, Igreja Católica (1762 a 2002) e Registro Civil de Pernambuco (1804 a 2023) | Batismos, casamentos, óbitos paroquiais e registros civis do Recife, Olinda, Zona da Mata, Agreste e Sertão | Conta grátis no navegador ([Pesquisar no FamilySearch](https://www.familysearch.org/pt/search/)). Procure também pelo Catálogo e em Imagens, porque muitas freguesias do interior só aparecem navegando por lugar | exige login no navegador; não testado aqui |
 | FamilySearch, texto completo: "Recife, Pernambuco. Genealogies" | Recortes de livros e notas de genealogistas sobre famílias de Pernambuco, também do século 20. Serve para achar para onde foi cada ramo | Conta grátis. Junte dois termos obrigatórios: `+"Barão do Jatobá" +"Curió"`, com o título na grafia antiga (Marquez). Veja também a imagem seguinte: a lista continua. Folha deitada sai ilegível: gire em "Ajustar imagem" | testado em 27/12/2026: um título e um sobrenome trouxeram a folha certa. É livro, não registro, e pode pular filho. Dica de [pedroapsm](https://github.com/pedroapsm), na issue [267](https://github.com/jotage0410/genealogia-brasil/issues/267) |
 | [Hemeroteca Digital Brasileira](https://memoria.bn.gov.br/hdb/uf.aspx), Biblioteca Nacional | Destaque para o *Diario de Pernambuco* (o jornal em circulação mais antigo da América Latina, desde 1825), além de folhas de Olinda, Goiana, Caruaru, Garanhuns e Petrolina | Grátis no navegador; pede código de verificação ao abrir páginas. O *Diario de Pernambuco* noticiava óbitos, editais, navios e negócios de todo o Nordeste, não só de Pernambuco | usado em pesquisas anteriores; exige navegador e código |
+| [*Diario de Pernambuco* no Internet Archive](https://archive.org/search?query=identifier%3ADiarioDePernambuco_PE*) | **36.890 edições, de 1825 a 1959**: cerca de 3.000 por década entre 1830 e 1949, menos nos anos 1820 (410) e 1950 (1.471) | Grátis, sem login e **sem código de verificação**, com texto automático que dá para procurar e baixar. Passo a passo em [Diario de Pernambuco no Internet Archive](#diario-de-pernambuco-no-internet-archive-sem-código-de-verificação) | em 29/12/2026 contei as edições por década e li trechos de 11 edições no texto automático; não conferi na imagem |
+| [*Diario de Pernambuco* na Universidade da Flórida](https://ufdc.ufl.edu/title-sets/AA00011611) | 27.863 edições, dos anos 1820 aos 1920, com busca no texto do jornal | **Grátis, sem login e sem código de verificação.** Bom para começar, antes da Hemeroteca. [Passo a passo](#diario-de-pernambuco-na-universidade-da-flórida-sem-código-de-verificação) | testado em 29/12/2026: "engenho Massangana" trouxe 53 edições, e um nome inventado, nenhuma. *Engana:* zero ali não prova ausência |
 | [Projeto Resgate (Capitania de Pernambuco)](https://resgate.bn.gov.br), BN / AHU | Documentos coloniais do Arquivo Histórico Ultramarino: sesmarias, patentes, requerimentos, devassas e listas de moradores | Grátis no navegador; pode pedir verificação humana. Como Pernambuco foi capitania-mãe de boa parte do Nordeste, traz também papéis antigos de Alagoas, Paraíba, Rio Grande do Norte e Ceará | conferido em 26/12/2026; falta controle |
 | [Portal do TJPE](https://www.tjpe.jus.br) | Consulta processual, Diário de Justiça Eletrônico e informações do Memorial da Justiça de Pernambuco | Grátis no navegador para editais e informações sobre acervo judicial histórico | endereço abriu em 27/12/2026; falta busca de controle |
 | [Digitarq, Inquisição de Lisboa](https://digitarq.arquivos.pt) | Processos da visitação do Santo Ofício a Pernambuco e Itamaracá (1593 a 1595) e processos posteriores de cristãos-novos | Grátis, sem login. Passo a passo em [Inquisição](../metodos/18-inquisicao.md) | testado em [18-inquisicao.md](../metodos/18-inquisicao.md) |
 | Clóvis Beviláqua, *História da Faculdade de Direito do Recife* | Listas de bacharéis formados no Recife (desde Olinda, 1828), de todas as províncias do Norte e Nordeste | Procure no Google Livros, Internet Archive ou bibliotecas digitais. Ótimo para localizar filhos de famílias do Nordeste que estudaram Direito | citado em [lista.md](lista.md) |
 | Fr. Antonio de Santa Maria Jaboatão, *Catálogo genealógico das principais famílias* (Revista do IHGB, t. 52, 1889) | Famílias da Bahia e de Pernambuco até 1768 | Obra antiga focada em famílias ricas; use apenas como pista e confirme nos assentos originais | pesquisado em [lista.md](lista.md) |
+| Borges da Fonseca, *Nobiliarchia Pernambucana*, século 18, no Internet Archive: [volume 1](https://archive.org/details/nobiliarchia-pernambucana-vol-1) e [volume 2](https://archive.org/details/nobiliarquia-pernambucana-vol.-2-borges-da-fonseca_202211) | Famílias antigas de Pernambuco e as que foram para o Ceará, a Paraíba e a Bahia, de 1535 até cerca de 1777. Muitas vezes diz de que papel tirou o dado | Grátis, sem conta. Em "Full text", procure com Ctrl+F o **casal**, na grafia antiga (Vasconcellos, Accioly, Thereza), e confira na imagem. "Em titulo de" manda para outra parte do livro. Exemplo inventado: Bento Jatobá está no título dos Curiós, e os pais dele, no dos Jatobás. *Engana:* é genealogia, e não registro. O livro se contradiz: vi a mesma pessoa com duas mães | pesquisado em 30/12/2026: três gerações bateram com registros de igreja já lidos. Dica de [luancavalcanti11](https://github.com/luancavalcanti11), na issue [586](https://github.com/jotage0410/genealogia-brasil/issues/586) |
 | [Genealogia Pernambucana](https://www.genealogiapernambucana.com.br) (Famílias Sertanejas) | Nove livros genealógicos em PDF, cerca de 1,7 milhão de palavras somadas, e um banco consultável com mais de cem mil pessoas: pai, mãe, datas e, em muitas fichas, o **ID do FamilySearch** | Grátis, sem login. Os livros ficam em `livros.asp` e baixam inteiros. Para o banco, abra `pesquisa.asp`, escolha o campo no seletor **>> Selecione onde...** (nome, início do nome, profissão, notas, local de nascimento, de batismo, de falecimento, de sepultamento, Family Search ID, data de nascimento ou de falecimento) e tecle Enter. Veja o cuidado em [Como ler o Genealogia Pernambucana](#como-ler-o-genealogia-pernambucana) | testado em 29/12/2026: baixei os nove PDFs e procurei neles uma lista inteira de nomes; consultei o banco por nome e por local de nascimento, com nome inventado de controle em toda rodada |
 
 ## Como ler o Genealogia Pernambucana
@@ -60,6 +63,25 @@ Eles dizem o volume e os anos, quase nunca o nome das pessoas. Servem para chega
 - Não estar na lista não quer dizer que o papel não existe: os anos têm buracos.
 - Os talões de cartório são recentes e citam gente viva. Esses dados não se usam nem se guardam.
 
+## Diario de Pernambuco na Universidade da Flórida, sem código de verificação
+A Universidade da Flórida pôs na internet as edições antigas do *Diario de Pernambuco*. Serve para notícia, edital, aviso de fuga de pessoa escravizada, dono de engenho e venda de terra. O site é em inglês, e o jornal, em português. Procura depois dos anos 1920? O [Internet Archive](#diario-de-pernambuco-no-internet-archive-sem-código-de-verificação) vai até 1959.
+
+1. Abra a [página do jornal](https://ufdc.ufl.edu/title-sets/AA00011611).
+2. Em "Search within Diario de Pernambuco", escreva a frase **entre aspas** e clique em "Search".
+3. Leia o trecho de cada resultado. A data vem em inglês: "May 09, 1843" é 9 de maio de 1843.
+4. Clique no resultado, depois em "Images" e em **"Zoomable"**. Use o botão `+` para ampliar e as setas para mudar de página.
+5. Anote a data e a página.
+
+**Exemplo inventado:** "Bento Jatobá" dá zero. "engenho do Ipê", onde ele morava, traz o aviso de venda de 1851, com o nome do dono.
+
+*Engana* de três jeitos:
+
+- **O texto foi lido por máquina, e mal.** Há uma notícia que sabemos estar no jornal e que essa busca não acha. Procure também pelo lugar, pelo engenho e pelo vizinho, e repita na [Hemeroteca](https://memoria.bn.gov.br/hdb/uf.aspx).
+- **O site às vezes dá erro.** "There was an error while processing your request" não é zero. Repita.
+- **Em "Images", a página pode vir em branco.** Em "Zoomable" ela abriu.
+
+**O que testei, em 29/12/2026:** "engenho Massangana", 53 edições; um nome inventado, zero; e uma edição de 1843 aberta na imagem. Dica de [olucasfarias](https://github.com/olucasfarias), no [PR 619](https://github.com/jotage0410/genealogia-brasil/pull/619).
+
 ## Presencial
 
 **Arquivo Público Estadual Jordão Emerenciano (APEJE)**, no Recife (endereços e contatos na [ficha do CONARQ](https://www.gov.br/conarq/pt-br/servicos-1/consulta-as-entidades-custodiadoras-de-acervos-arquivisticos-cadastradas/entidades-custodiadoras-no-estado-de-pernambuco/arquivo-publico-estadual-jordao-emerenciano)). Custodia os livros de sesmarias, a correspondência dos governadores e presidentes de província, códices coloniais, jornais locais e o acervo da DOPS-PE. A [página de contato](https://www.arquivopublico.pe.gov.br/fale-conosco) diz Rua do Imperador Dom Pedro II, 371, Santo Antônio, das 8h às 14h, e traz o e-mail de atendimento (lida em 28/12/2026). A página de horários só diz "Em breve": confirme antes de ir.
@@ -73,6 +95,13 @@ Eles dizem o volume e os anos, quase nunca o nome das pessoas. Servem para chega
 A Diocese de Olinda foi criada em **1676** (mesmo ano do Rio de Janeiro) e cobriu durante séculos Pernambuco, Alagoas, Paraíba, Rio Grande do Norte e Ceará (até os desmembramentos de Fortaleza em 1854, Paraíba em 1892 e Maceió em 1900). Em 1918 passou a **Arquidiocese de Olinda e Recife** ([arquidioceseolindarecife.org](https://www.arquidioceseolindarecife.org), endereço abriu em 27/12/2026).
 
 No interior, surgiram depois Pesqueira (**1918**), Garanhuns (**1918**), Nazaré (**1918**), Petrolina (**1923**), Caruaru (**1948**) e outras. Livros paroquiais mais antigos ou processos matrimoniais de cidades desmembradas podem estar no arquivo da Arquidiocese de Olinda e Recife ou na primeira diocese criada para aquela região.
+
+**Olinda antes de 1700: o que existe e o que não achamos.** Genealogia antiga cita o "livro velho da Sé" e os termos de irmão da Misericórdia de Olinda. Procurei os dois em 30/12/2026:
+- O [inventário do Arquivo Dom Lamartine](https://www.arquidioceseolindarecife.org/wp-content/uploads/2019/05/Invent%C3%A1rio-Arquivo-Dom-Lamartine-AOR.pdf), da Arquidiocese, tem 216 páginas com texto. Da Sé há estatutos e contas, e nenhum livro de batismo, casamento ou óbito. Ele serve para igrejas e irmandades do Recife, do século 18 em diante.
+- No FamilySearch, as [habilitações de casamento](https://www.familysearch.org/pt/search/catalog/olib:2058226) se dizem de 1535 a 1986, mas o rolo mais antigo é de 1800.
+- O arquivo antigo da Misericórdia desapareceu, segundo um [artigo de 2015](https://periodicos.uem.br/ojs/index.php/RbhrAnpuh/article/download/26901/15669).
+
+Para essa época, vá aos processos da Inquisição e às [habilitações da Ordem de Cristo](lista.md#portugal). Exemplo inventado: a genealogia diz que Bento Jatobá morreu em 1614, "livro velho da Sé". O livro não aparece, mas ele pode ser testemunha nas visitações de 1593 a 1595. *Engana:* o livro pode estar em outro lugar. Não perguntei ao arquivo. Dica de [luancavalcanti11](https://github.com/luancavalcanti11), na issue [610](https://github.com/jotage0410/genealogia-brasil/issues/610).
 
 ## Agreste: lugares que mudaram de nome
 
@@ -99,6 +128,15 @@ Quem procura pelo nome de hoje perde o registro antigo. Datas das fichas do IBGE
 - O ano da lei não é o ano em que o escrivão trocou o nome. Aceite os dois nomes por alguns anos.
 - Para Caldeirões, o IBGE só mostra Taquari sumindo e Caldeirões aparecendo entre 1911 e 1933. A ligação vem dos livros: os guardados como Caldeirões dizem "2º distrito, Taquary" por dentro.
 - A divisa com Alagoas é perto, e a família podia casar de um lado e registrar do outro. Veja [Alagoas](alagoas.md).
+
+**Pesqueira antes de 1871: procure em Cimbres.** Quem consta como "natural de Pesqueira" e é de antes disso está nos livros da freguesia de Cimbres.
+
+| Paróquia | O que o catálogo diz |
+|---|---|
+| [Nossa Senhora das Montanhas, Cimbres](https://www.familysearch.org/pt/search/catalog/989449) | Batismos de 1842 a 1914 e óbitos de 1843 a 1889 (filme 004683305); casamentos de 1816 a 1829, de 1843 a 1882 e de 1894 em diante (004683306) |
+| [Santa Águeda, Pesqueira](https://www.familysearch.org/pt/search/catalog/999276) | De 1871 em diante: óbitos (004683306), casamentos (004683307) e batismos (004683308 e 004683309) |
+
+Abra o filme, pule de ano pelo campo "Imagem" e leia a transcrição ao lado. Exemplo inventado: Bento Jatobá, natural de Pesqueira, nasceu em 1857. O batismo se procura em Cimbres, no livro de 1855 a 1859. *Engana* porque a transcrição erra muito nome, e o índice erra o ano: um batismo de 1853 está como 1850. O filme 004683306 mistura livros de Brejo da Madre de Deus. Testado em 29/12/2026: 48 imagens de casamentos de 1869 a 1876 lidas na transcrição, e um batismo na imagem. Dica de [nonaime](https://github.com/nonaime), na issue [472](https://github.com/jotage0410/genealogia-brasil/issues/472).
 
 ## Agreste: livros de cartório no FamilySearch
 
@@ -142,6 +180,38 @@ O [recenseamento de 1920, volume de Pernambuco](https://archive.org/details/rece
 **O volume inteiro tem texto automático**, o que deixa procurar um nome nos 59 municípios de uma vez, sem folhear: abra [Pernambuco_djvu.txt](https://archive.org/stream/recenseamento1920pe/Pernambuco_djvu.txt) e use Ctrl+F. Para achar a página impressa de um nome, suba no texto até a linha "PROPRIETÁRIOS" mais próxima: logo acima dela vêm o número da página e o nome do município. O índice do fim do livro dá o total de estabelecimentos de cada município, útil para saber se vale a leitura à mão (Bonito tem 644, Caruaru 998).
 
 *Engana* porque só traz quem era dono, sem idade nem parentes, e porque o texto automático muda muito de município para município: onde ele é ruim, o nome some da busca. Nas páginas de Bonito, por exemplo, saem "Fiancisco" por Francisco, "Ribeho" por Ribeiro e "Rochigues" por Rodrigues, e a inicial do meio de um nome pode trocar de letra. Zero na busca por nome não descarta ninguém: no município que interessa, leia a imagem do município inteiro. Testado em 29/12/2026: procurei um sobrenome no volume todo e ele apareceu em três municípios; nas páginas de um quarto, o texto está ruim demais para o zero valer. A imagem desse município, não li. Dica de [gabrielfirminus-cmd](https://github.com/gabrielfirminus-cmd), no [PR 296](https://github.com/jotage0410/genealogia-brasil/pull/296).
+
+## Diario de Pernambuco no Internet Archive, sem código de verificação
+
+A Hemeroteca pede código de verificação para abrir páginas, e isso trava a leitura em série. O mesmo jornal está aberto no Internet Archive: em 29/12/2026 contei **36.890 edições**, de 1825 a 1959. O identificador segue o padrão `DiarioDePernambuco_PE_<ano>_<nnnnn>`. O último número é a ordem da edição no ano, **não o dia**: a 00068 de 1910 é de 27 de março. Tire a data do cabeçalho do jornal.
+
+**Contar as edições de uma década:**
+
+```
+https://archive.org/advancedsearch.php?q=identifier:DiarioDePernambuco_PE_191*&rows=0&output=json
+```
+
+**Procurar um nome dentro do texto** de tudo que o Archive guarda, não só deste jornal. É o que a opção de busca no texto do site usa por baixo:
+
+```
+https://archive.org/services/search/beta/page_production/?service_backend=fts&user_query=%22Zzqx%20Jatobazeiro%20Inexistente%22&hits_per_page=50&page=1&aggregations=false
+```
+
+O nome do exemplo é inventado e serve de controle: deu zero, com `succeeded: true`, nas três vezes em que repeti. Troque pelo nome que você procura. Cada resultado traz o identificador e o trecho, com o termo entre `{{{` e `}}}`. Para ficar só com este jornal, use os identificadores que começam por `DiarioDePernambuco`.
+
+**Baixar o texto de uma edição:** `https://archive.org/stream/<identificador>/<identificador>_djvu.txt`.
+
+### Armadilhas, testadas em 29/12/2026
+
+1. **Falha parece zero.** A busca cai com frequência (erro 502). Quando cai, a lista de resultados vem vazia, como se o nome não existisse. A diferença está no campo `succeeded`: zero só vale com `succeeded: true`.
+2. **A mesma busca pode falhar agora e funcionar depois.** Um nome que falhou em dez tentativas seguidas respondeu cerca de uma hora mais tarde, com três resultados. Anote as que falharam e volte a elas.
+3. **Com ou sem acento, tente os dois.** Quando as duas formas responderam, o total foi o mesmo. Mas às vezes só uma delas responde, e não é sempre a mesma.
+4. **O texto automático troca letras e mistura colunas.** Numa única linha, "Bezerros" saiu "Bazarros" e "furto" saiu "turto". O pedaço de uma coluna pode aparecer no meio da outra, até com a data errada. Antes de anotar, confira a data e o trecho na imagem.
+5. **Juntar as edições de um lugar não cobre o lugar inteiro.** Dá para reunir as edições que trazem "comarca do ..." ou "municipio do ..." e procurar o sobrenome só nelas. É um bom atalho, mas deixa de fora as que citam o lugar de outro jeito. Zero nesse recorte não descarta ninguém.
+
+### Onde aparecia gente comum
+
+Nas edições que li, os nomes saíam sobretudo em listas: presos recolhidos à casa de detenção (com o motivo e, às vezes, o município), julgamentos do Superior Tribunal, despachos de requerimentos, jurados sorteados, óbitos e batizados com o nome dos pais. As listas de jurados e de batizados que li eram do Recife. Dica de [gabrielfirminus-cmd](https://github.com/gabrielfirminus-cmd), no [PR 498](https://github.com/jotage0410/genealogia-brasil/pull/498).
 
 ## Cuidados daqui
 

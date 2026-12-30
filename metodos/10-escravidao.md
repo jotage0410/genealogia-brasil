@@ -16,7 +16,7 @@ Em 14 de dezembro de 1890, um despacho de Rui Barbosa mandou destruir os papéis
 | **Casamento e óbito** | nação ou lugar de origem, idade, senhor |
 | **Inventário do senhor** | lista com nome, idade, ofício, valor e, às vezes, mãe e filhos juntos |
 | **Matrícula de 1872 e de 1887** | nome, cor, idade, filiação, aptidão. Procure anexada a inventários e escrituras |
-| **Carta de liberdade** | nos livros de notas. Diz quem libertou, por quê, se foi paga, e às vezes mãe e filhos |
+| **Carta de liberdade** | nos livros de notas. Diz quem libertou, por quê, se foi paga, e às vezes mãe e filhos. As de Porto Alegre têm resumo que se busca pelo nome: [Rio Grande do Sul](../fontes/rio-grande-do-sul.md#cartas-de-alforria-de-porto-alegre-1748-a-1888-pelo-nome-do-senhor) |
 | **Compra e venda** | nos livros de notas |
 | **Ação de liberdade** | a pessoa fala, conta a vida e chama testemunhas |
 | **Testamento** | liberta, deixa terra ou lembrança |

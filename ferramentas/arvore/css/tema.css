@@ -1,0 +1,21 @@
+/* Modo escuro: só troca as tintas. O desenho é o mesmo. */
+:root{color-scheme:light}
+#bTema{padding:0 10px}#bTema .sol{display:none}
+#bTema[aria-pressed=true]{background:var(--papel);color:var(--azul)}#bTema[aria-pressed=true]:hover{background:var(--toque)}
+[data-tema=escuro] #bTema .sol{display:block}[data-tema=escuro] #bTema .lua{display:none}
+[data-tema=escuro]{color-scheme:dark;--cortina:#060a16c8;--mesa:#080d1c;
+  --azul:#a9c1ff;--capa:#0b1430;--margem:#ef6278;--pauta:#26314f;--texto:#e6eaf5;--cinza:#a3adc6;--papel:#121829;--marca:#ffd21f;
+  --branco:#fff;--sobre:#0d1426;--borda:#3c4a72;--toque:#1d2743;--falta:#7f8bab;--moldura:#3c4a72;--capa2:#22356e;--claro:#19213a;--amar:#3b3414;--amar2:#6b5a12;--veu:#121829eb;--sombra:#000c;--neutro:#a9b6d8;--neutroc:#3a4666;
+  --agua:#0e1424;--mpauta:#1b2540;--terra:#1c2540;--costa:#7f9be0;--onda:#27365f;--div:#4b5c8c;--uf:#35436b;--geo:#8ea4d8}
+[data-tema=escuro] .t0{--t:#a9b6d8;--c:#34405f;--f:#d5def5}
+[data-tema=escuro] .t4{--t:#8fb0ff;--c:#26396e;--f:#c9d8ff}
+[data-tema=escuro] .t5{--t:#5fd0ab;--c:#174b3c;--f:#b4efd9}
+[data-tema=escuro] .t6{--t:#ff9d69;--c:#5e2d14;--f:#ffd0b4}
+[data-tema=escuro] .t7{--t:#dd96e5;--c:#4e2354;--f:#f2cdf6}
+[data-tema=escuro] .h-1{--h:#ff9d69}[data-tema=escuro] .h-2{--h:#dd96e5}[data-tema=escuro] .h-3{--h:#5fd0ab}
+[data-tema=escuro] .n-raiz{fill:#31498f}[data-tema=escuro] .ponto{background:#6d8be0}
+[data-tema=escuro] #dica{background:#223058;border:1px solid var(--borda)}
+[data-tema=escuro] .m2,[data-tema=escuro] .janela{stroke:var(--azul)}
+/* No celular, o olho fica sem o texto: sobra lugar para o nome da família */
+@media (max-width:759px){#bVivos span{display:none}#bVivos{padding:0 10px}#bVivos[aria-pressed=true]{outline:2px solid var(--marca)}
+  .abas button{white-space:nowrap;font-size:14.5px;padding-left:4px;padding-right:4px}}

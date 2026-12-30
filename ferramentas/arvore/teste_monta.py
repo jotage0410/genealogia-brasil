@@ -33,8 +33,8 @@ class Base(unittest.TestCase):
         for nome, x in arquivos.items():
             (self.dados / f'{nome}.json').write_text(json.dumps(x, ensure_ascii=False), 'utf-8')
 
-    def monta(self, sem_vivos=False):
-        pagina, avisos, conta = monta.monta(self.dados, self.fotos, sem_vivos, hoje=HOJE)
+    def monta(self, sem_vivos=False, com_vivos=False):
+        pagina, avisos, conta = monta.monta(self.dados, self.fotos, sem_vivos, hoje=HOJE, com_vivos=com_vivos)
         return pagina, dados_de(pagina), avisos, conta
 
 
@@ -59,6 +59,34 @@ class OutraArvore(Base):
             self.assertEqual(len(avisos), 1, arq)
         self.assertIsNone(self.link('arvore.html')[0])
         self.assertEqual(self.link(None), (None, []))
+
+
+class MeioIrmao(Base):
+    """O outro lado de um meio-irmão vai na ficha dele, em `outro_lado`. A página usa isso para mostrar a família dele."""
+    def setUp(self):
+        super().setUp()
+        meio = {'nome': 'Davi Imbuia Cedro', 'sexo': 'M', 'vivo': True, 'lado': 'mae', 'par': 'Hugo Cedro', 'outro_lado': [
+            {'pos': 2, 'nome': 'Hugo Cedro', 'sexo': 'M', 'vivo': True, 'nota': 'Mora em Pelotas.'},
+            {'pos': 4, 'nome': 'Abel Cedro', 'sexo': 'M', 'anos': '1925 a 1990', 'nota': 'Era ferreiro.'},
+            {'pos': 5, 'nome': 'Rute Peroba', 'sexo': 'F', 'vivo': True},
+            {'nome': 'Sem posição'}, {'pos': 1, 'nome': 'Posição que não vale'}, 'texto solto']}
+        self.grava(pessoas={'pessoas': [
+            {'pos': 1, 'nome': 'Rita Imbuia Jatobá', 'sexo': 'F', 'vivo': True, 'irmaos': [meio]},
+            {'pos': 3, 'nome': 'Joana Imbuia', 'sexo': 'F', 'vivo': True}]})
+
+    def test_o_outro_lado_chega_na_pagina(self):
+        _, d, _, _ = self.monta()
+        lado = d['pessoas'][0]['irmaos'][0]['outro_lado']
+        self.assertEqual([(x['pos'], x['nome'], x['vivo']) for x in lado], [(2, 'Hugo Cedro', True), (4, 'Abel Cedro', False), (5, 'Rute Peroba', True)])
+        self.assertNotIn('nota', lado[0])  # de quem está vivo, só o nome e o sexo
+        self.assertEqual(lado[1]['nota'], 'Era ferreiro.')
+
+    def test_sem_vivos_tira_os_nomes_do_outro_lado(self):
+        pagina, d, _, _ = self.monta(sem_vivos=True)
+        lado = d['pessoas'][0]['irmaos'][0]['outro_lado']
+        self.assertEqual([(x['pos'], x['nome']) for x in lado], [(2, 'Pessoa viva'), (4, 'Abel Cedro'), (5, 'Pessoa viva')])
+        for nome in ('Hugo', 'Rute', 'Davi', 'Pelotas'):
+            self.assertNotIn(nome, pagina)
 
 
 class Exemplo(Base):
@@ -107,6 +135,31 @@ class Exemplo(Base):
         vivas = {p['pos'] for p in d['pessoas'] if p['vivo']}
         self.assertEqual([x for doc in d['documentos'] for x in doc['papeis'] if x.get('pos') in vivas], [])
         self.assertTrue(any('cita pessoa viva' in a for a in avisos))
+
+    def test_com_vivos_poe_os_dados_de_quem_esta_vivo(self):
+        """--com-vivos é o contrário de --sem-vivos: a ficha de quem está vivo entra inteira."""
+        _, d, avisos, conta = self.monta(com_vivos=True)
+        self.assertEqual(conta['vivos'], 3)
+        vivas = [p for p in d['pessoas'] if p['vivo']]
+        self.assertEqual(len(vivas), 3)
+        self.assertTrue(any(set(p) - {'pos', 'nome', 'sexo', 'vivo', 'nivel'} for p in vivas),
+                        'a ficha de quem está vivo tem de trazer mais que o nome')
+        self.assertEqual({p['nivel'] for p in vivas if 'nivel' in p}, {'certo'}, 'quem está vivo e não tem nível é certo, como no modo comum')
+        pos_vivas = {p['pos'] for p in vivas}
+        self.assertTrue([x for doc in d['documentos'] for x in doc['papeis'] if x.get('pos') in pos_vivas],
+                        'o papel de quem está vivo nos documentos tem de ficar')
+        self.assertEqual([a for a in avisos if 'pessoa viva' in a], [],
+                         'com --com-vivos não há papel tirado, logo não há aviso disso')
+
+    def test_com_vivos_nao_muda_quem_ja_morreu(self):
+        _, padrao, _, _ = self.monta()
+        _, com, _, _ = self.monta(com_vivos=True)
+        mortos = lambda d: {p['pos']: p for p in d['pessoas'] if not p['vivo']}
+        self.assertEqual(mortos(padrao), mortos(com))
+
+    def test_com_vivos_e_sem_vivos_juntos_nao_vale(self):
+        with self.assertRaises(SystemExit), contextlib.redirect_stdout(io.StringIO()):
+            monta.main([str(self.dados), str(self.fotos), str(self.pasta / 'x.html'), '--sem-vivos', '--com-vivos'])
 
     def test_sem_vivos_tira_os_nomes_do_arquivo(self):
         saida = self.pasta / 'sem.html'

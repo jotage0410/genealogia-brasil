@@ -43,6 +43,21 @@ Exemplo inventado: um livro diz que Bento Jatobá teve inventário em 1825. Baix
 
 *Engana* porque a caixa traz processo de outros anos, há folhas rasgadas e parte das caixas não foi catalogada. Testado em 29/12/2026 em três caixas: de quatro inventários citados num livro, três apareceram. Dica de [mandradegonzaga-glitch](https://github.com/mandradegonzaga-glitch), na issue [291](https://github.com/jotage0410/genealogia-brasil/issues/291).
 
+### Esperança, Alagoa Nova e Pocinhos: o índice à mão, e o rótulo errado
+Serve para percorrer um livro de igreja inteiro em poucas páginas. Antes de 1925, Esperança era de Alagoa Nova: olhe as duas. Abra `https://www.familysearch.org/pt/search/film/` e o número, com conta grátis.
+
+| Lugar | Filme |
+|---|---|
+| Esperança, N. S. do Bom Conselho | índice de casamentos de 1908 a 1948 em 102062472 e de 1949 a 1979 em 102062468; de batismos de 1908 a 1913 em 102062476 e de 1915 a 1926 em 102062473 |
+| Alagoa Nova | índice de batismos por ano e letra, com pai, mãe e folha, em 004815986. Os assentos de 1918 a 1935 estão em 004815987 |
+| Pocinhos, N. S. da Conceição | batismos de 1922 a 1925 em 102167743, índice de batismos de 1908 a 1931 em 102167748 e óbitos de 1908 a 1937 em 102164652 |
+
+A lista de Esperança segue o livro e, dentro dele, a letra do **primeiro nome** do noivo ou da criança. **Pocinhos não aparece pelo lugar:** o site guarda os livros como "Nova Fátima, Bahia" ou como "Queimadas, Paraíba". Abra pelo número e confira o alto da página.
+
+Exemplo inventado: Rita Curió, batizada em 1920, está na letra R do livro daquele ano, com os pais e a folha.
+
+*Engana:* em Esperança há muito noivo sem sobrenome, e quase tudo depois de 1951 tem cadeado. Em Alagoa Nova cada ano tem dois livros, e a letra aparece uma vez em cada. Testado em 29/12/2026: em Alagoa Nova, o batismo estava na folha que o índice dizia. Dica de [ummatias](https://github.com/ummatias), na issue [569](https://github.com/jotage0410/genealogia-brasil/issues/569).
+
 ## Presencial
 - **Arquivo Histórico Waldemar Bispo Duarte (FUNESC, João Pessoa):** acervo provincial, sesmarias, ofícios de câmaras municipais e jornais antigos. A ficha institucional está no [CONARQ](https://www.gov.br/conarq/pt-br/servicos-1/consulta-as-entidades-custodiadoras-de-acervos-arquivisticos-cadastradas/entidades-custodiadoras-no-estado-da-paraiba). As sesmarias dele estão fotografadas na internet (veja acima). Não fui presencialmente.
 - **Fóruns e arquivos do TJPB (comarcas do sertão e brejo):** inventários, testamentos e processos cíveis/criminais antigos. Não testei online.
