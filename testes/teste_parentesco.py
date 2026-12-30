@@ -1,6 +1,7 @@
 """parentesco.py: o que o grau do papel quer dizer. As famílias são inventadas."""
 import contextlib
 import io
+import json
 import sys
 import tempfile
 import unittest
@@ -138,6 +139,11 @@ class OPapelEAArvore(ComArvore):
         self.assertIn("Motivo: o pai dos dois se chama Simão Jatobá", roda("papel", "segundo grau", "--casal", "Bento", "--dados", self.ged("A+B>\nC+D>A\nE+F>C\nG+H>B\nI+>H", gente)))
         self.assertNotIn("Podem ser irmãos", roda("papel", "segundo grau", "--casal", "Bento", "--dados", self.ged("A+B>\nC+D>A\nE+F>C\nG+H>B\nK+J>H", gente)))
 
+    def test_grau_da_lei_na_arvore(self):
+        saida = roda("papel", "quarto grau civil", "--casal", "Bento", "--dados", self.ged("A+B>\nC+D>A\nE+F>C H\nG+H>B"))
+        self.assertIn("se for segundo grau igual na conta da Igreja\n  Já está na árvore", saida)
+        self.assertIn("se for terceiro grau atingente ao primeiro na conta da Igreja\n  A árvore mostra outro parentesco", saida)
+
     def test_nome_que_nao_serve(self):
         dados = self.ged("A+B>\nC+D>A")
         for nome, erro in (("Olívia", "Não achei Olívia"), ("Simão", "sem o marido ou a mulher")):
@@ -151,6 +157,57 @@ class OPapelEAArvore(ComArvore):
         self.assertIn("NA ÁRVORE, Joaquim Jequitibá e Benedita Jatobá", saida)
         with self.assertRaisesRegex(SystemExit, "entre os falecidos"):
             roda("papel", "segundo grau", "--casal", "Renato Jequitibá", "--dados", str(EXEMPLO))
+
+
+class OsCasais(ComArvore):
+    def dados(self, documentos=(), **mais):
+        """Bento (2) e Rita (3) são netos de Simão e Thereza: o avô dela (12) é o mesmo que o dele (8)."""
+        gente = [(1, "Olívia Jatobá", "F", None, None), (2, "Bento Jatobá", "M", 1850, 1910), (3, "Rita Curió", "F", 1855, 1920), (4, "Manoel Jatobá", "M", 1820, 1890), (5, "Clara Ipê", "F", 1825, 1880),
+                 (6, "Gaspar Curió", "M", 1822, 1899), (7, "Anna Jatobá", "F", 1828, 1900), (8, "Simão Jatobá", "M", 1790, 1860), (9, "Thereza Sabiá", "F", 1795, 1870)]
+        pessoas = [{"pos": p, "nome": n, "sexo": s, "nivel": "provado", **({"nasc": {"ano": x}, "morte": {"ano": y}} if x else {"morte": {"texto": "Já morreu"}})} for p, n, s, x, y in gente]
+        pessoas += [{"pos": 14, "nome": "Simão Jatobá", "sexo": "M", "nivel": "provado", "mesmo_que": 8}, {"pos": 15, "nome": "Thereza Sabiá", "sexo": "F", "nivel": "provado", "mesmo_que": 9}]
+        pessoas[1].update(mais)
+        for nome, conteudo in (("pessoas", {"pessoas": pessoas}), ("documentos", {"documentos": list(documentos)}), ("lugares", {"lugares": []}), ("familia", {})):
+            (self.pasta / f"{nome}.json").write_text(json.dumps(conteudo, ensure_ascii=False), "utf-8")
+        return str(self.pasta)
+
+    def papel(self, noivo, noiva, texto):
+        return {"slug": f"casamento-{noivo}", "titulo": f"Casamento {noivo}", "tipo": "casamento", "transcricao": texto, "papeis": [{"pos": noivo, "papel": "o noivo"}, {"pos": noiva, "papel": "a noiva"}, {"pos": 8, "papel": "testemunha"}]}
+
+    def test_pela_arvore(self):
+        saida = roda("casais", "--dados", self.dados())
+        self.assertIn("PARENTES, PELA ÁRVORE: 1", saida)
+        self.assertIn("Segundo grau igual, por Simão Jatobá e Thereza Sabiá. Hoje se diz: primos-irmãos.", saida)
+        self.assertIn("Procure o processo de dispensa no bispado", saida)
+        self.assertNotIn("PELO PAPEL", saida)
+
+    def test_o_papel_em_casa(self):
+        saida = roda("casais", "--dados", self.dados([self.papel(2, 3, "receberam-se em matrimonio Bento Jatobá e Rita Curió, sem impedimento algum")]))
+        self.assertIn("Casamento 2 está em casa e não fala de dispensa. Releia a imagem até o fim.", saida)
+        saida = roda("casais", "--dados", self.dados([self.papel(2, 3, "dispensados no 2.º gráo de consanguinidade")]))
+        self.assertIn("O papel diz o mesmo: Casamento 2.", saida)
+        self.assertNotIn("PELO PAPEL", saida)
+        self.assertNotIn("PELO PAPEL", roda("casais", "--dados", self.dados([self.papel(2, 3, "declararam ser parentes em quarto grau civil")])))
+
+    def test_o_papel_diz_e_a_arvore_nao_mostra(self):
+        saida = roda("casais", "--dados", self.dados([self.papel(8, 9, "dispensados no terceiro gráo attingente ao segundo"), self.papel(4, 5, "dispensados no primeiro gráo de affinidade licita")]))
+        self.assertIn("PARENTES, PELO PAPEL, E A ÁRVORE AINDA NÃO MOSTRA: 2", saida)
+        self.assertIn('parentesco.py papel "terceiro grau atingente ao segundo" --casal "Simão Jatobá"', saida)
+        self.assertIn("o cônjuge morto era irmão ou irmã do outro. (Casamento 4)", saida)
+
+    def test_a_regra_mudou_com_o_tempo(self):
+        for m, n, ano, pedia in ((4, 4, 1880, True), (4, 4, 1930, False), (3, 3, 1930, True), (3, 3, 1990, False), (2, 2, 1990, True), (3, 1, 1990, True)):
+            self.assertEqual(parentesco.pedia_dispensa(m, n, ano), pedia, (m, n, ano))
+        self.assertIn("Em 1990 esse grau já não pedia dispensa", self.no_ano(1990))
+        self.assertIn("Procure o processo", self.no_ano(1880))
+
+    def no_ano(self, ano):  # ele é neto, e ela, bisneta, de Simão e Thereza
+        texto = ged(GENTE + "I|Tomé /Curió/|M|1795|1860", "A+B>\nC+D>A\nG+H>B\nE+F>C I\nI+>G")
+        (self.pasta / "b.ged").write_text(texto.replace("1 WIFE @B@", f"1 WIFE @B@\n1 MARR\n2 DATE {ano}"), "utf-8")
+        return roda("casais", "--dados", str(self.pasta / "b.ged"))
+
+    def test_ninguem(self):
+        self.assertIn("Nenhum mostra parentesco", roda("casais", "--dados", str(EXEMPLO)))
 
 
 if __name__ == "__main__":

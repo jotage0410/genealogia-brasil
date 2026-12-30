@@ -3,9 +3,12 @@
 
   python3 ferramentas/parentesco.py papel "no terceiro grau de consanguinidade atingente ao segundo"
   python3 ferramentas/parentesco.py papel "terceiro atingente ao segundo grau" --casal "Bento Jatobá"
+  python3 ferramentas/parentesco.py casais
 
 Com --casal, põe o papel ao lado da sua árvore: diz se o antepassado comum já está lá e, se não está, quem pode ser irmão de
-quem e de quem ainda faltam os pais. Usa minha-familia/arvore/dados, ou outra pasta ou arquivo .ged em --dados.
+quem e de quem ainda faltam os pais. O `casais` passa a árvore inteira: acha quem casou com parente, e deve ter processo de
+dispensa para procurar, e lê os casamentos transcritos atrás de grau que ninguém seguiu. Usa minha-familia/arvore/dados, ou
+outra pasta ou arquivo .ged em --dados.
 
 Entende a escrita antiga ("3.º gráo attingente ao 2.º", "mixto com o quarto", "duplicado"), mais de um parentesco no mesmo
 papel, e os outros impedimentos: afinidade (viúvo que casa com a cunhada), parentesco espiritual (padrinho e comadre) e
@@ -27,6 +30,7 @@ AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI))
 sys.path.insert(0, str(AQUI / "arvore"))
 import buscas  # noqa: E402
+import faltam  # noqa: E402
 import gedcom  # noqa: E402
 import monta  # noqa: E402
 import nomes  # noqa: E402
@@ -119,6 +123,12 @@ def nome_do_grau(m, n):
     return f"{ORDINAL[m]} grau igual" if m == n else f"{ORDINAL[m]} grau atingente ao {ORDINAL[n]}"
 
 
+def servem(x):
+    """Os graus que um parentesco do papel aceita. "Segundo e terceiro" pode ser um desigual ou dois, e a lei só diz a soma dos lados."""
+    m, n = x["graus"]
+    return [(m - k, k) for k in range(m // 2, 0, -1)] if x["civil"] else [(m, n), (m, m), (n, n)] if x["dois"] else [(m, n)]
+
+
 def hoje_se_diz(m, n):
     """O parentesco em palavras de hoje. "Primo de segundo grau" fica de fora: cada família usa para uma coisa, e no papel antigo segundo grau é primo-irmão."""
     if n == 1:
@@ -142,9 +152,8 @@ def explica(x):
             return [titulo, f"Um dos noivos teve relação, fora do casamento, com alguém que era {quem}.", "Onde procurar: no processo da dispensa, que às vezes diz o nome, e em batismo de filho natural."]
         return [titulo, f"Um dos noivos era viúvo, e o cônjuge morto era {quem}.", "Onde procurar: no primeiro casamento e no óbito desse cônjuge. Os pais dele levam à família do outro noivo."]
     if x["civil"]:
-        soma = max(m, n)
-        return [f"{ORDINAL[soma].upper()} GRAU NA CONTA DA LEI", "A lei soma as gerações dos dois lados até o antepassado comum. Pode ser:",
-                *(f"- {hoje_se_diz(soma - k, k)} (na conta da Igreja, {nome_do_grau(soma - k, k)})" for k in range(soma // 2, 0, -1))]
+        return [f"{ORDINAL[m].upper()} GRAU NA CONTA DA LEI", "A lei soma as gerações dos dois lados até o antepassado comum. Pode ser:",
+                *(f"- {hoje_se_diz(*g)} (na conta da Igreja, {nome_do_grau(*g)})" for g in servem(x))]
     casal = "do mesmo casal, ou da mesma pessoa"
     linhas = [nome_do_grau(m, n).upper() + (f", {['DUAS', 'TRÊS'][x['vezes'] - 2]} VEZES" if x["vezes"] > 1 else "")]
     linhas.append(f"Os dois são {DESCE[m]}s {casal}." if m == n else f"Um é {DESCE[m]} e o outro é {DESCE[n]} {casal}.")
@@ -166,7 +175,7 @@ class Familia:
     """A árvore, da pasta de dados ou de um .ged: quem são os pais de cada um e quem casou com quem."""
 
     def __init__(self, caminho, hoje=HOJE):
-        caminho = Path(caminho)
+        caminho, self.casou, self.papeis = Path(caminho), {}, {}
         if caminho.is_dir():
             with tempfile.TemporaryDirectory() as t:
                 gedcom.exportar(caminho, Path(t) / "a.ged", sem_vivos=True, hoje=hoje)
@@ -184,6 +193,14 @@ class Familia:
                 self.pais[c] = tuple(tinha or novo for tinha, novo in zip(self.pais[c], casal))
             if all(casal):
                 self.casais.append(casal)
+                self.casou[casal] = (f["casamento"] or {}).get("ano")
+        if caminho.is_dir():
+            a = faltam.Arvore(caminho, hoje)
+            for d in a.docs:  # os casamentos que já estão em casa, pelos noivos
+                noivos = {f"@I{a.dono(x['pos'])}@" for x in monta.lista(d.get("papeis")) if isinstance(x, dict) and x.get("pos") in a.p and faltam.FATOS["casamento"][1].search(str(x.get("papel") or ""))}
+                for casal in self.casais:
+                    if noivos == set(casal):
+                        self.papeis.setdefault(casal, []).append(d)
 
     def nome(self, k):
         return self.p[k]["nome"] if k not in self.vivas else "pessoa viva"
@@ -268,8 +285,7 @@ def na_arvore(f, a, b, x):
     """As linhas que põem um grau do papel ao lado do que a árvore já sabe do casal."""
     m, n = x["graus"]
     lacos = f.lacos(a, b, max(4, m))
-    servem = {(m, n), *([(m, m), (n, n)] if x["dois"] else [])}
-    batem = [t for i, j, t in lacos if (max(i, j), min(i, j)) in servem]
+    batem = [t for i, j, t in lacos if (max(i, j), min(i, j)) in servem(x)]
     if batem:
         return [f"Já está na árvore: os dois descendem de {junta([f.nome(q) for q in t])}. O papel e a árvore combinam." for t in batem] + (["Mas o papel diz que são parentes por mais de um lado. Falta achar o outro."] if x["vezes"] > len(batem) else [])
     linhas = [f"A árvore mostra outro parentesco: {nome_do_grau(max(i, j), min(i, j))}, por {junta([f.nome(q) for q in t])}. Um dos dois está errado, ou eles são parentes por mais de um lado." for i, j, t in lacos if i and j]
@@ -288,6 +304,47 @@ def na_arvore(f, a, b, x):
             linhas.append(f"- Falta o pai ou a mãe de: {'; '.join(faltam)}.")
         linhas += [f"- {total - len(gente)} dos {total} {GERACAO[g]} de {f.nome(dono)} ainda não {'está' if total - len(gente) == 1 else 'estão'} na árvore." for dono, g, gente, total in lados if len(gente) < total]
     return linhas
+
+
+def pedia_dispensa(m, n, ano):
+    """Até que grau a Igreja exigia licença, na data do casamento. As regras e os links estão em metodos/06."""
+    return max(m, n) <= 4 if ano <= 1918 else max(m, n) <= 3 if ano <= 1983 else m + n <= 4
+
+
+def cmd_casais(o):
+    f = Familia(o.dados, o.hoje)
+    pela_arvore, pelo_papel = [], []
+    mortos = [c for c in f.casais if not set(c) & f.vivas]
+    for casal in mortos:
+        a, b = casal
+        ano, papeis = f.casou[casal], f.papeis.get(casal, [])
+        lacos = [(max(i, j), min(i, j), t) for i, j, t in f.lacos(a, b) if i and j]
+        lidos = [(str(d.get("titulo") or d.get("slug")), x) for d in papeis for x in le_graus(str(d.get("transcricao") or d.get("explicacao") or ""))]
+        iguais = [(d, x) for d, x in lidos if x["tipo"] == "sangue" and {*servem(x)} & {(m, n) for m, n, _ in lacos}]
+        faltam_na_arvore = [i for i in lidos if i not in iguais]
+        titulo = f"{f.nome(a)} e {f.nome(b)}" + (f", {ano}" if ano else "")
+        if lacos:
+            linhas = [f"{nome_do_grau(m, n).capitalize()}, por {junta([f.nome(q) for q in t])}. Hoje se diz: {hoje_se_diz(m, n)}." for m, n, t in lacos]
+            linhas += [f"O papel diz o mesmo: {d}." for d in dict.fromkeys(d for d, _ in iguais)]
+            if ano and not iguais and not any(pedia_dispensa(m, n, ano) for m, n, _ in lacos):
+                linhas.append(f"Em {ano} esse grau já não pedia dispensa.")
+            else:
+                linhas += [f"{d.get('titulo')} está em casa e não fala de dispensa. Releia a imagem até o fim." for d in papeis if d.get("transcricao") and not lidos]
+                linhas.append("Procure o processo de dispensa no bispado: ele costuma trazer a árvore dos noivos, com gente que ainda não está na sua.")
+            pela_arvore.append((titulo, linhas))
+        if faltam_na_arvore:
+            pelo_papel.append((titulo, [f"{explica(x)[0].capitalize()}. {explica(x)[1]} ({d})" for d, x in faltam_na_arvore]
+                               + [f'Veja quem pode ser: python3 ferramentas/parentesco.py papel "{nome_do_grau(*x["graus"]) if not x["civil"] else ORDINAL[x["graus"][0]] + " grau civil"}" --casal "{f.nome(a)}"' for _, x in faltam_na_arvore if x["tipo"] == "sangue"]))
+    for titulo, casos in (("PARENTES, PELA ÁRVORE", pela_arvore), ("PARENTES, PELO PAPEL, E A ÁRVORE AINDA NÃO MOSTRA", pelo_papel)):
+        if casos:
+            print(f"{titulo}: {len(casos)}")
+        for nome, linhas in casos:
+            print(f"  {nome}")
+            for linha in linhas:
+                print(f"      {linha}")
+        print() if casos else None
+    if not pela_arvore and not pelo_papel:
+        print(f"Casais que olhei: {len(mortos)}. Nenhum mostra parentesco até o quarto grau, nem na árvore nem nos casamentos transcritos.")
 
 
 def casais_de(f, nome):
@@ -313,10 +370,10 @@ def cmd_papel(o):
         for linha in resto:
             print(f"  {linha}")
         print()
-        if o.casal and x["tipo"] == "sangue" and not x["civil"]:
-            for a, b in casais_de(f, o.casal):
-                print(f"  NA ÁRVORE, {f.nome(a)} e {f.nome(b)}")
-                for linha in na_arvore(f, a, b, x):
+        for a, b in casais_de(f, o.casal) if o.casal and x["tipo"] == "sangue" else ():
+            for graus in servem(x) if x["civil"] else [x["graus"]]:
+                print(f"  NA ÁRVORE, {f.nome(a)} e {f.nome(b)}" + (f", se for {nome_do_grau(*graus)} na conta da Igreja" if x["civil"] else ""))
+                for linha in na_arvore(f, a, b, {**x, "graus": graus, "civil": False}):
                     print(f"  {linha}")
                 print()
     if any(x["tipo"] == "sangue" and not x["civil"] for x in itens):
@@ -331,6 +388,9 @@ def main(argv=None, hoje=HOJE):
     p.add_argument("--casal", metavar="NOME", help="o nome de um dos noivos, para comparar com a árvore")
     p.add_argument("--dados", default=str(DADOS), help="pasta de dados ou arquivo .ged (padrão: minha-familia/arvore/dados)")
     p.set_defaults(func=cmd_papel)
+    p = sub.add_parser("casais", help="quem casou com parente, pela árvore e pelos casamentos transcritos")
+    p.add_argument("--dados", default=str(DADOS), help="pasta de dados ou arquivo .ged (padrão: minha-familia/arvore/dados)")
+    p.set_defaults(func=cmd_casais)
     o = ap.parse_args(argv)
     o.hoje = hoje
     o.func(o)
