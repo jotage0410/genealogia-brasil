@@ -126,6 +126,18 @@ O nascimento no cartório costuma dizer os quatro avós. Quando a imagem não ab
 
 *Testado em 29/12/2026*, na coleção "Brasil, São Paulo, Registro Civil, 1925-2023", em três nascimentos das primeiras décadas do século 20, só no índice, porque as imagens estavam fechadas. Nos três, o pai da criança saiu com os pais da mulher como se fossem dele. Em dois, de irmãos, o batismo da mãe, lido na imagem, confirmou que o casal era o dela; no terceiro, só o sobrenome indica isso. Nesses dois, o outro casal estava em "Outras pessoas" (num deles, só pelos sobrenomes) e levou a um batismo com os mesmos pais, também lido na imagem. Dica de [fabfagundes10](https://github.com/fabfagundes10), no [PR 326](https://github.com/jotage0410/genealogia-brasil/pull/326).
 
+### Todos do mesmo sobrenome, numa cidade só: acha irmão e tio
+Serve quando o nome inteiro não aparece e você já sabe os pais de alguém.
+
+1. Na [busca de registros](https://www.familysearch.org/pt/search/record/results), ponha só o **último sobrenome**, sem os do meio.
+2. Em "Local", escolha a cidade na lista de sugestões. Em "Falecimento" ou "Casamento", ponha a faixa de anos.
+3. Ligue "Mostrar pesquisa exata", marque o sobrenome e o local, e peça 100 resultados por página.
+4. Compare os pais de cada um, na coluna "Parentescos", com os da sua família. Bateu? Abra a imagem.
+
+Exemplo inventado: Rita Curió era filha de Bento Curió e Ana Jatobá. Em Vila Nova, óbitos de 1930 a 1940, aparece Simão Curió, com os mesmos pais. É provável que seja irmão.
+
+*Engana* porque pais de nome comum podem ser de outra família, e o índice erra a idade. Zero não prova nada: nem todo livro tem índice. Testado em 29/12/2026, em cidades da Paraíba: veio o óbito de um provável irmão, conferido na imagem. Dica de [ummatias](https://github.com/ummatias), na issue [570](https://github.com/jotage0410/genealogia-brasil/issues/570).
+
 ## Texto completo: a sintaxe que o site documenta
 
 O próprio FamilySearch publica a sintaxe da busca de texto completo, no botão **"DICAS DE PESQUISA"**, no alto da página de resultados. Vale a leitura:
@@ -521,6 +533,21 @@ Testado em 28/12/2026, num filme de óbitos de registro civil da Paraíba, com 3
 **Quando engana:** o código só aparece no título da aba, e algumas imagens abrem com "Não é possível exibir a imagem". Abrir pelo link curto resolve. Itens do mesmo ano em livros diferentes, como batismos de livres e de filhos de escravizadas, podem ter numeração própria: leia o título da página.
 
 Testado em 29/12/2026, num filme paroquial de 761 imagens com três livros de batismo: entre o item 1 e o 2 havia cadeados, entre o 2 e o 3 não havia nada, e o código mudou entre as imagens 290 e 331. Dica de [marproducoes](https://github.com/marproducoes).
+
+### A margem do óbito leva ao casamento, e a do casamento confirma
+O óbito de quem morreu casado costuma dar só os pais do falecido. O casamento dá os pais dos dois. Quando a busca por nome não acha o casamento, a margem do óbito pode dizer em que livro ele está (é o caminho 115 de [caminhos](01-caminhos.md), no sentido contrário ao do exemplo de lá).
+
+1. Abra a imagem do óbito e leia a margem. Além do talão, o oficial às vezes escreve "tem registro de casamento no livro N, fls. X". No texto, "casado neste cartório" já avisa que o casamento é dali.
+2. Ache o livro N no filme de casamentos (veja a seção acima, do filme com vários livros).
+3. **Não confie no número da folha da margem.** Ele é escrito depressa. Antes de folhear, veja se o livro tem [índice no começo](#o-índice-no-começo-do-livro) ou [no fim](#o-índice-no-fim-do-livro) e procure o primeiro nome do noivo: a folha do índice é a que vale.
+4. Leia o casamento e, depois, as duas margens dele. O cartório anota ali a morte de cada um, com livro e folha. Se a do noivo aponta a folha do óbito de onde você saiu, é o mesmo homem, e não um homônimo.
+5. O assento continua? A mesma página pode ter sido filmada duas ou três vezes seguidas, com exposições diferentes. Passe as repetidas: a continuação está na primeira imagem diferente.
+
+**Exemplo inventado:** o óbito de Tibúrcio Jatobá, de 1953, traz na margem "tem registro de casamento no livro 9". No índice do começo do livro 9, letra T: "Tibúrcio Jatobá e Rita Curió, f. 80 a 81". Na folha 80, o casamento de 1926 dá os pais dos dois, e a margem diz "o contraente faleceu, livro C-15, fls. 12": a mesma folha do óbito.
+
+**Quando engana:** a margem dizia "fls. 21" e o casamento estava na folha 214, como mostrou o índice do livro. O índice do livro pode ser incompleto: num deles a letra S tinha três casais. O índice por nome do site, quando tem o casamento, pode trazê-lo com a década e o sobrenome errados; um de 1908 estava como 1938, com outro sobrenome, e só a margem do óbito levou a ele. E a margem do casamento pode mandar para uma folha de óbito que não é a certa: confira pelo dia.
+
+Testado em 29/12/2026, num cartório do sertão da Paraíba, em três casais: os três casamentos estavam fora da busca por nome ou com o ano errado nela, e nos três a margem do casamento devolveu a folha do óbito. Dica de [dantba](https://github.com/dantba).
 
 ### Livro "desordenado": mapeie os anos antes de ler
 No catálogo, muitos livros aparecem como "desordenado : falta anos". Antes de ler página por página, descubra que anos o livro tem. Assim você não gasta horas num livro que nem tem o ano procurado.

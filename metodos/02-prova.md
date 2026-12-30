@@ -36,6 +36,8 @@ Conserte primeiro o que está perto: avós e bisavós. Um erro ali derruba tudo 
 14. **Resultado igual por cópia.** Duas árvores que beberam da mesma fonte são uma prova só.
 15. **Num casamento, a naturalidade dos pais é um campo fraco.** Quem declara onde o pai e a mãe nasceram é o próprio noivo, de memória, muitas vezes sobre um pai já morto e uma terra que ele nunca viu. "Natural deste Estado" num casamento não prova que a família é dali: prova que o noivo achava que era. Anote como **pista**, por mais limpa que esteja a letra, e procure o **casamento do próprio pai**, onde ele mesmo declarou, ou o **óbito dele**. Discordaram? O casamento dele pesa mais. Depois vem o óbito, se quem declarou convivia com ele. Exemplo inventado: Bento Jatobá casa em 1946 e diz que o pai era "natural deste Estado"; o óbito do pai, de cinco meses antes, diz Alagoas. O ramo é alagoano, e quem parasse no casamento varreria o estado errado por anos. *Engana* nos dois sentidos: se o filho morava com o pai e era adulto, o campo melhora; e um óbito declarado por vizinho ou por funcionário do hospital pode ser tão ruim quanto. Olhe sempre **quem foi o declarante**, que o assento diz. Testado em 29/12/2026, uma vez, nos dois papéis lidos na imagem, com cinco meses entre eles: o óbito estava certo. Dica de [araujogbs](https://github.com/araujogbs), no [PR 230](https://github.com/jotage0410/genealogia-brasil/pull/230).
 
+16. **Site de genealogia repetindo o seu informante.** No [Parentesco](https://www.parentesco.com.br), ficha nova pode vir de "comunicação pessoal". Abra a ficha da pessoa e as ligadas e veja se o verbete cita volume e página de livro ou uma comunicação. Se veio de comunicação e você ouviu a mesma pessoa, é uma fonte só. Exemplo inventado: Bento Jatobá ouve de um primo que o avô era Caio; a ficha que diz o mesmo cita esse primo. Continua sendo uma fonte. *Engana* porque a ficha pode ter data tirada de um registro que o verbete não cita: procure o registro. Testado em 28/12/2026, em uma família cujas fichas citavam a comunicação de um pesquisador. Dica de [virgiliojr94](https://github.com/virgiliojr94), no [PR 629](https://github.com/jotage0410/genealogia-brasil/pull/629).
+
 ## A ficha já estava pronta: como medir o que ela vale
 
 Você procura um antepassado e ele aparece inteiro na árvore coletiva, com pais, avós e cidade na Europa. Pode ser cópia do mesmo papel que você já tem (armadilha 14). Confira antes de copiar qualquer coisa. Leva uns cinco minutos.
@@ -95,6 +97,18 @@ Exemplo inventado:
 São três nomes para o pai, mas os filhos cabem numa fila só, e a madrinha é a mesma. Deve ser um casal.
 
 *Engana:* fila que encaixa não prova sozinha, porque dois casais com poucos filhos também cabem nela. E a conta apertada também não prova que são dois: a idade da criança no batismo pode estar errada, ainda mais num livro copiado depois. Testado em dezembro de 2026, na imagem: em seis batismos o pai tinha cinco nomes, e a esposa, os padrinhos e a fila indicaram um casal só. Em outro caso, com duas meninas a menos de seis meses uma da outra, a dúvida continua. Dica de [viniciusdsandrade](https://github.com/viniciusdsandrade), no [PR 362](https://github.com/jotage0410/genealogia-brasil/pull/362).
+
+### O nome do pai ou da mãe parece engano? Confira num irmão
+Um registro só dá o nome dos pais uma vez, e o escrivão erra: repete o nome da sogra na linha da mãe, troca o sobrenome, copia do assento de cima. Quando o nome parecer estranho, procure o mesmo casal de pais no registro de **outro filho**, de preferência mais antigo e feito por outra mão.
+
+1. Busque no índice, no mesmo cartório, quem tem aquele pai e aquela mãe: óbitos e casamentos de pessoas com o sobrenome do pai. O irmão mais velho costuma ter casado antes.
+2. Abra a imagem de cada um. O que vale é o nome dos pais escrito ali, não o do índice.
+3. Compare também o lugar onde o irmão morava e a idade. Mesmo casal de pais, mesmo sítio e idades que cabem na mesma mãe: é irmão.
+4. Dois registros de anos distantes, de filhos diferentes, com o mesmo nome para a mãe: o nome está certo. Só o registro do próprio antepassado, repetido em papéis tirados dele (o óbito que cita o casamento na margem, por exemplo), não conta como segunda fonte: o oficial pode ter copiado.
+
+**Exemplo inventado:** no casamento de Rita Curió, de 1931, a mãe dela e a mãe do noivo têm o mesmo nome, e o escrivão refez o assento. Engano? O casamento de Bento Curió, de 1915, no mesmo cartório, dá os mesmos pais, com a mesma mãe. Bento morreu no sítio onde Rita morava. O nome está certo: eram duas mulheres com o mesmo nome.
+
+**Quando engana:** nome de devoção, como "Maria das Dores", repete-se em muitas famílias; sem o lugar ou outro dado, dois casais iguais podem ser dois casais. E nenhum papel junta os irmãos: que são irmãos é conclusão sua, e fica dito assim. Testado em 29/12/2026, num caso, na Paraíba, com os quatro registros lidos na imagem. Dica de [dantba](https://github.com/dantba).
 
 ## Para não trocar de pessoa
 Todos com família inventada.

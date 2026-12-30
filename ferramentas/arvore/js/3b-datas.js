@@ -55,8 +55,8 @@ const datas = (() => {
   /* ---------- 3. A vida de uma pessoa ----------
      de, ate: trecho provado. t0, t1: até onde pode ter vivido. abre0, abre1: a ponta não tem data nem limite. */
   const memoV = new Map();
-  function vidaDe(pos) { if (!memoV.has(pos)) memoV.set(pos, VIVOS.has(pos) ? { vivo: true, it: [] } : monta1(PES.get(pos))); return memoV.get(pos); }
-  const nascFirme = p => p && !VIVOS.has(p.pos) && p.nasc?.ano && !/^(?:por volta|cerca)|sem fonte/i.test(p.nasc.texto || '') ? quando(p.nasc.texto, p.nasc.ano) : null;
+  function vidaDe(pos) { if (!memoV.has(pos)) memoV.set(pos, OCULTOS.has(pos) ? { vivo: true, it: [] } : monta1(PES.get(pos))); return memoV.get(pos); }
+  const nascFirme = p => p && !OCULTOS.has(p.pos) && p.nasc?.ano && !/^(?:por volta|cerca)|sem fonte/i.test(p.nasc.texto || '') ? quando(p.nasc.texto, p.nasc.ano) : null;
   function monta1(p) {
     const it = [], usados = new Set(), fatos = (p.fatos || []).filter(f => f.ano);
     for (const f of fatos) {
@@ -100,7 +100,7 @@ const datas = (() => {
 
     // provas de vida
     const L = it.filter(x => x.cl === 'vida' || x.cl === 'morte').map(x => x.t);
-    if (v.nascTipo === 'firme') L.push(nasc); if (v.morte != null) L.push(v.morte); if (v.baixo != null) L.push(v.baixo);
+    if (v.nascTipo === 'firme') L.push(nasc); if (v.morte != null) L.push(v.morte); if (v.baixo != null) L.push(v.baixo); if (p.vivo) L.push(HOJE + .5); // só chega aqui com --com-vivos
     // a mãe estava viva quando o filho nasceu; o pai, nove meses antes
     const f = p.pos >> 1, nf = p.pos > 1 && p.nivel !== 'pista' && !p.solto ? nascFirme(PES.get(f)) : null;
     if (nf != null) {
@@ -129,8 +129,8 @@ const datas = (() => {
   const memoI = new Map();
   function vidaIrm(x) {
     const k = `${x.pos}:${x.i}`; if (memoI.has(k)) return memoI.get(k);
-    if (x.vivo) { const v = { vivo: true, it: [] }; memoI.set(k, v); return v; }
-    const s = x.anos || '', p = { pos: x.pos, solto: true, nivel: x.nivel, anos: s }; let m;
+    if (omite(x)) { const v = { vivo: true, it: [] }; memoI.set(k, v); return v; }
+    const s = x.anos || '', p = { pos: x.pos, solto: true, nivel: x.nivel, anos: s, vivo: x.vivo }; let m;
     // o fim do texto. "morreu antes de 1950" é fecha() que lê
     if ((m = /(?:^|, )morreu (?:em |(por volta de ))(\d{4})$/i.exec(s))) p.morte = { ano: +m[2], texto: (m[1] || '') + m[2] };
     const ini = s.replace(/(?:^|, )morreu (?:em|antes de|por volta de) \d{4}$/i, '');
@@ -227,7 +227,7 @@ const datas = (() => {
       g.el = cab;
       for (const c of casais(r)) {
         const aqui = c.filter(q => { datas.C.set(q, { pos: q, tipo: 'pessoa' }); if (!vidaDe(q).semData) return true; sem.push(q); return false; });
-        for (const q of aqui) { const h = VIVOS.has(q) ? (cel() ? 33 : 27) : LIN; linhas.push(fila({ pos: q, v: vidaDe(q), y, h, ly: h - 9 })); pautas.push(y + h - 9); y += h; }
+        for (const q of aqui) { const h = OCULTOS.has(q) ? (cel() ? 33 : 27) : LIN; linhas.push(fila({ pos: q, v: vidaDe(q), y, h, ly: h - 9 })); pautas.push(y + h - 9); y += h; }
         if (op.irmaos) for (const q of c) for (const x of irmaosDe(q)) {
           const v = vidaIrm(x); if (v.semData) { semI.push(x); continue; }
           linhas.push(fila({ pos: q, irm: x, v, y, h: LIR, ly: LIR - 6 })); pautas.push(y + LIR - 6); y += LIR;
@@ -385,7 +385,7 @@ const datas = (() => {
       ${n.c.length ? `<section><h4>Vivos com certeza</h4>${lp(n.c, 'ct')}</section>` : ''}
       ${n.t.length ? `<section><h4>Talvez vivos</h4>${lp(n.t, 'tv')}<p class="nota">Há notícia da pessoa antes ou depois, mas nada prova que vivia neste ano. Sem outra data, a folga é de ${FOLGA} anos.</p></section>` : ''}
       ${n.s.length ? `<section><h4>Só pista</h4>${lp(n.s, 'tv')}<p class="nota">Pista não entra na conta.</p></section>` : ''}
-      ${hoje ? '' : `<p class="nota">Quem está vivo hoje não entra na conta: a página não mostra as datas deles.</p>`}`;
+      ${hoje || FAM.com_vivos ? '' : `<p class="nota">Quem está vivo hoje não entra na conta: a página não mostra as datas deles.</p>`}`;
   }
   let rafAno = 0;
   function poeAno(a, ms = 0) {

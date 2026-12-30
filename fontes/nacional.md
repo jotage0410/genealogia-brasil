@@ -36,7 +36,12 @@ Esta armadilha faz perder gente na base, e nada na tela avisa.
 
 A busca olha o **começo do nome**. Digitar `SILVA` traz SILVANETE, SILVANA e SILVANO, e **não traz** quem tem "da Silva" no fim. Escreva o nome **desde a primeira palavra**. O mínimo é de três letras: com menos, abre um aviso.
 
-Mais três coisas vistas no mesmo teste:
+**Isso vale para uma palavra só.** Com **duas ou mais**, e a caixa "Busca pelo nome exato" desmarcada, o site procura cada palavra em qualquer parte do nome. `BENTO JATOBA` acha "Bento Curió Jatobá". Não sabe o sobrenome do meio? Dê o prenome e o sobrenome que não muda. Dica de [carcaralivre](https://github.com/carcaralivre), na issue [468](https://github.com/jotage0410/genealogia-brasil/issues/468).
+
+**A cidade está na base, e até que ano?** Filtre a cidade e busque um **prenome** comum, nunca um sobrenome. A lista vem da mais nova para a mais antiga: a data do primeiro resultado diz até quando a base vai ali. Exemplo inventado: Bento morreu em 2021. `JATOBA` sozinho dá zero, e parece que a cidade não está lá. `MARIA` dá 86, e o mais novo é de 2019. A base para antes da morte dele, então o zero não prova nada. Testado em 29/12/2026, numa cidade do Maranhão.
+
+Mais coisas vistas nos testes:
+- Passou de 5 resultados? Use a **seta verde** do rodapé. Digitar o número da página e teclar Enter não faz nada.
 - Na página de resultado, **o filtro de estado e cidade funciona**, mas só se o nome for escrito de novo ali. Continue conferindo se a ficha é de quem você pediu.
 - O endereço de uma página de resultado **não abre de novo por link**: volta para a página inicial. Para passar de página, clique.
 - A verificação do Cloudflare na maioria das vezes passa sozinha. Quando aparece a caixinha "Verify you are human", quem marca é a pessoa.
@@ -159,6 +164,17 @@ São verbetes biográficos escritos por pesquisadores da FGV. Servem para achar 
 **Testei** em 29/12/2026, com nomes públicos. Oswaldo Aranha, no filtro "Verbete": com aspas vieram 3 verbetes e nenhum era o dele. Sem aspas vieram 380, e o dele era o segundo, escrito "Osvaldo". Com "Osvaldo" ele veio em primeiro. Os PDFs de Rui Barbosa e de Nilo Peçanha abriram pelo endereço montado e trazem os pais dos dois.
 
 *Engana* porque a busca com aspas dá zero ou erra a pessoa, e o verbete usa grafia moderna e nome curto. É texto de pesquisador, não registro de época: vale como pista forte, e a data ainda pede o batismo ou o cartório. Quem só foi vereador ou funcionário quase nunca está lá. Dica de [saiintbrisson](https://github.com/saiintbrisson), no [PR 369](https://github.com/jotage0410/genealogia-brasil/pull/369).
+
+### Dossiê de tombamento: a história da cidade, com a página do livro
+Serve quando você já sabe a cidade e o cartório e a igreja não têm o ano. Para tombar uma capela ou uma fazenda, a prefeitura conta a história do lugar: primeiros sesmeiros, famílias, donos de fazenda, fotos. O melhor está nas **notas de rodapé**, que citam livro local, edição e página.
+
+1. No site da prefeitura, procure "tombamento", "patrimônio cultural" ou "inventário de proteção".
+2. Baixe o PDF e procure o sobrenome, a fazenda e o bairro rural com Ctrl+F.
+3. Anote os livros citados e peça a página numa biblioteca.
+
+Exemplo inventado: o dossiê diz que a família Jatobá doou o terreno da capela e cita "PRADO, 1981, p. 191". Agora você sabe o livro e a página.
+
+*Engana* porque é história para justificar o tombamento, e não genealogia: vale como pista. O mesmo trecho é copiado de um dossiê para outro, então cinco citações podem ser uma só. Nem toda prefeitura publica. Em 29/12/2026 abrimos seis, de Paraguaçu, no sul de Minas: um sobrenome da região voltou, ligado a uma sesmaria. Dica de [mariliarls](https://github.com/mariliarls), na issue [488](https://github.com/jotage0410/genealogia-brasil/issues/488).
 
 ### Decretos federais: a busca lê o texto inteiro
 A [busca de legislação da Câmara](https://www.camara.leg.br/legislacao/busca) lê o corpo do decreto, e não só o resumo. Serve para achar **fazenda, córrego e povoado** em autorizações de pesquisa mineral, que descrevem o terreno e às vezes citam a casa de um morador como marco.

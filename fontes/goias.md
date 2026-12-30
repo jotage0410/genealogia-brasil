@@ -95,6 +95,7 @@ Exemplo inventado: o índice traz "JATOBÁ, Bento 3500". No período certo, o re
 - **Anápolis já foi Santana das Antas**, ligada a Meia Ponte, que é a Pirenópolis de hoje. Para antes de 1883, procure [lá](#pirenópolis-e-corumbá-onde-estão-os-livros-de-igreja).
 - **Há outra Corumbá**, em Mato Grosso do Sul. A daqui é Corumbá de Goiás.
 - **Outras cidades se chamaram Anápolis:** [Simão Dias, em Sergipe](sergipe.md), de 1912 até o fim de 1943, e Analândia, em São Paulo. Confira o estado antes de ligar o papel à família.
+- **Campos Belos dependeu de Arraias, que hoje é Tocantins.** Antes de 1954, o papel pode estar lá, em Chapéu ou em Monte Alegre de Goiás. [Ano por ano](tocantins.md#arraias-campos-belos-paranã-e-aurora-onde-o-papel-ficou-em-cada-ano), no guia do Tocantins.
 
 ## Falta escrever
 - Arquivo Histórico Estadual, em Goiânia: endereço e regras. Veja a [lista do CONARQ](https://www.gov.br/conarq/pt-br/servicos-1/consulta-as-entidades-custodiadoras-de-acervos-arquivisticos-cadastradas/entidades-custodiadoras-no-estado-de-goias).

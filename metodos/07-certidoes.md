@@ -33,6 +33,8 @@ Testado: as leis, lidas em 29/12/2026. E um livro paulista de nascimentos, lido 
 
 **O casamento antigo se perdeu? Veja o registro tardio de um irmão.** O nascimento no cartório pode trazer os quatro avós. Um irmão que nasceu antes, mas só foi registrado nos anos 1930 ou 1940, pode dar os avós que faltam. Procure os irmãos no índice e olhe os que têm o registro muito depois do nascimento. Veja também "outras pessoas neste registro": as testemunhas podem ser parentes. Exemplo inventado: Rita Curió se registrou aos quarenta anos, com o irmão Bento de testemunha, e o índice traz três nomes que não são os pais dela. São os avós. *Engana* porque o índice mistura os campos e põe avós em "pais": sem a imagem, é pista. Testado em 29/12/2026 em um registro do oeste paulista, só no índice. Dica de [benjenheiro](https://github.com/benjenheiro), na issue [398](https://github.com/jotage0410/genealogia-brasil/issues/398).
 
+**Na imagem, o registro tardio pode dizer onde os pais casaram.** O índice não traz isso. A frase aponta a paróquia ou o cartório, muitas vezes na cidade de onde a família veio. Exemplo inventado: Rita Curió foi registrada aos quarenta anos, na vila onde morava. O termo diz que os pais casaram na freguesia do Ipê: é lá que está o casamento, com os quatro avós. *Engana* porque quem declara décadas depois pode errar a freguesia, e o lugar pode ter mudado de nome. Visto em 28/12/2026, em dois registros da mesma vila; não fomos atrás do casamento. Dica de [carcaralivre](https://github.com/carcaralivre), na issue [469](https://github.com/jotage0410/genealogia-brasil/issues/469).
+
 ## Breve relato ou inteiro teor
 - **Breve relato** é o resumo que vem na segunda via.
 - **Inteiro teor** copia tudo o que está no livro, inclusive quem declarou e o que foi anotado depois. É a que serve para genealogia.
@@ -242,3 +244,17 @@ Exemplo inventado: Bento Jatobá morreu em 1931, mas o óbito só foi registrado
 *Engana* porque quem declarou décadas depois não viu o nascimento: a cidade pode ter saído de uma árvore da família. Vale como pista forte, não como prova de época. A falta de anotação nos dois livros também não diz que a pessoa estava viva.
 
 O que testamos, em 29/12/2026, no FamilySearch: um óbito registrado mais de 50 anos depois, lido na imagem, com a cidade de nascimento no exterior e correções do nome por ordem judicial; e um casamento achado em dois livros, em que só o original tinha as anotações. É um caso de cada. O pedido do processo ao fórum e a busca no lugar de origem **ainda não foram feitos**. Dica de [Avila237](https://github.com/Avila237).
+
+## O óbito não diz a família? Procure o mesmo número no livro
+No FamilySearch, o mesmo óbito pode estar em dois filmes. Um traz a certidão resumida, que às vezes cita só os pais. O outro é o livro do cartório, com o texto inteiro, que pode dizer o nome da mulher ou do marido, onde casaram e a lista dos filhos. Serve para saber de quem é um óbito de nome comum.
+
+1. Na certidão, anote o número do óbito, o livro, a folha e a data.
+2. Busque de novo no índice pelo **nome do pai e da mãe do morto**, sem o ano. O livro pode ter entrado com o nome torto e o ano errado.
+3. Confira na imagem se o número e a data são os mesmos. Leia até o fim, também na página seguinte: a lista dos filhos costuma vir depois da causa da morte.
+4. O livro não está no site, ou tem cadeado? Peça o [inteiro teor](#breve-relato-ou-inteiro-teor) com o número que você anotou.
+
+Exemplo inventado: a certidão de Bento Jatobá, óbito 120, diz só o nome dos pais. No livro, o óbito 120 diz "casado com Rita Curió" e dá sete filhos. Um deles é o seu avô.
+
+*Engana* porque quem declara pode errar a idade ou esquecer um filho: nome que falta na lista não prova que a pessoa não era filha. São dois papéis do mesmo registro, e contam como uma prova só. A lista pode citar gente viva: não publique.
+
+O que testamos, em 29/12/2026: um óbito de 1946 em São Leopoldo, no Rio Grande do Sul, lido na imagem nos dois filmes. O índice do livro dizia 1900. Foi um caso só. Dica de [bruschu](https://github.com/bruschu), no [PR 632](https://github.com/jotage0410/genealogia-brasil/pull/632).

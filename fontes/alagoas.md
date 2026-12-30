@@ -75,6 +75,22 @@ No FamilySearch, Santa Luzia do Norte aparece como vila e município de 1830 a 1
 
 **Exemplo inventado:** Rita Curió nasceu em Rio Largo em 1924. O batismo se procura nos livros de Santa Luzia do Norte, e o assento diz "em Rio Largo, baptizei".
 
+### União dos Palmares: o que abre e o que tem cadeado
+Serve para ler na imagem o que o índice não trouxe. A paróquia é Santa Maria Madalena, e o FamilySearch tem dois catálogos dela.
+
+| Catálogo | O que tem | O que vimos |
+|---|---|---|
+| [1838 a 1961](https://www.familysearch.org/pt/search/catalog/olib:1482862), mais de 80 livros | Batismos de 1893 a 1951, casamentos de 1908 a 1952 e óbitos de 1838 a 1961, com falhas | Casamentos de 1908 a 1913 (005537603), de 1920 a 1925 e de 1942 a 1944 abrem e estão no índice. De 1951 em diante há cadeado. Batismos de 1931 a 1934 têm cadeado no começo e no meio |
+| [1835 a 1908](https://www.familysearch.org/pt/search/catalog/koha:167585), 9 rolos | Batismos de 1836 a 1896, sem 1880 a 1882, e casamentos de 1835 a 1908 | Casamentos de 1888 a 1908 (004151512) e batismos de 1878 a 1889 (004151453) têm cadeado do começo ao fim |
+
+1. Abra o catálogo e escolha 100 resultados por página, para ver todos os livros com o número do grupo.
+2. Abra o livro em `familysearch.org/search/film/` e o número, com zeros na frente até nove dígitos.
+3. Olhe os cadeados na grade de fotos antes de folhear. Fechou? O caminho é um centro do FamilySearch, a paróquia ou o Arquivo Arquidiocesano de Maceió.
+
+Exemplo inventado: Bento Jatobá e Rita Curió casaram em 1951. O livro 19 só abre até 31/12/1950, então a certidão se pede à paróquia.
+
+*Engana* porque o índice põe casamentos de União como "Maceió", e nos anos antigos usa "Vila Nova da Imperatriz". Imagem com cadeado pode não estar no índice. Testado em 29/12/2026. Dica de [antoniogomes94](https://github.com/antoniogomes94), na issue [471](https://github.com/jotage0410/genealogia-brasil/issues/471).
+
 ### Porto Calvo: um índice de batismos com o rótulo "Maceió"
 
 O filme **005537397** está na [lista de Maceió](https://www.familysearch.org/pt/records/images/search-results?place=3055303) como "Batismos 1921-1930, Livro-08". Nas páginas que li, é um índice manuscrito de batismos de Porto Calvo, Jundiá, Jacuípe e Campestre. Traz o nome, o lugar, os pais, os padrinhos, o livro, a folha e o número.

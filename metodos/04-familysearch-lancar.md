@@ -54,6 +54,18 @@ Exemplo: a lista da hospedaria traz Bento Jatobá, a mulher Rita Curió e quatro
 
 Testado em 27/12/2026, com uma página de hospedaria e dez pessoas. **Quando engana:** código colado errado anexa à pessoa errada, por isso o passo 4. E a fonte não marca nenhum dado: o evento de chegada continua com "0 fonte" até você marcar em cada ficha. Dica de [almeidafb](https://github.com/almeidafb), no [PR 57](https://github.com/jotage0410/genealogia-brasil/pull/57).
 
+### O site pode anexar os pais junto
+Serve para não ligar um documento à ficha errada sem perceber.
+
+1. Na tela de anexar, clique em **Anexar** só na linha da pessoa e salve.
+2. Antes de sair, olhe as linhas de pai, mãe e cônjuge: ficaram verdes, com **Desanexar**? O site anexou junto.
+3. Não era para anexar? Clique em **Desanexar** e confira, na caixa que abre, o nome e o código antes de confirmar: a ordem dos botões muda depois de cada retirada.
+4. Reabra a aba Fontes de cada ficha.
+
+Exemplo inventado: o óbito de Bento Jatobá dá o pai como "Pedro Ipê", e a ficha dele tem como pai "Paulo Ipê". Ao anexar Bento, o óbito aparece também na ficha de Paulo Ipê, como se fossem o mesmo.
+
+Testado em 29/12/2026, em um registro civil: os dois pais foram anexados junto; desanexar resolveu. *Engana* porque a tela diz só "Registro anexado", e o motivo das fontes anexadas junto fica "Não especificada". Dica de [virgiliojr94](https://github.com/virgiliojr94), no [PR 629](https://github.com/jotage0410/genealogia-brasil/pull/629).
+
 ### Antes de anexar: o papel já está na ficha?
 Serve para não anexar em dobro e para achar os pais e avós citados no papel que ficaram sem ele. O título da fonte não basta, porque o mesmo registro pode ter títulos diferentes.
 
