@@ -6,7 +6,8 @@
   python3 ferramentas/comparar.py primo.ged --com outra.ged          duas árvores quaisquer: arquivo .ged ou pasta de dados
 
 Diz quem é a mesma pessoa nas duas e por quê, o que só a outra tem, e onde as duas discordam. Nome igual não basta: ele pede
-data, pai, mãe, cônjuge ou filho que combinem, e o que fica no meio do caminho vai para "talvez".
+data, pai, mãe, cônjuge ou filho que combinem, e o que fica no meio do caminho vai para "talvez". Se as duas trazem o código
+do FamilySearch, é ele que decide.
 
 Árvore dos outros é pista. Antes de pôr na sua, pergunte de que papel saiu. Gente viva não aparece, de nenhum dos dois lados.
 Não muda nenhum arquivo e não acessa a internet.
@@ -65,7 +66,9 @@ class Arvore:
 
     def __init__(self, caminho, hoje=HOJE):
         self.caminho = Path(caminho)
+        codigos = {}
         if self.caminho.is_dir():
+            codigos = {f"@I{x.get('pos')}@": x.get("id") for x in monta.fichas(monta.le(self.caminho, "pessoas.json", "pessoas", [], obrigatorio=True), "pessoas", "pessoas.json", []) if x.get("id")}
             with tempfile.TemporaryDirectory() as t:
                 gedcom.exportar(self.caminho, Path(t) / "a.ged", sem_vivos=True, hoje=hoje)
                 texto = (Path(t) / "a.ged").read_text("utf-8")
@@ -74,10 +77,17 @@ class Arvore:
         else:
             sys.exit(f"Não achei {caminho}.")
         self.p, familias, _ = gedcom.parse_gedcom(texto)
+        dono = None
+        for linha in texto.splitlines():  # cada programa guarda o código do FamilySearch com um nome de campo: vale o formato dele
+            inicio = re.match(r"\s*0 (?:(@[^@]+@) INDI)?", linha)
+            dono = inicio[1] if inicio else dono
+            c = re.fullmatch(r"\s*[1-9] \w+ ([A-Z0-9]{4}-[A-Z0-9]{3,4})\s*", linha)
+            if dono and c:
+                codigos.setdefault(dono, c[1])
         if not self.p:
             sys.exit(f"{caminho} não tem ninguém. É um arquivo GEDCOM, ou a pasta com pessoas.json?")
         for x in self.p.values():
-            x.update(pai=None, mae=None, conjuges=[], filhos=[], casou={}, nomes=[x["nome"], *x["outros_nomes"]])
+            x.update(codigo=codigos.get(x["id"]), pai=None, mae=None, conjuges=[], filhos=[], casou={}, nomes=[x["nome"], *x["outros_nomes"]])
         for f in familias.values():
             casal = [q for q in (f["husb"], f["wife"]) if q in self.p]
             for k in filter(self.p.__contains__, f["chil"]):
@@ -172,32 +182,41 @@ def casa(a, b):
 
     def irmaos(x, y):  # morria um filho, e o seguinte ganhava o nome: pai e mãe iguais não bastam se o nascimento é outro
         return set(notas[x, y][1]) <= {"pai", "mãe"} and (longe(a.p[x]["nasc"], b.p[y]["nasc"]) or 0) > 1
-    # o nome, mais duas coisas que combinam (ou o mesmo dia), e nada contra: é a mesma pessoa
-    pares = {x: (y, sim) for (x, y), (_, sim, nao) in notas.items() if (len(sim) > 1 or sim[0].startswith("dia ")) and not nao
-             and bate(a.p[x]["chaves"], b.p[y]["chaves"]) > 1 and unica(x, y) and not irmaos(x, y)}
-    usados, fila = {y for y, _ in pares.values()}, list(pares)
+    pares, usados, fila = {}, set(), []
+
+    def junta(x, y, sim):
+        if x not in pares and y not in usados:
+            pares[x] = y, sim
+            usados.add(y)
+            fila.append(x)
+
+    do_codigo = {b.p[y]["codigo"]: y for y in b.mortos() if b.p[y]["codigo"]}
+    for x in a.mortos():
+        if a.p[x]["codigo"] in do_codigo:
+            junta(x, do_codigo[a.p[x]["codigo"]], ["código do FamilySearch"])
+    for (x, y), (_, sim, nao) in notas.items():
+        # o nome, mais duas coisas que combinam (ou o mesmo dia), e nada contra: é a mesma pessoa
+        if (len(sim) > 1 or sim[0].startswith("dia ")) and not nao and bate(a.p[x]["chaves"], b.p[y]["chaves"]) > 1 and unica(x, y) and not irmaos(x, y):
+            junta(x, y, sim)
     while fila:  # e os pais, o cônjuge e os filhos de quem já se achou, mesmo com o nome pela metade
         x = fila.pop()
         p, q = a.p[x], b.p[pares[x][0]]
         perto = [("pai de", [p["pai"]], [q["pai"]]), ("mãe de", [p["mae"]], [q["mae"]]), ("cônjuge de", p["conjuges"], q["conjuges"]), ("filho de", p["filhos"], q["filhos"])]
         for titulo, daqui, de_la in perto:
-            livres = [j for j in de_la if j and j not in usados and j not in b.vivas]
             for i in daqui:
                 if not i or i in pares or i in a.vivas:
                     continue
                 servem = []
-                for j in livres:
-                    d = [v for v in (longe(a.p[i][e], b.p[j][e]) for e in ("nasc", "morte")) if v is not None]
-                    # pai, mãe e cônjuge só há um. Filho de nome parecido pode ser outro irmão: o prenome tem que ser igual, e a data, perto
-                    if titulo == "filho de" and (max(d, default=0) > 2 or not {p for p, _ in a.p[i]["chaves"]} & {p for p, _ in b.p[j]["chaves"]}):
+                for j in de_la:
+                    if not j or j in usados or j in b.vivas or not bate(a.p[i]["chaves"], b.p[j]["chaves"]):
                         continue
-                    if j not in usados and bate(a.p[i]["chaves"], b.p[j]["chaves"]) and max(d, default=0) <= 12:
-                        servem.append((max(d, default=5), j))
+                    d = max((v for v in (longe(a.p[i][e], b.p[j][e]) for e in ("nasc", "morte")) if v is not None), default=None)
+                    # pai, mãe e cônjuge só há um. Filho de nome parecido pode ser outro irmão: o prenome tem que ser igual, e a data, perto
+                    if (d or 0) <= 12 if titulo != "filho de" else (d or 0) <= 2 and {n for n, _ in a.p[i]["chaves"]} & {n for n, _ in b.p[j]["chaves"]}:
+                        servem.append((5 if d is None else d, j))
                 servem.sort()
                 if servem and (len(servem) == 1 or servem[1][0] - servem[0][0] > 2):
-                    pares[i] = servem[0][1], [f"{titulo} {p['nome']}"]
-                    usados.add(servem[0][1])
-                    fila.append(i)
+                    junta(i, servem[0][1], [f"{titulo} {p['nome']}"])
     talvez = [(x, y, sim, nao) for (x, y), (_, sim, nao) in sorted(notas.items(), key=lambda n: -n[1][0]) if x not in pares and y not in usados]
     return pares, talvez
 
@@ -239,6 +258,11 @@ def diferencas(a, b, pares):
     so_b, briga, citados = [], [], set()
     volta, casais = {y: x for x, (y, _) in pares.items()}, set()
     for x, (y, _) in pares.items():
+        c, d = a.p[x]["codigo"], b.p[y]["codigo"]
+        if not bate(a.p[x]["chaves"], b.p[y]["chaves"]):
+            briga.append((0, x, f"o nome: na sua, {a.p[x]['nome']}; na outra, {b.p[y]['nome']}"))
+        if c and d and c != d:
+            briga.append((1, x, f"código do FamilySearch: na sua, {c}; na outra, {d}. Uma das fichas pode ter sido unida a outra"))
         for campo, titulo in (("pai", "o pai"), ("mae", "a mãe")):
             i, j = a.p[x][campo], b.p[y][campo]
             if j and j not in b.vivas and not i:
@@ -276,7 +300,7 @@ def diferencas(a, b, pares):
                     so_b.append((2, x, f"lugar do casamento com {a.p[i]['nome']}: {f['lugar']}"))
         tem = {nomes.limpo(n) for n in p["nomes"]}
         for n in q["nomes"]:
-            if nomes.limpo(n) not in tem:
+            if nomes.limpo(n) not in tem and bate(p["chaves"], q["chaves"]):
                 so_b.append((2, x, f"outra forma do nome: {n}"))
         for campo, titulo in (("conjuges", "cônjuge"), ("filhos", "filho")):
             for j in q[campo]:

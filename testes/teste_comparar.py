@@ -162,6 +162,25 @@ class QuemEQuem(ComArquivos):
         c = "H|Bento /Jatobá/|M|1850||1910|\nW|Rita /Sabiá/|F|||1921|", "H+W>"
         self.assertEqual(self.pares(a, c)[0], {"H": "H"})
 
+    def test_o_codigo_decide(self):
+        codigo, outro = "ABCD" + "-123", "WXYZ" + "-9Q8"  # inventados
+        a = self.grava("a.ged", "A1|Bento /Jatobá/|M|1850||1910|\nA2|Rita /Curió/|F|1855||1920|\nA3|Tomé /Ipê/|M|1840||1900|", "A1+A2>")
+        b = self.grava("b.ged", "B1|Benedito /Sabiá/|M|1862||Y|\nB2|Rita /Curió/|F|1855||1920|\nB3|Bento /Jatobá/|M|1850||1910|", "B3+B2>")
+        for arq, quem, c, campo in ((a, "A1", codigo, "_FSFTID"), (b, "B1", codigo, "_FID"), (a, "A2", codigo[::-1], "REFN"), (b, "B2", outro, "REFN")):
+            p = Path(arq)
+            p.write_text(p.read_text("utf-8").replace(f"0 @{quem}@ INDI\n", f"0 @{quem}@ INDI\n1 {campo} {c}\n"), "utf-8")
+        saida = self.roda(b, "--pares", com=a)
+        self.assertIn("na outra, Benedito Sabiá (1862 a ?). Combina: código do FamilySearch", saida)
+        self.assertIn("o nome: na sua, Bento Jatobá; na outra, Benedito Sabiá", saida)
+        self.assertNotIn("outra forma do nome", saida)
+
+    def test_codigo_diferente_e_aviso_de_uniao(self):
+        x, y = "ABCD" + "-123", "WXYZ" + "-9Q8"
+        a, b = (self.grava(n, "A|Bento /Jatobá/|M|1850||1910|", "") for n in ("a.ged", "b.ged"))
+        for arq, c in ((a, x), (b, y)):
+            Path(arq).write_text(Path(arq).read_text("utf-8").replace("@A@ INDI\n", f"@A@ INDI\n1 _FSFTID {c}\n"), "utf-8")
+        self.assertIn(f"código do FamilySearch: na sua, {x}; na outra, {y}. Uma das fichas pode ter sido unida", self.roda(b, com=a))
+
     def test_a_outra_tem_a_pessoa_duas_vezes(self):
         a = "A|Bento /Jatobá/|M|1850||1910|", ""
         b = "B|Bento /Jatobá/|M|1850||1910|\nC|Bento /Jatobá/|M|1850||1910|", ""
