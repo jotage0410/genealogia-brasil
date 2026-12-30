@@ -10,6 +10,7 @@ from unittest import mock
 
 RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ / "ferramentas"))
+import arquivos  # noqa: E402
 import faltam  # noqa: E402
 import lancar  # noqa: E402
 
@@ -202,6 +203,53 @@ class TextoPronto(Base):
             f.acha("Bento Jatobá")
         with self.assertRaisesRegex(SystemExit, "não está na fila"):
             f.acha("Clara Jatobá")  # está viva
+
+
+class PapeisGuardados(Base):
+    """O papel que está em arquivos.csv e ninguém pôs na árvore."""
+
+    def fontes(self, *pessoas, documentos=(), pos=2, **campos):
+        linha = {**dict.fromkeys(arquivos.COLUNAS, ""), "arquivo": "evidencias/x.jpg", "ano": "1880", "tipo": "batismo", "pessoas": "Bento Jathobá|Tomé Jatobá", "lugar": "Vila do Ipê", "lido": "imagem", **campos}
+        self.grava(CLARA, *(pessoas or (BENTO, ficha(4, "Tomé Jatobá", {"ano": 1850}, {"ano": 1910}))), documentos=documentos)
+        self.indice = lancar.Fila(self.dados, hoje=2026, indice=[linha])
+        return [i for i in self.indice.pessoas[pos] if i["tipo"] == "fonte"]
+
+    def test_vira_fonte_na_ficha_de_cada_um(self):
+        dele, do_pai = self.fontes()[0], self.fontes(pos=4)[0]
+        self.assertEqual(dele["titulo"], "Fonte: Batismo de Bento Jathobá, Vila do Ipê, 1880")  # como está no papel, e acha com a grafia antiga
+        self.assertEqual((dict(dele["campos"])["Marcar"], dict(do_pai["campos"])["Marcar"]), ("nome, sexo e batismo", "nome"))
+        self.assertIn("Confira se é mesmo desta pessoa", dele["dica"])
+        self.assertIn("Batismo de Bento Jathobá", dict(next(i for i in self.indice.pessoas[2] if i["codigo"] == "D1")["campos"])["Motivo"])
+
+    def test_papel_que_ja_esta_na_arvore_nao_repete(self):
+        self.assertEqual(len(self.fontes(BENTO, documentos=[{**BATISMO, "foto": "x.jpg"}])), 1)
+        self.assertEqual(len(self.fontes(BENTO, documentos=[BATISMO], link=BATISMO["link"])), 1)
+
+    def test_foto_livro_e_papel_de_outro_tempo_ficam_de_fora(self):
+        for campos in ({"tipo": "foto"}, {"tipo": "índice"}, {"ano": "1790"}, {"ano": "2015"}, {"pessoas": "Rita Curió"}):
+            with self.subTest(campos=campos):
+                self.assertEqual(self.fontes(**campos), [])
+
+    def test_xara_fica_como_provavel(self):
+        avo = ficha(4, "Bento Jatobá", {"ano": 1850}, {"ano": 1910})
+        i = self.fontes(BENTO, avo, ano="1900", tipo="escritura")[0]
+        self.assertEqual(i["grupo"], "B")
+        self.assertIn("veja de quem é o papel", i["dica"])
+
+    def test_registro_de_gente_viva_nao_entra(self):
+        self.assertEqual(self.fontes(ano="1948", pessoas="Clara Jatobá|Bento Jatobá"), [])
+        self.assertEqual(self.fontes(ano="1945", pessoas="Otília Jatobá|Bento Jatobá"), [])  # não está na árvore e pode estar viva
+        i = self.fontes(ano="1950", tipo="óbito", pessoas="Bento Jatobá|Clara Jatobá", resumo="Deixa a filha Clara.")[0]
+        self.assertNotIn("Clara", json.dumps(i, ensure_ascii=False))
+
+    def test_o_indice_sai_da_pasta_da_familia(self):
+        self.dados = self.casa / "arvore" / "dados"
+        self.dados.mkdir(parents=True)
+        self.grava(CLARA, BENTO)
+        arquivos.gravar(self.casa, [{"arquivo": "evidencias/x.jpg", "ano": "c1880", "tipo": "batismo", "pessoas": "Bento Jatobá", "lido": "índice"}])
+        saida = self.roda("ficha", "Bento")
+        self.assertIn("[F1] Fonte: Batismo de Bento Jatobá, cerca de 1880 (provado)", saida)
+        self.assertIn("Visto só no índice ou no resumo, sem abrir a imagem.", saida)
 
 
 class NoDiario(Base):
