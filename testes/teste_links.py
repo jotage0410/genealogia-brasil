@@ -116,14 +116,32 @@ class Receitas(Base):
             self.assertEqual(b["Folha inteira"]["q.text"], '+"Bento Jatobá" +Ipê')  # a mãe da noiva é Joana Ipê
             self.assertEqual((b["Pelos filhos do casal"]["q.fatherSurname"], b["Pelos filhos do casal"]["q.motherGivenName"]), ("Jatobá", "Rita"))
 
+    def test_obito_de_mulher_com_o_nome_de_casada_e_pelo_marido(self):
+        b = self.buscas(3, "óbito", BENTO, RITA)
+        self.assertEqual((b["Com o sobrenome do marido"]["q.givenName"], b["Com o sobrenome do marido"]["q.surname"]), ("Rita", "Jatobá"))
+        self.assertEqual({k: b["Pelo marido"][k] for k in ("q.givenName", "q.surname", "q.anyPlace")}, {"q.givenName": "Bento", "q.surname": "Jatobá", "q.anyPlace": "Bahia, Brasil"})
+        self.assertNotIn("q.deathLikeDate.from", b["Pelo marido"])  # o ano também pode estar errado
+        self.assertEqual(b["Cemitérios do Brasil"]["f.collectionId"], "2137269")
+        self.assertNotIn("Com o sobrenome do marido", self.buscas(2, "óbito", BENTO, RITA))
+
+    def test_obito_que_o_indice_pos_no_nome_do_pai_ou_da_mae(self):
+        b = self.buscas(2, "óbito", BENTO, RITA, *AVOS)["Pelo sobrenome e pelos pais"]
+        self.assertEqual({k: v for k, v in b.items() if k != "site"}, {"q.surname": "Jatobá", "q.fatherGivenName": "Simão", "q.motherGivenName": "Ana", "q.anyPlace": "Bahia, Brasil"})
+        antigo = ficha(2, "Bento Jatobá", {"ano": 1810}, {"ano": 1870, "texto": "1870", "lugar": "ipe"})
+        self.assertNotIn("Pelo sobrenome e pelos pais", self.buscas(2, "óbito", antigo, *AVOS))
+
+    def test_sem_conjuge_o_obito_sai_pelo_filho(self):
+        b = self.buscas(4, "óbito", BENTO, AVOS[0])
+        self.assertEqual(b["Pelo filho"]["q.givenName"], "Bento")
+        self.assertIn("Pela filha", self.buscas(6, "óbito", RITA, AVOS[2]))
+
     def test_sigla_do_estado_vira_nome(self):
-        self.assertEqual(self.buscas(2, "nascimento", ficha(2, "Bento Jatobá", {"ano": 1880, "lugar": "santos"}, {"ano": 1950}))["Pelo nome"]["q.birthLikePlace"], "Santos, Sao Paulo, Brasil")
+        self.assertEqual(self.buscas(2, "óbito", ficha(2, "Bento Jatobá", {"ano": 1880}, {"ano": 1950, "lugar": "santos"}))["Pelo nome"]["q.deathLikePlace"], "Santos, Sao Paulo, Brasil")
 
     def test_no_maximo_cinco(self):
         self.grava()
         for i in faltam.da_arvore(EXEMPLO, hoje=2026)["papeis"]:
-            if i["fato"] in links.RECEITAS:
-                self.assertLessEqual(len(links.links(links.da_arvore(faltam.Arvore(EXEMPLO, 2026), i["pos"], i["fato"]))), 5)
+            self.assertLessEqual(len(links.links(links.da_arvore(faltam.Arvore(EXEMPLO, 2026), i["pos"], i["fato"]))), 5)
 
 
 class GenteViva(Base):
@@ -134,6 +152,13 @@ class GenteViva(Base):
         for nome in vivos:
             self.assertNotIn(nome, texto)
             self.assertNotIn(links.quote(nome), texto)
+
+    def test_viuva_viva_nao_entra_no_obito_do_marido(self):
+        b = self.buscas(2, "óbito", ficha(1, "Clara Jatobá", {"ano": 1970}, vivo=True), ficha(2, "Bento Jatobá", {"ano": 1938}, {"ano": 2001}), ficha(3, "Rita Curió", {"ano": 1940}, vivo=True))
+        self.assertNotIn("Pela mulher", b)
+        self.assertEqual(b["Folha inteira"]["q.text"], '+"Bento Jatobá"')
+        self.assertNotIn("Rita", str(b))
+        self.assertNotIn("Clara", str(b))
 
     def test_irmaos_que_podem_estar_vivos_ficam_fora_dos_anos(self):
         casa = [ficha(1, "Clara Jatobá", {"ano": 1960}, vivo=True), *AVOS[:2]]

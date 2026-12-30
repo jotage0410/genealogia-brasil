@@ -33,6 +33,7 @@ CASA = AQUI.parent / "minha-familia"
 # https://developers.familysearch.org/main/docs/query-terms (lido em 30/12/2026)
 REGISTROS = "https://www.familysearch.org/pt/search/record/results"
 FOLHA = "https://www.familysearch.org/pt/search/full-text/results"
+CEMITERIOS = "2137269"  # a coleção "Brasil, Registros de Cemitérios, 1799-2024"
 SITES = {REGISTROS: "FamilySearch, registros", FOLHA: "FamilySearch, texto completo"}
 # No meio do nome, isto ainda é prenome: "Maria da Conceição Jatobá", "João Batista Jatobá"
 DEVOCAO = set("conceicao dores carmo gloria graca gracas rosario socorro penha luz lourdes fatima cassia aparecida anjos neves nazare piedade assuncao natividade ascensao encarnacao "
@@ -165,7 +166,32 @@ def casamento(c):
     return r
 
 
-RECEITAS = {"nascimento": nascimento, "casamento": casamento}
+def obito(c):
+    quando, onde = anos("death", c.de, c.ate), {"q.deathLikePlace": c.lugar} if c.lugar else c.pais
+    (prenome, sobrenome), par, r = separa(c.quem), separa(c.par), []
+    no_estado = {"q.anyPlace": c.estado} if c.estado else c.pais
+    if sobrenome:
+        r.append(("Pelo nome", "" if c.lugar else "no Brasil todo, porque falta o lugar", endereco(REGISTROS, {**campos(c.quem), **quando, **onde})))
+    if c.mulher and par[1] and nomes.limpo(par[1]) != nomes.limpo(sobrenome):
+        r.append((f"Com o sobrenome do marido ({prenome} {par[1]})", "casada, ela costuma estar assim",
+                  endereco(REGISTROS, {"q.givenName": prenome, "q.surname": par[1], "q.spouseGivenName": par[0], **quando, **onde})))
+    parentes = (("Pelo marido" if c.mulher else "Pela mulher", c.par), ("Pelo filho", c.filho), ("Pela filha", c.filha))
+    for rotulo, parente in [x for x in parentes if separa(x[1])[1]][:1]:
+        r.append((f"{rotulo} ({limpa(parente)})", "acha o papel em que o índice errou o nome de quem morreu",
+                  endereco(REGISTROS, {**campos(parente), **no_estado})))
+    if sobrenome and c.brasil and (c.ate or 1900) >= 1900:
+        r.append(("Cemitérios do Brasil", "o sepultamento traz o dia. Ano e idade podem estar trocados",
+                  endereco(REGISTROS, {**campos(c.quem), **quando, "q.deathLikePlace": c.lugar, "f.collectionId": CEMITERIOS})))
+    if sobrenome:
+        r.append(folha(c.estado, limpa(c.quem), par[1] or par[0], "traz também inventário e escritura"))
+    do_pai, da_mae = separa(c.pai)[0], separa(c.mae)[0]
+    if sobrenome and (do_pai or da_mae) and (c.ate or 1900) >= 1889:  # antes do cartório, óbito de adulto quase nunca diz os pais
+        r.append(("Pelo sobrenome e pelos pais", "o índice às vezes põe o nome do pai ou da mãe no lugar do de quem morreu",
+                  endereco(REGISTROS, {"q.surname": sobrenome, "q.fatherGivenName": do_pai, "q.motherGivenName": da_mae, **no_estado})))
+    return r
+
+
+RECEITAS = {"nascimento": nascimento, "casamento": casamento, "óbito": obito}
 
 
 def links(c):
@@ -183,10 +209,10 @@ def caso(fato, hoje, lugar=None, **mais):
     if uf and len(regiao) == 2:
         regiao = faltam.UFS[regiao.lower()].replace("-", " ").title()
     brasil = ["Brasil"] if uf and "brasil" not in nomes.limpo(regiao) else []
-    vazio = dict.fromkeys("quem pai mae noivo noiva mae_da_noiva de ate".split(), "")
-    return SimpleNamespace(**{**vazio, "outros": [], **mais}, fato=fato, limite=hoje - nomes.VIVO,
+    vazio = dict.fromkeys("quem pai mae par filho filha noivo noiva mae_da_noiva de ate".split(), "")
+    return SimpleNamespace(**{**vazio, "outros": [], "mulher": False, **mais}, fato=fato, limite=hoje - nomes.VIVO,
                            cidade=cidade, lugar=", ".join(filter(None, [cidade, regiao, *brasil])), estado=", ".join([regiao, *brasil]) if regiao else "",
-                           pais={} if cidade or regiao else {"f.recordCountry": "Brazil"})
+                           brasil=uf is not None, pais={} if cidade or regiao else {"f.recordCountry": "Brazil"})
 
 
 def da_arvore(a, pos, fato):
@@ -195,16 +221,21 @@ def da_arvore(a, pos, fato):
         d = a.dono(q)
         return str(a.p[d].get("nome") or "") if q > 0 and d in a.p and d not in a.vivas and not a.e_fora(q) else ""
 
+    def mulher(q):
+        return a.p.get(a.dono(q), {}).get("sexo") == "F" or q > 1 and q % 2 == 1
     de, ate, _, lugar = faltam.janela(a, pos, fato)
     ele, ela = (pos & ~1, pos | 1) if pos > 1 else (0, 0)
-    return caso(fato, a.hoje, lugar, de=de, ate=ate, quem=nome(pos), outros=a.nomes(pos)[1:],
-                pai=nome(2 * pos), mae=nome(2 * pos + 1), noivo=nome(ele), noiva=nome(ela), mae_da_noiva=nome(2 * ela + 1))
+    return caso(fato, a.hoje, lugar, de=de, ate=ate, quem=nome(pos), outros=a.nomes(pos)[1:], mulher=mulher(pos),
+                pai=nome(2 * pos), mae=nome(2 * pos + 1), par=nome(pos ^ 1), **{"filha" if mulher(pos >> 1) else "filho": nome(pos >> 1)},
+                noivo=nome(ele), noiva=nome(ela), mae_da_noiva=nome(2 * ela + 1))
 
 
 # ---------- o que a pessoa lê ----------
 
 def onde_foi(url):
     """O nome do site, como vai no diário de buscas."""
+    if CEMITERIOS in url:
+        return "FamilySearch, cemitérios"
     return next(nome for site, nome in SITES.items() if url.startswith(site))
 
 
@@ -251,7 +282,7 @@ def com_arvore(o, hoje, da_casa):
         sys.exit(f"Não achei {o.dados / 'pessoas.json'}. A árvore se monta em ferramentas/arvore/monta.py")
     a = faltam.Arvore(o.dados, hoje)
     r = faltam.da_arvore(o.dados, arquivos.ler(CASA) if da_casa else [], buscas.ler(buscas.DIARIO) if da_casa else [], hoje)
-    itens = [i for i in r["papeis"] if i["fato"] in RECEITAS]
+    itens = r["papeis"]
     if o.pessoa:
         quem = [p["pos"] for p in r["pessoas"] if faltam.tem_nome([p["nome"]], o.pessoa) or faltam.tem_nome([o.pessoa], p["nome"])]
         if not quem:
