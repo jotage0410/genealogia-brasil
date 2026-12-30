@@ -6,6 +6,7 @@ de quem, como ele foi lido e quantos são diferentes de verdade: o índice e a i
 
   python3 ferramentas/provas.py                          o que pode subir de nível, o que falta conferir, o que tem um papel só
   python3 ferramentas/provas.py --pessoa "Bento Jatobá"  os papéis dos passos de uma pessoa: para o filho e para os pais
+  python3 ferramentas/provas.py --ate "Simão Jatobá"     o caminho inteiro até um antepassado, e o passo que segura tudo
   python3 ferramentas/provas.py --dados exemplo/arvore/dados
 
 Lê minha-familia/arvore/dados/, arquivos.csv e buscas.csv. Não muda nenhum arquivo e não acessa a internet. De gente viva,
@@ -13,6 +14,7 @@ nem o nome. Quem decide o nível é você, com a imagem aberta: o script não sa
 """
 import argparse
 import datetime
+import itertools
 import re
 import sys
 from pathlib import Path
@@ -282,6 +284,17 @@ class Provas:
                         r.append({"parente": "mãe" if g % 2 else "pai", "filho": self.a.nome(c), "nome": self.escrito(c, d, x), "titulo": self.titulo(d), "lido": leitura(d)[0]})
         return r
 
+    def caminhos(self, d, vistos=()):
+        """As posições de cada passo, da raiz até a pessoa. Com casamento entre parentes há mais de um caminho."""
+        lugares = self.lugares.get(d, [d])
+        if 1 in lugares:
+            yield []
+        for q in lugares:
+            c = self.a.dono(q >> 1) if q > 1 else d
+            if c not in (*vistos, d):
+                for antes in self.caminhos(c, (*vistos, d)):
+                    yield [*antes, q]
+
 
 # ---------- o que a pessoa lê ----------
 
@@ -343,28 +356,58 @@ def resumo(titulo, passos, novos, quantos):
     return [*r, "", "Quem decide é você, com a imagem aberta. O script não sabe se o papel é de um homônimo."]
 
 
+def caminho(prov, posicoes):
+    """(quanto vale, linhas). O caminho vale o que vale o passo mais fraco."""
+    a, r, vale, mortos = prov.a, [], [], set(prov.passos())
+    for n, q in enumerate(posicoes, 1):
+        if q not in a.p:
+            vale.append((-1, 0, n, None))
+            r.append(f"  {n}. Falta uma pessoa aqui: a posição {q} não está na árvore.")
+        elif q not in mortos:
+            nivel = a.p[q].get("nivel") if a.p[q].get("nivel") in FORCA else "certo"
+            vale.append((FORCA[nivel], 9, n, None))
+            r.append(f"  {n}. Passo de gente viva: {NIVEL[nivel]}. Quem sabe é a família.")
+        else:
+            p = prov.passo(q)
+            vale.append((FORCA[p["nivel"]], sum(x["firme"] for x in p["papeis"]), n, p))
+            r += [f"  {n}. {fala(p)}: {NIVEL[p['nivel']]}.", *os_papeis(p)]
+    forca, firmes, n, p = min(vale, key=lambda x: x[:3])
+    nota = {2: "provável", 1: "memória da família", 0: "pista"}.get(forca, "nada ainda, porque falta gente no meio")
+    nota = "Todos estão provados ou certos." if forca == 3 else f"O caminho vale o que vale o passo mais fraco: {nota}."
+    r = [f"{len(posicoes)} {'passo' if len(posicoes) == 1 else 'passos'}. {nota}", *r]
+    return (forca, firmes), r + ([f"  {'O passo com menos papel' if forca == 3 else 'O passo que segura tudo'} é o {n}, {fala(p)}.", *notas(p, "contra", "falta", "ajudam")] if p else [])
+
+
 def main(argv=None, hoje=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--dados", type=Path, default=CASA / "arvore" / "dados", help="pasta com pessoas.json")
     ap.add_argument("--quantos", type=int, default=8, help="quantos mostrar em cada lista (8)")
-    ap.add_argument("--pessoa", help="os papéis dos passos de uma pessoa")
+    modo = ap.add_mutually_exclusive_group()
+    modo.add_argument("--pessoa", help="os papéis dos passos de uma pessoa")
+    modo.add_argument("--ate", help="o caminho inteiro até um antepassado")
     o = ap.parse_args(argv)
     if not (o.dados / "pessoas.json").is_file():
         sys.exit(f"Não achei {o.dados / 'pessoas.json'}. Este script lê a árvore: veja ferramentas/arvore/README.md")
     da_casa = o.dados.resolve() == (CASA / "arvore" / "dados").resolve()
     prov = Provas(o.dados, hoje or datetime.date.today().year, *((arquivos.ler(CASA), buscas.ler(buscas.DIARIO)) if da_casa else ()))
-    a, partes = prov.a, []
-    if not o.pessoa:
-        print("\n".join(resumo(a.titulo, [prov.passo(q) for q in prov.passos()], prov.fora_da_arvore(), max(o.quantos, 1))))
+    a, nome, partes, quantos = prov.a, o.pessoa or o.ate, [], max(o.quantos, 1)
+    if not nome:
+        print("\n".join(resumo(a.titulo, [prov.passo(q) for q in prov.passos()], prov.fora_da_arvore(), quantos)))
         return
-    quem = [q for q in a.mortos() if q > 1 and faltam.tem_nome([o.pessoa], " ".join(a.nomes(q)))]
+    quem = [q for q in a.mortos() if q > 1 and faltam.tem_nome([nome], " ".join(a.nomes(q)))]
     if not quem:
-        sys.exit(f"\"{o.pessoa}\" não está entre os antepassados que já morreram desta família.")
+        sys.exit(f"\"{nome}\" não está entre os antepassados que já morreram desta família.")
     mortos = set(prov.passos())
     for d in quem:
-        for p in map(prov.passo, [q for q in (*prov.lugares[d], 2 * d, 2 * d + 1) if q in mortos]):
-            resolvido = FORCA[p["nivel"]] == 3 and not situacao(p)
-            partes.append([f"{fala(p)}: {NIVEL[p['nivel']]}.", *os_papeis(p), *notas(p, "por_que", "contra", "falta", *([] if resolvido else ["ajudam"]))])
+        if o.ate:
+            todos = sorted((caminho(prov, x) for x in itertools.islice(prov.caminhos(d), 50) if x), key=lambda x: x[0], reverse=True)
+            dois_ramos = ["Está em mais de um ramo. Basta um caminho ficar de pé; o melhor vem primeiro."] if len(todos) > 1 else []
+            partes.append([f"ATÉ {a.nome(d)}" + (f" ({a.p[d]['anos']})" if a.p[d].get("anos") else ""), *dois_ramos])
+            partes += [linhas for _, linhas in todos[:quantos]]
+        else:
+            for p in map(prov.passo, [q for q in (*prov.lugares[d], 2 * d, 2 * d + 1) if q in mortos]):
+                resolvido = FORCA[p["nivel"]] == 3 and not situacao(p)
+                partes.append([f"{fala(p)}: {NIVEL[p['nivel']]}.", *os_papeis(p), *notas(p, "por_que", "contra", "falta", *([] if resolvido else ["ajudam"]))])
     print("\n\n".join("\n".join(x) for x in partes) or "Os passos desta pessoa são de gente viva: quem sabe é a família.")
 
 

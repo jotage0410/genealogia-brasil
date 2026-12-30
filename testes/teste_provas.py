@@ -1,4 +1,4 @@
-"""provas.py: que papel diz quem é filho de quem, e quantos são diferentes. As famílias são inventadas."""
+"""provas.py: que papel diz quem é filho de quem, quantos são diferentes e quanto vale o caminho. As famílias são inventadas."""
 import contextlib
 import io
 import json
@@ -225,13 +225,45 @@ class AindaForaDaArvore(Base):
             self.assertEqual([x["nome"] for x in p.fora_da_arvore()], [certo], (nasceu, papel_dele))
 
 
-class PapelQueFalta(Base):
+class Caminho(Base):
+    BATISMO = papel("Batismo de Bento", "batismo", {"o batizado": 4, "pai": 8})
+
+    def test_vale_o_passo_mais_fraco(self):
+        self.grava([{**x, "nivel": "pista", "passo": {"falta": "O batismo de Simão."}} if x["pos"] == 16 else x for x in FAMILIA], [self.BATISMO])
+        s = self.roda("--ate", "Gaspar Jatobá")
+        self.assertIn("ATÉ Gaspar Jatobá (1820 a 1890)\n\n4 passos. O caminho vale o que vale o passo mais fraco: pista.\n", s)
+        self.assertIn('  3. Simão Jatobá, pai de Bento Jatobá: provado.\n     Batismo de Bento (1880), lido na imagem: "pai"\n  4. Gaspar Jatobá, pai de Simão Jatobá: pista.\n     Nenhum papel guardado diz isso.\n', s)
+        self.assertIn("  O passo que segura tudo é o 4, Gaspar Jatobá, pai de Simão Jatobá.\n     Falta: O batismo de Simão.\n", s)
+
+    def test_tudo_provado_aponta_o_que_tem_menos_papel(self):
+        self.grava([{**x, "nivel": None} if x["pos"] == 2 else x for x in FAMILIA], [self.BATISMO])
+        s = self.roda("--ate", "Gaspar Jatobá")
+        self.assertIn("4 passos. Todos estão provados ou certos.", s)
+        self.assertIn("  O passo com menos papel é o 4, Gaspar Jatobá, pai de Simão Jatobá.", s)
+
+    def test_falta_gente_no_meio(self):
+        self.grava([x for x in FAMILIA if x["pos"] != 8], [])
+        s = self.roda("--ate", "Gaspar Jatobá")
+        self.assertIn("  3. Falta uma pessoa aqui: a posição 8 não está na árvore.", s)
+        self.assertIn("mais fraco: nada ainda, porque falta gente no meio.", s)
+
     def test_papel_que_pode_resolver(self):
-        p = self.grava(FAMILIA, [papel("Batismo de Bento", "batismo", {"o batizado": 4, "pai": 8})])
+        p = self.grava(FAMILIA, [self.BATISMO])
         self.assertEqual(p.passo(8)["nao_dizem"], [])
         ajudam = p.passo(16)["ajudam"]
         self.assertTrue(ajudam and all("Simão" in x or "Bento" in x for x in ajudam), ajudam)
         self.assertNotIn("Casamento de Simão Jatobá com Joana", " ".join(p.ajudam.get(8, []) + p.ajudam.get(9, [])), "o casamento não diz que filhos os noivos tiveram")
+
+    def test_mesma_pessoa_em_dois_ramos(self):
+        self.grava([gente(1, "Clara Jatobá"), gente(2, "Davi Jatobá", nivel="pista"), gente(3, "Rosa Ipê"), gente(4, "Bento Jatobá"), gente(6, "Bento Jatobá", mesmo_que=4), gente(8, "Simão Jatobá")])
+        s = self.roda("--ate", "Simão Jatobá")
+        self.assertIn("Está em mais de um ramo. Basta um caminho ficar de pé; o melhor vem primeiro.", s)
+        self.assertLess(s.index("Todos estão provados"), s.index("mais fraco: pista"))
+        self.assertEqual(s.count("3 passos."), 2)
+
+    def test_mesmo_que_em_roda_nao_trava(self):
+        p = self.grava([gente(1, "Clara Jatobá"), gente(2, "Davi Jatobá", mesmo_que=8), gente(4, "Bento Jatobá"), gente(8, "Simão Jatobá")])
+        self.assertEqual(list(p.caminhos(8)), [[2]])
 
 
 class GenteViva(Base):
@@ -239,7 +271,7 @@ class GenteViva(Base):
         docs = [papel("Nascimento de Davi Jatobá", "nascimento", {"o registrado": 2, "pai": 4, "mãe": 5, "avô paterno": 8}, ano=1950), papel("Casamento", "casamento", {"o noivo": 4, "pai do noivo": 8}, ano=1905),
                 papel("Festa da Clara Jatobá", "foto", {"padrinho": 4, "testemunha": 8}, ano=1990)]
         self.grava([{**x, "passo": {"por_que": "Quem contou foi Davi Jatobá.", "docs": ["festa-da-clara-jatobá"]}} if x["pos"] in (8, 9) else x for x in FAMILIA], docs)
-        for args in ([], ["--pessoa", "Simão Jatobá"], ["--pessoa", "Joana Bem-te-vi"]):
+        for args in ([], ["--pessoa", "Simão Jatobá"], ["--pessoa", "Joana Bem-te-vi"], ["--ate", "Gaspar Jatobá"], ["--ate", "Bento Jatobá"]):
             s = self.roda(*args)
             self.assertNotRegex(s, "Davi|Clara", args)
         self.assertIn('     Papel de uma pessoa viva (1950), lido na imagem: "avô paterno"', self.roda("--pessoa", "Simão Jatobá"))
