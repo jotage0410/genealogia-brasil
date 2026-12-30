@@ -258,7 +258,7 @@ class NoDiario(Base):
 
     def test_ficha_nova_do_comeco_ao_fim(self):
         self.grava(CLARA, BENTO, documentos=[BATISMO])
-        with self.assertRaisesRegex(SystemExit, "diga o código"):
+        with self.assertRaisesRegex(SystemExit, "Diga o código"):
             self.roda("feito", "Bento", "P")
         self.assertFalse(self.diario.exists())
         saida = self.roda("feito", "Bento", "P", "D1", "--codigo", CODIGO.lower(), "--dia", "28/12/2026")
@@ -273,6 +273,15 @@ class NoDiario(Base):
         self.assertIn("está completa", self.roda("feito", "Bento", "tudo"))
         self.assertEqual([x.split("|")[1].strip() for x in self.linhas()], ["1", "2", "3", "4", "5"])
         self.assertIn("0 pessoas têm novidade", self.roda())
+
+    def test_ficha_que_outro_parente_ja_tinha_feito(self):
+        self.grava(CLARA, BENTO)
+        self.roda("feito", "Bento", "P", "--ja-estava", "--codigo", CODIGO)
+        self.assertIn(CODIGO, self.roda("ficha", "Bento"))
+        with self.assertRaisesRegex(SystemExit, "O que havia antes em D1"):  # não é ficha vazia: pode haver data lá
+            self.roda("feito", "Bento", "D1")
+        self.grava(CLARA, {**BENTO, "id": CODIGO})
+        self.assertIn("Ligar como pai", self.roda("ficha", "Bento"))
 
     def test_ficha_que_ja_existia_exige_o_valor_de_antes(self):
         self.grava(CLARA, {**BENTO, "id": CODIGO}, documentos=[BATISMO])

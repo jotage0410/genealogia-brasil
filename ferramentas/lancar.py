@@ -7,6 +7,7 @@
   python3 ferramentas/lancar.py pagina           uma página com botão de copiar em cada campo, para a pessoa lançar ela mesma
   python3 ferramentas/lancar.py feito "NOME" D1 F1 --antes "1850"      anota no diário o que entrou, com o valor de antes
   python3 ferramentas/lancar.py feito "NOME" tudo --codigo CÓDIGO      a ficha era nova: guarda o código que o site deu
+  python3 ferramentas/lancar.py feito "NOME" P --ja-estava --codigo CÓDIGO      outro parente já tinha feito a ficha
 
 Lê a árvore (minha-familia/arvore/dados/) e o índice de papéis (minha-familia/arquivos.csv). Só escreve no diário,
 minha-familia/LANCAMENTOS.md, e na página, minha-familia/lancar.html. Não acessa a internet e não escreve no site: quem
@@ -48,6 +49,7 @@ NASCE, BATIZA, MORRE = (re.compile(x, re.I) for x in (r"(?:nasce|nasceu)\b", r"(
 DO_FILHO = re.compile(r"(?:batiza|registra|enterra|perde|casa a)\b.*\b(?:filh|net)[oa]", re.I)  # é da vida do filho, e não um evento dela
 ORDEM = "PLNDFEAH"
 # O que havia antes, quando não há dúvida. Data, nome, alerta e história podem estar escritos: aí é preciso olhar
+JA_ESTAVA = "já estava assim"
 ANTES = {"P": "não existia", "L": "sem ligação", "F": "sem esta fonte", "E": "sem este evento"}
 # Em arquivos.csv: o que não é registro de ninguém, e o papel de quem vem primeiro na linha
 SEM_FONTE = {"foto", "retrato", "audio", "conversa", "livro", "indice"}
@@ -209,7 +211,7 @@ class Fila:
 
     def codigo(self, pos):
         """O código do site: o da árvore ou, para ficha criada agora, o que ficou no diário."""
-        do_diario = (CODIGO.search(x["Ficha"].rpartition("(")[2]) for x in reversed(getattr(self, "linhas", {}).get(pos, [])))
+        do_diario = (CODIGO.search(x["Ficha"].rpartition("(")[2]) for x in reversed(self.linhas.get(pos, [])))
         return self._na_arvore(pos) or next((m.group() for m in do_diario if m), "")
 
     def _e_dela(self, celula, pos):
@@ -220,9 +222,14 @@ class Fila:
         dela = nomes.limpo(self.a.nome(pos))
         return nomes.limpo(nome) == dela and (self.xaras.count(dela) == 1 or bool(anos.strip()) and nomes.limpo(anos) == nomes.limpo(str(self.a.p[pos].get("anos") or "")))
 
+    def _entrou(self, pos):
+        """A linha do diário que diz como a ficha entrou: criada agora, ou achada pronta. Aí a ligação ainda pode faltar, mesmo já havendo código."""
+        return next((x for x in self.linhas.get(pos, []) if nomes.limpo(x["Mudança"]) == nomes.limpo(f"Ficha de {self.a.nome(pos)}")), None)
+
     def _criada(self, pos):
-        """A ficha foi criada por aqui? Então a ligação e os dados ainda podem faltar, mesmo já tendo código."""
-        return any(nomes.limpo(x["Mudança"]) == nomes.limpo(f"Ficha de {self.a.nome(pos)}") for x in self.linhas.get(pos, []))
+        """A ficha foi criada por aqui, vazia? Na que outro parente fez, os campos podem estar escritos."""
+        x = self._entrou(pos)
+        return bool(x) and x["Antes"] != JA_ESTAVA
 
     def acha(self, texto):
         """A posição de quem a pessoa pediu: pelo nome, por parte dele, pelo código do site ou pelo número da posição."""
@@ -283,11 +290,11 @@ class Fila:
                 item("D", "dado", f"{tipo} de {nome}", [("Data", quando), ("Local", onde), ("Motivo", self._porque(dict.fromkeys(donos)))],
                      "Escolha a data e o lugar na lista que o site abre embaixo do campo. Sem isso, não grava.", grupo if donos else "B")
 
-        if not self._na_arvore(pos) or self._criada(pos):
+        if not self._na_arvore(pos) or self._entrou(pos):
             item("P", "ficha nova", f"Ficha de {nome}", [("Nome", nome), ("Sexo", {"M": "masculino", "F": "feminino"}.get(p.get("sexo"), ""))],
                  "Procure antes se já existe (roteiro ja-existe). Só crie se não houver.")
         filho = self.a.dono(pos >> 1)
-        if pos > 1 and filho in self.a.p and (not (self._na_arvore(pos) and self._na_arvore(filho)) or self._criada(pos) or self._criada(filho)):
+        if pos > 1 and filho in self.a.p and (not (self._na_arvore(pos) and self._na_arvore(filho)) or self._entrou(pos) or self._entrou(filho)):
             vivo = filho in self.a.vivas
             parentesco = "mãe" if pos % 2 else "pai"
             item("L", "ligação", f"Ligar como {parentesco} de {'uma pessoa viva' if vivo else self.a.nome(filho)}",
@@ -450,9 +457,9 @@ def mostra_ficha(fila, pos):
         r.append(f"\n[{i['codigo']}] {i['titulo']} ({GRUPOS[i['grupo']]})")
         if i["mudou"]:
             r.append(f"    Mudou. {o_que_mudou(i)}")
-        for rotulo, valor in i["campos"]:
-            linhas = [x for x in valor.splitlines() if x]
-            r += [f"    {rotulo}: {valor}"] if len(linhas) == 1 else [f"    {rotulo}:", *(f"      {x}" for x in linhas)]
+        for rotulo, texto in i["campos"]:
+            linhas = [x for x in texto.splitlines() if x]
+            r += [f"    {rotulo}: {texto}"] if len(linhas) == 1 else [f"    {rotulo}:", *(f"      {x}" for x in linhas)]
         if i["dica"]:
             r.append(f"    Atenção: {i['dica']}")
     if itens:
@@ -527,12 +534,12 @@ def cmd_feito(o):
         if not itens:
             sys.exit(f"Não falta nada de {fila.a.nome(pos)}: está tudo no diário.")
         era_nova = "P" in {i["codigo"] for i in itens}
-        antes = {i["codigo"]: "já estava assim" if o.ja_estava else i["mudou"] or ANTES.get(i["letra"]) or o.antes or ("vazio" if era_nova or fila._criada(pos) else "") for i in itens}
+        antes = {i["codigo"]: JA_ESTAVA if o.ja_estava else i["mudou"] or ANTES.get(i["letra"]) or o.antes or ("vazio" if era_nova or fila._criada(pos) else "") for i in itens}
         sem = [c for c, x in antes.items() if not x]
         if sem:
             sys.exit(f"O que havia antes em {', '.join(sem)}? Repita com --antes \"o valor\", ou --antes vazio. É isso que permite desfazer.")
-        if "P" in antes and not novo and not o.ja_estava:
-            sys.exit("A ficha é nova: diga o código que o site deu, com --codigo.")
+        if era_nova and not novo:
+            sys.exit("Diga o código que o site deu à ficha, com --codigo.")
         quem = fila.quem(pos) if not novo else fila.quem(pos).rpartition(" (")[0] + f" ({novo})"
         linhas = []
         for i in itens:
