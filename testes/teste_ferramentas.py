@@ -17,9 +17,29 @@ import processo  # noqa: E402
 
 
 class Grafias(unittest.TestCase):
+    def test_final_com_til_escrito_com_n(self):
+        for hoje, antiga in (("Guimarães", "guimaraens"), ("Magalhães", "magalhaens"), ("Simões", "simoens"), ("Simoens", "simoes")):
+            self.assertIn(antiga, grafias.variantes(hoje)[:8], hoje)  # nomes.py formas mostra só oito
+            self.assertTrue(re.fullmatch(grafias.expressao(hoje), antiga), hoje)
+
+    def test_assumpcao(self):
+        for hoje, antiga in (("Assunção", "assumpcao"), ("Assumpção", "assuncao"), ("Redenção", "redempcao")):
+            self.assertIn(antiga, grafias.variantes(hoje), hoje)
+            self.assertTrue(re.fullmatch(grafias.expressao(hoje), antiga), hoje)
+        self.assertTrue(re.fullmatch(grafias.expressao("Assunção"), "assumpcam"))
+        self.assertFalse([v for v in grafias.variantes("Lourenço") if "mp" in v], "só antes de ção")
+
     def test_trocas_conhecidas(self):
         for nome, espera in [("Menezes", "meneses"), ("Moraes", "morais"), ("Sylva", "silva"), ("Philippe", "filippe"), ("Assunção", "asuncao")]:
             self.assertIn(espera, grafias.variantes(nome), nome)
+
+    def test_consoante_que_nao_se_le(self):
+        for nome, espera in [("Batista", "baptista"), ("Baptista", "batista"),
+                             ("Damasceno", "damaceno"), ("Damaceno", "damasceno"),
+                             ("Crescêncio", "crecencio"), ("Priscila", "prisila"),
+                             ("Guimarães", "gimaraes"), ("Nogueira", "nogeira")]:
+            self.assertIn(espera, grafias.variantes(nome), nome)
+            self.assertTrue(re.fullmatch(grafias.expressao(nome), espera), nome)
 
     def test_regex_pega_o_nome_e_as_variantes(self):
         for nome in ("Menezes", "Baptista", "Jatobá", "Araújo", "Conceição"):
@@ -28,8 +48,36 @@ class Grafias(unittest.TestCase):
             for v in grafias.variantes(nome, duas=True):
                 self.assertTrue(rx.fullmatch(v), f"{nome}: {v}")
 
+    def test_correia_e_correa(self):
+        for nome, espera in (("Correia", "correa"), ("Corrêa", "correia"), ("Gouveia", "gouvea"), ("Areias", "areas")):
+            self.assertIn(espera, grafias.variantes(nome)[:8], nome)
+            self.assertTrue(re.fullmatch(grafias.expressao(nome), espera), nome)
+
+    def test_ou_vira_o_e_oi(self):
+        for nome, espera in (("Lourenço", "lorenco"), ("Couto", "coito"), ("Sousa", "sosa"), ("Goulart", "gulart")):
+            self.assertIn(espera, grafias.variantes(nome), nome)
+            self.assertTrue(re.fullmatch(grafias.expressao(nome), espera), nome)
+        self.assertTrue(re.fullmatch(grafias.expressao("Sousa"), "soza"))
+
+    def test_ei_e_ai_que_a_fala_encurta(self):
+        for nome, espera in (("Ribeiro", "ribero"), ("Peixoto", "pexoto"), ("Paixão", "paxao"), ("Queirós", "queros"), ("Meireles", "meyreles")):
+            self.assertIn(espera, grafias.variantes(nome), nome)
+            self.assertTrue(re.fullmatch(grafias.expressao(nome), espera), nome)
+        self.assertFalse(re.fullmatch(grafias.expressao("Leitão"), "letao"), "só antes de j, r e x")
+
     def test_nao_dobra_a_primeira_letra(self):
         self.assertFalse([v for v in grafias.variantes("Menezes") if v.startswith("mm")])
+
+    def test_h_do_comeco_cai(self):
+        for nome, espera in (("Horta", "orta"), ("Henriques", "enriques"), ("Honório", "onorio")):
+            self.assertIn(espera, grafias.variantes(nome), nome)
+            self.assertTrue(re.fullmatch(grafias.expressao(nome), espera), nome)
+
+    def test_h_a_mais_no_comeco_vai_no_fim_da_lista(self):
+        for nome, espera in (("Ermida", "hermida"), ("Orta", "horta"), ("Alencar", "halencar")):
+            self.assertEqual(espera, grafias.variantes(nome)[-1], nome)
+            self.assertTrue(re.fullmatch(grafias.expressao(nome), espera), nome)
+        self.assertFalse(re.fullmatch(grafias.expressao("Curió"), "hcurio"))
 
 
 class Busca(unittest.TestCase):
@@ -76,6 +124,14 @@ class Certidao(unittest.TestCase):
         r = matricula.ler("000000 01 55 1935 1 00012 034 0000567 17")
         self.assertEqual((r["ano do registro"], r["livro"], r["folha"], r["termo"]), ("1935", "12", "34", "567"))
         self.assertIn("certo", r["dígito verificador"])
+
+    def test_ficha_do_cartorio(self):  # os seis primeiros números abrem a ficha pública do CNJ
+        r = matricula.ler("000123 01 55" + " 1935 1 00012 034 0000567 00")
+        self.assertEqual(r["ficha do cartório"], "https://justicaaberta.cnj.jus.br/produtividade-serventia-extrajudicial/000123")
+        self.assertEqual(r["acervo"], "do próprio cartório")
+        incorporado = matricula.ler("000123 02 55" + " 1935 1 00012 034 0000567 00")["acervo"]
+        self.assertIn("incorporado", incorporado)
+        self.assertIn("Acervos recolhidos", incorporado)
 
     def test_digito_verificador_cnj(self):
         # Casos conferidos contra o calculador oficial da Arpen-SP (incluindo resto 10 -> 1);

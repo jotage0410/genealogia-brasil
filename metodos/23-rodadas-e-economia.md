@@ -36,6 +36,33 @@ Item feito ganha o resultado na mesma linha, inclusive quando o resultado é nad
 3. Antes de parar, atualize a fila e o dossiê: o que foi tentado, o que voltou, o que mudou de grau de prova.
 4. Conte para a pessoa só o que importa: achado novo, beco sem saída que muda o plano, ou a próxima decisão que é dela. Rodada sem novidade não precisa de relatório longo. Um "rodei as cinco, nada novo, a fila segue" basta.
 
+## Que item vai primeiro
+
+Com teto, a ordem da fila decide o que a rodada rende. Em 25 e 26/12/2026 contamos 141 tentativas de uma pesquisa. Cada tentativa era uma pergunta por um caminho. Os caminhos principais:
+
+| Caminho | Tentativas | Acharam algo novo que ficou de pé |
+|---|---|---|
+| Reler papel que a família já tinha | 6 | 6 |
+| Perguntar a um parente | 4 | 4 |
+| Abrir a imagem a partir da ficha do índice | 9 | 7 |
+| Diário Oficial e Diário da Justiça | 7 | 3 |
+| Fichas do FamilySearch, pelos pais ou pelo cônjuge | 14 | 3 |
+| Fichas do FamilySearch, pelo nome da própria pessoa | 10 | 1 |
+| Texto das páginas, dentro de um livro só | 14 | 1 |
+| Texto das páginas, no estado ou no site inteiro | 26 | 1 |
+| Buscador comum, jornal e revista da região | 7 | 0 |
+
+Monte a fila nesta ordem:
+1. Papel de casa que ninguém releu, e pergunta a parente.
+2. Ficha do índice que já apareceu e cuja imagem ninguém abriu.
+3. Busca pelos pais, com o nome do filho em branco.
+4. Busca dentro do livro certo.
+5. Busca solta no site inteiro, por último.
+
+Exemplo inventado: a fila de Bento Jatobá tem "procurar Rita Curió no Brasil inteiro" e "abrir a imagem do casamento de Simão, que só vi no índice". A segunda vai primeiro: custa uma página e pode trazer os pais dos noivos.
+
+*Engana:* é uma pesquisa só, com poucas tentativas, e quem classificou fomos nós. Onde o jornal está bem digitalizado, a ordem muda. E a busca dentro de um livro rendeu bem mais num dia que ficou fora desta conta. Anote o resultado de cada item: depois de umas rodadas, a sua própria fila mostra o que rende. Dica de [viniciusdsandrade](https://github.com/viniciusdsandrade), no [PR 329](https://github.com/jotage0410/genealogia-brasil/pull/329).
+
 ## O que economiza de verdade
 
 O gasto maior não está na busca, está em reler. Três hábitos cortam a conta sem cortar a pesquisa:
