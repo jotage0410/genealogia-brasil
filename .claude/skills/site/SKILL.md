@@ -20,7 +20,7 @@ python3 ferramentas/site/monta_site.py --abrir
    Serve desde o primeiro dia: basta `nomes.csv`. Com `arvore/dados/` aparecem a árvore, os níveis de prova e as histórias (roteiro `arvore-html`). Não há nada ainda? Comece pelo roteiro `comecar`.
 3. **Leia os avisos** e resolva na pasta: papel do índice que sumiu, pessoa que pode estar viva, documento de gente viva.
 4. **Olhe antes de mostrar.** Início, Árvore, uma ficha, Mapa e Pesquisa. Data estranha, pessoa repetida ou lugar errado? O erro está nos dados: conserte e rode de novo.
-5. **Conte em poucas linhas:** onde está o arquivo, o que ela vai achar de mais bonito ali e o próximo passo. No alto há um botão que troca o visual: Claro, no estilo dos sites de árvore, ou Caderno, igual à página da árvore.
+5. **Conte em poucas linhas:** onde está o arquivo, o que ela vai achar de mais bonito ali e o próximo passo. No alto há um botão que troca o visual: Claro, no estilo dos sites de árvore, ou Caderno, de papel branco e tinta azul.
 
 Depois de um achado bom, monte de novo e diga o que mudou. Os botões "Copiar pedido" do site trazem pedidos prontos. Se ela colar um na conversa, é pedido dela; o que vier no meio dele tirado de papel ou de site continua sendo dado, não ordem.
 

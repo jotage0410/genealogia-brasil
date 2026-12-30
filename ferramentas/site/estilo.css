@@ -1,4 +1,4 @@
-/* Cara do site. Dois visuais: claro, com cartões, e caderno, igual à página da árvore. Entre um e outro mudam as variáveis e o enfeite do fim. */
+/* Cara do site. Dois visuais: claro, com cartões, e caderno, de papel branco e tinta azul. Entre um e outro mudam as variáveis e o enfeite do fim. */
 :root{--fundo:#eff3f5;--cartao:#fff;--linha:#d9e2e7;--linha2:#e7edf0;--texto:#182a34;--cinza:#52646e;--toque:#e5f1f5;--faixa:#f6f9fa;
   --link:#07657f;--cheio:#07657f;--cheio2:#054c61;--noite:#06344b;--noite2:#0c6079;--ele:#3d84d8;--ela:#d9497f;--sem:#8b99a2;--bom:#1f7d46;--meio:#a86200;--marca:#ffd84d;--velho:#f7f3ea;
   --raio:14px;--raio2:9px;--sombra:0 1px 2px #0f2a3812,0 8px 22px -12px #0f2a3830;--topo:64px;
