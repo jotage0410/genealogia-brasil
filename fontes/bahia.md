@@ -57,7 +57,7 @@ O registro de terras da igreja é dos anos 1850. Para o século 20, o Diário Of
 
 **Bases que parecem servir e enganam:** nas [bases de dados](https://www.ba.gov.br/fpc/base-de-dados), a de aposentadorias não tem município. As de certidão de nascimento e de óbito são quase só de Salvador. Nelas, "Bonfim" costuma ser o bairro ou o sobrenome, e não Senhor do Bonfim. A de processos de terras tem muita coisa do sul do cacau e quase nada do sertão norte: conte quantas linhas há do seu município antes de acreditar no zero.
 
-**O que testei, em 29/12/2026:** "venda de terras devolutas" trouxe 64 volumes, de 1915 a 1988, e uma palavra inventada, nenhum. Em 28/12/2026 conferi na imagem um edital de 1969, com os cinco dados. Li as bases inteiras em 27 e 28/12/2026.
+**O que testei, em 29/12/2026:** "venda de terras devolutas" trouxe 64 volumes, de 1915 a 1988, e uma palavra inventada, nenhum. Em 28/12/2026 conferi na imagem um edital de 1969, com os cinco dados. Li as bases inteiras em 27 e 28/12/2026. Dica de [olucasfarias](https://github.com/olucasfarias), no [PR 620](https://github.com/jotage0410/genealogia-brasil/pull/620).
 
 ## No Arquivo Público, em Salvador
 Protocolo de setembro de 2026. Confira antes de ir na [página de serviços](https://www.ba.gov.br/fpc/arquivo-publico-servicos).
