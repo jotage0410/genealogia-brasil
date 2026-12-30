@@ -18,16 +18,22 @@ import unicodedata
 
 # (pedaço, trocas). Vale a primeira linha que casar, então o mais longo vem antes.
 TROCAS = [
-    (r"aes$|ais$", ["aes", "ais"]),
+    (r"aens$|aes$|ais$", ["aes", "ais", "aens"]),
+    (r"oens$|oes$|oez$", ["oes", "oens", "oez"]),
     (r"ao$|am$", ["ao", "am", "an"]),
+    (r"(?:mp|m|n)(?=[çc]a[om]$)", ["n", "mp", "m", "nn"]),
     (r"es$|ez$", ["es", "ez", "is"]),
     (r"ph|ff|f", ["f", "ph", "ff"]),
+    (r"pt|t(?=ista)", ["t", "pt", "tt", "th", "ct"]),
     (r"th|tt|ct|t", ["t", "th", "tt", "ct"]),
     (r"ch", ["ch", "x", "c"]),
     (r"qu", ["qu", "cu", "gu", "co"]),
+    (r"sc(?=[eiy])", ["sc", "c", "s", "ss"]),
+    (r"(?<=[aeiou])c(?=[eiy])", ["c", "s", "z", "ss", "sc"]),
     (r"ss|ç|c(?=[eiy])|s|z", ["s", "z", "ss", "c"]),
     (r"cc|c|k|q", ["c", "cc", "k", "q", "g"]),
     (r"g(?=[eiy])|j", ["g", "j", "i"]),
+    (r"gu(?=[eiy])", ["gu", "g"]),
     (r"g", ["g", "q", "c"]),
     (r"x", ["x", "ch", "s"]),
     (r"ll|l", ["l", "ll", "r"]),
@@ -36,14 +42,19 @@ TROCAS = [
     (r"mm|m", ["m", "mm", "n"]),
     (r"pp|p", ["p", "pp"]),
     (r"dd|d", ["d", "dd"]),
+    (r"ei?a(?=s?$)", ["eia", "ea", "eya"]),
     (r"y|i", ["i", "y", "e"]),
+    (r"e[iy](?=[jrx])", ["ei", "ey", "e"]),
+    (r"a[iy](?=x)", ["ai", "ay", "a"]),
     (r"e", ["e", "i"]),
+    (r"ou", ["ou", "o", "oi", "u", "ov"]),
     (r"o", ["o", "u"]),
     (r"v|w", ["v", "w", "u", "b"]),
     (r"u", ["u", "o", "v"]),
     (r"b", ["b", "v"]),
     (r"h", ["h", ""]),
 ]
+VOGAIS = tuple("aeiouy")  # antes delas o escrivão às vezes põe um H que não existe
 
 
 def limpo(texto):
@@ -65,8 +76,8 @@ def pedacos(nome):
             m = re.compile(padrao).match(nome, i)
             if m and m.group():
                 atual = "c" if m.group() == "ç" else m.group()
-                # letra dobrada no começo do nome quase não existe
-                saida.append((atual, [t for t in trocas if t != atual and (i or t[:1] != t[1:2])]))
+                # letra dobrada no começo do nome quase não existe; H que cai (troca vazia) existe
+                saida.append((atual, [t for t in trocas if t != atual and (i or not t or t[:1] != t[1:2])]))
                 i = m.end()
                 break
         else:
@@ -77,7 +88,7 @@ def pedacos(nome):
 
 def peso(pedaco):
     """Quanto menor, mais comum é a troca: som de s, i e y, finais em es e ais."""
-    if pedaco in ("s", "ss", "z", "c", "es", "ez", "aes", "ais", "i", "y", "ph", "th"):
+    if pedaco in ("s", "ss", "z", "c", "es", "ez", "aes", "ais", "aens", "oes", "oens", "i", "y", "ph", "th"):
         return 0
     return 2 if pedaco in ("e", "o", "u") else 1
 
@@ -103,6 +114,8 @@ def variantes(nome, duas=False):
         if novo not in vistos:
             vistos.add(novo)
             saida.append(novo)
+    if base and base[0] in VOGAIS:
+        saida.append("h" + "".join(base))  # "Hermida" por "Ermida": é a mais rara, vai no fim
     return saida
 
 
@@ -121,9 +134,10 @@ def curingas(nome):
 
 def expressao(nome):
     """Pega o nome certo e qualquer mistura das trocas, em texto sem acento."""
-    return "".join(
+    p = pedacos(nome)
+    return ("h?" if p and p[0][0] in VOGAIS else "") + "".join(
         re.escape(a) if not ts else "(?:" + "|".join(re.escape(x) for x in [a, *ts] if x) + ")" + ("?" if "" in ts else "")
-        for a, ts in pedacos(nome)
+        for a, ts in p
     )
 
 
@@ -144,4 +158,6 @@ def main():
 
 
 if __name__ == "__main__":
+    from saida import acentos
+    acentos()
     main()
