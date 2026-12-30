@@ -2,7 +2,7 @@
 """Que papel sustenta cada passo de filho para pai ou mãe.
 
 A nota é do passo (metodos/02-prova.md). O script abre um por um e mostra em que papel guardado está escrito quem é filho
-de quem, e se ele foi lido na imagem ou só no índice.
+de quem, como ele foi lido e quantos são diferentes de verdade: o índice e a imagem do mesmo batismo contam uma vez.
 
   python3 ferramentas/provas.py --pessoa "Bento Jatobá"  os papéis dos passos de uma pessoa: para o filho e para os pais
   python3 ferramentas/provas.py --pessoa "Nestor Sabiá" --dados exemplo/arvore/dados
@@ -19,6 +19,7 @@ from pathlib import Path
 AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI))
 sys.path.insert(0, str(AQUI / "arvore"))
+import auditar  # noqa: E402
 import faltam  # noqa: E402
 import monta  # noqa: E402
 import nomes  # noqa: E402
@@ -32,6 +33,7 @@ CLASSES = (
     ("outro", r"padr|madr|testemunh|declarant|quem|escriv|vigari|viuv|mulher|companheir|irma|ti[oa]s?\b|sobrinh|net[oa]s?\b|bisnet|prim[oa]s?\b|genr|nora|sogr|cunhad|entead|agregad"
               r"|tutor|curador|procurador|inventariant|herdeir|vizinh|don[oa]\b|proprietari|senhor|escrav|medic|juiz|citad|afilhad"),
 )
+FATOS = (("batismo", "batis|batiz"), ("nascimento", "nasc|registrad"), ("casamento", f"casam|matrim|{CASAL}"), ("óbito", "obito|falec|defunt|enterr|sepult"))
 # O que deixa a frase do papel mais fraca: "mãe, só com o primeiro nome", "pai?", "pai adotivo"
 RESSALVA = re.compile(r"\bso (?:com|o|a)\b|primeiro nome|talvez|provavel|duvid|\?|ilegivel|rasgad|apagad|sem sobrenome|parece|pode ser|supost|adotiv|criacao")
 SEM_NOME = re.compile(r"incognit|ignorad|desconhecid|ilegivel|\bnao (?:diz|declar|const|inform|sab)")
@@ -70,6 +72,37 @@ def palavras(texto):
 def mesmo_nome(nome, nomes_dela):
     """O primeiro nome soa igual ao de algum dos nomes dela?"""
     return any(faltam.sons(nome)[:1] == faltam.sons(n)[:1] for n in nomes_dela)
+
+
+def mesmo_papel(x, y):
+    """O índice e a imagem do mesmo batismo são um papel só. Duas cópias da mesma certidão também."""
+    de_outro = x["donos"] and y["donos"] and not x["donos"] & y["donos"]
+    if x["doc"] == y["doc"] or x["link"] and x["link"] == y["link"] and not de_outro:
+        return True
+    if not x["fato"] or x["fato"] != y["fato"] or not x["donos"] & y["donos"] or len(x["donos"]) == len(y["donos"]) and x["donos"] != y["donos"]:
+        return False
+    if x["fato"] in ("batismo", "nascimento"):  # só se nasce uma vez
+        return True
+    imagens = x["imagem"] and y["imagem"]
+    if imagens and x["dia"] and y["dia"]:  # o casamento da igreja e o do cartório são dois papéis
+        return x["dia"] == y["dia"]
+    return not x["ano"] or not y["ano"] or abs(x["ano"] - y["ano"]) <= (0 if imagens else 2)  # o índice erra a data
+
+
+def separa(achados):
+    """Junta as cópias. Cada item que sobra é um papel diferente, com a melhor leitura na frente."""
+    grupos = []
+    for x in sorted(achados, key=lambda x: (not x["imagem"], not x["dia"])):  # o que tem data vem antes: um índice sem ela não junta dois casamentos
+        dele = next((g for g in grupos if any(mesmo_papel(x, y) for y in g)), None)
+        if dele:
+            dele.append(x)
+        else:
+            grupos.append([x])
+    r = []
+    for g in grupos:
+        melhor = min(g, key=lambda x: (not x["firme"], not x["imagem"]))
+        r.append({**{k: melhor[k] for k in ("titulo", "diz", "lido", "firme", "imagem", "ressalva")}, "copias": len({x["doc"] for x in g}) - 1})
+    return sorted(r, key=lambda x: (not x["firme"], not x["imagem"]))
 
 
 # ---------- a árvore ----------
@@ -185,10 +218,15 @@ class Provas:
         return mesmo_nome(x["nome"], dela), f"lá está escrito {x['nome']}"  # "Maria de Jesus" e "Maria Curió" podem ser a mesma
 
     def achado(self, d, y, x, ressalva):
-        """Um papel que diz o passo."""
-        lido, imagem = leitura(d)
+        """Um papel que diz o passo, com o que serve para saber se é cópia de outro."""
+        (lido, imagem), dele = leitura(d), donos(d)
+        tipo, link = nomes.limpo(str(d.get("tipo") or "")), str(d.get("link") or "").rstrip("/")
+        if "certid" in tipo:  # não diz de quê: quem diz é o dono do papel
+            tipo = " ".join(nomes.limpo(o["papel"]) for o in dele)
         ressalva = ressalva or next((t for t in (x["papel"], y["papel"]) if RESSALVA.search(nomes.limpo(t))), "")
-        return {"titulo": self.titulo(d), "diz": self.sem_vivo(x["papel"]), "lido": lido, "imagem": imagem, "ressalva": ressalva, "firme": imagem and not ressalva}
+        return {"doc": id(d), "titulo": self.titulo(d), "diz": self.sem_vivo(x["papel"]), "lido": lido, "imagem": imagem, "ressalva": ressalva, "firme": imagem and not ressalva,
+                "link": link.split("?")[0] if "ark:/" in link else link, "fato": next((fato for fato, rx in FATOS if re.search(rx, tipo)), ""),
+                "donos": {o["quem"] or nomes.limpo(o["nome"]) for o in dele}, "dia": auditar.data_exata(d.get("data")), "ano": monta.ano_de(d.get("ano"))}
 
     def passo(self, q):
         """O que os papéis guardados dizem do passo de q para o filho."""
@@ -204,7 +242,7 @@ class Provas:
         os_dois = {k: d for k, d in self.citam.get(c, {}).items() if k in self.citam.get(dele, {})}
         os_dois.update({id(d): d for d in (self.por_slug.get(str(s)) for s in monta.lista(prova.get("docs"))) if d})
         return {"pos": q, "nome": a.nome(dele), "parente": "mãe" if q % 2 else "pai", "filho": a.nome(c), "nivel": p.get("nivel") if p.get("nivel") in FORCA else "familia",
-                "papeis": sorted(dizem, key=lambda x: (not x["firme"], not x["imagem"])), "nao_dizem": [self.titulo(d) for k, d in os_dois.items() if k not in vistos],
+                "papeis": separa(dizem), "nao_dizem": [self.titulo(d) for k, d in os_dois.items() if k not in vistos],
                 **{k: self.sem_vivo(prova.get(k)) for k in ("por_que", "contra", "falta")}}
 
 
@@ -217,7 +255,8 @@ def fala(p):
 def os_papeis(p):
     r = []
     for x in p["papeis"]:
-        r.append(f"     {x['titulo']}, {x['lido']}: \"{x['diz']}\"" + (f" ({x['ressalva']})" if x["ressalva"] not in ("", x["diz"]) else ""))
+        extra = ([x["ressalva"]] if x["ressalva"] not in ("", x["diz"]) else []) + ([f"mais {x['copias']} {'cópia' if x['copias'] == 1 else 'cópias'} do mesmo papel"] if x["copias"] else [])
+        r.append(f"     {x['titulo']}, {x['lido']}: \"{x['diz']}\"" + (f" ({'; '.join(extra)})" if extra else ""))
     return r or [f"     {x}: não está escrito nele que um é filho do outro." for x in p["nao_dizem"]] or ["     Nenhum papel guardado diz isso."]
 
 

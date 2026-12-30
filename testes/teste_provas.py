@@ -1,4 +1,4 @@
-"""provas.py: que papel diz quem é filho de quem. As famílias são inventadas."""
+"""provas.py: que papel diz quem é filho de quem, e quantos são diferentes. As famílias são inventadas."""
 import contextlib
 import io
 import json
@@ -80,6 +80,42 @@ class QuemOPapelLiga(Base):
     def test_estar_no_mesmo_papel_nao_basta(self):
         for papeis in ({"testemunha": 8, "padrinho": 4}, {"o batizado": 4, "pai da madrinha": 8}, {"quem escreve": 8, "quem recebe": 4}, {"o inventariado": 16, "a inventariada": 9, "filho": 4}):
             self.assertEqual({x for x in self.liga(papeis) if x[0] == 4}, set(), papeis)
+
+
+class Copias(Base):
+    def papeis(self, *docs):
+        return self.grava(FAMILIA, docs).passo(8)["papeis"]
+
+    def test_indice_e_imagem_do_mesmo_batismo(self):
+        dele = {"o batizado": 4, "pai": 8}
+        r = self.papeis(papel("Índice do batismo", "batismo", dele, "resumo", 1881), papel("Batismo de Bento", "registro de batismo", dele))
+        self.assertEqual([(x["titulo"], x["firme"], x["copias"]) for x in r], [("Batismo de Bento (1880)", True, 1)])
+        self.assertEqual(len(self.papeis(papel("Livro", "batismo", dele, data="03/05/1880"), papel("Segunda via", "batismo", dele, data="04/05/1880"))), 1, "só se nasce uma vez")
+
+    def test_igreja_e_cartorio_sao_dois(self):
+        dele = {"o noivo": 4, "a noiva": 5, "pai do noivo": 8}
+        r = self.papeis(papel("Casamento na igreja", "casamento", dele, data="02/05/1905", ano=1905), papel("Casamento no cartório", "certidão", dele, data="09/05/1905", ano=1905),
+                        papel("Segunda via", "certidão", dele, data="09/05/1905", ano=1905))
+        self.assertEqual([(x["titulo"], x["copias"]) for x in r], [("Casamento na igreja (1905)", 0), ("Casamento no cartório (1905)", 1)])
+        r = self.papeis(papel("Índice", "casamento", dele, "resumo", ano=1905), papel("Casamento na igreja", "casamento", dele, data="02/05/1905", ano=1905), papel("Casamento no cartório", "certidão", dele, data="09/05/1905", ano=1905))
+        self.assertEqual(len(r), 2, "o índice sem o dia não junta os dois")
+        self.assertEqual(len(self.papeis(papel("Índice", "casamento", dele, "resumo", ano=1907), papel("Casamento", "casamento", dele, ano=1905))), 1, "o índice erra a data")
+        self.assertEqual(len(self.papeis(papel("Um", "casamento", dele, ano=1907), papel("Outro", "casamento", dele, ano=1905))), 2)
+
+    def test_registros_de_dois_netos_sao_dois(self):
+        neto = lambda nome: papel(f"Nascimento de {nome}", "nascimento", {"o registrado": f"{nome} Jatobá", "pai": 4, "avô paterno": 8}, ano=1912, link="https://exemplo.org/a-mesma-pagina")
+        self.assertEqual(len(self.papeis(neto("Noel"), neto("Ciro"))), 2)
+        gemeos = papel("Nascimento dos gêmeos", "nascimento", {"o registrado": "Hugo Jatobá", "a registrada": "Íris Jatobá", "pai": 4, "avô paterno": 8}, ano=1912)
+        self.assertEqual(len(self.papeis(neto("Noel"), gemeos)), 2)
+
+    def test_dois_casamentos_nao_se_juntam(self):
+        r = self.papeis(papel("Primeiro", "casamento", {"o noivo": 4, "a noiva": 5, "pai do noivo": 8}, "resumo", 1905), papel("Segundo", "casamento", {"o noivo": 4, "a noiva": "Iara Ipê", "pai do noivo": 8}, "resumo", 1906))
+        self.assertEqual(len(r), 2)
+
+    def test_mesmo_endereco_e_o_mesmo_papel(self):
+        dele, ark = {"chefe da família": 8, "filho": 4}, "https://www.familysearch.org/ark:/61903/3:1:" + "ABCD" + "-123"
+        self.assertEqual(len(self.papeis(papel("Lista", "lista de bordo", dele, link=ark + "?i=4"), papel("Cópia", "lista", dele, link=ark + "?i=4&cc=1"))), 1)
+        self.assertEqual(len(self.papeis(papel("Lista", "lista de bordo", dele), papel("Hospedaria", "livro da hospedaria", dele))), 2)
 
 
 class Leitura(Base):
