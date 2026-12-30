@@ -47,7 +47,7 @@ Serve para achar o pai de um homem adulto no fim do século 19, em lugar sem liv
 
 Exemplo inventado: `+"Bento Jatobá" +alistamento +"Vila do Ipê"` traz o termo de Pedro Jatobá, 23 anos, "filho legítimo de Bento Jatobá".
 
-*Engana:* nos termos que lemos a mãe não aparece, e um homônimo de outro município vem junto na busca. Testado em 29/12/2026, num município só: dois termos lidos na imagem, um de 1919 e um de 1927.
+*Engana:* nos termos que lemos a mãe não aparece, e um homônimo de outro município vem junto na busca. Testado em 29/12/2026, num município só: dois termos lidos na imagem, um de 1919 e um de 1927. Dica de [uaijoaopaulo](https://github.com/uaijoaopaulo), no [PR 489](https://github.com/jotage0410/genealogia-brasil/pull/489).
 
 *Engana:* mulher não aparece, nem homem que não sabia ler. Muitas folhas são índices só com nomes, sem distrito. A busca às vezes recusa uma frase com a mensagem "Inclua o sobrenome" (aconteceu com nome próprio seguido de sobrenome curto e com nome de lugar): troque a frase.
 
