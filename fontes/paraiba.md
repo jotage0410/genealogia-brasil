@@ -70,7 +70,7 @@ O que foi visto: nascimentos de 1920 a 1923 e casamentos de 1900 a 1905 (filme 0
 
 Exemplo inventado: a família sabe que Bento Jatobá nasceu em 5 de março de 1921. A busca por "Bento", de 1920 a 1922, traz uma criança desse dia, filha de Simão Jatobá e Rita Curió, com os quatro avós.
 
-*Engana* porque o índice erra os sobrenomes: a busca pelo nome completo deu zero, e o registro existia. Ele pode ter sido feito mais de um ano depois do parto. De 1930 não apareceu nascimento nas buscas feitas, e isso não prova que o livro não exista. Testado em 30/12/2026, com conta grátis: as imagens abriram em casa, e um nascimento da década de 1920 deu os pais e os avós, confirmados por outros papéis. Dica de [IgorCifer](https://github.com/IgorCifer).
+*Engana* porque o índice erra os sobrenomes: a busca pelo nome completo deu zero, e o registro existia. Ele pode ter sido feito mais de um ano depois do parto. De 1930 não apareceu nascimento nas buscas feitas, e isso não prova que o livro não exista. Testado em 30/12/2026, com conta grátis: as imagens abriram em casa, e um nascimento da década de 1920 deu os pais e os avós, confirmados por outros papéis. Dica de [IgorCifer](https://github.com/IgorCifer), no [PR 657](https://github.com/jotage0410/genealogia-brasil/pull/657).
 
 ## Presencial
 - **Arquivo Histórico Waldemar Bispo Duarte (FUNESC, João Pessoa):** acervo provincial, sesmarias, ofícios de câmaras municipais e jornais antigos. A ficha institucional está no [CONARQ](https://www.gov.br/conarq/pt-br/servicos-1/consulta-as-entidades-custodiadoras-de-acervos-arquivisticos-cadastradas/entidades-custodiadoras-no-estado-da-paraiba). As sesmarias dele estão fotografadas na internet (veja acima). Não fui presencialmente.

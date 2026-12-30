@@ -81,7 +81,7 @@ Enquanto o site soma, a tabela das décadas aparece com **0** em todas as linhas
 
 **O que testamos:** em 29/12/2026, no *Diario de Pernambuco*, uma busca de sobrenome mais município foi anotada como zero e, refeita com os dois controles, devolveu 130 páginas. Uma frase inventada deu zero em todos os 17 acervos do jornal, como se espera. Dica de [gabrielfirminus-cmd](https://github.com/gabrielfirminus-cmd), no [PR 294](https://github.com/jotage0410/genealogia-brasil/pull/294).
 
-**Quando engana:** o zero de verdade também existe. Alguns títulos mostram a frase "Sem ocorrências", e outros deixam só a tabela zerada, que é exatamente o que aparece enquanto carrega. Com a tabela zerada e sem a frase, o controle negativo não separa uma coisa da outra: a frase inventada dá zero nos dois casos. O positivo mostra que a soma funciona, mas não que a busca do seu nome terminou. Espere e repita a busca do nome antes de anotar o zero.
+**Quando engana:** o zero de verdade também existe. Alguns títulos mostram a frase "Sem ocorrências", e outros deixam só a tabela zerada, que é exatamente o que aparece enquanto carrega. Com a tabela zerada e sem a frase, o controle negativo não separa uma coisa da outra: a frase inventada dá zero nos dois casos. O positivo mostra que a soma funciona, mas não que a busca do seu nome terminou. Espere e repita a busca do nome antes de anotar o zero. Correção de [pjfpl-prog](https://github.com/pjfpl-prog), no [PR 648](https://github.com/jotage0410/genealogia-brasil/pull/648).
 
 ### A página também existe em PDF, por endereço
 

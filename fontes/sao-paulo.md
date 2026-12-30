@@ -153,6 +153,16 @@ Quem casava em cartório da capital saía no Diário Oficial, num aviso chamado 
 
 Testado em 29/12/2026: `"pretendem casar"`, entre aspas, trouxe 16.258 páginas. Dica de [luis-braghin](https://github.com/luis-braghin), na issue [299](https://github.com/jotage0410/genealogia-brasil/issues/299). Passo a passo de [t1zzo](https://github.com/t1zzo), no [PR 555](https://github.com/jotage0410/genealogia-brasil/pull/555).
 
+### Fundo SEADE: quem morreu em São Paulo, mesmo morando fora
+São formulários de óbito do estado, com foto, na coleção "Brasil, São Paulo, Registro Civil, 1925-2023" do FamilySearch. Servem para achar quem sumiu dos livros da própria cidade porque morreu num hospital paulista. O que lemos traz nascimento, naturalidade, estado civil, endereço, pais e cemitério.
+
+1. Na [busca de registros](https://www.familysearch.org/pt/search/record/results), escreva o nome completo e o lugar "São Paulo, Brasil", mesmo que a pessoa morasse em outro estado.
+2. Abra o resultado dessa coleção e leia o formulário inteiro na imagem. O índice pode não mostrar tudo.
+
+Exemplo inventado: Rita Curió morava em Minas e não está nos óbitos de lá. A busca por São Paulo traz o formulário, com a rua dela em Minas e os pais.
+
+*Engana* porque o índice trocou a cidade do óbito, e o título do rolo trazia outra: vale o que está no papel. Cônjuge e filhos não estavam no formulário: isso se vê na certidão. Testado em 30/12/2026 com um só, dos anos 1980, que abriu de casa. Dica de [stormofsteel](https://github.com/stormofsteel), na issue [670](https://github.com/jotage0410/genealogia-brasil/issues/670).
+
 ## Presencial
 
 **Arquivo Público do Estado de São Paulo (APESP)**, em São Paulo ([arquivoestado.sp.gov.br](https://www.arquivoestado.sp.gov.br)). Guarda séries originais de maços de população, registro de terras, processos judiciais históricos, polícia (DEOPS) e documentos coloniais. Confirme regras de agendamento e reprodução na página oficial antes de ir e leve o pedido pronto (`modelos/PEDIDO-ARQUIVO.md`).
@@ -168,6 +178,15 @@ A Diocese de São Paulo foi criada em **1745** e cobria todo o território pauli
 Por isso, um livro do século 19 de uma cidade do interior pode estar no arquivo da diocese antiga ou no Arquivo Metropolitano em São Paulo, e não na diocese criada depois. Confira a árvore de dioceses em [Catholic Hierarchy](https://catholic-hierarchy.org/country/dbr.html) e veja o passo a passo em [toponímia e desmembramentos](../metodos/19-toponimia-e-desmembramentos.md).
 
 **Vale do Paraíba: cidade que não está na coleção.** A coleção da igreja de São Paulo no FamilySearch ([2177299](https://www.familysearch.org/search/collection/2177299)) tem Guaratinguetá, Aparecida, Roseira e Lagoinha. Não tem Pindamonhangaba, Taubaté, Lorena, Cachoeira Paulista nem Cruzeiro. Ali o zero não prova nada: tente o cartório, os inventários no texto completo e a cúria. Exemplo inventado: Rita Curió nasceu em Cruzeiro em 1895 e a busca dá zero, porque o livro não está lá. *Engana:* a "Bocaina" da lista não parece ser a antiga Bocaina, que hoje é Cachoeira Paulista. A lista pode crescer. Lida inteira em 27/12/2026. Dica de [pedroapsm](https://github.com/pedroapsm), na issue [268](https://github.com/jotage0410/genealogia-brasil/issues/268).
+
+**"Cidade da Bocaina" até 1915 pode ser Cachoeira Paulista.** A vila de Santo Antônio da Bocaina, criada em 1880, virou Cachoeira [em 29/10/1915](https://www.al.sp.gov.br/repositorio/legislacao/lei/1915/lei-1470-29.10.1915.html), Valparaíba em 1944 e Cachoeira Paulista em 1948 ([IBGE](https://biblioteca.ibge.gov.br/visualizacao/dtb/saopaulo/cachoeirapaulista.pdf)). A Bocaina de hoje é outra, perto de Jaú.
+
+1. Veja que cartório emitiu a certidão. Se foi o de Cachoeira Paulista, "Cidade da Bocaina" é ela.
+2. Na busca e no pedido de certidão, use Cachoeira Paulista também para os anos até 1915.
+
+Exemplo inventado: Bento Jatobá casou em 1910 "nesta Cidade da Bocaina", e o filho aparece como "natural de Bocaina". Se a certidão do casamento veio de Cachoeira Paulista, procure lá o nascimento do filho.
+
+*Engana* porque a outra Bocaina também existe, e na busca vêm registros dela, marcados "São João da Bocaina". O escrivão também escreve Bocaiuva e Bocaiva. Testado em 29/12/2026: duas certidões de antes de 1915 dizem "Cidade da Bocaina" e foram emitidas em Cachoeira Paulista. Dica de [rafaelperoco](https://github.com/rafaelperoco), na issue [662](https://github.com/jotage0410/genealogia-brasil/issues/662).
 
 ### Vale do Ribeira: Eldorado (Xiririca), Jacupiranga e Iguape
 
@@ -265,6 +284,22 @@ Em 29/12/2026, de casa e com conta grátis, também demos com cadeado nestes fil
 | Capivari | 004001507 | só o começo |
 
 Lemos a página do arquivo e o formulário em 29/12/2026. Não fizemos pedido nem testamos o filme num centro. Dica de [barbararezzo](https://github.com/barbararezzo), no [PR 624](https://github.com/jotage0410/genealogia-brasil/pull/624).
+
+### Itaporanga e Coronel Macedo: a igreja abre, o cartório tem cadeado
+Serve para famílias do sudoeste do estado, na divisa com o Paraná. Coronel Macedo foi distrito de Itaporanga até 1964, então os batismos da capela de lá estão nos livros de Itaporanga.
+
+| Livros no FamilySearch | Anos do catálogo | De casa |
+|---|---|---|
+| [Igreja de Itaporanga](https://www.familysearch.org/pt/search/catalog/koha:144611) | batismos de 1847 a 1924; casamentos de 1854 a 1923, sem 1890 a 1893 | abriram os filmes 4004060 e 4004061. Os 4634163 e 4004059 não foram testados |
+| [Cartório de Itaporanga](https://www.familysearch.org/pt/search/catalog/koha:515376) | 1883 a 1998 | só o índice: o que tentamos tinha cadeado |
+| [Cartório de Coronel Macedo](https://www.familysearch.org/pt/search/catalog/koha:623134) | 1911 a 1998 | só o índice: o que tentamos tinha cadeado |
+
+1. A igreja tem índice por nome. Para buscar num filme só, ponha `q.filmNumber=4004060` no endereço da busca.
+2. Os filmes do cartório juntam várias cidades. Escreva um número no campo "Imagem" e leia o título que aparece no alto.
+
+Exemplo inventado: Bento Jatobá foi batizado na capela de Coronel Macedo em 1918. O batismo está no filme 4004060, de Itaporanga.
+
+*Engana* porque o título pode trazer outra cidade: no filme 8158782, o item 4 aparece como Itapeva, e o catálogo diz Coronel Macedo, 1928 a 1933. Testado em 30/12/2026, com um batismo lido na imagem. Dica de [stormofsteel](https://github.com/stormofsteel), na issue [668](https://github.com/jotage0410/genealogia-brasil/issues/668).
 
 ## Cuidados daqui
 

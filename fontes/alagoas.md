@@ -6,7 +6,7 @@ Quem testou e quando: [Slayther13](https://github.com/Slayther13), dezembro de 2
 
 | Fonte | O que tem e que anos cobre | Como usar | Controle |
 |---|---|---|---|
-| FamilySearch, [livros de Viçosa](https://www.familysearch.org/pt/records/images/search-results?place=3055320) | Igreja, 27 livros do Arquivo Arquidiocesano de Maceió. Casamentos de 1911 a 1951, com falhas (livros 9 a 15, 17, 18 e 20 a 27). Batismos de 1913 a 1926 (30 a 37), de 1931 e 1932 (44A) e de 1936 a 1938 (52, com aviso de restrição). Nenhum batismo de 1927 a 1930 | Conta grátis. Folhear a imagem: o índice é incompleto (veja "Cuidados daqui") | li na imagem os livros de casamento 12, 13 e 14, em 27/12/2026. Os outros, só vi na lista |
+| FamilySearch, [livros de Viçosa](https://www.familysearch.org/pt/records/images/search-results?place=3055320) | Igreja, 27 livros do Arquivo Arquidiocesano de Maceió. Casamentos de 1911 a 1951, com falhas (livros 9 a 15, 17, 18 e 20 a 27). Batismos de 1913 a 1926 (30 a 37), [sem livro de meados de 1916 a 1917](#viçosa-em-que-livro-cai-cada-ano-de-batismo), de 1931 e 1932 (44A) e de 1936 a 1938 (52, com aviso de restrição). Nenhum batismo de 1927 a 1930 | Conta grátis. Folhear a imagem: o índice é incompleto (veja "Cuidados daqui") | li na imagem os livros de casamento 12, 13 e 14, em 27/12/2026. Os outros, só vi na lista |
 | FamilySearch, [cartório de Viçosa](https://www.familysearch.org/pt/search/catalog/koha:639546) | Nascimentos de 1889 a 1921 e de 1924, casamentos de 1889 a 1923, óbitos de 1892 a 1898 | Conta grátis. Clicar em "Ir para a imagem". A primeira tem cadeado? Digite um número mais adiante: o miolo pode abrir | li a lista em 27/12/2026. No filme 004090023, as cinco primeiras imagens têm cadeado e as seguintes abrem. Em 28/12/2026 li inteiro o filme 004090338 (veja abaixo) |
 | FamilySearch, [livros da igreja de Capela](https://www.familysearch.org/pt/search/catalog/olib:2813898), paróquia Nossa Senhora da Conceição | Casamentos de 1912 a 1952 (filmes 5536793 a 5536798) e batismos de 1912 a 1926 (filmes 5536739 a 5536744), sem aviso de restrição. Batismos de 1926 a 1959, com aviso de restrição | Conta grátis. Mudar a lista para 50 por página e clicar no ícone ao lado do livro. O texto completo só aparece ligado aos batismos 1, 3 e 6; nos casamentos é preciso folhear | li a lista de livros e os avisos em 27/12/2026. No livro 3 de casamentos, as imagens 1 e 2 têm cadeado e a 7 abriu. Não folheei os livros |
 | FamilySearch, [registros paroquiais de 1857 a 1898](https://www.familysearch.org/pt/search/catalog/koha:163817), igreja de Atalaia, e [cartório de Capela, de 1893 a 1923](https://www.familysearch.org/pt/search/catalog/koha:448461) | Os anos antes dos livros da paróquia de Capela | Conta grátis | só vi no catálogo |
@@ -24,6 +24,24 @@ No livro 14, o número do casamento pula de 116 para 197 em 1926. Não falta fol
 **Cartório, filme 004090338:** casamentos de 28/02/1908 a 27/07/1918, em quatro livros e 639 imagens. Só 23 têm cadeado, todas no começo ou no fim de cada livro. O quarto livro traz também nascimentos registrados com atraso, de gente já adulta.
 
 **Exemplo inventado:** Bento Jatobá e Rita Curió casaram na igreja de Viçosa em 1938. O livro é o 20, de 1937 a 1939.
+
+### Viçosa: em que livro cai cada ano de batismo
+Os anos escritos na [lista de livros](https://www.familysearch.org/pt/records/images/search-results?place=3055320) enganam, e **não há livro de meados de 1916 a 1917**. Veja aqui antes de folhear.
+
+| Livro | Filme | O que a lista diz | O que tem |
+|---|---|---|---|
+| 31 | 005536513, 92 imagens | 1914 | só 1914 |
+| 32 | 005536514, 130 imagens | 1915 a 1916 | 1915 e o começo de 1916 |
+| 33 | 005536515, 138 imagens | 1918 a 1919 | janeiro a dezembro de 1918 |
+| 34 | 005536507, 191 imagens | 1918 a 1921 | começa em outubro de 1918 e já está em 1921 perto da imagem 83 |
+
+1. Abra o livro em `familysearch.org/search/film/` e o número do filme.
+2. Embaixo da foto, o painel "Índice de imagens" mostra a data, a criança, os pais e os padrinhos. Passe com a seta e confira o ano.
+3. Para achar irmãos, busque só pelos pais, e com só o primeiro nome da mãe. O sobrenome dela muda de um registro para outro.
+
+Exemplo inventado: Rita Curió nasceu em Viçosa em 1917, bem no buraco. Peça à paróquia ou à Cúria de Maceió. Se foi batizada no começo de 1918, está no livro 33.
+
+*Engana* porque o índice erra muitos nomes: não achar ali não prova que o registro não existe. Na vizinha Capela, os livros aparecem com o título "Maceió", e só o número do filme e a assinatura do vigário dizem a paróquia. Lido em dezembro de 2026: o índice de todas as imagens dos livros 31 a 33, e das imagens 2 a 111 do 34. Dica de [antoniogomes94](https://github.com/antoniogomes94), na issue [641](https://github.com/jotage0410/genealogia-brasil/issues/641).
 
 ### Quebrangulo, que já se chamou Vitória
 
@@ -102,6 +120,19 @@ O filme **005537397** está na [lista de Maceió](https://www.familysearch.org/p
 **Exemplo inventado:** Bento Jatobá foi batizado em Jundiá em 1929. Vá às páginas de 1929, letra B.
 
 **Quando engana:** a busca por nome não trouxe nada nesse filme, então é preciso folhear. O fim tem cadeado, já em 1930. Li só três imagens, de 1929 e 1930, em 29/12/2026: não sei se os outros anos cobrem os mesmos lugares. Dica de [reuterfrancadesigner-create](https://github.com/reuterfrancadesigner-create), no [PR 311](https://github.com/jotage0410/genealogia-brasil/pull/311).
+
+### São Miguel dos Campos, Boca da Mata e Anadia: os livros do cartório
+Serve para saber até que ano dá para pesquisar de casa, no FamilySearch, com conta grátis.
+
+| Lugar | Nascimentos | Casamentos | Óbitos |
+|---|---|---|---|
+| [São Miguel dos Campos](https://www.familysearch.org/pt/records/images/search-results?place=3055330) | 1889 a 1929 | 1889 a 1921 | 1889 a 1920 |
+| [Boca da Mata](https://www.familysearch.org/pt/records/images/search-results?place=3055273) | 1903 a 1931 | 1909 a 1921 | não apareceu |
+| [Anadia](https://www.familysearch.org/pt/records/images/search-results?place=443443) | 1889 a 1921 | 1889 a 1926 | 1893 a 1926 |
+
+Boca da Mata aparece nos registros antigos como parte de São Miguel dos Campos: procure nos dois lugares. Exemplo inventado: Bento Jatobá nasceu em Boca da Mata em 1880. O cartório de lá não alcança esse ano, então o caminho é a igreja.
+
+*Engana* porque as listas só mostraram livros de cartório, nenhum de igreja, e pode faltar ano no meio. Lidas as listas em 30/12/2026, não os livros. Dica de [Dreimond01](https://github.com/Dreimond01), na issue [672](https://github.com/jotage0410/genealogia-brasil/issues/672).
 
 ## Arquivo Público de Alagoas: como pedir
 
