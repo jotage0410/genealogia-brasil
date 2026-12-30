@@ -37,3 +37,5 @@ python3 ferramentas/arvore/monta.py minha-familia/arvore/dados minha-familia/arv
 **Conte a ela o que dá para fazer na página**, em duas linhas, sem lista de botões: tocar em alguém para ver a família dessa pessoa, tocar os anos para ver quem vivia em cada época, e anotar um parente que falta pelo **+** (fica só no aparelho dela até mandar a lista).
 
 **Para mostrar no grupo da família**, a imagem de **Compartilhar** resolve quase sempre: já sai sem o nome de quem está vivo. Para mandar a árvore inteira, monte com `--sem-vivos` e outro nome de arquivo. No iPhone, o arquivo abre só como prévia e a página não funciona: ali, mande a imagem. Mesmo assim, avise: a página tem dados da família e não deve ir para site aberto.
+
+**Quer ver também** a lista de nomes, os papéis guardados, as buscas e o que falta? Monte o site (roteiro `site`): ele usa estes mesmos dados e leva a página da árvore junto.
