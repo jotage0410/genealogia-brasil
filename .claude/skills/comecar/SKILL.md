@@ -50,6 +50,8 @@ Você consegue gravar arquivo? Se está só com o link, baixe o repositório par
 
 Grave as respostas em `minha-familia/DOSSIE.md` **antes de responder**, e cada pessoa morta na lista: `python3 ferramentas/nomes.py anotar "NOME"`.
 
+Depois, `python3 ferramentas/copia.py guardar`: o git não guarda `minha-familia/`, e sem cópia não há de onde trazer. A primeira vai para `Copias-da-familia`, na pasta do usuário. Conte isso em uma linha e, quando houver foto guardada, ofereça fazer outra em um pendrive (`--em`).
+
 Não consegue gravar? Trabalhe na conversa. No fim de cada parte, entregue o dossiê em um bloco para ela copiar, e diga que no Claude Code ele fica guardado no computador.
 
 A pessoa tem fotos de documento, certidões ou áudios? Ela pode mandar na conversa ou soltar tudo em `minha-familia/entrada/`. Separar, dar nome e guardar é com você (roteiro `organizar`).

@@ -8,6 +8,8 @@ argument-hint: "[ramo, ou vazio para a árvore toda]"
 
 Escopo: $ARGUMENTS
 
+Antes de mexer em qualquer coisa, `python3 ferramentas/copia.py guardar`. Se nada mudou, ele não faz outra. O pendrive não está ligado há mais de um mês? Peça, em uma linha.
+
 1. Leia `DOSSIE.md`, as propostas, `CONFERIDOS.md`, `PENDENTE-DE-OK.md`, `LANCAMENTOS.md`, `FONTES-NOVAS.md` e `ACHADOS-DE-PASSAGEM.md` em `minha-familia/`. Rode `python3 ferramentas/arquivos.py ver`: há papel na entrada que ninguém leu? E `python3 ferramentas/buscas.py faltando`: que livro ficou pela metade?
 2. Ache o **passo fraco com mais gente pendurada**. `python3 ferramentas/faltam.py` põe na frente o papel que confirma cada um, diz o que o diário já tem dele e em que guia procurar. Um passo provável entre a avó e o bisavô vale mais que um trisavô novo. É dica de por onde ir, não trava: provável continua valendo, e o resto do ramo segue.
 3. Reabra os descartados: algum dado novo muda a conta?

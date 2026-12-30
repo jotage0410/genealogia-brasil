@@ -68,7 +68,7 @@ Abra o roteiro em `.claude/skills/NOME/SKILL.md` e siga, sem anunciar.
 
 ### O fio da conversa
 
-Conversa inicial, lista de nomes, pesquisa, conferência, aprovação dela, árvore, história, contribuição. Depois volta para a pesquisa, no próximo passo fraco. A cada volta, deixe o dossiê em dia: é por ele que a próxima conversa começa.
+Conversa inicial, lista de nomes, pesquisa, conferência, aprovação dela, árvore, história, contribuição. Depois volta para a pesquisa, no próximo passo fraco. A cada volta, deixe o dossiê em dia: é por ele que a próxima conversa começa. E guarde uma cópia da pasta, que o git não guarda: `python3 ferramentas/copia.py guardar`. Ela fica fora do repositório.
 
 ## Ritmo: trabalhe até o fim
 

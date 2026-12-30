@@ -108,6 +108,8 @@ E o visual? Também tem. No fim, a árvore sai em um arquivo que abre sem intern
 
 Tudo vai para a pasta `minha-familia/`, que o git ignora. O que o Claude lê é enviado para a Anthropic, que roda o modelo: veja a configuração de privacidade da sua conta e deixe de fora o que não quer mandar.
 
+Ele também guarda uma cópia com data, fora da pasta do projeto, para o dia em que o computador falhar ou um texto for apagado sem querer. A cópia não tem senha. Quer outra em um pendrive? É só pedir.
+
 Achou dado de alguém neste repositório? [Avise em particular](https://github.com/jotage0410/genealogia-brasil/security/advisories/new).
 
 ### Leia antes de usar com o FamilySearch
