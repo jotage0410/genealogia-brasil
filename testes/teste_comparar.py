@@ -104,6 +104,7 @@ class OPrimo(ComArquivos):
         with self.assertRaisesRegex(SystemExit, "Não achei Gaspar"):
             self.roda(primo, "--pessoa", "Gaspar")
         self.assertIn("QUEM É QUEM: 5", self.roda(primo, "--pares"))
+        self.assertIn("e mais 1 pessoa (use --max)", self.roda(primo, "--max", "3"))
 
     def test_arquivo_errado(self):
         with self.assertRaisesRegex(SystemExit, "Não achei"):

@@ -364,6 +364,10 @@ def diferencas(a, b, pares, lados=("na sua", "na outra")):
     return so_b, briga
 
 
+def conta(n, um, varios):
+    return f"{n} {um if n == 1 else varios}"
+
+
 def mostra(titulo, itens, arvore, maximo):
     """Uma pessoa por vez, com o que há dela. Quem ganha um pai ou uma mãe vem primeiro."""
     dela = {}
@@ -376,12 +380,12 @@ def mostra(titulo, itens, arvore, maximo):
         for texto in textos:
             print(f"      {texto}")
     if len(dela) > maximo:
-        print(f"  e mais {len(dela) - maximo} pessoas (use --max)")
+        print(f"  e mais {conta(len(dela) - maximo, 'pessoa', 'pessoas')} (use --max)")
 
 
 def falecidos(arvore):
     n = len(arvore.vivas)
-    return f"{len(arvore.mortos())} falecidos" + (f" (e {n} que {'podem estar vivos' if n > 1 else 'pode estar vivo'}, sem nome aqui)" if n else "")
+    return conta(len(arvore.mortos()), "falecido", "falecidos") + (f" (e {n} que {'podem estar vivos' if n > 1 else 'pode estar vivo'}, sem nome aqui)" if n else "")
 
 
 def mostra_versoes(antes, agora, maximo):
@@ -399,7 +403,7 @@ def mostra_versoes(antes, agora, maximo):
                 pai = next((f"{'filha' if arvore.p[k]['sexo'] == 'F' else 'filho'} de {rotulo(arvore, q)}" for q in (arvore.p[k]["pai"], arvore.p[k]["mae"]) if q and q not in arvore.vivas), "")
                 print(f"  {rotulo(arvore, k)}" + (f", {filho or pai}" if filho or pai else ""))
             if len(quem) > maximo:
-                print(f"  e mais {len(quem) - maximo} pessoas (use --max)")
+                print(f"  e mais {conta(len(quem) - maximo, 'pessoa', 'pessoas')} (use --max)")
     mostra("ENTROU", entrou, antes, maximo)
     mostra("MUDOU", mudou, antes, maximo)
     mostra("SAIU", saiu, agora, maximo)
@@ -440,7 +444,7 @@ def main(argv=None, hoje=HOJE):
     mostra("AS DUAS DISCORDAM", briga, a, o.max)
     mostra("TALVEZ SEJA A MESMA PESSOA", [(0, x, f"na outra, {rotulo(b, y)}. Combina: {', '.join(sim)}." + (f" Não combina: {', '.join(nao)}." if nao else "")) for x, y, sim, nao in talvez], a, o.max)
     if so_a and not o.pessoa:
-        print(f"\nA sua tem {so_a} informações que a outra não tem. Dá para retribuir.")
+        print(f"\nA sua tem {conta(so_a, 'informação', 'informações')} que a outra não tem. Dá para retribuir.")
     if so_b or briga:
         print("\nÁrvore dos outros é pista: pergunte de que papel saiu antes de pôr na sua.")
 
