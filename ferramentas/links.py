@@ -6,9 +6,10 @@ preenchidos, do jeito que os guias ensinam, e diz para que serve cada um.
 
   python3 ferramentas/links.py                          os cinco papéis que mais ajudam agora
   python3 ferramentas/links.py --pessoa "Bento Jatobá"  o que falta de uma pessoa, e se alguém já fez a ficha dela
+  python3 ferramentas/links.py --nome "Bento Jatobá" --nasceu 1880 --lugar "Vila do Ipê, Bahia" --mae "Rita Curió"
 
-Só monta o endereço: não acessa a internet. Quem abre é a pessoa, uma busca por vez, com a conta dela. Gente viva, ou que
-pode estar viva, não entra, nem como pai, mãe ou cônjuge.
+O último serve antes de existir árvore. Só monta o endereço: não acessa a internet. Quem abre é a pessoa, uma busca por
+vez, com a conta dela. Gente viva, ou que pode estar viva, não entra, nem como pai, mãe ou cônjuge.
 """
 import argparse
 import datetime
@@ -289,6 +290,24 @@ def da_arvore(a, pos, fato):
                 em_sao_paulo=any(s and faltam.no_brasil(a.lugar(s)) == "sao-paulo" for q in (pos, pos ^ 1) for s in lugares(q)))
 
 
+def solta(o, hoje):
+    """Os casos de quem ainda não está em árvore nenhuma, só com o que a pessoa contou."""
+    nasceu, casou, morreu = (buscas.periodo(x) or (None, None) for x in (o.nasceu, o.casou, o.morreu))
+    if not morreu[0] and (nasceu[1] or hoje) > hoje - nomes.VIVO:
+        sys.exit("Só entra quem já morreu. Diga o ano, com --morreu, ou um --nasceu de mais de 110 anos atrás.")
+    cidade, _, regiao = o.lugar.rpartition(",") if "," in o.lugar else (o.lugar, "", "")
+    lugar = {"nome": cidade.strip(), "regiao": regiao.strip()}
+    if not casou[0] and nasceu[0]:
+        casou = nasceu[0] + 14, nasceu[1] + 50
+    if not morreu[0] and nasceu[0]:
+        morreu = nasceu[0], min(nasceu[1] + 100, hoje)
+    dela = {"quem": o.nome, "pai": o.pai, "mae": o.mae, "par": o.conjuge, "mulher": o.mulher, "mae_da_noiva": o.mae if o.mulher else "",
+            "noivo": o.conjuge if o.mulher else o.nome, "noiva": o.nome if o.mulher else o.conjuge}
+    for fato, (de, ate) in (("nascimento", nasceu), ("casamento", casou), ("óbito", morreu)):
+        if fato != "casamento" or o.conjuge or o.casou:
+            yield caso(fato, hoje, lugar, de=de or "", ate=ate or "", **dela)
+
+
 # ---------- o que a pessoa lê ----------
 
 def onde_foi(url):
@@ -340,7 +359,7 @@ def mostra(blocos, fichas=(), sem=0):
 def com_arvore(o, hoje, da_casa):
     """O que o faltam.py diz que falta, na ordem dele: (fichas, papéis)."""
     if not (o.dados / "pessoas.json").is_file():
-        sys.exit(f"Não achei {o.dados / 'pessoas.json'}. A árvore se monta em ferramentas/arvore/monta.py")
+        sys.exit(f"Não achei {o.dados / 'pessoas.json'}. Sem árvore, diga quem é: python3 ferramentas/links.py --nome \"NOME\" --nasceu ANO --lugar \"CIDADE, ESTADO\"")
     a, fichas = faltam.Arvore(o.dados, hoje), []
     r = faltam.da_arvore(o.dados, arquivos.ler(CASA) if da_casa else [], buscas.ler(buscas.DIARIO) if da_casa else [], hoje)
     itens = r["papeis"]
@@ -357,16 +376,31 @@ def com_arvore(o, hoje, da_casa):
     return fichas, map(papel, itens)
 
 
+def sem_arvore(o, hoje):
+    """O mesmo, para uma pessoa só."""
+    casos, nome, papeis = list(solta(o, hoje)), limpa(o.nome), []
+    for c in casos:
+        fato, detalhe = "Nascimento ou batismo" if c.fato == "nascimento" else c.fato.capitalize(), ", ".join(filter(None, [dos_anos(c), c.cidade]))
+        papeis.append((f"{fato} de {nome}" + (f" ({detalhe})" if detalhe else ""), "", c))
+    return [da_ficha(casos[0])], papeis
+
+
 def main(argv=None, hoje=None):
     hoje = hoje or datetime.date.today().year
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--dados", type=Path, default=CASA / "arvore" / "dados", help="pasta com pessoas.json")
     ap.add_argument("--pessoa", help="só o que falta de uma pessoa da árvore")
     ap.add_argument("--quantos", type=int, help="quantos papéis mostrar (5)")
+    s = ap.add_argument_group("sem árvore")
+    s.add_argument("--nome", help="uma pessoa que já morreu e ainda não está na árvore")
+    for x, ajuda in (("nasceu", "ano, ou 1880-1885"), ("casou", "ano"), ("morreu", "ano"), ("lugar", "\"Vila do Ipê, Bahia\""),
+                     ("pai", "só se já morreu"), ("mae", "só se já morreu"), ("conjuge", "só se já morreu")):
+        s.add_argument("--" + x, default="", help=ajuda)
+    s.add_argument("--mulher", action="store_true", help="procura também com o sobrenome do marido")
     o = ap.parse_args(argv)
     da_casa = o.dados.resolve() == (CASA / "arvore" / "dados").resolve()
-    fichas, papeis = com_arvore(o, hoje, da_casa)
-    quantos, blocos, sem = max(o.quantos or (999 if o.pessoa else 5), 1), [], 0
+    fichas, papeis = sem_arvore(o, hoje) if o.nome else com_arvore(o, hoje, da_casa)
+    quantos, blocos, sem = max(o.quantos or (999 if o.pessoa or o.nome else 5), 1), [], 0
     for nome, situacao, c in papeis:
         if len(blocos) == quantos:
             break

@@ -194,6 +194,31 @@ class GenteViva(Base):
         self.assertNotIn("Pelos filhos do casal", self.buscas(2, "casamento", *casa))
 
 
+class SemArvore(Base):
+    def test_so_com_o_que_a_pessoa_contou(self):
+        t = self.roda("--nome", "Rita Curió", "--mulher", "--nasceu", "1880", "--lugar", "Vila do Ipê, Bahia", "--mae", "Ana Sabiá", "--conjuge", "Bento Jatobá")
+        self.assertIn("1. Nascimento ou batismo de Rita Curió (1880, Vila do Ipê)", t)
+        self.assertIn("Com o sobrenome do marido (Rita Jatobá)", t)
+        self.assertIn('Folha inteira ("Bento Jatobá" e Sabiá)', t)
+        self.assertIn("Alguém já fez a ficha de Rita Curió?", t)
+
+    def test_gente_viva_nao_entra(self):
+        for args in (("--nasceu", "1950"), (), ("--nasceu", "1917")):
+            with self.subTest(args=args), self.assertRaisesRegex(SystemExit, "Só entra quem já morreu"):
+                self.roda("--nome", "Rita Curió", *args)
+        self.assertIn("Rita", self.roda("--nome", "Rita Curió", "--nasceu", "1950", "--morreu", "2001"))
+        self.assertIn("Rita", self.roda("--nome", "Rita Curió", "--nasceu", "1916"))
+
+    def test_sem_sobrenome_diz_o_motivo(self):
+        t = self.roda("--nome", "Rita", "--morreu", "1920")
+        self.assertIn("2 papéis ficaram sem endereço: o site pede um sobrenome", t)
+        self.assertNotIn("http", t)
+
+    def test_sem_arvore_e_sem_nome_ensina(self):
+        with self.assertRaisesRegex(SystemExit, "--nome"):
+            self.roda()
+
+
 class NaTela(Base):
     def test_pessoa(self):
         self.grava(BENTO, RITA, *AVOS)
