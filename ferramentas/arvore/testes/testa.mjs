@@ -185,6 +185,28 @@ async function testa(b, arq, [tela, width, height]) {
   }, [vivos, MODOS, n.abas]);
   ok(!sobras.length, `nome de gente viva à mostra: ${sobras.slice(0, 6).join('; ')}`); await p.evaluate(() => modo('leque')); await esp(300); await foto('escondidos');
 
+  // busca e painel de outro parceiro não vazam nome de irmão vivo com "Esconder vivos" ativo
+  const vazaPar = await p.evaluate(() => {
+    const dono = [...PES.values()].find(x => !x.vivo);
+    if (!dono) return false;
+    const antes = dono.pares;
+    const parTeste = { nome: 'Parceiro Testevivo', sexo: 'M', vivo: true, nivel: 'familia', irmaos: [{ nome: 'Zuleica Testevivo', sexo: 'F', vivo: true }] };
+    dono.pares = [...(antes || []), parTeste];
+    try {
+      abreBusca();
+      bTxt.value = 'Zuleica';
+      achaTudo();
+      const naBusca = bLis.innerText.includes('Zuleica') || bLis.innerText.includes('Parceiro Testevivo');
+      busca.close();
+      const noPainel = htmlPar({ ...parTeste, pos: dono.pos, i: 'p99', epar: true }).includes('Zuleica');
+      return naBusca || noPainel;
+    } finally {
+      if (busca.open) busca.close();
+      dono.pares = antes;
+    }
+  });
+  ok(!vazaPar, 'busca ou painel de outro parceiro vazou nome de irmão vivo');
+
   // a janela muda de tamanho sem quebrar
   for (const [w, h] of [[1100, 700], [768, 1024], [360, 640], [844, 390], [width, height]]) {
     await p.setViewportSize({ width: w, height: h }); await esp(120);
