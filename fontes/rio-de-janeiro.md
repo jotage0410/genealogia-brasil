@@ -18,6 +18,55 @@ Quem conferiu e quando: brunomartinsmv, dezembro de 2026. O recenseamento de 192
 | [Recenseamento de 1920, donos de terra do Estado do Rio](https://biblioteca.ibge.gov.br/visualizacao/livros/liv17716.pdf), na Biblioteca do IBGE | Nome do dono e nome da fazenda, do sítio ou do lugar, município por município, em 1º de setembro de 1920. Não inclui a capital, que era Distrito Federal | Grátis, sem login. PDF com mais de 120 MB e **só imagem**: a busca de palavras não funciona. Veja no índice a página do município; no teste, a página do arquivo era a do livro mais 3. A lista não está em ordem alfabética, então leia inteira. "Herdeiros de" quer dizer dono morto: pode haver inventário. Leve o nome da fazenda para o [texto completo do FamilySearch](../metodos/03-familysearch-buscar.md#o-que-mais-rende) | testado em 27/12/2026: seis municípios do interior, cinco lidos inteiros. Um sobrenome apareceu no município vizinho ao que se procurava, e o nome da fazenda levou a um inventário |
 | Biblioteca Britânica, [projeto EAP1047](https://eap.bl.uk/project/EAP1047) | Livros de paróquias do interior do Rio, fotografados. Um deles é o de batismos de Saquarema, de 1804 a 1826. Serve para batismo que o FamilySearch não tem | Grátis, sem cadastro. O site pede verificação humana, que é a pessoa quem faz. Não há índice: leia os nomes na margem. O batismo de um irmão mais novo pode dar os avós. Há livro separado para pessoas escravizadas: confira o título | testado em 28/12/2026 no livro de Saquarema: dois batismos com avós. Dica de [pedroapsm](https://github.com/pedroapsm), na issue [266](https://github.com/jotage0410/genealogia-brasil/issues/266) |
 | [Genealogia Fluminense](http://www.marcopolo.pro.br/genealogia1/paginas/publ_rj.shtml), site de Marco Polo T. Dutra P. Silva | Famílias por região: Grande Rio, sul, serra, norte e lagos. Traz [povoadores da serra](http://www.marcopolo.pro.br/genealogia1/paginas/cantagalo_familias.shtml), de Lênio Luiz Richa (Cantagalo, Nova Friburgo, Duas Barras e vizinhos), e famílias de Itaperuna e Itaocara | Grátis, sem login. Abra a região, escolha o sobrenome e procure o nome na página inteira: genro e padrinho aparecem na página de outra família | testado em 27/12/2026: 43 páginas de Cantagalo, da serra e de Itaperuna. É trabalho de pesquisador, não o registro: vale como pista |
+| [Consulta de Nascimentos e Óbitos (CNO), TJRJ](https://www3.tjrj.jus.br/PORTALEXTRAJUDICIAL/CNO) | Registros civis de nascimento e óbito de todo o Estado do Rio de Janeiro a partir de 01/08/2007. Traz cartório (RCPN), livro, folha, termo, data exata do óbito e prenomes dos pais (sobrenomes mascarados), com PDF oficial para baixar | Grátis no navegador, sem cadastro; pede verificação humana (hCaptcha), que é a pessoa quem faz. [Passo a passo abaixo](#tjrj-nascimentos-e-óbitos-a-partir-de-agosto-de-2007) | testado em 29/12/2026: busca de óbito recente no RJ retornou o registro com cartório, livro, folha, termo e PDF baixável |
+
+### TJRJ: nascimentos e óbitos a partir de agosto de 2007
+Serve para descobrir em qual cartório (RCPN), livro, folha e termo está um óbito recente no Estado do Rio de Janeiro, em anos que quase não aparecem no FamilySearch. **Use para óbito.** Quem nasceu de 2007 em diante quase sempre está vivo, e gente viva não se pesquisa.
+
+1. Abra a [Consulta de Nascimentos e Óbitos (CNO)](https://www3.tjrj.jus.br/PORTALEXTRAJUDICIAL/CNO) no navegador.
+2. Escolha o tipo de ato, **Óbito**, e escreva o nome completo da pessoa.
+3. A pessoa marca a verificação humana (hCaptcha), e não o Claude. Depois, clique em pesquisar.
+4. Clique na linha do resultado para baixar o PDF com cartório, livro, folha, termo, data do óbito e os prenomes da filiação.
+
+Exemplo inventado: buscando o óbito de Bento Jatobá no RJ, o portal devolve "CAPITAL 01 RCPN, Livro C-999, Folha 42, Termo 123456, óbito em 15/03/2021, pai José *****, mãe Maria *****". Com esses números já dá para pedir a certidão direto no cartório.
+
+*Engana* porque só cobre registros a partir de 01/08/2007 (zero ali não quer dizer que a pessoa não morreu no RJ antes dessa data). Por privacidade, mascara os sobrenomes dos pais e a data de nascimento, e o mesmo registro pode aparecer em duas ou três linhas repetidas, uma delas com campos em branco. Testado em 29/12/2026 em um óbito recente no RJ: retornou três linhas do mesmo ato e o PDF baixou normalmente. Dica de [BrenosmMaia](https://github.com/BrenosmMaia), no [PR 455](https://github.com/jotage0410/genealogia-brasil/pull/455).
+
+### Cidade do Rio: a segunda via do cartório, de 1929 a 1961
+Serve quando a imagem do registro está trancada no FamilySearch. O Arquivo Nacional guarda os talões de nascimento, casamento e óbito da capital. O de nascimento traz pais, avós, idade e terra dos pais, endereço e testemunhas.
+
+1. Entre no [SIAN](https://sian.an.gov.br), com o login grátis. No menu Favoritos, abra "Registros Civis - nascimento, casamento e óbito".
+2. Até 1940, abra a **pretoria**; depois, a **circunscrição**. Entre na freguesia e em LTN (nascimento), LTC (casamento) ou LTO (óbito).
+3. Ache o livro pelo ano e pelo número do termo, e abra "Ver arquivo digital". Cada livro é um PDF só de imagem.
+
+Exemplo inventado: Rita Curió nasceu em 1930, termo 4000, mas o livro de 1930 acaba no 3500. Veja os anos seguintes: ela pode ter sido registrada mais tarde.
+
+*Engana* porque a busca por nome falha: na 7ª Pretoria, "silva" deu zero. A numeração recomeça a cada ano, faltam livros, e há folha destruída. Muita gente ali pode estar viva: não use nem guarde esses dados. Testado em 29/12/2026, em 40 livros de uma freguesia: o nascimento procurado estava no ano do registro tardio. Dica de [yan-provenzano](https://github.com/yan-provenzano), na issue [458](https://github.com/jotage0410/genealogia-brasil/issues/458).
+
+### Petrópolis: os livros do site são dos outros distritos
+Serve para não concluir que a pessoa "não nasceu em Petrópolis". Na lista de nascimentos de 1899 a 1912, em Imagens, no FamilySearch, não achamos nenhum livro do 1º distrito, o Centro.
+
+| Filme | O que é |
+|---|---|
+| 004365304 e 004366101 | nascimentos de Cascatinha, 2º distrito, com índices de 1896 a 1899 e de 1904 a 1910 |
+| 004366670 | nascimentos de Pedro do Rio, com índices de 1892 a 1908 |
+| 004366156 e 004365575 | São José do Rio Preto, nascimentos e casamentos |
+| 004365537 | Itaipava |
+
+1. Abra o filme e leia a ficha do começo ou um termo: ali está o distrito. A lista só diz "Petrópolis".
+2. Veja o índice à mão, no começo do livro, pela letra do **primeiro nome**.
+3. A família morava no Centro? Peça a busca ao [1º Ofício de Registro Civil](https://www.cartoriopetropolis.com.br). Pergunte a data e os pais do termo antes de pagar.
+
+Os [livros luteranos de 1846 a 1999](https://www.familysearch.org/en/search/catalog/koha:1122782) estão no catálogo, com imagem fechada: peça à paróquia. Livro católico não vimos: pergunte à [Catedral](https://www.catedraldepetropolis.org.br/folhetos/arquivo).
+
+Exemplo inventado: Rita Curió nasceu no Centro em 1906 e não está no índice de Cascatinha. Isso não prova nada: o livro dela está no cartório. Visto em 28/12/2026. O cartório achou, no mesmo dia, um nascimento que não estava em nenhum índice. Dica de [erickbretas](https://github.com/erickbretas), na issue [474](https://github.com/jotage0410/genealogia-brasil/issues/474).
+
+### Campos dos Goytacazes: por onde ir
+- **Inventário e testamento:** o [Arquivo Público Municipal](https://arquivodecampos.com.br/documentos) tem catálogo com busca por nome. Anote o código e agende a visita. *Engana:* o catálogo diz que o processo existe, e não o que está escrito nele.
+- **Óbitos de cerca de 1938 a 1943, no FamilySearch:** há índices à mão de distritos diferentes, lado a lado. O nome que falta em um pode estar em outro.
+- **Paciência, antigo 16º distrito:** o cartório de Ibitioca, o 10º, diz que guarda os livros. Esperamos a resposta da busca.
+
+Exemplo inventado: Bento Jatobá casou em Paciência em 1905 e não está no FamilySearch. O pedido vai para Ibitioca. Visto em dezembro de 2026. Dica de [erickbretas](https://github.com/erickbretas), na issue [477](https://github.com/jotage0410/genealogia-brasil/issues/477).
 
 ### São João da Barra: inventários na busca por texto
 O registro civil e os livros de igreja de São João da Barra não têm índice por nome no FamilySearch. Os inventários da comarca têm outro caminho: estão nas coleções de inventários do Rio de Janeiro (*Probate Records* e *Probate Estate Case Files*, de 1891 a 1946) e entram na busca por texto completo.
@@ -52,6 +101,18 @@ Serve para achar um óbito que a busca por nome não traz, sem folhear o livro i
 Exemplo inventado: Bento Jatobá morreu em 1931. No índice de 1931, letra B, está "folha 40".
 
 *Engana* porque a cidade tem outros cartórios, e a mesma letra pode continuar depois de outra. Há também um "Índice de Óbitos 1889-1988", datilografado, com parte das imagens fechada. Visto em 28/12/2026 na letra J de três índices; o nome procurado não estava, e falta testar com um óbito que se sabe estar lá. Dica de [ju-bi0207](https://github.com/ju-bi0207), na issue [198](https://github.com/jotage0410/genealogia-brasil/issues/198).
+
+### Niterói: batismos de 1854 a 1859, com índice em cada folha
+Serve para família livre de Niterói e arredores. É um livro da igreja de São João Batista. Traz os pais e, em muitos assentos, os avós e de onde eram. Tem também batismos feitos em São Gonçalo e copiados depois.
+
+1. No FamilySearch, com conta grátis, abra o [filme 004002557](https://www.familysearch.org/pt/search/film/004002557) em grade. A primeira imagem tem cadeado, mas as outras abrem.
+2. Vá ao **item 2**, imagens 132 a 265. O título fala de uma capela do Gradim, mas esse é o item 1.
+3. Abra uma folha e ligue o **Índice de imagens**, à direita. Ele mostra os nomes daquela folha.
+4. Passe folha por folha e procure pelo **primeiro nome** do pai e da mãe. Achou um par que combina? Leia na imagem.
+
+Exemplo inventado: Rita, filha de Bento e Eulália Jatobá, está no índice como filha de "Bento Jacobina" e "Amália". O sobrenome não acha, mas a data e o nome do pai levam à folha.
+
+*Engana* de três jeitos. O texto completo não cobria esse filme: até "Maria" deu zero. O índice erra muito sobrenome estrangeiro. E 13 das 123 folhas que vimos não têm índice: essas, só na imagem. O papel está manchado em vários pontos. Testado em 29/12/2026: três batismos achados e lidos na imagem, todos com o sobrenome errado no índice. Dica de [rarf](https://github.com/rarf), no [PR 482](https://github.com/jotage0410/genealogia-brasil/pull/482).
 
 ### Paracambi: livros de dois municípios na mesma pasta
 Paracambi virou município em 1960, juntando o 7º distrito de Vassouras (Tairetá) e o 3º de Itaguaí ([ficha do IBGE](https://biblioteca.ibge.gov.br/visualizacao/dtb/riodejaneiro/paracambi.pdf)). A pasta da cidade no FamilySearch guarda livros dos dois lados, sem avisar: nascimentos até agosto de 1932, óbitos até agosto de 1933 e casamentos de 1929 a 1936.
@@ -89,6 +150,15 @@ Exemplo inventado: Rita Curió nasceu em Nova Iguaçu em 1942. O batismo dela n�
 
 **Arquivo Nacional**, na Praça da República, Rio de Janeiro ([gov.br/arquivonacional/pt-br](https://www.gov.br/arquivonacional/pt-br), página abriu em 27/12/2026). Guarda inventários antigos da Corte, livros de notas da capital, processos de estrangeiros e registros de entrada no porto do Rio.
 
+**De longe, o pedido ao Arquivo Nacional é por formulário, não por e-mail.** Serve para processo, naturalização ou outro papel que não está digitalizado.
+1. Procure antes no [SIAN](https://sian.an.gov.br), que pede cadastro, e anote o código de referência. O arquivo diz que essa busca é de quem pede. **RIO** no código quer dizer que o papel está no Rio; **BSB**, em Brasília.
+2. Cadastre-se em [consulta.an.gov.br](https://consulta.an.gov.br/) e abra a solicitação.
+3. Diga de onde veio a informação (jornal, dia, página) e peça o fundo e a série, não só o nome.
+
+Exemplo inventado: um jornal de 1938 diz que Bento Jatobá respondeu a processo de expulsão. Peça de uma vez o processo na justiça, o do Ministério da Justiça e o registro de entrada. *Engana:* o Fala.BR, que aparece no site, é para acesso à informação e reclamação, e não para pesquisa. Consultar é grátis; cópia e transcrição são pagas, por tabela. Lido nas páginas oficiais em 29/12/2026; ainda não testamos um pedido até o fim. Dica de [armand1m](https://github.com/armand1m).
+
+**A carteira de estrangeiro do Rio tem um processo atrás dela.** É o prontuário do registro de estrangeiro (SRE), e pode trazer o ano e o porto da chegada, os pais, a foto e certidões anexas. Ache na carteira o número do S.R.E. e procure no SIAN. Não veio? Peça o prontuário pelo formulário, com o nome e o número. Exemplo inventado: a carteira de Bento Jatobá diz S.R.E. 100.001; peça o BR RJANRIO BO.0.PNT.100001. Niterói tem fundo próprio, o BR RJANRIO BT. *Engana* porque foi a própria pessoa quem declarou, e a terra pode vir só como "Itália". Testado em um caso, em 29/12/2026: a busca pelo nome não mostrou nada, e o pedido trouxe 13 páginas. Dica de [yan-provenzano](https://github.com/yan-provenzano), na issue [456](https://github.com/jotage0410/genealogia-brasil/issues/456).
+
 **Arquivo Geral da Cidade do Rio de Janeiro (AGCRJ)** ([ficha no CONARQ](https://www.gov.br/conarq/pt-br/servicos-1/consulta-as-entidades-custodiadoras-de-acervos-arquivisticos-cadastradas/entidades-custodiadoras-no-estado-do-rio-de-janeiro/arquivo-geral-da-cidade-do-rio-de-janeiro), abriu em 27/12/2026). Guarda papéis municipais da cidade do Rio: licenças, impostos prediais, cemitérios municipais antigos, obras e escolas da capital.
 
 **Arquivo Público do Estado do Rio de Janeiro (APERJ)**, em Botafogo, Rio de Janeiro ([aperj.rj.gov.br](https://www.aperj.rj.gov.br)). Para documentos da antiga Província do Rio de Janeiro (cuja capital era Niterói até a fusão de 1975).
@@ -98,6 +168,8 @@ Exemplo inventado: Rita Curió nasceu em Nova Iguaçu em 1942. O batismo dela n�
 A Diocese de São Sebastião do Rio de Janeiro foi criada em **1676** (Arquidiocese em 1892). A página institucional fica em [arqrio.org.br](https://arqrio.org.br) (abriu em 27/12/2026). No interior, surgiram depois as dioceses de Niterói (**1892**), Campos (**1922**), Barra do Piraí (**1922**), Valença (**1925**) e Petrópolis (**1946**).
 
 Na capital, a **Cúria Metropolitana do Rio de Janeiro** concentra livros antigos e processos matrimoniais de muitas freguesias históricas. Antes de procurar no cartório, identifique a **freguesia** onde a família morava: na cidade do Rio do século 19, o bairro costuma corresponder a uma freguesia específica (Sacramento, Candelária, Santa Rita, São José, Santana, Santo Antônio, Glória, Lagoa, Engenho Velho, São Cristóvão, Inhaúma, Irajá, Jacarepaguá, Campo Grande, Guaratiba ou Ilha do Governador).
+
+O pedido ao arquivo da Cúria do Rio é só pelo formulário de [catedral.com.br/arquivo](https://catedral.com.br/arquivo), com prazo informado de até 45 dias. Por e-mail, foi recusado. Visto em dezembro de 2026; ainda sem resposta. Dica de [erickbretas](https://github.com/erickbretas), na issue [477](https://github.com/jotage0410/genealogia-brasil/issues/477).
 
 ## Cuidados daqui
 
@@ -112,8 +184,9 @@ Na capital, a **Cúria Metropolitana do Rio de Janeiro** concentra livros antigo
 ## Não serviu
 
 - **Portal web do AGCRJ (`www.rio.rj.gov.br/web/agcrj` e `/web/arquivogeral`)**: deu tempo esgotado em 27/12/2026. Use a ficha no CONARQ acima para endereço e contatos atualizados.
+- **Sites da prefeitura do Rio, para quem está fora do Brasil:** em 29/12/2026, de uma rede na Holanda, `carioca.rio` e as páginas do arquivo em `rio.rj.gov.br` recusaram a conexão, também no navegador. Pode ser bloqueio a acesso de fora ou site fora do ar: não testamos de uma rede no Brasil. Não conclua que o arquivo fechou. Peça a um parente no Brasil para abrir, ou use a ficha no CONARQ. Ela é de 11/09/2020: confirme o horário antes de ir. Dica de [armand1m](https://github.com/armand1m).
 - **Domínio antigo `www.arquivonacional.gov.br`**: retornou HTTP 404 em 27/12/2026. O endereço oficial atual é [gov.br/arquivonacional/pt-br](https://www.gov.br/arquivonacional/pt-br).
-- **Portal `www.tjrj.jus.br`**: apresentou erro de certificado SSL no teste automatizado em 27/12/2026; testar no navegador.
+- **Portal `www.tjrj.jus.br`**: apresentou erro de certificado SSL no teste automatizado em 27/12/2026; para nascimentos e óbitos a partir de 01/08/2007, use diretamente o endereço `www3.tjrj.jus.br/PORTALEXTRAJUDICIAL/CNO` acima no navegador.
 
 ## Falta escrever
 

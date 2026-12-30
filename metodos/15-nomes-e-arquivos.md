@@ -60,6 +60,7 @@ Uma lista só do que já foi procurado, por todos. Sem ela, outro agente abre o 
 - Já procuraram a mesma? Só volte se tiver grafia nova, se o site falhou, se a folha estava ilegível ou se faltou página. "Bento Jatobá" deu 9 ontem? Vai dar 9 hoje.
 - **O site falhou? Isso não é zero.** Escreva "erro do site" no resultado, e ele fica na lista para refazer.
 - **Leu o resto?** Anote de novo com o mesmo livro, nome, anos e modo. A linha nova fecha a velha.
+- **Buscou no site inteiro, sem número de filme?** Ponha sempre o `--lugar`. "Bento Jatobá" na Vila do Ipê e na Vila do Cedro são duas buscas, e uma não fecha a outra.
 - `python3 ferramentas/buscas.py faltando` mostra o que ficou pela metade, o que o site não abriu e os zeros sem teste.
 - `python3 ferramentas/buscas.py placar` conta o que rendeu, por jeito de procurar e por site. Serve para decidir o próximo passo: se a imagem achou em 7 de 9 e a busca solta em 1 de 26, abra primeiro as fichas que ainda não têm imagem lida. Comece o resultado pelo que achou: linha que começa com "não achei", "nada" ou "zero" conta como zero. *Engana* com poucas buscas: menos de dez não provam nada.
 
@@ -83,3 +84,20 @@ minha-familia/
 - **Tudo entra pelo índice**, com todas as pessoas do papel, não só a principal.
 - **Nada se apaga.** Repetido vai para a lista, e quem decide é a pessoa.
 - **Guarde de onde veio**: link, livro, folha, ou quem mandou e quando.
+
+## Cópia de segurança
+
+O git ignora `minha-familia/`, e é assim que tem que ser. Só que, se o disco quebrar ou um texto for apagado sem querer, não há de onde trazer. Por isso, no começo de cada rodada:
+
+```bash
+python3 ferramentas/copia.py guardar
+```
+
+- **Onde fica:** em `Copias-da-familia`, na pasta do seu usuário. Com `--em E:/Copias`, vai também para um pendrive, e ele lembra. Cópia no mesmo disco salva de arquivo apagado, mas não de disco quebrado: tenha as duas.
+- **O que vai:** tudo. Texto e planilha entram em todas as cópias. Foto, PDF e áudio entram uma vez só, para a cópia do dia sair leve. Por isso não separe as cópias de uma mesma pasta.
+- **Apagaram alguma coisa?** `copia.py ver` diz o que mudou, entrou ou saiu depois da última cópia. `copia.py ver DOSSIE.md` mostra as linhas que saíram do texto.
+- **Trazer de volta:** `copia.py voltar --so DOSSIE.md` põe o arquivo da cópia em `minha-familia/voltou/`, ao lado do de hoje. Nada é trocado sozinho.
+- **Computador novo:** baixe o projeto e rode `copia.py voltar` com o endereço do `.zip`. A pasta volta inteira.
+- **De tempos em tempos,** `copia.py conferir` abre a cópia e diz se ela está boa. Pendrive velho estraga em silêncio.
+
+*Engana* porque a cópia não tem senha. Quem abrir o arquivo lê tudo, também o que é de gente viva. Pense antes de pôr em pasta que sobe para a nuvem ou em pendrive emprestado, e nunca mande a cópia para outra pessoa. O script se recusa a gravar dentro de uma pasta com git, porque dali ela poderia ir para a internet.
