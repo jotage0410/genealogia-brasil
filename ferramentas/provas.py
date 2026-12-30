@@ -8,8 +8,8 @@ de quem, como ele foi lido e quantos são diferentes de verdade: o índice e a i
   python3 ferramentas/provas.py --pessoa "Bento Jatobá"  os papéis dos passos de uma pessoa: para o filho e para os pais
   python3 ferramentas/provas.py --dados exemplo/arvore/dados
 
-Lê minha-familia/arvore/dados/. Não muda nenhum arquivo e não acessa a internet. De gente viva, nem o nome. Quem decide
-o nível é você, com a imagem aberta: o script não sabe se o papel é de um homônimo.
+Lê minha-familia/arvore/dados/, arquivos.csv e buscas.csv. Não muda nenhum arquivo e não acessa a internet. De gente viva,
+nem o nome. Quem decide o nível é você, com a imagem aberta: o script não sabe se o papel é de um homônimo.
 """
 import argparse
 import datetime
@@ -20,7 +20,9 @@ from pathlib import Path
 AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI))
 sys.path.insert(0, str(AQUI / "arvore"))
+import arquivos  # noqa: E402
 import auditar  # noqa: E402
+import buscas  # noqa: E402
 import faltam  # noqa: E402
 import monta  # noqa: E402
 import nomes  # noqa: E402
@@ -145,14 +147,14 @@ def donos(d):
 class Provas:
     """A árvore, com o que cada papel guardado diz de quem é filho de quem."""
 
-    def __init__(self, pasta, hoje):
+    def __init__(self, pasta, hoje, indice=(), diario=()):
         self.a = a = faltam.Arvore(pasta, hoje)
         for d in a.docs:
             d["papeis"] = [{**x, "papel": str(x.get("papel") or ""), "nome": str(x.get("nome") or ""), "classe": classe(x.get("papel")), "quem": self.quem(x.get("pos"))}
                            for x in monta.lista(d.get("papeis")) if isinstance(x, dict)]
         self.esconde = esconde(pasta, a)
         self.vivos = {p[0] for p in map(palavras, self.esconde.vivos) if p}
-        self.ligados, self.citam, self.lugares, self.acima = {}, {}, {}, {}
+        self.ligados, self.citam, self.lugares, self.acima, self.ajudam = {}, {}, {}, {}, {}
         self.descartados = [str(x["nome"]) for x in monta.fichas(monta.le(Path(pasta), "pessoas.json", "pessoas", []), "descartados", "", []) if x.get("nome")]
         self.por_slug = {d["slug"]: d for d in a.docs if isinstance(d.get("slug"), str)}
         for d in a.docs:
@@ -166,6 +168,11 @@ class Provas:
             while q > 1:
                 q >>= 1
                 self.acima[q] = self.acima.get(q, 0) + 1
+        for i in faltam.da_arvore(pasta, indice, diario, hoje)["papeis"]:  # já vem do que mais ajuda para o que menos ajuda
+            lugar = faltam.janela(a, i["pos"], i["fato"])[3]
+            for q in faltam.nomeados(a, i["pos"], i["fato"], i["de"], i["ate"], lugar, i["extra"]):
+                if q != i["pos"] ^ 1:  # o casamento diz de quem os noivos são filhos, e não que filhos tiveram
+                    self.ajudam.setdefault(q, []).append(f"{i['titulo']} ({', '.join(x for x in (faltam.quando(i), i['lugar']) if x)})")
 
     # ----- o que está escrito
 
@@ -262,7 +269,7 @@ class Provas:
         os_dois.update({id(d): d for d in (self.por_slug.get(str(s)) for s in monta.lista(prova.get("docs"))) if d})
         return {"pos": q, "nome": a.nome(dele), "parente": "mãe" if q % 2 else "pai", "filho": a.nome(c), "nivel": p.get("nivel") if p.get("nivel") in FORCA else "familia",
                 "papeis": separa(dizem), "discorda": discorda, "nao_dizem": [self.titulo(d) for k, d in os_dois.items() if k not in vistos], "acima": self.acima.get(dele, 0),
-                **{k: self.sem_vivo(prova.get(k)) for k in ("por_que", "contra", "falta")}}
+                **{k: self.sem_vivo(prova.get(k)) for k in ("por_que", "contra", "falta")}, "ajudam": self.ajudam.get(q, [])[:2]}
 
     def fora_da_arvore(self):
         """Pai ou mãe que já está em um papel guardado e ainda não está na árvore."""
@@ -304,8 +311,9 @@ def os_papeis(p):
 
 
 def notas(p, *quais):
-    rotulos = {"por_que": "A ficha diz", "contra": "Pesa contra", "falta": "Falta"}
-    return [f"     {rotulos[k]}: {p[k]}" for k in quais if p[k]]
+    provado = FORCA[p["nivel"]] == 3 and any(x["firme"] for x in p["papeis"])
+    rotulos = {"por_que": "A ficha diz", "contra": "Pesa contra", "falta": "Falta", "ajudam": "Outro papel que pode dizer" if provado else "Papel que pode resolver"}
+    return [f"     {rotulos[k]}: {'; '.join(p[k]) if isinstance(p[k], list) else p[k]}" for k in quais if p[k]]
 
 
 def resumo(titulo, passos, novos, quantos):
@@ -331,7 +339,7 @@ def resumo(titulo, passos, novos, quantos):
     lista("ESTÁ COMO PROVADO, E NENHUM PAPEL LIDO DIZ ISSO", [[f"  {fala(p)}", *os_papeis(p), *notas(p, "por_que")] for p in grupos["confere"]],
           "  O papel diz, e só falta anotar? Complete \"papeis\" em documentos.json: ferramentas/arvore/README.md")
     lista("PROVADO, COM UM PAPEL SÓ. Já vale; um segundo protege quem está acima",
-          [[f"  {fala(p)}" + (f" ({p['acima']} acima)" if p["acima"] else ""), *os_papeis(p)] for p in grupos["um"]])
+          [[f"  {fala(p)}" + (f" ({p['acima']} acima)" if p["acima"] else ""), *os_papeis(p), *notas({**p, "ajudam": p["ajudam"][:1]}, "ajudam")] for p in grupos["um"]])
     return [*r, "", "Quem decide é você, com a imagem aberta. O script não sabe se o papel é de um homônimo."]
 
 
@@ -343,7 +351,8 @@ def main(argv=None, hoje=None):
     o = ap.parse_args(argv)
     if not (o.dados / "pessoas.json").is_file():
         sys.exit(f"Não achei {o.dados / 'pessoas.json'}. Este script lê a árvore: veja ferramentas/arvore/README.md")
-    prov = Provas(o.dados, hoje or datetime.date.today().year)
+    da_casa = o.dados.resolve() == (CASA / "arvore" / "dados").resolve()
+    prov = Provas(o.dados, hoje or datetime.date.today().year, *((arquivos.ler(CASA), buscas.ler(buscas.DIARIO)) if da_casa else ()))
     a, partes = prov.a, []
     if not o.pessoa:
         print("\n".join(resumo(a.titulo, [prov.passo(q) for q in prov.passos()], prov.fora_da_arvore(), max(o.quantos, 1))))
@@ -354,7 +363,8 @@ def main(argv=None, hoje=None):
     mortos = set(prov.passos())
     for d in quem:
         for p in map(prov.passo, [q for q in (*prov.lugares[d], 2 * d, 2 * d + 1) if q in mortos]):
-            partes.append([f"{fala(p)}: {NIVEL[p['nivel']]}.", *os_papeis(p), *notas(p, "por_que", "contra", "falta")])
+            resolvido = FORCA[p["nivel"]] == 3 and not situacao(p)
+            partes.append([f"{fala(p)}: {NIVEL[p['nivel']]}.", *os_papeis(p), *notas(p, "por_que", "contra", "falta", *([] if resolvido else ["ajudam"]))])
     print("\n\n".join("\n".join(x) for x in partes) or "Os passos desta pessoa são de gente viva: quem sabe é a família.")
 
 

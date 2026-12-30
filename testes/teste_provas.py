@@ -225,6 +225,15 @@ class AindaForaDaArvore(Base):
             self.assertEqual([x["nome"] for x in p.fora_da_arvore()], [certo], (nasceu, papel_dele))
 
 
+class PapelQueFalta(Base):
+    def test_papel_que_pode_resolver(self):
+        p = self.grava(FAMILIA, [papel("Batismo de Bento", "batismo", {"o batizado": 4, "pai": 8})])
+        self.assertEqual(p.passo(8)["nao_dizem"], [])
+        ajudam = p.passo(16)["ajudam"]
+        self.assertTrue(ajudam and all("Simão" in x or "Bento" in x for x in ajudam), ajudam)
+        self.assertNotIn("Casamento de Simão Jatobá com Joana", " ".join(p.ajudam.get(8, []) + p.ajudam.get(9, [])), "o casamento não diz que filhos os noivos tiveram")
+
+
 class GenteViva(Base):
     def test_nenhum_modo_diz_o_nome(self):
         docs = [papel("Nascimento de Davi Jatobá", "nascimento", {"o registrado": 2, "pai": 4, "mãe": 5, "avô paterno": 8}, ano=1950), papel("Casamento", "casamento", {"o noivo": 4, "pai do noivo": 8}, ano=1905),
