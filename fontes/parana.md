@@ -78,7 +78,7 @@ No **Centro-Oeste do Paraná**, a sucessão eclesiástica (verificada no portal 
 
 Exemplo inventado: Bento Jatobá foi batizado em Castro em 1855. O livro não está na lista de Castro, Paraná. Está no grupo `005702147`.
 
-*Engana* porque o filme vizinho pode ser de outra cidade: leia na folha o nome da vila. Testado em 29/12/2026: no `005702147`, os assentos dizem "Matriz desta Villa de Castro" e citam bairros de lá, e a busca por um nome de mãe trouxe batismos que li na imagem. Dos outros dois números só vi o catálogo, não abri. Algumas imagens do começo do livro são restritas.
+*Engana* porque o filme vizinho pode ser de outra cidade: leia na folha o nome da vila. Testado em 29/12/2026: no `005702147`, os assentos dizem "Matriz desta Villa de Castro" e citam bairros de lá, e a busca por um nome de mãe trouxe batismos que li na imagem. Dos outros dois números só vi o catálogo, não abri. Algumas imagens do começo do livro são restritas. Dica de [otavioxfran](https://github.com/otavioxfran), no [PR 449](https://github.com/jotage0410/genealogia-brasil/pull/449).
 
 ## Antes de 1853 (São Paulo)
 
