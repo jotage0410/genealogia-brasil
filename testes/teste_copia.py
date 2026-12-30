@@ -168,6 +168,50 @@ class Guardar(ComPasta):
             copia.main(["guardar", "--casa", str(self.base / "vazia"), "--em", str(self.pen)])
 
 
+class Ver(ComPasta):
+    def test_o_que_mudou_depois_da_copia(self):
+        with self.assertRaisesRegex(SystemExit, "Não há cópia"):
+            self.roda("ver")
+        self.poe("entrada/IMG_2031.jpg", FOTO[::-1])
+        self.roda("guardar", "--em", self.pen)
+        self.assertIn("menos de um dia. Nada mudou depois dela.", self.roda("ver"))
+        self.dia += datetime.timedelta(8)
+        self.poe("DOSSIE.md", "Rita Curió nasceu no Cedro.\n")
+        self.poe("evidencias/1880_batismo_rita-curio.txt", "Aos vinte de maio\n")
+        (self.casa / "evidencias" / "1871_casamento_bento-jatoba.txt").unlink()
+        (self.casa / "entrada" / "IMG_2031.jpg").rename(self.casa / "evidencias" / "1880_batismo_rita-curio.jpg")
+        saida = self.roda("ver")
+        self.assertIn("1 cópia, ", saida)
+        self.assertIn("A mais nova tem 8 dias. Depois dela:", saida)
+        self.assertEqual([x.split(None, 1) for x in saida.splitlines() if x.startswith("  ")], [
+            ["mudou", "DOSSIE.md"], ["saiu", "evidencias/1871_casamento_bento-jatoba.txt"], ["entrou", "evidencias/1880_batismo_rita-curio.txt"],
+            ["trocou", "de nome entrada/IMG_2031.jpg → evidencias/1880_batismo_rita-curio.jpg"]])
+        self.assertIn('voltar --so "1871_casamento_bento-jatoba.txt"', saida)
+        self.assertIn("Já passou de uma semana", saida)
+
+    def test_lista_comprida_e_lugar_desligado(self):
+        self.roda("guardar", "--em", self.base / "usb")
+        self.roda("guardar", "--em", self.pen)
+        (self.base / "usb").rename(self.base / "gaveta")
+        for n in range(20):
+            self.poe(f"propostas/ramo-{n:02}.md", f"ramo {n}\n")
+        saida = self.roda("ver", "--max", "3")
+        self.assertIn("usb: não achei. O pendrive está ligado? A última cópia de lá é de 29/12/2026 10:15.", saida)
+        self.assertIn("e mais 17", saida)
+        self.assertNotIn("semana", saida)
+
+    def test_foto_grande_sem_mudanca_nao_e_lida_de_novo(self):
+        self.roda("guardar", "--em", self.pen)
+        certa, lidos = copia.marca, []
+
+        def conta(f, para=None):
+            lidos.append(Path(f.name).suffix)
+            return certa(f, para)
+        with mock.patch.object(copia, "marca", conta):
+            self.roda("ver")
+        self.assertEqual(sorted(lidos), [".md", ".txt"])
+
+
 class Voltar(ComPasta):
     def test_perdeu_a_pasta_inteira(self):
         os.utime(self.casa / "evidencias" / "1871_casamento_bento-jatoba.jpg", (1.7e9, 1.7e9))

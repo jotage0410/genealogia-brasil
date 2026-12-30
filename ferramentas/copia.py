@@ -6,6 +6,7 @@ ou um texto for apagado sem querer, não há de onde trazer. Este script guarda 
 
   python3 ferramentas/copia.py guardar                     em Copias-da-familia, na pasta do seu usuário
   python3 ferramentas/copia.py guardar --em E:/Copias      também em outro lugar, como um pendrive. Ele lembra
+  python3 ferramentas/copia.py ver                         de quando é a última, e o que mudou, entrou ou saiu depois dela
   python3 ferramentas/copia.py voltar --so DOSSIE.md       traz o arquivo da última cópia e põe ao lado, em minha-familia/voltou/
   python3 ferramentas/copia.py voltar --so DOSSIE.md 20/12/2026                  da última cópia daquele dia
   python3 ferramentas/copia.py voltar E:/Copias/minha-familia_2026-12-29_10h15.zip      perdeu a pasta: refaz inteira
@@ -300,6 +301,44 @@ def traz(qual, pedidos, para):
     return veio, estava, falta
 
 
+def compara(casa, copia):
+    """{mudou, entrou, saiu, trocou de nome} da pasta de hoje para a cópia."""
+    antes = indice(copia)
+    hoje, _ = retrato(casa, antes)
+    entrou, saiu = [n for n in hoje if n not in antes], [n for n in antes if n not in hoje]
+    nome_novo = {hoje[n]["marca"]: n for n in entrou if hoje[n]["tamanho"]}
+    trocou = {n: nome_novo[antes[n]["marca"]] for n in saiu if antes[n]["marca"] in nome_novo}
+    return {"mudou": [n for n in hoje if n in antes and hoje[n]["marca"] != antes[n]["marca"]],
+            "saiu": [n for n in saiu if n not in trocou],
+            "entrou": [n for n in entrou if n not in trocou.values()],
+            "trocou de nome": [f"{a} → {b}" for a, b in trocou.items()]}
+
+
+def cmd_ver(o):
+    casa = familia(o.casa)
+    for x in lugares(casa):
+        la = copias(x["pasta"])
+        print(f"{x['pasta']}: " + (f"{len(la)} {'cópia' if len(la) == 1 else 'cópias'}, {peso(sum(c.stat().st_size for c in la))}, a última de {dia_da(la[-1]):%d/%m/%Y às %Hh%M}." if la else f"não achei. O pendrive está ligado? A última cópia de lá é de {x['ultima']}."))
+    if not any(copias(x["pasta"]) for x in lugares(casa) or [{"pasta": PADRAO}]):
+        sys.exit("Não há cópia ao alcance. Faça uma com guardar.")
+    qual = escolhe(casa)
+    dias, listas = (agora() - dia_da(qual)).days, compara(casa, qual)
+    print(f"\nA mais nova tem {tantos(dias, 'dia')}." if dias else "\nA mais nova é de menos de um dia.", end=" ")
+    if not any(listas.values()):
+        print("Nada mudou depois dela.")
+        return
+    print("Depois dela:")
+    for titulo, itens in listas.items():
+        for n in itens[: o.max]:
+            print(f"  {titulo:<7} {n}")
+        if len(itens) > o.max:
+            print(f"  {titulo:<7} e mais {len(itens) - o.max} (use --max)")
+    if listas["saiu"]:
+        print(f"Saiu sem querer? voltar --so \"{listas['saiu'][0].rpartition('/')[2]}\" traz de volta.")
+    if dias >= 7:
+        print("Já passou de uma semana. Guarde outra.")
+
+
 def cmd_voltar(o):
     casa = Path(o.casa).resolve()
     qual = escolhe(casa, o.copia)
@@ -332,6 +371,9 @@ def main(argv=None):
     p = sub.add_parser("guardar", parents=[comum], help="faz uma cópia da pasta da família")
     p.add_argument("--em", help="pasta de fora do repositório, como a de um pendrive. Vale também para as próximas vezes")
     p.set_defaults(faz=cmd_guardar)
+    p = sub.add_parser("ver", parents=[comum], help="onde estão as cópias e o que mudou depois da última")
+    p.add_argument("--max", type=int, default=15, help="quantos arquivos mostrar de cada tipo (15)")
+    p.set_defaults(faz=cmd_ver)
     p = sub.add_parser("voltar", parents=[comum], help="traz de volta a pasta inteira ou um arquivo, sem escrever por cima")
     p.add_argument("copia", nargs="?", help="o endereço do .zip, ou um dia (20/12/2026). Sem nada, a cópia mais nova")
     p.add_argument("--so", help="só os arquivos com este pedaço no nome")
