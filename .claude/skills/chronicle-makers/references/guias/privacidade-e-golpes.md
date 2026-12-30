@@ -38,4 +38,4 @@ Peça os termos de uso e a política de privacidade atuais e responda citando a 
 
 Feche com um parágrafo: "ao usar, você está aceitando...". Não é parecer jurídico.
 
-**Aprofundar no site (em inglês):** [ai-genealogy-scams](https://chroniclemakers.com/ai-genealogy-scams/) (lista por golpe), [ai-privacy-for-family-historians](https://chroniclemakers.com/ai-privacy-for-family-historians/) (ajustes por ferramenta), [ai-and-privacy-before-you-paste](https://chroniclemakers.com/ai-and-privacy-before-you-paste/) (material de terceiros), [five-question-audit-genealogy-platforms](https://chroniclemakers.com/five-question-audit-genealogy-platforms/) (prompt pronto), [what-ai-remembers-about-you](https://chroniclemakers.com/what-ai-remembers-about-you/) (memória da IA), [is-ai-safe-genealogy](https://chroniclemakers.com/is-ai-safe-genealogy/).
+**Aprofundar no acervo:** `ai-genealogy-scams` (lista por golpe), `ai-privacy-for-family-historians` (ajustes por ferramenta), `ai-and-privacy-before-you-paste` (material de terceiros), `five-question-audit-genealogy-platforms` (prompt pronto), `what-ai-remembers-about-you` (memória da IA), `is-ai-safe-genealogy`.

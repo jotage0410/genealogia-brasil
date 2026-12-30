@@ -46,4 +46,4 @@ Você não enxerga buscas feitas por outra ferramenta. Peça o histórico; não 
 
 **Depois:** pode ser outra pessoa com o mesmo nome → `resolver-identidade.md`. Falta registro → `brasil.md` ou `proximo-passo.md`.
 
-**Aprofundar no site (em inglês):** [is-my-family-tree-correct](https://chroniclemakers.com/is-my-family-tree-correct/) (exemplo completo), [family-tree-horror-stories](https://chroniclemakers.com/family-tree-horror-stories/) (oito erros reais), [before-you-share-ai-family-tree](https://chroniclemakers.com/before-you-share-ai-family-tree/) (prompt para interrogar o agente), [revolutionary-war-ancestor-death-date-error](https://chroniclemakers.com/revolutionary-war-ancestor-death-date-error/) (erro de 20 anos copiado).
+**Aprofundar no acervo:** `is-my-family-tree-correct` (exemplo completo), `family-tree-horror-stories` (oito erros reais), `before-you-share-ai-family-tree` (prompt para interrogar o agente), `revolutionary-war-ancestor-death-date-error` (erro de 20 anos copiado).

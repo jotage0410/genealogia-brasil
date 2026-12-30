@@ -35,4 +35,4 @@ Considere conflitos que só o contexto revela: limite de município que mudou, c
 
 **Depois:** `provar-parentesco.md` ou `checar-pesquisa.md`.
 
-**Aprofundar no site (em inglês):** [ancestor-surname-spelling-variations-ai](https://chroniclemakers.com/ancestor-surname-spelling-variations-ai/) (11 grafias, um homem), [family-tree-horror-stories](https://chroniclemakers.com/family-tree-horror-stories/) seções 4 e 5 (Richard e Catherine errados), [research-quality-check](https://chroniclemakers.com/research-quality-check/) seções 1 e 4 das checagens.
+**Aprofundar no acervo:** `ancestor-surname-spelling-variations-ai` (11 grafias, um homem), `family-tree-horror-stories` seções 4 e 5 (Richard e Catherine errados), `research-quality-check` seções 1 e 4 das checagens.

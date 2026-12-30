@@ -30,4 +30,4 @@
 
 **Pare quando** houver de três a cinco buscas claras. Se nenhuma mudaria a história, o caso é escrever: `escrever.md`.
 
-**Aprofundar no site (em inglês):** [find-work-test](https://chroniclemakers.com/find-work-test/) (por que registros são inventados), [can-genealogy-research-be-automated](https://chroniclemakers.com/can-genealogy-research-be-automated/) (o que delegar), [ai-agents-genealogy-sites](https://chroniclemakers.com/ai-agents-genealogy-sites/) (termos dos sites), [ai-agent-swarms-genealogy](https://chroniclemakers.com/ai-agent-swarms-genealogy/) (prompt de busca paralela), [three-depths-of-context](https://chroniclemakers.com/three-depths-of-context/), [five-sources-historical-context-family-history](https://chroniclemakers.com/five-sources-historical-context-family-history/).
+**Aprofundar no acervo:** `find-work-test` (por que registros são inventados), `can-genealogy-research-be-automated` (o que delegar), `ai-agents-genealogy-sites` (termos dos sites), `ai-agent-swarms-genealogy` (prompt de busca paralela), `three-depths-of-context`, `five-sources-historical-context-family-history`.

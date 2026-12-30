@@ -39,4 +39,4 @@ Quatro condições: fatos de ligação com confiança honesta; busca nos grupos 
 **Modelo:** `assets/modelos/checagem.md`
 **Depois:** limpo → `escrever.md`. Falta algo → `proximo-passo.md`.
 
-**Aprofundar no site (em inglês):** [research-quality-check](https://chroniclemakers.com/research-quality-check/) (com exemplo real preenchido), [soundness-standard](https://chroniclemakers.com/soundness-standard/) (definição de terminado), [ai-fact-check-genealogy-research](https://chroniclemakers.com/ai-fact-check-genealogy-research/) (três erros achados).
+**Aprofundar no acervo:** `research-quality-check` (com exemplo real preenchido), `soundness-standard` (definição de terminado), `ai-fact-check-genealogy-research` (três erros achados).

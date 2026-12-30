@@ -34,4 +34,4 @@ Para encerrar o projeto, monte o dossiê em sete partes: identificação, linha 
 **Modelos:** `assets/modelos/diario.md`, `assets/modelos/inventario-do-antepassado.md`
 **Depois:** `checar-pesquisa.md` ou `escrever.md`.
 
-**Aprofundar no site (em inglês):** [ai-organize-genealogy-research](https://chroniclemakers.com/ai-organize-genealogy-research/) (passo a passo), [research-brain](https://chroniclemakers.com/research-brain/) (pasta do projeto), [making-log](https://chroniclemakers.com/making-log/) (exemplos de entradas), [ancestor-research-inventory](https://chroniclemakers.com/ancestor-research-inventory/) (as sete partes), [markdown-files-family-history](https://chroniclemakers.com/markdown-files-family-history/) (por que texto simples).
+**Aprofundar no acervo:** `ai-organize-genealogy-research` (passo a passo), `research-brain` (pasta do projeto), `making-log` (exemplos de entradas), `ancestor-research-inventory` (as sete partes), `markdown-files-family-history` (por que texto simples).
