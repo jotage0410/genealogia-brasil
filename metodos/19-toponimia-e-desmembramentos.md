@@ -68,7 +68,7 @@ O sítio da família não está no mapa nem na lista do IBGE? O Serviço Geológ
 
 *Engana* de três jeitos: há povoados com o mesmo nome no mesmo município; o poço perto da divisa pode ser do vizinho; e o nome é o de hoje, que pode não ser o da certidão. Não estar na lista só quer dizer que não havia poço cadastrado.
 
-**O que testei, em 29/12/2026:** baixei um relatório da Bahia e li o anexo. A busca do site mostrou perto de 220 itens da Bahia, da Paraíba e do Piauí, 184 do Ceará, 168 de Pernambuco, 160 do Rio Grande do Norte, 102 de Alagoas e 74 de Minas. De Sergipe não veio nenhum. A conta inclui algum item repetido.
+**O que testei, em 29/12/2026:** baixei um relatório da Bahia e li o anexo. A busca do site mostrou perto de 220 itens da Bahia, da Paraíba e do Piauí, 184 do Ceará, 168 de Pernambuco, 160 do Rio Grande do Norte, 102 de Alagoas e 74 de Minas. De Sergipe não veio nenhum. A conta inclui algum item repetido. Dica de [olucasfarias](https://github.com/olucasfarias), no [PR 617](https://github.com/jotage0410/genealogia-brasil/pull/617).
 
 ## A lista oficial: todo distrito do Brasil, com município e comarca
 
