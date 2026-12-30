@@ -145,7 +145,7 @@ Quem casava em cartório da capital saía no Diário Oficial, num aviso chamado 
 - Alguns editais dizem só a idade, sem o dia.
 - Noivos dos anos 1950 em diante podem estar vivos. Use para a sua família e não publique.
 
-Testado em 29/12/2026: `"pretendem casar"`, entre aspas, trouxe 16.258 páginas. Dica de [luis-braghin](https://github.com/luis-braghin), na issue [299](https://github.com/jotage0410/genealogia-brasil/issues/299).
+Testado em 29/12/2026: `"pretendem casar"`, entre aspas, trouxe 16.258 páginas. Dica de [luis-braghin](https://github.com/luis-braghin), na issue [299](https://github.com/jotage0410/genealogia-brasil/issues/299). Passo a passo de [t1zzo](https://github.com/t1zzo), no [PR 555](https://github.com/jotage0410/genealogia-brasil/pull/555).
 
 ## Presencial
 
