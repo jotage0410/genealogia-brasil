@@ -15,6 +15,7 @@ nem o nome. Quem decide o nível é você, com a imagem aberta: o script não sa
 import argparse
 import datetime
 import itertools
+import json
 import re
 import sys
 from pathlib import Path
@@ -385,6 +386,7 @@ def main(argv=None, hoje=None):
     modo = ap.add_mutually_exclusive_group()
     modo.add_argument("--pessoa", help="os papéis dos passos de uma pessoa")
     modo.add_argument("--ate", help="o caminho inteiro até um antepassado")
+    modo.add_argument("--json", action="store_true", help="imprime todos os passos em JSON")
     o = ap.parse_args(argv)
     if not (o.dados / "pessoas.json").is_file():
         sys.exit(f"Não achei {o.dados / 'pessoas.json'}. Este script lê a árvore: veja ferramentas/arvore/README.md")
@@ -392,7 +394,9 @@ def main(argv=None, hoje=None):
     prov = Provas(o.dados, hoje or datetime.date.today().year, *((arquivos.ler(CASA), buscas.ler(buscas.DIARIO)) if da_casa else ()))
     a, nome, partes, quantos = prov.a, o.pessoa or o.ate, [], max(o.quantos, 1)
     if not nome:
-        print("\n".join(resumo(a.titulo, [prov.passo(q) for q in prov.passos()], prov.fora_da_arvore(), quantos)))
+        passos = [prov.passo(q) for q in prov.passos()]
+        print(json.dumps({"passos": [{**p, "situacao": situacao(p)} for p in passos], "fora_da_arvore": prov.fora_da_arvore()}, ensure_ascii=False, indent=1) if o.json
+              else "\n".join(resumo(a.titulo, passos, prov.fora_da_arvore(), quantos)))
         return
     quem = [q for q in a.mortos() if q > 1 and faltam.tem_nome([nome], " ".join(a.nomes(q)))]
     if not quem:

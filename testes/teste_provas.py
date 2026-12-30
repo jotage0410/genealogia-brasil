@@ -186,7 +186,7 @@ class NomesDiferentes(Base):
     def test_quem_pode_estar_vivo_fica_sem_nome(self):
         pessoas = [gente(1, "Clara Jatobá", "1990 a 2010"), gente(3, "Rosa Ipê", "1960 a 2012")]
         self.assertEqual(self.grava(pessoas, [papel("Nascimento", "nascimento", {"a registrada": 1, "mãe": "Iara Pitanga"}, ano=1990)]).passo(3)["discorda"], ['Nascimento (1990), lido na imagem: "mãe" é outra pessoa'])
-        self.assertNotIn("Pitanga", self.roda())
+        self.assertNotIn("Pitanga", self.roda() + self.roda("--json"))
         p = self.grava(FAMILIA, [papel("Batismo de 1880", "batismo", {"o batizado": 4, "pai": 2})])  # o número da posição saiu trocado
         self.assertEqual(p.passo(8)["discorda"], ['Batismo de 1880, lido na imagem: "pai" é outra pessoa'])
 
@@ -271,7 +271,7 @@ class GenteViva(Base):
         docs = [papel("Nascimento de Davi Jatobá", "nascimento", {"o registrado": 2, "pai": 4, "mãe": 5, "avô paterno": 8}, ano=1950), papel("Casamento", "casamento", {"o noivo": 4, "pai do noivo": 8}, ano=1905),
                 papel("Festa da Clara Jatobá", "foto", {"padrinho": 4, "testemunha": 8}, ano=1990)]
         self.grava([{**x, "passo": {"por_que": "Quem contou foi Davi Jatobá.", "docs": ["festa-da-clara-jatobá"]}} if x["pos"] in (8, 9) else x for x in FAMILIA], docs)
-        for args in ([], ["--pessoa", "Simão Jatobá"], ["--pessoa", "Joana Bem-te-vi"], ["--ate", "Gaspar Jatobá"], ["--ate", "Bento Jatobá"]):
+        for args in ([], ["--json"], ["--pessoa", "Simão Jatobá"], ["--pessoa", "Joana Bem-te-vi"], ["--ate", "Gaspar Jatobá"], ["--ate", "Bento Jatobá"]):
             s = self.roda(*args)
             self.assertNotRegex(s, "Davi|Clara", args)
         self.assertIn('     Papel de uma pessoa viva (1950), lido na imagem: "avô paterno"', self.roda("--pessoa", "Simão Jatobá"))
@@ -305,13 +305,12 @@ class NoExemplo(unittest.TestCase):
 
     def test_familia_do_exemplo(self):
         antes = {f: f.read_bytes() for f in self.DADOS.iterdir() if f.is_file()}
-        p = provas.Provas(self.DADOS, HOJE)
-        passos = [p.passo(q) for q in p.passos()]
-        s = {x["nome"]: provas.situacao(x) for x in passos}
+        r = json.loads(self.roda("--json"))
+        s = {x["nome"]: x["situacao"] for x in r["passos"]}
         self.assertEqual({k for k, v in s.items() if v == "sobe"}, {"Evaristo Sabiá", "Olívia Imbuia"})
         self.assertEqual({k for k, v in s.items() if v == "confere"}, {"Lucas Aroeira", "Ofélia Araucária"})
         self.assertEqual({k for k, v in s.items() if v == "um"}, {"Joaquim Jequitibá", "Benedita Jatobá", "Gaspar Jatobá", "Inácio Jequitibá"})
-        self.assertEqual((p.fora_da_arvore(), [x for x in passos if x["discorda"]]), ([], []))
+        self.assertEqual((r["fora_da_arvore"], [x for x in r["passos"] if x["discorda"]]), ([], []))
         self.roda()
         self.assertEqual({f: f.read_bytes() for f in self.DADOS.iterdir() if f.is_file()}, antes)
 
