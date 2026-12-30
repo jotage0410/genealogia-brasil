@@ -14,6 +14,7 @@ Gente viva, ou que pode estar viva, não entra, nem dentro dos textos. Pista tam
 """
 import argparse
 import datetime
+import hashlib
 import os
 import re
 import sys
@@ -73,7 +74,10 @@ class Fila:
         self.pessoas = {q: self._itens(q) for q in levam}
         for q, itens in self.pessoas.items():
             for i in itens:
-                i["feito"] = any(o_mesmo(x["Mudança"], i) for x in self.linhas[q])
+                # vale a linha mais nova. Se o que está lá não é o que a pesquisa sabe hoje, o item volta para a fila
+                la = next((x["Mudança"][len(celula(i["titulo"])) + 2:].strip() for x in reversed(self.linhas[q]) if o_mesmo(x["Mudança"], i)), None)
+                i["mudou"] = la if la and nomes.limpo(la) != nomes.limpo(valor(i)) else ""
+                i["feito"] = la is not None and not i["mudou"]
 
     # ---------- quem não pode aparecer ----------
 
@@ -291,7 +295,9 @@ def lancados(diario):
 
 
 def valor(i):
-    """O que entrou no site, curto o bastante para caber no diário."""
+    """O que entrou no site, curto o bastante para caber no diário. De texto comprido vai só a marca, que muda se ele mudar."""
+    if i["letra"] in "AH":
+        return "versão " + hashlib.sha256(celula(" ".join(v for _, v in i["campos"])).encode("utf-8")).hexdigest()[:6]
     return celula(", ".join(v for k, v in i["campos"] if k in ("Data", "Local", "Nome alternativo")))
 
 
@@ -330,6 +336,12 @@ def mostra_fila(fila, quantos):
     if not fila.pessoas:
         return ["Ninguém para levar ainda: a árvore só tem gente viva ou pista."]
     r = [f"{len(com)} {'pessoa tem' if len(com) == 1 else 'pessoas têm'} novidade para o FamilySearch. {ja} {'item já está' if ja == 1 else 'itens já estão'} no diário."]
+    mudou = [(q, i) for q in com for i in fila.faltam(q) if i["mudou"]]
+    if mudou:
+        r.append("\nMudou depois de lançado. Corrija primeiro, porque o site está com o dado velho:")
+        r += [f"  {i['titulo']}" + ("" if i["letra"] in "AH" else f": no site \"{i['mudou']}\", agora \"{valor(i)}\"") for _, i in mudou[:quantos]]
+        if len(mudou) > quantos:
+            r.append(f"  e mais {len(mudou) - quantos} (use --quantos)")
     # de baixo para cima: a ficha nova precisa se ligar à do filho
     for grupo, nome in GRUPOS.items():
         dele = [q for q in com if ("B" if fila.a.p[q].get("nivel") not in ("provado", "certo") else "A") == grupo]
@@ -356,6 +368,8 @@ def mostra_ficha(fila, pos):
         r.append(f"{ja} {'item já está' if ja == 1 else 'itens já estão'} no diário e não {'aparece' if ja == 1 else 'aparecem'} aqui.")
     for i in itens:
         r.append(f"\n[{i['codigo']}] {i['titulo']} ({GRUPOS[i['grupo']]})")
+        if i["mudou"]:
+            r.append("    Mudou: " + ("o texto que está no site é mais antigo que este." if i["letra"] in "AH" else f"no site está \"{i['mudou']}\", segundo o diário.") + " Troque pelo que segue.")
         for rotulo, valor in i["campos"]:
             linhas = [x for x in valor.splitlines() if x]
             r += [f"    {rotulo}: {valor}"] if len(linhas) == 1 else [f"    {rotulo}:", *(f"      {x}" for x in linhas)]
@@ -402,7 +416,7 @@ def cmd_feito(o):
         if not itens:
             sys.exit(f"Não falta nada de {fila.a.nome(pos)}: está tudo no diário.")
         era_nova = "P" in {i["codigo"] for i in itens} or fila._criada(pos)
-        antes = {i["codigo"]: "já estava assim" if o.ja_estava else ANTES.get(i["letra"]) or o.antes or ("vazio" if era_nova else "") for i in itens}
+        antes = {i["codigo"]: "já estava assim" if o.ja_estava else i["mudou"] or ANTES.get(i["letra"]) or o.antes or ("vazio" if era_nova else "") for i in itens}
         sem = [c for c, x in antes.items() if not x]
         if sem:
             sys.exit(f"O que havia antes em {', '.join(sem)}? Repita com --antes \"o valor\", ou --antes vazio. É isso que permite desfazer.")

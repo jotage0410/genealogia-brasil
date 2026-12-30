@@ -224,6 +224,26 @@ class NoDiario(Base):
         self.assertIn("| cerca de 1879 / sem lugar |", self.linhas()[0])  # a barra quebraria a tabela
         self.assertIn("| sem esta fonte |", self.linhas()[1])
 
+    def test_dado_que_mudou_volta_para_a_fila(self):
+        velho = {**BENTO, "id": CODIGO, "nasc": {"ano": 1879, "texto": "por volta de 1879"}, "historia": ["Bento foi guarda."]}
+        self.grava(CLARA, velho)
+        self.roda("feito", "Bento", "D1", "H", "--antes", "vazio")
+        self.assertNotIn("Mudou", self.roda())
+        self.assertNotIn("[D1]", self.roda("ficha", "Bento"))
+        self.grava(CLARA, {**velho, "nasc": BENTO["nasc"], "historia": ["Bento foi guarda da estação."]}, documentos=[BATISMO])  # acharam o batismo
+        saida = self.roda()
+        self.assertIn('  Nascimento de Bento Jatobá: no site "por volta de 1879", agora "12 de maio de 1880, Vila do Ipê, Bahia, Brasil"', saida)
+        self.assertIn("  Breve história de Bento Jatobá\n", saida)
+        for recado in ('Mudou: no site está "por volta de 1879", segundo o diário.', "Mudou: o texto que está no site é mais antigo que este."):
+            self.assertIn(recado, self.roda("ficha", "Bento"))
+        self.roda("feito", "Bento", "D1", "H")  # o valor de antes sai do diário
+        self.assertIn("| por volta de 1879 |", self.linhas()[2])
+        self.assertNotIn("Mudou", self.roda())
+
+    def test_linha_escrita_a_mao_sem_o_valor_continua_valendo(self):
+        i = self.fila(CLARA, BENTO, diario="| 1 | 28/12/2026 | Bento Jatobá | Nascimento de Bento Jatobá | vazio | livro |").pessoas[2]
+        self.assertEqual([(x["feito"], x["mudou"]) for x in i if x["codigo"] == "D1"], [(True, "")])
+
     def test_ja_estava_sai_da_fila(self):
         self.grava(CLARA, {**BENTO, "id": CODIGO})
         self.roda("feito", "Bento", "d2", "--ja-estava")
