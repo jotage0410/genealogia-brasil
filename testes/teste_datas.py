@@ -1,0 +1,91 @@
+"""datas.py: as datas de um papel antigo. Os papéis são inventados."""
+import contextlib
+import datetime
+import io
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(RAIZ / "ferramentas"))
+import datas  # noqa: E402
+
+
+def roda(*args):
+    saida = io.StringIO()
+    with contextlib.redirect_stdout(saida):
+        datas.main(list(args))
+    return saida.getvalue()
+
+
+def dia(texto):
+    d, m, a = map(int, texto.split("/"))
+    return datetime.date(a, m, d)
+
+
+class PorExtenso(unittest.TestCase):
+    def so_uma(self, texto):
+        achadas = datas.ler(texto)
+        self.assertEqual(len(achadas), 1, (texto, achadas))
+        return achadas[0]
+
+    def test_grafias_de_epoca(self):
+        for texto, quer in (("Aos vinte e tres dias do mez de 8bro de mil oitocentos e setenta e dous", "23/10/1872"),
+                            ("Aos trinta e hum de Janr.º de mil oito centos secenta e nove", "31/01/1869"),
+                            ("a dez e nove de Xbro de mil setec.tos e outenta e sinco", "19/12/1785"),
+                            ("aos dezaseis de 7br.º de mil settecentos, e noventa e septe", "16/09/1797"),
+                            ("em 1.º de Fevr.º de 1:872", "01/02/1872"),
+                            ("aos quatorze de Mayo do anno do Nascimento de Nosso Senhor Jesus Christo de mil oitocentos e oitenta", "14/05/1880"),
+                            ("aos primeiro dia do mez de Junho de mil novecentos e cinco", "01/06/1905"),
+                            ("vinte e quatro de dezembro de dois mil e quatro", "24/12/2004"),
+                            ("aos dous de Abr.l de mil oito-\ncentos e tres", "02/04/1803"),
+                            ("12 dez. 1880", "12/12/1880"), ("aos dez de dez.bro de 1880", "10/12/1880")):
+            with self.subTest(texto=texto):
+                x = self.so_uma(texto)
+                self.assertEqual((x["de"], x["ate"], x["como"]), (dia(quer), dia(quer), ""))
+
+    def test_sessenta_e_setenta_nao_se_misturam(self):
+        for palavra, ano in (("sessenta", 1860), ("secenta", 1860), ("setenta", 1870), ("septenta", 1870)):
+            self.assertEqual(self.so_uma(f"aos dois de maio de mil oitocentos e {palavra}")["de"].year, ano)
+
+    def test_todo_numero_por_extenso(self):
+        unidades = ["", "um", "dois", "três", "quatro", "cinco", "seis", "sete", "oito", "nove", "dez", "onze", "doze", "treze", "catorze", "quinze", "dezesseis", "dezessete", "dezoito", "dezenove"]
+        dezenas = ["", "", "vinte", "trinta", "quarenta", "cinquenta", "sessenta", "setenta", "oitenta", "noventa"]
+        centos = {15: "quinhentos", 16: "seiscentos", 17: "setecentos", 18: "oitocentos", 19: "novecentos"}
+        for ano in range(1500, 2000):
+            resto = ano % 100
+            fim = [unidades[resto]] if resto < 20 else [dezenas[resto // 10], unidades[resto % 10]]
+            texto = " e ".join(filter(None, [f"mil {centos[ano // 100]}", *fim]))
+            self.assertEqual(self.so_uma(f"aos dois de maio de {texto}")["de"].year, ano, texto)
+
+    def test_o_ano_pode_vir_antes(self):
+        self.assertEqual(self.so_uma("No anno de mil setecentos e noventa e nove, aos dezaseis de Março baptizei")["de"], dia("16/03/1799"))
+
+    def test_a_conta_para_na_virgula(self):
+        self.assertEqual(self.so_uma("aos doze de setembro de mil oitocentos e oitenta, uma menina")["de"], dia("12/09/1880"))
+
+    def test_o_que_falta_ou_nao_existe_e_dito(self):
+        self.assertIn("não existe. Releia o dia", datas.mostra(self.so_uma("trinta e um de fevereiro de 1880")))
+        self.assertEqual(datas.mostra(self.so_uma("aos cinco de maio baptizei")), "5 de maio, sem o ano")
+        self.assertEqual(datas.mostra(self.so_uma("em março de 1880")), "entre 01/03/1880 e 31/03/1880 (sem o dia)")
+        self.assertEqual(self.so_uma("em dezembro de 1880")["ate"], dia("31/12/1880"))
+
+    def test_nome_de_gente_nao_e_mes(self):
+        self.assertEqual(datas.ler("Marco Jatobá, filho de Augusto Curió e de Maria dos Reis, casou com Setembrina"), [])
+
+    def test_texto_inteiro_na_ordem_e_arquivo(self):
+        texto = "Aos 12/05/1880 baptizei a Bento. Em 3-6-1881, aos vinte de julho de 1882 e aos dois de agosto de 1883."
+        self.assertEqual([x["de"].year for x in datas.ler(texto)], [1880, 1881, 1882, 1883])
+        with tempfile.TemporaryDirectory() as pasta:
+            arquivo = Path(pasta) / "papel.txt"
+            arquivo.write_text("\ufeffAos vinte e tres de 8bro de 1872", "utf-8")
+            self.assertEqual(roda("ler", str(arquivo)), '23/10/1872, quarta-feira\n    "vinte e tres de 8bro de 1872"\n')
+
+    def test_sem_data(self):
+        with self.assertRaisesRegex(SystemExit, "Não achei data"):
+            roda("ler", "Bento Jatobá e Rita Curió")
+
+
+if __name__ == "__main__":
+    unittest.main()
