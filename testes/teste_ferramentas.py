@@ -79,6 +79,15 @@ class Grafias(unittest.TestCase):
             self.assertTrue(re.fullmatch(grafias.expressao(nome), espera), nome)
         self.assertFalse(re.fullmatch(grafias.expressao("Curió"), "hcurio"))
 
+    def test_curinga_tem_um_sinal_por_letra(self):
+        for nome, espera in (("Gomes", "gom??"), ("Simão", "sim??"), ("Marques", "mar??es"), ("Menezes", "menez??")):
+            self.assertIn(espera, grafias.curingas(nome), nome)
+        # "?" vale uma letra: a busca só acha o próprio nome se tiver o mesmo número de letras
+        for nome in ("Gomes", "Simão", "Marques", "Henriques", "Conceição", "Jatobá"):
+            for busca in grafias.curingas(nome):
+                if "*" not in busca:
+                    self.assertEqual(len(busca), len(buscar_texto.limpar(nome)), f"{nome}: {busca}")
+
 
 class Busca(unittest.TestCase):
     def procura(self, texto, nome, com_grafias=False):
