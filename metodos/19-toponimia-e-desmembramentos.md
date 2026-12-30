@@ -55,6 +55,21 @@ Resultado: para um nascimento de 1912, o batismo pode estar nos livros paroquiai
 - **Cartório distrital aberto antes da emancipação:** muitos distritos já tinham cartório próprio décadas antes de virarem município (por exemplo, cartório em 1921 e município só em 1947). Procure tanto no distrito quanto na sede do município-mãe.
 - **O cartório da cidade diz que não tem?** Procure o cartório do **distrito**, pelo nome antigo do lugar. Muito distrito pequeno ainda tem o seu, com os livros desde a abertura. O nome do livro no FamilySearch costuma dizer qual é ("povoado, município de tal"). Confira endereço e telefone em mais de uma lista, e ligue antes: distrito extinto pode ter mandado os livros para a sede. Exemplo inventado: Rita Curió nasceu em 1928 na Vila do Ipê. A sede não acha, e o livro está no cartório da própria vila. Visto em 29/12/2026 num distrito do oeste paulista, com livros de 1929 em diante e cartório aberto. Dica de [benjenheiro](https://github.com/benjenheiro), na issue [393](https://github.com/jotage0410/genealogia-brasil/issues/393).
 
+## Povoado pequeno: a coordenada pelos relatórios de poços
+O sítio da família não está no mapa nem na lista do IBGE? O Serviço Geológico do Brasil cadastrou os poços de água de muitos municípios, quase todos do Nordeste e do norte de Minas. O anexo de cada relatório traz **o nome da localidade e a coordenada**. Serve para saber onde fica o povoado, de que município é e quais são os vizinhos.
+
+1. Abra o [RIGeo](https://rigeo.sgb.gov.br) e busque `abastecimento por água subterrânea` com o nome do município de hoje.
+2. Abra o item "diagnóstico do município de..." e baixe o PDF que começa com "Rel_".
+3. No fim, no anexo com a lista dos poços, procure o povoado com Ctrl+F, sem acento.
+4. Leia a coordenada. Ela vem grudada: `104357,7` é 10° 43' 57,7". Latitude é sul, e longitude, oeste. Cole no mapa assim: `10°43'57.7"S 40°38'02.4"W`.
+5. Não achou? Repita com os municípios vizinhos e com o município-mãe.
+
+**Exemplo inventado:** a certidão diz "Sítio Ipê". No relatório, "IPE 1" e "IPE 2" são dois poços, a 8 km da vila. O livro a procurar é o do distrito dessa vila.
+
+*Engana* de três jeitos: há povoados com o mesmo nome no mesmo município; o poço perto da divisa pode ser do vizinho; e o nome é o de hoje, que pode não ser o da certidão. Não estar na lista só quer dizer que não havia poço cadastrado.
+
+**O que testei, em 29/12/2026:** baixei um relatório da Bahia e li o anexo. A busca do site mostrou perto de 220 itens da Bahia, da Paraíba e do Piauí, 184 do Ceará, 168 de Pernambuco, 160 do Rio Grande do Norte, 102 de Alagoas e 74 de Minas. De Sergipe não veio nenhum. A conta inclui algum item repetido.
+
 ## A lista oficial: todo distrito do Brasil, com município e comarca
 
 Em 1938, uma lei mandou cada estado publicar a lista das suas comarcas, municípios e distritos, e só mudar essa lista de cinco em cinco anos ([Decreto-Lei 311/1938](https://www2.camara.leg.br/legin/fed/declei/1930-1939/decreto-lei-311-2-marco-1938-351501-publicacaooriginal-1-pe.html), art. 16). O IBGE juntou todas em dois livros, que estão de graça na internet:
