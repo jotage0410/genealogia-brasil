@@ -132,7 +132,7 @@ Em 29/12/2026, uma pessoa contou que o Claude achou, num site de genealogia, um 
 
 | Pasta | Conteúdo |
 |---|---|
-| [`metodos/`](metodos/) | Como pesquisar: 22 guias. [Veja qual abrir](#qual-guia-abrir) |
+| [`metodos/`](metodos/) | Como pesquisar: 23 guias. [Veja qual abrir](#qual-guia-abrir) |
 | [`fontes/`](fontes/) | Onde procurar, [no país](fontes/nacional.md) e [por estado](fontes/estados.md). O da [Bahia](fontes/bahia.md) é o mais completo. E a [lista de tudo o que usamos](fontes/lista.md): arquivos, livros, almanaques e jornais |
 | [`modelos/`](modelos/) | Dossiê, lista de nomes, proposta, diário, pedido de certidão, mensagem para primo |
 | [`ferramentas/`](ferramentas/) | Scripts em Python, sem instalar nada: grafias antigas, quem da família aparece num texto, índice de arquivos, busca em livros, leitura de matrícula com dígito verificador, GEDCOM, auditoria de datas e árvore em HTML |
@@ -154,6 +154,7 @@ Dá para usar sem IA: os guias são para gente.
 | Seguir militar, padre, professor ou funcionário | [Gente com cargo](metodos/12-gente-com-cargo.md) |
 | Pesquisar pessoas escravizadas, povos indígenas ou cristãos-novos | [Escravidão](metodos/10-escravidao.md), [povos indígenas](metodos/20-povos-indigenas.md) e [Inquisição](metodos/18-inquisicao.md) |
 | Saber de onde veio quem chegou de fora | [Imigrantes](metodos/11-imigrantes.md) |
+| Usar um teste de DNA que você já fez para saber em que ramo procurar | [DNA](metodos/21-dna.md) |
 | Entender por que o registro está em outra cidade | [Toponímia e desmembramentos](metodos/19-toponimia-e-desmembramentos.md) |
 | Ouvir a família e juntar fotos | [O parente mais velho](metodos/16-parente-mais-velho.md) e [fotos](metodos/17-fotos.md) |
 | Manter tudo em ordem | [Lista de nomes e arquivos](metodos/15-nomes-e-arquivos.md), [vários ramos ao mesmo tempo](metodos/14-times.md) e [rodadas curtas](metodos/23-rodadas-e-economia.md) |
