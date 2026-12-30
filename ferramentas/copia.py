@@ -8,6 +8,7 @@ ou um texto for apagado sem querer, não há de onde trazer. Este script guarda 
   python3 ferramentas/copia.py guardar --em E:/Copias      também em outro lugar, como um pendrive. Ele lembra
   python3 ferramentas/copia.py ver                         de quando é a última, e o que mudou, entrou ou saiu depois dela
   python3 ferramentas/copia.py ver DOSSIE.md               as linhas que saíram deste texto e as que entraram, desde a cópia
+  python3 ferramentas/copia.py conferir                    abre a última cópia inteira e diz se dá para voltar dela
   python3 ferramentas/copia.py voltar --so DOSSIE.md       traz o arquivo da última cópia e põe ao lado, em minha-familia/voltou/
   python3 ferramentas/copia.py voltar --so DOSSIE.md 20/12/2026                  da última cópia daquele dia
   python3 ferramentas/copia.py voltar E:/Copias/minha-familia_2026-12-29_10h15.zip      perdeu a pasta: refaz inteira
@@ -19,6 +20,7 @@ minha-familia/copias.csv: para parar de copiar em um, apague a linha.
 Nunca apaga e nunca escreve por cima. A cópia não tem senha: quem abre lê tudo, também o que é de gente viva.
 """
 import argparse
+import contextlib
 import datetime
 import difflib
 import hashlib
@@ -45,6 +47,7 @@ VOLTOU = "voltou"  # onde fica o que veio de uma cópia, em minha-familia/. Tamb
 PEQUENO = 100_000  # até este tamanho, em bytes, o arquivo vai em toda cópia
 LIXO = {".DS_Store", "Thumbs.db", "desktop.ini"}
 APERTADO = set(".jpg .jpeg .png .webp .heic .gif .mp3 .m4a .ogg .opus .aac .mp4 .mov .pdf .zip".split())  # comprimir de novo só gasta tempo
+DEFEITO = (OSError, EOFError, KeyError, ValueError, RuntimeError, zipfile.BadZipFile, zlib.error)  # o que o Python diz de um .zip estragado
 NUVEM = ("onedrive", "dropbox", "google drive", "googledrive", "meu drive", "my drive", "icloud", "mobile documents", "cloudstorage")
 LEIA = """Cópia de segurança da pasta minha-familia, do projeto Genealogia Brasil.
 
@@ -193,11 +196,11 @@ def escreve(destino, hoje, tem, dia):
             os.unlink(parte)
 
 
-def guarda_em(casa, destino):
+def guarda_em(casa, destino, inteira=False):
     antes, dia = copias(destino), agora()
     ultimo = indice(antes[-1]) if antes else {}
     hoje, fora = retrato(casa, ultimo)
-    tem = guardados(destino)
+    tem = {} if inteira else guardados(destino)
     if not hoje:
         sys.exit(f"{casa} está vazia. Não há o que copiar.")
     if {n: x["marca"] for n, x in hoje.items()} == {n: x["marca"] for n, x in ultimo.items()} and all(x["marca"] in tem for x in hoje.values()):
@@ -236,7 +239,7 @@ def cmd_guardar(o):
             print(f"Não achei {x['pasta']}. O pendrive está ligado? A última cópia de lá é de {x['ultima']}.")
     if not ligados:
         sys.exit("Não guardei nada. Para copiar em outro lugar, use --em.")
-    fora = [n for d in ligados for n in guarda_em(casa, d)]
+    fora = [n for d in ligados for n in guarda_em(casa, d, o.inteira)]
     if fora:
         sys.exit("Não consegui ler, e ficou fora da cópia: " + ", ".join(sorted(set(fora))))
 
@@ -269,37 +272,48 @@ def nome_aqui(nome, windows=os.name == "nt"):
     return re.sub(r'[<>:"|?*]', "_", nome) if windows else nome
 
 
-def traz(qual, pedidos, para):
-    """Tira da cópia, ou da anterior que tem o conteúdo, e compara. Devolve ([veio], [já estava lá], [não deu])."""
-    veio, estava, falta, abertos, onde, raiz = [], [], [], {}, guardados(qual.parent), para.resolve()
+@contextlib.contextmanager
+def leitor(qual):
+    """Dá uma função que abre o conteúdo de um arquivo, nesta cópia ou na anterior que o guardou."""
+    onde, abertas = guardados(qual.parent), {}
+
+    def abre(nome, x):
+        copia, la = (qual, nome) if x["aqui"] else onde[x["marca"]]
+        if copia not in abertas:
+            abertas[copia] = zipfile.ZipFile(copia)
+        return abertas[copia].open(DENTRO + la)
     try:
+        yield abre
+    finally:
+        for z in abertas.values():
+            z.close()
+
+
+def traz(qual, pedidos, para):
+    """Tira da cópia e compara antes de dar o nome. Devolve ([veio], [já estava lá], [não deu])."""
+    veio, estava, falta, raiz = [], [], [], para.resolve()
+    with leitor(qual) as abre:
         for nome, x in pedidos.items():
             destino = (raiz / nome_aqui(nome)).resolve()
-            copia, la = (qual, nome) if x["aqui"] else onde.get(x["marca"], (None, None))
-            if raiz not in destino.parents or not copia:
+            if raiz not in destino.parents:  # nome mexido, que levaria para fora da pasta
                 falta.append(nome)
-                continue
-            if destino.exists():
+            elif destino.exists():
                 estava.append(nome)
-                continue
-            parte = destino.with_name(destino.name + ".parte")
-            try:
-                z = abertos.get(copia) or abertos.setdefault(copia, zipfile.ZipFile(copia))
-                destino.parent.mkdir(parents=True, exist_ok=True)
-                with z.open(DENTRO + la) as f, open(parte, "wb") as g:
-                    inteiro = marca(f, g) == x["marca"]
-                if inteiro:
-                    os.utime(parte, (x["hora"], x["hora"]))
-                    os.replace(parte, destino)
-                (veio if inteiro else falta).append(nome)
-            except (OSError, KeyError, zipfile.BadZipFile, zlib.error):
-                falta.append(nome)
-            finally:
-                if parte.exists():
-                    parte.unlink()
-    finally:
-        for z in abertos.values():
-            z.close()
+            else:
+                parte = destino.with_name(destino.name + ".parte")
+                try:
+                    destino.parent.mkdir(parents=True, exist_ok=True)
+                    with abre(nome, x) as f, open(parte, "wb") as g:
+                        inteiro = marca(f, g) == x["marca"]
+                    if inteiro:
+                        os.utime(parte, (x["hora"], x["hora"]))
+                        os.replace(parte, destino)
+                    (veio if inteiro else falta).append(nome)
+                except DEFEITO:
+                    falta.append(nome)
+                finally:
+                    if parte.exists():
+                        parte.unlink()
     return veio, estava, falta
 
 
@@ -334,10 +348,11 @@ def ver_texto(casa, o):
     if len(nomes) != 1:
         sys.exit(f"Na cópia de {dia} não há arquivo com \"{o.arquivo}\" no nome." if not nomes else "Qual deles?\n  " + "\n  ".join(nomes[:20]))
     nome = nomes[0]
-    with tempfile.TemporaryDirectory() as t:
-        if traz(qual, {nome: tudo[nome]}, Path(t))[2]:
-            sys.exit(f"Não consegui ler {nome} na cópia de {dia}.")
-        antes = linhas((Path(t) / nome_aqui(nome)).read_bytes())
+    try:
+        with leitor(qual) as abre, abre(nome, tudo[nome]) as f:
+            antes = linhas(f.read())
+    except DEFEITO:
+        sys.exit(f"Não consegui ler {nome} na cópia de {dia}. Rode conferir.")
     hoje = linhas((casa / nome).read_bytes()) if (casa / nome).is_file() else []
     if antes is None or hoje is None:
         sys.exit(f"{nome} não é texto. Para comparar, traga o da cópia com voltar --so e abra os dois.")
@@ -377,6 +392,25 @@ def cmd_ver(o):
         print("Já passou de uma semana. Guarde outra.")
 
 
+def cmd_conferir(o):
+    qual = escolhe(Path(o.casa).resolve(), o.copia)
+    tudo, dia = indice(qual), f"{dia_da(qual):%d/%m/%Y às %Hh%M}"
+    if not tudo:
+        sys.exit(f"{qual} não abre, ou não foi feita por este programa.")
+    falta = []
+    with leitor(qual) as abre:
+        for nome, x in tudo.items():
+            try:
+                with abre(nome, x) as f:
+                    if marca(f) != x["marca"]:
+                        falta.append(nome)
+            except DEFEITO:
+                falta.append(nome)
+    if falta:
+        sys.exit(f"Na cópia de {dia}, {len(falta)} de {tantos(len(tudo))} não {'abrem' if len(falta) > 1 else 'abre'}. Faça outra agora, com guardar --inteira.\n  " + "\n  ".join(falta[:20]))
+    print(f"A cópia de {dia} está boa: {'os ' + tantos(len(tudo)) + ' abrem e são iguais' if len(tudo) > 1 else 'o arquivo abre e é igual'} ao que foi guardado.")
+
+
 def cmd_voltar(o):
     casa = Path(o.casa).resolve()
     qual = escolhe(casa, o.copia)
@@ -408,12 +442,16 @@ def main(argv=None):
     sub = ap.add_subparsers(required=True, metavar="o que fazer")
     p = sub.add_parser("guardar", parents=[comum], help="faz uma cópia da pasta da família")
     p.add_argument("--em", help="pasta de fora do repositório, como a de um pendrive. Vale também para as próximas vezes")
+    p.add_argument("--inteira", action="store_true", help="foto e PDF vão de novo: para levar a outro computador, ou quando conferir achou defeito")
     p.set_defaults(faz=cmd_guardar)
     p = sub.add_parser("ver", parents=[comum], help="onde estão as cópias e o que mudou depois da última")
     p.add_argument("arquivo", nargs="?", help="um texto ou planilha: mostra o que mudou dentro dele")
     p.add_argument("--copia", help="o endereço de outra cópia, ou um dia (20/12/2026)")
     p.add_argument("--max", type=int, default=15, help="quantas linhas mostrar de cada tipo (15)")
     p.set_defaults(faz=cmd_ver)
+    p = sub.add_parser("conferir", parents=[comum], help="abre a cópia inteira e compara com o que foi guardado")
+    p.add_argument("copia", nargs="?", help="o endereço do .zip, ou um dia (20/12/2026). Sem nada, a cópia mais nova")
+    p.set_defaults(faz=cmd_conferir)
     p = sub.add_parser("voltar", parents=[comum], help="traz de volta a pasta inteira ou um arquivo, sem escrever por cima")
     p.add_argument("copia", nargs="?", help="o endereço do .zip, ou um dia (20/12/2026). Sem nada, a cópia mais nova")
     p.add_argument("--so", help="só os arquivos com este pedaço no nome")

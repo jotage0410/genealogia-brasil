@@ -235,6 +235,35 @@ class Ver(ComPasta):
         self.assertEqual(sorted(lidos), [".md", ".txt"])
 
 
+class Conferir(ComPasta):
+    def test_boa_e_depois_estragada(self):
+        self.roda("guardar", "--em", self.pen)
+        self.poe("DOSSIE.md", "Segunda\n")
+        self.dia += datetime.timedelta(1)
+        self.roda("guardar")
+        self.assertIn("A cópia de 30/12/2026 às 10h15 está boa: os 3 arquivos abrem e são iguais ao que foi guardado.", self.roda("conferir"))
+        velha = copia.copias(self.pen)[0]
+        dados = bytearray(velha.read_bytes())
+        dados[dados.index(FOTO) + 1000] ^= 1
+        velha.write_bytes(dados)
+        with self.assertRaisesRegex(SystemExit, "(?s)1 de 3 arquivos não abre. Faça outra agora, com guardar --inteira.*bento-jatoba.jpg"):
+            self.roda("conferir")
+        self.assertIn("Cópia feita", self.roda("guardar", "--inteira"))
+        self.assertIn("está boa", self.roda("conferir"))
+
+    def test_a_foto_estava_em_uma_copia_que_apagaram(self):
+        self.roda("guardar", "--em", self.pen)
+        self.poe("DOSSIE.md", "Segunda\n")
+        self.roda("guardar")
+        copia.copias(self.pen)[0].unlink()
+        with self.assertRaisesRegex(SystemExit, "1 de 3 arquivos não abre"):
+            self.roda("conferir")
+        cortada = copia.copias(self.pen)[-1]
+        cortada.write_bytes(cortada.read_bytes()[:-30])  # o pendrive saiu antes da hora
+        with self.assertRaisesRegex(SystemExit, "não abre, ou não foi feita por este programa"):
+            self.roda("conferir")
+
+
 class Voltar(ComPasta):
     def test_perdeu_a_pasta_inteira(self):
         os.utime(self.casa / "evidencias" / "1871_casamento_bento-jatoba.jpg", (1.7e9, 1.7e9))
