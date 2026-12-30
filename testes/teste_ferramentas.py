@@ -187,6 +187,9 @@ class Confere(unittest.TestCase):
         }
         for tipo, linha in casos.items():
             self.assertIn(tipo, confere.dados_pessoais(linha), linha)
+        # Celular com espaço depois do nove (ex.: (11) 9 NNNN-NNNN) também deve ser apontado
+        self.assertIn("telefone", confere.dados_pessoais("ligue (11) 9 1234" + "-5678"))
+        self.assertIn("telefone", confere.dados_pessoais("11 9 1234" + "-5678"))
         # E-mail pessoal em .edu.br, .org.br, em itálico ou precedido de pontuação também deve ser apontado
         self.assertIn("e-mail", confere.dados_pessoais("joao.silva" + "@universidade.edu.br"))
         self.assertIn("e-mail", confere.dados_pessoais("maria" + "@instituto.org.br"))
