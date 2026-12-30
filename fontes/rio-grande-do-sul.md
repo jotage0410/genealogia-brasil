@@ -28,6 +28,7 @@ Quem conferiu e quando: brunomartinsmv, dezembro de 2026. Os passo a passo com d
 | [Cemitério João XXIII](https://www.cemiteriojoao.com.br/localizacao), Porto Alegre | Localização do jazigo pelo nome | Grátis, sem cadastro. Busque o sobrenome e compare a referência das fichas | testado em 29/12/2026: sem pais e sem data. *Engana:* mesmo jazigo sugere parentesco, não prova. Dica de [lucianolbasso-svg](https://github.com/lucianolbasso-svg), na issue [212](https://github.com/jotage0410/genealogia-brasil/issues/212) |
 | [Jornais do MuseCom de A a Z](https://biblio.cultura.rs.gov.br/cgi-bin/koha/opac-detail.pl?biblionumber=246053), Museu da Comunicação, Porto Alegre | Catálogo em PDF: que jornais o museu guarda, por cidade e ano | Serve para escolher o jornal antes de ir ou de pedir. Não traz o texto. Exemplo inventado: para uma nota de 1949, veja se há *Correio do Povo* daquele ano | três séries da capital conferidas no catálogo em 29/12/2026; pode faltar exemplar. Dica de [lucianolbasso-svg](https://github.com/lucianolbasso-svg), na issue [209](https://github.com/jotage0410/genealogia-brasil/issues/209) |
 | [Museu Antropológico Diretor Pestana](https://madp.unijui.edu.br/acervo/fundos-e-colecoes/), Ijuí | Noroeste do estado: índices de sobrenomes em PDF (fotos e papéis de família), o *Cotrijornal* (1973 a 1994) para ler na tela, e o *Correio Serrano* (1917 a 1988) e o *Die Serra Post* (1921 a 1978) por pedido | Grátis para buscar, sem conta. [Passo a passo](#ijuí-e-o-noroeste-índices-de-sobrenomes-e-jornais-do-museu) | testado em 29/12/2026: os três índices abriram com texto, e um sobrenome que estava em uma edição do jornal voltou na busca. Pedido ao museu não testado |
+| [Acervo Documental da Diocese de Osório](https://acervodocumental.diocesedeosorio.org/pesquisa/) | Livros originais de batismo, casamento e óbito das paróquias do litoral norte, como Santo Antônio da Patrulha, Osório (antiga Conceição do Arroio) e Torres. O site diz que vão de 1773 a 1930, com falhas; na lista há um de óbitos que começa em 1761 | Grátis, sem login. [Passo a passo](#litoral-norte-livros-originais-da-igreja-abertos-no-site-da-diocese-de-osório) | testado em 29/12/2026: três assentos do século 18 lidos no livro 1 de batismos da Patrulha |
 | [Hemeroteca Digital Brasileira](https://memoria.bn.gov.br/hdb/uf.aspx), Biblioteca Nacional | Jornais históricos gaúchos (Porto Alegre, Rio Grande, Pelotas, Bagé, Santa Maria e interior, séculos 19 e 20) | Grátis no navegador; pede código de verificação ao abrir páginas | exige navegador e código; não testado aqui |
 
 ### APERS: achar o inventário e o testamento pelo sobrenome
@@ -390,6 +391,18 @@ Serve para não procurar a criança no livro errado, nem concluir que o livro n�
 Exemplo inventado: Bento Jatobá batizou um filho no Rosário em 1852. A irmã Rita não está lá. Antes de desistir, procure no livro da Matriz de 1849 a 1858.
 
 *Engana* porque a transcrição erra: zero na busca não prova ausência. "Faça sua busca novamente" é erro do site, não é zero. Testado em 29/12/2026: abri os cinco livros. No de 1850 a 1856 do Rosário, folheei quase todas as margens. No da Matriz, li cerca de 25 das 347 imagens. Nos de escravizados, só páginas de amostra. Dica de [bruschu](https://github.com/bruschu).
+
+### Litoral norte: livros originais da igreja, abertos no site da Diocese de Osório
+Serve para família de Santo Antônio da Patrulha, Osório (antiga Conceição do Arroio), Torres e vizinhança. É a foto do livro, com a letra do padre. Ajuda quando o FamilySearch só tem cópia datilografada ou a folha está ilegível.
+
+1. Abra a [pesquisa do acervo](https://acervodocumental.diocesedeosorio.org/pesquisa/), escreva só a cidade, como `Torres`, e clique em **Pesquisar**. Nome de pessoa não funciona.
+2. Veja o **Título** e o **Período** de cada livro e passe as páginas até achar o seu ano.
+3. Em **Downloads**, clique no PDF. Ele abre no navegador, e livro grande vem em partes.
+4. Procure pela data ou pela folha.
+
+Exemplo inventado: a cópia diz que Bento Jatobá foi batizado na Patrulha em 1780, "Fls. 40". Abra o livro 1 de batismos, de 1773 a 1797, e vá à folha 40.
+
+*Engana:* a busca mistura. `Casamento Santo Antônio da Patrulha` trouxe 568 livros, e os primeiros eram de batismo e óbito. A marca-d'água cobre parte das palavras. O site avisa que há falhas e que os livros de 1931 em diante só se consultam na sede, com hora marcada. Testado em 29/12/2026: três assentos do século 18 bateram com a cópia datilografada.
 
 ## Cuidados daqui
 
