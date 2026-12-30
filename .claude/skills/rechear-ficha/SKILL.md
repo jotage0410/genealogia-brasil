@@ -12,7 +12,7 @@ Ficha vazia é presa fácil: qualquer um une com um homônimo e o ramo inteiro s
 
 ## 1. Compare o que você tem com o que ela mostra
 
-Monte duas colunas: papéis em `minha-familia/` que citam a pessoa, e o que está na ficha. Quase sempre há dezenas de um lado e duas fontes do outro.
+Monte duas colunas: papéis em `minha-familia/` que citam a pessoa, e o que está na ficha. Quase sempre há dezenas de um lado e duas fontes do outro. `python3 ferramentas/lancar.py ficha "NOME"` dá a primeira coluna: fontes, datas, eventos e história que ainda não estão no diário, com o texto pronto.
 
 Anote o antes: número de fontes, campos vazios, dados sem prova.
 

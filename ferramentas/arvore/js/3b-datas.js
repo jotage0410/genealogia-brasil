@@ -75,9 +75,10 @@ const datas = (() => {
     const semFonte = /sem fonte/i.test(nt), cerca = /^(?:batizad[oa] )?(?:por volta|cerca)/i.test(nt), nasc = p.nasc?.ano ? quando(nt, p.nasc.ano) : null;
     if (nasc != null) { v.nasc = nasc; v.nascTipo = semFonte ? 'fraco' : cerca ? 'cerca' : 'firme'; v.margem = cerca ? (/de \p{L}+ de \d{4}/iu.test(nt) ? 1 : 5) : 0; }
     // morte: com data, ou só um limite
-    if (p.morte?.ano) v.morte = quando(mt, p.morte.ano);
+    const mtLim = mt.replace(/^(?:foi )?(?:sepultad|enterrad)[oa]\s+/i, '');
+    if (p.morte?.ano && !/^(?:entre|antes|depois)\b/i.test(mtLim)) v.morte = quando(mt, p.morte.ano);
     else {
-      const l = datasNo(mt); if (/^entre/i.test(mt) && l.length > 1) { v.baixo = l[0]; v.alto = l[1]; } else if (/^antes/i.test(mt) && l.length) v.alto = l[0];
+      const l = datasNo(mtLim); if (/^entre\b/i.test(mtLim) && l.length > 1) { v.baixo = l[0]; v.alto = l[1]; } else if (/^antes\b/i.test(mtLim) && l.length) v.alto = l[0]; else if (/^depois\b/i.test(mtLim) && l.length) v.baixo = l[0];
       const m = /já falecid[oa] em (\d{4})|morreu antes de (\d{4})/i.exec(an); if (v.alto == null && m) v.alto = +(m[1] || m[2]);
     }
     // depois da morte, tudo é citação. Papel que só tem o ano é comparado só pelo ano

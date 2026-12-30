@@ -6,6 +6,7 @@ Guia montado pelo Claude em 26/12/2026 e conferido nas páginas oficiais. Em 12/
 
 | Fonte | O que tem e que anos cobre | Como usar | Controle |
 |---|---|---|---|
+| [Resultados das eleições no Ceará](https://www.tre-ce.jus.br/eleicao/resultados), TRE-CE | A seção de 1930 a 1994 reúne ZIPs por eleição. Para localizar uma candidatura, confira o nome usado naquele ano, o cargo, os votos e a situação | Baixe o ZIP do ano. Em 1958, 1970 e 1982, abra `Prefeito-Vereador - Resultados dos Municípios.xls` e procure a aba do município. Se faltar, procure também as listas de eleitos, quando houver. Em 1970, busque o município no livro em PDF com Ctrl+F. Eleição e posse têm datas próprias | testado em 29/12/2026. Grátis, sem cadastro. Em 1970, a votação no quadro municipal bateu com a da lista de eleitos. São duas apresentações da mesma apuração. Em 1958, faltam abas de alguns municípios. [Passo a passo](#prefeitos-e-vereadores-resultados-das-eleições-de-1947-a-1992). Dica de [rhacius](https://github.com/rhacius), no [PR 560](https://github.com/jotage0410/genealogia-brasil/pull/560) |
 | [Registro civil do Ceará](https://www.familysearch.org/search/collection/4157393), FamilySearch | Nascimento, casamento e óbito, 1823 a 2017 | Busca por nome, com conta grátis. Só parte está indexada. No nascimento, o índice guarda os quatro avós como outras pessoas do registro. Veja os [cuidados](#cuidados-daqui) | testado em 12/2026: nascimentos de 1911 e 1913 em Acaraú e óbitos de 1950 a 2016 apareceram na busca por nome. Foram lidos só no índice. Não foi busca de controle: eram nomes procurados, não registros que já se sabia que estavam lá. As imagens de Acaraú não abriram em casa: o site manda ver num centro da FamilySearch ou numa biblioteca afiliada |
 | [Registros da Igreja Católica no Ceará](https://www.familysearch.org/search/collection/2175764), FamilySearch | Batismo, casamento e óbito | Conta grátis. Muito registro está indexado só como "Ceará, Brasil", sem a cidade | testado em 12/2026: batismos de Acaraú (1910), Monsenhor Tabosa (1918) e do século 19 apareceram, quase todos com lugar "Ceará, Brasil". O de 1910 foi lido na imagem; os outros, só no índice |
 | [Papéis de casamento do Arquivo Público](https://www.familysearch.org/pt/records/images/), FamilySearch | Habilitações do casamento civil: pedido assinado, certidão de batismo ou declaração dos pais, nomes dos pais dos noivos, proclamas. Na lista há caixas de 1900 a 1945 | Sem índice de nomes, mas a busca por texto lê parte das folhas. Veja [como achar](#habilitações-de-casamento-do-arquivo-público) | testado em 27/12/2026: 805 grupos de imagens no estado, 18 deles do cartório de Acaraú. Abrimos caixas de Tamboril e de Acaraú em casa, com conta grátis |
@@ -58,6 +59,18 @@ Parte desses papéis já está no FamilySearch, fora da busca por nome. Servem q
 
 Procure também o sobrenome dos irmãos. O noivo que falta pode não estar na caixa, e o processo do irmão traz o pai e a mãe.
 
+**O nascimento só abre em centro da FamilySearch? Procure a certidão dentro da habilitação.** Quem ia casar no civil entregava prova de idade, e às vezes ela é uma certidão de nascimento completa, com os quatro avós. A imagem do livro pode estar fechada, e a cópia da caixa, aberta.
+
+1. No índice do registro civil, veja se o nascimento da pessoa, ou o de um irmão, traz o aviso de que a imagem só abre em centro ou biblioteca afiliada.
+2. Descubra em que ano cada irmão casou no civil.
+3. Abra a caixa desse ano, pelos passos acima, e procure a folha impressa com o título "Certidão de nascimento".
+4. Anote o livro e a folha que ela cita, quem pediu e a data em que foi passada.
+5. Ficou guardada com outro noivo? As imagens estão fora de ordem: olhe também as folhas de antes e de depois.
+
+Exemplo inventado: o nascimento de Rita Curió, de 1902, aparece no índice, mas a imagem está fechada. O irmão, Bento, casou em 1931. Na caixa de 1931 está a certidão dele, pedida pela mãe em 1929, com os quatro avós dos dois.
+
+*Engana* porque a certidão é cópia, e muitas saíram de registro feito décadas depois do parto: os avós são o que o declarante disse naquele dia. E nem todo processo tem certidão; em muitos há só uma declaração. Testado em 29/12/2026, em um caso de Acaraú: a certidão abriu e foi lida na imagem, enquanto o nascimento de dois irmãos só abria em centro da FamilySearch. Chegamos a ela pela aba Fontes de uma ficha da árvore coletiva, e não folheando a caixa. Dica de [cassianoliveira](https://github.com/cassianoliveira), no [PR 508](https://github.com/jotage0410/genealogia-brasil/pull/508).
+
 Exemplo inventado: o casamento de Bento Jatobá na igreja só diz que ele era viúvo. Na caixa do cartório, a folha em que os noivos declaram a filiação traz o pai, a mãe e onde o pai morreu.
 
 Engana quando:
@@ -81,11 +94,66 @@ Exemplo inventado: Bento Jatobá foi batizado em Varjota em 1905. A paróquia de
 
 *Engana* porque a data de criação não diz o ano do primeiro livro nem onde os volumes estão hoje. Conferido em 29/12/2026 na região Araras: Varjota (09/02/2008) e Reriutaba (03/11/1936). Ninguém escreveu para as secretarias. Dica de [lucassoaresol](https://github.com/lucassoaresol), no [PR 223](https://github.com/jotage0410/genealogia-brasil/pull/223).
 
+## Prefeitos e vereadores: resultados das eleições de 1947 a 1992
+
+O Tribunal Regional Eleitoral do Ceará publica os [resultados das eleições de 1930 a 1994](https://www.tre-ce.jus.br/eleicao/resultados), um arquivo ZIP por ano, grátis e sem cadastro. Serve para conferir a história de que "o avô foi prefeito" ou "foi vereador": dá o nome inteiro, o partido, os votos e se a pessoa foi eleita, ficou de suplente ou perdeu.
+
+1. Veja a cidade a que o lugar pertencia naquele ano.
+2. Baixe um ano que tenha **Prefeito** ou **Vereador** na lista: 1947, 1950, 1954, 1958, 1962, 1966, 1970, 1972, 1976, 1982, 1985, 1988 e 1992. O arquivo de 1984 é só de Maracanaú.
+3. Abra a planilha `Prefeito-Vereador - Resultados dos Municípios`. Cada cidade é uma aba.
+4. Em alguns anos há também `Prefeito - Eleitos` e `Vereador - Eleitos`, com o estado inteiro numa folha só. Procure ali só o sobrenome, com Ctrl+F.
+5. Achou o nome? Com o ano e o partido, vá ao jornal da época e às atas da câmara, que podem trazer a família.
+
+Exemplo inventado: a família conta que Simão Jatobá "mandou na Vila do Ipê". Na planilha de 1954 ele está como vereador, suplente, com 37 votos. O prefeito eleito era outro.
+
+*Engana* porque a lista não dá pais, idade nem cônjuge: sozinha, é pista, e há muito xará de uma cidade para outra. O nome da aba vem cortado ("LAVRAS DA MANGA"). A grafia muda (Sousa e Souza). Os outros anos da página são de eleição para deputado, senador, governador ou presidente. Use para quem já morreu: nos anos mais novos, muita gente está viva.
+
+Testado em 29/12/2026: baixamos 1947, 1958, 1970, 1982, 1988 e 1992. Como controle, procuramos dois prefeitos que já conhecíamos por outra fonte, eleitos em 1958 e em 1970, e os dois estavam lá. Dica de [cassianoliveira](https://github.com/cassianoliveira), no [PR 510](https://github.com/jotage0410/genealogia-brasil/pull/510).
+
+## Paróquias da Diocese de Crato (Cariri)
+
+A [Diocese de Crato](https://diocesedecrato.org/paroquias/) lista suas paróquias por região forânea. A página de cada uma traz endereço, telefone ou WhatsApp e o nome do pároco. A diocese é de 1914 e cobre o Cariri: Crato, Juazeiro do Norte, Barbalha, Milagres, Abaiara, Brejo Santo, Mauriti, Missão Velha, Jardim, Várzea Alegre, Lavras da Mangabeira, Assaré, Campos Sales e outras. A consulta é gratuita e abriu sem cadastro ou código.
+
+Sirva-se dela para saber em que livro está um batismo ou um casamento. Muitas paróquias do Cariri são recentes, e o livro antigo ficou na paróquia de onde a nova saiu.
+
+1. Abra **Paróquias** e ache a da cidade. A página da paróquia dá o contato, não a data de criação.
+2. Para a data, procure o nome da paróquia com "anos" ou "jubileu" no próprio site, ou veja a tabela do verbete [Diocese do Crato](https://pt.wikipedia.org/wiki/Diocese_do_Crato) na Wikipédia, que dá o ano de criação de parte delas.
+3. O evento é anterior à paróquia? Rode `python3 ferramentas/lugar.py "CIDADE, CE"` para ver de que município a cidade saiu, e procure na paróquia de lá, no FamilySearch ou pela secretaria.
+
+Exemplo inventado: Rita Curió casou em 1955 na Vila do Ipê. A paróquia da Vila é de 1985, e a Vila foi distrito de outra cidade até 1957. O casamento está no livro da paróquia dessa outra cidade.
+
+*Engana* porque a data de criação não diz onde os livros estão hoje: alguns foram para a cúria, em Crato. O próprio site troca o nome de uma paróquia na mesma notícia ("Imaculado Coração" e "Imaculada Conceição"). Conferido em 29/12/2026: [Abaiara](https://diocesedecrato.org/abaiarenses-celebram-o-jubileu-de-prata-da-igreja-matriz-na-festa-da-pascoa/) tem paróquia só desde 06/01/1990. A cidade saiu de Milagres (IBGE), cuja paróquia é de 1850: é lá que se procura o que é de antes. Que os livros antigos estejam mesmo lá é dedução, ainda não conferida com a secretaria. Dica de [dyauss](https://github.com/dyauss), no [PR 568](https://github.com/jotage0410/genealogia-brasil/pull/568).
+
+## Filmes de Sobral e de Santana do Acaraú: em que imagem cai cada ano
+
+No FamilySearch, os livros antigos de Sobral estão juntos em poucos filmes, fora de ordem. O site lista os 12 livros de batismo do filme 005190603 com a mesma descrição, "Sobral, 1834 a 1868", sem dizer o ano de cada um. Com este mapa você vai direto ao mês.
+
+1. Entre na sua conta grátis e abra `familysearch.org/pt/records/images/search-results?page=1&imageGroupNumbers=005190603`. Para outro filme, troque o número no fim.
+2. Clique em qualquer linha. A imagem abre.
+3. No alto, troque **Ver somente o item** por **Ver grupo de imagens**. A numeração passa a ser a do filme inteiro.
+4. Digite o número da tabela no campo **Imagem** e leia umas dez páginas para cada lado. O botão **Transcrição** mostra o texto lido pela máquina.
+
+| Filme | O que é | Onde cai cada ano |
+|---|---|---|
+| 005190603, 3.320 imagens | Batismos de Sobral, 1834 a 1868 | 1846 na 1000; agosto de 1854 perto da 1500; agosto de 1856 perto da 1690; 1857 na 1800; junho de 1858 na 1905; outubro de 1858 na 1950; abril de 1860 na 2100; agosto de 1860 perto da 2140; maio de 1861 na 2216; começo de 1862 na 2300; fevereiro de 1864 na 2500; julho de 1865 na 2670; 1866 na 2900; 1867 na 3100; 1868 na 3300 |
+| 005190608, 3.270 imagens | Casamentos de Sobral, 1842 a 1932, e alguns óbitos | casamentos: 1847 na 80; 1854 na 430; novembro de 1855 na 460; janeiro de 1856 da 462 à 465; agosto de 1856 na 475; janeiro de 1857 na 490; maio de 1887 na 1628; fevereiro de 1888 na 1653. Óbitos de 1875 perto da 1200 |
+| 005190602, item 2, 182 imagens | Batismos de Sobral, 1725 a 1755 | 1730 e 1731 entre a 20 e a 25 |
+| 005190620, item 9, 293 imagens | Batismos de Santana do Acaraú, 1856 a 1863 | março de 1858 perto da 125; agosto de 1858 na 134; janeiro de 1859 perto da 155; abril de 1859 na 170; março de 1860 perto da 210; março de 1862 na 230 |
+| 005190629, item 12, 318 imagens | Óbitos de Santana do Acaraú, 1852 a 1874 | 1863 perto da 60 |
+
+Onde está escrito o item, fique em **Ver somente o item**: o número é o de dentro dele.
+
+Exemplo inventado: Rita Curió nasceu em Sobral por volta de junho de 1860. No filme 005190603, leia da imagem 2110 à 2140.
+
+*Engana* porque há assento copiado meses ou anos depois: não achou no mês, siga em frente. A máquina erra muito nome, então confira na imagem. E a busca por texto só com o número do filme deu zero no 005190620 para um prenome que está escrito na página. Páginas abertas em 29/12/2026; as datas vieram da transcrição automática, quase sempre de uma página só em cada trecho. Dica de [tsirlucas](https://github.com/tsirlucas), no [PR 572](https://github.com/jotage0410/genealogia-brasil/pull/572).
+
 ## Cuidados daqui
 
 - **O nome da cidade sai torto no índice.** Já vimos "Acaracu", "Acara - u" e até "Nicara - ú" para Acaraú. Deu zero com o lugar? Tire o lugar, ou procure por um pedaço do nome. O zero pode ser falso: em 12/2026, um prenome raro buscado com o lugar "Acaraú" deu zero, e a pessoa estava em dois nascimentos de lá, como mãe. Ela só apareceu na busca pelo marido, sem lugar.
 - **Cidade que mudou de nome ou de município.** Bela Cruz era Santa Cruz, distrito de Acaraú: registro antigo pode estar como Acaraú ou Santa Cruz. Marco aparece como "Marco, Santana", porque pertencia a Santana do Acaraú.
+- **Milagres tem xará na Paraíba.** Os livros "Nossa Senhora dos Milagres" fotografados pela [Biblioteca Britânica (EAP627)](https://eap.bl.uk/collection/EAP627-1-2/search) e pela Vanderbilt são de São João do Cariri, na Paraíba, e não de Milagres, no Ceará. A pista é "Cariri de Fora" no título. Visto em 29/12/2026. Dica de [dyauss](https://github.com/dyauss), no [PR 568](https://github.com/jotage0410/genealogia-brasil/pull/568).
 - **Coreaú se chamava Palma até 30/12/1943**, ou Palmas: a [ficha do IBGE](https://biblioteca.ibge.gov.br/visualizacao/dtb/ceara/coreau.pdf) usa os dois. Ficou dentro de Granja de 1920 a 1921 e de novo a partir de 1931, e aparece em Massapê de 1933 a 1935. Exemplo inventado: Bento Jatobá nasceu em Coreaú em 1932. Procure em Palma, Palmas, Granja e Massapê. *Engana:* há outras cidades chamadas Palma e Palmas, e mudar de município não quer dizer que o livro mudou de cartório. Ficha lida em 29/12/2026. Dica de [MagnusIIIBR](https://github.com/MagnusIIIBR), na issue [341](https://github.com/jotage0410/genealogia-brasil/issues/341).
+- **Livro de Arneiroz guardado como Baturité.** No FamilySearch, Arneiroz só aparece com um livro de batismos, de 1800 a 1802. Outro está no filme 004815758, item 7, com 94 imagens, e o site o chama de "Baturité, batismos, junho de 1814 a janeiro de 1835". O termo de abertura, na imagem 3, diz "freguezia de N. Senhora da Pas" e "Arneiros 25 de 7br.º de 1838". Nossa Senhora da Paz é a padroeira de Arneiroz; a de Baturité é Nossa Senhora da Palma. Nas páginas que abrimos há batismos de 1835 e 1837, lançados depois. Abra pelo número do filme, como no [mapa de Sobral](#filmes-de-sobral-e-de-santana-do-acaraú-em-que-imagem-cai-cada-ano). *Engana:* os outros itens do mesmo filme podem ser mesmo de Baturité. Termo lido na imagem em 29/12/2026; o livro não foi folheado inteiro. Dica de [tsirlucas](https://github.com/tsirlucas), no [PR 572](https://github.com/jotage0410/genealogia-brasil/pull/572).
 - **Registro de nascimento feito adulto.** Muita gente nascida depois de 1889 só foi registrada em 1931 ou 1932, sem multa, pelo [Decreto nº 19.710](https://legis.senado.leg.br/norma/437557/publicacao/15619002). Sinais: irmãos de idades diferentes registrados com o mesmo oficial e o mesmo escrivão, e uma irmã já com o nome de casada entre as pessoas do registro. A data de nascimento foi dita pela família. Veja [a data não bate](../metodos/02-prova.md#a-data-não-bate-ainda-pode-ser-a-pessoa).
 - **Data esquisita no índice da Igreja.** Já vimos batismo indexado com ano de 1725 para criança nascida em 1909. Confie na data que faz sentido com os pais e abra a ficha de cada pessoa do registro.
 - **O escrivão e as testemunhas entram no índice** como outras pessoas do registro. Num nascimento de 1913, o índice listava o oficial, o escrivão e testemunhas. Não confunda com parente, mas passe todos pela lista da família: no interior, o escrivão podia ser primo.
@@ -97,6 +165,6 @@ Exemplo inventado: Bento Jatobá foi batizado em Varjota em 1905. A paróquia de
 - **Ancestry**, em 12/2026: quatro buscas por nomes de Acaraú e Bela Cruz só trouxeram homônimos de outros lugares. Não houve busca de controle nem leitura da lista de coleções, então isso não prova que falte o Ceará.
 
 ## Falta escrever
-- Arquivo da Cúria de Fortaleza e arquivos das dioceses de Crato, Sobral e outras (as secretarias paroquiais da Arquidiocese de Fortaleza já estão acima).
+- Arquivo da Cúria de Fortaleza e arquivos das dioceses de Crato, Sobral e outras (as secretarias paroquiais da Arquidiocese de Fortaleza e as listas de paróquias de Sobral e de Crato já estão acima; falta saber onde cada cúria guarda os livros antigos).
 - Que cidades e anos têm habilitação de casamento do Arquivo Público no FamilySearch.
 - Hemeroteca: procurar um nome conhecido nos jornais do Ceará.
