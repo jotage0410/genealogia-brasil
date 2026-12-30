@@ -39,6 +39,10 @@ Ele diz de que município o lugar era naquele ano, subindo de mãe em mãe (Voto
 5. **FamilySearch: Catálogo e Imagens.** Busque primeiro pelo nome do **município-mãe** e pelos **nomes antigos** do lugar. Em Imagens, use "Lugares ao redor" no painel "Refinar pesquisa" (caminho 80 de [01-caminhos.md](01-caminhos.md)).
 6. **Procure também pelo nome NOVO, para o período em que ele ainda não existia.** O catálogo costuma usar o nome de hoje, e um livro de 1919 pode estar catalogado sob um nome que a vila só recebeu em 1949. É o passo 5 ao contrário, e os dois são precisos: pelo nome velho para o que foi catalogado na época, pelo nome novo para o que foi catalogado depois.
 
+### Confira a data no texto da lei quando o resumo divergir
+
+O [histórico de Coronel Fabriciano no IBGE](https://cidades.ibge.gov.br/brasil/mg/coronel-fabriciano/historico) atribui à Lei Estadual 336 a data de 27/12/1938. No entanto, a [Assembleia Legislativa de Minas Gerais](https://www.almg.gov.br/legislacao-mineira/LEI/336/1948/) identifica a Lei 336 como de 27/12/1948, e informa que a divisão administrativa dela vigorou de 01/01/1949 a 31/12/1953. Ao encontrar divergência, confira a lei e seus artigos, registre qual página traz cada data e não misture criação legal com instalação do município. Conferido em 30/12/2026.
+
 ### Dois acervos de nomes diferentes podem ser o mesmo cartório
 
 Quando o catálogo traz "Cidade Velha, casamentos 1910-1914" e "Cidade Nova, casamentos 1918-1922", é fácil ler como dois lugares. Se a cidade mudou de nome entre uma data e outra, **são os livros seguidos da mesma serventia**, e a aparente lacuna entre 1914 e 1918 pode ser só a divisão dos volumes.
