@@ -81,11 +81,35 @@ Exemplo inventado: Bento Jatobá foi batizado em Varjota em 1905. A paróquia de
 
 *Engana* porque a data de criação não diz o ano do primeiro livro nem onde os volumes estão hoje. Conferido em 29/12/2026 na região Araras: Varjota (09/02/2008) e Reriutaba (03/11/1936). Ninguém escreveu para as secretarias. Dica de [lucassoaresol](https://github.com/lucassoaresol), no [PR 223](https://github.com/jotage0410/genealogia-brasil/pull/223).
 
+## Filmes de Sobral e de Santana do Acaraú: em que imagem cai cada ano
+
+No FamilySearch, os livros antigos de Sobral estão juntos em poucos filmes, fora de ordem. O site lista os 12 livros de batismo do filme 005190603 com a mesma descrição, "Sobral, 1834 a 1868", sem dizer o ano de cada um. Com este mapa você vai direto ao mês.
+
+1. Entre na sua conta grátis e abra `familysearch.org/pt/records/images/search-results?page=1&imageGroupNumbers=005190603`. Para outro filme, troque o número no fim.
+2. Clique em qualquer linha. A imagem abre.
+3. No alto, troque **Ver somente o item** por **Ver grupo de imagens**. A numeração passa a ser a do filme inteiro.
+4. Digite o número da tabela no campo **Imagem** e leia umas dez páginas para cada lado. O botão **Transcrição** mostra o texto lido pela máquina.
+
+| Filme | O que é | Onde cai cada ano |
+|---|---|---|
+| 005190603, 3.320 imagens | Batismos de Sobral, 1834 a 1868 | 1846 na 1000; agosto de 1854 perto da 1500; agosto de 1856 perto da 1690; 1857 na 1800; junho de 1858 na 1905; outubro de 1858 na 1950; abril de 1860 na 2100; agosto de 1860 perto da 2140; maio de 1861 na 2216; começo de 1862 na 2300; fevereiro de 1864 na 2500; julho de 1865 na 2670; 1866 na 2900; 1867 na 3100; 1868 na 3300 |
+| 005190608, 3.270 imagens | Casamentos de Sobral, 1842 a 1932, e alguns óbitos | casamentos: 1847 na 80; 1854 na 430; novembro de 1855 na 460; janeiro de 1856 da 462 à 465; agosto de 1856 na 475; janeiro de 1857 na 490; maio de 1887 na 1628; fevereiro de 1888 na 1653. Óbitos de 1875 perto da 1200 |
+| 005190602, item 2, 182 imagens | Batismos de Sobral, 1725 a 1755 | 1730 e 1731 entre a 20 e a 25 |
+| 005190620, item 9, 293 imagens | Batismos de Santana do Acaraú, 1856 a 1863 | março de 1858 perto da 125; agosto de 1858 na 134; janeiro de 1859 perto da 155; abril de 1859 na 170; março de 1860 perto da 210; março de 1862 na 230 |
+| 005190629, item 12, 318 imagens | Óbitos de Santana do Acaraú, 1852 a 1874 | 1863 perto da 60 |
+
+Onde está escrito o item, fique em **Ver somente o item**: o número é o de dentro dele.
+
+Exemplo inventado: Rita Curió nasceu em Sobral por volta de junho de 1860. No filme 005190603, leia da imagem 2110 à 2140.
+
+*Engana* porque há assento copiado meses ou anos depois: não achou no mês, siga em frente. A máquina erra muito nome, então confira na imagem. E a busca por texto só com o número do filme deu zero no 005190620 para um prenome que está escrito na página. Páginas abertas em 29/12/2026; as datas vieram da transcrição automática, quase sempre de uma página só em cada trecho.
+
 ## Cuidados daqui
 
 - **O nome da cidade sai torto no índice.** Já vimos "Acaracu", "Acara - u" e até "Nicara - ú" para Acaraú. Deu zero com o lugar? Tire o lugar, ou procure por um pedaço do nome. O zero pode ser falso: em 12/2026, um prenome raro buscado com o lugar "Acaraú" deu zero, e a pessoa estava em dois nascimentos de lá, como mãe. Ela só apareceu na busca pelo marido, sem lugar.
 - **Cidade que mudou de nome ou de município.** Bela Cruz era Santa Cruz, distrito de Acaraú: registro antigo pode estar como Acaraú ou Santa Cruz. Marco aparece como "Marco, Santana", porque pertencia a Santana do Acaraú.
 - **Coreaú se chamava Palma até 30/12/1943**, ou Palmas: a [ficha do IBGE](https://biblioteca.ibge.gov.br/visualizacao/dtb/ceara/coreau.pdf) usa os dois. Ficou dentro de Granja de 1920 a 1921 e de novo a partir de 1931, e aparece em Massapê de 1933 a 1935. Exemplo inventado: Bento Jatobá nasceu em Coreaú em 1932. Procure em Palma, Palmas, Granja e Massapê. *Engana:* há outras cidades chamadas Palma e Palmas, e mudar de município não quer dizer que o livro mudou de cartório. Ficha lida em 29/12/2026. Dica de [MagnusIIIBR](https://github.com/MagnusIIIBR), na issue [341](https://github.com/jotage0410/genealogia-brasil/issues/341).
+- **Livro de Arneiroz guardado como Baturité.** No FamilySearch, Arneiroz só aparece com um livro de batismos, de 1800 a 1802. Outro está no filme 004815758, item 7, com 94 imagens, e o site o chama de "Baturité, batismos, junho de 1814 a janeiro de 1835". O termo de abertura, na imagem 3, diz "freguezia de N. Senhora da Pas" e "Arneiros 25 de 7br.º de 1838". Nossa Senhora da Paz é a padroeira de Arneiroz; a de Baturité é Nossa Senhora da Palma. Nas páginas que abrimos há batismos de 1835 e 1837, lançados depois. Abra pelo número do filme, como no [mapa de Sobral](#filmes-de-sobral-e-de-santana-do-acaraú-em-que-imagem-cai-cada-ano). *Engana:* os outros itens do mesmo filme podem ser mesmo de Baturité. Termo lido na imagem em 29/12/2026; o livro não foi folheado inteiro.
 - **Registro de nascimento feito adulto.** Muita gente nascida depois de 1889 só foi registrada em 1931 ou 1932, sem multa, pelo [Decreto nº 19.710](https://legis.senado.leg.br/norma/437557/publicacao/15619002). Sinais: irmãos de idades diferentes registrados com o mesmo oficial e o mesmo escrivão, e uma irmã já com o nome de casada entre as pessoas do registro. A data de nascimento foi dita pela família. Veja [a data não bate](../metodos/02-prova.md#a-data-não-bate-ainda-pode-ser-a-pessoa).
 - **Data esquisita no índice da Igreja.** Já vimos batismo indexado com ano de 1725 para criança nascida em 1909. Confie na data que faz sentido com os pais e abra a ficha de cada pessoa do registro.
 - **O escrivão e as testemunhas entram no índice** como outras pessoas do registro. Num nascimento de 1913, o índice listava o oficial, o escrivão e testemunhas. Não confunda com parente, mas passe todos pela lista da família: no interior, o escrivão podia ser primo.
