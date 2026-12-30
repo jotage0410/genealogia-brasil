@@ -34,7 +34,8 @@ import nomes  # noqa: E402
 
 CASA = AQUI.parent / "minha-familia"
 # Os campos do FamilySearch estão em metodos/03-familysearch-buscar.md e em
-# https://developers.familysearch.org/main/docs/query-terms (lido em 30/12/2026)
+# https://developers.familysearch.org/main/docs/query-terms (lido em 30/12/2026). O site avisa que endereço de busca pode mudar:
+# https://developers.familysearch.org/main/docs/linking-to-familysearch-pages. Mudou? O conserto é só aqui
 REGISTROS = "https://www.familysearch.org/pt/search/record/results"
 FOLHA = "https://www.familysearch.org/pt/search/full-text/results"
 ARVORE = "https://www.familysearch.org/pt/search/tree/results"
