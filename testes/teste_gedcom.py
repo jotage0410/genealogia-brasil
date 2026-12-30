@@ -762,6 +762,54 @@ class Privacidade(unittest.TestCase):
         self.importa("0 HEAD\n0 @I1@ INDI\n1 NAME Inácio /Curió/\n1 DEAT Y\n0 TRLR\n".encode("utf-16"), para_nomes=csv)
         self.assertEqual(nomes.ler(csv)[0]["nome"], "Inácio Curió")
 
+    def test_importar_morte_com_limite_nao_gera_fato_morre(self):
+        ged = """0 HEAD
+0 @I1@ INDI
+1 NAME Simão /Jatobá/
+1 SEX M
+1 DEAT
+2 DATE BEF 1921
+1 FAMC @F1@
+0 @I2@ INDI
+1 NAME Bento /Jatobá/
+1 SEX M
+1 BURI
+2 DATE BET 1910 AND 1920
+1 FAMC @F2@
+1 FAMS @F1@
+0 @I3@ INDI
+1 NAME Rita /Curió/
+1 SEX F
+1 DEAT
+2 DATE AFT 1915
+1 FAMS @F1@
+0 @I4@ INDI
+1 NAME Gaspar /Jatobá/
+1 SEX M
+1 DEAT
+2 DATE 1921
+1 FAMS @F2@
+0 @F1@ FAM
+1 HUSB @I2@
+1 WIFE @I3@
+1 CHIL @I1@
+0 @F2@ FAM
+1 HUSB @I4@
+1 CHIL @I2@
+0 TRLR
+"""
+        dados = self.pasta / "arvore" / "dados"
+        self.importa(ged, para_arvore=dados, raiz_id="@I1@")
+        por_pos = {p["pos"]: p for p in json.loads((dados / "pessoas.json").read_text("utf-8"))["pessoas"]}
+        self.assertEqual(por_pos[1]["morte"]["texto"], "antes de 1921")
+        self.assertEqual(por_pos[1]["fatos"], [])
+        self.assertEqual(por_pos[2]["morte"]["texto"], "foi sepultado entre 1910 e 1920")
+        self.assertEqual(por_pos[2]["fatos"], [])
+        self.assertEqual(por_pos[3]["morte"]["texto"], "depois de 1915")
+        self.assertEqual(por_pos[3]["fatos"], [])
+        self.assertEqual(por_pos[4]["morte"]["texto"], "1921")
+        self.assertEqual([f["texto"] for f in por_pos[4]["fatos"]], ["Morre."])
+
 
 if __name__ == "__main__":
     unittest.main()

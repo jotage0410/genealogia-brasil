@@ -713,7 +713,11 @@ def importar(caminho_ged, para_nomes=None, para_arvore=None, raiz_id=None, subst
                         if outro and outro_id not in vivos_ids:
                             onde = f" em {fam['casamento']['lugar']}" if fam["casamento"]["lugar"] else ""
                             fatos.append({"ano": fam["casamento"]["ano"], "data": fam["casamento"]["data"], "texto": f"Casa com {outro['nome']}{onde}.", "lugar": None, "docs": []})
-                if _tem_obito_confirmado(p.get("morte")) and p["morte"].get("ano"):
+                if (
+                    _tem_obito_confirmado(p.get("morte"))
+                    and p["morte"].get("ano")
+                    and not re.match(r"^(?:entre|antes|depois)\b", str(p["morte"].get("texto") or ""), re.I)
+                ):
                     onde = f" em {p['morte']['lugar']}" if p["morte"]["lugar"] else ""
                     verbo = ("É sepultada" if p["sexo"] == "F" else "É sepultado") if p["morte"]["tag"] == "BURI" else "Morre"
                     fatos.append({"ano": p["morte"]["ano"], "data": p["morte"]["data"], "texto": f"{verbo}{onde}.", "lugar": None, "docs": []})

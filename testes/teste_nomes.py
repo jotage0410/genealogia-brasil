@@ -52,6 +52,18 @@ class Lista(Base):
         self.nomes("montar", DADOS)
         self.assertEqual(antes, self.lista.read_text("utf-8-sig"))
 
+    def test_montar_le_arquivo_com_marca_de_utf8(self):
+        dados = self.casa / "dados"
+        dados.mkdir()
+        (dados / "pessoas.json").write_text(json.dumps({"pessoas": [
+            {"pos": 1, "nome": "Clara Sabiá", "vivo": True},
+            {"pos": 4, "nome": "Bento Jatobá", "anos": "1700 a 1760", "nivel": "provado", "nasc": {"ano": 1700, "lugar": "ipe"}},
+        ]}, ensure_ascii=False), "utf-8-sig")  # o PowerShell 5.1 e o Bloco de Notas gravam assim
+        (dados / "lugares.json").write_text(json.dumps({"lugares": [{"slug": "ipe", "nome": "Vila do Ipê"}]}, ensure_ascii=False), "utf-8-sig")
+        self.nomes("montar", dados)
+        achados = {x["nome"]: x["lugares"] for x in nomes.ler(self.lista)}
+        self.assertEqual(achados, {"Bento Jatobá": "Vila do Ipê"})
+
     def test_excel_virgula_cp1252_e_formula_em_nomes(self):
         self.nomes("anotar", "Bento Jatobá", "--quem", "=nota")
         cru = self.lista.read_text("utf-8-sig")
@@ -91,6 +103,15 @@ class Lista(Base):
     def test_vivo_nao_entra_por_anotar(self):
         self.assertIn("não entra", self.nomes("anotar", "Bento Curió", "--nasceu", str(nomes.HOJE - 40)))
         self.assertFalse(self.lista.exists())
+
+    def test_vivo_nao_entra_por_anotar_com_data_em_duvida(self):
+        recente = nomes.HOJE - 40
+        for nasceu in (f"entre 1900 e {recente}", f"c{recente}", f"depois de {recente}"):
+            self.assertIn("não entra", self.nomes("anotar", "Bento Curió", "--nasceu", nasceu), nasceu)
+        self.assertFalse(self.lista.exists())
+        self.assertIn("Entrou", self.nomes("anotar", "Rita Curió", "--nasceu", "entre 1880 e 1890"))
+        self.assertIn("Entrou", self.nomes("anotar", "Simão Jatobá", "--nasceu", "c1870"))
+        self.assertIn("Entrou", self.nomes("anotar", "Olívia Imbuia", "--nasceu", f"entre 1900 e {recente}", "--morreu", "c1990"))
 
     def test_pai_e_filho_com_o_mesmo_nome(self):
         self.nomes("anotar", "Bento Jatobá", "--nasceu", "1840")
@@ -208,6 +229,8 @@ class Lista(Base):
             "morreu em 1950": (None, 1950), "batizado em 1890": (1890, None), "citado em 1900": (None, None),
             "1901, morreu bebê": (1901, 1901), "nasceu em 1850, casou em 1875": (1850, None),
             "citada de 1860 a 1870": (None, None), "batizada em 1868, morreu em 1940": (1868, 1940), "": (None, None),
+            "nasceu em Morretes em 1950": (1950, None), "nasceu em 1950 no Morro do Chapéu": (1950, None),
+            "nasceu em Morrinhos em 1890, morreu em 1940": (1890, 1940),
         }.items():
             self.assertEqual(nomes.anos_do_resumo(texto), esperado, texto)
 
@@ -278,6 +301,14 @@ class Aparece(Base):
     def test_tabela_diz_a_linha(self):
         self.assertIn("linha 2", self.partes("nome\tano\nGASPAR JATOBA\t1920\n", nome="indice.tsv")["QUEM DA LISTA APARECE"])
 
+    def test_indice_salvo_pelo_excel(self):
+        indice = self.casa / "indice.csv"
+        for formato in ("utf-8-sig", "cp1252"):
+            indice.write_bytes("nome;ano\r\nGaspar Jatobá;1920\r\n".encode(formato))
+            saida = self.nomes("texto", indice)
+            self.assertIn("QUEM DA LISTA APARECE", saida, formato)
+            self.assertIn("linha 2", saida, formato)
+
     def test_nome_novo_nos_papeis_antigos(self):
         (self.casa / "velho.txt").write_text("testemunha Tomé Imbuia", "utf-8")
         self.nomes("anotar", "Tomé Imbuia")
@@ -341,6 +372,24 @@ class Arquivos(Base):
         self.guarda(outra)
         self.assertEqual((self.casa / "evidencias" / "1871_casamento_bento-jatoba.jpg").read_bytes(), b"um")
         self.assertEqual((self.casa / "evidencias" / "1871_casamento_bento-jatoba_2.jpg").read_bytes(), b"dois")
+
+    def test_foto_e_pdf_nao_dividem_o_texto(self):
+        self.foto.with_suffix(".txt").unlink()
+        self.guarda(self.foto)
+        pdf = self.entrada / "certidao.pdf"
+        pdf.write_bytes(b"dois")
+        pdf.with_suffix(".txt").write_text("Rita", "utf-8")
+        self.guarda(pdf)
+        da_foto = self.casa / "evidencias" / "1871_casamento_bento-jatoba.txt"
+        self.assertFalse(da_foto.exists(), "o texto do PDF não é o da foto")
+        self.assertEqual((self.casa / "evidencias" / "1871_casamento_bento-jatoba_2.txt").read_text("utf-8"), "Rita")
+        self.assertIn("SEM TEXTO AO LADO: a busca de nomes não enxerga: 1", self.arquivos("ver"))
+        # A transcrição guardada depois continua indo para o lado da foto
+        leitura = self.entrada / "leitura.txt"
+        leitura.write_text("Bento", "utf-8")
+        self.guarda(leitura)
+        self.assertEqual(da_foto.read_text("utf-8"), "Bento")
+        self.assertNotIn("SEM TEXTO AO LADO", self.arquivos("ver"))
 
     def test_repetido_fica_onde_esta(self):
         self.guarda(self.foto)

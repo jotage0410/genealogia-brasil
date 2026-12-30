@@ -5,6 +5,24 @@
 
 **Começo certo:** a [busca por local](https://memoria.bn.gov.br/hdb/uf.aspx). Se abrir na aba "Periódico", clique em "Local". Escolha o estado, todos os períodos, todos os jornais, e a frase entre aspas. Volta a contagem por jornal, sem pedir código. "Lista de ocorrências" dá ano e edição: já é uma linha do tempo.
 
+**Repita a mesma varredura trocando uma palavra no endereço.** A busca por local é um widget em JavaScript: para cada nome é preciso reabrir a aba, rolar a lista de siglas, clicar no estado, esperar o combo de período e só então digitar. Varrer dez nomes assim leva muitos minutos e quebra no meio. Depois da primeira busca, a página de resultados fica num endereço assim:
+
+```
+memoria.bn.gov.br/DocReader/docmulti.aspx?bib=%5Bcache%5Dhem06_NNNNNNNNNN.DocLstX&pesq=%22frase%22
+```
+
+O `bib=[cache]...DocLstX` é **o conjunto de jornais que você montou**, não a frase buscada. Então, para procurar o nome seguinte no mesmo acervo inteiro, troque só o que vem depois de `pesq=`, com as aspas escritas como `%22`. Nada de widget. O cache vale enquanto a sessão durar; se der erro, refaça a busca uma vez pelo formulário e pegue o `bib` novo. A lista vem ordenada pela contagem, da maior para a menor, 50 por página: se as 50 primeiras linhas estiverem todas em zero, o total é zero.
+
+**Meça a cobertura antes de acreditar num zero.** No mesmo acervo, procure o nome do **município** onde a pessoa viveu. Centenas ou milhares de ocorrências querem dizer que o acervo cobre a região, e aí o zero do nome é um zero de verdade. Pouco ou nada quer dizer que o zero não significa coisa alguma.
+
+**Teste a grafia de época do nome da pessoa, não só a do lugar.** Jornal do século XIX e começo do XX escrevia Ignacio, Jeronymo, Anna, Luiz, Thereza. A troca muda o resultado de verdade: numa varredura de 29/12/2026, um nome de batismo com *I* voltou 2 ocorrências, e o mesmo nome com *Ig*, no mesmo acervo e na mesma hora, voltou 7.
+
+**Cortar o sobrenome alarga, e às vezes é a diferença entre zero e achado.** Na mesma varredura, um nome completo de quatro palavras deu zero, e as duas primeiras palavras dele deram cinco ocorrências em cinco jornais. Vale sempre que o primeiro nome for raro. Em compensação traz homônimo: confira a cidade do jornal antes de comemorar, porque uma folha do outro lado do estado quase sempre é outra pessoa.
+
+**Exemplo inventado:** procurando a família Jatobá no distrito de Curió, a busca por local devolve "Bento Jatobá" = 0 em todos os jornais do estado. Antes de desistir, procure "Curió": se o distrito voltar 1.800 ocorrências no diário oficial, ele saía no jornal com frequência e o Bento, lavrador, é que nunca saiu. Conclusão firme, em vez de palpite. Depois tente "Bento Jatobá" cortado para "Bento", e a grafia de época do nome dele.
+
+**O que foi testado** (29/12/2026, sem login): a busca por local de um estado somou 989 jornais e 362.794 páginas. Seis nomes varridos trocando só o `pesq=` no endereço; o teste de cobertura com o nome do município voltou 2.018 ocorrências só no diário oficial do estado. **Quando engana:** a contagem é grátis, mas abrir a página cai no código de verificação. Levante todas as contagens de uma sentada e deixe a leitura para quem pode digitar o código. Dica de [araujogbs](https://github.com/araujogbs).
+
 **O código de verificação** aparece ao abrir a página e volta depois de umas 15 ou 20. Quem digita é a pessoa.
 - Abra uma aba por jornal, a pessoa digita todos de uma vez, e só depois comece a ler.
 - Passe as páginas pela seta. Abrir pelo endereço pede código na hora.
@@ -122,6 +140,27 @@ Exemplo inventado: a lista de 1878 diz "Bento Jatobá, 41 annos, casado, lavrado
 
 *Engana* porque falta muita gente. Mulher não entra. Pela [lei de 1846](https://www2.camara.leg.br/legin/fed/leimp/1824-1899/lei-387-19-agosto-1846-555122-publicacaooriginal-83186-pl.html), ficavam fora os menores de 25 anos (menos os casados maiores de 21 e alguns outros), o filho que morava com o pai, o criado e quem não tinha a renda mínima. O homônimo pode estar na paróquia vizinha. Testado em 28/12/2026: uma lista em duas edições seguidas, com mais de 400 nomes lidos um a um, e a idade e o pai bateram com um batismo. Chegamos ao jornal por uma transcrição já pronta. Em 29/12/2026 a busca do passo 2 foi testada **só até a contagem**, no *Diario de Pernambuco*, com um município do Agreste: `"qualificados votantes"` e o nome do município deram 93 páginas, 51 delas nos anos 1860, e `"lista geral"` com `votantes` e o município, 47. Nenhuma página foi aberta, e as palavras podem estar em notícias diferentes da mesma folha. Mas as décadas já dizem por onde começar. A contagem é de [gabrielfirminus-cmd](https://github.com/gabrielfirminus-cmd), no [PR 295](https://github.com/jotage0410/genealogia-brasil/pull/295). Dica de [felipewilliam2](https://github.com/felipewilliam2), na issue [167](https://github.com/jotage0410/genealogia-brasil/issues/167).
 
+**De 1881 em diante, a lista de eleitores.** Ela costuma trazer só o nome, o número e a seção, sem idade nem pai. Mesmo assim mostra que a pessoa estava viva e em que município votava.
+1. Na Hemeroteca, escolha o estado e busque o sobrenome entre aspas. Procure os títulos "Alistamento eleitoral", "Eleitores alistados", "Qualificação" e "Revisão do anno de".
+2. Leia a coluna inteira. A marca do site às vezes cai na coluna errada.
+3. Anote o dia do jornal, o município, a seção e o número. Duas listas de anos diferentes dão um pedaço da vida da pessoa.
+4. Na revisão, veja também quem foi excluído e por quê.
+
+Exemplo inventado: Simão Jatobá está na revisão de 1890 em Olinda e numa lista de 1904 no Recife. Se for o mesmo homem, mudou de cidade nesse meio tempo. *Engana* porque nome igual pode ser outra pessoa, e a lista não ajuda a separar. Quem não aparece não estava por isso morto nem ausente: mulher e analfabeto ficavam de fora. Testado em 29/12/2026, em jornais de Alagoas: o mesmo nome apareceu em duas listas, de 1883 e de 1905. Dica de [armand1m](https://github.com/armand1m).
+
+## Sociedade de socorro mútuo: o dia da morte e quem era sócio
+Serve para achar o dia da morte quando o óbito não aparece, e para descobrir nomes em volta da família. Entre o fim do século 19 e os anos 1940, muita gente pagava a uma sociedade para a família receber um dinheiro quando o sócio morresse, o **pecúlio**. Para cobrar a cota dos outros, a sociedade punha um aviso no jornal.
+
+1. Na Hemeroteca, escolha o estado e busque o sobrenome entre aspas.
+2. Procure os títulos "Pecúlio n.", "Montepio", "Socorros Mútuos", "Previdência" e "Caixa Beneficente".
+3. Anote o nome do morto e o dia da morte. Com o dia, procure o óbito no cartório.
+4. Anote os sócios da lista, com o dia do jornal. Sobrenome igual ao da família é pista para procurar.
+5. A sociedade virou sindicato, clube ou hospital? Pergunte se guardaram as fichas dos sócios. Elas podem dizer idade, terra, profissão e quem ia receber.
+
+Exemplo inventado: a busca por "Jatobá" traz, em 1912, "Pecúlio n. 47, Bento Jatobá, fallecido no dia 3 de Maio". Na lista de sócios está um Simão Jatobá que ninguém conhecia. O óbito de Bento se procura em maio de 1912; o parentesco com Simão, em outro papel.
+
+*Engana* porque o aviso não diz parentesco, e estar na mesma lista não faz de ninguém parente. Havia sócio de outra cidade. O nome pode vir abreviado ou com erro. Testado em 29/12/2026 num jornal de Maceió de 1910: um aviso trazia o dia da morte de um sócio e nove nomes. O arquivo de uma sociedade, passo 5, não testamos. Dica de [armand1m](https://github.com/armand1m).
+
 ## Data da morte pelo jornal
 - **"Faleceu ontem"** conta a partir da carta ou da notícia, não do jornal. Suba a coluna até achar a data da carta: o jornal pode ser de semanas depois.
 - **Alguém com cargo público some dos óbitos da cidade?** Pode ter morrido fora. Procure nos jornais da capital do país, inclusive nas cartas do estrangeiro. Quem tirava licença de saúde muitas vezes ia para a Europa, e o óbito de lá pode trazer o nome dos pais.
@@ -195,6 +234,14 @@ A consulta do tribunal mostra partes, datas e se os autos foram eliminados. Veja
 **Quando engana:**
 - Depois de algumas buscas, aparece o aviso de assinatura. Pare aí, sem contornar.
 - A busca é por frase exata: nome cortado ou mal lido não aparece. Anúncio de missa em letra enfeitada quase nunca entra na leitura: zero não prova nada.
+- **E ela também inventa gente que não existe.** A busca varre o texto que o OCR cuspiu, numa fita corrida: ponto final, fim de parágrafo e **divisão de coluna** não existem para ela. Duas palavras em frases diferentes, ou em **colunas diferentes** da página, contam como a frase que você procurou. Isso derruba a busca quando alguma parte do nome é **palavra comum da língua**: Rosa, Campos, Flor, Neves, Santos, Cruz, Amor, Paz, Dias. A contagem enche, e nenhum resultado é gente.
+  Os quatro jeitos de enganar, todos vistos numa varredura só (exemplos reescritos com o nome inventado "Rosa Campos"):
+  1. **Fim de frase mais começo da seguinte:** "...colheu uma **rosa**. **Campos** inteiros foram queimados naquele ano."
+  2. **Duas colunas diferentes:** "...três dúzias de **rosa**s" no pé de uma coluna, e "**Campos** de futebol serão interditados" no alto da coluna ao lado. Esse é o pior, porque na tela as duas partes ficam longe uma da outra.
+  3. **Adjetivo ou substantivo mais sobrenome de outra pessoa:** "a **rosa** que **Campos** de Oliveira trouxe".
+  4. **OCR de letra ornamentada:** o nome de uma cidade, no cabeçalho enfeitado de um anúncio, lido como o nome procurado.
+  **Como se proteger:** abra **sempre** a imagem, porque nenhum desses se denuncia na lista; **olhe onde a marca verde caiu**: se as duas partes do nome estão em parágrafos ou colunas diferentes, é lixo, e isso se vê em dois segundos; quando o nome tem palavra comum, **busque sozinha a parte incomum** e leia a lista; e ponha no fim da fila o jornal de região que não tem nada a ver com a família.
+  **Testado em 29/12/2026**, com o código de verificação digitado por pessoa: de cinco ocorrências levantadas para um mesmo nome, **quatro eram isso** e a quinta era homônima de outra região, de geração muito mais velha. Nenhum parente. **Quando engana:** não conclua que o nome não existe no acervo: o avesso, logo acima, continua valendo. Falso positivo e falso negativo moram no mesmo acervo. Dica de [araujogbs](https://github.com/araujogbs).
 - Mesma página não é mesma nota.
 - No Estadão, os resultados de 1940 a 1945 vêm marcados "período de intervenção". A coluna de falecimentos de fim dos anos 1970 pode dizer só "deixa filhos, genros, noras", sem os nomes.
 

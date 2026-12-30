@@ -10,6 +10,7 @@ Terras, genealogias publicadas e acervos locais: [virgiliojr94](https://github.c
 | FamilySearch, [Jerumenha](https://www.familysearch.org/pt/records/images/search-results?place=3054206) | Registro civil, 8 grupos de imagens. Entre eles: casamentos de 1907 a 1929 (005378723, 005378724 e 005378725), nascimentos de 1931 e 1932 (005378729 e 005378730) e índices de 1899 a 1933 (005378726 e 005378731) | Conta grátis. Abrir o endereço, escolher o grupo e folhear, ou buscar por nome presa ao grupo, com `q.filmNumber` | abri a lista em 27/12/2026. Só pesquisei no índice do grupo 005378727: um sobrenome comum trouxe 42 resultados |
 | FamilySearch, [Bertolínia](https://www.familysearch.org/pt/records/images/search-results?place=3054278) | Registro civil, 1 grupo: casamentos de 1894 a 1900 (005378999) | Igual | só abri a lista, em 27/12/2026 |
 | FamilySearch, [Manoel Emídio](https://www.familysearch.org/pt/records/images/search-results?place=3054191) | Nenhum grupo | Procurar em Bertolínia, o município de origem | abri a lista em 27/12/2026: vazia |
+| Arquivo Histórico Ultramarino, Avulsos do Piauí, [índice de nomes da Biblioteca Nacional](https://www.gov.br/bn/pt-br/central-de-conteudos/projeto-resgate/novos-instrumentos-de-pesquisa/catalogo-de-verbetes-dos-documentos-manuscritos-avulsos-da-capitania-do-piaui-existentes-no-arquivo-historico-ultramarino/avulsos-piaui-indice-onomastico) | Cartas e requerimentos, inclusive de viúvas e herdeiros. Catálogos gratuitos sem cadastro de [1684 a 1765](https://www.gov.br/bn/pt-br/central-de-conteudos/projeto-resgate/novos-instrumentos-de-pesquisa/catalogo-de-verbetes-dos-documentos-manuscritos-avulsos-da-capitania-do-piaui-existentes-no-arquivo-historico-ultramarino/avulsos-piaui-1684-1765) e [1766 a 1800](https://www.gov.br/bn/pt-br/central-de-conteudos/projeto-resgate/novos-instrumentos-de-pesquisa/catalogo-de-verbetes-dos-documentos-manuscritos-avulsos-da-capitania-do-piaui-existentes-no-arquivo-historico-ultramarino/avulsos-piaui-1766-1800) | Use Ctrl+F no índice para buscar o sobrenome. Anote os números e procure cada um nos catálogos. Confira a capitania, a caixa e os anexos. Procure o título no [Arquivo Público do Estado de São Paulo](https://atom.arquivoestado.sp.gov.br/). Dois catálogos podem descrever o mesmo processo. A indicação “ant.” dá uma data limite para o documento, não a data do óbito. | Em 29/12/2026, localizei dois verbetes pelo nome de um contratador e conferi o pedido dos herdeiros também no catálogo paulista. Li os resumos, sem acesso às imagens dos manuscritos. Dica de [virgiliojr94](https://github.com/virgiliojr94), no [PR 520](https://github.com/jotage0410/genealogia-brasil/pull/520) |
 | [Acervo digital do INTERPI](https://biblioteca.interpi.pi.gov.br/Terras-war/acervo-apresentacao.xhtml), do Instituto de Terras do Piauí | Sesmarias; registro paroquial de terras de 1854 a 1858, por freguesia; registro estadual de 1898 a 1908, por município, em imagem; cadastros de 1697, 1762 e 1920; relatórios digitados de 1854 e 1898 | Grátis, sem cadastro. Passo a passo em [terras no INTERPI](#terras-no-interpi) | pesquisado em 28/12/2026: li o relatório e o livro em imagem de uma freguesia (1854) e de um município (1898). Censo de 1920 aberto em 29/12/2026: veja [censo de 1920](#censo-de-1920) |
 | Portal Entretextos, coluna [Diálogos com a história](https://portalentretextos.com.br/category/dialogos-com-a-historia) | Cerca de 250 artigos, boa parte biografias de gente do Piauí dos séculos 18 a 20, com pais, casamentos, inventários e notas | A busca do próprio site devolveu os mesmos três itens para dez termos diferentes. Percorra as páginas da categoria (`?page=1`, `2`, `3`...), devagar, e procure o sobrenome no texto e nas notas de rodapé | pesquisado em 28/12/2026: 257 artigos abertos sem cadastro. É texto de autor: não lista todos os filhos, confira no documento citado |
 | [Parentesco](https://www.parentesco.com.br), de Edgardo Pires Ferreira | Fichas genealógicas e verbetes de famílias do Piauí e do Maranhão. Alguns verbetes trazem, em **Anexos**, estudos de família em PDF que não estão nos livros | Busca por nome: `parentesco.com.br/index.php?apg=busca_nome&c_palavra=NOME+SOBRENOME` (ignora acento e maiúscula). Na ficha, veja pais, filhos, a obra citada e os anexos. O anexo é imagem: passe leitura de texto antes de buscar | pesquisado em 27 e 28/12/2026: busca, fichas e um anexo de 49 páginas abriram sem cadastro. É compilação, não registro: há nomes repetidos, fichas sem pais e gente viva, que não se pesquisa |
@@ -46,7 +47,7 @@ Quando engana: genro, comprador ou vizinho pode estar na mesma sequência. Dica 
 ### O relatório de 1898 se lê pelo recuo
 O relatório digitado é uma árvore: lugar, dono, terra, forma de aquisição e data. Texto copiado sem o recuo troca o dono. A folha anotada não é o número da página do PDF. No livro, a forma pode dizer "materna" ou "paterna": anote.
 
-*Engana* porque a data é a do inventário ou da partilha, não a da morte; o genro declara a herança da mulher como se fosse dele; e quem herda na mesma data pode ser neto ou legatário. Testado em 29/12/2026, em um município: três falecidos nomeados e uma irmandade confirmada. Dica de [virgiliojr94](https://github.com/virgiliojr94).
+*Engana* porque a data é a do inventário ou da partilha, não a da morte; o genro declara a herança da mulher como se fosse dele; e quem herda na mesma data pode ser neto ou legatário. Testado em 29/12/2026, em um município: três falecidos nomeados e uma irmandade confirmada. Dica de [virgiliojr94](https://github.com/virgiliojr94), no [PR 628](https://github.com/jotage0410/genealogia-brasil/pull/628).
 
 ### Censo de 1920
 A "Relação dos proprietários dos estabelecimentos rurais", de 1/9/1920, mostra em que sítio a pessoa estava, quem eram os vizinhos e se o nome de uma terra passou de 1898 para 1920.
@@ -57,7 +58,7 @@ A "Relação dos proprietários dos estabelecimentos rurais", de 1/9/1920, mostr
 
 Exemplo inventado: Bento Jatobá aparece no sítio Lagoa em 1898, e em 1920 há um Bento Jatobá no mesmo sítio, ao lado de três Curiós.
 
-Testado em 29/12/2026: li um município inteiro, 232 nomes. A lista separada por município (parte III.3) só ia até a letra P; o PDF único tinha o resto. *Engana* porque só entra quem era dono; não dá idade nem parentesco; homônimos são comuns. Dica de [virgiliojr94](https://github.com/virgiliojr94).
+Testado em 29/12/2026: li um município inteiro, 232 nomes. A lista separada por município (parte III.3) só ia até a letra P; o PDF único tinha o resto. *Engana* porque só entra quem era dono; não dá idade nem parentesco; homônimos são comuns. Dica de [virgiliojr94](https://github.com/virgiliojr94), no [PR 628](https://github.com/jotage0410/genealogia-brasil/pull/628).
 
 ## Quais municípios têm registro civil no FamilySearch
 Serve para saber em um minuto se vale folhear ou se é preciso pedir ao cartório.
@@ -67,7 +68,7 @@ Serve para saber em um minuto se vale folhear ou se é preciso pedir ao cartóri
 
 Exemplo inventado: Bento Jatobá nasceu em uma cidade que não está na lista. Peça a certidão ao cartório de lá, e folheie os municípios vizinhos só para casamentos e óbitos feitos fora.
 
-Testado em 29/12/2026: a busca de Imagens por um município fora da lista deu 0; em Oeiras, 153 grupos. *Engana* porque a lista pode crescer, e quem nasceu fora dela ainda pode aparecer no índice por registro feito em Teresina ou em cidade vizinha. Dica de [virgiliojr94](https://github.com/virgiliojr94).
+Testado em 29/12/2026: a busca de Imagens por um município fora da lista deu 0; em Oeiras, 153 grupos. *Engana* porque a lista pode crescer, e quem nasceu fora dela ainda pode aparecer no índice por registro feito em Teresina ou em cidade vizinha. Dica de [virgiliojr94](https://github.com/virgiliojr94), no [PR 628](https://github.com/jotage0410/genealogia-brasil/pull/628).
 
 ## Óbitos fechados: Barras e Esperantina
 Nas duas cidades a lista de livros aparece, mas ao abrir o de óbitos vem "Image Restricted". Em Barras (Ofício Único), o primeiro livro de óbitos listado é o de 1929-1941; em Esperantina (Cartório Dedeus C. Lages), o que começa em outubro de 1930.
@@ -77,7 +78,7 @@ Nas duas cidades a lista de livros aparece, mas ao abrir o de óbitos vem "Image
 
 Exemplo inventado: o óbito de Rita Curió não abre; o casamento do filho dela diz "já falecida".
 
-Testado em 29/12/2026, com a conta aberta: um livro de cada cidade. Não testei num Centro de História da Família nem os livros dos anos seguintes. *Engana* porque a restrição é do livro e pode mudar. Não quer dizer que não há registro. Dica de [virgiliojr94](https://github.com/virgiliojr94).
+Testado em 29/12/2026, com a conta aberta: um livro de cada cidade. Não testei num Centro de História da Família nem os livros dos anos seguintes. *Engana* porque a restrição é do livro e pode mudar. Não quer dizer que não há registro. Dica de [virgiliojr94](https://github.com/virgiliojr94), no [PR 628](https://github.com/jotage0410/genealogia-brasil/pull/628).
 
 ## Parnaíba, Luís Correia e Barra Grande: peça ao cartório
 No litoral, o FamilySearch quase não ajuda. Vimos com a conta aberta, em 29/12/2026:
@@ -108,7 +109,7 @@ Livros de batismo de Oeiras (vi assentos de 1775 a 1844) trazem batismos que o p
 
 Exemplo inventado: `+"Bento Jatobá" +Curió` traz um batismo feito "em desobriga" na fazenda Curió.
 
-Testado em 28/12/2026 com um casal: voltou o batismo de um filho, na fazenda da família. *Engana* porque folha manchada é mal lida pela máquina e nem todos os batismos do casal voltam. A data de uma genealogia publicada pode ser a do batismo de um irmão. Dica de [virgiliojr94](https://github.com/virgiliojr94).
+Testado em 28/12/2026 com um casal: voltou o batismo de um filho, na fazenda da família. *Engana* porque folha manchada é mal lida pela máquina e nem todos os batismos do casal voltam. A data de uma genealogia publicada pode ser a do batismo de um irmão. Dica de [virgiliojr94](https://github.com/virgiliojr94), no [PR 628](https://github.com/jotage0410/genealogia-brasil/pull/628).
 
 ## Cuidados daqui
 - **Palmeirais se chamou Belém**, de 1894 até 30/12/1943. A sede do município ficou em São Pedro de 1912 a 1924, o município foi extinto em 1931, entrando em Amarante, e voltou em 1934 ([ficha do IBGE](https://biblioteca.ibge.gov.br/visualizacao/dtb/piaui/palmeirais.pdf)). Procure como Belém e também em Amarante. No INTERPI aparece como "Belém/Palmeirais".

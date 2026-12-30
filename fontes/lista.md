@@ -114,9 +114,10 @@ Todos em PDF, sem cadastro, na página de [bases de dados](https://www.ba.gov.br
 | [Registos de passaportes, Arquivo Distrital de Viana do Castelo](https://digitarq.arquivos.pt/documentDetails/d5f2921799f540d5bd59958ff03afe5e), Digitarq | Passaportes concedidos pelo Governo Civil de Viana do Castelo. A própria descrição da série diz que é muito útil para a emigração ao Brasil. A emissão começou em 1835 (Repartição de Polícia) e passou ao Governo Civil por volta de 1854 | O formulário traz idade, naturalidade, residência, profissão, destino e filiação, esta nem sempre preenchida. Há fichas por nome de 1842 a 1858 e de junho de 1912 a dezembro de 1919, pelo que vimos em 29/12/2026. Nos outros anos, folheie. [Passo a passo](../metodos/11-imigrantes.md#portugal-o-registro-de-passaporte) |
 | [Passaportes do norte de Portugal para o Brasil](https://www.remessas.cepese.pt/remessas/mod/itsdatabase/view.php?n=1&v=1), CEPESE | Titulares de passaporte: nome, naturalidade, concelho, pai, mãe, profissão, idade, destino e estado civil. A tela não mostra a data: ela se pede por e-mail, e é pago. Grátis para buscar, sem login | pesquisado em 28/12/2026 com um sobrenome, que voltou. A busca seguinte deu "403 Forbidden". [Como usar](../metodos/11-imigrantes.md#portugal-o-registro-de-passaporte). Sugerida também na [issue 120](https://github.com/jotage0410/genealogia-brasil/issues/120) |
 | [Projeto Resgate](https://resgate.bn.gov.br), Arquivo Histórico Ultramarino | Papéis da Bahia: Avulsos, e Castro e Almeida | catálogos pesquisados; documentos a abrir, pede verificação |
-| [Repositório Genealógico Nacional](https://porgener.csarmento.uminho.pt/), Universidade do Minho | Famílias montadas a partir dos livros de igreja, quase tudo antes de 1912: pais, casamento, filhos e datas. Grátis, sem login. Só algumas regiões | pesquisado em 27/12/2026. Com um nome comum, trouxe gente do Pico, do Faial e de Guimarães, e deu zero em Angra, Ponta Delgada, Velas e Aveiro. [Como usar](../metodos/11-imigrantes.md#açores-a-família-já-montada-e-o-passaporte) |
+| [Repositório Genealógico Nacional](https://porgener.csarmento.uminho.pt/), Universidade do Minho | Famílias montadas a partir dos livros de igreja, quase tudo antes de 1912: pais, casamento, filhos e datas. Grátis, sem login. Só algumas regiões | pesquisado em 27/12/2026. Com um nome comum, trouxe gente do Pico, do Faial e de Guimarães, e deu zero em Angra, Ponta Delgada e Aveiro. Em 29/12/2026 trouxe também São Jorge (Calheta e Velas), Praia da Vitória (Terceira) e, no Brasil, Rio Grande, Rio Pardo, Viamão e Desterro, no século 18. [Como usar](../metodos/11-imigrantes.md#açores-a-família-já-montada-e-o-passaporte) |
 | [Índice de passaportes dos Açores](https://saojorgegenealogy.org/resources/passports/), São Jorge Genealogical Society | 36.575 passaportes: Horta, 1836 a 1908, e Angra, 1832 a 1839 e 1860 a 1869. Nome, idade, terra e destino, muitos para o Brasil. Grátis, sem login | pesquisado em 27/12/2026. [Como usar](../metodos/11-imigrantes.md#açores-a-família-já-montada-e-o-passaporte) |
 | [Arquivo e Biblioteca da Madeira](https://arquivo-abm.madeira.gov.pt) | Livros de igreja da Madeira, parte com foto aberta e sem login. Passo a passo em [imigrantes](../metodos/11-imigrantes.md#madeira-o-livro-de-igreja-com-foto) | testado em 27/12/2026 em uma freguesia, por [gabriel-arnon](https://github.com/gabriel-arnon) e por nós. Buscar sem o ano |
+| [GeneaPT](https://paroquiais.genea.pt/pt/pessoas/) | Índice de batismos, casamentos e óbitos dos livros dos arquivos distritais, da Madeira e dos Açores, ligado à foto do livro. Busca por nome, pai, mãe, cônjuge, lugar e anos, grátis e sem conta. Escreva só o nome e o sobrenome, sem "de" e sem acento, e depois acrescente os anos | testado em 29/12/2026 com um sobrenome da Madeira do século 17: vieram 9 casamentos. A cobertura muda muito: nesse dia a Madeira tinha 756 mil registros e Vila Real, 2,6 mil. *Engana:* zero não prova nada. Um nome de batismo comum, em 25 anos e na Madeira inteira, deu 1 registro. Os anos com "~" são aproximados. Conheci pela [Caderneta](https://tomasvsantos.github.io/genealogia-pt/), de Tomás V. Santos, um método para pesquisa em Portugal inspirado neste kit, que lista outras fontes portuguesas com a data de cada teste. Dica de [prenansantana](https://github.com/prenansantana) |
 | [Arquivos dos Açores](https://arquivos.azores.gov.pt) | Igreja e passaportes | pesquisado em parte. Em 27/12/2026 o site barrou a nossa conexão, também no navegador comum |
 | [Cultura Açores, fontes](http://www.culturacores.azores.gov.pt/ig/Fontes.aspx) | Passaportes da Horta, 1836 a 1850, e livros de igreja | a abrir. Barrou a nossa conexão em 27/12/2026 |
 
@@ -143,6 +144,7 @@ Passo a passo para começar: [imigrantes](../metodos/11-imigrantes.md#espanha-po
 | Arnold Wildberger, *Os presidentes da província da Bahia*, 1949 | Vida de cada presidente | trechos |
 | Wanderley Pinho, [*História de um engenho do Recôncavo*](https://archive.org/details/374-pdf-ocr-red), 1946 | Senhores, lavradores e vizinhos | pesquisado |
 | Carlos Ott, [*Povoamento do Recôncavo pelos engenhos, 1536-1888*](https://books.google.com.br/books?id=0vgrAAAAYAAJ), 1996 | Donos de engenho, um por um | trechos |
+| Vincenzo Cernicchiaro, [*Storia della musica nel Brasile*](https://imslp.org/wiki/Storia_della_musica_Brasile_(Cernicchiaro,_Vincenzo)), Milão, 1926, em italiano | Músicos do Brasil até 1925: concertos, orquestras, clubes e professores, com nome e instrumento. PDF grátis, com texto para busca. Procure só o sobrenome: o autor passa o primeiro nome para o italiano, e José pode virar "G.", de Giuseppe. Muita gente aparece só numa lista, sem biografia | pesquisado em 29/12/2026: um sobrenome nas 637 páginas, achado uma vez. Dica de [rarf](https://github.com/rarf), no [PR 484](https://github.com/jotage0410/genealogia-brasil/pull/484) |
 | Manoel Querino, [*Artistas bahianos*](https://archive.org/details/artistasbahianos01quer), 1911 | Músicos, pintores, artesãos | pesquisado |
 | Sacramento Blake, *Diccionario bibliographico brazileiro*, vol. 1 | Quem publicou alguma coisa | pesquisado |
 | Clóvis Beviláqua, *História da Faculdade de Direito do Recife* | Lista de formados por ano | trechos |
@@ -156,7 +158,8 @@ Passo a passo para começar: [imigrantes](../metodos/11-imigrantes.md#espanha-po
 | Stuart Schwartz, *Sugar Plantations in the Formation of Brazilian Society* | Engenhos e lavradores de cana | pesquisado em parte |
 | B. J. Barickman, *A Bahian Counterpoint* | Farinha, fumo e açúcar no Recôncavo | a abrir: só por empréstimo |
 | Antonio da Conceição Nascimento, [*A Irmandade do Glorioso São Bartolomeu de Maragogipe*](https://books.google.com.br/books?id=uO92WpyO9FkC), 2023 | Irmãos e comissões de festa | trechos |
-| Edgardo Pires Ferreira, *A mística do parentesco*, [vol. 5](https://www.parentesco.com.br/pdf/volume5_img.pdf), 2011 | Genealogia de famílias do Piauí e do Maranhão, em PDF grátis com texto pesquisável, 638 páginas. O site também serve o [vol. 6](https://www.parentesco.com.br/pdf/volume6_img.pdf), de Pernambuco | pesquisado o vol. 5 em 28/12/2026. Do vol. 6 só li o começo. Nesse formato de endereço, os vols. 1 a 4, 7 e 8 deram erro 404 |
+| Edgardo Pires Ferreira, [*A mística do parentesco*](https://www.parentesco.com.br/index.php?mpg=02.10.00&ver=por) | Seis volumes em sete PDFs sobre famílias do Piauí, Maranhão e Pernambuco. O volume 3 tem dois tomos. Para pesquisar os volumes 1 a 4, use reconhecimento de texto (OCR) e confira a imagem. O [vol. 1](https://www.parentesco.com.br/pdf/volume1.pdf) usa endereço diferente do [vol. 5](https://www.parentesco.com.br/pdf/volume5_img.pdf) e do [vol. 6](https://www.parentesco.com.br/pdf/volume6_img.pdf), que têm texto pesquisável | Em 29/12/2026, pesquisei os sete PDFs e conferi trechos nas imagens. Acesso gratuito, sem cadastro. Compare as edições, pois o autor reviu parentescos em volumes posteriores. O OCR pode juntar palavras. Dica de [virgiliojr94](https://github.com/virgiliojr94), no [PR 507](https://github.com/jotage0410/genealogia-brasil/pull/507) |
+| Gilberto de Abreu Sodré Carvalho, [*Antepassados*](https://www.parentesco.com.br/pdf/20_ANTEPASS.pdf), 2020 | Genealogias patrilineares com famílias de Barras e Campo Maior (PI), inclusive dos séculos XVIII e XIX. Busque pelo nome do casal e compare o capítulo com os quadros de ascendência no fim do livro | Em 29/12/2026, pesquisei o texto das 208 páginas do PDF gratuito, sem cadastro. A busca por Campo Maior localizou referências a fazendas. Há homônimos em gerações diferentes. Confira as fontes citadas antes de contar dois livros como provas independentes. Dica de [virgiliojr94](https://github.com/virgiliojr94), no [PR 507](https://github.com/jotage0410/genealogia-brasil/pull/507) |
 | Valdemir Miranda de Castro, *Enlaces de famílias*, Esperantina, 2014 | Genealogia de famílias do Piauí | só vimos que existe; não achamos versão grátis |
 
 ### De genealogia
@@ -170,8 +173,39 @@ Passo a passo para começar: [imigrantes](../metodos/11-imigrantes.md#espanha-po
 | Cristóvão Alão de Morais, [*Pedatura lusitana*](https://archive.org/details/pedatura-lusitana) | Portugal | pesquisado |
 | *Anuário Genealógico Brasileiro*, vol. 2 | Brasil | pesquisado |
 | *Nobres e titulares baianos* | Bahia, Império | pesquisado |
+| [Famílias Sertanejas](https://www.genealogiapernambucana.com.br), base com busca por sobrenome e por localidade, e PDFs de livros por família | Sertão de Pernambuco (Floresta, Betânia, Serra Talhada) e arredores, de 25 anos de pesquisa em cartório, igreja e entrevista | pesquisado em 27/12/2026 |
+| Eduardo Padilha dos Santos, *Família Tenório de Albuquerque: O Barão de Palmeira dos Índios* | Agreste de Alagoas | só vimos que existe |
+| Francisco Peixoto Duarte, *Genealogia das famílias alagoanas: apontamentos para história pátria*, Revista do IHGAL, 1901 | Alagoas, Império | só vimos que existe |
+| José Gomes Pereira Pinto, *Histórico genealógico de famílias dos estados de Alagoas e Pernambuco*, Rio de Janeiro, 1942 | Alagoas e Pernambuco | só vimos que existe |
+| *Ramos de Uma Grande Árvore* (2012), 145 páginas: Cartaxo, Melo, Pereira Santos, Rocha Pires | Agreste alagoano até Arapiraca | **o site saiu do ar**; recuperável pelo Internet Archive |
 
 Livro de genealogia antigo cobre as famílias ricas. Não achar ali não prova nada, e achar pede papel que confirme.
+
+#### Genealogia de um estado alcança o estado vizinho
+
+Vale procurar a família num estado em que ela nunca morou, quando os dois foram a mesma província. **Alagoas foi comarca de Pernambuco até 1817**, então genealogia pernambucana antiga alcança famílias alagoanas. O mesmo raciocínio serve a outros pares, listados em [toponímia e desmembramentos](../metodos/19-toponimia-e-desmembramentos.md#por-que-o-registro-está-em-outra-cidade). Dica de [feliperfranca](https://github.com/feliperfranca), no [PR 503](https://github.com/jotage0410/genealogia-brasil/pull/503).
+
+Na base pernambucana acima, a busca por sobrenome abre direto pelo endereço. Os cuidados estão no [guia de Pernambuco](pernambuco.md#como-ler-o-genealogia-pernambucana).
+`https://www.genealogiapernambucana.com.br/surname.asp?pesquisa=SOBRENOME&op=1`
+
+#### Armadilha ao ler o PDF dessas obras: o acento engana o `grep`
+
+Texto extraído de PDF costuma guardar o acento **separado da letra**. O `grep` então devolve **zero** para uma palavra que está no arquivo, e quem confia nele conclui que o nome não aparece no livro.
+
+Conferido em 27/12/2026: num texto com **141 ocorrências** de um município, `grep -c` pelo nome dele devolveu **0**.
+
+Conte em Python, tirando os acentos dos dois lados antes de comparar:
+
+```python
+import unicodedata
+def sem(t):
+    t = unicodedata.normalize('NFKD', t)
+    return ''.join(c for c in t if not unicodedata.combining(c)).lower()
+
+achou = sem(texto).count(sem('Pássaro Jatobá'))
+```
+
+*Engana* quando o PDF foi digitalizado sem reconhecimento de texto: aí não há texto nenhum para contar, com acento ou sem. Dica de [feliperfranca](https://github.com/feliperfranca), no [PR 503](https://github.com/jotage0410/genealogia-brasil/pull/503).
 
 ## Coleções de documentos impressos
 
@@ -227,6 +261,7 @@ Onde achar mais: [SciELO Livros](https://books.scielo.org), repositórios da [UN
 |---|---|---|
 | Relatórios e fallas dos presidentes da província da Bahia, na [Memória Estatística](https://archive.org/details/memoriaestatisticadobrasil) | 1823 a 1883. Os mapas de professores têm nome, escola, data e número de alunos | pesquisado |
 | [Recenseamento de 1920, proprietários rurais da Bahia](https://archive.org/details/recenseamento1920ba2) | Dono e nome do sítio, por município | pesquisado |
+| [Recenseamento de 1920, proprietários rurais do Ceará](https://www.ibge.gov.br/biblioteca/visualizacao/livros/liv17714.pdf), no IBGE | Para descobrir o nome antigo do sítio, procure o município da época e confira na imagem o número da inscrição, o nome e o lugar. Se houver aspas na coluna do lugar, suba até a última linha em que ele aparece por extenso. Inscrições vizinhas não provam parentesco | pesquisado em 29/12/2026. Grátis, sem cadastro. A leitura automática confundiu iniciais e sinais de repetição. Dica de [rhacius](https://github.com/rhacius), no [PR 559](https://github.com/jotage0410/genealogia-brasil/pull/559) |
 | Recenseamento de 1920, proprietários rurais de Minas Gerais, no IBGE: volumes [1](https://biblioteca.ibge.gov.br/visualizacao/livros/liv16312_v1.pdf), [2](https://biblioteca.ibge.gov.br/visualizacao/livros/liv16312_v2.pdf), [3](https://biblioteca.ibge.gov.br/visualizacao/livros/liv16312_v3.pdf) e [4](https://biblioteca.ibge.gov.br/visualizacao/livros/liv16312_v4.pdf) | Dono e nome do sítio ou do bairro, por município. PDF com texto pesquisável | pesquisado |
 | [Recenseamento de 1920, proprietários rurais do Estado do Rio](https://biblioteca.ibge.gov.br/visualizacao/livros/liv17716.pdf), no IBGE | Dono e nome da fazenda ou do lugar, por município. PDF só com imagem, sem busca de palavra | pesquisado |
 | [Relatório do Ministério da Guerra de 1838](https://archive.org/details/minguerra1837a) | Lista dos oficiais reformados, com o soldo | pesquisado |
