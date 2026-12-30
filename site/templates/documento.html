@@ -1,0 +1,19 @@
+{% extends 'base.html' %}{% block titulo %}{{ x.titulo or 'Novo documento' }} · {{ fam.titulo }}{% endblock %}
+{% block corpo %}
+<header class="cabeca"><div><p class="olho">Documento</p><h1>{{ x.titulo or 'Novo documento' }}</h1></div></header>
+<form method="post" class="ficha"><input type="hidden" name="marca" value="{{ marca }}">
+<section class="cartao"><h2>O papel</h2><div class="campos">
+{{ p.campo('titulo', 'Título', x.titulo, 'Como "Batismo de Joaquim Jequitibá".', classe='largo', exige=True) }}
+{{ p.campo('data', 'Data do documento', x.data or x.ano) }}{{ p.campo('tipo', 'Tipo', x.tipo, list='tipos') }}<datalist id="tipos">{% for t in F.TIPOS %}<option value="{{ t }}">{% endfor %}</datalist>
+{{ p.lugares('lugar', x.lugar, c, 'Lugar') }}{{ p.escolha('lido', 'Como foi lido', x.lido, F.LIDO.items()|list, 'Não informado') }}
+{{ p.campo('link', 'Endereço do original na internet', x.link, tipo='url', classe='largo', placeholder='https://') }}</div></section>
+<section class="cartao" data-foto="/f/{{ fam.slug }}/foto"><h2>Foto</h2>
+<input type="hidden" name="foto" value="{{ x.foto or '' }}">
+<img data-foto-ver alt="Foto do documento"{% if x.foto %} src="/f/{{ fam.slug }}/foto/{{ x.foto }}"{% else %} hidden{% endif %}>
+<div class="campos"><div class="campo largo"><label for="arquivo">{{ 'Trocar a foto' if x.foto else 'Escolher a foto' }}</label><input id="arquivo" type="file" accept="image/jpeg,image/png,image/webp"><small>JPG, PNG ou WebP. A foto é reduzida antes de subir. PDF: tire uma foto da página.</small></div></div>
+<p data-foto-recado role="status"></p><button type="button" class="bt leve" data-foto-tira{% if not x.foto %} hidden{% endif %}>Tirar a foto</button></section>
+<section class="cartao"><h2>O que diz</h2><div class="campos">
+{{ p.texto('transcricao', 'O que está escrito', x.transcricao, 'Com a escrita da época. Não entendeu uma palavra? Ponha [ilegível].', 6) }}{{ p.texto('explicacao', 'O que quer dizer', x.explicacao, 'Em palavras de hoje.', 3) }}
+{% call(n, y) p.repete('papeis', x.papeis, 'Quem aparece', 'Acrescentar uma pessoa') %}{{ p.escolha(n ~ '-pos', 'Está na árvore', y.pos, c.pessoas|ops('pos', 'nome'), 'Não está') }}{{ p.campo(n ~ '-nome', 'Ou o nome', y.nome) }}{{ p.campo(n ~ '-papel', 'Papel', y.papel, 'Como "o batizado" ou "madrinha".') }}{% endcall %}</div></section>
+{{ p.salva('/f/' ~ fam.slug ~ '/documentos', novo, 'Apagar este documento e a foto dele?') }}</form>
+{% endblock %}

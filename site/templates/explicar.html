@@ -1,0 +1,14 @@
+{% extends 'base.html' %}{% block titulo %}Explicar com IA · {{ fam.titulo }}{% endblock %}
+{% block corpo %}
+<header class="cabeca"><div><h1>Explicar com IA</h1><p class="apoio">Pergunte sobre a família ou escolha alguém. A resposta usa só o que está cadastrado e diz o que ainda falta provar.</p></div></header>
+{% if not c.pessoas %}<div class="vazio"><b>A árvore ainda está vazia</b><p>Cadastre pessoas primeiro. A IA explica o que estiver na árvore.</p><a class="bt" href="/f/{{ fam.slug }}/pessoas">Ir para Pessoas</a></div>
+{% elif not ligada %}<div class="vazio"><b>A IA ainda não está ligada</b><p>{% if eu.dono %}Cadastre a chave de um provedor e escolha o modelo.{% else %}Quem administra o site precisa ligar a IA em Configurações.{% endif %}</p>{% if eu.dono %}<a class="bt" href="/configuracoes/ia/provedores">Configurar a IA</a>{% endif %}</div>
+{% else %}
+{% if resposta %}<article class="cartao resposta">{% if texto %}<h2>{{ texto }}</h2>{% endif %}{% for t in resposta.split('\n') if t.strip() %}<p>{{ t }}</p>{% endfor %}<p class="nota">Escrito por IA a partir do que está cadastrado. Ela pode errar: confira na ficha e no documento. A resposta não fica guardada.</p></article>{% endif %}
+<form method="post" class="cartao" data-espera="Lendo a árvore…"><div class="campos">
+{{ p.escolha('pessoa', 'Sobre quem', pos, falecidos|ops('pos', 'nome'), 'A família inteira', 'Só aparece quem já morreu.') }}
+{{ p.texto('pergunta', 'O que você quer saber', texto, 'Em branco, com uma pessoa escolhida, a IA conta quem ela foi.', 3) }}</div>
+<div class="sugestoes">{% for s in ('Conte a história desta família em poucas palavras.', 'De onde vieram os antepassados?', 'Quais ligações da árvore são mais fracas, e por quê?', 'Que documento eu deveria procurar primeiro?') %}<button type="button" class="bt leve" data-sugere>{{ s }}</button>{% endfor %}</div>
+<div class="acoes"><button class="bt">{{ p.svg('ia') }}Explicar</button></div>
+<p class="nota">Para responder, os dados desta família vão para o provedor de IA escolhido em Configurações. Nome, data e foto de quem está vivo não vão. Não escreva nome de gente viva na pergunta.</p></form>{% endif %}
+{% endblock %}

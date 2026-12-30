@@ -17,7 +17,7 @@ import sys
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
-TEXTO = {".md", ".py", ".js", ".mjs", ".json", ".yml", ".yaml", ".html", ".css", ".txt", ".swift", ".tsv", ".csv", ""}
+TEXTO = {".md", ".py", ".js", ".mjs", ".json", ".yml", ".yaml", ".html", ".css", ".txt", ".swift", ".tsv", ".csv", ".sql", ""}
 # Só capturas de tela e os dois papéis desenhados da família inventada. Imagem nova entra aqui pelo nome, uma a uma.
 IMAGEM_OK = ("docs/",)
 IMAGENS_OK = {"exemplo/arvore/fotos/1868_batismo_manuel-jequitiba.png", "exemplo/arvore/fotos/1934_jornal_oficina-jequitiba.png"}

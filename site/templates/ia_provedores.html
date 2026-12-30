@@ -1,0 +1,12 @@
+{% extends 'base.html' %}{% block titulo %}Provedores de IA · Genealogia{% endblock %}
+{% block corpo %}
+{{ p.abas_config(eu, secao) }}
+<h1>Provedores</h1><p class="apoio">Cadastre a chave de um provedor. Ela é testada na hora e guardada cifrada: depois disso, ninguém mais consegue lê-la por aqui.</p>
+{% for k, d in IA.items() %}{% set a = v.provedores.get(k) %}
+<section class="cartao provedor" aria-labelledby="n-{{ k }}"><header><span class="monograma" aria-hidden="true">{{ d.nome.replace('Google ', '')[:2] }}</span><h2 id="n-{{ k }}">{{ d.nome }}</h2>
+{% if a and a.ativo %}<span class="pilula ok">em uso: {{ a.modelo }}</span>{% elif a %}<span class="pilula atencao">falta escolher o modelo</span>{% else %}<span class="pilula">sem chave</span>{% endif %}</header>
+<form method="post" class="copia"><input type="hidden" name="provedor" value="{{ k }}"><input type="password" name="chave" aria-label="Chave de {{ d.nome }}" autocomplete="off" required placeholder="{{ 'Trocar a chave que termina em ' ~ a.final4 if a else 'Cole a chave aqui' }}"><button class="bt" name="acao" value="guardar">Testar e guardar</button></form>
+<p class="apoio"><a href="{{ d.chave }}" target="_blank" rel="noopener noreferrer">Obter chave</a>{% if a %} · <a href="/configuracoes/ia/modelos">Escolher modelo</a>{% endif %}</p>
+{% if a %}<form method="post"><input type="hidden" name="provedor" value="{{ k }}"><button class="lk ruim" name="acao" value="apagar" data-confirma="Apagar a chave de {{ d.nome }}?">Apagar chave</button></form>{% endif %}</section>{% endfor %}
+<section class="cartao"><h2>O que vai para a IA</h2><p>Só quando alguém pede uma explicação: os dados cadastrados daquela família e a pergunta. Nome, data e foto de quem está vivo são tirados antes. Se um nome de gente viva sobrar no texto, o pedido não sai. O uso é cobrado pelo provedor, na sua conta.</p></section>
+{% endblock %}

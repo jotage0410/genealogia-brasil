@@ -1,0 +1,12 @@
+{% extends 'base.html' %}{% block titulo %}Convite · Genealogia{% endblock %}{% block classe %}porta{% endblock %}
+{% block corpo %}
+{% macro da_familia() %}{% if c.tipo == 'nova' %}{{ p.campo('titulo', 'Nome da sua família', request.form.titulo, 'Como "Família Jequitibá".', exige=True, maxlength=120) }}{% endif %}{% endmacro %}
+<h1>{{ {'dono': 'Crie a sua conta', 'senha': 'Escolha uma senha nova', 'nova': 'Cadastre a sua família'}.get(c.tipo, 'Você foi convidado') }}</h1>
+<p class="apoio">{% if c.tipo == 'dono' %}Esta conta administra o site: cria famílias, convida pessoas e liga a IA.{% elif c.tipo == 'senha' %}Conta: {{ c.email }}{% elif c.tipo == 'nova' %}As outras famílias não veem o que você cadastrar. Quem administra o site vê.{% else %}Para ver e cadastrar: {{ c.familia }}.{% endif %}</p>
+{% if logado %}<form method="post" class="cartao"><p>Você já entrou como <b>{{ logado.nome }}</b>.</p>{{ da_familia() }}<button class="bt" name="usar" value="conta">{{ 'Cadastrar com esta conta' if c.tipo == 'nova' else 'Aceitar com esta conta' }}</button></form>
+{% else %}<form method="post" class="cartao">
+{{ da_familia() }}{% if c.tipo != 'senha' %}{{ p.campo('nome', 'Seu nome', request.form.nome, exige=True, autocomplete='name') }}{{ p.campo('email', 'E-mail', request.form.email, tipo='email', exige=True, autocomplete='username') }}{% endif %}
+{{ p.campo('senha', 'Senha', ajuda='Pelo menos 10 letras ou números. Uma frase curta serve bem.', tipo='password', exige=True, minlength=10, autocomplete='new-password') }}
+<button class="bt">{{ 'Trocar a senha' if c.tipo == 'senha' else 'Criar conta' }}</button>
+{% if c.tipo in ('familia', 'nova') %}<p class="apoio">Já tem conta? <a href="/entrar?volta={{ request.path }}">Entre nela</a> e aceite o convite com a mesma conta.</p>{% endif %}</form>{% endif %}
+{% endblock %}

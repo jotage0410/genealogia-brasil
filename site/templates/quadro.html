@@ -1,0 +1,3 @@
+{% extends 'base.html' %}{% block titulo %}Árvore · {{ fam.titulo }}{% endblock %}
+{% block cru %}{% if fam.pessoas %}<iframe class="quadro" src="/f/{{ fam.slug }}/arvore/pagina" title="Árvore da {{ fam.titulo }}"></iframe>
+{% else %}<div class="folha"><div class="vazio"><b>A árvore ainda está vazia</b><p>Cadastre a primeira pessoa e ela aparece aqui.</p><a class="bt" href="/f/{{ fam.slug }}/pessoas/1">Cadastrar a primeira pessoa</a></div></div>{% endif %}{% endblock %}

@@ -1,0 +1,8 @@
+{% extends 'base.html' %}{% block titulo %}Minha conta · Genealogia{% endblock %}
+{% block corpo %}
+{{ p.abas_config(eu, secao) }}
+<h1>Minha conta</h1>
+<form method="post" class="cartao"><h2>Quem é você</h2><div class="campos">{{ p.campo('nome', 'Nome', eu.nome, exige=True, maxlength=120, autocomplete='name') }}<div class="campo"><span class="rotulo">E-mail</span><p>{{ eu.email }}</p></div></div><button class="bt" name="acao" value="nome">Salvar nome</button></form>
+<form method="post" class="cartao"><h2>Trocar a senha</h2><div class="campos"><input type="hidden" name="acao" value="senha"><input type="text" value="{{ eu.email }}" autocomplete="username" hidden>
+{{ p.campo('atual', 'Senha atual', tipo='password', exige=True, autocomplete='current-password') }}{{ p.campo('nova', 'Senha nova', '', 'Pelo menos 10 letras ou números.', 'password', exige=True, minlength=10, autocomplete='new-password') }}</div><button class="bt">Trocar a senha</button></form>
+{% endblock %}

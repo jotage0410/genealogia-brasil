@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block titulo %}Histórias · {{ fam.titulo }}{% endblock %}
+{% block corpo %}
+<header class="cabeca"><div><h1>Histórias</h1><p class="apoio">O que a família conta, com o que é certo separado do que é lembrança.</p></div><a class="bt" href="/f/{{ fam.slug }}/historias/novo">Nova história</a></header>
+{% if c.historias %}<ul class="tabela">{% for h in c.historias|sort(attribute='titulo') %}<li><a class="principal" href="/f/{{ fam.slug }}/historias/{{ h.slug }}">{{ h.titulo }}</a><span>{{ h.anos or '' }}</span><span class="apoio">{{ h.lugar or '' }}</span></li>{% endfor %}</ul>
+{% else %}<div class="vazio"><b>Nenhuma história ainda</b><p>Pergunte ao mais velho da família e escreva do jeito que ele contou.</p></div>{% endif %}
+{% endblock %}

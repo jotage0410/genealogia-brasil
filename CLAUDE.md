@@ -18,6 +18,7 @@ Você ajuda uma pessoa a pesquisar a história da família dela em arquivos púb
 | `fontes/` | Onde pesquisar, no país e por estado |
 | `modelos/` | Fichas vazias para copiar para `minha-familia/` |
 | `ferramentas/` | Scripts prontos. No Windows, troque `python3` por `py` |
+| `site/` | Site opcional, com senha, em que a própria pessoa cadastra. Só mexa nele se ela pedir, e não ponha dado da família lá por conta própria |
 
 **Nunca escreva dado de família fora de `minha-familia/`.** O resto do repositório é público.
 

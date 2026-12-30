@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block titulo %}Lugares · {{ fam.titulo }}{% endblock %}
+{% block corpo %}
+<header class="cabeca"><div><h1>Lugares</h1><p class="apoio">As cidades por onde a família passou. É daqui que sai o mapa.</p></div><a class="bt" href="/f/{{ fam.slug }}/lugares/novo">Novo lugar</a></header>
+{% if c.lugares %}<ul class="tabela">{% for l in c.lugares|sort(attribute='nome') %}<li><a class="principal" href="/f/{{ fam.slug }}/lugares/{{ l.slug }}">{{ l.nome }}</a><span>{{ l.regiao or '' }}</span><span class="apoio">{% if 'aproximad' in (l.nota or '')|lower %}posição aproximada{% endif %}</span></li>{% endfor %}</ul>
+{% else %}<div class="vazio"><b>Nenhum lugar ainda</b><p>Cadastre a cidade onde alguém nasceu, casou ou morreu.</p></div>{% endif %}
+{% endblock %}

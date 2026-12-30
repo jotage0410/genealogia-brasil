@@ -1,0 +1,10 @@
+{% extends 'base.html' %}{% block titulo %}Entrar · Genealogia{% endblock %}{% block classe %}porta{% endblock %}
+{% block corpo %}
+<h1>Genealogia</h1><p class="apoio">A história da sua família, com a prova do lado.</p>
+<form method="post" class="cartao"><input type="hidden" name="volta" value="{{ volta }}">
+{{ p.campo('email', 'E-mail', email, tipo='email', exige=True, autocomplete='username') }}
+{{ p.campo('senha', 'Senha', tipo='password', exige=True, autocomplete='current-password') }}
+<button class="bt">Entrar</button>
+<p class="apoio">Só entra quem recebeu convite. Esqueceu a senha? Peça um link novo a quem convidou você.</p></form>
+<p class="apoio"><a href="/exemplo">Ver uma árvore de exemplo</a></p>
+{% endblock %}

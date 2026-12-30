@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% block titulo %}Documentos · {{ fam.titulo }}{% endblock %}
+{% block corpo %}
+<header class="cabeca"><div><h1>Documentos</h1><p class="apoio">Certidões, batismos, cartas, jornais e fotografias. São eles que provam a árvore.</p></div><a class="bt" href="/f/{{ fam.slug }}/documentos/novo">Novo documento</a></header>
+{% if c.documentos %}<ul class="tabela">{% for d in c.documentos|sort(attribute='titulo') %}<li><a class="principal" href="/f/{{ fam.slug }}/documentos/{{ d.slug }}">{{ d.titulo }}</a><span>{{ d.tipo or 'papel' }}</span><span class="apoio">{{ d.data or d.ano or 'sem data' }}</span>
+<span class="faltas">{% if d.foto %}<span class="pilula ok">com foto</span>{% else %}<span class="pilula">sem foto</span>{% endif %}</span></li>{% endfor %}</ul>
+{% else %}<div class="vazio"><b>Nenhum documento ainda</b><p>Comece pelas certidões que estão em casa: elas trazem o nome dos pais e dos avós.</p></div>{% endif %}
+{% endblock %}

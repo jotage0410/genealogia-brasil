@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% block titulo %}Histórico · {{ fam.titulo }}{% endblock %}
+{% block corpo %}
+<header class="cabeca"><div><h1>Histórico</h1><p class="apoio">As últimas 30 mudanças desta família.</p></div></header>
+{% if mudancas %}<ul class="tabela">{% for m in mudancas %}{% set n = 'os ajustes da família' if m.parte == 'familia' else nomes.get(m.parte, {}).get(m.chave) or m.nome or m.chave %}
+<li><span class="principal"><b>{{ m.quem }}</b> {{ m.acao }} {{ n }}</span><span>{{ {'pessoas': 'pessoa', 'documentos': 'documento', 'lugares': 'lugar', 'historias': 'história'}.get(m.parte, '') }}</span><time class="apoio" datetime="{{ m.quando }}" data-hora>{{ m.quando[8:10] }}/{{ m.quando[5:7] }}/{{ m.quando[:4] }}</time></li>{% endfor %}</ul>
+{% else %}<div class="vazio"><b>Nenhuma mudança ainda</b></div>{% endif %}
+{% endblock %}

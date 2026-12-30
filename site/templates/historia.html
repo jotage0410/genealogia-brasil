@@ -1,0 +1,14 @@
+{% extends 'base.html' %}{% block titulo %}{{ x.titulo or 'Nova história' }} · {{ fam.titulo }}{% endblock %}
+{% block corpo %}
+<header class="cabeca"><div><p class="olho">História</p><h1>{{ x.titulo or 'Nova história' }}</h1></div></header>
+<form method="post" class="ficha"><input type="hidden" name="marca" value="{{ marca }}">
+<section class="cartao"><div class="campos">
+{{ p.campo('titulo', 'Título', x.titulo, 'Como "A viagem de Lucas".', classe='largo', exige=True) }}{{ p.campo('resumo', 'Resumo em uma frase', x.resumo, classe='largo') }}
+{{ p.campo('anos', 'Anos', x.anos, 'Como "1908 a 1927".') }}{{ p.campo('lugar', 'Lugar', x.lugar) }}
+{{ p.texto('texto', 'A história', F.blocos_em_texto(x.blocos), 'Linha em branco separa os parágrafos. Para abrir um capítulo, comece a linha com #, como "# 1908 | O navio". Linhas entre chaves guardam partes especiais: deixe como estão.', 14) }}
+{% if c.pessoas %}<fieldset class="marcas largo"><legend>De quem é a história</legend>{% for k, n in c.pessoas|ops('pos', 'nome') %}<label><input type="checkbox" name="liga" value="{{ k }}"{% if k in (x.liga or []) %} checked{% endif %}> {{ n }}</label>{% endfor %}</fieldset>{% endif %}</div></section>
+<section class="cartao"><h2>Quanto se pode confiar</h2><p class="apoio">Um item por linha.</p><div class="campos">
+{{ p.texto('firme', 'O que está provado', (x.firme or [])|join('\n'), linhas=2) }}{{ p.texto('lado', 'O que é lembrança ou versão', (x.lado or [])|join('\n'), linhas=2) }}
+{{ p.texto('falta', 'O que falta achar', (x.falta or [])|join('\n'), linhas=2) }}{{ p.texto('fontes', 'De onde veio', (x.fontes or [])|join('\n'), 'Quem contou e quando, ou em que papel está.', 2) }}</div></section>
+{{ p.salva('/f/' ~ fam.slug ~ '/historias', novo, 'Apagar esta história?') }}</form>
+{% endblock %}

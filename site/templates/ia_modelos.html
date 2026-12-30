@@ -1,0 +1,10 @@
+{% extends 'base.html' %}{% block titulo %}Modelos de IA · Genealogia{% endblock %}
+{% block corpo %}
+{{ p.abas_config(eu, secao) }}
+<h1>Modelos</h1><p class="apoio">A lista vem do próprio provedor, com o que a sua chave pode usar. Só um modelo fica em uso por vez.</p>
+{% for k, l in listas.items() %}{% set a = v.provedores[k] %}
+<section class="cartao"><h2>{{ IA[k].nome }}</h2>{% if l is string %}<div class="alerta erro">{{ l }}</div>{% elif not l %}<p>Esta chave não tem nenhum modelo de texto.</p>{% else %}
+<form method="post" class="copia"><input type="hidden" name="provedor" value="{{ k }}">{{ p.escolha('modelo', '', a.modelo, l|pares, 'Escolha um modelo', solto=True) }}<button class="bt" name="acao" value="usar">{{ 'Trocar' if a.ativo else 'Usar este' }}</button></form>
+{% if a.ativo %}<p><span class="pilula ok">em uso: {{ a.modelo }}</span></p>{% endif %}{% endif %}</section>
+{% else %}<div class="vazio"><b>Nenhuma chave cadastrada</b><p>Cadastre primeiro a chave de um provedor.</p><a class="bt" href="/configuracoes/ia/provedores">Ir para Provedores</a></div>{% endfor %}
+{% endblock %}

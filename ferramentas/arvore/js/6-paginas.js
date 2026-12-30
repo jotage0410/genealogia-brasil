@@ -19,7 +19,8 @@ const pagina = (() => {
   const props = new Map();
   function medidas(d) {
     if (props.has(d.foto)) return props.get(d.foto);
-    const s = foto(d), i0 = s.indexOf(',') + 1, le0 = n => atob(s.slice(i0, i0 + n)); let b = le0(64), w = 0, h = 0; const c = i => b.charCodeAt(i), be = i => c(i) * 256 + c(i + 1), le = i => c(i) + c(i + 1) * 256;
+    const s = foto(d); if (!s.startsWith('data:')) return { w: 1e4, p: 1.5 }; // foto que vem do site: a medida só aparece quando ela carrega
+    const i0 = s.indexOf(',') + 1, le0 = n => atob(s.slice(i0, i0 + n)); let b = le0(64), w = 0, h = 0; const c = i => b.charCodeAt(i), be = i => c(i) * 256 + c(i + 1), le = i => c(i) + c(i + 1) * 256;
     if (b.startsWith('RIFF')) {
       const t = b.slice(12, 16);
       if (t === 'VP8X') { w = le(24) + c(26) * 65536 + 1; h = le(27) + c(29) * 65536 + 1; }

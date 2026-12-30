@@ -1,0 +1,35 @@
+{% extends 'base.html' %}{% block titulo %}{{ x.nome or 'Nova pessoa' }} · {{ fam.titulo }}{% endblock %}
+{% block corpo %}
+{% set pos = chave|int %}{% set volta = '/f/' ~ fam.slug ~ '/pessoas' %}{% set filho = por[pos // 2].nome if pos // 2 in por else 'quem está abaixo' %}
+<header class="cabeca"><div><p class="olho">{{ F.parentesco(pos) }}{% if pos > 1 %} · {{ 'mãe' if pos % 2 else 'pai' }} de {{ filho }}{% endif %}</p><h1>{{ x.nome if x.nome and x.nome.strip() else 'Nova pessoa' }}</h1></div>
+{% if not novo %}<a class="bt leve" href="/f/{{ fam.slug }}/explicar?pessoa={{ pos }}">{{ p.svg('ia') }}Explicar com IA</a>{% endif %}</header>
+<form method="post" class="ficha"><input type="hidden" name="marca" value="{{ marca }}">
+<section class="cartao"><h2>Quem é</h2><div class="campos">
+{{ p.campo('nome', 'Nome completo', x.nome, 'De mulher casada, ponha o nome de solteira.', classe='largo', exige=True) }}
+{{ p.escolha('sexo', 'Sexo', x.sexo or (('F' if pos % 2 else 'M') if pos > 1 and novo else ''), [('F', 'Mulher'), ('M', 'Homem')], 'Não informado') }}{{ p.vivo('vivo', x) }}
+<p class="nota largo">De quem está vivo, ponha só o necessário. Quem não tem notícia de morte e nasceu há menos de 110 anos conta como vivo.</p></div></section>
+<section class="cartao"><h2>Nascimento e morte</h2><div class="campos">
+{{ p.campo('nasc-texto', 'Nasceu quando', (x.nasc or {}).texto, 'Pode ser "12/11/1899", "1899" ou "cerca de 1899".') }}{{ p.lugares('nasc-lugar', (x.nasc or {}).lugar, c, 'Nasceu onde') }}
+{{ p.campo('morte-texto', 'Morreu quando', (x.morte or {}).texto) }}{{ p.lugares('morte-lugar', (x.morte or {}).lugar, c, 'Morreu onde') }}
+<p class="nota largo">O lugar não está na lista? <a href="/f/{{ fam.slug }}/lugares">Cadastre o lugar</a> primeiro. Se já escreveu algo aqui, salve antes de sair.</p></div></section>
+{% if pos > 1 %}<section class="cartao"><h2>Como se sabe que é {{ 'mãe' if pos % 2 else 'pai' }} de {{ filho }}</h2><div class="campos">
+{{ p.escolha('nivel', 'Quanto se pode confiar', x.nivel or ('familia' if novo else ''), F.NIVEIS.items()|list, 'Não informado') }}
+{{ p.texto('por_que', 'O que mostra o parentesco', (x.passo or {}).por_que, 'Como "a certidão de casamento do filho diz o nome dele" ou "a tia Lúcia contou".', 2) }}
+{{ p.texto('contra', 'O que pesa contra', (x.passo or {}).contra, linhas=2) }}{{ p.texto('falta', 'O que falta achar', (x.passo or {}).falta, linhas=2) }}
+{% if c.documentos %}<fieldset class="marcas largo"><legend>Documentos que provam</legend>{% for d in c.documentos %}<label><input type="checkbox" name="docs" value="{{ d.slug }}"{% if d.slug in ((x.passo or {}).docs or []) %} checked{% endif %}> {{ d.titulo }}</label>{% endfor %}</fieldset>{% endif %}</div></section>
+{% else %}<input type="hidden" name="nivel" value="{{ x.nivel or '' }}">{% endif %}
+<section class="cartao"><h2>A vida</h2><div class="campos">
+{% call(n, y) p.repete('fatos', x.fatos, 'O que aconteceu', 'Acrescentar um acontecimento') %}{{ p.campo(n ~ '-data', 'Quando', y.data or y.ano) }}{{ p.campo(n ~ '-texto', 'O quê', y.texto, 'Comece pelo verbo: "Casa com", "Vai para".', classe='cresce') }}{{ p.lugares(n ~ '-lugar', y.lugar, c, 'Onde') }}{% endcall %}
+{{ p.texto('historia', 'História', x.historia if x.historia is string else (x.historia or [])|join('\n\n'), 'Deixe uma linha em branco entre os parágrafos.', 6) }}
+{{ p.texto('duvidas', 'Perguntas em aberto', x.duvidas if x.duvidas is string else (x.duvidas or [])|join('\n'), 'Uma por linha.', 2) }}</div></section>
+<section class="cartao"><h2>Família em volta</h2><div class="campos">
+{% call(n, y) p.repete('irmaos', x.irmaos, 'Irmãos e irmãs', 'Acrescentar irmão ou irmã') %}{{ p.campo(n ~ '-nome', 'Nome', y.nome, classe='cresce') }}{{ p.sexo(n ~ '-sexo', y) }}{{ p.vivo(n ~ '-vivo', y) }}{{ p.campo(n ~ '-anos', 'Anos', y.anos, 'Como "1896 a 1950".') }}{% endcall %}
+{% call(n, y) p.repete('pares', x.pares, 'Outros casamentos com filhos', 'Acrescentar outra pessoa') %}{{ p.campo(n ~ '-nome', 'Nome', y.nome, classe='cresce') }}{{ p.sexo(n ~ '-sexo', y) }}{{ p.campo(n ~ '-anos', 'Anos', y.anos) }}{% endcall %}
+{% if pos == 1 %}{% for k, t, b in (('conjuge', 'Marido ou esposa', 'Acrescentar cônjuge'), ('filhos', 'Filhos', 'Acrescentar filho ou filha')) %}
+{% call(n, y) p.repete(k, [x[k]] if x[k] is mapping else x[k], t, b) %}{{ p.campo(n ~ '-nome', 'Nome', y.nome, classe='cresce') }}{{ p.sexo(n ~ '-sexo', y) }}{{ p.vivo(n ~ '-vivo', y) }}{% endcall %}{% endfor %}{% endif %}</div></section>
+<details class="cartao"{% if x.outros_nomes or x.titulo or x.id or x.alerta or x.mesmo_que %} open{% endif %}><summary><h2>Mais detalhes</h2></summary><div class="campos">
+{{ p.texto('outros_nomes', 'Outras formas do nome', x.outros_nomes if x.outros_nomes is string else (x.outros_nomes or [])|join('\n'), 'Uma por linha. Apelidos também.', 2) }}
+{{ p.campo('titulo', 'Título', x.titulo, 'Como "Padre" ou "Capitão".') }}{{ p.campo('id', 'Código no FamilySearch', x.id) }}{{ p.campo('alerta', 'Recado no alto da ficha', x.alerta, classe='largo') }}
+{% if pos > 3 %}{{ p.escolha('mesmo_que', 'É a mesma pessoa que', x.mesmo_que, por.values()|rejectattr('pos', 'equalto', pos)|list|ops('pos', 'nome'), 'Ninguém', 'Para casamento entre parentes: a mesma pessoa aparece em dois ramos.') }}{% endif %}</div></details>
+{{ p.salva(volta, novo, 'Apagar a ficha de ' ~ (x.nome or '') ~ '?') }}</form>
+{% endblock %}

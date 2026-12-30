@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% block titulo %}Limite de uso · Genealogia{% endblock %}
+{% block corpo %}
+{{ p.abas_config(eu, secao) }}
+<h1>Limite de uso</h1><p class="apoio">Cada explicação custa um pouco na sua conta do provedor. O limite evita susto.</p>
+<form method="post" class="cartao"><div class="campos">{{ p.campo('dia', 'Explicações por dia, no site todo', v.ia_por_dia, tipo='number', exige=True, min=0, max=10000) }}{{ p.campo('pessoa', 'Explicações por dia, por pessoa', v.ia_por_pessoa, tipo='number', exige=True, min=0, max=10000) }}</div><button class="bt" name="acao" value="limite">Salvar</button></form>
+<section><h2>Últimos 30 dias</h2>{% if v.uso %}<ul class="tabela">{% for u in v.uso %}<li><b class="principal">{{ u.quem }}</b><span>{{ u.modelo }}</span><span class="apoio">{{ u.vezes }} pedido{{ '' if u.vezes == 1 else 's' }}, {{ u.entrada + u.saida }} tokens</span></li>{% endfor %}</ul>{% else %}<div class="vazio"><b>Ninguém usou ainda</b></div>{% endif %}</section>
+{% endblock %}

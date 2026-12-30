@@ -1,0 +1,70 @@
+{% import 'partes.html' as p %}<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>{% block titulo %}Genealogia{% endblock %}</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%230a6cdc' stroke-width='2.6'%3E%3Ccircle cx='16' cy='8' r='3.2'/%3E%3Ccircle cx='8' cy='24' r='3.2'/%3E%3Ccircle cx='24' cy='24' r='3.2'/%3E%3Cpath d='M16 11.2V16M8 20.8V16h16v4.8'/%3E%3C/svg%3E">
+<script src="/static/tema.js"></script>
+<link rel="stylesheet" href="/static/site.css">
+<script src="/static/site.js" defer></script>
+</head>
+<body class="{% block classe %}{% endblock %}">
+<a class="pula" href="#conteudo">Pular para o conteúdo</a>
+{% if eu %}
+<header class="barra">
+  <button type="button" class="icone" data-gaveta aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">{{ p.svg('menu') }}</button>
+  <a href="/" class="marca">{{ p.svg('arvore') }}<span>Genealogia</span></a>
+</header>
+<div class="veu" data-gaveta hidden></div>
+<aside class="menu" id="menu">
+  <div class="menu-topo">
+    <a href="/" class="marca" title="Genealogia">{{ p.svg('arvore') }}<span>Genealogia</span></a>
+    <button type="button" class="icone" data-recolhe aria-label="Recolher ou expandir o menu">{{ p.svg('recolhe') }}</button>
+  </div>
+  <nav aria-label="Principal">
+    {{ p.item('/', 'casa', 'Famílias', aba is not defined) }}
+    {% if fam %}
+    <p class="menu-familia" title="{{ fam.titulo }}">{{ fam.titulo }}</p>
+    {% set b = '/f/' ~ fam.slug %}
+    {% call p.grupo('Ver') %}
+      {{ p.item(b ~ '/arvore', 'arvore', 'Árvore', aba == 'arvore') }}
+      {{ p.item(b ~ '/explicar', 'ia', 'Explicar com IA', aba == 'explicar') }}
+    {% endcall %}
+    {% call p.grupo('Cadastro') %}
+      {{ p.item(b ~ '/pessoas', 'pessoas', 'Pessoas', aba == 'pessoas') }}
+      {{ p.item(b ~ '/documentos', 'documento', 'Documentos', aba == 'documentos') }}
+      {{ p.item(b ~ '/lugares', 'lugar', 'Lugares', aba == 'lugares') }}
+      {{ p.item(b ~ '/historias', 'livro', 'Histórias', aba == 'historias') }}
+    {% endcall %}
+    {% call p.grupo('Administração') %}
+      {% if eu.dono %}{{ p.item(b ~ '/convidados', 'convite', 'Convidados', aba == 'convidados') }}{% endif %}
+      {{ p.item(b ~ '/historico', 'relogio', 'Histórico', aba == 'historico') }}
+      {{ p.item(b ~ '/familia/ajustes', 'ajustes', 'Ajustes da família', aba == 'familia') }}
+    {% endcall %}
+    {% endif %}
+  </nav>
+  <div class="rodape">
+    <details class="usuario">
+      <summary title="{{ eu.nome }}"><span class="avatar" aria-hidden="true">{{ eu.nome[:2]|upper }}</span><span class="nome">{{ eu.nome }}</span>{{ p.svg('seta') }}</summary>
+      <div class="usuario-menu">
+        <a href="/configuracoes">{{ p.svg('ajustes') }}Configurações</a>
+        <form method="post" action="/sair"><button>{{ p.svg('sair') }}Sair</button></form>
+      </div>
+    </details>
+    <button type="button" class="icone" data-tema-troca aria-label="Trocar entre claro e escuro">{{ p.svg('tema') }}</button>
+  </div>
+</aside>
+{% endif %}
+<main id="conteudo" tabindex="-1">
+{% block cru %}
+<div class="folha">
+  {% if recado %}<div class="alerta {{ recado[0] }}" role="status">{{ recado[1] }}</div>{% endif %}
+  {% if erro %}<div class="alerta erro" role="alert">{{ erro }}</div>{% endif %}
+  {% block corpo %}{% endblock %}
+</div>
+{% endblock %}
+</main>
+</body>
+</html>

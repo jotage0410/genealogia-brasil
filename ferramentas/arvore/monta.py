@@ -1218,8 +1218,9 @@ def quem_vive(dados, hoje=None):
     return monta(dados, '.', hoje=hoje, so_nomes=True)
 
 
-def monta(dados, fotos, sem_vivos=False, hoje=None, com_vivos=False, so_nomes=False):
-    """Lê a pasta dos dados e devolve (html, avisos, conta). so_nomes: para antes, e devolve quem_vive()."""
+def monta(dados, fotos, sem_vivos=False, hoje=None, com_vivos=False, so_nomes=False, enderecos=None):
+    """Lê a pasta dos dados e devolve (html, avisos, conta). so_nomes: para antes, e devolve quem_vive().
+    enderecos: {nome da foto: endereço}, para site/app.py. A página busca as fotos no site, em vez de levá-las dentro."""
     dados, fotos = pathlib.Path(dados), pathlib.Path(fotos)
     hoje = hoje or datetime.date.today().year
     avisos = []
@@ -1606,6 +1607,9 @@ def monta(dados, fotos, sem_vivos=False, hoje=None, com_vivos=False, so_nomes=Fa
         if not d.get('foto'):
             d['foto'] = None
             continue
+        if enderecos is not None:
+            d['foto'] = d['foto'] if d['foto'] in enderecos else None
+            continue
         f = fotos / pathlib.Path(str(d['foto'])).name
         if not f.is_file():
             avisos.append(f'{d["slug"]}: foto não encontrada: {d["foto"]}')
@@ -1650,7 +1654,9 @@ def monta(dados, fotos, sem_vivos=False, hoje=None, com_vivos=False, so_nomes=Fa
             h = a + v + b
         return h
 
-    imagens = embute(arqs)
+    if enderecos is not None:
+        familia['no_site'] = True
+    imagens = embute(arqs) if enderecos is None else enderecos
     pagina = junta(imagens)
     if len(pagina.encode()) > TETO:
         antes, prog = len(pagina.encode()), redimensionador() if arqs else None

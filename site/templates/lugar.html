@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% block titulo %}{{ x.nome or 'Novo lugar' }} · {{ fam.titulo }}{% endblock %}
+{% block corpo %}
+{% set aprox = (x.nota or '').startswith(F.APROXIMADA) %}
+<header class="cabeca"><div><p class="olho">Lugar</p><h1>{{ x.nome if x.nome and x.nome.strip() else 'Novo lugar' }}</h1></div></header>
+<form method="post" class="ficha"><input type="hidden" name="marca" value="{{ marca }}"><section class="cartao"><div class="campos">
+{{ p.campo('nome', 'Cidade ou lugar', x.nome, exige=True) }}
+{{ p.campo('regiao', 'Estado ou país', x.regiao, 'No Brasil, o estado. Fora dele, o país.', list='regioes') }}<datalist id="regioes">{% for r in F.CENTROS %}<option value="{{ r }}">{% endfor %}</datalist>
+{{ p.campo('coordenadas', 'Coordenadas', '' if aprox or x.lat is not defined else x.lat ~ ', ' ~ x.lon, 'Opcional. No Google Maps, clique com o botão direito no lugar e copie os dois números. Sem elas, o lugar vai para o centro do estado ou país, marcado como aproximado.', classe='largo') }}
+{{ p.campo('nota', 'Observação', '' if aprox else x.nota, 'Como "era distrito de Sorocaba até 1963".', classe='largo') }}</div></section>
+{{ p.salva('/f/' ~ fam.slug ~ '/lugares', novo, 'Apagar este lugar?') }}</form>
+{% endblock %}

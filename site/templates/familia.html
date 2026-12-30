@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% block titulo %}Ajustes · {{ fam.titulo }}{% endblock %}
+{% block corpo %}
+<header class="cabeca"><div><h1>Ajustes da família</h1></div></header>
+<form method="post" class="ficha"><input type="hidden" name="marca" value="{{ marca }}"><section class="cartao"><div class="campos">
+{{ p.campo('titulo', 'Nome da família', x.titulo, classe='largo', exige=True, maxlength=120) }}
+<p class="nota largo">Os quatro ramos da árvore levam o sobrenome dos avós. Quer outro nome? Escreva aqui.</p>
+{% for r, t in (('4', 'Ramo do pai do pai'), ('5', 'Ramo da mãe do pai'), ('6', 'Ramo do pai da mãe'), ('7', 'Ramo da mãe da mãe')) %}{% set y = (x.ramos or {}).get(r) %}{{ p.campo('ramo-' ~ r, t, y.nome if y is mapping else y) }}{% endfor %}</div></section>
+<div class="acoes"><button class="bt">Salvar</button></div></form>
+{% if eu.dono %}<form method="post" action="/f/{{ fam.slug }}/apagar" class="cartao perigoso"><h2>Apagar esta família</h2><p>Apaga pessoas, documentos, fotos, histórias e o histórico. Não tem volta.</p>
+{{ p.campo('confirma', 'Para confirmar, escreva: ' ~ fam.titulo, exige=True, autocomplete='off') }}<button class="bt perigo">Apagar a família inteira</button></form>{% endif %}
+{% endblock %}

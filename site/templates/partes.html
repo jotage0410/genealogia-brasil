@@ -1,0 +1,71 @@
+{% set DESENHOS = {
+ 'arvore': '<circle cx="12" cy="4.5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7v5M5 16.5V12h14v4.5"/>',
+ 'casa': '<path d="M3 11 12 3l9 8M5.5 9v11h13V9M10 20v-6h4v6"/>',
+ 'pessoas': '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.4c2.1.8 3.5 2.900 3.500 5.600"/>',
+ 'documento': '<path d="M6 2.500h8l5 5V21.500H6zM14 2.500v5h5M9 12.500h7M9 16.500h7"/>',
+ 'lugar': '<path d="M12 21.500s7-6.700 7-12a7 7 0 0 0-14 0c0 5.300 7 12 7 12z"/><circle cx="12" cy="9.500" r="2.500"/>',
+ 'livro': '<path d="M12 6c-2-1.700-5-2-9-2v14.500c4 0 7 .3 9 2 2-1.700 5-2 9-2V4c-4 0-7 .3-9 2zM12 6v14.500"/>',
+ 'ia': '<path d="M11 3l1.900 5.600L18.500 10.500l-5.600 1.900L11 18l-1.900-5.600L3.500 10.500l5.600-1.900zM19 15.500l.8 2.200 2.200.8-2.200.8-.8 2.200-.8-2.200-2.200-.8 2.200-.8z"/>',
+ 'convite': '<circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-3.600 2.900-6 6.500-6s6.500 2.400 6.500 6M19 7.500v6M16 10.500h6"/>',
+ 'relogio': '<circle cx="12" cy="12" r="9"/><path d="M12 7v5.500l3.500 2"/>',
+ 'ajustes': '<path d="M3 7h10M19 7h2M3 17h2M11 17h10"/><circle cx="16" cy="7" r="2.500"/><circle cx="8" cy="17" r="2.500"/>',
+ 'sair': '<path d="M14 4H5v16h9M10 12h11M17.500 8.500 21 12l-3.500 3.500"/>',
+ 'menu': '<path d="M4 7h16M4 12h16M4 17h16"/>', 'seta': '<path d="m7 10 5 5 5-5"/>', 'recolhe': '<path d="m14.500 6-6 6 6 6"/>',
+ 'tema': '<path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/>', 'mais': '<path d="M12 5v14M5 12h14"/>'} %}
+
+{% macro svg(n) %}<svg viewBox="0 0 24 24" aria-hidden="true">{{ DESENHOS[n]|safe }}</svg>{% endmacro %}
+
+{% macro item(para, icone, rotulo, ativo) %}<a href="{{ para }}" class="menu-item" title="{{ rotulo }}"{% if ativo %} aria-current="page"{% endif %}>{{ svg(icone) }}<span>{{ rotulo }}</span></a>{% endmacro %}
+
+{% macro grupo(rotulo) %}<details class="grupo" open data-grupo="{{ rotulo }}"><summary><span>{{ rotulo }}</span>{{ svg('seta') }}</summary><div>{{ caller() }}</div></details>{% endmacro %}
+
+{% macro campo(nome, rotulo, valor='', ajuda='', tipo='text', classe='', exige=False) %}
+<div class="campo {{ classe }}"><label for="{{ nome }}">{{ rotulo }}</label>
+<input id="{{ nome }}" name="{{ nome }}" type="{{ tipo }}" value="{{ valor if valor is not none else '' }}"{% if exige %} required{% endif %}{% if ajuda %} aria-describedby="{{ nome }}-a"{% endif %} {{ kwargs|xmlattr }}>
+{% if ajuda %}<small id="{{ nome }}-a">{{ ajuda }}</small>{% endif %}</div>
+{% endmacro %}
+
+{% macro texto(nome, rotulo, valor='', ajuda='', linhas=3) %}
+<div class="campo largo"><label for="{{ nome }}">{{ rotulo }}</label>
+<textarea id="{{ nome }}" name="{{ nome }}" rows="{{ linhas }}"{% if ajuda %} aria-describedby="{{ nome }}-a"{% endif %}>
+{{ valor or '' }}</textarea>
+{% if ajuda %}<small id="{{ nome }}-a">{{ ajuda }}</small>{% endif %}</div>
+{% endmacro %}
+
+{# opcoes: lista de (valor, texto) #}
+{% macro escolha(nome, rotulo, valor, opcoes, vazio='', ajuda='', solto=False) %}
+{% set v = (valor if valor is not none else '')|string %}
+{% if not solto %}<div class="campo">{% endif %}<label for="{{ nome }}">{{ rotulo }}</label>
+<select id="{{ nome }}" name="{{ nome }}">{% if vazio is not none %}<option value="">{{ vazio }}</option>{% endif %}
+{% for k, t in opcoes %}<option value="{{ k }}"{% if k|string == v %} selected{% endif %}>{{ t }}</option>{% endfor %}
+{% if v and v not in opcoes|map('first')|map('string')|list %}<option value="{{ v }}" selected>{{ v }}</option>{% endif %}</select>
+{% if ajuda %}<small>{{ ajuda }}</small>{% endif %}{% if not solto %}</div>{% endif %}
+{% endmacro %}
+
+{% macro vivo(nome, x) %}{{ escolha(nome, 'Está viva?', {true: 'sim', false: 'nao'}.get(x.get('vivo'), ''), [('sim', 'Sim'), ('nao', 'Não, já morreu')], 'Não sei') }}{% endmacro %}
+{% macro sexo(nome, x) %}{{ escolha(nome, 'Sexo', x.get('sexo'), [('F', 'Mulher'), ('M', 'Homem')], 'Não informado') }}{% endmacro %}
+{% macro lugares(nome, valor, c, rotulo='Lugar no mapa') %}{{ escolha(nome, rotulo, valor, c.lugares|ops('slug', 'nome'), 'Nenhum') }}{% endmacro %}
+
+{# Lista que cresce: as linhas que já existem, uma pronta para preencher e o modelo que o site.js copia. O chamador desenha a linha. #}
+{% macro repete(nome, itens, titulo, botao) %}
+<fieldset class="repete" data-repete="{{ nome }}"><legend>{{ titulo }}</legend>
+<div class="linhas">{% for x in itens or [] %}<div class="linha">
+<input type="hidden" name="{{ nome }}-{{ loop.index0 }}-_i" value="{{ loop.index0 }}">{{ caller(nome ~ '-' ~ loop.index0, x) }}<button type="button" class="tira" data-tira>Tirar</button></div>{% endfor %}</div>
+<template><div class="linha">{{ caller(nome ~ '-__n__', {}) }}<button type="button" class="tira" data-tira>Tirar</button></div></template>
+<button type="button" class="bt leve" data-mais data-proximo="{{ (itens or [])|length }}">{{ svg('mais') }}{{ botao }}</button>
+</fieldset>
+{% endmacro %}
+
+{% macro salva(volta, novo=False, apaga='') %}
+<div class="acoes"><button class="bt" name="acao" value="salvar">Salvar</button><a class="bt leve" href="{{ volta }}">Voltar sem salvar</a>
+{% if apaga and not novo %}<button class="bt perigo" name="acao" value="apagar" formnovalidate data-confirma="{{ apaga }}">Apagar</button>{% endif %}</div>
+{% endmacro %}
+
+{% macro abas_config(eu, secao) %}
+<p class="olho">Configurações</p>
+<nav class="abas" aria-label="Seções de configurações"><ul>
+<li><a href="/configuracoes"{% if secao == 'conta' %} aria-current="page"{% endif %}>Minha conta</a></li>
+{% if eu.dono %}<li><a href="/configuracoes/ia/provedores"{% if secao != 'conta' %} aria-current="true"{% endif %}>Assistentes de IA</a></li>{% endif %}</ul>
+{% if secao != 'conta' %}<ul class="sub">{% for k, t in (('provedores', 'Provedores'), ('modelos', 'Modelos'), ('limite', 'Limite de uso')) %}<li><a href="/configuracoes/ia/{{ k }}"{% if secao == k %} aria-current="page"{% endif %}>{{ t }}</a></li>{% endfor %}</ul>{% endif %}
+</nav>
+{% endmacro %}

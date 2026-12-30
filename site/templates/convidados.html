@@ -1,0 +1,9 @@
+{% extends 'base.html' %}{% block titulo %}Convidados · {{ fam.titulo }}{% endblock %}
+{% block corpo %}
+<header class="cabeca"><div><h1>Convidados</h1><p class="apoio">Cada convidado vê e edita só esta família, incluindo os dados de quem está vivo.</p></div><form method="post"><button class="bt" name="acao" value="convidar">Criar link de convite</button></form></header>
+{% if link %}<div class="cartao"><h2>{{ 'Link para trocar a senha' if link[0] == 'senha' else 'Link de convite' }}</h2><p>Mande só para uma pessoa. Vale 7 dias, serve uma vez e não aparece de novo.</p>
+<div class="copia"><input readonly value="{{ link[1] }}" aria-label="Link" id="link"><button type="button" class="bt leve" data-copia="link">Copiar</button></div></div>{% endif %}
+{% if membros %}<ul class="tabela">{% for m in membros %}<li><b class="principal">{{ m.nome }}</b><span>{{ m.email }}</span><span class="apoio">desde {{ m.desde[8:10] }}/{{ m.desde[5:7] }}/{{ m.desde[:4] }}</span>
+<form method="post" class="faltas"><input type="hidden" name="quem" value="{{ m.id }}"><button class="lk" name="acao" value="senha">Link de senha</button><button class="lk ruim" name="acao" value="tirar" data-confirma="Tirar {{ m.nome }} desta família?">Tirar</button></form></li>{% endfor %}</ul>
+{% else %}<div class="vazio"><b>Ninguém convidado ainda</b><p>Crie o link e mande pelo WhatsApp a quem vai ajudar.</p></div>{% endif %}
+{% endblock %}

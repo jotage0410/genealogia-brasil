@@ -1,0 +1,12 @@
+{% extends 'base.html' %}{% block titulo %}Famílias · Genealogia{% endblock %}
+{% block corpo %}
+<header class="cabeca"><div><h1>Famílias</h1><p class="apoio">{% if eu.dono %}Cada família tem a sua árvore e os seus convidados.{% else %}As famílias que você cadastra ou ajuda a cadastrar.{% endif %}</p></div></header>
+{% if eu.familias %}<ul class="tabela">{% for f in eu.familias %}<li><a class="principal" href="/f/{{ f.slug }}/{{ 'arvore' if f.pessoas else 'pessoas' }}">{{ f.titulo }}</a>
+<span>{{ f.pessoas }} pessoa{{ '' if f.pessoas == 1 else 's' }}, {{ f.documentos }} documento{{ '' if f.documentos == 1 else 's' }}</span>
+<span class="apoio">mudou em {{ f.quando[8:10] }}/{{ f.quando[5:7] }}/{{ f.quando[:4] }}</span><span class="faltas"><a href="/f/{{ f.slug }}/pessoas">Cadastrar</a></span></li>{% endfor %}</ul>
+{% else %}<div class="vazio"><b>Nenhuma família ainda</b><p>{% if eu.dono %}Dê um nome à primeira, aqui embaixo.{% else %}Peça um convite a quem administra o site.{% endif %}</p></div>{% endif %}
+{% if eu.dono %}<form method="post" class="cartao"><h2>Nova família</h2>{{ p.campo('titulo', 'Nome da família', '', 'Como "Família Jequitibá".', exige=True, maxlength=120) }}<button class="bt">Criar família</button></form>
+<form method="post" class="cartao"><h2>Convidar outra família</h2><p>Quem receber o link cria a conta, cadastra a própria família e só enxerga a dela. Você vê todas.</p><button class="bt leve" name="acao" value="convidar">Criar link de convite</button>
+{% if link %}<p>Mande só para uma pessoa. Vale 7 dias, serve uma vez e não aparece de novo.</p>
+<div class="copia"><input readonly value="{{ link }}" aria-label="Link" id="link"><button type="button" class="bt leve" data-copia="link">Copiar</button></div>{% endif %}</form>{% endif %}
+{% endblock %}

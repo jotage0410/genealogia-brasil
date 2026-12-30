@@ -3,7 +3,7 @@
      Também aceita só o id, `relacao` no lugar de `como`, `outro` (o outro pai ou a outra mãe; null é "não se sabe") e `filhos` (de quem o par novo também é pai ou mãe).
    adicionar.lista(botao) abre "Anotados aqui". adicionar.meu(id) diz se a pessoa foi anotada neste aparelho. adicionar.dados() devolve o que vai para o arquivo:
      quem está guardado aqui e quem já veio do anotados.json, porque o arquivo baixado fica no lugar do velho.
-   Na versão sem os vivos, ou com um lado só à mostra, adicionar é null e o botão some: os endereços que vão para o arquivo são os da família inteira.
+   Na versão sem os vivos, ou com um lado só à mostra, ou dentro do site (lá quem cadastra é o site), adicionar é null e o botão some: os endereços que vão para o arquivo são os da família inteira.
 
    O que se guarda é o próprio dados/anotados.json: { "parentes": [...] }, no formato do parentes.json. Um pai ou uma mãe para quem já está na árvore
    vai em duas fichas: a da pessoa nova e outra, com "mesmo_que", que diz de quem ela é mãe ou pai.
@@ -104,7 +104,7 @@ const entendeData = (() => {
   };
 })();
 
-const adicionar = FAM.sem_vivos || RECORTE ? null : (() => {
+const adicionar = FAM.sem_vivos || FAM.no_site || RECORTE ? null : (() => {
   const plu = (n, um, mais) => `${n} ${n === 1 ? um : mais}`;
   /* ==================== O que está guardado ==================== */
   const lisa = s => chato(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), CHAVE = `anotados:${lisa(FAM.titulo)}:${lisa((PES.get(1)?.nome || '').split(' ')[0])}`; // o título e o primeiro nome de quem começa a árvore: duas famílias no mesmo aparelho não se misturam

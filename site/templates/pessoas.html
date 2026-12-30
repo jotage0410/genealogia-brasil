@@ -1,0 +1,12 @@
+{% extends 'base.html' %}{% block titulo %}Pessoas · {{ fam.titulo }}{% endblock %}
+{% block corpo %}
+{% macro faz(pos, rotulo) %}<a class="falta" href="/f/{{ fam.slug }}/pessoas/{{ pos }}">{{ p.svg('mais') }}{{ rotulo }}</a>{% endmacro %}
+<header class="cabeca"><div><h1>Pessoas</h1><p class="apoio">A árvore sobe: comece por uma pessoa e vá acrescentando o pai e a mãe de cada um. Irmãos, casamentos e filhos ficam dentro da ficha.</p></div>
+{% if por %}<a class="bt leve" href="/f/{{ fam.slug }}/arvore">Ver a árvore</a>{% endif %}</header>
+{% if not por %}<div class="vazio"><b>Por onde a árvore começa?</b><p>Pela pessoa mais nova que você quer mostrar. Pode ser você, um filho ou um neto.</p><a class="bt" href="/f/{{ fam.slug }}/pessoas/1">Cadastrar a primeira pessoa</a></div>{% endif %}
+{% for g, l in geracoes.items() %}<section><h2>{{ F.GERACOES.get(g, (g - 1) ~ 'º avós') }}</h2><ul class="tabela">
+{% for x in l %}<li id="p{{ x.pos }}"><a class="principal" href="/f/{{ fam.slug }}/pessoas/{{ x.pos }}">{{ x.nome }}</a>
+<span>{% if x.anos %}{{ x.anos }}{% elif x.vivo %}{{ 'viva' if x.sexo == 'F' else 'vivo' }}{% else %}sem datas{% endif %}</span>
+<span class="apoio">{% if x.pos > 1 %}{{ 'mãe' if x.pos % 2 else 'pai' }} de {{ por[x.pos // 2].nome.split()[0] if x.pos // 2 in por else '?' }}{% endif %}</span>
+<span class="faltas">{% if x.mesmo_que %}<span class="pilula">mesma pessoa em dois ramos</span>{% else %}{% if x.pos * 2 not in por %}{{ faz(x.pos * 2, 'Pai') }}{% endif %}{% if x.pos * 2 + 1 not in por %}{{ faz(x.pos * 2 + 1, 'Mãe') }}{% endif %}{% endif %}</span></li>{% endfor %}</ul></section>{% endfor %}
+{% endblock %}

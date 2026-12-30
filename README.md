@@ -137,6 +137,7 @@ Em 29/12/2026, uma pessoa contou que o Claude achou, num site de genealogia, um 
 | [`modelos/`](modelos/) | Dossiê, lista de nomes, proposta, diário, pedido de certidão, mensagem para primo |
 | [`ferramentas/`](ferramentas/) | Scripts em Python, sem instalar nada: grafias antigas, quem da família aparece num texto, índice de arquivos, busca em livros, leitura de matrícula com dígito verificador, GEDCOM, auditoria de datas e árvore em HTML |
 | [`exemplo/`](exemplo/) | Uma família inventada, para ver como fica |
+| [`site/`](site/README.md) | Opcional: um site seu, com senha, para cadastrar e ver a árvore de várias famílias pelo navegador |
 
 Dá para usar sem IA: os guias são para gente.
 
