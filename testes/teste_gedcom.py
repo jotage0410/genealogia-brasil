@@ -810,6 +810,25 @@ class Privacidade(unittest.TestCase):
         self.assertEqual(por_pos[4]["morte"]["texto"], "1921")
         self.assertEqual([f["texto"] for f in por_pos[4]["fatos"]], ["Morre."])
 
+    def test_vinculo_escrito_so_de_um_lado_nao_some(self):
+        gente = ("0 HEAD\n1 CHAR UTF-8\n"
+                 "0 @I1@ INDI\n1 NAME Clara /Sabiá/\n1 SEX F\n1 DEAT Y\n{c1}"
+                 "0 @I2@ INDI\n1 NAME Bento /Sabiá/\n1 SEX M\n1 DEAT Y\n{c2}"
+                 "0 @I3@ INDI\n1 NAME Rita /Curió/\n1 SEX F\n1 DEAT Y\n{s1}"
+                 "0 @I4@ INDI\n1 NAME Simão /Sabiá/\n1 SEX M\n1 DEAT Y\n{s2}"
+                 "0 @F1@ FAM\n1 HUSB @I2@\n1 WIFE @I3@\n{f1}"
+                 "0 @F2@ FAM\n1 HUSB @I4@\n{f2}0 TRLR\n")
+        na_pessoa = {"c1": "1 FAMC @F1@\n", "c2": "1 FAMC @F2@\n1 FAMS @F1@\n", "s1": "1 FAMS @F1@\n", "s2": "1 FAMS @F2@\n"}
+        na_familia = {"f1": "1 CHIL @I1@\n", "f2": "1 CHIL @I2@\n"}
+        vazio = dict.fromkeys(("c1", "c2", "s1", "s2", "f1", "f2"), "")
+        for nome, campos in (("familia", na_familia), ("pessoa", na_pessoa), ("dois", {**na_pessoa, **na_familia})):
+            with self.subTest(so_em=nome):
+                dados = self.pasta / nome
+                self.importa(gente.format(**{**vazio, **campos}), para_arvore=dados, raiz_id="@I1@")
+                pessoas = json.loads((dados / "pessoas.json").read_text("utf-8"))["pessoas"]
+                self.assertEqual({p["pos"]: p["nome"] for p in pessoas},
+                                 {1: "Clara Sabiá", 2: "Bento Sabiá", 3: "Rita Curió", 4: "Simão Sabiá"})
+
 
 if __name__ == "__main__":
     unittest.main()

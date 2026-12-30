@@ -390,7 +390,25 @@ def parse_gedcom(texto):
             "chil": [c["val"].strip() for c in todos(r, "CHIL") if c["val"].strip()],
             "casamento": cas,
         }
+    _completar_vinculos(pessoas, familias)
     return pessoas, familias, fontes
+
+
+def _completar_vinculos(pessoas, familias):
+    """O vínculo devia estar nos dois lados, na pessoa (FAMC, FAMS) e na família (CHIL, HUSB, WIFE).
+
+    Falta um? Copia do outro, no fim da lista, sem mudar a ordem do que já estava. HUSB e WIFE não se deduzem:
+    FAMS não diz qual dos dois a pessoa é.
+    """
+    for fid, fam in familias.items():
+        for campo, ids in (("famc", fam["chil"]), ("fams", (fam["husb"], fam["wife"]))):
+            for pid in ids:
+                if pid in pessoas and fid not in pessoas[pid][campo]:
+                    pessoas[pid][campo].append(fid)
+    for pid, p in pessoas.items():
+        for fid in p["famc"]:
+            if fid in familias and pid not in familias[fid]["chil"]:
+                familias[fid]["chil"].append(pid)
 
 
 def _tem_obito_confirmado(morte):
