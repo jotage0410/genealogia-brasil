@@ -146,6 +146,24 @@ São verbetes biográficos escritos por pesquisadores da FGV. Servem para achar 
 
 *Engana* porque a busca com aspas dá zero ou erra a pessoa, e o verbete usa grafia moderna e nome curto. É texto de pesquisador, não registro de época: vale como pista forte, e a data ainda pede o batismo ou o cartório. Quem só foi vereador ou funcionário quase nunca está lá. Dica de [saiintbrisson](https://github.com/saiintbrisson), no [PR 369](https://github.com/jotage0410/genealogia-brasil/pull/369).
 
+### Decretos federais: a busca lê o texto inteiro
+A [busca de legislação da Câmara](https://www.camara.leg.br/legislacao/busca) lê o corpo do decreto, e não só o resumo. Serve para achar **fazenda, córrego e povoado** em autorizações de pesquisa mineral, que descrevem o terreno e às vezes citam a casa de um morador como marco.
+
+1. Abra a busca e escreva **uma palavra só**, a mais rara: o nome do córrego, da fazenda ou um sobrenome incomum.
+2. Escolha o tipo "Decreto" e, se puder, o ano ou o intervalo de datas.
+3. Abra o resultado. Se vier só o resumo, clique em "Publicação Original": é onde está o texto inteiro.
+4. Ache a palavra com Ctrl+F e leia os marcos do terreno.
+
+**Exemplo inventado:** "Jatobazinho" traz um decreto de 1941 que mede o terreno "a partir da casa de Simão Curió". Ele morava ali naquele ano.
+
+*Engana* de três jeitos:
+
+- **Duas palavras não se somam.** O site traz o que tem uma **ou** outra. Para cruzar nome e lugar, busque um e procure o outro no texto.
+- **As aspas deram erro** nas vezes em que testei, em 27/12/2026.
+- **O decreto raramente diz o dono da terra.** Dos que li, quase todos falavam só em "terras de domínio particular" ou "devolutas".
+
+**O que testei:** "Papáyá", nome de um córrego, trouxe um decreto só, o certo, em 27/12/2026. Uma palavra inventada deu zero, em 29/12/2026.
+
 ## Escravidão
 
 | Fonte | Para quê | Situação |
