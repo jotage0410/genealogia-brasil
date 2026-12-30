@@ -198,10 +198,18 @@ class NaTela(Base):
     def test_pessoa(self):
         self.grava(BENTO, RITA, *AVOS)
         t = self.roda("--pessoa", "Rita Curió")
+        self.assertIn("Alguém já fez a ficha de Rita Curió?", t)
+        self.assertIn("tree/results?q.givenName=Rita&q.surname=Curi%C3%B3&q.birthLikeDate.from=1882&q.birthLikeDate.to=1886\n", t)
         self.assertIn("Casamento de Bento Jatobá com Rita Curió", t)  # o casamento é dos dois
         self.assertNotIn("Batismo de Bento", t)
         with self.assertRaisesRegex(SystemExit, "não está entre as pessoas que já morreram"):
             self.roda("--pessoa", "Fulano Araucária")
+
+    def test_quem_ja_tem_codigo_procura_a_repetida(self):
+        self.grava({**BENTO, "id": "ABCD" + "-123"})  # inventado, e montado aqui para o confere.py não tomar por ficha de verdade
+        t = self.roda("--pessoa", "Bento Jatobá")
+        self.assertIn("Há outra ficha de Bento Jatobá, repetida?", t)
+        self.assertNotIn("Alguém já fez", t)
 
     def test_quantos(self):
         self.grava(BENTO, RITA, *AVOS)

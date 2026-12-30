@@ -5,7 +5,7 @@ O faltam.py diz que papel falta. Este diz onde clicar: monta o endereço da busc
 preenchidos, do jeito que os guias ensinam, e diz para que serve cada um.
 
   python3 ferramentas/links.py                          os cinco papéis que mais ajudam agora
-  python3 ferramentas/links.py --pessoa "Bento Jatobá"  só o que falta de uma pessoa
+  python3 ferramentas/links.py --pessoa "Bento Jatobá"  o que falta de uma pessoa, e se alguém já fez a ficha dela
 
 Só monta o endereço: não acessa a internet. Quem abre é a pessoa, uma busca por vez, com a conta dela. Gente viva, ou que
 pode estar viva, não entra, nem como pai, mãe ou cônjuge.
@@ -34,12 +34,13 @@ CASA = AQUI.parent / "minha-familia"
 # https://developers.familysearch.org/main/docs/query-terms (lido em 30/12/2026)
 REGISTROS = "https://www.familysearch.org/pt/search/record/results"
 FOLHA = "https://www.familysearch.org/pt/search/full-text/results"
+ARVORE = "https://www.familysearch.org/pt/search/tree/results"
 CEMITERIOS = "2137269"  # a coleção "Brasil, Registros de Cemitérios, 1799-2024"
 # Os de fora estão em metodos/11-imigrantes.md e fontes/sao-paulo.md
 ANTENATI = "https://antenati.cultura.gov.it/search-registry/"
 DIGITARQ = "https://digitarq.arquivos.pt/search"
 HOSPEDARIA = "https://www.museudaimigracao.org.br/acervo/registro-de-matricula"
-SITES = {REGISTROS: "FamilySearch, registros", FOLHA: "FamilySearch, texto completo",
+SITES = {REGISTROS: "FamilySearch, registros", FOLHA: "FamilySearch, texto completo", ARVORE: "FamilySearch, árvore",
          ANTENATI: "Portale Antenati", DIGITARQ: "Digitarq", HOSPEDARIA: "Museu da Imigração"}
 NO_ANTENATI = {"nascimento": "Nati", "casamento": "Matrimoni", "óbito": "Morti"}
 CHEGOU = re.compile(r"\b(?:cheg|desembarc|imigr)", re.I)
@@ -231,6 +232,25 @@ def links(c):
     return (de_fora(c) + RECEITAS[c.fato](c))[:MAXIMO]
 
 
+def ficha(c):
+    """Alguém já fez a ficha? Na árvore coletiva muita ficha não tem lugar: por isso ele não entra."""
+    r = []
+    if separa(c.quem)[1]:
+        r.append(("Pelo nome", "", endereco(ARVORE, {**campos(c.quem), **anos("birth", c.de, c.ate)})))
+    pais = {**campos(c.pai, "father"), **campos(c.mae, "mother")} if separa(c.pai)[1] or separa(c.mae)[1] else {}
+    parentes = pais or (campos(c.par, "spouse") if separa(c.par)[1] else {})
+    if parentes:
+        r.append(("Só pelos parentes", "acha a ficha com o nome escrito de outro jeito", endereco(ARVORE, parentes)))
+    return r
+
+
+def da_ficha(c, tem_codigo=False):
+    """(título, situação, caso, buscas), como nos papéis. Quem já tem código pode ter outra ficha, repetida."""
+    titulo = f"Há outra ficha de {limpa(c.quem)}, repetida?" if tem_codigo else f"Alguém já fez a ficha de {limpa(c.quem)}?"
+    c = SimpleNamespace(**{**vars(c), "fato": "ficha na árvore coletiva"})
+    return titulo, "Só é a mesma pessoa com dois dados raros que combinem. Nome igual não basta.", c, ficha(c)
+
+
 # ---------- de onde vêm os nomes ----------
 
 def caso(fato, hoje, lugar=None, **mais):
@@ -301,9 +321,11 @@ def lista(achados):
     return r
 
 
-def mostra(blocos, sem=0):
-    """O texto do terminal. blocos: (título, situação, caso, buscas); sem: papéis que não dão busca."""
+def mostra(blocos, fichas=(), sem=0):
+    """O texto do terminal. blocos e fichas: (título, situação, caso, buscas); sem: papéis que não dão busca."""
     r = []
+    for titulo, situacao, _, achados in fichas:
+        r += [titulo, f"   {situacao}", *lista(achados), ""]
     for n, (titulo, situacao, _, achados) in enumerate(blocos, 1):
         r += [f"{n}. {titulo}", *([f"   {situacao}"] if situacao else []), *lista(achados), ""]
     if sem:
@@ -316,10 +338,10 @@ def mostra(blocos, sem=0):
 # ---------- a entrada ----------
 
 def com_arvore(o, hoje, da_casa):
-    """O que o faltam.py diz que falta, na ordem dele."""
+    """O que o faltam.py diz que falta, na ordem dele: (fichas, papéis)."""
     if not (o.dados / "pessoas.json").is_file():
         sys.exit(f"Não achei {o.dados / 'pessoas.json'}. A árvore se monta em ferramentas/arvore/monta.py")
-    a = faltam.Arvore(o.dados, hoje)
+    a, fichas = faltam.Arvore(o.dados, hoje), []
     r = faltam.da_arvore(o.dados, arquivos.ler(CASA) if da_casa else [], buscas.ler(buscas.DIARIO) if da_casa else [], hoje)
     itens = r["papeis"]
     if o.pessoa:
@@ -327,11 +349,12 @@ def com_arvore(o, hoje, da_casa):
         if not quem:
             sys.exit(f"\"{o.pessoa}\" não está entre as pessoas que já morreram desta família.")
         itens = [i for i in itens if i["pos"] in quem or i["fato"] == "casamento" and i["pos"] ^ 1 in quem]
+        fichas = [da_ficha(da_arvore(a, q, "nascimento"), bool(a.p[q].get("id"))) for q in quem]
 
     def papel(i):
         titulo = f"{i['titulo']} ({', '.join(x for x in (faltam.quando(i), i['lugar']) if x)})"
         return titulo, f"{i['frase'][:1].upper()}{i['frase'][1:]}.", da_arvore(a, i["pos"], i["fato"])
-    return map(papel, itens)
+    return fichas, map(papel, itens)
 
 
 def main(argv=None, hoje=None):
@@ -342,14 +365,15 @@ def main(argv=None, hoje=None):
     ap.add_argument("--quantos", type=int, help="quantos papéis mostrar (5)")
     o = ap.parse_args(argv)
     da_casa = o.dados.resolve() == (CASA / "arvore" / "dados").resolve()
+    fichas, papeis = com_arvore(o, hoje, da_casa)
     quantos, blocos, sem = max(o.quantos or (999 if o.pessoa else 5), 1), [], 0
-    for nome, situacao, c in com_arvore(o, hoje, da_casa):
+    for nome, situacao, c in papeis:
         if len(blocos) == quantos:
             break
         achados = links(c)
         sem += not achados
         blocos += [(nome, situacao, c, achados)] if achados else []
-    print("\n".join(mostra(blocos, sem)))
+    print("\n".join(mostra(blocos, [x for x in fichas if x[3]], sem)))
 
 
 if __name__ == "__main__":
