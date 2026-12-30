@@ -101,6 +101,24 @@ async function testa(b, arq, [tela, width, height]) {
   }))).join(', ');
   ok(duvida === '1859 true 1921 -, 1859 true - 1921, 1859 false 1921 -, 1859 true - 1921, - false 1921 -', `datas: o resumo do irmão foi lido errado: ${duvida}`);
 
+  // na linha direta, morte com "antes de", "entre" ou "depois de" e ano preenchido fica como limite, não morte certa
+  const limMorte = (await p.evaluate(() => {
+    const casos = [
+      { pos: 999901, nome: 'Simão Teste', nasc: { ano: 1859, texto: '1859' }, morte: { ano: 1921, texto: 'antes de 1921' } },
+      { pos: 999902, nome: 'Clara Teste', nasc: { ano: 1859, texto: '1859' }, morte: { ano: 1921, texto: 'foi sepultada antes de 1921' } },
+      { pos: 999903, nome: 'Bento Teste', nasc: { ano: 1859, texto: '1859' }, morte: { ano: 1921, texto: 'entre 1910 e 1921' } },
+      { pos: 999904, nome: 'Rita Teste', nasc: { ano: 1859, texto: '1859' }, morte: { ano: 1915, texto: 'depois de 1915' } },
+      { pos: 999905, nome: 'Gaspar Teste', nasc: { ano: 1859, texto: '1859' }, morte: { ano: 1921, texto: '1921' } },
+    ];
+    const vd = datas.confere().vidaDe, a = t => t == null ? '-' : Math.floor(t);
+    return casos.map(c => {
+      PES.set(c.pos, c);
+      try { const v = vd(c.pos); return [a(v.morte), a(v.baixo), a(v.alto)].join(' '); }
+      finally { PES.delete(c.pos); }
+    });
+  })).join(', ');
+  ok(limMorte === '- - 1921, - - 1921, - 1910 1921, - 1915 -, 1921 - -', `datas: morte com limite foi lida errado: ${limMorte}`);
+
   // as abas e os botões dentro delas
   for (const a of n.abas) if (a !== 'arvore') {
     await p.click(`#abas [data-aba=${a}]`); await esp(150); await foto(a); await cabe(a); ok(await paginaAberta(a), `${a}: página vazia`);
@@ -184,6 +202,28 @@ async function testa(b, arq, [tela, width, height]) {
     abreBusca(); olha('busca'); for (const v of alvos) { bTxt.value = v; achaTudo(); if (rx.some(([, x]) => x.test(bLis.innerText))) r.add('busca por ' + v); } busca.close(); return [...r];
   }, [vivos, MODOS, n.abas]);
   ok(!sobras.length, `nome de gente viva à mostra: ${sobras.slice(0, 6).join('; ')}`); await p.evaluate(() => modo('leque')); await esp(300); await foto('escondidos');
+
+  // busca e painel de outro parceiro não vazam nome de irmão vivo com "Esconder vivos" ativo
+  const vazaPar = await p.evaluate(() => {
+    const dono = [...PES.values()].find(x => !x.vivo);
+    if (!dono) return false;
+    const antes = dono.pares;
+    const parTeste = { nome: 'Parceiro Testevivo', sexo: 'M', vivo: true, nivel: 'familia', irmaos: [{ nome: 'Zuleica Testevivo', sexo: 'F', vivo: true }] };
+    dono.pares = [...(antes || []), parTeste];
+    try {
+      abreBusca();
+      bTxt.value = 'Zuleica';
+      achaTudo();
+      const naBusca = bLis.innerText.includes('Zuleica') || bLis.innerText.includes('Parceiro Testevivo');
+      busca.close();
+      const noPainel = htmlPar({ ...parTeste, pos: dono.pos, i: 'p99', epar: true }).includes('Zuleica');
+      return naBusca || noPainel;
+    } finally {
+      if (busca.open) busca.close();
+      dono.pares = antes;
+    }
+  });
+  ok(!vazaPar, 'busca ou painel de outro parceiro vazou nome de irmão vivo');
 
   // a janela muda de tamanho sem quebrar
   for (const [w, h] of [[1100, 700], [768, 1024], [360, 640], [844, 390], [width, height]]) {

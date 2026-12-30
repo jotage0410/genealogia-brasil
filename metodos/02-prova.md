@@ -62,6 +62,8 @@ Folha de Bíblia, caderno do avô, certidão guardada na gaveta: muita gente fot
 4. **Abra "Últimas alterações".** Procure "Parentesco excluído" e "Unificar". Os pais de antes ficam ali, com o dia e o motivo, quando alguém escreveu.
 5. **Tente derrubar.** O óbito da outra mãe lista os filhos vivos? A pessoa, viva naquele ano, está lá?
 
+**Leia também o motivo da ligação que está valendo, antes de subir muitas gerações por ela.** Nas alterações da ficha do filho, ache o dia em que os pais de hoje foram ligados e leia o que a pessoa escreveu. "Batismo, livro tal" aponta um papel: abra. "O sobrenome combina" ou "a esposa foi madrinha" é dedução: marque o passo como **pista** e procure o casamento do filho, que costuma dizer os pais. Exemplo: Bento Jatobá aparece como filho de Rufino, e o motivo diz só que a mulher de Rufino foi madrinha de um filho de Bento. Tudo acima de Rufino fica em dúvida. Engana assim: motivo vazio não quer dizer ligação falsa, porque a fonte pode estar presa na ficha. Testado em 29/12/2026, em uma ligação: o motivo era dedução, e as buscas por um papel deram zero. Dica de [pedrovulcanis](https://github.com/pedrovulcanis), no [PR 599](https://github.com/jotage0410/genealogia-brasil/pull/599).
+
 **Exemplo.** A árvore diz que Rita Jatobá, de 3 de maio de 1850, é filha de Bento. Na aba Recordações há uma folha escrita por Caetano, irmão dele: "meus filhos: Rita, 3 de maio de 1850". O óbito da mulher de Bento, em 1902, conta três filhos vivos, sem Rita, que só morreu em 1920. Rita deve ser filha de Caetano: **provável**.
 
 **Quando engana.** A foto costuma ser cópia e não dizer de onde veio. A folha dá o nome da criança, não com quem ela casou depois, e primas com o mesmo nome são comuns. A lista de filhos de um óbito pode esquecer alguém. Sem papel que ligue os dois lados, não passa de provável. História sem papel vale como "família", não como prova. E a foto é de outra pessoa: use para pesquisar, não publique. Se ela citar gente viva, esses dados não se usam.
@@ -77,7 +79,7 @@ O contrário também: dois casamentos com os mesmos pais mostram que é um homem
 Cada batismo dá um nome diferente ao pai. É um homem só, escrito de vários jeitos, ou são dois casais? A fila dos nascimentos ajuda a responder.
 
 1. Junte os batismos dos dois "casais" numa tabela só, com o nascimento, o pai, a mãe, os padrinhos e o lugar, como está no papel.
-2. Ponha em ordem de **nascimento**, não de batismo. O papel só diz a idade? Faça a conta.
+2. Ponha em ordem de **nascimento**, não de batismo. O papel só diz a idade? Faça a conta: `python3 ferramentas/datas.py idade "20/05/1880:2 meses"` diz entre que dias a criança nasceu.
 3. Olhe o espaço entre um filho e o seguinte. Menos de nove meses, e não são gêmeos? São duas mães, ou uma das datas está errada. Abra as duas imagens.
 4. Encaixou tudo? Veja o que se repete: a mãe, os padrinhos, o sítio.
 5. Fila que encaixa **e** padrinho ou sítio repetido: trate como um casal só, com nível **provável**, e guarde as outras formas do nome do pai.
@@ -115,7 +117,7 @@ Todos com família inventada.
 No Brasil, a data do papel muitas vezes não é a do nascimento.
 
 - **Registro feito anos depois.** Um [decreto de 1931](https://legis.senado.leg.br/norma/437557/publicacao/15619002) mandou registrar, sem multa, quem nasceu desde 1889 e não tinha registro. O adulto ia ao cartório e dizia ele mesmo quando nasceu. Houve outras janelas, de 1914 a 1949: veja [em que anos procurar](07-certidoes.md#registrado-depois-de-grande-em-que-anos-procurar).
-- **Idade no óbito e no casamento** é a que alguém falou na hora.
+- **Idade no óbito e no casamento** é a que alguém falou na hora. Dois papéis, duas idades? `python3 ferramentas/datas.py idade 12/05/1870:45 1882:60` mostra se há um nascimento que sirva para os dois.
 - **Dia do batismo, do registro e do nascimento** são três datas. A árvore às vezes guarda a errada.
 
 Por isso:
@@ -148,6 +150,12 @@ A tabela tem dado de família: fica com você, fora do repositório.
 Testado em 29/12/2026, com 55 antepassados: a maioria conferiu, alguns divergiram em grafia ou ano, e houve gente só de um lado.
 
 Quando engana: se você mesmo lançou o dado na árvore coletiva, "confere" é a sua própria cópia. Dica de [virgiliojr94](https://github.com/virgiliojr94).
+
+Dois erros frequentes copiados em árvores on-line merecem conferência direta na imagem do livro:
+- **Data exata de casamento ocupada por outro casal:** se a data copiada de uma árvore der zero para o casal buscado, leia mesmo assim o assento daquele dia e número. Em geral ele pertence a outro casal de sobrenome parecido no mesmo livro (contaminação de catálogo ou cópia apressada). Exemplo inventado: uma árvore marca `Simão Jatobá` em 23/11/1852, mas o termo 11 dessa data casa `Simão Jacarandá` com outra noiva.
+- **Dia e mês vazados do casamento para um falso óbito:** quando um óbito primário derrubar o ano de morte listado em árvores on-line, compare o dia e o mês falsos com a data do casamento da mesma pessoa décadas antes. É erro comum de preenchimento em árvores coletivas. Exemplo inventado: o óbito de `Bento Jatobá` aparece em árvores como `18/09/1850`, mas o sepultamento real é de `21/10/1834` e `18/09` veio do casamento dele em `18/09/1806`.
+
+*Engana:* dois casais com nomes parecidos podem casar na mesma semana; confira pais, profissão, testemunhas e moradia antes de descartar. Testado em 29/12/2026, em dois assentos paroquiais europeus lidos na imagem. Dica de [joaoschlickmann](https://github.com/joaoschlickmann), no [PR 409](https://github.com/jotage0410/genealogia-brasil/pull/409).
 
 ## O zero
 "Não achei" só vale com a lista do que foi procurado: palavras, grafias, anos e livros. Teste a busca com um registro que você sabe que existe, **no mesmo livro ou filme**. Número de filme digitado errado também dá zero, e a tela é igual. Conte quantos registros de um sobrenome comum há naquele ano: sem cobertura, a ausência não diz nada.

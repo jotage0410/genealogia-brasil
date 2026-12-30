@@ -54,7 +54,7 @@ Com as respostas, ele monta o plano de busca e prepara as perguntas para esse pa
 | [Claude Code](https://claude.com/claude-code), no aplicativo (aba Code) ou no terminal | Tudo. Ele baixa este kit sozinho para uma pasta nova, pesquisa, guarda as provas e monta a árvore no seu computador |
 | Claude comum, no site ou no celular | A conversa, a leitura de foto de documento, as perguntas para a família e a lista de onde procurar. Não guarda arquivo no seu computador: entrega os textos prontos para você guardar |
 
-Para ele pesquisar sozinho no FamilySearch, deixe a sua conta aberta no navegador que o Claude usa. A conta é grátis.
+Para ele pesquisar sozinho no FamilySearch, deixe a sua conta aberta no navegador que o Claude usa. A conta é grátis. No aplicativo, peça "abra o FamilySearch para eu entrar na minha conta": a senha é só você que digita. [Veja o passo a passo](metodos/03-familysearch-buscar.md#entrar-na-conta-pelo-aplicativo-do-claude).
 
 - **Prefere baixar você?** [Pegue o ZIP](https://github.com/jotage0410/genealogia-brasil/archive/refs/heads/main.zip), descompacte, abra a pasta no Claude Code e escreva "vamos começar".
 - **Usa outra IA?** Peça: "Leia o AGENTS.md e me ajude a começar".
@@ -107,6 +107,8 @@ E o visual? Também tem. No fim, a árvore sai em um arquivo que abre sem intern
 ### Sua família fica no seu computador
 
 Tudo vai para a pasta `minha-familia/`, que o git ignora. O que o Claude lê é enviado para a Anthropic, que roda o modelo: veja a configuração de privacidade da sua conta e deixe de fora o que não quer mandar.
+
+Ele também guarda uma cópia com data, fora da pasta do projeto, para o dia em que o computador falhar ou um texto for apagado sem querer. A cópia não tem senha. Quer outra em um pendrive? É só pedir.
 
 Achou dado de alguém neste repositório? [Avise em particular](https://github.com/jotage0410/genealogia-brasil/security/advisories/new).
 
@@ -162,6 +164,8 @@ Dá para usar sem IA: os guias são para gente.
 Vale arquivo, livro, jornal, índice, truque de busca, jeito de ler um papel. Vale também contar o que não funcionou, para ninguém perder a mesma tarde. Entra com o crédito de quem mandou.
 
 Você não precisa saber mexer no GitHub. Enquanto vocês conversam, o Claude percebe o que é novo e anota. Depois tira tudo o que é da sua família, mostra o texto e pergunta: "posso mandar para a lista?". Você diz sim e ele abre o pull request.
+
+**Pesquisa dentro de um Projeto, no site ou no celular?** Cole [este texto](modelos/INSTRUCOES-DE-PROJETO.md) nas instruções do Projeto. Assim o Claude lembra de perguntar o que dá para mandar e avisa o que entrou aqui de novo.
 
 **Fez um fork?** Ótimo, use e mude à vontade. Só não deixe a novidade parada lá: fonte, método, guia ou conserto que serve para qualquer família volta para cá em pull request. No seu fork ajuda você. Aqui ajuda todo mundo, e você recebe o que os outros descobriram.
 

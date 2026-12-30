@@ -5,6 +5,24 @@
 
 **Começo certo:** a [busca por local](https://memoria.bn.gov.br/hdb/uf.aspx). Se abrir na aba "Periódico", clique em "Local". Escolha o estado, todos os períodos, todos os jornais, e a frase entre aspas. Volta a contagem por jornal, sem pedir código. "Lista de ocorrências" dá ano e edição: já é uma linha do tempo.
 
+**Repita a mesma varredura trocando uma palavra no endereço.** A busca por local é um widget em JavaScript: para cada nome é preciso reabrir a aba, rolar a lista de siglas, clicar no estado, esperar o combo de período e só então digitar. Varrer dez nomes assim leva muitos minutos e quebra no meio. Depois da primeira busca, a página de resultados fica num endereço assim:
+
+```
+memoria.bn.gov.br/DocReader/docmulti.aspx?bib=%5Bcache%5Dhem06_NNNNNNNNNN.DocLstX&pesq=%22frase%22
+```
+
+O `bib=[cache]...DocLstX` é **o conjunto de jornais que você montou**, não a frase buscada. Então, para procurar o nome seguinte no mesmo acervo inteiro, troque só o que vem depois de `pesq=`, com as aspas escritas como `%22`. Nada de widget. O cache vale enquanto a sessão durar; se der erro, refaça a busca uma vez pelo formulário e pegue o `bib` novo. A lista vem ordenada pela contagem, da maior para a menor, 50 por página: se as 50 primeiras linhas estiverem todas em zero, o total é zero.
+
+**Meça a cobertura antes de acreditar num zero.** No mesmo acervo, procure o nome do **município** onde a pessoa viveu. Centenas ou milhares de ocorrências querem dizer que o acervo cobre a região, e aí o zero do nome é um zero de verdade. Pouco ou nada quer dizer que o zero não significa coisa alguma.
+
+**Teste a grafia de época do nome da pessoa, não só a do lugar.** Jornal do século XIX e começo do XX escrevia Ignacio, Jeronymo, Anna, Luiz, Thereza. A troca muda o resultado de verdade: numa varredura de 29/12/2026, um nome de batismo com *I* voltou 2 ocorrências, e o mesmo nome com *Ig*, no mesmo acervo e na mesma hora, voltou 7.
+
+**Cortar o sobrenome alarga, e às vezes é a diferença entre zero e achado.** Na mesma varredura, um nome completo de quatro palavras deu zero, e as duas primeiras palavras dele deram cinco ocorrências em cinco jornais. Vale sempre que o primeiro nome for raro. Em compensação traz homônimo: confira a cidade do jornal antes de comemorar, porque uma folha do outro lado do estado quase sempre é outra pessoa.
+
+**Exemplo inventado:** procurando a família Jatobá no distrito de Curió, a busca por local devolve "Bento Jatobá" = 0 em todos os jornais do estado. Antes de desistir, procure "Curió": se o distrito voltar 1.800 ocorrências no diário oficial, ele saía no jornal com frequência e o Bento, lavrador, é que nunca saiu. Conclusão firme, em vez de palpite. Depois tente "Bento Jatobá" cortado para "Bento", e a grafia de época do nome dele.
+
+**O que foi testado** (29/12/2026, sem login): a busca por local de um estado somou 989 jornais e 362.794 páginas. Seis nomes varridos trocando só o `pesq=` no endereço; o teste de cobertura com o nome do município voltou 2.018 ocorrências só no diário oficial do estado. **Quando engana:** a contagem é grátis, mas abrir a página cai no código de verificação. Levante todas as contagens de uma sentada e deixe a leitura para quem pode digitar o código. Dica de [araujogbs](https://github.com/araujogbs).
+
 **O código de verificação** aparece ao abrir a página e volta depois de umas 15 ou 20. Quem digita é a pessoa.
 - Abra uma aba por jornal, a pessoa digita todos de uma vez, e só depois comece a ler.
 - Passe as páginas pela seta. Abrir pelo endereço pede código na hora.
@@ -195,6 +213,14 @@ A consulta do tribunal mostra partes, datas e se os autos foram eliminados. Veja
 **Quando engana:**
 - Depois de algumas buscas, aparece o aviso de assinatura. Pare aí, sem contornar.
 - A busca é por frase exata: nome cortado ou mal lido não aparece. Anúncio de missa em letra enfeitada quase nunca entra na leitura: zero não prova nada.
+- **E ela também inventa gente que não existe.** A busca varre o texto que o OCR cuspiu, numa fita corrida: ponto final, fim de parágrafo e **divisão de coluna** não existem para ela. Duas palavras em frases diferentes, ou em **colunas diferentes** da página, contam como a frase que você procurou. Isso derruba a busca quando alguma parte do nome é **palavra comum da língua**: Rosa, Campos, Flor, Neves, Santos, Cruz, Amor, Paz, Dias. A contagem enche, e nenhum resultado é gente.
+  Os quatro jeitos de enganar, todos vistos numa varredura só (exemplos reescritos com o nome inventado "Rosa Campos"):
+  1. **Fim de frase mais começo da seguinte:** "...colheu uma **rosa**. **Campos** inteiros foram queimados naquele ano."
+  2. **Duas colunas diferentes:** "...três dúzias de **rosa**s" no pé de uma coluna, e "**Campos** de futebol serão interditados" no alto da coluna ao lado. Esse é o pior, porque na tela as duas partes ficam longe uma da outra.
+  3. **Adjetivo ou substantivo mais sobrenome de outra pessoa:** "a **rosa** que **Campos** de Oliveira trouxe".
+  4. **OCR de letra ornamentada:** o nome de uma cidade, no cabeçalho enfeitado de um anúncio, lido como o nome procurado.
+  **Como se proteger:** abra **sempre** a imagem, porque nenhum desses se denuncia na lista; **olhe onde a marca verde caiu**: se as duas partes do nome estão em parágrafos ou colunas diferentes, é lixo, e isso se vê em dois segundos; quando o nome tem palavra comum, **busque sozinha a parte incomum** e leia a lista; e ponha no fim da fila o jornal de região que não tem nada a ver com a família.
+  **Testado em 29/12/2026**, com o código de verificação digitado por pessoa: de cinco ocorrências levantadas para um mesmo nome, **quatro eram isso** e a quinta era homônima de outra região, de geração muito mais velha. Nenhum parente. **Quando engana:** não conclua que o nome não existe no acervo: o avesso, logo acima, continua valendo. Falso positivo e falso negativo moram no mesmo acervo. Dica de [araujogbs](https://github.com/araujogbs).
 - Mesma página não é mesma nota.
 - No Estadão, os resultados de 1940 a 1945 vêm marcados "período de intervenção". A coluna de falecimentos de fim dos anos 1970 pode dizer só "deixa filhos, genros, noras", sem os nomes.
 
