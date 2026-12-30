@@ -20,5 +20,5 @@ Responda em uma tela:
 - **Você abre**: códigos, imagens em centro FamilySearch, com endereço e o que procurar.
 - **Você pergunta**: duas ou três perguntas para o parente mais velho de cada lado. Diga quem ainda não foi ouvido.
 - **Você pede**: certidão ou processo, com livro e folha, e quanto custa se souber.
-- **Espera o seu sim**: quantos itens em `PENDENTE-DE-OK.md`.
+- **Espera o seu sim**: quantos itens em `PENDENTE-DE-OK.md`, e o que `python3 ferramentas/lancar.py` mostra como achado que ainda não foi para o FamilySearch. O que mudou depois de lançado vem primeiro.
 - **Dá para dividir**: o que `python3 ferramentas/novidades.py` mostra como novo. Pergunte se pode mandar (roteiro `contribuir`).

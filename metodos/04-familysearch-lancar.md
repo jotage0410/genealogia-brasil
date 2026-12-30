@@ -91,5 +91,16 @@ Exemplo inventado: a ficha de Rita Curió tem 7 fontes e nota "Médio". Faltam o
 ## Diário
 Uma linha por mudança salva: número, dia, ficha, mudança, **valor de antes**, fonte. É o que permite desfazer. "Últimas alterações" no site também mostra quem mudou e deixa restaurar.
 
+### O que a pesquisa achou e ainda não está lá
+`python3 ferramentas/lancar.py` compara a árvore e os papéis guardados com o diário e diz, pessoa por pessoa, o que falta levar. Não entra no site: só prepara.
+
+1. `lancar.py` mostra a fila, com o provado separado do provável.
+2. `lancar.py ficha "Bento Jatobá"` dá o texto de cada campo: título da fonte, citação, data como o site escreve, lugar, motivo e o que marcar. Quem prefere fazer sozinho usa `lancar.py pagina`, que tem um botão de copiar em cada campo.
+3. Entrou no site? `lancar.py feito "Bento Jatobá" D1 F1 --antes "por volta de 1850"` escreve a linha no diário.
+
+Serve também depois. O nascimento de Bento entrou como "por volta de 1850" e hoje apareceu o batismo, com o dia? O item volta para o começo da fila, com o que está no site e o que deve ficar.
+
+*Engana* porque ele só sabe o que está no diário. O que outro parente já pôs na ficha aparece como se faltasse: abra a ficha antes e tire da fila com `--ja-estava`. Papel guardado entra pelo nome e pela época, e pode ser de um homônimo.
+
 ## Conferência
 Reabra as fichas no fim, com nome, datas e número de fontes, e compare com o diário. "Ver parentesco" mostra o caminho inteiro até você: é o jeito mais rápido de saber se a linha está ligada.
