@@ -87,5 +87,44 @@ class PorExtenso(unittest.TestCase):
             roda("ler", "Bento Jatobá e Rita Curió")
 
 
+class PelaDataDoPapel(unittest.TestCase):
+    """O que o texto diz em relação ao dia em que foi escrito."""
+
+    def segunda(self, resto, papel="Aos vinte de maio de mil oitocentos e oitenta baptizei a Bento, "):
+        achadas = datas.ler(papel + resto)
+        self.assertEqual(len(achadas), 2, (resto, achadas))
+        return achadas[1]
+
+    def test_do_corrente_e_do_mez_passado(self):
+        for resto, quer in (("nascido a cinco do corrente", "05/05/1880"), ("nascido aos cinco do corrente mez e anno", "05/05/1880"), ("nascido a cinco deste mez", "05/05/1880"), ("nascido a cinco do dito, filho", "05/05/1880"),
+                            ("nascido a vinte e oito do mez proximo passado", "28/04/1880"), ("nascido a 28 do proximo findo", "28/04/1880"), ("nascido aos dez de abril do mesmo anno", "10/04/1880"),
+                            ("nascido a dez de abril", "10/04/1880"), ("nascido a vinte e oito de dezembro", "28/12/1879")):
+            with self.subTest(resto=resto):
+                self.assertEqual(self.segunda(resto)["de"], dia(quer))
+        self.assertEqual(self.segunda("nascido a trinta do mez passado", "Aos dois de janeiro de 1880 baptizei a Bento, ")["de"], dia("30/12/1879"))
+        self.assertIn("não existe", datas.mostra(self.segunda("nascido a trinta e um do mez passado")))
+
+    def test_idade_vira_nascimento(self):
+        for resto, de, ate in (("de idade de dous mezes", "21/02/1880", "20/03/1880"), ("com quinze dias de nascido", "05/05/1880", "06/05/1880"), ("de um anno e tres mezes", "21/01/1879", "20/02/1879"),
+                               ("de trinta annos", "21/05/1849", "20/05/1850"), ("nascido ha uma semana", "13/05/1880", "14/05/1880")):
+            with self.subTest(resto=resto):
+                x = self.segunda(resto)
+                self.assertEqual((x["de"], x["ate"], x["como"]), (dia(de), dia(ate), "nascimento, pela idade"))
+
+    def test_obito_de_hontem(self):
+        achadas = datas.ler("Aos 02/03/1880 compareceu Tomé Jatobá e declarou que hontem falleceu Rita Curió, com sessenta annos de idade")
+        self.assertEqual([datas.mostra(x) for x in achadas], ["02/03/1880, terça-feira", "01/03/1880, segunda-feira (pela data do papel)", "entre 03/03/1819 e 02/03/1820 (nascimento, pela idade)"])
+        self.assertEqual(datas.ler("Aos 02/03/1880 falleceu ante-hontem")[1]["de"], dia("29/02/1880"))
+
+    def test_o_que_nao_e_data_nem_idade(self):
+        self.assertEqual(len(datas.ler("Aos vinte de maio de 1880, na villa que hoje se diz cidade, casados ha dez annos, os cinco filhos do dito casal")), 1)
+
+    def test_papel_que_so_diz_do_dito_anno(self):
+        self.assertIn("05/05/1880", roda("ler", "Aos cinco de maio do dito anno baptizei", "--do-papel", "20/05/1880"))
+        self.assertIn("sem o ano", roda("ler", "Aos cinco de maio do dito anno baptizei"))
+        with self.assertRaisesRegex(SystemExit, "Não entendi"):
+            roda("ler", "a cinco do corrente", "--do-papel", "1880")
+
+
 if __name__ == "__main__":
     unittest.main()

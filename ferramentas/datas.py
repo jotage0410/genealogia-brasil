@@ -3,6 +3,10 @@
 
   python3 ferramentas/datas.py ler "Aos vinte e tres dias do mez de 8bro de mil oitocentos e setenta e dous"
   python3 ferramentas/datas.py ler minha-familia/evidencias/1872_batismo_bento.txt      todas as datas do texto
+  python3 ferramentas/datas.py ler "nascido a cinco do corrente" --do-papel 20/05/1880
+
+Resolve também o que depende da data do papel: "a cinco do corrente", "do mez proximo passado", "falleceu hontem", "de idade
+de dous mezes". A data do papel é a primeira completa do texto, ou a de --do-papel.
 
 Não acessa a internet e não muda nenhum arquivo. Ele lê o que está escrito na transcrição, e a máquina troca "sessenta"
 por "setenta": data que pesa numa conclusão se confere na foto.
@@ -24,6 +28,9 @@ NUMEROS = {1: "um uma primeiro", 2: "dois duas", 3: "tres", 4: "quatro", 5: "cin
            200: "duzentos", 300: "trezentos", 400: "quatrocentos", 500: "quinhentos", 600: "seiscentos", 700: "setecentos", 800: "oitocentos", 900: "novecentos", 1000: "mil"}
 # O que pode vir entre o dia e o mês, e entre o mês e o ano: "do mez de", "do anno do nascimento de Nosso Senhor Jesus Christo de"
 MEIO = set("de do da o dias dia mez mes no em d este deste".split())
+MESMO, PASSADO = set("corrente presente dito mesmo sobredito referido supradito deste".split()), set("proximo passado findo preterito p pp".split())
+UNIDADES = {"anno": 0, "annos": 0, "ano": 0, "anos": 0, "mez": 1, "mezes": 1, "mes": 1, "meses": 1, "semana": 2, "semanas": 2, "dia": 3, "dias": 3}
+ACONTECEU = re.compile(r"fal+ec|morr|nasc|sepult|enterr|pari[ou]")
 ANO = set("de do da anno ano annos no nascimento nosso senhor n s j c sr snr snro jesus christo cristo era graca e d presente".split())
 
 
@@ -103,9 +110,67 @@ def valida(d, m, a):
         return None
 
 
-def ler(texto):
-    """[{trecho, de, ate, como}] de cada data do texto, na ordem em que aparecem."""
-    t, r = Texto(texto), []
+def recua(d, anos=0, meses=0):
+    """O mesmo dia, tantos anos e meses antes. Dia 31 em mês curto vira o último do mês."""
+    a, m = divmod(d.year * 12 + d.month - 1 - anos * 12 - meses, 12)
+    return datetime.date(a, m + 1, min(d.day, (datetime.date(a + (m + 1) // 12, (m + 1) % 12 + 1, 1) - datetime.timedelta(1)).day))
+
+
+def nasceu(de, ate, anos=0, meses=0, dias=0):
+    """(de, até) do nascimento de quem tinha esta idade em um papel feito entre `de` e `ate`."""
+    um = datetime.timedelta(1)
+    if dias:  # "oito dias" costuma ser uma semana, e "quinze dias" são duas
+        return recua(de, anos, meses) - dias * um, min(recua(ate, anos, meses) - (dias - 1) * um, ate)
+    return recua(de, anos, meses + 1) + um if meses else recua(de, anos + 1) + um, recua(ate, anos, meses)
+
+
+def pelo_papel(t, base, usadas):
+    """As datas que só se resolvem com a data do papel. `usadas` são as palavras que já entraram em uma data completa."""
+    p, r = t.p, []
+
+    def poe(i, j, de, ate, como):
+        r.append({"trecho": t.trecho(i, j), "de": de, "ate": ate, "como": como, "onde": p[i][1]})
+
+    def palavras(i, j):
+        return [x[0] for x in p[max(i, 0):j]]
+
+    i = 0
+    while i < len(p):
+        x, j = p[i][0], i + 1
+        if i in usadas:
+            pass
+        elif x in ("hoje", "hontem", "ontem", "anteontem", "antehontem"):
+            if any(ACONTECEU.match(str(y)) for y in palavras(i - 6, i + 4)):
+                antes = x.startswith("ante") or i > 0 and p[i - 1][0] == "ante"
+                d = base - datetime.timedelta(0 if x == "hoje" else 2 if antes else 1)
+                poe(i, i, d, d, "pela data do papel")
+        elif isinstance(x, int) and j < len(p) and p[j][0] in UNIDADES:
+            idade, k = [0, 0, 0, 0], i  # anos, meses, semanas, dias
+            while k + 1 < len(p) and isinstance(p[k][0], int) and p[k + 1][0] in UNIDADES:
+                idade[UNIDADES[p[k + 1][0]]] += p[k][0]
+                j = k + 2
+                k = j + (j < len(p) and p[j][0] == "e")
+            antes, depois = palavras(i - 4, i), palavras(j, j + 3)
+            if "idade" in antes + depois or antes[-1:] and antes[-1] in ("de", "com", "tem", "tendo", "tinha", "contando") or any(str(y).startswith("nascid") for y in antes + depois):
+                de, ate = nasceu(base, base, idade[0], idade[1], idade[2] * 7 + idade[3])
+                poe(i, j - 1, de, ate, "nascimento, pela idade")
+        elif isinstance(x, int) and 1 <= x <= 31:
+            while j < len(p) and j - i < 9 and p[j][0] in MEIO | MESMO | PASSADO | {"e", "anno", "ano"}:
+                j += 1
+            ditas = set(palavras(i + 1, j))
+            while p[j - 1][0] in ("e", "de", "do", "da", "o", "em", "no") and j > i + 1:  # não leva a sobra: "do corrente, e de sua mulher"
+                j -= 1
+            if ditas & {"proximo", "passado", "findo", "preterito"} or ditas & MESMO:
+                mes = recua(base.replace(day=1), meses=0 if ditas & MESMO and not ditas & PASSADO else 1)
+                d = valida(x, mes.month, mes.year)
+                poe(i, j - 1, d, d, "pela data do papel" if d else f"{x} de {MESES[mes.month - 1]} de {mes.year} não existe. Releia o dia na foto")
+        i = max(j, i + 1)
+    return r
+
+
+def ler(texto, do_papel=None):
+    """[{trecho, de, ate, como}] de cada data do texto, na ordem em que aparecem. `do_papel` é a data dele, se o texto não disser."""
+    t, r, usadas = Texto(texto), [], set()
     p = t.p
     for m in re.finditer(r"\b(\d{1,2})[/.-](\d{1,2})[/.-](1[4-9]\d\d|20\d\d)\b", t.texto):
         d = valida(*map(int, m.groups()))
@@ -125,7 +190,7 @@ def ler(texto):
         while k < len(p) - 1 and p[k][0] in ANO and k - i < 14:
             k += 1
         ano = p[k][0] if k < len(p) and isinstance(p[k][0], int) and 1400 <= p[k][0] <= 2100 else None
-        antes = next((q for q in range(j - 1, max(j - 14, -1), -1) if isinstance(p[q][0], int) and 1400 <= p[q][0] <= 2100), None) if ano is None and dia else None
+        antes = next((q for q in range(j - 1, max(j - 14, -1), -1) if q not in usadas and isinstance(p[q][0], int) and 1400 <= p[q][0] <= 2100), None) if ano is None and dia else None
         if antes is not None:  # "No anno de mil oitocentos e setenta, aos vinte de março"
             ano, inicio, fim = p[antes][0], antes, i
         else:
@@ -136,9 +201,21 @@ def ler(texto):
         elif ano:
             r.append({"trecho": t.trecho(inicio, fim), "de": datetime.date(ano, mes, 1), "ate": datetime.date(ano + mes // 12, mes % 12 + 1, 1) - datetime.timedelta(1), "como": "sem o dia", "onde": onde})
         elif dia:
-            r.append({"trecho": t.trecho(inicio, fim), "de": None, "ate": None, "como": f"{dia} de {MESES[mes - 1]}, sem o ano", "onde": onde})
-    r.sort(key=lambda x: x.pop("onde"))
-    return r
+            while k < len(p) and k - i < 9 and p[k][0] in ANO | MESMO:  # "de abril do mesmo anno"
+                fim, k = (k if p[k][0] in ("anno", "ano") else fim), k + 1
+            r.append({"trecho": t.trecho(inicio, fim), "de": None, "ate": None, "como": f"{dia} de {MESES[mes - 1]}, sem o ano", "onde": onde, "dia": dia, "mes": mes})
+        if dia or ano:
+            usadas |= set(range(inicio, fim + 1))
+    r.sort(key=lambda x: x["onde"])
+    base = do_papel or next((x["de"] for x in r if x["de"] and x["de"] == x["ate"]), None)
+    if base:
+        for x in r:
+            if "mes" in x:  # o nascimento vem antes do batismo: dezembro, em papel de janeiro, é do ano anterior
+                depois = (x["mes"], x["dia"]) > (base.month, base.day)
+                x["de"] = x["ate"] = valida(x["dia"], x["mes"], base.year - depois)
+                x["como"] = ("o ano é o anterior ao do papel, por dedução" if depois else "o ano é o do papel") if x["de"] else x["como"]
+        r = sorted(r + pelo_papel(t, base, usadas), key=lambda x: x["onde"])
+    return [{k: x[k] for k in ("trecho", "de", "ate", "como")} for x in r]
 
 
 def mostra(x):
@@ -154,7 +231,10 @@ def mostra(x):
 def cmd_ler(o):
     arquivo = Path(o.texto) if len(o.texto) < 260 and "\n" not in o.texto else None
     texto = arquivo.read_text("utf-8-sig", errors="replace") if arquivo and arquivo.is_file() else o.texto
-    achadas = ler(texto)
+    papel = ler(o.do_papel)[:1] if o.do_papel else []
+    if o.do_papel and not (papel and papel[0]["de"] and papel[0]["de"] == papel[0]["ate"]):
+        sys.exit(f"Não entendi \"{o.do_papel}\". Escreva a data do papel assim: 20/05/1880")
+    achadas = ler(texto, papel[0]["de"] if papel else None)
     if not achadas:
         sys.exit("Não achei data nenhuma. Ele lê datas em português, por extenso ou em número: mande o trecho como está no papel.")
     for x in achadas:
@@ -166,6 +246,7 @@ def main(argv=None):
     sub = ap.add_subparsers(required=True, metavar="o que fazer")
     p = sub.add_parser("ler", help="as datas de um texto antigo")
     p.add_argument("texto", help="o texto, ou o arquivo .txt com a transcrição")
+    p.add_argument("--do-papel", help="a data do papel, quando o texto só diz \"do corrente\" ou \"do dito anno\"")
     p.set_defaults(faz=cmd_ler)
     o = ap.parse_args(argv)
     o.faz(o)
