@@ -43,6 +43,10 @@ class ComPasta(unittest.TestCase):
             copia.main([args[0], "--casa", str(self.casa), *map(str, args[1:])])
         return saida.getvalue()
 
+    def na_pasta(self):
+        """O que é da família. A lista de lugares é deste computador."""
+        return {p.relative_to(self.casa).as_posix(): p.read_bytes() for p in self.casa.rglob("*") if p.is_file() and not p.name.startswith("copias.csv")}
+
     def dentro(self, arquivo):
         with zipfile.ZipFile(arquivo) as z:
             return {n: z.read(n) for n in z.namelist()}
@@ -137,6 +141,38 @@ class Guardar(ComPasta):
         with mock.patch.object(copia, "marca", falha), self.assertRaisesRegex(SystemExit, "ficou fora da cópia: evidencias/1871_casamento_bento-jatoba.jpg"):
             self.roda("guardar", "--em", self.pen)
         self.assertIn("minha-familia/DOSSIE.md", self.dentro(copia.copias(self.pen)[0]))
+
+    def test_pasta_que_nao_abre_e_dita(self):
+        andar = os.walk
+
+        def nega(topo, onerror=None, **k):
+            onerror(PermissionError(13, "Permission denied", str(self.casa / "fechada")))
+            return andar(topo, onerror=onerror, **k)
+        with mock.patch.object(copia.os, "walk", nega), self.assertRaisesRegex(SystemExit, "ficou fora da cópia: fechada/"):
+            self.roda("guardar", "--em", self.pen)
+
+    def test_atalho_e_seguido_uma_vez(self):
+        (self.base / "outro-disco").mkdir()
+        (self.base / "outro-disco" / "rita.jpg").write_bytes(FOTO[::-1])
+        for nome, para in (("fotos", self.base / "outro-disco"), ("volta", self.casa)):
+            if os.name == "nt":  # no Windows, só o "junction" não pede permissão de administrador
+                import _winapi
+                _winapi.CreateJunction(str(para), str(self.casa / nome))
+            else:
+                (self.casa / nome).symlink_to(para, target_is_directory=True)
+        self.roda("guardar", "--em", self.pen)
+        tem = [n for n in self.dentro(copia.copias(self.pen)[0]) if n.startswith("minha-familia/")]
+        self.assertEqual(len(tem), 4)
+        self.assertIn("minha-familia/fotos/rita.jpg", tem)
+
+    def test_um_lugar_cheio_nao_impede_o_outro(self):
+        self.roda("guardar", "--em", self.base / "a-cheio")
+        self.roda("guardar", "--em", self.pen)
+        self.poe("DOSSIE.md", "Mais\n")
+        espaco = copia.shutil.disk_usage
+        with mock.patch.object(copia.shutil, "disk_usage", lambda d: mock.Mock(free=10) if d.name == "a-cheio" else espaco(d)), self.assertRaisesRegex(SystemExit, "Não cabe: a cópia precisa de até 0 KB"):
+            self.roda("guardar")
+        self.assertEqual([len(copia.copias(self.base / d)) for d in ("a-cheio", "pen")], [1, 2])
 
     def test_mudou_no_meio_da_copia(self):
         """O que vale é o que foi copiado, não o que ele tinha visto antes."""
@@ -272,11 +308,12 @@ class Voltar(ComPasta):
         self.poe("fotos/repetida.jpg", FOTO)
         self.dia += datetime.timedelta(1)
         self.roda("guardar")
-        antes = {p.relative_to(self.casa).as_posix(): p.read_bytes() for p in self.casa.rglob("*") if p.is_file() and p.name != "copias.csv"}
+        antes = self.na_pasta()
         self.casa.rename(self.base / "perdida")
         saida = self.roda("voltar", copia.copias(self.pen)[-1])  # em um computador novo, só há o endereço do arquivo
         self.assertIn("4 arquivos da cópia de 30/12/2026 às 10h15", saida)
-        self.assertEqual({p.relative_to(self.casa).as_posix(): p.read_bytes() for p in self.casa.rglob("*") if p.is_file()}, antes)
+        self.assertEqual(self.na_pasta(), antes)
+        self.assertIn("Nada mudou", self.roda("guardar"))  # ele já sabe onde as cópias ficam
         self.assertEqual(int((self.casa / "evidencias" / "1871_casamento_bento-jatoba.jpg").stat().st_mtime), 1_700_000_000)
 
     def test_um_arquivo_so_vem_ao_lado(self):
@@ -314,7 +351,7 @@ class Voltar(ComPasta):
         self.casa.rename(self.base / "perdida")
         with self.assertRaisesRegex(SystemExit, "(?s)Não consegui trazer 1 arquivo.*bento-jatoba.jpg"):
             self.roda("voltar", velha)
-        self.assertEqual(sorted(p.name for p in self.casa.rglob("*") if p.is_file()), ["1871_casamento_bento-jatoba.txt", "DOSSIE.md"])
+        self.assertEqual(sorted(self.na_pasta()), ["DOSSIE.md", "evidencias/1871_casamento_bento-jatoba.txt"])
         velha.write_bytes(b"isto nao e um zip")
         with self.assertRaisesRegex(SystemExit, "não abre"):
             self.roda("voltar", velha)

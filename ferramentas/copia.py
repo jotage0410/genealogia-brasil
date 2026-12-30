@@ -10,7 +10,7 @@ ou um texto for apagado sem querer, não há de onde trazer. Este script guarda 
   python3 ferramentas/copia.py ver DOSSIE.md               as linhas que saíram deste texto e as que entraram, desde a cópia
   python3 ferramentas/copia.py conferir                    abre a última cópia inteira e diz se dá para voltar dela
   python3 ferramentas/copia.py voltar --so DOSSIE.md       traz o arquivo da última cópia e põe ao lado, em minha-familia/voltou/
-  python3 ferramentas/copia.py voltar --so DOSSIE.md 20/12/2026                  da última cópia daquele dia
+  python3 ferramentas/copia.py voltar 20/12/2026 --so DOSSIE.md                  da última cópia daquele dia
   python3 ferramentas/copia.py voltar E:/Copias/minha-familia_2026-12-29_10h15.zip      perdeu a pasta: refaz inteira
 
 Cada cópia é um .zip comum. Texto e planilha vão em todas. Foto, PDF e áudio pesam e não mudam: vão uma vez só, e por isso
@@ -24,6 +24,7 @@ import contextlib
 import datetime
 import difflib
 import hashlib
+import itertools
 import json
 import os
 import re
@@ -85,7 +86,7 @@ def marca(f, para=None):
 def familia(casa):
     casa = Path(casa).resolve()
     if not casa.is_dir():
-        sys.exit(f"Não achei {casa}.")
+        sys.exit(f"Não achei {casa}. Perdeu a pasta? voltar traz de uma cópia.")
     return casa
 
 
@@ -110,8 +111,14 @@ def guardados(pasta):
 
 def retrato(casa, antes):
     """({nome: {caminho, tamanho, hora, marca}}, [o que não deu para ler]) da pasta de hoje. Arquivo grande com o tamanho e a hora de `antes` não é lido de novo."""
-    hoje, fora = {}, []
-    for pasta, pastas, nomes in os.walk(casa):
+    hoje, fora, vistas = {}, [], set()
+    # pasta que não abre é dita, e não esquecida. Atalho para outro disco é seguido, uma vez só
+    for pasta, pastas, nomes in os.walk(casa, followlinks=True, onerror=lambda erro: fora.append(Path(erro.filename).relative_to(casa).as_posix() + "/")):
+        real = os.path.realpath(pasta)
+        if real in vistas:
+            pastas[:] = []
+            continue
+        vistas.add(real)
         pastas[:] = sorted(p for p in pastas if p != "__pycache__" and (Path(pasta), p) != (Path(casa), VOLTOU))
         for n in sorted(nomes):
             p = Path(pasta) / n
@@ -138,8 +145,9 @@ def lugares(casa):
 
 
 def anota(casa, destino, dia):
-    linhas = [x for x in lugares(casa) if x["pasta"] != str(destino)] + [{"pasta": str(destino), "ultima": f"{dia:%d/%m/%Y %H:%M}"}]
-    tabela_csv.gravar(casa / LUGARES, sorted(linhas, key=lambda x: x["pasta"]), ["pasta", "ultima"])
+    with tabela_csv.trava(casa / LUGARES):
+        outros = [x for x in lugares(casa) if x["pasta"] != str(destino)]
+        tabela_csv.gravar(casa / LUGARES, sorted(outros + [{"pasta": str(destino), "ultima": f"{dia:%d/%m/%Y %H:%M}"}], key=lambda x: x["pasta"]), ["pasta", "ultima"])
 
 
 def novo_lugar(casa, pedido):
@@ -185,12 +193,18 @@ def escreve(destino, hoje, tem, dia):
                         with z.open(DENTRO + nome) as f:
                             if marca(f) != x["marca"]:
                                 sys.exit(f"{nome} não ficou igual na cópia. {destino} pode estar com defeito: guarde em outro lugar, com --em. Não deixei cópia pela metade.")
-        base, n = f"minha-familia_{dia:%Y-%m-%d_%Hh%M}", 2
-        copia = destino / f"{base}.zip"
-        while copia.exists():
-            copia, n = destino / f"{base}_{n}.zip", n + 1
-        os.replace(parte, copia)
-        return copia, fora
+        for n in itertools.count(1):
+            copia = destino / f"minha-familia_{dia:%Y-%m-%d_%Hh%M}{f'_{n}' if n > 1 else ''}.zip"
+            try:
+                open(copia, "x").close()  # reserva o nome: dois agentes podem guardar no mesmo minuto
+            except FileExistsError:
+                continue
+            try:
+                os.replace(parte, copia)
+            except OSError:
+                copia.unlink()
+                raise
+            return copia, fora
     finally:
         if os.path.exists(parte):
             os.unlink(parte)
@@ -214,7 +228,7 @@ def guarda_em(casa, destino, inteira=False):
         try:
             copia, sumiram = escreve(destino, hoje, tem, dia)
         except OSError as erro:
-            sys.exit(f"Não consegui gravar em {destino}: {erro.strerror or erro}. Não deixei cópia pela metade.")
+            sys.exit(f"Não consegui gravar em {destino}: {erro.strerror or erro}. Não deixei cópia pela metade." + (" Pendrive no formato FAT32 não aceita arquivo de mais de 4 GB." if falta > 4e9 else ""))
         fora += sumiram
         velhos = sum(not x["aqui"] for x in hoje.values())
         print(f"Cópia feita e conferida: {copia} ({peso(copia.stat().st_size)}).")
@@ -223,7 +237,7 @@ def guarda_em(casa, destino, inteira=False):
     if not antes:
         print("A cópia não tem senha: quem abrir o arquivo lê tudo, também o que é de gente viva.")
         if any(x in str(destino).lower() for x in NUVEM):
-            print("Esta pasta parece subir para a nuvem, e a cópia vai junto. Não quer? Apague a cópia e escolha outra pasta.")
+            print(f"Esta pasta parece subir para a nuvem, e a cópia vai junto. Não quer? Apague a cópia e a linha dela em minha-familia/{LUGARES}, e escolha outra pasta.")
         elif os.stat(casa).st_dev == os.stat(destino).st_dev:
             print("Ela está no mesmo disco da pasta: salva de arquivo apagado sem querer, mas não de disco quebrado. Faça outra em um pendrive, com --em.")
     return fora
@@ -239,9 +253,16 @@ def cmd_guardar(o):
             print(f"Não achei {x['pasta']}. O pendrive está ligado? A última cópia de lá é de {x['ultima']}.")
     if not ligados:
         sys.exit("Não guardei nada. Para copiar em outro lugar, use --em.")
-    fora = [n for d in ligados for n in guarda_em(casa, d, o.inteira)]
+    fora, problemas = set(), []
+    for d in ligados:
+        try:
+            fora |= set(guarda_em(casa, d, o.inteira))
+        except SystemExit as erro:  # o pendrive está cheio? A cópia do outro lugar sai assim mesmo
+            problemas.append(str(erro))
     if fora:
-        sys.exit("Não consegui ler, e ficou fora da cópia: " + ", ".join(sorted(set(fora))))
+        problemas.append("Não consegui ler, e ficou fora da cópia: " + ", ".join(sorted(fora)))
+    if problemas:
+        sys.exit("\n".join(problemas))
 
 
 def liso(texto):
@@ -265,6 +286,14 @@ def escolhe(casa, pedido=None):
     if not todas:
         sys.exit(f"Não achei cópia{' de ' + pedido if pedido else ''}. Se ela está em outro lugar, dê o endereço do arquivo .zip.")
     return todas[-1]
+
+
+def abre_indice(qual):
+    """(o que a cópia tem, "29/12/2026 às 10h15")."""
+    tudo = indice(qual)
+    if not tudo:
+        sys.exit(f"{qual} não abre, ou não foi feita por este programa. Para não ficar sem cópia, faça outra com guardar.")
+    return tudo, f"{dia_da(qual):%d/%m/%Y às %Hh%M}"
 
 
 def nome_aqui(nome, windows=os.name == "nt"):
@@ -306,7 +335,8 @@ def traz(qual, pedidos, para):
                     with abre(nome, x) as f, open(parte, "wb") as g:
                         inteiro = marca(f, g) == x["marca"]
                     if inteiro:
-                        os.utime(parte, (x["hora"], x["hora"]))
+                        with contextlib.suppress(OSError, OverflowError):  # data estranha não impede de trazer
+                            os.utime(parte, (x["hora"], x["hora"]))
                         os.replace(parte, destino)
                     (veio if inteiro else falta).append(nome)
                 except DEFEITO:
@@ -319,7 +349,7 @@ def traz(qual, pedidos, para):
 
 def compara(casa, copia):
     """{mudou, entrou, saiu, trocou de nome} da pasta de hoje para a cópia."""
-    antes = indice(copia)
+    antes = abre_indice(copia)[0]
     hoje, _ = retrato(casa, antes)
     entrou, saiu = [n for n in hoje if n not in antes], [n for n in antes if n not in hoje]
     nome_novo = {hoje[n]["marca"]: n for n in entrou if hoje[n]["tamanho"]}
@@ -342,7 +372,7 @@ def linhas(dados):
 
 def ver_texto(casa, o):
     qual = escolhe(casa, o.copia)
-    tudo, dia = indice(qual), f"{dia_da(qual):%d/%m/%Y às %Hh%M}"
+    tudo, dia = abre_indice(qual)
     nomes = [n for n in tudo if liso(o.arquivo) in liso(n)]
     nomes = [n for n in nomes if liso(o.arquivo) in (liso(n), liso(n.rpartition("/")[2]))] or nomes
     if len(nomes) != 1:
@@ -394,9 +424,7 @@ def cmd_ver(o):
 
 def cmd_conferir(o):
     qual = escolhe(Path(o.casa).resolve(), o.copia)
-    tudo, dia = indice(qual), f"{dia_da(qual):%d/%m/%Y às %Hh%M}"
-    if not tudo:
-        sys.exit(f"{qual} não abre, ou não foi feita por este programa.")
+    tudo, dia = abre_indice(qual)
     falta = []
     with leitor(qual) as abre:
         for nome, x in tudo.items():
@@ -414,15 +442,15 @@ def cmd_conferir(o):
 def cmd_voltar(o):
     casa = Path(o.casa).resolve()
     qual = escolhe(casa, o.copia)
-    tudo, dia = indice(qual), f"{dia_da(qual):%d/%m/%Y às %Hh%M}"
-    if not tudo:
-        sys.exit(f"{qual} não abre, ou não foi feita por este programa.")
+    tudo, dia = abre_indice(qual)
     pedidos = {n: x for n, x in tudo.items() if liso(o.so or "") in liso(n)}
     if not pedidos:
         sys.exit(f"Na cópia de {dia} não há arquivo com \"{o.so}\" no nome.")
     perdeu = not casa.is_dir() or not any(casa.iterdir())
     para = casa if perdeu else casa / VOLTOU / f"{dia_da(qual):%Y-%m-%d_%Hh%M}"
     veio, estava, falta = traz(qual, pedidos, para)
+    if veio and perdeu:
+        anota(casa, qual.parent, dia_da(qual))  # a lista de lugares não vai na cópia
     if veio:
         print(f"{tantos(len(veio))} da cópia de {dia}, em {para}")
         for n in veio[:10] if o.so else []:
