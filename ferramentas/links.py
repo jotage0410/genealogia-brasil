@@ -6,6 +6,7 @@ preenchidos, do jeito que os guias ensinam, e diz para que serve cada um.
 
   python3 ferramentas/links.py                          os cinco papéis que mais ajudam agora
   python3 ferramentas/links.py --pessoa "Bento Jatobá"  o que falta de uma pessoa, e se alguém já fez a ficha dela
+  python3 ferramentas/links.py --pagina                 uma página com um botão para cada busca
   python3 ferramentas/links.py --nome "Bento Jatobá" --nasceu 1880 --lugar "Vila do Ipê, Bahia" --mae "Rita Curió"
 
 O último serve antes de existir árvore. Só monta o endereço: não acessa a internet. Quem abre é a pessoa, uma busca por
@@ -13,6 +14,7 @@ vez, com a conta dela. Gente viva, ou que pode estar viva, não entra, nem como 
 """
 import argparse
 import datetime
+import json
 import re
 import sys
 from pathlib import Path
@@ -354,10 +356,21 @@ def mostra(blocos, fichas=(), sem=0):
     return [*r, *DICAS, f"Procurou? Anote, achando ou não: {anota(blocos[0][2], blocos[0][3][0][2])}"]
 
 
+def pagina(familia, blocos, fichas, total):
+    """A mesma lista, com um botão para cada busca. "<" fechado, para um texto da família nunca fechar o bloco de dados."""
+    def cartoes(blocos):
+        return [{"titulo": titulo, "situacao": situacao, "procurei": procurei(c), "lugar": c.cidade, "anos": dos_anos(c),
+                 "buscas": [{"rotulo": rotulo, "porque": porque, "url": url, "onde": onde_foi(url)} for rotulo, porque, url in achados]}
+                for titulo, situacao, c, achados in blocos]
+    dados = json.dumps({"familia": familia, "total": total, "dicas": " ".join(DICAS), "fichas": cartoes(fichas), "papeis": cartoes(blocos)},
+                       ensure_ascii=False).replace("<", "\\u003c")
+    return (AQUI / "links.html").read_text("utf-8").replace("/*DADOS*/", dados)
+
+
 # ---------- a entrada ----------
 
 def com_arvore(o, hoje, da_casa):
-    """O que o faltam.py diz que falta, na ordem dele: (fichas, papéis)."""
+    """O que o faltam.py diz que falta, na ordem dele: (família, fichas, papéis, quantos papéis)."""
     if not (o.dados / "pessoas.json").is_file():
         sys.exit(f"Não achei {o.dados / 'pessoas.json'}. Sem árvore, diga quem é: python3 ferramentas/links.py --nome \"NOME\" --nasceu ANO --lugar \"CIDADE, ESTADO\"")
     a, fichas = faltam.Arvore(o.dados, hoje), []
@@ -373,7 +386,7 @@ def com_arvore(o, hoje, da_casa):
     def papel(i):
         titulo = f"{i['titulo']} ({', '.join(x for x in (faltam.quando(i), i['lugar']) if x)})"
         return titulo, f"{i['frase'][:1].upper()}{i['frase'][1:]}.", da_arvore(a, i["pos"], i["fato"])
-    return fichas, map(papel, itens)
+    return r["titulo"], fichas, map(papel, itens), len(itens)
 
 
 def sem_arvore(o, hoje):
@@ -382,7 +395,7 @@ def sem_arvore(o, hoje):
     for c in casos:
         fato, detalhe = "Nascimento ou batismo" if c.fato == "nascimento" else c.fato.capitalize(), ", ".join(filter(None, [dos_anos(c), c.cidade]))
         papeis.append((f"{fato} de {nome}" + (f" ({detalhe})" if detalhe else ""), "", c))
-    return [da_ficha(casos[0])], papeis
+    return "Sua família", [da_ficha(casos[0])], papeis, len(papeis)
 
 
 def main(argv=None, hoje=None):
@@ -390,7 +403,9 @@ def main(argv=None, hoje=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--dados", type=Path, default=CASA / "arvore" / "dados", help="pasta com pessoas.json")
     ap.add_argument("--pessoa", help="só o que falta de uma pessoa da árvore")
-    ap.add_argument("--quantos", type=int, help="quantos papéis mostrar (5)")
+    ap.add_argument("--quantos", type=int, help="quantos papéis mostrar (5, ou 40 na página)")
+    ap.add_argument("--pagina", action="store_true", help="grava uma página com um botão para cada busca")
+    ap.add_argument("--saida", type=Path, help="onde gravar a página (minha-familia/links.html)")
     s = ap.add_argument_group("sem árvore")
     s.add_argument("--nome", help="uma pessoa que já morreu e ainda não está na árvore")
     for x, ajuda in (("nasceu", "ano, ou 1880-1885"), ("casou", "ano"), ("morreu", "ano"), ("lugar", "\"Vila do Ipê, Bahia\""),
@@ -399,15 +414,23 @@ def main(argv=None, hoje=None):
     s.add_argument("--mulher", action="store_true", help="procura também com o sobrenome do marido")
     o = ap.parse_args(argv)
     da_casa = o.dados.resolve() == (CASA / "arvore" / "dados").resolve()
-    fichas, papeis = sem_arvore(o, hoje) if o.nome else com_arvore(o, hoje, da_casa)
-    quantos, blocos, sem = max(o.quantos or (999 if o.pessoa or o.nome else 5), 1), [], 0
+    titulo, fichas, papeis, total = sem_arvore(o, hoje) if o.nome else com_arvore(o, hoje, da_casa)
+    quantos, blocos, sem = max(o.quantos or (999 if o.pessoa or o.nome else 40 if o.pagina else 5), 1), [], 0
     for nome, situacao, c in papeis:
         if len(blocos) == quantos:
             break
         achados = links(c)
         sem += not achados
         blocos += [(nome, situacao, c, achados)] if achados else []
-    print("\n".join(mostra(blocos, [x for x in fichas if x[3]], sem)))
+    fichas = [x for x in fichas if x[3]]
+    if not o.pagina:
+        print("\n".join(mostra(blocos, fichas, sem)))
+        return
+    if not o.saida and not da_casa:
+        sys.exit("Estes dados não são de minha-familia/: diga onde gravar a página, com --saida.")
+    saida = o.saida or CASA / "links.html"
+    saida.write_text(pagina(titulo, blocos, fichas, total), "utf-8")
+    print(f"Página pronta: {saida}. Abra no navegador. Ela é da família: não publique.")
 
 
 if __name__ == "__main__":

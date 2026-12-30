@@ -259,5 +259,41 @@ class NaTela(Base):
         self.assertIn("--procurei \"Bento ls HOME Jatobá, casamento\"", comando)
 
 
+class Pagina(Base):
+    def dados_da(self, texto):
+        return json.loads(texto.split('id="dados">')[1].split("</script>")[0])
+
+    def test_mesmas_buscas_do_texto(self):
+        saida = Path(self.tmp.name) / "links.html"
+        self.assertIn("Página pronta", self.roda("--dados", str(EXEMPLO), "--pagina", "--quantos", "7", "--saida", str(saida)))
+        d = self.dados_da(saida.read_text("utf-8"))
+        self.assertEqual(len(d["papeis"]), 7)
+        self.assertGreater(d["total"], 7)
+        texto = self.roda("--dados", str(EXEMPLO), "--quantos", "7")
+        self.assertEqual([b["url"] for p in d["papeis"] for b in p["buscas"]], re.findall(r"^      (https\S+)$", texto, re.M))
+        self.assertEqual(d["papeis"][0]["buscas"][0]["onde"], "FamilySearch, registros")
+
+    def test_a_busca_da_ficha_tambem_vai(self):
+        saida = Path(self.tmp.name) / "links.html"
+        self.roda("--nome", "Rita Curió", "--nasceu", "1880", "--pagina", "--saida", str(saida))
+        d = self.dados_da(saida.read_text("utf-8"))
+        self.assertEqual((d["fichas"][0]["titulo"], d["fichas"][0]["procurei"], d["fichas"][0]["buscas"][0]["onde"]),
+                         ("Alguém já fez a ficha de Rita Curió?", "Rita Curió, ficha na árvore coletiva", "FamilySearch, árvore"))
+        self.assertEqual((len(d["papeis"]), d["total"], d["papeis"][0]["procurei"]), (2, 2, "Rita Curió, nascimento"))  # a ficha não conta como papel que falta
+
+    def test_texto_da_familia_nao_vira_codigo(self):
+        ruim = "Bento </script><script>alert(1)</script> Jatobá"
+        self.grava({**BENTO, "nome": ruim})
+        saida = Path(self.tmp.name) / "links.html"
+        self.roda("--pagina", "--saida", str(saida))
+        self.assertNotIn("<script>alert", saida.read_text("utf-8"))
+        self.assertIn(ruim, self.dados_da(saida.read_text("utf-8"))["papeis"][0]["titulo"])
+
+    def test_onde_grava(self):
+        self.grava(BENTO)
+        with self.assertRaisesRegex(SystemExit, "--saida"):
+            self.roda("--pagina")
+
+
 if __name__ == "__main__":
     unittest.main()
