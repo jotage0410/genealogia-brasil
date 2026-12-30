@@ -1,0 +1,271 @@
+#!/usr/bin/env python3
+"""O endereço pronto de cada busca, para o papel que falta de cada pessoa.
+
+O faltam.py diz que papel falta. Este diz onde clicar: monta o endereço da busca com o nome, os pais, o ano e o lugar já
+preenchidos, do jeito que os guias ensinam, e diz para que serve cada um.
+
+  python3 ferramentas/links.py                          os cinco papéis que mais ajudam agora
+  python3 ferramentas/links.py --pessoa "Bento Jatobá"  só o que falta de uma pessoa
+
+Só monta o endereço: não acessa a internet. Quem abre é a pessoa, uma busca por vez, com a conta dela. Gente viva, ou que
+pode estar viva, não entra, nem como pai, mãe ou cônjuge.
+"""
+import argparse
+import datetime
+import re
+import sys
+from pathlib import Path
+from types import SimpleNamespace
+from urllib.parse import quote
+
+AQUI = Path(__file__).resolve().parent
+sys.path.insert(0, str(AQUI))
+sys.path.insert(0, str(AQUI / "arvore"))
+import arquivos  # noqa: E402
+import buscas  # noqa: E402
+import faltam  # noqa: E402
+import gedcom  # noqa: E402
+import grafias  # noqa: E402
+import nomes  # noqa: E402
+
+CASA = AQUI.parent / "minha-familia"
+# Os campos do FamilySearch estão em metodos/03-familysearch-buscar.md e em
+# https://developers.familysearch.org/main/docs/query-terms (lido em 30/12/2026)
+REGISTROS = "https://www.familysearch.org/pt/search/record/results"
+FOLHA = "https://www.familysearch.org/pt/search/full-text/results"
+SITES = {REGISTROS: "FamilySearch, registros", FOLHA: "FamilySearch, texto completo"}
+# No meio do nome, isto ainda é prenome: "Maria da Conceição Jatobá", "João Batista Jatobá"
+DEVOCAO = set("conceicao dores carmo gloria graca gracas rosario socorro penha luz lourdes fatima cassia aparecida anjos neves nazare piedade assuncao natividade ascensao encarnacao "
+              "purificacao pilar remedios prazeres merces livramento amparo ajuda guia saude soledade sacramento trindade ceu batista baptista xavier evangelista nepomuceno".split())
+DUAS_PALAVRAS = re.compile(r"espirito santo|sant[ao] \w+|sao \w+")
+# "Pai desconhecido", "Não informado" e "Mãe de Bento" não são nome de ninguém
+NINGUEM = re.compile(r"(?:(?:pai|mae|avo|nome|pessoa) )?(?:desconhecid|ignorad|incert|nao (?:sabid|informad|declarad|identificad)|sem nome|n\.? ?n\.?$).*"
+                     r"|(?:pai|mae|avo|mulher|esposa|marido|viuv[ao]|filh[ao]|irma[o]?) d[aeo]s? .*")
+MAXIMO = 5  # com mais que isso, ninguém abre nenhum
+DICAS = ["Abra uma por vez, com a sua conta do FamilySearch aberta, e espere a página carregar.",
+         "Deu zero, ou pediu o sobrenome? Recarregue a mesma página: muitas vezes os resultados vêm na segunda vez. Ainda zero? Tire o lugar: há registro guardado só como \"Brasil\"."]
+
+
+# ---------- as partes do endereço ----------
+
+def endereco(site, campos):
+    return site + "?" + "&".join(f"{k}={quote(str(v), safe='')}" for k, v in campos.items() if v)
+
+
+def limpa(nome):
+    """O nome sem o comentário do lado: "Rita Curió (a viúva)" vira "Rita Curió", e "Pai desconhecido" vira nada."""
+    nome = " ".join(re.sub(r"\(.*?\)|,.*|[\"?]", " ", str(nome or "")).split())
+    return "" if NINGUEM.fullmatch(nomes.limpo(nome)) else nome
+
+
+def separa(nome):
+    """("José Bento", "Curió") de "José Bento de Souza Curió": o que vai em cada campo.
+
+    O sobrenome é obrigatório na busca, e o do meio some de um papel para outro. Por isso só vai o último."""
+    p = limpa(nome).split()
+    while len(p) > 2 and nomes.limpo(p[-1]) in gedcom.SUFIXOS_NOME:
+        p.pop()
+    while len(p) > 1 and nomes.limpo(p[0]).strip(".") in nomes.TITULOS | nomes.PARTICULAS:
+        p.pop(0)
+    if len(p) < 2:
+        return " ".join(p), ""
+    corte = len(p) - (2 if len(p) > 2 and DUAS_PALAVRAS.fullmatch(nomes.limpo(" ".join(p[-2:]))) else 1)
+    prenome = p[:1]
+    for i in range(1, corte):
+        w = nomes.limpo(p[i])
+        if not (w in nomes.GRUPO or w in DEVOCAO or w in nomes.PARTICULAS and i + 1 < corte and nomes.limpo(p[i + 1]) in DEVOCAO):
+            break  # daqui em diante é sobrenome
+        prenome.append(p[i])
+    return " ".join(prenome), " ".join(p[corte:])
+
+
+def curinga(sobrenome):
+    """"Menezes" vira "Mene*" e "Silva" vira "S?lva": o sinal fica onde o índice mais erra. Sem letra duvidosa, sai a vogal do fim."""
+    p = grafias.pedacos(sobrenome)
+    base, r = [x for x, _ in p], [x for x, _ in p]
+
+    def junta(x):
+        return re.sub(r"[?*]*\*[?*]*", "*", "".join(x))
+    for i in range(len(p) - 1, 0, -1):  # do fim para o começo: é no fim que o nome mais muda
+        trocas = p[i][1]
+        if trocas and grafias.peso(base[i]) == 0:
+            novo = [*r[:i], "?" * len(base[i]) if all(len(t) == len(base[i]) for t in trocas) else "*", *r[i + 1:]]
+            certas, sinais = len(re.sub(r"[?*]", "", "".join(novo))), len(re.findall(r"[?*]+", junta(novo)))
+            r = novo if certas >= (3 if sinais == 1 else 5) else r
+    if r == base:
+        r = [re.sub(r"[aeiou]+$", "*", "".join(r))]
+    r = junta(r)
+    return r.capitalize() if re.search(r"[?*]", r) and len(re.sub(r"[?*]", "", r)) >= 3 else ""
+
+
+def campos(nome, de=""):
+    """{q.motherGivenName, q.motherSurname} da mãe, por exemplo. Sem `de`, é a própria pessoa."""
+    prenome, sobrenome = separa(nome)
+    return {f"q.{de}GivenName": prenome, f"q.{de}Surname": sobrenome} if de else {"q.givenName": prenome, "q.surname": sobrenome}
+
+
+def anos(fato, de, ate):
+    """O índice erra o ano por pouco: com o ano certo, dois para cada lado."""
+    folga = 2 if de == ate else 0
+    return {f"q.{fato}LikeDate.from": de - folga, f"q.{fato}LikeDate.to": ate + folga} if de else {}
+
+
+def folha(onde, frase, palavra, porque):
+    """No texto completo valem uma frase e uma palavra. Com três obrigatórias, quase sempre dá erro."""
+    return (f"Folha inteira (\"{frase}\"" + (f" e {palavra}" if palavra else "") + ")", porque,
+            endereco(FOLHA, {"q.text": f'+"{frase}"' + (f" +{palavra}" if palavra else ""), "q.anyPlace": onde, "count": 100}))
+
+
+def pelos_pais(c, pai, mae, quando, rotulo, porque):
+    """Os filhos do casal, sem dizer o nome de nenhum. Às vezes o site só aceita com um sobrenome: por isso a saída vai escrita."""
+    dos_pais = {**campos(pai, "father"), **campos(mae, "mother")}
+    if separa(pai)[1]:
+        dos_pais.pop("q.motherSurname")  # é o que mais muda, e um sobrenome basta
+    return (rotulo, f"{porque}. Deu erro mesmo recarregando? Ponha {separa(pai)[1] or separa(mae)[1]} também no sobrenome da pessoa",
+            endereco(REGISTROS, {**dos_pais, **quando, **({"q.birthLikePlace": c.lugar} if c.lugar else c.pais)}))
+
+
+# ---------- uma receita para cada papel ----------
+
+def nascimento(c):
+    quando, onde = anos("birth", c.de, c.ate), {"q.birthLikePlace": c.lugar} if c.lugar else c.pais
+    (prenome, sobrenome), pai, mae, r = separa(c.quem), separa(c.pai), separa(c.mae), []
+    if sobrenome:
+        r.append(("Pelo nome", "" if c.lugar else "no Brasil todo, porque falta o lugar", endereco(REGISTROS, {**campos(c.quem), **quando, **onde})))
+    r += [(f"Pelo outro nome ({x})", "", endereco(REGISTROS, {**campos(x), **quando, **onde})) for x in c.outros[:1] if separa(x)[1]]
+    if pai[1] or mae[1]:
+        # irmão nascido há menos de 110 anos pode estar vivo: aí fica só o ano da própria pessoa
+        dos_irmaos = anos("birth", c.de - 12, min(c.ate + 12, c.limite)) if c.de and c.ate <= c.limite else quando
+        r.append(pelos_pais(c, c.pai, c.mae, dos_irmaos, "Só pelos pais", "traz os irmãos, e a criança que o índice deixou sem sobrenome"))
+    if curinga(sobrenome):
+        r.append((f"Com curinga no sobrenome ({curinga(sobrenome)})", "pega a letra que o índice trocou",
+                  endereco(REGISTROS, {"q.givenName": prenome.split()[0], "q.surname": curinga(sobrenome), **quando, **onde})))
+    if pai[1]:
+        r.append(folha(c.estado, limpa(c.pai), mae[1] or mae[0], "no batismo antigo a criança só tem o primeiro nome, e quem aparece por extenso é o pai"))
+    elif mae[1]:
+        r.append(folha(c.estado, limpa(c.mae), "", "no batismo antigo a criança só tem o primeiro nome, e quem aparece por extenso é a mãe"))
+    elif sobrenome:
+        r.append(folha(c.estado, limpa(c.quem), "", "o casamento e os papéis dos filhos também dizem os pais"))
+    return r
+
+
+RECEITAS = {"nascimento": nascimento}
+
+
+def links(c):
+    """[(rótulo, para que serve, endereço)], do mais certeiro para o mais aberto."""
+    return RECEITAS[c.fato](c)[:MAXIMO]
+
+
+# ---------- de onde vêm os nomes ----------
+
+def caso(fato, hoje, lugar=None, **mais):
+    """Tudo o que uma receita pode usar. O que ninguém sabe fica vazio."""
+    lugar = lugar or {"nome": "", "regiao": ""}
+    # de "talvez em Campinas ou Santos" vale o primeiro palpite: a busca também olha o estado
+    cidade, regiao, uf = re.sub(r"^talvez em | ou .*", "", lugar["nome"]), lugar["regiao"], faltam.no_brasil(lugar)
+    if uf and len(regiao) == 2:
+        regiao = faltam.UFS[regiao.lower()].replace("-", " ").title()
+    brasil = ["Brasil"] if uf and "brasil" not in nomes.limpo(regiao) else []
+    vazio = dict.fromkeys("quem pai mae de ate".split(), "")
+    return SimpleNamespace(**{**vazio, "outros": [], **mais}, fato=fato, limite=hoje - nomes.VIVO,
+                           cidade=cidade, lugar=", ".join(filter(None, [cidade, regiao, *brasil])), estado=", ".join([regiao, *brasil]) if regiao else "",
+                           pais={} if cidade or regiao else {"f.recordCountry": "Brazil"})
+
+
+def da_arvore(a, pos, fato):
+    """O caso de uma pessoa da árvore. De gente viva, nem o nome."""
+    def nome(q):
+        d = a.dono(q)
+        return str(a.p[d].get("nome") or "") if q > 0 and d in a.p and d not in a.vivas and not a.e_fora(q) else ""
+
+    de, ate, _, lugar = faltam.janela(a, pos, fato)
+    return caso(fato, a.hoje, lugar, de=de, ate=ate, quem=nome(pos), outros=a.nomes(pos)[1:],
+                pai=nome(2 * pos), mae=nome(2 * pos + 1))
+
+
+# ---------- o que a pessoa lê ----------
+
+def onde_foi(url):
+    """O nome do site, como vai no diário de buscas."""
+    return next(nome for site, nome in SITES.items() if url.startswith(site))
+
+
+def procurei(c):
+    return f"{limpa(c.quem)}, {c.fato}"
+
+
+def dos_anos(c):
+    return "" if not c.de else str(c.de) if c.de == c.ate else f"{c.de}-{c.ate}"
+
+
+def anota(c, url):
+    """O comando do diário. Sem ele, o faltam.py continua dizendo que ninguém procurou."""
+    def entre_aspas(x):  # nome de arquivo GEDCOM alheio não vira comando
+        return '"' + " ".join(re.sub(r'["`$\\]', "", x).split()) + '"'
+    return " ".join(filter(None, ["python3 ferramentas/buscas.py anotar --onde", entre_aspas(onde_foi(url)), c.cidade and f"--lugar {entre_aspas(c.cidade)}",
+                                  c.de and f"--anos {dos_anos(c)}", f"--procurei {entre_aspas(procurei(c))}", '--como busca --resultado "não achei"']))
+
+
+def lista(achados):
+    r = []
+    for letra, (rotulo, porque, url) in zip("abcde", achados):
+        r += [f"   {letra}) {rotulo}" + (f": {porque}" if porque else ""), f"      {url}"]
+    return r
+
+
+def mostra(blocos, sem=0):
+    """O texto do terminal. blocos: (título, situação, caso, buscas); sem: papéis que não dão busca."""
+    r = []
+    for n, (titulo, situacao, _, achados) in enumerate(blocos, 1):
+        r += [f"{n}. {titulo}", *([f"   {situacao}"] if situacao else []), *lista(achados), ""]
+    if sem:
+        r += [f"{sem} {'papel ficou' if sem == 1 else 'papéis ficaram'} sem endereço: o site pede um sobrenome, e não há o da pessoa, nem o dos pais.", ""]
+    if not blocos:
+        return r if sem else [*r, "Não falta nenhum papel."]
+    return [*r, *DICAS, f"Procurou? Anote, achando ou não: {anota(blocos[0][2], blocos[0][3][0][2])}"]
+
+
+# ---------- a entrada ----------
+
+def com_arvore(o, hoje, da_casa):
+    """O que o faltam.py diz que falta, na ordem dele."""
+    if not (o.dados / "pessoas.json").is_file():
+        sys.exit(f"Não achei {o.dados / 'pessoas.json'}. A árvore se monta em ferramentas/arvore/monta.py")
+    a = faltam.Arvore(o.dados, hoje)
+    r = faltam.da_arvore(o.dados, arquivos.ler(CASA) if da_casa else [], buscas.ler(buscas.DIARIO) if da_casa else [], hoje)
+    itens = [i for i in r["papeis"] if i["fato"] in RECEITAS]
+    if o.pessoa:
+        quem = [p["pos"] for p in r["pessoas"] if faltam.tem_nome([p["nome"]], o.pessoa) or faltam.tem_nome([o.pessoa], p["nome"])]
+        if not quem:
+            sys.exit(f"\"{o.pessoa}\" não está entre as pessoas que já morreram desta família.")
+        itens = [i for i in itens if i["pos"] in quem]
+
+    def papel(i):
+        titulo = f"{i['titulo']} ({', '.join(x for x in (faltam.quando(i), i['lugar']) if x)})"
+        return titulo, f"{i['frase'][:1].upper()}{i['frase'][1:]}.", da_arvore(a, i["pos"], i["fato"])
+    return map(papel, itens)
+
+
+def main(argv=None, hoje=None):
+    hoje = hoje or datetime.date.today().year
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--dados", type=Path, default=CASA / "arvore" / "dados", help="pasta com pessoas.json")
+    ap.add_argument("--pessoa", help="só o que falta de uma pessoa da árvore")
+    ap.add_argument("--quantos", type=int, help="quantos papéis mostrar (5)")
+    o = ap.parse_args(argv)
+    da_casa = o.dados.resolve() == (CASA / "arvore" / "dados").resolve()
+    quantos, blocos, sem = max(o.quantos or (999 if o.pessoa else 5), 1), [], 0
+    for nome, situacao, c in com_arvore(o, hoje, da_casa):
+        if len(blocos) == quantos:
+            break
+        achados = links(c)
+        sem += not achados
+        blocos += [(nome, situacao, c, achados)] if achados else []
+    print("\n".join(mostra(blocos, sem)))
+
+
+if __name__ == "__main__":
+    from saida import acentos
+    acentos()
+    main()
