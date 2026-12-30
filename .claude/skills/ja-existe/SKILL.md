@@ -22,6 +22,8 @@ Para a pessoa, e depois para cada irmão, cada cônjuge e a geração de cima:
 6. Nome raro sozinho, no país todo.
 7. Abra "Possíveis repetições" da ficha que você já tem.
 
+`python3 ferramentas/links.py --pessoa "NOME"` já dá o endereço das buscas 2 e 4. Pessoa fora da árvore: `--nome`.
+
 O formulário "Acrescentar" pode dizer "Nenhum resultado" para quem existe. Procure na busca da árvore também.
 
 ## 2. Compare

@@ -61,7 +61,7 @@ Ela já tem a árvore em outro site ou programa? Peça o arquivo GEDCOM (termina
 Explique em poucas linhas e deixe a pessoa escolher:
 
 - **Modo navegador.** Você usa o navegador dela, com a conta dela aberta, lê uma página por vez e trabalha sozinho. Foi assim que este kit nasceu. O aviso: os termos do FamilySearch proíbem usar programa para baixar em lote ou coletar conteúdo sem autorização, e o `robots.txt` do site pede que robôs não abram registros e fichas. Os termos não falam de assistente de IA. O risco, se houver, é da conta dela.
-- **Modo links.** Você entrega a lista do que abrir, com nome, ano, livro e grafias. Ela abre, salva a imagem em `minha-familia/evidencias/` e você lê.
+- **Modo links.** Você entrega a lista do que abrir, com nome, ano, livro e grafias. `python3 ferramentas/links.py --nome "NOME" --nasceu ANO --lugar "CIDADE, ESTADO"` dá as buscas com o endereço já preenchido. Com a árvore montada, `--pagina` faz uma página com um botão para cada uma. Ela abre, salva a imagem em `minha-familia/evidencias/` e você lê.
 
 Anote a escolha no dossiê. Não pergunte de novo.
 

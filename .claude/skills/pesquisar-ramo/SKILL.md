@@ -32,6 +32,7 @@ Passe por todas as linhas de `metodos/01-caminhos.md` e marque na proposta: feit
 ## Como buscar sem se enganar
 
 - `python3 ferramentas/nomes.py formas "NOME"` dá grafias, abreviações, nome de casada e curinga (`?` uma letra, `*` várias). Só o sobrenome: `ferramentas/grafias.py`.
+- `python3 ferramentas/links.py --pessoa "NOME"` dá o endereço de cada busca que falta, já preenchido do jeito dos guias. Abra um por vez.
 - **Todo papel aberto passa pela lista inteira**, não só pelo nome deste ramo.
 - Busque pelos pais, sem o nome do filho.
 - Antes de aceitar zero, busque algo que você sabe que existe naquele livro. Se também der zero, a busca não valeu.

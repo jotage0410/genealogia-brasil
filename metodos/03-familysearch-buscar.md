@@ -24,6 +24,8 @@ Por isso o kit tem dois modos (a pessoa escolhe na primeira conversa). Nos dois:
 
 Na busca de registros também existem `q.fatherGivenName`, `q.fatherSurname`, `q.motherGivenName`, `q.motherSurname`, `q.spouseGivenName`, `q.birthLikeDate.from` e `.to`, e `q.filmNumber` para ficar dentro de um livro.
 
+**Para não montar na mão:** `python3 ferramentas/links.py` escreve os endereços deste guia já preenchidos, para o papel que falta de cada pessoa da árvore. Só tem um nome? `--nome "NOME" --nasceu ANO --lugar "CIDADE, ESTADO"`. Ele não abre nada: quem clica é você, uma busca por vez. Os campos estão também na [lista oficial, em inglês](https://developers.familysearch.org/main/docs/query-terms) (lida em 30/12/2026).
+
 **Filtros do texto completo.** Ele também aceita filtro escrito no endereço, depois de `familysearch.org/pt/search/full-text/results?`. Junte com `&`:
 
 | Filtro | Para quê |
