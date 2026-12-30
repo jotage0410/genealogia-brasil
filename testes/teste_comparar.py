@@ -86,7 +86,7 @@ class OPrimo(ComArquivos):
             "  Bento Jatobá (1850 a 1910)", "      o pai: Simão Jatobá (1820 a 1891), e mais 1 acima", "      a mãe: Thereza Sabiá (1828 a 1899)",
             "      casamento com Rita Curió: fevereiro de 1875 (na sua, 1875)", "      outra forma do nome: Bento Jathobá"])
         self.assertIn("nascimento: 03/02/1855 (na sua, 1855)", so_a_outra)
-        self.assertIn("filho: Maria Clara Jatobá", so_a_outra)
+        self.assertIn("filha: Maria Clara Jatobá", so_a_outra)
         self.assertEqual(so_a_outra.count("Maria Clara"), 1)  # aparece no pai, e não de novo na mãe
         self.assertIn("a mãe: na sua, Clara Ipê (1830 a ?); na outra, Firmina Gameleira (1832 a 1901)", discordam)
         self.assertIn("morte: na sua, 03/01/1910; na outra, 04/01/1910", discordam)
@@ -111,6 +111,32 @@ class OPrimo(ComArquivos):
         (self.pasta / "vazio.ged").write_text("isto não é um GEDCOM", "utf-8")
         with self.assertRaisesRegex(SystemExit, "não tem ninguém"):
             self.roda(str(self.pasta / "vazio.ged"))
+
+
+class DuasVersoes(ComArquivos):
+    def test_o_que_entrou_mudou_e_saiu(self):
+        pessoas, familias = MINHA
+        depois = (pessoas.replace("Olívia /Jatobá/", "Clemência /Jatobá/").replace("|1920|", "|3 MAR 1920|").replace("A8|Maria Rita /Jatobá/|F|1885||1950|", "A5|Simão /Jatobá/|M|1820||1891|").replace("|Cedro\n", "|\n").replace("|1980|", "|1982|"),
+                  "A1+A2>A3 A4|1875\nA6+A7>A2\nA3+>A9\nA5+>A1")
+        saida = self.roda(self.grava("antes.ged", *MINHA), "--versao", com=self.grava("agora.ged", *depois))
+        self.assertIn("GENTE QUE ENTROU: 1\n  Simão Jatobá (1820 a 1891), pai de Bento Jatobá (1850 a 1910)", saida)
+        self.assertIn("GENTE QUE SAIU: 1\n  Maria Rita Jatobá (1885 a 1950), filha de Bento Jatobá (1850 a 1910)", saida)
+        self.assertIn("morte: 03/03/1920 (antes, 1920)", saida)
+        self.assertIn("morte: antes, 1980; agora, 1982", saida)
+        self.assertIn("o nome: antes, Olívia Jatobá; agora, Clemência Jatobá", saida)  # o número no arquivo é o mesmo
+        self.assertIn("SAIU", saida)
+        self.assertIn("lugar da morte: Cedro", saida.split("SAIU")[-1])
+        self.assertNotIn("na sua", saida)
+
+    def test_nada_mudou(self):
+        self.assertIn("Nada mudou.", self.roda(self.grava("antes.ged", *MINHA), "--versao"))
+
+    def test_numero_trocado_nao_engana(self):
+        """O programa renumerou todo mundo: aí o número não vale, e quem decide é o nome com as datas."""
+        pessoas, familias = MINHA
+        gira = {f"A{n}": f"A{n % 9 + 1}" for n in range(1, 10)}
+        novo = [__import__("re").sub(r"A\d", lambda m: gira[m.group()], x) for x in (pessoas, familias)]
+        self.assertIn("Nada mudou.", self.roda(self.grava("antes.ged", *MINHA), "--versao", com=self.grava("agora.ged", *novo)))
 
 
 class OExemplo(ComArquivos):

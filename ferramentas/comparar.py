@@ -4,6 +4,7 @@
   python3 ferramentas/comparar.py primo.ged                          com a sua árvore, em minha-familia/arvore/dados
   python3 ferramentas/comparar.py primo.ged --pessoa "Bento Jatobá"  só o que toca nesta pessoa
   python3 ferramentas/comparar.py primo.ged --com outra.ged          duas árvores quaisquer: arquivo .ged ou pasta de dados
+  python3 ferramentas/comparar.py em-outubro.ged --versao            a mesma árvore em outro dia: o que entrou, mudou e saiu de lá para cá
 
 Diz quem é a mesma pessoa nas duas e por quê, o que só a outra tem, e onde as duas discordam. Nome igual não basta: ele pede
 data, pai, mãe, cônjuge ou filho que combinem, e o que fica no meio do caminho vai para "talvez". Se as duas trazem o código
@@ -156,7 +157,14 @@ def razoes(a, x, b, y):
     return pontos, sim, nao
 
 
-def casa(a, b):
+def mesmos_numeros(a, b):
+    """Duas exportações do mesmo programa costumam repetir o número de cada pessoa. Só vale se a maioria dos nomes bate."""
+    comuns = [k for k in a.mortos() if k in b.p and k not in b.vivas]
+    batem = sum(bate(a.p[k]["chaves"], b.p[k]["chaves"]) > 0 for k in comuns)
+    return comuns if comuns and batem >= 0.7 * len(comuns) else []
+
+
+def casa(a, b, versao=False):
     """{pessoa de a: (pessoa de b, [o que combina])} de quem é o mesmo nas duas, e [(x, y, sim, não)] de quem talvez seja."""
     por_nome, notas, melhor = {}, {}, {}
     for y in b.mortos():
@@ -194,6 +202,8 @@ def casa(a, b):
     for x in a.mortos():
         if a.p[x]["codigo"] in do_codigo:
             junta(x, do_codigo[a.p[x]["codigo"]], ["código do FamilySearch"])
+    for x in mesmos_numeros(a, b) if versao else []:
+        junta(x, x, ["o número no arquivo"])
     for (x, y), (_, sim, nao) in notas.items():
         # o nome, mais duas coisas que combinam (ou o mesmo dia), e nada contra: é a mesma pessoa
         if (len(sim) > 1 or sim[0].startswith("dia ")) and not nao and bate(a.p[x]["chaves"], b.p[y]["chaves"]) > 1 and unica(x, y) and not irmaos(x, y):
@@ -253,16 +263,17 @@ def rotulo(arvore, k):
     return p["nome"] + (f" ({n or '?'} a {m or '?'})" if n or m else "")
 
 
-def diferencas(a, b, pares):
+def diferencas(a, b, pares, lados=("na sua", "na outra")):
     """(o que só b tem, onde as duas discordam): listas de (peso, pessoa de a, texto). O peso 0 é um pai ou uma mãe."""
+    aqui, la = lados
     so_b, briga, citados = [], [], set()
     volta, casais = {y: x for x, (y, _) in pares.items()}, set()
     for x, (y, _) in pares.items():
         c, d = a.p[x]["codigo"], b.p[y]["codigo"]
         if not bate(a.p[x]["chaves"], b.p[y]["chaves"]):
-            briga.append((0, x, f"o nome: na sua, {a.p[x]['nome']}; na outra, {b.p[y]['nome']}"))
+            briga.append((0, x, f"o nome: {aqui}, {a.p[x]['nome']}; {la}, {b.p[y]['nome']}"))
         if c and d and c != d:
-            briga.append((1, x, f"código do FamilySearch: na sua, {c}; na outra, {d}. Uma das fichas pode ter sido unida a outra"))
+            briga.append((1, x, f"código do FamilySearch: {aqui}, {c}; {la}, {d}. Uma das fichas pode ter sido unida a outra"))
         for campo, titulo in (("pai", "o pai"), ("mae", "a mãe")):
             i, j = a.p[x][campo], b.p[y][campo]
             if j and j not in b.vivas and not i:
@@ -270,24 +281,24 @@ def diferencas(a, b, pares):
                 so_b.append((0, x, f"{titulo}: {rotulo(b, j)}" + (f", e mais {n} acima" if n else "")))
                 citados.add(j)
             elif i and j and i not in a.vivas and j not in b.vivas and pares.get(i, (None,))[0] != j:
-                briga.append((0, x, f"{titulo}: na sua, {rotulo(a, i)}; na outra, {rotulo(b, j)}"))
+                briga.append((0, x, f"{titulo}: {aqui}, {rotulo(a, i)}; {la}, {rotulo(b, j)}"))
                 citados.add(j)
     for x, (y, _) in pares.items():
         p, q = a.p[x], b.p[y]
-        for campo, titulo, trocado, de_la in (("nasc", "nascimento", ("CHR", "BAPM"), "do nascimento"), ("morte", "morte", ("BURI",), "da morte")):
+        for campo, titulo, trocado, do in (("nasc", "nascimento", ("CHR", "BAPM"), "do nascimento"), ("morte", "morte", ("BURI",), "da morte")):
             e, f = p[campo], q[campo]
             r = mesma_data(e, f)
             if r == "não" and ((e["tag"] in trocado) != (f["tag"] in trocado)) and longe(e, f) <= 1:  # o batismo de um lado, o nascimento do outro
-                so_b.append((1, x, f"{titulo}: {data(f)} (na sua, {data(e)})"))
+                so_b.append((1, x, f"{titulo}: {data(f)} ({aqui}, {data(e)})"))
             elif r == "não":
-                briga.append((1 if longe(e, f) > 5 else 2, x, f"{titulo}: na sua, {data(e)}; na outra, {data(f)}"))
+                briga.append((1 if longe(e, f) > 5 else 2, x, f"{titulo}: {aqui}, {data(e)}; {la}, {data(f)}"))
             elif r == "mais":
-                so_b.append((1, x, f"{titulo}: {data(f)}" + (f" (na sua, {data(e)})" if ano(e) else "")))
-            aqui, la = (e or {}).get("lugar") or "", (f or {}).get("lugar") or ""
-            if la and not aqui:
-                so_b.append((2, x, f"lugar {de_la}: {la}"))
-            elif not mesmo_lugar(aqui, la):
-                briga.append((2, x, f"lugar {de_la}: na sua, {aqui}; na outra, {la}"))
+                so_b.append((1, x, f"{titulo}: {data(f)}" + (f" ({aqui}, {data(e)})" if ano(e) else "")))
+            onde, onde_la = (e or {}).get("lugar") or "", (f or {}).get("lugar") or ""
+            if onde_la and not onde:
+                so_b.append((2, x, f"lugar {do}: {onde_la}"))
+            elif not mesmo_lugar(onde, onde_la):
+                briga.append((2, x, f"lugar {do}: {aqui}, {onde}; {la}, {onde_la}"))
         for j in q["conjuges"]:
             i = volta.get(j)
             if i in p["casou"] and (j, y) not in casais:
@@ -295,7 +306,7 @@ def diferencas(a, b, pares):
                 e, f = p["casou"][i], q["casou"][j]
                 r = mesma_data(e, f)
                 if r in ("mais", "não"):
-                    (so_b if r == "mais" else briga).append((1 if r == "mais" or longe(e, f) > 5 else 2, x, f"casamento com {a.p[i]['nome']}: " + (f"na sua, {data(e)}; na outra, {data(f)}" if r == "não" else data(f) + (f" (na sua, {data(e)})" if ano(e) else ""))))
+                    (so_b if r == "mais" else briga).append((1 if r == "mais" or longe(e, f) > 5 else 2, x, f"casamento com {a.p[i]['nome']}: " + (f"{aqui}, {data(e)}; {la}, {data(f)}" if r == "não" else data(f) + (f" ({aqui}, {data(e)})" if ano(e) else ""))))
                 if (f or {}).get("lugar") and not (e or {}).get("lugar"):
                     so_b.append((2, x, f"lugar do casamento com {a.p[i]['nome']}: {f['lugar']}"))
         tem = {nomes.limpo(n) for n in p["nomes"]}
@@ -305,7 +316,7 @@ def diferencas(a, b, pares):
         for campo, titulo in (("conjuges", "cônjuge"), ("filhos", "filho")):
             for j in q[campo]:
                 if j not in b.vivas and j not in volta and j not in citados:
-                    so_b.append((3, x, f"{titulo}: {rotulo(b, j)}"))
+                    so_b.append((3, x, f"{'filha' if titulo == 'filho' and b.p[j]['sexo'] == 'F' else titulo}: {rotulo(b, j)}"))
                     if campo == "filhos":
                         citados.add(j)  # aparece no pai: não precisa repetir na mãe
     return so_b, briga
@@ -331,6 +342,31 @@ def falecidos(arvore):
     return f"{len(arvore.mortos())} falecidos" + (f" (e {n} que {'podem estar vivos' if n > 1 else 'pode estar vivo'}, sem nome aqui)" if n else "")
 
 
+def mostra_versoes(antes, agora, maximo):
+    pares, _ = casa(antes, agora, versao=True)
+    volta = {y: (x, sim) for x, (y, sim) in pares.items()}
+    entrou, mudou = diferencas(antes, agora, pares, ("antes", "agora"))
+    saiu, _ = diferencas(agora, antes, volta, ("agora", "antes"))
+    gente, foi = [y for y in agora.mortos() if y not in volta], [x for x in antes.mortos() if x not in pares]
+    print(f"Antes, {falecidos(antes)}. Agora, {falecidos(agora)}.")
+    for titulo, arvore, quem in (("GENTE QUE ENTROU", agora, gente), ("GENTE QUE SAIU", antes, foi)):
+        if quem:
+            print(f"\n{titulo}: {len(quem)}")
+            for k in quem[:maximo]:
+                filho = next((f"mãe de {rotulo(arvore, f)}" if arvore.p[f]["mae"] == k else f"pai de {rotulo(arvore, f)}" for f in arvore.p[k]["filhos"] if f not in arvore.vivas), "")
+                pai = next((f"{'filha' if arvore.p[k]['sexo'] == 'F' else 'filho'} de {rotulo(arvore, q)}" for q in (arvore.p[k]["pai"], arvore.p[k]["mae"]) if q and q not in arvore.vivas), "")
+                print(f"  {rotulo(arvore, k)}" + (f", {filho or pai}" if filho or pai else ""))
+            if len(quem) > maximo:
+                print(f"  e mais {len(quem) - maximo} pessoas (use --max)")
+    mostra("ENTROU", entrou, antes, maximo)
+    mostra("MUDOU", mudou, antes, maximo)
+    mostra("SAIU", saiu, agora, maximo)
+    if not (gente or foi or entrou or mudou or saiu):
+        print("Nada mudou.")
+    elif foi or saiu or mudou:
+        print("\nO que mudou ou saiu sem você saber? Veja de que papel vinha antes de pôr de volta.")
+
+
 def main(argv=None, hoje=HOJE):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("outra", help="a outra árvore: arquivo .ged ou pasta de dados")
@@ -338,8 +374,11 @@ def main(argv=None, hoje=HOJE):
     ap.add_argument("--pessoa", help="só o que toca nesta pessoa, pelo nome")
     ap.add_argument("--max", type=int, default=20, help="quantas linhas mostrar de cada lista (20)")
     ap.add_argument("--pares", action="store_true", help="mostra quem é quem nas duas, e o que combina")
+    ap.add_argument("--versao", action="store_true", help="a outra é a mesma árvore, em um dia mais antigo")
     o = ap.parse_args(argv)
     a, b = Arvore(o.com, hoje), Arvore(o.outra, hoje)
+    if o.versao:
+        return mostra_versoes(b, a, o.max)
     pares, talvez = casa(a, b)
     so_b, briga = diferencas(a, b, pares)
     so_a = len(diferencas(b, a, {y: (x, sim) for x, (y, sim) in pares.items()})[0])
