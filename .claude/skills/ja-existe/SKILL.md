@@ -22,11 +22,15 @@ Para a pessoa, e depois para cada irmão, cada cônjuge e a geração de cima:
 6. Nome raro sozinho, no país todo.
 7. Abra "Possíveis repetições" da ficha que você já tem.
 
+`python3 ferramentas/links.py --pessoa "NOME"` já dá o endereço das buscas 2 e 4. Pessoa fora da árvore: `--nome`.
+
 O formulário "Acrescentar" pode dizer "Nenhum resultado" para quem existe. Procure na busca da árvore também.
 
 ## 2. Compare
 
 Monte uma tabela com as duas fichas lado a lado: nomes, datas, lugar, pais, cônjuge, filhos, fontes, quem criou e quando.
+
+A árvore do parente veio em arquivo `.ged`? `python3 ferramentas/comparar.py ARQUIVO.ged` monta essa tabela para a família inteira: quem é a mesma pessoa, o que só a dele tem e onde as duas discordam. O que só a dele tem é pista até aparecer o papel.
 
 Abra o histórico de alterações da outra. Ele mostra a conta, o dia e quem mais ela criou junto. O campo "Motivo" às vezes guarda o documento que o parente tinha na mão.
 

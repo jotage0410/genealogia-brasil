@@ -150,5 +150,7 @@ Testado em 28/12/2026 no Piauí: no registro estadual de terras de um município
 
 Engana: "compra" não diz parentesco, mesmo quando é entre parentes. Índice e relatório digitado podem trocar compra por herança: confira na imagem. Quem não registrou a terra não aparece. Dica de [virgiliojr94](https://github.com/virgiliojr94), no [PR 189](https://github.com/jotage0410/genealogia-brasil/pull/189).
 
+**Meação de viúvo dá o nome de quem morreu.** Nos livros do Piauí, o viúvo pode declarar a meação "no inventário por falecimento de sua mulher", com o nome dela. Depois procure, no mesmo livro e no mesmo ano, quem declara "legítima materna" nas terras de mesmo nome: são candidatos a filhos. Netos aparecem como "herança da avó materna". Exemplo inventado: Bento Jatobá declara meação pela morte de Rita; três pessoas declaram legítima materna do mesmo ano na lagoa Curió. Testado em 29/12/2026, em um município: a meação deu o nome da falecida e apareceram vários herdeiros. *Engana* porque mesma terra e mesmo ano não provam o mesmo inventário, e já vi relatório digitado pôr "meação" onde o livro diz "compra". Dica de [virgiliojr94](https://github.com/virgiliojr94), no [PR 628](https://github.com/jotage0410/genealogia-brasil/pull/628).
+
 ## Padre na família
 Para se ordenar, o padre provava renda. Quase sempre há uma escritura em que um tio ou o pai dá terra a ele, e um processo em que a Igreja investigou pais e avós. Procure também entre sobrinhos e primos.

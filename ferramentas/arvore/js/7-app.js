@@ -7,7 +7,7 @@ const avisa = (() => { const e = document.createElement('div'); e.className = 's
 
 function legenda() {
   if (atual().legenda) { $('#legendaCorpo').innerHTML = atual().legenda(); return; }
-  $('#legendaCorpo').innerHTML = `<ul>${['provado', 'certo', 'provavel', 'familia', 'pista', 'falta'].map(n => `<li>${amostra(n)}${NIVEIS[n].rot}</li>`).join('')}<li class="irmL"><svg class="amostra t0" viewBox="0 0 30 18" aria-hidden="true"><path class="casalL" d="M11 5.5h8M15 5.5V17"/><rect x="1.5" y="1.5" width="10" height="8" rx="1.5" class="casa n-provado"/><rect x="18.5" y="1.5" width="10" height="8" rx="1.5" class="casa n-provado"/></svg>Casal, com a linha dos filhos</li><li class="irmL"><svg class="amostra t0" viewBox="0 0 30 18" aria-hidden="true"><g class="irm"><rect x="4" y="3" width="22" height="12" rx="2"/></g></svg>Irmãos e outros casamentos</li></ul><ul class="tint">${RAMOS_SIM.map(r => `<li class="t${r}"><i></i>${esc(RAMOS[r].nome)}</li>`).join('')}</ul>`;
+  $('#legendaCorpo').innerHTML = `<ul>${['provado', 'certo', 'provavel', 'familia', 'pista', 'falta'].map(n => `<li>${amostra(n)}${NIVEIS[n].rot}</li>`).join('')}<li class="irmL"><svg class="amostra t0" viewBox="0 0 30 18" aria-hidden="true"><path class="casalL" d="M11 5.5h8M15 5.5V17"/><rect x="1.5" y="1.5" width="10" height="8" rx="1.5" class="casa n-provado"/><rect x="18.5" y="1.5" width="10" height="8" rx="1.5" class="casa n-provado"/></svg>Casal, com a linha dos filhos</li><li class="irmL"><svg class="amostra t0" viewBox="0 0 30 18" aria-hidden="true"><g class="irm"><rect x="4" y="3" width="22" height="12" rx="2"/></g></svg>Irmãos e outros casamentos</li></ul><ul class="tint">${RAMOS_SIM.map(r => `<li class="t${r}"><i></i>${esc(RAMOS[r].nome)}</li>`).join('')}</ul>${estado.modo === 'arvore' ? legendaBand() : ''}`;
 }
 function botoes() {
   $$('[data-modo]').forEach(b => b.setAttribute('aria-pressed', b.dataset.modo === estado.modo));
@@ -17,6 +17,7 @@ function botoes() {
   $('#gNum').textContent = plu(estado.geracoes, 'geração', 'gerações'); $('#gMenos').disabled = estado.geracoes <= 3; $('#gMais').disabled = estado.geracoes >= MAXG; $('#gTodas').disabled = estado.geracoes >= MAXG;
   $('#bPistas').setAttribute('aria-checked', estado.pistas);
   $('#bIrmaos').hidden = estado.modo !== 'arvore'; $('#bIrmaos').setAttribute('aria-checked', estado.irmaos);
+  caixaRecorte();
   $('#bVivos').setAttribute('aria-pressed', estado.esconder); $('#bVivos span').textContent = estado.esconder ? 'Mostrar vivos' : 'Esconder vivos'; $('#bVivos').setAttribute('aria-label', $('#bVivos span').textContent); $('#bVivos').title = $('#bVivos span').textContent;
 }
 function entra() { // primeira vez em cada jeito: a árvore sobe
@@ -123,12 +124,12 @@ function abreBusca() { if (visor.open) visor.close(); escondeDica(); busca.showM
 function achaTudo() {
   const q = chato(bTxt.value.trim()), pal = q.split(/\s+/).filter(Boolean);
   const nota = nomes => { let m = 0; for (const n of nomes) { const c = chato(n); if (!pal.every(p => c.includes(p))) continue; m = Math.max(m, (c.startsWith(q) ? 4 : 1) + pal.filter(p => new RegExp('(^|\\s)' + p.replace(/[^a-z0-9]/g, '.')).test(c)).length); } return m; };
-  const gente = [...PES.keys()].map(pos => ({ pos, n: pal.length ? nota([nome(pos), ...(VIVOS.has(pos) ? [] : PES.get(pos).outros_nomes || [])]) : 1 })).filter(x => x.n).sort((a, b) => b.n - a.n || a.pos - b.pos);
+  const gente = [...PES.keys()].map(pos => ({ pos, n: pal.length ? nota([nome(pos), ...outrosNomes(pos)]) : 1 })).filter(x => x.n).sort((a, b) => b.n - a.n || a.pos - b.pos);
   const docs = pal.length ? ordemDocs().filter(d => nota([troca(d.titulo)])).slice(0, 12) : [];
   const op = (at, html) => `<div role="option" class="op" ${at}>${html}</div>`;
   const hists = pal.length ? HIST.filter(h => nota([h.titulo, h.resumo])) : [];
-  const irms = !pal.length ? [] : [...PES.keys()].flatMap(irmaosDe).flatMap(x => [{ n: nomeIrm(x), s: [maiuscula(relIrm(x)) + ' de ' + nome(x.pos), anosIrm(x)], k: `${x.pos}:${x.i}` }, ...(x.filhos || []).map(f => ({ n: nomeIrm(f), s: [`${f.sexo === 'F' ? 'Filha' : 'Filho'} de ${nomeIrm(x)}`, anosIrm(f)], k: `${x.pos}:${x.i}` }))]).concat([...PES.keys()].flatMap(paresDe).flatMap(x => [{ n: nomeIrm(x), s: ['Teve filhos com ' + nome(x.pos), x.anos], k: `${x.pos}:${x.i}` }, ...(x.irmaos || []).map(y => ({ n: y.nome, s: [maiuscula(y.rel || 'irmão') + ' de ' + x.nome], k: `${x.pos}:${x.i}` }))])).filter(x => nota([x.n]));
-  bLis.innerHTML = (gente.length ? gente.map(({ pos }) => { const p = PES.get(pos), ou = pal.length && !VIVOS.has(pos) ? (p.outros_nomes || []).find(o => nota([o]) && !nota([nome(pos)])) : ''; return op(`data-pos="${pos}"`, `${pos > 1 && !VIVOS.has(pos) ? amostra(nivel(pos), ramo(pos)) : '<i class="ponto"></i>'}<span>${T(nome(pos))}<small>${T([pos > 1 ? maiuscula(grau(pos)) : '', anos(p), ou ? 'também ' + ou : ''].filter(Boolean).join(', '))}</small></span>`); }).join('') : pal.length && !docs.length && !hists.length && !irms.length ? '<p class="vazio">Ninguém com esse nome. Tente só o primeiro nome ou só o sobrenome.</p>' : '')
+  const irms = !pal.length ? [] : [...PES.keys()].flatMap(irmaosDe).flatMap(x => [{ n: nomeIrm(x), s: [maiuscula(relIrm(x)) + ' de ' + nome(x.pos), anosIrm(x)], k: `${x.pos}:${x.i}` }, ...(x.filhos || []).map(f => ({ n: nomeIrm(f), s: [`${f.sexo === 'F' ? 'Filha' : 'Filho'} de ${nomeIrm(x)}`, anosIrm(f)], k: `${x.pos}:${x.i}` }))]).concat([...PES.keys()].flatMap(paresDe).flatMap(x => [{ n: nomeIrm(x), s: ['Teve filhos com ' + nome(x.pos), anosIrm(x)], k: `${x.pos}:${x.i}` }, ...(x.irmaos || []).map(y => ({ n: nomeIrm(y), s: [maiuscula(y.rel || 'irmão') + ' de ' + nomeIrm(x)], k: `${x.pos}:${x.i}` }))])).filter(x => nota([x.n]));
+  bLis.innerHTML = (gente.length ? gente.map(({ pos }) => { const p = PES.get(pos), ou = pal.length ? outrosNomes(pos).find(o => nota([o]) && !nota([nome(pos)])) : ''; return op(`data-pos="${pos}"`, `${pos > 1 && !OCULTOS.has(pos) ? amostra(nivel(pos), ramo(pos)) : '<i class="ponto"></i>'}<span>${T(nome(pos))}<small>${T([pos > 1 ? maiuscula(grau(pos)) : '', anos(p), ou ? 'também ' + ou : ''].filter(Boolean).join(', '))}</small></span>`); }).join('') : pal.length && !docs.length && !hists.length && !irms.length ? '<p class="vazio">Ninguém com esse nome. Tente só o primeiro nome ou só o sobrenome.</p>' : '')
     + (irms.length ? '<p class="gr">Irmãos e outros parentes</p>' + irms.map(x => op(`data-irmao="${x.k}"`, `<i class="ponto"></i><span>${esc(x.n)}<small>${T(x.s.filter(Boolean).join(', '))}</small></span>`)).join('') : '')
     + (hists.length ? '<p class="gr">Histórias</p>' + hists.map(h => op(`data-hist="${esc(h.slug)}"`, `<b>${esc(h.anos.split(' ')[0])}</b><span>${T(h.titulo)}</span>`)).join('') : '')
     + (docs.length ? '<p class="gr">Documentos</p>' + docs.map(d => op(`data-slug="${esc(d.slug)}"`, `<b>${esc(d.ano ?? '')}</b><span>${T(d.titulo)}</span>`)).join('') : '');
@@ -154,6 +155,15 @@ addEventListener('resize', () => { cancelAnimationFrame(rz); rz = requestAnimati
 
 document.body.dataset.aba = 'arvore';
 if (!HIST.length) $('[data-aba=historias]').hidden = true; // sem histórias, a aba não aparece
+/* Família inteira, um lado só ou a família de um meio-irmão. A escolha fica guardada e a página é redesenhada do começo. */
+function caixaRecorte() {
+  if (!RECORTES.length) return;
+  const s = $('#sRecorte'), nomes = { 2: 'Só o lado do pai', 3: 'Só o lado da mãe' }, diz = r => r[0] === 'i' ? troca('Família de ' + IRMAOS_R.find(q => 'i' + q.i === r).x.nome) : nomes[r];
+  s.innerHTML = `<option value="">Família inteira</option>${RECORTES.map(r => `<option value="${r}">${esc(diz(r))}</option>`).join('')}`;
+  s.value = RECORTE; s.hidden = false; document.body.classList.add('recortes');
+  if (RECORTE) { $('#bInicio').textContent = troca(FAM.titulo); document.title = troca(FAM.titulo); }
+}
+$('#sRecorte').addEventListener('change', e => { guarda.poe('recorte', e.target.value); location.reload(); });
 if (FAM.outra_arvore) { const a = $('#aOutra'), t = FAM.outra_arvore.nome; a.href = encodeURIComponent(FAM.outra_arvore.arquivo); a.title = 'Abrir a outra árvore: ' + t; a.setAttribute('aria-label', a.title); $('span', a).textContent = t; a.hidden = false; }
 if (FAM.sem_vivos) $('#bVivos').hidden = true; // nesta versão os nomes já não estão no arquivo
 $('#legenda').addEventListener('toggle', () => { if (estado.aba === 'arvore' && atual() === leque && leque.entrou && !leque.vista.tocado && painel.hidden) leque.cabe(); if (estado.aba === 'arvore' && atual() === arvore && arvore.entrou && !arvore.vista.tocado) arvore.cabe(); });

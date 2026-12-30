@@ -48,7 +48,7 @@ const mapa = (() => {
     for (const [s, l] of LUG) { const r = reg(regDe(l)), o = { slug: s, nome: l.nome, l, reg: r, X: l.lon, Y: my(l.lat), aprox: aprox(l), gente: [], papeis: papeis.get(s) || 0, v: 0, alvo: 0, par: null, juntos: [] }; lugs.set(s, o); r.lugs.push(o); }
     anoMin = 9999; anoMax = 0;
     for (const p of D.pessoas) {
-      if (VIVOS.has(p.pos) || ePonteiro(p.pos) || acimaDePonteiro(p.pos) || (ePista(p.pos) && !estado.pistas)) continue;
+      if (OCULTOS.has(p.pos) || ePonteiro(p.pos) || acimaDePonteiro(p.pos) || (ePista(p.pos) && !estado.pistas)) continue;
       const m = new Map(), paradas = [], par = lug => { if (!m.has(lug)) m.set(lug, { pos: p.pos, lug, reg: lug.reg, nasceu: null, morreu: null, viveu: [], citada: [], ano: null }); return m.get(lug); };
       const vida = (z, c) => {
         const lug = z?.lugar && lugs.get(z.lugar), s = String(z?.texto || ''); if (!lug) return;
@@ -581,7 +581,7 @@ const mapa = (() => {
   function margem() {
     const it = [['', 'Mundo', quantos(new Set(pares.filter(q => q.pres && visivel(q)).map(q => q.pos)).size)], ...ordem.map(r => { const n = r.nome; return [n, cel ? NOME_REG[n] || n : n, r.n ? quantos(r.n) : r.nc ? `${r.nc} só citad${r.nc > 1 ? 'as' : 'a'}` : est.ramo || est.ano != null ? 'ninguém' : `só ${quantos(r.papeis, 'papel', 'papéis')}`]; })];
     const pq = $$('.mVai small', marg); if (pq.length === it.length) { it.forEach((x, i) => { pq[i].textContent = x[2]; }); $('.mFora b', marg).textContent = fora.length; $('.mFora', marg).hidden = !fora.length; ondeEstou(); return; }
-    marg.innerHTML = `<div class="mVai">${it.map(([k, t, s]) => `<button type="button" data-vai="${esc(k)}"><b>${esc(t)}</b><small>${esc(s)}</small></button>`).join('')}</div><button type="button" class="chave mCam" role="switch" aria-checked="${est.tudo}" data-cam><i aria-hidden="true"></i><span>Todos os caminhos</span></button><button type="button" class="mFora" data-fora${fora.length ? '' : ' hidden'}><b>${fora.length}</b> <span>sem lugar<em> nos papéis</em></span></button><p>Quem está vivo não aparece no mapa.</p>`;
+    marg.innerHTML = `<div class="mVai">${it.map(([k, t, s]) => `<button type="button" data-vai="${esc(k)}"><b>${esc(t)}</b><small>${esc(s)}</small></button>`).join('')}</div><button type="button" class="chave mCam" role="switch" aria-checked="${est.tudo}" data-cam><i aria-hidden="true"></i><span>Todos os caminhos</span></button><button type="button" class="mFora" data-fora${fora.length ? '' : ' hidden'}><b>${fora.length}</b> <span>sem lugar<em> nos papéis</em></span></button>${FAM.com_vivos ? '' : '<p>Quem está vivo não aparece no mapa.</p>'}`;
     ondeEstou();
   }
   function ondeEstou() { const { w, h } = V.tamanho(), l = areaLivre(w, h), cx = ((l.l + l.r) / 2 - V.x) / V.k, cy = ((l.t + l.b) / 2 - V.y) / V.k; let q = ''; if (V.k > 26) { let m = 1e9; for (const r of regs.values()) { const d = Math.hypot(r.X - cx, r.Y - cy); if (d < m && (d < 4 || d * V.k < Math.max(w, h) * .75)) { m = d; q = r.nome; } } } if (V.k > 26 && V.k < 58) q = '-'; if (V.k <= 26 || q) $$('[data-vai]', marg).forEach(b => b.toggleAttribute('data-aqui', b.dataset.vai === q)); }
@@ -593,7 +593,7 @@ const mapa = (() => {
   const linhaP = (pos, txt) => `<li><button type="button" class="t${ramo(pos)}" data-abre="${pos}">${bola(nivel(pos), ramo(pos))}<span>${T(nome(pos))}<small>${T(txt)}</small></span></button></li>`;
   function htmlLugar(l) {
     const ev = eventos().filter(e => e.lugar === l.slug), pres = l.gente.filter(q => q.pres), cit = new Map(l.gente.filter(q => !q.pres).map(q => [q.pos, relacao(q, '').replace(/^Só é citad/, 'Citad')]));
-    for (const e of ev) if (e.doc) for (const x of e.doc.papeis || []) if (x.pos && PES.has(x.pos) && !VIVOS.has(x.pos) && (estado.pistas || !ePista(x.pos)) && !pres.some(q => q.pos === x.pos) && !cit.has(x.pos)) cit.set(x.pos, `${maiuscula(x.papel || 'citada')}, em ${e.ano}`);
+    for (const e of ev) if (e.doc) for (const x of e.doc.papeis || []) if (x.pos && PES.has(x.pos) && !OCULTOS.has(x.pos) && (estado.pistas || !ePista(x.pos)) && !pres.some(q => q.pos === x.pos) && !cit.has(x.pos)) cit.set(x.pos, `${maiuscula(x.papel || 'citada')}, em ${e.ano}`);
     const so = [...cit].sort((a, b) => a[0] - b[0]);
     return `<section class="fLug"><header class="pcab t0"><h2 tabindex="-1">${T(l.nome)}</h2><p class="par">${T(l.l.regiao || '')}</p></header>
       ${l.l.nota ? `<p class="fNota">${l.aprox ? '<i class="apx" aria-hidden="true"></i>' : ''}${T(l.l.nota)}</p>` : ''}
@@ -603,7 +603,7 @@ const mapa = (() => {
   }
   function abreFora() {
     estado.sel = null; estado.irm = null; est.lugar = []; const soCit = [...porPos].filter(([, l]) => !l.some(q => q.pres)).map(([p]) => p);
-    abrePainel(`<div data-fora-mapa><header class="pcab t0"><h2 tabindex="-1">Fora do mapa</h2></header><p>${!fora.length ? 'Todo mundo que já morreu tem algum lugar nos papéis.' : fora.length > 1 ? `Estas ${fora.length} pessoas estão na árvore, mas nenhum papel que lemos diz um lugar da vida delas.` : 'Esta pessoa está na árvore, mas nenhum papel que lemos diz um lugar da vida dela.'}</p><ul class="gLug">${fora.map(p => linhaP(p, [maiuscula(grau(p)), anos(PES.get(p))].filter(Boolean).join(', '))).join('')}</ul>${soCit.length ? `<h3>No mapa, mas só citadas</h3><p class="nota">O nome delas está em papéis de um lugar. Nada prova que estiveram nele.</p><ul class="gLug so">${soCit.map(p => linhaP(p, porPos.get(p).map(q => relacao(q, emLugar(q.lug)).replace(/^Só é/, 'É')).join('. '))).join('')}</ul>` : ''}<p class="nota">Quem está vivo não aparece no mapa, por escolha.</p></div>`);
+    abrePainel(`<div data-fora-mapa><header class="pcab t0"><h2 tabindex="-1">Fora do mapa</h2></header><p>${!fora.length ? 'Todo mundo que já morreu tem algum lugar nos papéis.' : fora.length > 1 ? `Estas ${fora.length} pessoas estão na árvore, mas nenhum papel que lemos diz um lugar da vida delas.` : 'Esta pessoa está na árvore, mas nenhum papel que lemos diz um lugar da vida dela.'}</p><ul class="gLug">${fora.map(p => linhaP(p, [maiuscula(grau(p)), anos(PES.get(p))].filter(Boolean).join(', '))).join('')}</ul>${soCit.length ? `<h3>No mapa, mas só citadas</h3><p class="nota">O nome delas está em papéis de um lugar. Nada prova que estiveram nele.</p><ul class="gLug so">${soCit.map(p => linhaP(p, porPos.get(p).map(q => relacao(q, emLugar(q.lug)).replace(/^Só é/, 'É')).join('. '))).join('')}</ul>` : ''}${FAM.com_vivos ? '' : '<p class="nota">Quem está vivo não aparece no mapa, por escolha.</p>'}</div>`);
     obj.acende(0);
   }
   const fichaAberta = () => !painel.hidden && $('.fLug', painel);
@@ -684,7 +684,7 @@ const mapa = (() => {
   function ajustaTempo() {
     temp.hidden = anoMin > anoMax; if (temp.hidden) return; // sem lugar com ano, não há o que tocar
     const r = $('input', temp), s = $('.mTrilho svg', temp), w = $('.mTrilho', temp).clientWidth || 600, a = anoMin - 1, b = anoMax + 1, X = y => 9 + (y - a) / (b - a) * (w - 18); r.min = a; r.max = b; r.value = est.ano ?? b;
-    const c = new Map(); fatosAno = []; for (const p of PES.values()) { if (VIVOS.has(p.pos) || !porPos.has(p.pos)) continue; for (const f of p.fatos || []) if (f.ano && f.lugar && lugs.has(f.lugar)) { const q = porPos.get(p.pos).find(o => o.lug.slug === f.lugar); if (q) { fatosAno.push({ ano: f.ano, n: f.data ? dataNum(f.data) : f.ano * 1e4, pos: p.pos, f, q, vi: q.viveu.some(x => x.f === f) }); c.set(f.ano, (c.get(f.ano) || 0) + 1); } } for (const [k, v] of [['nasc', 'nasceu'], ['morte', 'morreu']]) { const z = p[k], q = z?.ano && z.lugar && porPos.get(p.pos).find(o => o.lug.slug === z.lugar); if (q) { fatosAno.push({ ano: z.ano, n: z.ano * 1e4 + 9e3, pos: p.pos, f: { texto: k === 'nasc' ? (/^batizad/.test(z.texto) ? 'É batizado.' : 'Nasce.') : 'Morre.' }, q, vi: true }); c.set(z.ano, (c.get(z.ano) || 0) + 1); } } }
+    const c = new Map(); fatosAno = []; for (const p of PES.values()) { if (OCULTOS.has(p.pos) || !porPos.has(p.pos)) continue; for (const f of p.fatos || []) if (f.ano && f.lugar && lugs.has(f.lugar)) { const q = porPos.get(p.pos).find(o => o.lug.slug === f.lugar); if (q) { fatosAno.push({ ano: f.ano, n: f.data ? dataNum(f.data) : f.ano * 1e4, pos: p.pos, f, q, vi: q.viveu.some(x => x.f === f) }); c.set(f.ano, (c.get(f.ano) || 0) + 1); } } for (const [k, v] of [['nasc', 'nasceu'], ['morte', 'morreu']]) { const z = p[k], q = z?.ano && z.lugar && porPos.get(p.pos).find(o => o.lug.slug === z.lugar); if (q) { fatosAno.push({ ano: z.ano, n: z.ano * 1e4 + 9e3, pos: p.pos, f: { texto: k === 'nasc' ? (/^batizad/.test(z.texto) ? 'É batizado.' : 'Nasce.') : 'Morre.' }, q, vi: true }); c.set(z.ano, (c.get(z.ano) || 0) + 1); } } }
     fatosAno.sort((x, y) => x.n - y.n);
     s.setAttribute('viewBox', `0 0 ${w} 44`); s.innerHTML = [...c].map(([y, n]) => `<path d="M${n1(X(y))} 17v${-Math.min(13, 3 + n * 2)}"/>`).join('') + Array.from({ length: 60 }, (_, i) => 1000 + i * (b - a > 120 ? 50 : 20)).filter(y => y >= a && y <= b).map(y => `<path class="g" d="M${n1(X(y))} 17v7"/><text x="${n1(X(y))}" y="39" text-anchor="middle">${y}</text>`).join('');
     falaTempo();
@@ -758,7 +758,7 @@ const mapa = (() => {
     <li><svg class="amostra bolaM" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.4" class="mHalo aprox"/></svg>Lugar com ponto aproximado</li>
     <li><svg class="amostra bolaM" viewBox="0 0 18 18" aria-hidden="true"><rect x="5" y="5" width="8" height="8" class="mPapel"/></svg>Lugar que só tem papel</li>
     <li><svg class="amostra bolaM t0" viewBox="0 0 30 18" aria-hidden="true"><path d="M2 14Q12 2 24 7L22.600 8.500Q12 4 2 14z" class="fitaL"/><path d="M29 9.500 20.500 10l2.600-6.200z" class="fitaL"/></svg>Caminho, na ordem dos papéis</li></ul>
-    ${innerWidth >= 1440 ? '' : `<ul class="tint">${RAMOS_SIM.map(r => `<li class="t${r}"><i></i>${esc(RAMOS[r].nome)}</li>`).join('')}</ul>`}<p class="mFonte">${celular() ? 'Quem está vivo não aparece no mapa. ' : ''}Contorno: Natural Earth.</p>`;
+    ${innerWidth >= 1440 ? '' : `<ul class="tint">${RAMOS_SIM.map(r => `<li class="t${r}"><i></i>${esc(RAMOS[r].nome)}</li>`).join('')}</ul>`}<p class="mFonte">${celular() && !FAM.com_vivos ? 'Quem está vivo não aparece no mapa. ' : ''}Contorno: Natural Earth.</p>`;
   obj._ = { est, get pares() { return pares; }, get lugs() { return lugs; }, get regs() { return regs; }, get viagens() { return viagens; }, get fora() { return fora; }, porPos: p => porPos.get(p), relacao, viaja, poeAno, comecaTempo };
   return obj;
 })();

@@ -86,7 +86,9 @@ const arvore = {
     const fa = Math.min(f * .86, ...an.map(x => (w - 8) / largura(x, false))), H = q.l.length * f * LH + an.length * fa * 1.15 + (an.length ? 2 : 0), t = S('g', { class: `rot t${tr} n-${c.nivel}` });
     q.l.forEach((l, i) => t.append(S('text', { x: 0, y: n2(-CY / 2 - H / 2 + i * f * LH + f * .86), 'font-size': f, 'text-anchor': 'middle' }, l)));
     an.forEach((x, i) => t.append(S('text', { x: 0, y: n2(-CY / 2 + H / 2 - fa * .2 - (an.length - 1 - i) * fa * 1.15), 'font-size': n2(fa), 'text-anchor': 'middle', class: 'an' }, x)));
-    e.append(t); return e;
+    e.append(t);
+    const pais = paisDe(pos); if (pais) e.append(S('g', { transform: `translate(${-w / 2 + 6} ${-CY - 6})` }, bandeira(pais))); // montada na borda de cima, longe do nome
+    return e;
   },
 
   meioFio(pos, P) { // do cartão do pai ou da mãe até o meio do casal

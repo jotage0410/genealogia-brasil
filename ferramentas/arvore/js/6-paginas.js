@@ -10,10 +10,10 @@ function listaDuvidas() {
   const it = [];
   for (const [f] of PES) {
     if (ePista(f) || ePonteiro(f) || acimaDePonteiro(f)) continue;
-    const ps = [2 * f, 2 * f + 1].filter(q => PES.has(q) && !VIVOS.has(q) && !firme(q));
+    const ps = [2 * f, 2 * f + 1].filter(q => PES.has(q) && !OCULTOS.has(q) && !firme(q));
     if (!ps.length) continue;
     const pista = ps.some(ePista), dep = ps.filter(q => !ePista(q)).reduce((a, q) => a + 1 + pendurados(q), 0);
-    it.push({ f, ps, pista, dep, peso: pista ? 4.5 : VIVOS.has(f) ? dep / 20 : dep });
+    it.push({ f, ps, pista, dep, peso: pista ? 4.5 : OCULTOS.has(f) ? dep / 20 : dep });
   }
   return it.sort((a, b) => b.peso - a.peso || ger(a.f) - ger(b.f) || a.f - b.f);
 }
@@ -21,7 +21,7 @@ const doc1 = (slug, txt) => DOCS.has(slug) ? `<a href="#" class="lk" data-doc="$
 const semTitulo = q => { const t = PES.get(q)?.titulo, n = nome(q); return t && n.startsWith(t + ' ') ? n.slice(t.length + 1) : n; };
 const tituloDuv = x => x.pista ? `Quem ${x.ps.length > 1 ? 'são os pais' : x.ps[0] % 2 ? 'é a mãe' : 'é o pai'} de ${T(semTitulo(x.f))}?` : `${x.ps.length > 1 ? 'Os pais' : x.ps[0] % 2 ? 'A mãe' : 'O pai'} de ${T(semTitulo(x.f))}`;
 function htmlGuardar() {
-  const l = [...PES.keys()].filter(q => !VIVOS.has(q) && !acimaDePonteiro(q) && nivel(q) === 'certo' && passoDe(q).falta).sort((a, b) => a - b), g = new Map();
+  const l = [...PES.keys()].filter(q => !OCULTOS.has(q) && !acimaDePonteiro(q) && nivel(q) === 'certo' && passoDe(q).falta).sort((a, b) => a - b), g = new Map();
   for (const q of l) { const k = passoDe(q).falta; if (!g.has(k)) g.set(k, []); g.get(k).push(q); }
   return l.length ? `<section class="ln extra"><b class="mg">Papéis</b><article><h3>Certos para a família, sem a foto do papel</h3><p>Aqui não há dúvida de parentesco. O papel serve para guardar e para abrir a geração de cima.</p>${[...g].map(([k, qs]) => `<div class="guardar"><p class="quem">${qs.map(q => chipPessoa(q)).join('')}</p><p>${T(k)}</p></div>`).join('')}</article></section>` : '';
 }
@@ -111,7 +111,7 @@ function eventos() {
   for (const d of DOCS.values()) if (d.ano) ev.push({ ano: d.ano, data: d.data, doc: d, titulo: d.titulo, gente: [...new Set((d.papeis || []).map(x => x.pos))].filter(q => PES.has(q) && !FORA.has(q) && !acimaDePonteiro(q)), lugar: d.lugar });
   const vistos = new Map();
   for (const p of D.pessoas) {
-    if (VIVOS.has(p.pos) || ePonteiro(p.pos) || acimaDePonteiro(p.pos)) continue;
+    if (OCULTOS.has(p.pos) || ePonteiro(p.pos) || acimaDePonteiro(p.pos)) continue;
     const temDoc = (ano, r) => [...DOCS.values()].some(d => d.ano === ano && (d.papeis || []).some(x => x.pos === p.pos && r.test(x.papel)));
     for (const f of p.fatos || []) if (f.ano && !(f.docs || []).some(k => DOCS.has(k))) {
       const k = f.ano + '|' + f.texto; if (vistos.has(k)) { vistos.get(k).gente.push(p.pos); continue; }
@@ -166,7 +166,7 @@ $('#aba-tempo').addEventListener('pointermove', e => {
 
 /* ---------- Resumo ---------- */
 function pagResumo() {
-  const gente = [...PES.keys()].filter(q => !ePista(q) && !acimaDePonteiro(q)), pistas = [...PES.keys()].filter(q => ePista(q) && !acimaDePonteiro(q)), passos = gente.filter(q => q > 1 && !VIVOS.has(q));
+  const gente = [...PES.keys()].filter(q => !ePista(q) && !acimaDePonteiro(q)), pistas = [...PES.keys()].filter(q => ePista(q) && !acimaDePonteiro(q)), passos = gente.filter(q => q > 1 && !OCULTOS.has(q));
   const repetidas = gente.filter(ePonteiro);
   const unicas = gente.length - repetidas.length;
   const nv = ['provado', 'certo', 'provavel', 'familia'].map(n => [n, passos.filter(q => nivel(q) === n).length]), firmes = nv[0][1] + nv[1][1];
