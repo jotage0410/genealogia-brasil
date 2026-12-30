@@ -34,6 +34,12 @@ Testado em 28/12/2026. O grupo recolhido fez uma fonte parar na ficha do irmão;
 - Anexe também aos outros citados: pais, cônjuge.
 - Papel lido só no índice entra com esse aviso.
 - **A data da fonte só grava se você escolher a sugestão.** Sem data, a lista de fontes e a linha do tempo desarrumam. No campo “Data do evento”, digite a data, clique na sugestão que aparece embaixo e só então em “Salvar”; depois confira a coluna “Data” na aba Fontes. Exemplo inventado: na fonte de Bento Jatobá, digite “1850” e clique na sugestão “1850”. Salvar direto parece dar certo, mas a data não fica. Testado em várias fontes, em 28/12/2026. Dica de [uaijoaopaulo](https://github.com/uaijoaopaulo), no [PR 126](https://github.com/jotage0410/genealogia-brasil/pull/126).
+- **No modo navegador, releia o campo antes de salvar.** O texto posto por script pode aparecer na tela e voltar vazio, por causa do próprio formulário ou de extensão de correção, como o Grammarly.
+  1. Preencha o campo e leia o valor de novo.
+  2. Sumiu? Ponha o foco no campo, selecione tudo e insira com `document.execCommand('insertText', false, texto)`.
+  3. Leia outra vez, salve e reabra a ficha para ver se o texto ficou.
+
+  Exemplo inventado: o motivo "Batismo de Rita Curió, 1850" some do campo; com o passo 2, fica. *Engana:* `execCommand` é antigo e um navegador novo pode deixar de aceitar; não testei fora do Chrome. Testado em 29/12/2026, criando fontes e anotações, com as fichas reabertas depois. Dica de [marcosteixeira](https://github.com/marcosteixeira).
 
 ### Uma fonte para a família inteira
 Lista de navio, de hospedaria ou de censo nomeia a família toda. Criar a mesma fonte em cada ficha espalha cópias, e um conserto depois teria de ser feito em todas. Crie uma vez e anexe a cada pessoa:
@@ -90,6 +96,17 @@ Exemplo inventado: a ficha de Rita Curió tem 7 fontes e nota "Médio". Faltam o
 
 ## Diário
 Uma linha por mudança salva: número, dia, ficha, mudança, **valor de antes**, fonte. É o que permite desfazer. "Últimas alterações" no site também mostra quem mudou e deixa restaurar.
+
+### O que a pesquisa achou e ainda não está lá
+`python3 ferramentas/lancar.py` compara a árvore e os papéis guardados com o diário e diz, pessoa por pessoa, o que falta levar. Não entra no site: só prepara.
+
+1. `lancar.py` mostra a fila, com o provado separado do provável.
+2. `lancar.py ficha "Bento Jatobá"` dá o texto de cada campo: título da fonte, citação, data por extenso, lugar, motivo e o que marcar. Quem prefere fazer sozinho usa `lancar.py pagina`, que tem um botão de copiar em cada campo.
+3. Entrou no site? `lancar.py feito "Bento Jatobá" D1 F1 --antes "por volta de 1850"` escreve a linha no diário.
+
+Serve também depois. O nascimento de Bento entrou como "por volta de 1850" e hoje apareceu o batismo, com o dia? O item volta para o começo da fila, com o que está no site e o que deve ficar.
+
+*Engana* porque ele só sabe o que está no diário. O que outro parente já pôs na ficha aparece como se faltasse: abra a ficha antes e tire da fila com `--ja-estava`. Papel guardado entra pelo nome e pela época, e pode ser de um homônimo.
 
 ## Conferência
 Reabra as fichas no fim, com nome, datas e número de fontes, e compare com o diário. "Ver parentesco" mostra o caminho inteiro até você: é o jeito mais rápido de saber se a linha está ligada.

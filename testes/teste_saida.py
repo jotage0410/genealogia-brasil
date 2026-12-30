@@ -50,6 +50,15 @@ class Acentos(unittest.TestCase):
             self.assertEqual(codigo, 0, erro.decode("utf-8", "replace"))
             self.assertIn("histórias", saida.decode("utf-8"))
 
+    def test_indice_roda_em_modo_isolado(self):
+        """A ajuda do indice_apeb.py manda rodar com "python3 -I", que tira a pasta do script do caminho."""
+        with tempfile.TemporaryDirectory() as t:
+            entrada = Path(t) / "indice.txt"
+            entrada.write_text("1 TRIBUNAL DA RELACAO INVENTARIO 5 10 20\n1850 BENTO JATOBA RITA CURIO\nVILA INVENTADA 30 1\n", "utf-8")
+            codigo, saida, erro = self.roda("-I", FERRAMENTAS / "indice_apeb.py", entrada, "--busca", "JATOBA")
+            self.assertEqual(codigo, 0, erro.decode("utf-8", "replace"))
+            self.assertIn("BENTO JATOBA", saida.decode("utf-8"))
+
     def test_programa_de_pdf_e_lido_em_utf8(self):
         with mock.patch.object(pdf_texto.subprocess, "run") as chamada, \
              mock.patch.object(pdf_texto.shutil, "which", return_value="/usr/bin/pdfinfo"):
