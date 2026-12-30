@@ -99,6 +99,23 @@ async function testa(b, arq, [tela, width, height]) {
   const temPista = await p.evaluate(() => [...PES.keys()].some(q => ePista(q))); await esp(300);
   if (temPista) ok(chaves[3] < chaves[2] || chaves[4] >= chaves[2], 'esconder as pistas não tirou ninguém da árvore');
 
+  // a caixa do sobrinho leva a chave do irmão, mas a dica do mouse tem de dizer o nome do sobrinho
+  const dicas = await p.evaluate(async () => {
+    const abertos = estado.irmaos, vivos = estado.esconder, r = []; if (!abertos) $('#bIrmaos').click(); await new Promise(f => setTimeout(f, 400));
+    const le = e => { e.dispatchEvent(new PointerEvent('pointermove', { bubbles: true, pointerType: 'mouse', clientX: 200, clientY: 200 })); return dica.textContent; };
+    for (const some of [false, true]) {
+      estado.esconder = some;
+      for (const e of $$('#svgArvore .irm:not(.par)')) {
+        const x = doIrm(e.dataset.irm); if (x.desc) continue;
+        const f = e.classList.contains('filho') ? x.filhos[e.dataset.filho] : null, t = le(e);
+        if (!t.startsWith(nomeIrm(f || x)) || e.classList.contains('filho') && !(f && t.includes(` de ${nomeIrm(x)}`))) r.push(t);
+      }
+    }
+    const n = $$('#svgArvore .irm.filho[data-filho]').length; estado.esconder = vivos; escondeDica(); if (!abertos) $('#bIrmaos').click(); return { n, r };
+  });
+  ok(!dicas.r.length, `arvore: a dica do mouse não é de quem está na caixa: ${dicas.r.slice(0, 3).join(' | ')}`);
+  if (!args.length) ok(dicas.n, 'arvore: o exemplo ficou sem sobrinho para conferir a dica');
+
   // o irmão só tem o resumo, e a dúvida da data está nele: nascimento, se é "cerca de", morte e limite da morte
   const duvida = (await p.evaluate(() => ['cerca de 1859 a 1921', 'cerca de 1859, morreu antes de 1921', 'nasceu em 1859, morreu por volta de 1921', 'batizada por volta de 1859, morreu antes de 1921', 'batizada em 1859, morreu em 1921'].map((anos, i) => {
     const v = datas.confere().vidaIrm({ pos: 2, i: `teste${i}`, anos }), a = t => t == null ? '-' : Math.floor(t); return [a(v.nasc), v.nascTipo === 'cerca', a(v.morte), a(v.alto)].join(' ');

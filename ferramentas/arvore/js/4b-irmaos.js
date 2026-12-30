@@ -192,7 +192,7 @@ function desenhaIrm(pos, z) {
     const l = q.perto ? (q.w - (f.length - 1) * 4) / f.length : IL, passo = l + (q.perto ? 4 : IC), y0 = q.perto ? -CY + q.h : 0, y1 = q.perto ? y0 + 6 : SOBE, ym = q.perto ? y0 + 3 : SOBE - BARRA;
     const xs = f.map((_, i) => q.cx + (i - (f.length - 1) / 2) * passo);
     g.append(S('path', { class: 'trave', d: `M${n2(q.cx)} ${y0}V${ym}M${n2(Math.min(q.cx, ...xs))} ${ym}H${n2(Math.max(q.cx, ...xs))}` + xs.map(x => `M${n2(x)} ${ym}V${y1}`).join('') }));
-    f.forEach((x, i) => g.append(caixaIrm(x, xs[i], y1, q.perto ? -y1 : CY, k, 'filho', l)));
+    f.forEach((x, i) => { const c = caixaIrm(x, xs[i], y1, q.perto ? -y1 : CY, k, 'filho', l); c.setAttribute('data-filho', i); g.append(c); });
   }
   const p = S('g', { class: 'pilula', 'data-pilula': pos }, S('title', {}, `${L ? 'Fechar' : 'Mostrar'} os irmãos de ${nome(pos)}`));
   if (L) {
@@ -218,6 +218,8 @@ function alternaIrm(pos) {
   if (!mostraIrm(pos) && !estado.irmX.delete(pos)) estado.irmX.add(pos);
   arvore.desenha('muda', pos); avisa(`Irmãos de ${nome(pos)} ${irmAberto(pos) ? 'abertos' : 'fechados'}`);
 }
+/* A caixa do sobrinho abre a ficha do irmão, mas a dica do mouse é dele */
+const htmlDicaFilho = (f, x) => `<b>${esc(nomeIrm(f))}</b><span>${f.sexo === 'F' ? 'Filha' : 'Filho'} de ${esc(nomeIrm(x))}${anosIrm(f) ? ', ' + esc(anosIrm(f)) : ''}</span>`;
 function htmlDicaIrm(x) { if (x.desc) return `<b>${esc(nomeIrm(x))}</b><span>${T(relDesc(x))} de ${T(nome(1))}${anosIrm(x) ? ', ' + esc(anosIrm(x)) : ''}</span>`; return x.epar ? `<b>${esc(nomeIrm(x))}</b><span>${T(`Teve filhos com ${nome(x.pos)}${x.nivel === 'provado' ? '' : ', ' + NIVEIS[x.nivel].rot.toLowerCase()}`)}</span>` : `<b>${esc(nomeIrm(x))}</b><span>${T(maiuscula(relIrm(x)))} de ${T(nome(x.pos))}${anosIrm(x) ? ', ' + esc(anosIrm(x)) : ''}</span>`; }
 
 const botaoIrm = (x, sub = '') => `<p class="parente"><button type="button" class="lk" data-irm="${x.pos}:${x.i}">${esc(nomeIrm(x))}</button>${sub ? `<small>${sub}</small>` : ''}</p>`;

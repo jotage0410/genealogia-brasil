@@ -15,7 +15,7 @@ function ligaPalco(v) {
       return;
     }
     const irm = e.target.closest?.('[data-irm]'), xi = irm && doIrm(irm.dataset.irm);
-    if (xi) { v.apaga(); mostraDica(htmlDicaIrm(xi), e.clientX, e.clientY); v.dicaIrm = true; return; }
+    if (xi) { const f = xi.filhos?.[irm.dataset.filho]; v.apaga(); mostraDica(f ? htmlDicaFilho(f, xi) : htmlDicaIrm(xi), e.clientX, e.clientY); v.dicaIrm = true; return; }
     if (v.dicaIrm) { v.dicaIrm = false; escondeDica(); }
     const c = cela(e), pos = c ? +c.dataset.pos : 0, info = pos && v.C.get(pos);
     if (!info || info.tipo === 'vazia') { v.apaga(); return; }
