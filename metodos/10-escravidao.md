@@ -16,7 +16,7 @@ Em 14 de dezembro de 1890, um despacho de Rui Barbosa mandou destruir os papéis
 | **Casamento e óbito** | nação ou lugar de origem, idade, senhor |
 | **Inventário do senhor** | lista com nome, idade, ofício, valor e, às vezes, mãe e filhos juntos |
 | **Matrícula de 1872 e de 1887** | nome, cor, idade, filiação, aptidão. Procure anexada a inventários e escrituras |
-| **Carta de liberdade** | nos livros de notas. Diz quem libertou, por quê, se foi paga, e às vezes mãe e filhos |
+| **Carta de liberdade** | nos livros de notas. Diz quem libertou, por quê, se foi paga, e às vezes mãe e filhos. As de Porto Alegre têm resumo que se busca pelo nome: [Rio Grande do Sul](../fontes/rio-grande-do-sul.md#cartas-de-alforria-de-porto-alegre-1748-a-1888-pelo-nome-do-senhor) |
 | **Compra e venda** | nos livros de notas |
 | **Ação de liberdade** | a pessoa fala, conta a vida e chama testemunhas |
 | **Testamento** | liberta, deixa terra ou lembrança |
@@ -59,6 +59,7 @@ Para quem obteve liberdade antes da emancipação, consulte as [alforrias de 183
 ## Cuidado
 - **Sobrenome do senhor não é parentesco.** Muita gente libertada adotou esse sobrenome. Outras, um nome de devoção: de Jesus, dos Santos, da Conceição.
 - **O sobrenome pode vir inteiro ou pela metade.** Quem saiu da casa dos Jatobá Curió pode ser "Rita Jatobá Curió" num batismo e "Rita Curió" no óbito. Para saber se é a mesma, compare o cônjuge e os compadres. Só o nome não basta: outras pessoas da mesma casa usavam o mesmo sobrenome.
+- **O índice pode dar ao liberto o nome do senhor.** Achou no índice um casamento que não encaixa na família? Abra a imagem. Exemplo inventado: o índice diz "Bento Jatobá casou em 1835", e a imagem diz "Antônio Jatobá, preto forro, escravo que foi do falecido Bento Jatobá". O noivo é Antônio. O nome depois de "escravo que foi de" é o do senhor, e "falecido" ajuda a datar a morte dele. Serve também ao contrário: para achar um liberto, procure no índice pelo nome completo do senhor. Visto em 29/12/2026, em um casamento de 1835 no FamilySearch, na imagem. Foi um caso só, então não sabemos se é comum. Dica de [bruschu](https://github.com/bruschu).
 - Pai em branco no batismo não quer dizer que era o senhor. Só diga se um papel disser.
 - "Nação" (Mina, Angola, Nagô, Jeje) era o nome dado por quem vendia ou batizava. Pode ser o porto, não o povo.
 - Memória da família sobre escravidão é valiosa. Anote quem contou. Só vai para a árvore pública se a família quiser.

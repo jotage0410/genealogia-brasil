@@ -329,7 +329,7 @@ def da_arvore(pasta, indice=(), diario=(), hoje=HOJE):
             if fato == "casamento":
                 if pos == 1 or a.e_fora(par) or a.dono(par) in a.vivas:
                     continue
-                if par in a.p and pos > par:  # o casamento é um papel só, dos dois
+                if par in a.p and a.dono(par) == par and pos > par:  # o casamento é um papel só, dos dois
                     dela["papeis"][fato] = casamentos.get(par, "")
                     continue
             de, ate, como, lugar = janela(a, pos, fato)
@@ -406,7 +406,7 @@ def resumo(r):
     posicoes = {p["pos"] for p in r["pessoas"]}
     for fato in FATOS:
         # o casamento é um papel só para os dois: conta uma vez
-        s = [p["papeis"][fato] for p in r["pessoas"] if p["papeis"].get(fato) and not (fato == "casamento" and p["pos"] % 2 and p["pos"] - 1 in posicoes)]
+        s = [p["papeis"][fato] for p in r["pessoas"] if p["papeis"].get(fato) and not (fato == "casamento" and p["pos"] is not None and p["pos"] % 2 and p["pos"] - 1 in posicoes)]
         if s:
             linhas.append(f"  {fato:<11} {s.count('tem')} de {len(s)} em casa" + (f", {s.count('indice')} só no índice" if "indice" in s else ""))
     if r.get("sem_data"):

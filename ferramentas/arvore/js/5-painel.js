@@ -2,21 +2,21 @@
 const painel = $('#painel');
 let voltaFoco = null;
 
-const chipPessoa = (pos, extra = '') => `<button type="button" class="pessoa t${ramo(pos)}" data-abre="${pos}">${pos > 1 && !VIVOS.has(pos) ? amostra(nivel(pos), ramo(pos)) : ''}<span>${T(nome(pos))}</span>${extra ? `<small>${extra}</small>` : ''}</button>`;
+const chipPessoa = (pos, extra = '') => `<button type="button" class="pessoa t${ramo(pos)}" data-abre="${pos}">${pos > 1 && !OCULTOS.has(pos) ? amostra(nivel(pos), ramo(pos)) : ''}<span>${T(nome(pos))}</span>${extra ? `<small>${extra}</small>` : ''}</button>`;
 const miniDoc = d => `<button type="button" class="mini" data-doc="${esc(d.slug)}">${foto(d) ? `<img src="${foto(d)}" alt="" loading="lazy" decoding="async">` : '<i class="semfoto" aria-hidden="true"></i>'}<span>${T(d.titulo)}<small>${T([dataBonita(d.data), foto(d) ? '' : 'sem foto aqui'].filter(Boolean).join(', '))}</small></span></button>`;
 const bloco = (tit, corpo, cls = '') => corpo ? `<section class="bl ${cls}"><h3>${tit}</h3>${corpo}</section>` : '';
 const paras = l => (l || []).filter(Boolean).map(x => `<p>${T(x)}</p>`).join('');
 const passoFala = pos => `${T(nome(pos))}, ${pos % 2 ? 'mãe' : 'pai'} de ${T(nome(pos >> 1))}`;
 
 function htmlCaminho(pos) {
-  const e = eloFraco(pos), c = caminho(pos); if (c.filter(q => !VIVOS.has(q)).length < 2) return ''; // um passo só: a caixa do nível já diz
+  const e = eloFraco(pos), c = caminho(pos); if (c.filter(q => !OCULTOS.has(q)).length < 2) return ''; // um passo só: a caixa do nível já diz
   let s = '';
   if (!e) s = '<p>Este caminho está firme: cada passo tem registro lido ou é certeza da família.</p>';
   else {
     const n = nivel(e.pos), proprio = e.pos === pos;
     s = `<p class="fraco">${firme(pos) ? `O passo ${eMulher(pos) ? 'dela' : 'dele'} até ${eMulher(pos >> 1) ? 'a filha' : 'o filho'} está firme, mas o caminho todo não está. ` : ''}O elo mais fraco daqui até ${T(ateRaiz())} é ${proprio ? 'este mesmo' : `<a href="#" class="lk" data-abre="${e.pos}">${passoFala(e.pos)}</a>`}. Nível: ${NIVEIS[n].rot.toLowerCase()}.${e.todos.length > 1 ? ` No caminho há ${e.todos.length} passos por provar.` : ''}</p>`;
   }
-  const li = q => `<li><button type="button" data-abre="${q}"${q === pos ? ' aria-current="true"' : ''}>${VIVOS.has(q) ? '<i class="ponto"></i>' : amostra(nivel(q), ramo(q))}<span>${T(nome(q))}<small>${esc(grau(q))}${VIVOS.has(q) ? '' : ', ' + NIVEIS[nivel(q)].rot.toLowerCase()}</small></span></button></li>`;
+  const li = q => `<li><button type="button" data-abre="${q}"${q === pos ? ' aria-current="true"' : ''}>${OCULTOS.has(q) ? '<i class="ponto"></i>' : amostra(nivel(q), ramo(q))}<span>${T(nome(q))}<small>${esc(grau(q))}${OCULTOS.has(q) ? '' : ', ' + NIVEIS[nivel(q)].rot.toLowerCase()}</small></span></button></li>`;
   return bloco(`Caminho até ${T(ateRaiz())}`, `${s}<details><summary>Ver os ${c.length} passos</summary><ol class="caminho">${c.map(li).join('')}</ol></details>`);
 }
 
@@ -52,10 +52,10 @@ function htmlImplexo(pos) {
 }
 
 function htmlPessoa(pos) {
-  const p = PES.get(pos), vivo = VIVOS.has(pos), n = nivel(pos), ps = passoDe(pos), tr = ramo(pos);
+  const p = PES.get(pos), vivo = OCULTOS.has(pos), n = nivel(pos), ps = passoDe(pos), tr = ramo(pos);
   const cab = `<header class="pcab t${tr}">
     ${p.titulo && !vivo ? `<p class="titulo">${T(p.titulo)}</p>` : ''}
-    <h2 tabindex="-1">${T(vivo && estado.esconder ? ESCONDIDO : p.nome)}</h2>
+    <h2 tabindex="-1">${T(VIVOS.has(pos) && estado.esconder ? ESCONDIDO : p.nome)}</h2>
     ${vivo ? `<p class="anosP">${eMulher(pos) ? 'Viva' : 'Vivo'}</p>` : p.anos ? `<p class="anosP">${T(maiuscula(p.anos))}</p>` : ''}
     <p class="par">${esc(parentesco(pos))}.</p></header>`;
   if (vivo) return cab + `<div class="corpo"><p class="nota">De quem está vivo a página só mostra o nome e a família.</p>${htmlImplexo(pos)}${htmlFamilia(pos)}</div>`;
@@ -63,8 +63,8 @@ function htmlPessoa(pos) {
       <p>${T(ps.por_que || NIVEIS[n].diz)}</p>
       ${ps.contra ? `<h4>O que pesa contra</h4><p>${T(ps.contra)}</p>` : ''}${ps.falta ? `<h4>${n === 'certo' ? 'Papel para guardar' : 'O que falta'}</h4><p>${T(ps.falta)}</p>` : ''}
       <p class="passo">Isto vale para o passo entre ${T(primeiro(pos))} e ${eMulher(pos >> 1) ? 'a filha' : 'o filho'}, ${T(nome(pos >> 1))}.</p></div></div>`;
-  const nasc = [['Nasceu', p.nasc], ['Morreu', p.morte]].filter(x => x[1] && x[1].texto).map(([a, b]) => `<div><dt>${a}</dt><dd>${T(b.texto)}</dd></div>`).join('');
-  const outros = (p.outros_nomes || []).length ? `<div><dt>Também aparece como</dt><dd>${p.outros_nomes.map(T).join('<br>')}</dd></div>` : '';
+  const nasc = [['Nasceu', p.nasc], ['Morreu', p.morte]].filter(x => x[1] && x[1].texto).map(([a, b]) => `<div><dt>${a}</dt><dd>${a === 'Nasceu' && paisDe(pos) ? bandeiraH(paisDe(pos)) + ' ' : ''}${T(b.texto)}</dd></div>`).join('');
+  const outros = outrosNomes(pos).length ? `<div><dt>Também aparece como</dt><dd>${outrosNomes(pos).map(T).join('<br>')}</dd></div>` : '';
   const fatos = [...(p.fatos || [])].sort((a, b) => (a.ano || 9999) - (b.ano || 9999)).map(f => {
     const ds = (f.docs || []).map(k => DOCS.get(k)).filter(Boolean), fd = ds.find(foto);
     return `<li><b>${f.ano ?? '?'}${diaMes(f.data) ? `<small>${esc(diaMes(f.data))}</small>` : ''}</b><div>${fd ? `<button type="button" class="selo" data-doc="${esc(fd.slug)}" aria-label="Abrir o papel: ${T(fd.titulo)}"><img src="${foto(fd)}" alt="" loading="lazy"></button>` : ''}<p>${T(f.texto)}</p>${f.lugar && LUG.has(f.lugar) ? `<a href="#" class="lk lug" data-lugar="${esc(f.lugar)}">${T(lugarNome(f.lugar))}</a>` : ''}${ds.map(d => `<a href="#" class="lk" data-doc="${esc(d.slug)}">Ver o papel</a>`).join('')}</div></li>`;

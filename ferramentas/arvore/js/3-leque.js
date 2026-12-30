@@ -40,7 +40,7 @@ const leque = {
 
   monta() {
     const s = this.svg, d = S('defs');
-    for (const r of [0, 4, 5, 6, 7]) d.append(S('pattern', { id: 'lq' + r, width: 5, height: 5, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' }, S('rect', { width: 5, height: 5, fill: '#fff' }), S('rect', { width: 1.5, height: 5, class: `t${r} risca` })));
+    for (const r of [0, 4, 5, 6, 7]) d.append(S('pattern', { id: 'lq' + r, width: 5, height: 5, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' }, S('rect', { width: 5, height: 5, fill: 'var(--papel)' }), S('rect', { width: 1.5, height: 5, class: `t${r} risca` })));
     s.append(d);
     s.setAttribute('aria-label', 'Árvore em leque. Use as setas para andar, Enter para abrir a pessoa e espaço para abrir o leque a partir dela.');
     this.g = S('g', { class: 'mundo' });
@@ -257,7 +257,13 @@ const leque = {
     return null;
   },
   escreve(pos, z, k) {
-    const b = this.cabeTexto(pos, z, k), e = S('g', { class: `rot t${ramo(pos)} n-${this.C.get(pos).nivel}` }); if (!b) return e;
+    const pais = paisDe(pos), bw = pais && Math.max(11, Math.min(24, this.corpo(this.rel(pos), (z.r1 - z.r0) * k))), curvo = this.curva(this.rel(pos)), tira = pais ? (curvo ? bw / 1.5 : bw) + 5 : 0; // a bandeira fica com uma tira na ponta da casa
+    const zb = pais && { ...z, r1: z.r1 - tira / k }, cabe = pais && (z.a1 - z.a0) * RAD * zb.r1 * k - (z.e0 + z.e1) * k > (curvo ? bw : bw / 1.5) + 3, b0 = this.cabeTexto(pos, z, k), b1 = cabe && this.cabeTexto(pos, zb, k);
+    const bt = b1 && b1.l.join(' ').length >= (b0?.l.join(' ').length || 0) && b1, b = bt || b0, e = S('g', { class: `rot t${ramo(pos)} n-${this.C.get(pos).nivel}` });
+    const poe = (r, a, rot, w) => { const [x, y] = this.pt(r, a); e.append(S('g', { transform: `translate(${n2(x)} ${n2(y)}) rotate(${n2(rot)}) translate(${n2(-w / 2)} ${n2(-w / 3)})` }, bandeira(pais, w))); };
+    const naBorda = () => { const a = (z.a0 + z.a1) / 2; poe(z.r1, a, this.deitado ? -a : 90 - a, Math.max(5, Math.min(11, (z.a1 - z.a0) * RAD * z.r1 * k - 2)) / k); }; // sem lugar ao lado do nome: pequena, na borda de fora
+    if (!b && pais) naBorda();
+    if (!b) return e;
     const { modo, l, al } = b, f = b.f / k, fa = b.fa / k, lh = b.lh / k, la = b.la / k, H = b.H / k, am = (z.a0 + z.a1) / 2 + ((Math.asin(z.e0 / z.r1) - Math.asin(z.e1 / z.r1)) / 2) / RAD, rm = b.cr / k;
     e.dataset.txt = l.join('|') + al.join('|'); if (b.leve) e.classList.add('leve');
     if (modo === 'raio') {
@@ -273,6 +279,10 @@ const leque = {
       };
       l.forEach((s, i) => linha(s, rm + H / 2 - i * lh - f * .84, f, i));
       al.forEach((s, i) => linha(s, rm + H / 2 - l.length * lh - i * la - fa * .88, fa, 'a' + i, 'an'));
+    }
+    if (pais) {
+      const txt = S('g', { transform: e.getAttribute('transform') }, ...e.childNodes); e.removeAttribute('transform'); e.append(txt);
+      if (bt) poe(z.r1 - (tira / 2 + 1.5) / k, am, curvo || this.deitado ? 90 - am : am > 90 ? 180 - am : -am, bw / k); else naBorda();
     }
     return e;
   },
@@ -343,7 +353,7 @@ const leque = {
     else {
       if (anos(p) && pos > 1) lin.push([anos(p)]);
       if (pos > 1) lin.push([maiuscula(grau(pos)) + daRaiz() + (lado(pos) ? ', ' + lado(pos) : '')]);
-      if (pos > 1 && !VIVOS.has(pos)) lin.push([NIVEIS[nivel(pos)].rot, nivel(pos)]);
+      if (pos > 1 && !OCULTOS.has(pos)) lin.push([NIVEIS[nivel(pos)].rot, nivel(pos)]);
       if (pos === 1) lin.push(['Clique em um nome', '', 'dc'], ['para saber mais', '', 'dc']);
     }
     const al = fl * 1.24, pe = RR > 145 ? 22 : 11; let bom = null, y0 = 0;
@@ -528,10 +538,10 @@ const leque = {
   /* ---- Escolher no celular: um cartão embaixo, com o leque ainda à vista ---- */
   escolhe(pos) { estado.sel = pos; estado.irm = null; this.cartaoPoe(pos); acende(this, 0); this.traz(pos); avisa(rotuloFala(pos)); },
   cartaoPoe(pos) {
-    const p = PES.get(pos), viv = VIVOS.has(pos);
+    const p = PES.get(pos), viv = OCULTOS.has(pos);
     this.cartao.className = 'lq-fora t' + ramo(pos); this.cartao.setAttribute('aria-label', nome(pos));
     this.cartao.innerHTML = `<button type="button" class="x" aria-label="Fechar">Fechar</button><h2>${T(nome(pos))}</h2>
-      <p>${[anos(p), pos > 1 ? maiuscula(grau(pos)) + daRaiz() + (lado(pos) ? ', ' + lado(pos) : '') : ''].filter(Boolean).map(esc).join('<br>')}</p>${pos > 1 && !viv ? `<p class="nv">${this.amostraL(nivel(pos), ramo(pos))}${NIVEIS[nivel(pos)].rot}</p>` : ''}
+      <p>${[anos(p), pos > 1 ? maiuscula(grau(pos)) + daRaiz() + (lado(pos) ? ', ' + lado(pos) : '') : ''].filter(Boolean).map(esc).join('<br>')}${paisDe(pos) ? `<br>${bandeiraH(paisDe(pos))} ${paisDe(pos)}` : ''}</p>${pos > 1 && !viv ? `<p class="nv">${this.amostraL(nivel(pos), ramo(pos))}${NIVEIS[nivel(pos)].rot}</p>` : ''}
       <div class="ac"><button type="button" class="bt" data-mais="${pos}">Saber mais</button>${pos !== this.raiz && this.temPais(pos) ? `<button type="button" class="bt" data-raiz="${pos}">Abrir o leque daqui</button>` : ''}</div>`;
     this.cartao.hidden = false; document.body.classList.add('com-cartao');
   },
@@ -590,10 +600,10 @@ const leque = {
   /* ---- Legenda ---- */
   amostraL(n, r = 0) {
     const id = 'aq' + (++nAm);
-    return `<svg class="amostra-l t${r}" viewBox="0 0 30 18" aria-hidden="true">${n === 'pista' ? `<defs><pattern id="${id}" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#fff"/><rect width="1.5" height="5" class="t${r} risca"/></pattern></defs>` : ''}${n === 'falta' ? '<rect x="1" y="1" width="28" height="16" rx="3" class="folha"/><g class="broto-l"><circle cx="15" cy="9" r="3"/></g>' : n === 'segue' ? '<path class="segue" d="M7 9h16"/>' : `<rect x="1" y="1" width="28" height="16" rx="3" class="casa n-${n}"${n === 'pista' ? ` style="fill:url(#${id})"` : ''}/>`}${n === 'certo' ? '<rect x="3.6" y="3.6" width="22.8" height="10.8" rx="1.6" class="filete"/>' : ''}</svg>`;
+    return `<svg class="amostra-l t${r}" viewBox="0 0 30 18" aria-hidden="true">${n === 'pista' ? `<defs><pattern id="${id}" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="var(--papel)"/><rect width="1.5" height="5" class="t${r} risca"/></pattern></defs>` : ''}${n === 'falta' ? '<rect x="1" y="1" width="28" height="16" rx="3" class="folha"/><g class="broto-l"><circle cx="15" cy="9" r="3"/></g>' : n === 'segue' ? '<path class="segue" d="M7 9h16"/>' : `<rect x="1" y="1" width="28" height="16" rx="3" class="casa n-${n}"${n === 'pista' ? ` style="fill:url(#${id})"` : ''}/>`}${n === 'certo' ? '<rect x="3.6" y="3.6" width="22.8" height="10.8" rx="1.6" class="filete"/>' : ''}</svg>`;
   },
   legenda() {
     const li = ['provado', 'certo', 'provavel', 'familia', ...(estado.pistas ? ['pista'] : []), 'falta'].map(n => `<li>${this.amostraL(n)}${NIVEIS[n].rot}</li>`).join('');
-    return `<ul class="niv-l">${li}<li class="segue-li">${this.amostraL('segue')}A família continua</li></ul><ul class="tint tint-l">${(ger(this.raiz) < 3 ? RAMOS_SIM.filter(r => this.dentro(r)) : [ramo(this.raiz)]).map(r => `<li class="t${r}"><i></i>${esc(RAMOS[r].nome)}</li>`).join('')}</ul>`;
+    return `<ul class="niv-l">${li}<li class="segue-li">${this.amostraL('segue')}A família continua</li></ul><ul class="tint tint-l">${(ger(this.raiz) < 3 ? RAMOS_SIM.filter(r => this.dentro(r)) : [ramo(this.raiz)]).map(r => `<li class="t${r}"><i></i>${esc(RAMOS[r].nome)}</li>`).join('')}</ul>${legendaBand()}`;
   }
 };
