@@ -21,6 +21,8 @@ python3 ferramentas/arvore/monta.py exemplo/arvore/dados
 
 O arquivo sai em `exemplo/arvore/arvore.html`. Abra com dois cliques. A família do exemplo é inventada.
 
+**Windows sem Python?** O PowerShell, que já vem nele, também monta a página: peça ao Claude um `monta.ps1` que repita o `monta.py`. Escreva o script sem acento, porque o PowerShell 5.1 lê acento errado. Marque nos dados quem está vivo: esse script não descobre sozinho. Para mandar a parentes, ele tem de parar com erro se o nome de alguém vivo sobrar no arquivo. Testado em 29/12/2026, com uma árvore de 15 pessoas; o script pronto não está aqui. Dica de [ummatias](https://github.com/ummatias), na issue [571](https://github.com/jotage0410/genealogia-brasil/issues/571).
+
 ## Monte a sua família
 
 1. Crie a pasta `minha-familia/arvore/dados`. O git ignora tudo o que está em `minha-familia`.

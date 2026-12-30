@@ -104,6 +104,8 @@ Espere a contagem terminar. Enquanto carrega, a tela mostra 0 em tudo, e isso n�
 
 Achou? Confirme com um segundo dado, porque a casa e a firma tinham mais gente.
 
+**Imposto, rua por rua.** O *Correio Paulistano* dos anos 1920 publicava a lista de impostos da capital por rua: número do prédio, nome, ramo e valor. Diz onde a pessoa morava ou trabalhava. Exemplo inventado: "Rua do Ipê, 12, Bento Jatobá, cocheira". *Engana* o homônimo: compare o ano com a idade. Uma obra estava em nome de alguém que, se fosse o parente, teria só 18 anos. Visto em 29/12/2026. Dica de [Takasss](https://github.com/Takasss), na issue [466](https://github.com/jotage0410/genealogia-brasil/issues/466).
+
 ## Onde está a gente comum
 - **Agradecimentos, missas e convites de enterro** rendem mais que notícia: data da morte, apelido, nome de casada.
 - **Páginas 2 e 3**: editais, jurados, eleitores, dívidas, anúncios.
@@ -179,6 +181,8 @@ Serve para achar homenagem, nota de falecimento, nome de rua e história de fam�
 Exemplo inventado: "Jatobá homenagem" traz a notícia da praça Bento Jatobá, com o ano em que ele chegou à cidade.
 
 Engana porque matéria de jornal erra data e parentesco: é pista. Notícia recente fala de gente viva: não anote nem pesquise. Testado em 28/12/2026, no site de um jornal do interior de São Paulo: veio o texto inteiro das notícias. Horas depois o mesmo site passou a recusar programa. Se acontecer com você, abra no navegador e vá devagar. Dica de [pedronalis](https://github.com/pedronalis), no [PR 174](https://github.com/jotage0410/genealogia-brasil/pull/174).
+
+**Biblioteca municipal também guarda jornal.** A de Lençóis Paulista (SP) tem *O Éco* em PDF, [grátis e sem login](https://bmol.lencoispaulista.sp.gov.br/xmlui/), com mortes e acidentes também das cidades vizinhas. Abra pela data: em 29/12/2026, a busca do site deu zero para um nome que estava na página. Dica de [Takasss](https://github.com/Takasss), na issue [466](https://github.com/jotage0410/genealogia-brasil/issues/466).
 
 ## Jornal da diocese: que paróquia atendia o povoado
 Serve quando você sabe o povoado, mas não sabe em que igreja pedir o batismo ou o casamento. Ajuda ainda mais se o povoado mudou de nome ou não existe mais.

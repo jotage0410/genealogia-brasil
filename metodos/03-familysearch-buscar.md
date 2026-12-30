@@ -126,6 +126,18 @@ O nascimento no cartório costuma dizer os quatro avós. Quando a imagem não ab
 
 *Testado em 29/12/2026*, na coleção "Brasil, São Paulo, Registro Civil, 1925-2023", em três nascimentos das primeiras décadas do século 20, só no índice, porque as imagens estavam fechadas. Nos três, o pai da criança saiu com os pais da mulher como se fossem dele. Em dois, de irmãos, o batismo da mãe, lido na imagem, confirmou que o casal era o dela; no terceiro, só o sobrenome indica isso. Nesses dois, o outro casal estava em "Outras pessoas" (num deles, só pelos sobrenomes) e levou a um batismo com os mesmos pais, também lido na imagem. Dica de [fabfagundes10](https://github.com/fabfagundes10), no [PR 326](https://github.com/jotage0410/genealogia-brasil/pull/326).
 
+### Todos do mesmo sobrenome, numa cidade só: acha irmão e tio
+Serve quando o nome inteiro não aparece e você já sabe os pais de alguém.
+
+1. Na [busca de registros](https://www.familysearch.org/pt/search/record/results), ponha só o **último sobrenome**, sem os do meio.
+2. Em "Local", escolha a cidade na lista de sugestões. Em "Falecimento" ou "Casamento", ponha a faixa de anos.
+3. Ligue "Mostrar pesquisa exata", marque o sobrenome e o local, e peça 100 resultados por página.
+4. Compare os pais de cada um, na coluna "Parentescos", com os da sua família. Bateu? Abra a imagem.
+
+Exemplo inventado: Rita Curió era filha de Bento Curió e Ana Jatobá. Em Vila Nova, óbitos de 1930 a 1940, aparece Simão Curió, com os mesmos pais. É provável que seja irmão.
+
+*Engana* porque pais de nome comum podem ser de outra família, e o índice erra a idade. Zero não prova nada: nem todo livro tem índice. Testado em 29/12/2026, em cidades da Paraíba: veio o óbito de um provável irmão, conferido na imagem. Dica de [ummatias](https://github.com/ummatias), na issue [570](https://github.com/jotage0410/genealogia-brasil/issues/570).
+
 ## Texto completo: a sintaxe que o site documenta
 
 O próprio FamilySearch publica a sintaxe da busca de texto completo, no botão **"DICAS DE PESQUISA"**, no alto da página de resultados. Vale a leitura:

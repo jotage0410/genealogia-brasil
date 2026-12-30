@@ -313,6 +313,22 @@ Exemplo inventado: o óbito de Bento Curió, de 1747, diz que ele era de Pedro M
 
 *Engana* porque a busca às vezes responde "Inclua o sobrenome para evitar esta mensagem" mesmo com sobrenome, e mostra "(0)" enquanto carrega. Nenhum dos dois é zero: espere e tente de novo. Testado em 29/12/2026: um batismo de 1761 e um óbito de 1754 lidos na imagem; não há número de imagem conferido fora dos anos da tabela. Dica de [henriquedpl](https://github.com/henriquedpl).
 
+### Rio Grande e Povo Novo: casamentos em livro com outro nome
+Serve para casamento de antes de 1864 que a busca por nome não traz. Os dois livros estão no FamilySearch, com conta grátis.
+
+| Onde casou | Filme | O que o título diz | Onde está |
+|---|---|---|---|
+| Matriz de São Pedro, Rio Grande | 004005007 | "Baptism Records" | casamentos de 1844 a 1852 nas imagens 391 a 415, e de 1853 a cerca de 1863 da 460 à 527. A 480 é 1857, a 485 é 1858, a 490 é 1859 e a 500 é 1860 |
+| Povo Novo | 004634177, item 7 | "Religious Death Records 1815-1853" | casamentos de 1832 a abril de 1851 nas imagens 34 a 57. De maio de 1851 em diante, item 3 |
+
+1. Na Matriz, troque "View item by itself" por "View image group", para a numeração valer para o rolo inteiro.
+2. Digite o número da imagem e leia os nomes na margem.
+3. Leia as testemunhas: cunhado e irmão aparecem ali.
+
+Exemplo inventado: Bento Jatobá casou na Matriz em 1857. A busca não traz nada, e o casamento está perto da imagem 480.
+
+*Engana* porque a transcrição erra muito nome: confira a margem na foto. Algumas imagens estão fechadas. Testado em 29/12/2026: da imagem 391 à 504 da Matriz pela transcrição, e da 34 à 57 do Povo Novo, parte na foto. Dica de [ju-bi0207](https://github.com/ju-bi0207), na issue [611](https://github.com/jotage0410/genealogia-brasil/issues/611) e na [612](https://github.com/jotage0410/genealogia-brasil/issues/612).
+
 ### Rio Grande: livros do cartório que a busca por nome não alcança
 Serve para o casamento ou o nascimento no cartório de Rio Grande que não vem na busca do FamilySearch.
 
@@ -564,6 +580,14 @@ Exemplo inventado: o texto diz "folha 30, 2 de maio de 1753, Rita, filha de Bent
 
 O livro de casamentos de 1748 a 1777 também tem a primeira imagem fechada e as outras que testamos abertas. No de óbitos que começa em 1748, abriram as duas páginas que procuramos. Um dos óbitos dizia de quem a pessoa era viúva.
 
+**Batismos de 1782 a 1799, já em texto.** O [Quarto Livro de Batismos de Viamão](https://archive.org/details/quarto-livro-de-batismos-viamao-2) está transcrito no Internet Archive, grátis e sem conta: folha, criança, pais, avós, a terra de cada um e padrinhos.
+
+1. Em "Full text", procure o sobrenome na grafia de hoje: "Manuel", "Isabel". Anote a folha. "V" é o verso.
+2. No FamilySearch, abra o filme 004637173, item 7. A frente da folha N fica perto da imagem 2N + 8, e o verso, da 2N + 9.
+3. Leia também o batismo dos irmãos: um diz só a ilha, e o outro, a freguesia.
+
+Exemplo inventado: "Fl. 30; Rita, filha de Bento Jatobá". Procure perto da imagem 68. *Engana* porque folha rasgada vira [corr.], e a máquina gruda números. Testado em 29/12/2026: três batismos achados assim e lidos na imagem. Dica de [felipedavila](https://github.com/felipedavila), na issue [505](https://github.com/jotage0410/genealogia-brasil/issues/505).
+
 ### Gravataí: a continuação dos batismos, de 1805 a 1811
 Serve para não concluir que falta um batismo em Nossa Senhora dos Anjos, em Gravataí. No FamilySearch, o item 7 do filme 004637140 aparece como 1765 a 1816, mas acaba em 1805. A continuação está em outro filme: 004637141, item 1, de abril de 1805 a novembro de 1811. Grátis, com conta.
 
@@ -699,6 +723,14 @@ O livro *Que com seu trabalho nos sustenta: as cartas de alforria de Porto Alegr
 Exemplo inventado: o casamento de um filho, de 1825, diz que Rita "foi escrava de Bento Jatobá Velho". Uma carta de 1801 liberta Joana, de nação Angola, e os filhos dela, e um deles é Rita. Outra, de 1812, mostra que Rita ainda pagou pela liberdade.
 
 *Testado* em 29/12/2026: dois nomes de senhores levaram a nove cartas nos resumos, lidas na imagem ou na transcrição, e duas delas foram abertas também no livro original. *Engana* porque o resumo erra: numa carta, o ano do registro era outro no original. A mesma pessoa pode ter duas cartas, e duas pessoas da mesma casa podem ter o mesmo nome: compare a mãe e o senhor. O pai, só diga se a carta disser. Algumas imagens têm cadeado. Veja também [pesquisar pessoas escravizadas](../metodos/10-escravidao.md). Dica de [bruschu](https://github.com/bruschu), no [PR 631](https://github.com/jotage0410/genealogia-brasil/pull/631).
+
+### Pelotas: o casamento de 1850 a 1870 está numa planilha da universidade
+Os livros antigos de igreja de Pelotas não estão no FamilySearch: em Imagens, de 1812 a 1860, vêm 13 conjuntos, e nenhum é católico. Um grupo da Universidade Federal de Pelotas fotografou os casamentos de livres da Paróquia São Francisco de Paula, de 1844 a 1870, e já tinha 1.399 deles em planilha, de 1850 a 1870, com pais, terra e testemunhas.
+
+1. Leia o [resumo de 2021](https://anais-siiepe.ufpel.edu.br/2021/CH_04247.pdf). O endereço dos autores está na primeira página.
+2. Escreva com o nome do casal e os anos.
+
+Exemplo inventado: Bento Jatobá casou em Pelotas em 1852. A busca dá zero, mas ele pode estar na planilha. *Engana:* a planilha não está publicada, e não sei se o grupo atende pedidos. Só li os resumos, em 29/12/2026. Dica de [ju-bi0207](https://github.com/ju-bi0207), na issue [614](https://github.com/jotage0410/genealogia-brasil/issues/614).
 
 ## Não serviu
 
