@@ -75,7 +75,12 @@ class Fila:
         self.a.docs += self._do_indice(indice)
         self.esconde = self._esconde(pasta)
         self.soltos = self._soltos()
+        # quase nenhum texto cita gente viva: só passa pela conta comprida o que tem o primeiro nome de alguém
+        self.primeiros = re.compile("|".join(sorted({re.escape(nomes.limpo(v).split()[0]) for v in self.esconde.vivos if v.split()})) or r"(?!)")
+        self.ja_limpos = {}
         self.docs = {d["slug"]: d for d in self.a.docs if d.get("slug") and not self._de_gente_viva(d)}
+        self.citam_vivos = {s for s, d in self.docs.items() if self._vivos_no_papel(d)}
+        self.papeis = self._papeis()
         self.pistas = sum(self._pista(q) for q in self.a.mortos())
         levam = [q for q in self.a.mortos() if not self._pista(q)]
         self.xaras = [nomes.limpo(self.a.nome(q)) for q in levam]
@@ -147,20 +152,25 @@ class Fila:
         return any((self.a.p.get(self.a.dono(pos >> i)) or {}).get("nivel") == "pista" for i in range(pos.bit_length()))
 
     def limpo(self, texto):
-        texto, n = " ".join(str(texto or "").split()), 0
-        if self.soltos:
-            texto, n = self.soltos.subn("outra pessoa", texto)
-        antes = self.esconde.trocas
-        texto = self.esconde.texto(texto)
-        self.trocas += n + self.esconde.trocas - antes
-        return texto
+        texto = " ".join(str(texto or "").split())
+        if texto not in self.ja_limpos:
+            limpo, n = self.soltos.subn("outra pessoa", texto) if self.soltos else (texto, 0)
+            antes = self.esconde.trocas
+            limpo = self.esconde.texto(limpo) if self.primeiros.search(nomes.limpo(limpo)) else limpo
+            self.ja_limpos[texto] = limpo, n + self.esconde.trocas - antes
+        limpo, n = self.ja_limpos[texto]
+        self.trocas += n
+        return limpo
 
     # ---------- os papéis que estão guardados, mas não na árvore ----------
 
     def _do_indice(self, linhas):
         """As linhas de arquivos.csv no formato dos documentos da árvore. Quem é da família sai pelo nome e pelo ano."""
         ja = {Path(str(d["foto"])).name for d in self.a.docs if d.get("foto")} | {str(d["link"]) for d in self.a.docs if d.get("link")}
-        r = []
+        r, por_som = [], {}
+        for q in self.a.p:
+            for som in {faltam.sons(n)[0] for n in self.a.nomes(q) if faltam.sons(n)} if self.a.dono(q) == q else ():
+                por_som.setdefault(som, set()).add(q)
         for x in linhas:
             citados, tipo = nomes.partes(x["pessoas"]), x["tipo"].strip()
             if arquivos.apelido(tipo) in SEM_FONTE or not citados or Path(x["arquivo"]).name in ja or x["link"] in ja:
@@ -169,7 +179,7 @@ class Fila:
             ano, fato = int(ano.group()) if ano else None, next((f for f, (do_tipo, _) in faltam.FATOS.items() if do_tipo.search(tipo) and "certid" not in tipo.lower()), "")
             donos, papeis, xara = citados[:2 if fato == "casamento" else 1], [], False
             for nome in citados:
-                dela = [q for q in self.a.p if self.a.dono(q) == q and faltam.tem_nome(self.a.nomes(q), nome) and self._cabe(q, ano)]
+                dela = [q for q in sorted(set().union(*(por_som.get(s, ()) for s in faltam.sons(nome)))) if faltam.tem_nome(self.a.nomes(q), nome) and self._cabe(q, ano)]
                 xara = xara or len(dela) > 1
                 for q in dela or [None]:
                     papel = DONO[fato][q is not None and self.a.p[q].get("sexo") == "F"] if fato and nome in donos else ""
@@ -230,17 +240,19 @@ class Fila:
         x = self.a.lugar(slug)
         return ", ".join(filter(None, [x["nome"], x["regiao"], "Brasil" if faltam.no_brasil(x) else ""])) if x else ""
 
-    def _papeis(self, pos):
-        """[(documento, o que a pessoa é nele, de que fato ele é o registro dela ou "")], do mais antigo para o mais novo."""
-        r = []
-        for d in self.docs.values():
+    def _papeis(self):
+        """{posição: [(documento, o que a pessoa é nele, de que fato ele é o registro dela ou "")]}, do mais antigo para o mais novo."""
+        r = {}
+        for d in sorted(self.docs.values(), key=lambda d: monta.ano_de(d.get("ano")) or 9999):
+            tipo, vistos = str(d.get("tipo") or ""), set()
             for x in monta.lista(d.get("papeis")):
-                if isinstance(x, dict) and isinstance(x.get("pos"), int) and self.a.dono(x["pos"]) == pos:
-                    papel, tipo = str(x.get("papel") or ""), str(d.get("tipo") or "")
+                pos = self.a.dono(x["pos"]) if isinstance(x, dict) and isinstance(x.get("pos"), int) else None
+                if pos and pos not in vistos:
+                    vistos.add(pos)
+                    papel = str(x.get("papel") or "")
                     fato = next((f for f, (do_tipo, titular) in faltam.FATOS.items() if do_tipo.search(tipo) and titular.match(papel)), "")
-                    r.append((d, papel, "batismo" if fato == "nascimento" and "batis" in tipo.lower() else fato))
-                    break
-        return sorted(r, key=lambda x: monta.ano_de(x[0].get("ano")) or 9999)
+                    r.setdefault(pos, []).append((d, papel, "batismo" if fato == "nascimento" and "batis" in tipo.lower() else fato))
+        return r
 
     def _titulo(self, d):
         partes = [self.limpo(d.get("titulo") or d["slug"])]
@@ -255,7 +267,7 @@ class Fila:
         return "Está em: " + "; ".join(citados) + "." if citados else "Informação da família, ainda sem papel."
 
     def _itens(self, pos):
-        p, papeis = self.a.p[pos], self._papeis(pos)
+        p, papeis = self.a.p[pos], self.papeis.get(pos, [])
         nome, grupo = self.a.nome(pos), self.grupo(pos)
         passo = p.get("passo") if isinstance(p.get("passo"), dict) else {}
         r = []
@@ -293,7 +305,7 @@ class Fila:
             # papel com menos de 110 anos pode citar gente viva que não está na árvore: a transcrição não vai
             trecho = self.limpo(d.get("transcricao")) if ano and ano <= self.hoje - nomes.VIVO else ""
             como = re.sub(r"^[oa]s? ", "", self.limpo(papel), flags=re.I)
-            endereco, cita_vivo = str(d.get("link") or ""), bool(self._vivos_no_papel(d))
+            endereco, cita_vivo = str(d.get("link") or ""), d["slug"] in self.citam_vivos
             if cita_vivo and "familysearch.org" not in endereco:
                 endereco = ""
             item("F", "fonte", f"Fonte: {self._titulo(d)}", [
