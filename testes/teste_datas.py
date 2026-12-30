@@ -126,6 +126,40 @@ class PelaDataDoPapel(unittest.TestCase):
             roda("ler", "a cinco do corrente", "--do-papel", "1880")
 
 
+class PelaIdade(unittest.TestCase):
+    def test_a_janela_e_exata(self):
+        """Quem faz 45 anos no dia do papel nasceu no fim da janela; quem faz 46 no dia seguinte, no começo."""
+        for idade in range(0, 101):
+            de, ate = datas.nasceu(dia("12/05/1870"), dia("12/05/1870"), idade)
+            tem = [1870 - x.year - ((5, 12) < (x.month, x.day)) for x in (de, ate)]
+            self.assertEqual(tem, [idade, idade])
+            fora = [1870 - x.year - ((5, 12) < (x.month, x.day)) for x in (de - datetime.timedelta(1), ate + datetime.timedelta(1))]
+            self.assertEqual(fora, [idade + 1, idade - 1])
+
+    def test_um_papel(self):
+        saida = roda("idade", "12/05/1870:45")
+        self.assertIn("12/05/1870, com 45 anos: nasceu entre 13/05/1824 e 12/05/1825. Idade redonda", saida)
+        self.assertIn("de 1819 a 1830", saida)  # adulto: cinco anos de folga
+        self.assertNotIn("média", saida)
+
+    def test_papeis_que_combinam_e_que_nao(self):
+        saida = roda("idade", "12/05/1870:45", "1890:66")
+        self.assertIn("Todos cabem entre 13/05/1824 e 31/12/1824.", saida)
+        saida = roda("idade", "12/05/1870:45", "1882:60")
+        self.assertIn("Não há dia que sirva para todos: cerca de um ano separa o papel de 1882 do de 12/05/1870.", saida)
+        self.assertIn("o de 12/05/1870", saida.split("média")[1])
+
+    def test_crianca_erra_pouco(self):
+        saida = roda("idade", "20/05/1880:2 meses", "1910:28")
+        self.assertIn("20/05/1880, com 2 meses: nasceu entre 21/02/1880 e 20/03/1880.", saida)
+        self.assertIn("Para procurar o batismo: de 1879 a 1881.", saida)
+
+    def test_pedido_errado(self):
+        for pedido in ("1870", "1870:velho", "ontem:45"):
+            with self.subTest(pedido=pedido), self.assertRaisesRegex(SystemExit, "Não entendi"):
+                roda("idade", pedido)
+
+
 class DiaDaSemana(unittest.TestCase):
     def test_o_exemplo_do_guia(self):
         """metodos/06-leitura-de-documentos.md: 12 de fevereiro foi segunda em 1787, 1781 e 1798, e quinta em 1789."""

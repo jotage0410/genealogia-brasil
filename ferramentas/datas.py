@@ -4,6 +4,7 @@
   python3 ferramentas/datas.py ler "Aos vinte e tres dias do mez de 8bro de mil oitocentos e setenta e dous"
   python3 ferramentas/datas.py ler minha-familia/evidencias/1872_batismo_bento.txt      todas as datas do texto
   python3 ferramentas/datas.py ler "nascido a cinco do corrente" --do-papel 20/05/1880
+  python3 ferramentas/datas.py idade 12/05/1870:45 1882:60            quando nasceu quem tinha 45 anos num papel e 60 no outro
   python3 ferramentas/datas.py semana 12/02/1787                    em que dia da semana caiu
   python3 ferramentas/datas.py semana segunda 12/02 --de 1780 --ate 1795      em que anos o dia 12/02 foi segunda
 
@@ -273,6 +274,42 @@ def cmd_ler(o):
         print(f"{mostra(x)}\n    \"{x['trecho']}\"")
 
 
+def le_idade(pedido):
+    """"12/05/1870:45", "1882:60" ou "20/05/1880:2 meses" vira (papel, de, até, anos, meses, dias)."""
+    papel, _, idade = pedido.rpartition(":")
+    m = re.fullmatch(r"(\d{1,3})\s*(a|anos?|m|mes|mês|meses|s|semanas?|d|dias?)?", idade.strip().lower())
+    achada = ler(papel)[:1] if not re.fullmatch(r"\d{4}", papel.strip()) else [{"de": datetime.date(int(papel), 1, 1), "ate": datetime.date(int(papel), 12, 31)}]
+    if not m or not achada or not achada[0]["de"]:
+        sys.exit(f"Não entendi \"{pedido}\". Escreva a data do papel, dois pontos e a idade: 12/05/1870:45, 1882:60 ou \"20/05/1880:2 meses\".")
+    n, u = int(m[1]), (m[2] or "a")[0]
+    return papel.strip(), achada[0]["de"], achada[0]["ate"], n if u == "a" else 0, n if u == "m" else 0, n * 7 if u == "s" else n if u == "d" else 0
+
+
+def cmd_idade(o):
+    contas = []
+    for pedido in o.papeis:
+        papel, de, ate, anos, meses, dias = le_idade(pedido)
+        a, b = nasceu(de, ate, anos, meses, dias)
+        contas.append({"papel": papel, "de": a, "ate": b, "anos": anos, "quando": de})
+        redonda = " Idade redonda: pode ter sido arredondada." if anos >= 20 and anos % 5 == 0 else ""
+        print(f"{papel}, com {pedido.rpartition(':')[2].strip()}{' anos' if pedido.rpartition(':')[2].strip().isdigit() else ''}: nasceu entre {a:%d/%m/%Y} e {b:%d/%m/%Y}.{redonda}")
+    cedo, tarde = max(contas, key=lambda x: x["de"]), min(contas, key=lambda x: x["ate"])
+    perto = min(contas, key=lambda x: x["anos"])
+    if len(contas) > 1:
+        print()
+        if cedo["de"] <= tarde["ate"]:
+            print(f"Todos cabem entre {cedo['de']:%d/%m/%Y} e {tarde['ate']:%d/%m/%Y}.")
+        else:
+            n = (cedo["de"] - tarde["ate"]).days / 365.25
+            quanto = "menos de um ano separa" if n < 0.8 else "cerca de um ano separa" if n < 1.5 else f"uns {n:.0f} anos separam"
+            print(f"Não há dia que sirva para todos: {quanto} o papel de {tarde['papel']} do de {cedo['papel']}.")
+        print("Não tire a média: anote cada idade com o papel dela." + (f" Costuma pesar mais o que foi feito mais perto do nascimento, o de {perto['papel']}." if len({x["anos"] for x in contas}) > 1 else ""))
+    # idade de adulto erra em 5 anos ou mais; a de criança, pouco
+    crianca = [x for x in contas if x["anos"] < 15]
+    base, folga = (crianca, 1) if crianca else (contas, 5)
+    print(f"Para procurar o batismo: de {min(x['de'] for x in base).year - folga} a {max(x['ate'] for x in base).year + folga}.")
+
+
 def cmd_semana(o):
     pedido = " ".join(o.quando)
     escrita, achadas = le_semana([x[0] for x in Texto(pedido).p], sem_feira=True), ler(pedido)
@@ -300,6 +337,9 @@ def main(argv=None):
     p.add_argument("texto", help="o texto, ou o arquivo .txt com a transcrição")
     p.add_argument("--do-papel", help="a data do papel, quando o texto só diz \"do corrente\" ou \"do dito anno\"")
     p.set_defaults(faz=cmd_ler)
+    p = sub.add_parser("idade", help="entre que dias nasceu quem tinha tal idade em tal papel")
+    p.add_argument("papeis", nargs="+", help="DATA:IDADE, um para cada papel. Exemplos: 12/05/1870:45  1882:60  \"20/05/1880:2 meses\"")
+    p.set_defaults(faz=cmd_idade)
     p = sub.add_parser("semana", help="em que dia da semana caiu, ou em que anos ele cai naquele dia")
     p.add_argument("quando", nargs="+", help="12/02/1787, ou segunda 12/02")
     p.add_argument("--de", type=int, default=1700, help="primeiro ano (1700)")
