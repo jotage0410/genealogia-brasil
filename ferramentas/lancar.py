@@ -66,8 +66,9 @@ class Fila:
 
     def __init__(self, pasta, diario="", hoje=None):
         self.hoje, self.escondidos = hoje or faltam.HOJE, 0
-        self.a = faltam.Arvore(pasta, self.hoje)
+        self.a, self.trocas = faltam.Arvore(pasta, self.hoje), 0
         self.esconde = self._esconde(pasta)
+        self.soltos = self._soltos()
         self.docs = {d["slug"]: d for d in self.a.docs if d.get("slug") and not self._de_gente_viva(d)}
         self.pistas = sum(self._pista(q) for q in self.a.mortos())
         levam = [q for q in self.a.mortos() if not self._pista(q)]
@@ -110,20 +111,43 @@ class Fila:
                         anota(monta.parente(x, monta.ger(pos), self.hoje, []))
         return monta.Esconde(vivos, mortos, {str(x[k]) for x in a.lugares.values() for k in ("nome", "regiao") if x.get(k)})
 
+    def _solto(self, d, x):
+        """O nome de quem só aparece no papel, sem estar na árvore, e pode estar vivo. Criança nasceu no ano dele; os outros já eram grandes."""
+        nome, papel, ano = str(x.get("nome") or ""), str(x.get("papel") or ""), monta.ano_de(d.get("ano"))
+        if not nome or isinstance(x.get("pos"), int) or nome in self.esconde.mortos or faltam.FATOS["óbito"][1].match(papel):
+            return ""
+        nasceu = ano and (ano if faltam.FATOS["nascimento"][1].match(papel) else ano - 14)
+        return nome if not nasceu or nasceu > self.hoje - nomes.VIVO else ""
+
+    def _soltos(self):
+        achados = {self._solto(d, x) for d in self.a.docs for x in monta.lista(d.get("papeis")) if isinstance(x, dict)} - {""}
+        return re.compile(r"(?<!\w)(?:" + "|".join(re.escape(x) for x in sorted(achados, key=len, reverse=True)) + r")(?!\w)", re.I) if achados else None
+
     def _vivos_no_papel(self, d):
-        """O que cada pessoa viva é nesse papel."""
-        return [str(x.get("papel") or "") for x in monta.lista(d.get("papeis")) if isinstance(x, dict) and isinstance(x.get("pos"), int) and self.a.dono(x["pos"]) in self.a.vivas]
+        """[(o que é nesse papel, está na árvore?)] de cada pessoa viva, ou que pode estar."""
+        return [(str(x.get("papel") or ""), na_arvore) for x in monta.lista(d.get("papeis")) if isinstance(x, dict)
+                for na_arvore in [isinstance(x.get("pos"), int) and self.a.dono(x["pos"]) in self.a.vivas] if na_arvore or self._solto(d, x)]
 
     def _de_gente_viva(self, d):
-        """O nascimento ou o casamento de quem está vivo não vira fonte na ficha do pai, que é pública."""
-        return any(titular.match(papel) for papel in self._vivos_no_papel(d) for _, titular in faltam.FATOS.values())
+        """O nascimento ou o casamento de quem está vivo não vira fonte na ficha do pai, que é pública. O casamento de um falecido
+        com alguém que não está na árvore entra na ficha dele, e o nome do outro some."""
+        def dono(papel, *fatos):
+            return any(faltam.FATOS[f][1].match(papel) for f in fatos)
+        de_falecido = any(isinstance(x, dict) and isinstance(x.get("pos"), int) and self.a.dono(x["pos"]) not in self.a.vivas and dono(str(x.get("papel") or ""), "casamento") for x in monta.lista(d.get("papeis")))
+        return any(dono(papel, "nascimento") or dono(papel, "casamento") and (na_arvore or not de_falecido) for papel, na_arvore in self._vivos_no_papel(d))
 
     def _pista(self, pos):
         """Ela é uma pista, ou está acima de uma?"""
         return any((self.a.p.get(self.a.dono(pos >> i)) or {}).get("nivel") == "pista" for i in range(pos.bit_length()))
 
     def limpo(self, texto):
-        return self.esconde.texto(" ".join(str(texto or "").split()))
+        texto, n = " ".join(str(texto or "").split()), 0
+        if self.soltos:
+            texto, n = self.soltos.subn("outra pessoa", texto)
+        antes = self.esconde.trocas
+        texto = self.esconde.texto(texto)
+        self.trocas += n + self.esconde.trocas - antes
+        return texto
 
     # ---------- os itens ----------
 
@@ -242,12 +266,12 @@ class Fila:
                  "O papel cita gente viva: não ponha a foto nem a transcrição." if cita_vivo else "")
 
         for f in faltam.fatos_da_ficha(p):
-            texto, antes = str(f.get("texto") or "").strip(), self.esconde.trocas
+            texto, antes = str(f.get("texto") or "").strip(), self.trocas
             slugs = [str(s) for s in monta.lista(f.get("docs"))]
             limpo = self.limpo(texto)
             if NASCE.match(texto) or MORRE.match(texto) or DO_FILHO.match(texto) or so_batismo and BATIZA.match(texto):
                 continue  # já está nos dados, ou é de outra ficha
-            if self.esconde.trocas > antes or any(s not in self.docs and any(d.get("slug") == s for d in self.a.docs) for s in slugs):
+            if self.trocas > antes or any(s not in self.docs and any(d.get("slug") == s for d in self.a.docs) for s in slugs):
                 self.escondidos += 1  # cita gente viva, ou vem do registro de uma
                 continue
             quando = data(f.get("data"), monta.ano_de(f.get("ano")))

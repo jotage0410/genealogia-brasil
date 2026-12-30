@@ -106,6 +106,17 @@ class NaFila(Base):
         self.assertIn("gente viva", fontes[0]["dica"])
         self.assertEqual(f.escondidos, 1)
 
+    def test_quem_so_aparece_num_papel_recente_tambem_pode_estar_vivo(self):
+        def fontes(ano, *outros):
+            d = papel("x", outros[0], f"{outros[0].title()} de Otília Cambuci e Bento Jatobá", ano, (2, outros[1]))
+            d["papeis"].append({"nome": "Otília Cambuci", "papel": outros[2]})
+            return [dict(i["campos"]) for i in self.fila(CLARA, BENTO, documentos=[d]).pessoas[2] if i["tipo"] == "fonte"]
+        self.assertEqual(fontes(1940, "nascimento", "pai", "registrada"), [])  # ela pode estar viva: o registro é dela
+        self.assertEqual(fontes(1940, "casamento", "pai da noiva", "noiva"), [])
+        self.assertEqual(fontes(1940, "casamento", "noivo", "noiva")[0]["Título"], "Casamento de outra pessoa e Bento Jatobá, 1940")  # ele morreu, e o casamento também é dele
+        self.assertIn("Otília Cambuci", fontes(1905, "casamento", "noivo", "noiva")[0]["Título"])
+        self.assertIn("Otília Cambuci", fontes(1940, "óbito", "declarante", "falecida")[0]["Título"])
+
     def test_papel_novo_vai_sem_a_transcricao(self):
         def citacao(ano):
             f = self.fila(CLARA, BENTO, documentos=[papel("x", "batismo", "Papel", ano, (2, "batizado"), transcricao="Aos doze dias")])
