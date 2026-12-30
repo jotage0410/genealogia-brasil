@@ -329,7 +329,7 @@ def da_arvore(pasta, indice=(), diario=(), hoje=HOJE):
             if fato == "casamento":
                 if pos == 1 or a.e_fora(par) or a.dono(par) in a.vivas:
                     continue
-                if par in a.p and pos > par:  # o casamento é um papel só, dos dois
+                if par in a.p and a.dono(par) == par and pos > par:  # o casamento é um papel só, dos dois
                     dela["papeis"][fato] = casamentos.get(par, "")
                     continue
             de, ate, como, lugar = janela(a, pos, fato)
