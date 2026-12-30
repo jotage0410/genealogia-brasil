@@ -14,6 +14,8 @@ Só um lança por vez. Os times leem, você escreve. Leia `metodos/04-familysear
 
 Leia `minha-familia/PENDENTE-DE-OK.md` e mostre em grupos: **A, provado**; **B, provável** (entra com alerta); **C, corrigir ou desligar**. Uma linha por item: ficha, o que muda, a prova, o que pesa contra.
 
+Há árvore montada? `python3 ferramentas/lancar.py` diz quem tem novidade que ainda não foi para o site, já em A e B, sem gente viva e sem pista. `lancar.py ficha "NOME"` dá o texto de cada campo. Ele só sabe o que está no diário: abra a ficha e veja o que outro parente já pôs.
+
 "Pode lançar tudo" vale para a lista mostrada. O que não estava nela precisa de outro sim. Pista não entra.
 
 Se a pessoa liberou de forma permanente fontes, eventos e histórias em fichas que já existem, está no dossiê: lance sem perguntar e conte no fim.
@@ -29,11 +31,11 @@ Uma mudança por vez, na conta e no navegador da pessoa:
 1. Anote o valor de antes.
 2. Faça a mudança, com fonte e motivo. O motivo diz o que o papel mostra e o que é dedução.
 3. Reabra a ficha e veja se salvou. Às vezes o botão é clicado e nada muda.
-4. Escreva a linha em `minha-familia/LANCAMENTOS.md`: número, dia, ficha, mudança, valor de antes, fonte.
+4. Escreva a linha em `minha-familia/LANCAMENTOS.md`: número, dia, ficha, mudança, valor de antes, fonte. `python3 ferramentas/lancar.py feito "NOME" D1 F1 --antes "VALOR"` faz isso e tira o item da fila. Já estava lá? `--ja-estava`. Ficha nova? `--codigo`.
 
 Caiu a internet? Recarregue e veja o que entrou antes de repetir.
 
-No **modo links**, escreva o passo a passo exato para a pessoa fazer: onde clicar, o que colar em cada campo.
+No **modo links**, escreva o passo a passo exato para a pessoa fazer: onde clicar, o que colar em cada campo. `python3 ferramentas/lancar.py pagina` monta uma página com botão de copiar em cada campo: abra para ela. No fim ela cola na conversa o recado que a página dá, e você anota com `feito`.
 
 ## 4. Cuidados que já deram errado
 
