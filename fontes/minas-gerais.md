@@ -14,6 +14,9 @@ Quem conferiu e quando: brunomartinsmv, dezembro de 2026. As linhas do recenseam
 | [Ata de instalação de Unaí](https://www.prefeituraunai.mg.gov.br/pmu2/outros/secretarias/cultura/patrimonio_historico_cultural_unai_mg/publicados_13_12_2022/bem_tombado_laudo_conservacao_da_ata_municipio.pdf), em laudo do patrimônio cultural. Outras prefeituras podem publicar o mesmo | Fotos da ata original de 1944 e das assinaturas de quem estava presente, algumas com a profissão. Serve para saber se um antepassado morava ali na época e qual era o ofício | No site da prefeitura, secretaria de cultura, patrimônio histórico, procure “laudo de conservação” e “ata”. Leia as fotos: não há texto, o Ctrl+F não acha nada. Exemplo inventado: nas assinaturas aparece “Bento Jatobá, lavrador”. Só assina quem foi à cerimônia, há assinaturas apagadas e nome igual não prova parentesco | li as fotos do PDF de Unaí em 28/12/2026; não testei outras prefeituras |
 | [Casa Setecentista de Mariana](https://casasetecentista.lampeh.ufv.br/catalogo), LAMPEH/UFV e IPHAN | Catálogo de inventários post-mortem, testamentos e processos judiciais dos séculos 18 e 19 da região de Mariana | Grátis, sem login. Dá número do códice, auto, ano e nomes das partes. O índice ajuda a localizar herdeiros, bens e pessoas escravizadas | endereço abriu em 27/12/2026; falta busca de controle |
 | [Acervo Minas Justiça](https://acervominasjustica.tjmg.jus.br/), Tribunal de Justiça | **O processo inteiro em PDF.** São 29.590 processos antigos das comarcas, quase todos de 1800 a 1949: uns 14.700 inventários, 1.880 divisões de terra, 940 testamentos, 530 tutelas e 137 ações de liberdade de pessoas escravizadas | Grátis, sem login. Busque pelo sobrenome, com e sem acento e na grafia antiga. A busca lê a ficha, que em geral traz só o morto e o inventariante. Os filhos estão dentro do PDF. [Passo a passo](#acervo-minas-justiça-o-inventário-inteiro-sem-sair-de-casa) | testado em 29/12/2026: "Vasconcellos" trouxe 447 processos, "Vasconcelos", 37, e uma palavra inventada, nenhum. *Engana:* faltam comarcas inteiras, então zero não prova que não houve inventário |
+| [Raízes de Minas, processos judiciais](https://raizesmg.com.br/processos), com os índices do arquivo do Tribunal de Justiça (Coarpe) | **Índice de 602.289 processos de 142 comarcas**, com o nome das partes, o tipo e a data. Inclui os que ainda não foram digitalizados, que não aparecem no Acervo Minas Justiça | Grátis, sem login. Quando há PDF, a ficha leva ao Acervo Minas Justiça. Quando não há, a página tem o link do formulário para pedir a digitalização. [Passo a passo](#o-índice-do-tribunal-saber-que-o-processo-existe-mesmo-sem-pdf) | testado em 29/12/2026: "Vasconcellos" trouxe 1.119 processos, e uma palavra inventada, nenhum. *Engana:* faltam quatro comarcas que o Tribunal já publicou |
+| [Planilhas do arquivo do Tribunal](https://drive.google.com/drive/folders/152nBoY8EfYG8kaeRMg12PQ7Ghpp-AH11), pasta pública "COMARCAS - FORMULÁRIO" | A mesma relação, uma planilha por comarca: são 146. Tem quatro que faltam no Raízes de Minas: Viçosa, Aiuruoca, Pitangui e São Domingos do Prata | Grátis, abre sem login. Abra a planilha da comarca e procure o sobrenome com Ctrl+F | a pasta abriu sem login em 29/12/2026. Em 28/12/2026 li a de Viçosa, com 7.995 processos, e achei nela nomes que não vinham no Raízes de Minas |
+| [Jornal Minas Gerais](https://www.jornalminasgerais.mg.gov.br), diário oficial do estado | Nomeação de professor, despacho, recurso no tribunal, pedido de terra. Testei de 1892 a 1960 | Grátis, sem login, no navegador. **Procure sem a letra acentuada.** [Como fazer](#jornal-minas-gerais-tire-a-letra-acentuada) | testado em 29/12/2026, só no ano de 1909: "Viosa" trouxe 247 resultados, "Viçosa", 49, e uma palavra inventada, nenhum |
 | FamilySearch, Igreja Católica em Minas Gerais (1706 a 2018) e Registro Civil (1820 a 2021) | Batismos, casamentos, óbitos paroquiais e registros civis de dezenas de comarcas mineiras | Conta grátis no navegador ([Pesquisar no FamilySearch](https://www.familysearch.org/pt/search/)). Muitas paróquias históricas (Ouro Preto, Mariana, São João del-Rei, Sabará, Diamantina) têm livros digitalizados; procure também pelo município antigo em Imagens e no Catálogo | exige login no navegador; não testado aqui |
 | [Projeto Compartilhar](http://www.projetocompartilhar.org/) | Inventários, testamentos e estudos genealógicos do Sul de Minas, Campos das Vertentes e divisa com São Paulo | Grátis, sem login. Fonte secundária e transcrições de pesquisadores: use como pista e confirme no documento original | endereço abriu em 27/12/2026; falta busca de controle |
 | [Projeto Resgate (Capitania de Minas Gerais)](https://resgate.bn.gov.br), BN / AHU | Papéis coloniais guardados em Lisboa (séculos 18 e início do 19): patentes, sesmarias, requerimentos e devassas | Grátis no navegador; pede verificação humana em alguns acessos | conferido em 26/12/2026; falta controle |
@@ -99,7 +102,39 @@ O Tribunal de Justiça pôs na internet os processos antigos das comarcas, com t
 - **A comarca não é a cidade de hoje.** O processo da vila fica na comarca a que ela pertencia naquele ano. Veja [toponímia e desmembramentos](../metodos/19-toponimia-e-desmembramentos.md).
 - **Dois campos da busca avançada não servem.** "Ponto de acesso nome" e "Texto do objeto digital" voltaram vazios até para sobrenome que existe no acervo.
 
-**O que testamos, em 29/12/2026:** "Corrêa" trouxe 212 processos, "Correa", 247, e "Correia", 137; "Guimarães", 313, e "Guimaraes", 55. `Vasconcel*` juntou as duas grafias. Cinco PDFs, de cinco comarcas, abriram sem conta, com 4 a 54 MB. Dos 29.590 processos, 28.633 têm imagem. Não testamos o pedido de cópia dos que não têm. Dica de [viniciusdsandrade](https://github.com/viniciusdsandrade), no [PR 301](https://github.com/jotage0410/genealogia-brasil/pull/301).
+**O que testamos, em 29/12/2026:** "Corrêa" trouxe 212 processos, "Correa", 247, e "Correia", 137; "Guimarães", 313, e "Guimaraes", 55. `Vasconcel*` juntou as duas grafias. Cinco PDFs, de cinco comarcas, abriram sem conta, com 4 a 54 MB. Dos 29.590 processos, 28.633 têm imagem. Não testamos o pedido de cópia dos que não têm. Deu zero? Veja o [índice do Tribunal](#o-índice-do-tribunal-saber-que-o-processo-existe-mesmo-sem-pdf), que traz também os não digitalizados. Dica de [viniciusdsandrade](https://github.com/viniciusdsandrade), no [PR 301](https://github.com/jotage0410/genealogia-brasil/pull/301).
+
+### O índice do Tribunal: saber que o processo existe, mesmo sem PDF
+O Acervo Minas Justiça só mostra parte dos processos. O índice do arquivo permanente do Tribunal (Coarpe) é muito maior. Serve quando o acervo deu zero: o inventário pode existir e só não ter sido digitalizado.
+
+1. Abra o [Raízes de Minas](https://raizesmg.com.br/processos), escreva o sobrenome e clique em "Pesquisar". Acento e maiúscula não importam.
+2. Espere aparecer "Pesquisa concluída". Com todas as comarcas, pode passar de meio minuto. Escolher a comarca é mais rápido.
+3. Veja o tipo do processo, a data, a comarca e as outras pessoas da lista. Cônjuge e filhos às vezes estão ali.
+4. A ficha diz "Digitalizado no TJMG"? Siga o link e leia o PDF. Não diz? Anote o número e a comarca: com eles, dá para usar o "formulário oficial de solicitação", que está na mesma página.
+5. A comarca não está na lista do site? Procure na [pasta do Tribunal](https://drive.google.com/drive/folders/152nBoY8EfYG8kaeRMg12PQ7Ghpp-AH11).
+
+**Exemplo inventado:** "Curió" não aparece no Acervo Minas Justiça. No índice vem "Rita Curió, Simão Jatobá, inventário, 1884", sem PDF. Agora há um número para pedir.
+
+*Engana* de três jeitos:
+
+- **O índice pode deixar herdeiro de fora.** Zero não prova que a pessoa não está no processo.
+- **A grafia é a do papel.** "Vasconcellos" trouxe 1.119 processos e "Vasconcelos", 929: são duas buscas.
+- **O nome da aba pode estar errado.** Na planilha de Viçosa a aba se chamava "TRÊS PONTAS" em 28/12/2026. Confira os lugares citados.
+
+**O que testei:** a busca, a pasta e as quatro comarcas que faltam, em 29/12/2026. Não testei o pedido de digitalização.
+
+### Jornal Minas Gerais: tire a letra acentuada
+Nas edições antigas, a leitura automática muitas vezes **apaga** a letra com acento: "Viçosa" virou "Viosa". Quem procura a palavra certa perde a maior parte.
+
+1. No [site](https://www.jornalminasgerais.mg.gov.br), clique na barra de busca. Abre "Busca de conteúdo".
+2. Escreva a palavra **sem a letra acentuada**: "Jatobá" vira "Jatob", "João" vira "Joo", "Conceição" vira "Conceio".
+3. Preencha a data inicial e a final. Deixe marcado "Diário do Executivo": o jornal antigo sai ali com o nome "Minas Gerais".
+4. Clique em "Pesquisar". Depois repita com a palavra escrita do jeito normal, porque algumas edições foram lidas de outra forma. Some as duas listas.
+5. Achou? Clique em "Visualizar publicação" e leia a página. O trecho da lista vem com muito erro.
+
+**Exemplo inventado:** "Simão Jatobá" dá zero. "Simo Jatob" acha Simão numa lista de jurados.
+
+**O que testei, em 29/12/2026, no ano de 1909:** "Viosa", 247 resultados; "Viçosa", 49. O site mudou de versão nesse dia, e a armadilha continua. *Engana* porque a leitura também erra outras letras: zero não prova ausência.
 
 ## Presencial
 
@@ -132,7 +167,6 @@ O **Arquivo Eclesiástico da Arquidiocese de Mariana (AEAM)** ([arqmariana.com.b
 ## Não serviu
 
 - **Domínio antigo do AEAM (`www.aeam.com.br`)**: retornou HTTP 404 em 27/12/2026. Use a página institucional em [arqmariana.com.br/arquidiocese/arquivo](https://arqmariana.com.br/arquidiocese/arquivo).
-- **Portal do Jornal Minas Gerais (`www.jornalminasgerais.mg.gov.br`)**: apresentou erro de certificado SSL no teste automatizado em 27/12/2026; testar no navegador antes de descartar.
 - **FamilySearch para o século 20 em Piranga, Presidente Bernardes, Guaraciaba, Caratinga e Imbé de Minas**: não há livro digitalizado. Quem nasceu, casou ou morreu nessa região depois de 1900 precisa de certidão no cartório do distrito ou do livro na paróquia (Arquidiocese de Mariana, para Piranga e Presidente Bernardes). Em Imagens, com login, em 28/12/2026:
   - Piranga: livros da paróquia Nossa Senhora da Conceição só até 1887 (filmes 004531685, 004016016 e 004004965). No distrito de Oliveira, crismas de 1924 a 1928 e óbitos de 1937 a 1957.
   - Guaraciaba, quando era distrito de Piranga: batismos de 1851 a 1872 e de 1892 a 1906 (filme 004013894). Como município, de 1948 em diante: nada.
