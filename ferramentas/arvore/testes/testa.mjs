@@ -101,6 +101,16 @@ async function testa(b, arq, [tela, width, height]) {
   }))).join(', ');
   ok(duvida === '1859 true 1921 -, 1859 true - 1921, 1859 false 1921 -, 1859 true - 1921, - false 1921 -', `datas: o resumo do irmão foi lido errado: ${duvida}`);
 
+  // irmão da raiz não é "tio", e gerações além de nonavô não geram "tio-" com hífen solto
+  const tios = await p.evaluate(() => {
+    const r = [tioDe({ pos: 1, sexo: 'M' }), tioDe({ pos: 2, sexo: 'M' }), tioDe({ pos: 3, sexo: 'F' }), tioDe({ pos: 4, sexo: 'M' }), tioDe({ pos: 1024, sexo: 'F' }), tioDe({ pos: 2048, sexo: 'M' })];
+    const par = h => /<p class="par">([^<]*)<\/p>/.exec(h)?.[1] || '';
+    const p1 = par(htmlIrmao({ pos: 1, i: 't0', nome: 'Irmão Teste', sexo: 'M', nivel: 'certo' }));
+    const p12 = par(htmlIrmao({ pos: 2048, i: 't1', nome: 'Irmã Teste', sexo: 'F', nivel: 'certo' }));
+    return { r, ruim1: !p1 || /\bTio\b/.test(p1) || /\.\./.test(p1), ruim12: !p12 || /\bTia-/.test(p12) };
+  });
+  ok(tios.r.join(',') === ',tio,tia,tio-avô,tia-nonavó,' && !tios.ruim1 && !tios.ruim12, `tioDe errado: ${JSON.stringify(tios)}`);
+
   // as abas e os botões dentro delas
   for (const a of n.abas) if (a !== 'arvore') {
     await p.click(`#abas [data-aba=${a}]`); await esp(150); await foto(a); await cabe(a); ok(await paginaAberta(a), `${a}: página vazia`);
