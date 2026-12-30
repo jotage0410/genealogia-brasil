@@ -62,7 +62,7 @@ class Base(unittest.TestCase):
 
 
 class Datas(unittest.TestCase):
-    def test_como_o_site_escreve(self):
+    def test_por_extenso(self):
         for texto, ano, quer in (("12/05/1880", 1880, "12 de maio de 1880"), ("01/03/1880, em casa", 1880, "1º de março de 1880"), ("1880", None, "1880"), ("", 1880, "1880"),
                                  ("antes de 1907", 1906, "antes de 1907"), ("por volta de 1873", 1873, "por volta de 1873"), ("", None, "")):
             with self.subTest(texto=texto):

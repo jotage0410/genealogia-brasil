@@ -59,7 +59,7 @@ O_PLURAL = {"dado": "dados", "fonte": "fontes", "evento": "eventos", "ligação"
 
 
 def data(texto, ano=None):
-    """"12/11/1899, em Juiz de Fora" vira "12 de novembro de 1899", que é como o site escreve."""
+    """"12/11/1899, em Juiz de Fora" vira "12 de novembro de 1899": por extenso, ninguém troca o dia pelo mês."""
     # "antes de 1907" com o ano 1906 ao lado continua "antes de 1907": o ano solto só vale se o texto não tiver nenhum
     _, exata, frase = gedcom.parse_data_ged(gedcom.para_data_ged(texto=texto, ano=None if monta.ano_de(str(texto or "")) else ano))
     if exata and exata.count("/") == 2:

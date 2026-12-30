@@ -95,7 +95,7 @@ Uma linha por mudança salva: número, dia, ficha, mudança, **valor de antes**,
 `python3 ferramentas/lancar.py` compara a árvore e os papéis guardados com o diário e diz, pessoa por pessoa, o que falta levar. Não entra no site: só prepara.
 
 1. `lancar.py` mostra a fila, com o provado separado do provável.
-2. `lancar.py ficha "Bento Jatobá"` dá o texto de cada campo: título da fonte, citação, data como o site escreve, lugar, motivo e o que marcar. Quem prefere fazer sozinho usa `lancar.py pagina`, que tem um botão de copiar em cada campo.
+2. `lancar.py ficha "Bento Jatobá"` dá o texto de cada campo: título da fonte, citação, data por extenso, lugar, motivo e o que marcar. Quem prefere fazer sozinho usa `lancar.py pagina`, que tem um botão de copiar em cada campo.
 3. Entrou no site? `lancar.py feito "Bento Jatobá" D1 F1 --antes "por volta de 1850"` escreve a linha no diário.
 
 Serve também depois. O nascimento de Bento entrou como "por volta de 1850" e hoje apareceu o batismo, com o dia? O item volta para o começo da fila, com o que está no site e o que deve ficar.
