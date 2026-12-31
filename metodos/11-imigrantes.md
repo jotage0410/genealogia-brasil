@@ -153,7 +153,7 @@ Exemplo inventado: o óbito de Bento Jatobello, de 1960, tem uma anotação de 2
 | País | Comece por |
 |---|---|
 | Portugal | [Digitarq](https://digitarq.arquivos.pt), [tombo.pt](https://tombo.pt) (acha os livros de cada freguesia), [Nós, Portugueses](https://nosportugueses.pt/pt/paroquiais), [Repositório Genealógico Nacional](https://porgener.csarmento.uminho.pt/) (famílias já montadas, em poucas regiões). [Passaportes](#portugal-o-registro-de-passaporte) nos arquivos distritais e na [base do CEPESE](https://www.remessas.cepese.pt/remessas/mod/itsdatabase/view.php?n=1&v=1). Falta o batismo? [Anos quase vazios](#portugal-o-livro-de-batismo-tem-anos-quase-vazios). Évora? [Do índice ao livro](#portugal-évora-do-índice-ao-livro-e-os-enterros-da-misericórdia) |
-| Itália | [Portale Antenati](https://antenati.cultura.gov.it), registro civil por província, grátis e sem login. [Passo a passo](#itália-descobrir-o-comune-e-usar-o-portale-antenati). Não sabe a província? [Mapa de sobrenomes](#itália-em-que-província-começar-pelo-mapa-de-sobrenomes). Não sabe o comune, ou ele não tem livro? [Busca por nome](#itália-a-busca-por-nome-do-antenati-e-o-comune-sem-livro). Vicenza sem livros principais? [Índices, *allegati* e ARSAS](#itália-vicenza-quando-só-há-índice-decenal-allegati-e-listas-militares). Província de Pádua: [no FamilySearch](#itália-registro-civil-de-pádua-no-familysearch-com-imagem). Cidade de Bolonha antes de 1866: [batismos da catedral](#itália-bolonha-todo-batismo-da-cidade-está-na-catedral) |
+| Itália | [Portale Antenati](https://antenati.cultura.gov.it), registro civil por província, grátis e sem login. [Passo a passo](#itália-descobrir-o-comune-e-usar-o-portale-antenati). Quer o livro inteiro no computador? [Veja como](#itália-baixar-um-livro-inteiro-do-antenati). Não sabe a província? [Mapa de sobrenomes](#itália-em-que-província-começar-pelo-mapa-de-sobrenomes). Não sabe o comune, ou ele não tem livro? [Busca por nome](#itália-a-busca-por-nome-do-antenati-e-o-comune-sem-livro). Vicenza sem livros principais? [Índices, *allegati* e ARSAS](#itália-vicenza-quando-só-há-índice-decenal-allegati-e-listas-militares). Província de Pádua: [no FamilySearch](#itália-registro-civil-de-pádua-no-familysearch-com-imagem). Cidade de Bolonha antes de 1866: [batismos da catedral](#itália-bolonha-todo-batismo-da-cidade-está-na-catedral) |
 | França: Córsega | [Arquivo da ilha](#frança-registro-civil-da-córsega), registro civil por comuna, grátis e sem cadastro |
 | Bélgica | [Registro civil por aldeia](#bélgica-registro-civil-por-aldeia), de 1796 a 1900, com lista de nomes por ano. Grátis, com conta. A mãe muda de nome? [Registro de moradores](#bélgica-o-registro-de-moradores-por-casa) |
 | Suíça | [Recenseamentos do Valais](#suíça-recenseamentos-do-valais-casa-por-casa), casa por casa, de 1829 a 1880. Grátis e sem cadastro |
@@ -580,6 +580,26 @@ Exemplo inventado: em vez de ler 60 páginas atrás de Bento Jatobá, leia a tab
 Exemplo inventado: o casamento de Bento Curiolo, entre 1900 e 1909. Sem índice de dez anos, são dez livros, mas basta ler as últimas páginas de cada um.
 
 *Engana* de quatro jeitos. Dentro da letra, os nomes podem seguir o número do ato, e não o alfabeto: leia a letra inteira. O sobrenome pode estar na letra de outra grafia, como Sciabica em C, de Chiabica. A imagem abre borrada e só depois fica nítida: espere antes de dizer que não dá para ler. E no fim do livro pode haver ato celebrado fora da Itália e copiado ali: leia o ato antes de dizer que casou no comune. Testado em 29/12/2026, num comune do sul com 107 livros de casamento e nenhum índice de dez anos: num livro de 170 imagens, o índice do ano começava na 166. Dica de [armand1m](https://github.com/armand1m).
+
+### Itália: baixar um livro inteiro do Antenati
+O portal mostra uma página por vez. O programa [Antenati](https://github.com/gcerretani/antenati), livre e gratuito, feito por [gcerretani](https://github.com/gcerretani), baixa um livro inteiro para uma pasta, uma imagem por página. Não é do portal. Serve quando o livro não tem índice e é preciso ler tudo, ou para guardar a imagem da prova. **Para uma página só, o navegador basta.**
+
+1. Ache o livro no [Portale Antenati](https://antenati.cultura.gov.it) e abra as imagens. Copie o endereço da barra do navegador. Ele tem este jeito: `https://antenati.cultura.gov.it/ark:/12657/an_ua.../...`
+2. Baixe o programa só na [página oficial](https://github.com/gcerretani/antenati/releases): `.exe` no Windows, `.dmg` no Mac com chip Apple (macOS 13 ou mais novo), `.deb` no Linux.
+3. Abra. Em **Add a register**, cole o endereço e clique em **Download**.
+4. Leia a pasta em ordem: `pag-01.jpg`, `pag-02.jpg` e assim por diante. Anote o endereço do livro junto da pasta: a foto sozinha não diz de onde veio.
+
+**O Windows ou o Mac avisou que não conhece o programa?** O instalador ainda não é assinado, e o [guia do autor](https://gcerretani.github.io/antenati/en/install/) já conta com isso. O aviso não diz que há vírus, nem garante que não há: quem decide é você. No Mac, para seguir, clique em **OK**, abra **Ajustes do Sistema**, **Privacidade e Segurança**, e clique em **Abrir Mesmo Assim**.
+
+**O portal bloqueou, com "403" ou pedido de verificação?** Pare e volte outro dia, ou leia no navegador. O portal tem filtro contra download em massa, como conta a [página de problemas](https://github.com/gcerretani/antenati/blob/master/TROUBLESHOOTING.md) do programa. Baixe só o livro de que precisa, um por vez.
+
+**O que pode fazer com as imagens:** o portal deixa baixar [para uso pessoal, citando a fonte](https://antenati.cultura.gov.it/note-legali/). Para publicar, veja antes a [regra das imagens](https://antenati.cultura.gov.it/informativa-sulluso-delle-immagini-del-portale/).
+
+Exemplo inventado: o nascimento de Bento Jatobini é de 1809 ou 1810, e os livros da aldeia não têm índice. Baixe o de 1809 e leia as 18 imagens. Não está? Baixe o de 1810.
+
+*Engana* de dois jeitos. O download pode terminar incompleto: confira se o número de imagens é o mesmo do portal antes de dizer que o nome não está no livro. E o programa também procura sobrenome com inteligência artificial, que erra em letra antiga: o que ela não achou ainda pode estar lá.
+
+Testado em 31/12/2026, num Mac: o aviso apareceu e, liberado o programa, um livro de 1809 veio inteiro, com as 18 imagens do portal. Elas têm perto de 3.000 por 3.900 pontos, e a letra ficou bem mais fácil de ler do que no print da tela. Não testamos no Windows, no Linux nem a busca de sobrenomes.
 
 ### Itália: a vila saiu torta no índice? Compare com as aldeias do comune
 O escrivão escreveu o lugar como ouviu, e quem fez o índice piorou. Serve quando outro papel da família já deu o comune.
