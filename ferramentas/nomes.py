@@ -216,7 +216,7 @@ def sem_acento(texto):
     texto = texto.replace("º", "o").replace("ª", "a").replace("°", "o").replace("’", "'").replace("ʼ", "'")
     texto = "".join(c for c in unicodedata.normalize("NFD", texto) if not unicodedata.combining(c))
     texto = re.sub(r"\b([dD])'(?=\w)", r"\1 ", texto)  # d'Almeida
-    texto = re.sub(r"\b([Ss])ant[ao]?[ ']+[Aa]nn?a\b", r"\1antana", texto)  # Sant'Anna, Santa Anna
+    texto = re.sub(r"\b([Ss])(?:ant[ao]?|\.?ta)\.?[ '-]+[Aa]nn?a\b", r"\1antana", texto)  # Sant'Anna, Santa-Anna, Stª Anna, S.ta Anna
     texto = re.sub(r"(?<=\w)['-](?=\w)", "", texto)  # Bem-te-vi vira Bemtevi
     return re.sub(r"\s+", " ", texto)
 
