@@ -70,8 +70,9 @@ Cada resultado volta para o lado da frase: **confirmado**, **não bate** ou **se
 ## O valor da lembrança
 - É pista forte, não prova. Sem papel, a ligação entra como "memória da família".
 - Confira sempre a data e o grau de parentesco. Apelido, profissão e lugar são ótimos para começar a busca.
+- **De avós para cima, a lembrança pode misturar gerações.** A avó vira tia, e a busca vai atrás de uma irmã que nunca existiu. Pergunte "filha de quem?" e confira no papel antes de ligar. Exemplo inventado: Caetano conta que Clara Sabiá era irmã da mãe dele. O nascimento da mãe diz "filha de Clara Sabiá": Clara era a avó. *Engana* quando havia mesmo uma tia com o nome da avó: compare as idades. Visto em dezembro de 2026, num caso: um parente deu a própria avó como irmã da mãe, e os papéis mostraram o certo.
 - Duas pessoas disseram o mesmo sem combinar? Fica mais forte.
-- Lembrança e papel discordam? Guarde os dois. Pode ser outra pessoa com o mesmo nome.
+- Lembrança e papel discordam? Guarde os dois. Pode ser outra pessoa com o mesmo nome. Desconfie primeiro do lado mais fraco naquele assunto: a família costuma acertar mais em apelido, em casamento e em quem é filho de quem; o papel, em data e em grafia. Foi o que vimos numa pesquisa. A nota do passo não muda por isso.
 - De gente viva, guarde só o que a família quis contar. Ninguém vivo vira alvo de busca.
 
 ## Conte de volta
