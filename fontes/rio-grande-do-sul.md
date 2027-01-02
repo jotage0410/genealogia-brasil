@@ -292,6 +292,26 @@ Exemplo inventado: lote 90, folha de 1879, "Rosa Jatobá, viuva, 50; Pedro, 18; 
 
 Testado em 01/01/2027: cerca de 55 folhas lidas na imagem. Famílias já conhecidas pela igreja voltaram com nomes e idades que batem. Os limites com "perto de" vieram de amostra. Na busca por texto, sete de quinze sobrenomes deram zero, e a leitura automática erra muito em letra de mão.
 
+### Nova Bréscia: era de Encantado até 1934, e teve outros nomes
+Serve para saber em que município procurar cartório, inventário e escritura de quem viveu em Nova Bréscia. `lugar.py "Nova Bréscia, RS" --ano 1930` manda para Arroio do Meio e Lajeado, porque só conhece o município de onde ela saiu por último. O [histórico do IBGE](https://biblioteca.ibge.gov.br/visualizacao/dtb/riograndedosul/novabrescia.pdf) diz outra coisa:
+
+| Anos | Distrito de | Nome |
+|---|---|---|
+| 1922 a 28/11/1934 | Encantado | Nova Bréscia |
+| 28/11/1934 a 1938 | Arroio do Meio | Nova Bréscia |
+| 1938 a 29/12/1944 | Arroio do Meio | Tiradentes |
+| 29/12/1944 a 04/04/1950 | Arroio do Meio | Canabarro |
+| 04/04/1950 a 28/12/1964 | Arroio do Meio | Nova Bréscia |
+| de 28/12/1964 em diante | município próprio, instalado em 11/04/1965 | Nova Bréscia |
+
+1. Ache na tabela o ano do papel.
+2. Procure pelo município daquele ano e também pelo nome do distrito na época.
+3. Não achou e o ano é perto de uma mudança? Tente o município vizinho da tabela.
+
+Exemplo inventado: Bento Jatobá nasceu em Nova Bréscia em 1930. Procure primeiro em Encantado, e não em Arroio do Meio. O irmão, de 1946, pode aparecer como "natural de Canabarro".
+
+*Engana* porque o IBGE dá duas datas para o nome Tiradentes, 31/03/1938 e 29/11/1938, e não diz a quem o lugar pertencia antes de 1922. Há outros lugares chamados Tiradentes e Canabarro. Lido no PDF do IBGE em 02/01/2027. Não conferimos em que cartório está cada livro.
+
 ### Colônias italianas: chegada, lote e os quatro avós
 Serve para família da Serra Gaúcha. Tudo no FamilySearch, com conta grátis.
 
