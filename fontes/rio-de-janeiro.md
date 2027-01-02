@@ -185,6 +185,7 @@ Serve para achar um batismo na capital, no século 19, sem saber a freguesia. Co
 | Sacramento | 1852 a 1860 | 004004085 |
 | Sant'Ana | 1855 a 1861 | 004001844 |
 | Santa Rita | 1852 a 1868 | 004004099 |
+| Santa Rita | julho de 1868 a agosto de 1874 | 004004100, item 1 |
 | São José | 1847 a 1871; 1857 começa na imagem 440, e 1858, na 461 | 004626346 |
 | Glória | 1854 a 1857 | 004001852, item 6 |
 | Glória | 1857 a 1874, a partir da imagem 55 | 004001853 |
@@ -210,6 +211,7 @@ Exemplo inventado: Bento Jatobá foi batizado no Sacramento em 1859, livro 18, f
 - "Try Your Search Again" é falha do site, e não zero. Repita.
 - O índice do site erra sobrenomes e, às vezes, até a paróquia. Nos índices à mão, às vezes só há o pai ou só a mãe.
 - **Livro só de pessoas escravizadas.** Em São José, o que o catálogo chama de "Batismos 1849-1875" (filme 004003472, item 1) é um desses, nas três páginas abertas. O índice da Glória de 1835 a 1888 também.
+- **Santa Rita pode aparecer como "Santa Rita, Pauini, Amazonas".** Vi isso em quatro registros do livro de 1868 a 1874. Busque sem pôr o lugar. Abra a imagem: os assentos que li dizem de onde eram o pai e a mãe, e o índice não. Exemplo inventado: um casal Jatobá só aparece na capital. O batismo do filho diz "naturaes de Vassouras", e é lá que se procura o casamento.
 - O índice à mão de Sant'Ana que apareceu vai só de A a J. O da Lagoa, de J a Z, tem cadeado.
 
 Testado em 31/12/2026 e 01/01/2027. Folheados os anos de 1856 a 1858 em Sant'Ana, Santa Rita, São José e Glória. As quinze crianças de um mesmo nome achadas assim em Santa Rita, em São José e num livro da Glória estavam no índice do site, que trouxe mais uma. Engenho Velho, Candelária, Lagoa, Santo Antônio e São Cristóvão, só pelo índice. A busca pela mãe na Candelária de 1858 a 1879 deu erro. Dica de [ju-bi0207](https://github.com/ju-bi0207), na issue [1274](https://github.com/jotage0410/genealogia-brasil/issues/1274).
@@ -412,6 +414,12 @@ Exemplo inventado: um casamento de fora do Estado diz que Bento Jatobá, nascido
 
 *Engana* em três pontos. Livro de igreja com o título "Piraí, Rio de Janeiro" pode ser de [Piraí do Sul, no Paraná](parana.md#igreja). A busca de texto completo dá zero nos filmes 004005389 e 004005394 até para sobrenome que o índice mostra: esse zero não vale. E no filme de Vassouras, na busca que fiz, o índice só mostrou batismos de 1889 em diante, embora o catálogo liste de 1873 a 1888: esses anos, folheie. Visto em 31/12/2026. Não testei o pedido à paróquia nem à cúria. Dica de [LeAlencar](https://github.com/LeAlencar).
 
+**Valença: o livro de casamentos de 1845 a 1872 tem um buraco.** Está no filme 004005392, e a parte que abri não aparece na busca por nome.
+1. Abra [o filme perto do começo do livro](https://www.familysearch.org/search/film/004005392?i=440). A primeira imagem do livro tem cadeado, mas as de dentro abrem.
+2. Leia o nome dos noivos na margem. O ano está no alto da folha.
+
+Exemplo inventado: Ana Canário casou em Valença em novembro de 1848 e não está no livro. Isso não prova nada: o livro pula de junho de 1848 para julho de 1852. Faltam também folhas de 1846. Lido na imagem em 02/01/2027, só até agosto de 1852.
+
 ### Magé, Guapimirim e São João de Meriti: quais livros do cartório abrem de casa
 
 Serve para saber, antes de procurar, o que dá para ler em casa nessas três cidades, e para não tomar livro fechado por "não achei". Tudo na [coleção do registro civil do Rio de Janeiro](https://www.familysearch.org/search/collection/1582573), com conta grátis, só em imagem. Guapimirim foi distrito de Magé até 1990 e tem pasta própria.
@@ -522,6 +530,29 @@ Exemplo inventado: Bento Jatobá morreu em Nova Friburgo em 1898. No "Índice de
 - Se aproximar a imagem, o zoom fica nas seguintes, e o botão de voltar ao tamanho às vezes só pega na segunda vez. Confira antes de ler as margens.
 
 Testado em 01/01/2027: os índices de óbito de Nova Friburgo de 1889 a 1901, as 130 imagens de 1901-1902 e os quatro livros de óbito de Duas Barras, de 1889 a 1901, lidos inteiros.
+
+### Licença para casar: o índice chama de casamento
+Serve para descobrir que os noivos eram parentes, e por aí chegar aos pais de um deles. No filme 004626361, item 4, do FamilySearch, há licenças dos anos 1850 para casar em freguesias do interior. O índice mostra "Casamento", no "Centro, Rio de Janeiro".
+
+1. Com a conta grátis, busque o casal na província do Rio, sem pôr a cidade.
+2. Abra a imagem. Começa com "Passou-se provisão"? É a licença, e não o casamento.
+3. Anote a freguesia onde os noivos moravam: o casamento deve estar lá.
+4. Anote o grau de parentesco e veja [o que ele quer dizer](../metodos/06-leitura-de-documentos.md#parentesco-na-dispensa-de-casamento).
+
+Exemplo inventado: o índice casa Bento Jatobá e Rita Curió na capital. A imagem é uma licença, e diz que os dois moravam em Vassouras e eram primos. Procure lá o casamento, e um casal de avós em comum.
+
+*Engana* porque a data é a da licença, e não a do casamento. O papel diz o grau, mas não por qual lado. Testado em 31/12/2026, com uma licença lida na imagem.
+
+### Estrangeiros que se apresentaram no Rio em 1835 e 1836
+Serve para achar a terra, a idade e o navio de um português ou de outro estrangeiro, de antes das listas de passageiros. Está no FamilySearch, filme 008162897, com conta grátis. Cada registro diz de onde a pessoa era, a idade, o estado civil, o ofício, a rua e como chegou.
+
+1. Prenda a busca de texto ao filme: `https://www.familysearch.org/pt/search/full-text/results?q.text=SOBRENOME&q.groupName=008162897`.
+2. Não veio? Tente só o sobrenome mais raro, e outra grafia.
+3. Abra a imagem e leia o registro inteiro.
+
+Exemplo inventado: Simão Jatobá aparece como natural de Braga, 41 anos, casado, chapeleiro, com a rua e o nome do navio.
+
+*Engana* porque o registro não diz os pais, e a letra é difícil. Nome comum pede outro papel que diga a mesma terra, como o casamento. Testado em 31/12/2026: um nome procurado apareceu e foi lido na imagem.
 
 ## Presencial
 
