@@ -350,6 +350,18 @@ class Letras(unittest.TestCase):
             achados = buscar_texto.procurar(texto, {busca: re.compile(buscar_texto.limpar_regex(busca), re.I)}, regex=[busca])
             self.assertEqual(bool(achados[busca]), acha, (busca, texto))
 
+    def test_sobrenome_de_duas_palavras_junto_ou_separado(self):
+        for junto, escritos in (
+            ("vilasboas", ("Villas Boas", "Vilas-Boas", "Villasboas", "VILLAS BOAS", "Villas\nBôas")), ("casanova", ("Casa Nova", "Casanova", "Caza Nova")),
+            ("castelobranco", ("Castello Branco", "Castellobranco")), ("montenegro", ("Monte Negro", "Montenegro")), ("cortereal", ("Côrte Real", "Corte-Real")),
+            ("bonfim", ("Bom Fim", "Bomfim")), ("dorta", ("d'Orta", "D'Orta", "Dorta")), ("dutra", ("d'Utra", "Dutra")), ("dantas", ("d'Antas", "Dantas")),
+        ):
+            for escrito in escritos:
+                (_, sobrenome) = nomes.palavras("Bento " + escrito)
+                self.assertTrue(nomes.Leitor({sobrenome}).formas(junto), escrito)
+        for outro in ("mora na casa nova", "teve boa morte"):  # sem maiúscula não é sobrenome
+            self.assertEqual(nomes.sem_acento(outro), outro)
+
     def test_mesmo_termo_como_nome_e_como_expressao(self):
         with tempfile.TemporaryDirectory() as pasta:
             livro = Path(pasta) / "livro.txt"

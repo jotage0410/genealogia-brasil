@@ -209,6 +209,11 @@ sargento cabo barao baronesa visconde viscondessa conde condessa professor profe
 
 # ---------- texto ----------
 
+# Sobrenome de duas palavras que o papel ora junta, ora separa: "Villas Boas" e "Villasboas".
+JUNTOS = re.compile(
+    r"\b(?:vill?as boas|ca[sz]a nova|castell?o branco|monte negro|corte real|bo[mn] fim|boa morte|d (?:orta|utra|antas))\b", re.I)
+
+
 def sem_acento(texto):
     """Tira acento e junta o que o papel separou. Guarda maiúsculas e pontuação."""
     texto = re.sub(r"(\w)-\s*\n\s*(\w)", r"\1\2", texto)  # palavra partida no fim da linha
@@ -218,7 +223,8 @@ def sem_acento(texto):
     texto = re.sub(r"\b([dD])'(?=\w)", r"\1 ", texto)  # d'Almeida
     texto = re.sub(r"\b([Ss])ant[ao]?[ ']+[Aa]nn?a\b", r"\1antana", texto)  # Sant'Anna, Santa Anna
     texto = re.sub(r"(?<=\w)['-](?=\w)", "", texto)  # Bem-te-vi vira Bemtevi
-    return re.sub(r"\s+", " ", texto)
+    texto = re.sub(r"\s+", " ", texto)
+    return JUNTOS.sub(lambda m: m[0].replace(" ", "").capitalize() if m[0].split()[1][0].isupper() else m[0], texto)
 
 
 def limpo(texto):
