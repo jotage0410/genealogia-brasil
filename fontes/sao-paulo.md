@@ -531,6 +531,25 @@ Serve para achar pais, genros, filhas com dote e irmãos no século 17, quando q
 
 **Quando engana:** o texto automático troca letras, e zero nele é fraco. A edição é cópia: partes estão cortadas com pontinhos, e o manuscrito pode dizer mais. Nome comum pede vila, mulher e irmãos iguais. Testado em 01/01/2027: 41 textos abriram e o do volume 46 falhou; cinco papéis de 1607 a 1638 foram lidos na página impressa. Dica de [ParksLorna](https://github.com/ParksLorna).
 
+### Atas e Registo Geral da Câmara: genro, sogro e irmão desde 1562
+A Câmara de São Paulo anotava quem era juiz, quem devia, quem pedia terra. Às vezes diz "genro de" ou "irmão de", no tempo em que não sobrou livro de igreja. Há volumes impressos no Internet Archive, grátis, sem login e com texto:
+
+| Livro | Anos |
+|---|---|
+| [Atas, volume I](https://archive.org/details/atas-da-camara-da-cidade-de-sao-paulo-vol.-i-1562-1596) | 1562 a 1596 |
+| [Atas, volume 5](https://archive.org/details/actas-da-camara-da-villa-de-sao-paulo-volume-5-1640-1652) | 1640 a 1652 |
+| [Registo Geral, volume III](https://archive.org/details/registrogeralda00bragoog) | 1661 a 1709 |
+| [Registo Geral, volume XI](https://archive.org/details/registrogeralda01bragoog) | 1764 a 1795 |
+| [Atas, volume LXV](https://archive.org/details/atas-da-camara-da-cidade-de-sao-paulo-vol.-lxv-1879) | 1879 |
+
+1. Abra o livro e use a busca de dentro dele, com a lupa.
+2. Procure o nome, e depois "genro", "sogro", "cunhado", "irmão" e "filho de".
+3. Leia a página na imagem e anote a data da sessão.
+
+Exemplo inventado: em 1590, a ata diz que Bento Jatobá falou "por seu sogro Simão Curió". Você ganha o nome do pai da mulher.
+
+*Engana:* o texto automático troca letras, e o mesmo nome podia ser de pai e filho. Faltam muitos volumes ali. Testado em 02/01/2027: os cinco abriram, e achei "genro" ou "sogro" no texto de três. Dica de [rafaelss95](https://github.com/rafaelss95).
+
 ### Silva Leme: veja as correções e a família do marido
 Serve para não dar como desmentido um parentesco só porque o nome falta na lista de filhos da *Genealogia Paulistana*. O autor publicou uma lista de correções, a "Addenda", por volume e página. Às vezes corrige também no meio de outro volume, na família do marido.
 
