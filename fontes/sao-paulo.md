@@ -364,6 +364,17 @@ A habilitação é o maço de papéis que os noivos entregavam para casar. Costu
 
 *Engana* porque guia de sepultamento dá o dia do enterro, e não o da morte. Os documentos mais novos citam gente viva: use só para quem já morreu. **Não testado:** em 01/01/2027 lemos a página da fundação, com os anos acima, mas não abrimos os livros no FamilySearch. Pode haver cadeado. Dica de [julioy1](https://github.com/julioy1).
 
+### São Carlos: batismos da catedral de 1915 a 1918 catalogados como "Belém"
+Serve para achar batismo na cidade de São Carlos, no interior, de janeiro de 1915 a junho de 1918. O livro está no FamilySearch, na coleção da Igreja Católica de São Paulo, com o título "São Carlos Borromeu. Batismos janeiro de 1915–junho de 1918" (561 imagens, conta grátis). O catálogo o põe em **Belém**, bairro da capital que tem uma paróquia de São Carlos Borromeu. Quem procura pela cidade de São Carlos não o acha, e quem procura no Belém acha um livro que não é de lá.
+
+1. No [texto completo](https://www.familysearch.org/pt/search/full-text/), procure o nome dos pais entre aspas.
+2. Abra o assento e leia o cabeçalho: ele diz "nesta Cathedral de São Carlos do Pinhal". O vigário da época era o padre José Teixeira da Silva.
+3. Cada assento traz a naturalidade dos pais, onde moravam e, às vezes, a igreja onde casaram.
+
+Exemplo inventado: Rita Curió, nascida em 1916 num sítio de São Carlos, está no livro, mas o índice diz "Belém, São Paulo".
+
+*Engana* porque a paróquia de São Carlos Borromeu do Belém, na capital, existe de verdade: confira sempre o cabeçalho. As três últimas imagens têm cadeado. Testado em 29/12/2026: abri vários assentos de 1917 e 1918, e todos dizem Catedral de São Carlos, com padrinhos e moradores de fazendas de São Carlos.
+
 ### Ibitinga e Ibaté: dois livros de óbitos com o título errado
 
 Serve para achar óbito da igreja nessas cidades, e para não dizer "não achei" por ter aberto o livro errado. Os dois estão no FamilySearch, em **Imagens**, e pedem conta grátis.
