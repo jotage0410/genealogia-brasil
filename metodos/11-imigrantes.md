@@ -1319,6 +1319,16 @@ Exemplo inventado: na margem do nascimento de Bento Jatobá, de 1848, está que 
 
 *Engana* porque margem vazia não quer dizer solteiro, e a anotação pode não dizer onde foi. Nome igual é comum: confira o pai do cônjuge. Testado em 30/12/2026, com **um casal só**, num comune da Basilicata: as duas margens traziam o casamento, do começo dos anos 1870. Não sabemos se era costume em outras províncias. No mesmo comune havia índice no fim do livro em 1845, 1846, 1847, 1853, 1854 e 1855, e não achamos em 1819, 1840, 1841 e 1843. Dica de [helommr](https://github.com/helommr), na [issue 684](https://github.com/jotage0410/genealogia-brasil/issues/684).
 
+**No século 20, procure o carimbo "ANNOTAZIONE".** Nos livros de nascimento do começo do século 20, a anotação pode vir num carimbo impresso "ANNOTAZIONE", na coluna da esquerda, embaixo do número e do nome da criança, e não no texto do ato. Traz o comune e a data do casamento, às vezes o sobrenome do cônjuge, e a data e a assinatura do *Cancelliere* do tribunal que mandou anotar. Serve também para saber quem **ficou na Itália**: um filho nascido antes de a família emigrar que tem casamento anotado no comune, anos depois, não foi junto, ou voltou.
+
+1. Abra o nascimento no Antenati ou, no FamilySearch, nas coleções "Tribunale" (de 1900 em diante em algumas províncias, com imagem para quem está logado).
+2. Aproxime a coluna da esquerda e leia o carimbo. A letra é miúda e apressada: escreva `[...]` no que não der para ler.
+3. Com o comune e a data, procure o livro de "Matrimoni" daquele ano.
+
+Exemplo inventado: o nascimento de Bento Jatobà, de 1906, tem na margem o carimbo "ANNOTAZIONE" e, à mão, "Cedro 12.3.1931 sposa in Curiò Rita", com a data do *Cancelliere*. Os pais de Bento estão na Argentina desde 1912. Bento ficou: o casamento está no livro de Cedro de 1931.
+
+*Engana* porque o nome do cônjuge costuma ser o pedaço menos legível, e o livro do casamento pode não estar on-line. Testado em 02/01/2027, num ato de 1906 da província de Siracusa, na coleção "Tribunale" do FamilySearch: o carimbo dava o comune e a data de um casamento de 1930. O livro de casamentos daquele ano não estava no FamilySearch.
+
 ### Itália, sul: os papéis do casamento trazem avós e bisavós
 O livro *Matrimoni, processetti* guarda o que os noivos entregavam para casar, um maço por casal. Serve para quem já achou um casamento no sul e quer subir, até para antes de 1809, quando o registro civil começou ali.
 
