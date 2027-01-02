@@ -25,6 +25,7 @@ import json
 import re
 import shutil
 import sys
+import tempfile
 from collections import deque
 from pathlib import Path
 
@@ -974,8 +975,108 @@ def _fato_combina_conjuge(texto_fato, nome_outro, outros_nomes=()):
     return False
 
 
-def exportar(pasta_dados, saida_ged, sem_vivos=False, hoje=None):
-    """Exporta arvore/dados/*.json para GEDCOM 5.5.1 UTF-8."""
+def _com_os_de_sangue(criou, sangue):
+    """Junta dois GEDCOMs feitos aqui: o de quem criou e o de sangue. Devolve as linhas de um só.
+
+    A pessoa que mudou de família fica com os dois casais: quem criou primeiro (PEDI foster), porque há programa
+    que só mostra o primeiro, e os de sangue depois (PEDI birth).
+    """
+    def registros(linhas):
+        regs = []
+        for linha in linhas:
+            if linha.startswith("0 "):
+                regs.append([linha])
+            else:
+                regs[-1].append(linha)
+        return {r[0].split()[1]: r for r in regs if r[0].startswith("0 @")}
+
+    def tipo(r):
+        return r[0].split()[-1]
+
+    def liga(r, tag):
+        return [linha.split()[2] for linha in r if linha.startswith(f"1 {tag} ")]
+
+    def quem(r):
+        """Nome, sexo, nascimento e morte, para reconhecer a mesma pessoa em outro lugar da árvore."""
+        fica, dentro = [], False
+        for linha in r[1:]:
+            if linha.startswith("1 "):
+                dentro = linha.split()[1] in ("NAME", "SEX", "BIRT", "CHR", "DEAT", "BURI")
+            if dentro:
+                fica.append(linha)
+        return tuple(fica)
+
+    a, b = registros(criou), registros(sangue)
+    mapa = {}
+
+    # O tronco comum: a partir da pessoa 1, enquanto o nome for o mesmo nas duas árvores
+    fila = [1]
+    while fila:
+        pos = fila.pop()
+        i = f"@I{pos}@"
+        if i in a and i in b and a[i][1] == b[i][1]:
+            mapa[i] = i
+            fila += [2 * pos, 2 * pos + 1]
+    if "@I1@" not in mapa:
+        raise ValueError("as duas árvores precisam começar pela mesma pessoa, com o nome escrito igual")
+
+    # A mesma pessoa em outra posição, como a avó que criou: só com data, e só se não houver duas iguais
+    de_a = {}
+    for i, r in a.items():
+        if tipo(r) == "INDI":
+            de_a.setdefault(quem(r), []).append(i)
+    for i, r in b.items():
+        if i.startswith("@I") and not i.startswith("@IX") and i not in mapa:
+            iguais = de_a.get(quem(r), []) if any(linha.startswith("2 DATE") for linha in quem(r)) else []
+            mapa[i] = iguais[0] if len(iguais) == 1 and iguais[0] not in mapa.values() else "@B" + i[1:]
+
+    def casal(r, troca):
+        return tuple(troca.get(x, x) for x in (liga(r, "HUSB") + [""])[:1] + (liga(r, "WIFE") + [""])[:1])
+
+    fams = {casal(r, {}): i for i, r in a.items() if tipo(r) == "FAM"}
+    fontes = {tuple(r[1:]): i for i, r in a.items() if tipo(r) == "SOUR"}
+    for i, r in b.items():
+        if tipo(r) == "FAM":
+            mapa[i] = fams.get(casal(r, mapa), "@B" + i[1:])
+        elif tipo(r) == "SOUR":
+            mapa[i] = fontes.get(tuple(r[1:]), "@B" + i[1:])
+    lado = {}
+    for i, r in a.items():
+        if i.startswith("@IX"):
+            lado.setdefault((quem(r), tuple(liga(r, "FAMC"))), []).append(i)
+    for i, r in b.items():
+        if i.startswith("@IX"):
+            iguais = lado.get((quem(r), tuple(mapa[f] for f in liga(r, "FAMC"))))
+            mapa[i] = iguais.pop(0) if iguais else "@B" + i[1:]
+
+    for i, r in b.items():
+        if i not in mapa:
+            continue
+        r = [re.sub(r"^(\d+ (?:\w+ )?)(@[^@\s]+@)", lambda m: m[1] + mapa.get(m[2], m[2]), linha) for linha in r]
+        if mapa[i] not in a:
+            a[mapa[i]] = r
+            continue
+        meu = a[mapa[i]]
+        outra = [f for f in liga(r, "FAMC") if f not in liga(meu, "FAMC")]
+        if outra and liga(meu, "FAMC"):
+            onde = next(n for n, linha in enumerate(meu) if linha.startswith("1 FAMC "))
+            meu[onde + 1:onde + 1] = ["2 PEDI foster", f"1 FAMC {outra[0]}", "2 PEDI birth"]
+        else:
+            meu += [f"1 FAMC {f}" for f in outra]
+        for tag in ("FAMS", "CHIL"):
+            meu += [f"1 {tag} {x}" for x in liga(r, tag) if x not in liga(meu, tag)]
+
+    ordem = {"INDI": 0, "FAM": 1, "SOUR": 2}
+    cabeca = criou[:next(n for n, linha in enumerate(criou) if linha.startswith("0 @"))]
+    resto = sorted(a.values(), key=lambda r: ordem.get(tipo(r), 3))
+    return [*cabeca, *(linha for r in resto for linha in r), "0 TRLR"]
+
+
+def exportar(pasta_dados, saida_ged, sem_vivos=False, hoje=None, de_sangue=None):
+    """Exporta arvore/dados/*.json para GEDCOM 5.5.1 UTF-8.
+
+    de_sangue: pasta com a árvore de sangue, quando a principal é a da família que criou a pessoa.
+    """
     hoje = hoje or datetime.date.today().year
     pasta = Path(pasta_dados)
     # Reusa exatamente a sanitização de vivos e 'fora' de monta.py
@@ -1251,13 +1352,17 @@ def exportar(pasta_dados, saida_ged, sem_vivos=False, hoje=None):
             out.extend(_ged_linhas(1, "NOTE", " | ".join(detalhes)))
 
     out.append("0 TRLR")
+    if de_sangue:
+        with tempfile.TemporaryDirectory() as tmp:
+            outro = Path(tmp) / "sangue.ged"
+            avisos = [*avisos, *exportar(de_sangue, outro, sem_vivos, hoje)["avisos"]]
+            out = _com_os_de_sangue(out, outro.read_text("utf-8").splitlines())
     Path(saida_ged).write_text("\n".join(out) + "\n", "utf-8")
-    return {
-        "pessoas": sum(1 for p in ativas.values() if not p.get("mesmo_que")) + len(extras_indi),
-        "familias": len(fams),
-        "fontes": len(sour_id_por_slug),
-        "avisos": avisos,
-    }
+
+    def conta(tipo):
+        return sum(1 for linha in out if re.match(rf"0 @\S+@ {tipo}$", linha))
+
+    return {"pessoas": conta("INDI"), "familias": conta("FAM"), "fontes": conta("SOUR"), "avisos": avisos}
 
 
 
@@ -1426,6 +1531,7 @@ def main(argv=None):
     exp.add_argument("dados", help="pasta com pessoas.json")
     exp.add_argument("saida", help="caminho do arquivo .ged a criar")
     exp.add_argument("--sem-vivos", action="store_true", help="remove nomes e dados de pessoas vivas")
+    exp.add_argument("--de-sangue", metavar="PASTA", help="a árvore de sangue, quando a principal é a da família que criou: a pessoa sai com os dois casais de pais")
 
     rele = sub.add_parser("verificar", help="relê um .ged que vai ser mostrado e acusa restos de gente viva")
     rele.add_argument("arquivo", help="o .ged exportado, de preferência com --sem-vivos")
@@ -1476,7 +1582,10 @@ def main(argv=None):
         if r["lugares_encontrados"]:
             print(f"  lugares citados ({len(r['lugares_encontrados'])}): ponha coordenadas em lugares.json se quiser o mapa.")
     else:
-        r = exportar(args.dados, args.saida, args.sem_vivos)
+        try:
+            r = exportar(args.dados, args.saida, args.sem_vivos, de_sangue=args.de_sangue)
+        except (OSError, ValueError) as e:
+            sys.exit(f"Não deu: {e}")
         print(f"Gravado {args.saida}: {r['pessoas']} pessoas, {r['familias']} famílias, {r['fontes']} fontes.")
         if args.sem_vivos:
             print("  versão sem nomes nem dados de pessoas vivas.")
