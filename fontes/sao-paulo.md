@@ -518,6 +518,18 @@ Exemplo inventado: "JATOB" traz Bento Jatobá e Ana Jatobá Curió. As duas fich
 
 *Engana* porque a mãe só aparece dentro da ficha, e não dá para buscar por ela. O nome dela muda de uma ficha para outra. A data do sepultamento pode ser a da mudança de túmulo. Vi mortes de 2006 a 2019 e não sei o ano da mais antiga. A ficha mostra o CPF: não copie. A mãe de quem morreu há pouco pode estar viva: não pesquise. Testado em 01/01/2027: a busca juntou irmãos pelo nome da mãe.
 
+### Franca: a busca do cemitério acha os filhos pelo nome da mãe
+A [pesquisa de sepultamentos](https://www.franca.sp.gov.br/pmf-cemiterio/paginas/publica/pesquisa_sepultamentos.xhtml) da prefeitura é grátis e sem conta. Cobre os cemitérios da Saudade e Parque Santo Agostinho. Serve para achar irmãos já falecidos, mesmo com sobrenomes diferentes, e a cidade onde a pessoa nasceu.
+
+1. Escreva o nome da mãe ou do pai.
+2. Marque "Incluir pesquisa pelo nome do pai ou da mãe" e toque em "Pesquisar".
+3. Em cada linha, abra "+ Detalhes": ali estão o pai, a mãe, a cidade natal e a sepultura.
+4. Anote a quadra e a sepultura. Parente pode estar na mesma.
+
+Exemplo inventado: "Rita Curió", com a caixa marcada, traz Bento Jatobá e Ana Canário. Os dois têm Rita como mãe: devem ser irmãos.
+
+*Engana* porque o site para de responder depois de poucas buscas, e isso é erro, não zero. Só vi mortes dos anos 1990 para cá, e não sei quando a base começa. O nome do pai pode vir sem o último sobrenome. É índice: confirme na certidão. Pai ou mãe de quem morreu há pouco pode estar vivo: não pesquise. Testado em 31/12/2026: a mesma busca trouxe mais gente com a caixa marcada do que sem ela.
+
 ### Inventários e Testamentos: um nome em todos os volumes de uma vez
 Serve para achar pais, genros, filhas com dote e irmãos no século 17, quando quase não há livro de igreja. A pessoa aparece também no inventário dos outros. O pacote do [Internet Archive](https://archive.org/details/inventarios-e-testamentos-vol-01-a-31) diz "vol. 1 a 31", mas tem também volumes depois do 31, como 32, 33, 45, 46 e 47. São 42 textos prontos.
 
@@ -865,6 +877,47 @@ No FamilySearch, dois livros da igreja de Itapeva da Faxina aparecem com outro l
 Exemplo inventado: Bento Jatobá casou na Faxina em 1805. Com o lugar "Itapeva", nada. Sem o lugar, aparece em "Itapevi".
 
 *Engana* porque o catálogo pode ser corrigido, e os livros mais novos de Itapevi e de Fartura são mesmo dessas cidades. Testado em 01/01/2027: no de casamentos, li na imagem registros de 1804 e 1805; no de batismos, só a transcrição automática. Não conferi outros livros.
+
+### Franca: o filme de cada livro da matriz, e os que aparecem como Taubaté
+Serve para achar batismo e casamento em Franca e nas capelas dela, como a de Restinga. Parte dos livros está no FamilySearch com o título **"Nossa Senhora da Conceição, Taubaté"**. Quem filtra por Franca não vê esses anos e acha que o livro se perdeu.
+
+| Batismos | Filme |
+|---|---|
+| 1805 a 1829, 1830 a 1839 e 1840 a 1849 | 004634132, itens 1, 2 e 3 |
+| 1861 a 1869 | 004634133, item 3 |
+| novembro de 1868 a junho de 1873, e 1873 a 1876 | 004001370 (título errado: Taubaté) |
+| 1889 a 1898 | 004634135, item 3 |
+| 1898 a 1904 | 004634137, item 4 |
+| 1904 a 1908 | 004634138, item 1 |
+| 1910 a 1911 | 004634139, item 3 |
+| 1914 a 1917 | 004634141 |
+
+| Casamentos | Filme |
+|---|---|
+| 1806 a 1828, 1840 a 1860 e 1860 a 1879 | 004634143, itens 1, 3 e 4 |
+| 1879 a 1893 | 004001371 (título errado: Taubaté) |
+| 1890 a 1903 e 1903 a 1906 | 004634144, itens 2 e 3 |
+| 1910 a 1914 e 1916 a 1917 | 004634145, itens 1 e 3 |
+| 1917 a 1920 | 004634146, item 1 |
+
+1. Com a conta grátis, prenda a busca de texto ao filme, sem pôr a cidade: `https://www.familysearch.org/pt/search/full-text/results?q.text=SOBRENOME&q.groupName=004001371`.
+2. Não veio? Folheie pela margem, onde está o nome.
+3. Confira a cidade no texto do assento: "nesta Matriz da Franca". A leitura automática costuma escrever "França".
+4. Achou o batismo? Leia também a margem. Em livros do começo do século 20, o padre anotou ali o casamento, com a data e o cônjuge.
+
+**Casamento civil:** Franca tinha mais de um cartório. Não está no da Sede? Procure no do Distrito da Estação.
+
+**Restinga:** o [cartório de lá](https://www.familysearch.org/pt/search/catalog/koha:515171) está nos filmes 8157869, 8157870 e 8157871, de 1912 a 1933. As imagens que tentei têm cadeado, mas o índice abre de casa. Veja [como buscar o avô pelo número do filme](../metodos/03-familysearch-buscar.md#cartório-com-cadeado-busque-o-avô-pelo-número-do-filme-e-não-a-criança).
+
+Exemplo inventado: Bento Jatobá casou em Franca em 1888, e a busca pela cidade dá zero. No filme 004001371, sem a cidade, ele aparece com o título "Taubaté".
+
+**Quando engana:**
+- Taubaté também tem livros próprios. Vale o que está escrito no assento.
+- No filme 004001370, o item 4 tem o título de 1880 a 1885, mas um assento de lá é cópia de um do livro de 1873 a 1876. Setenta e oitenta se parecem nessa letra: confira o ano na outra cópia.
+- No livro de 1861 a 1869, o índice errou o ano dos dois assentos que conferi, um deles por oito anos. A idade não bate? Leia o ano por extenso na imagem.
+- Os itens que faltam nas tabelas eu não abri. Há folhas com cadeado.
+
+Testado entre 31/12/2026 e 02/01/2027: abri páginas dos livros das tabelas e li alguns assentos na imagem. Nenhum livro foi lido inteiro.
 
 ## Cuidados daqui
 
