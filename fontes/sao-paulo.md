@@ -147,6 +147,33 @@ A lista do navio ou a Hospedaria diz só o nome da estação. O relatório de 19
 
 **Quando engana:** o texto automático erra letras, e o mesmo nome de estação se repete em outras ferrovias. Vale só para a Sorocabana. Testado em 30/12/2026, com uma estação de ramal extinto.
 
+### 1772 e 1773: cada casa da capitania, com a foto aberta em Lisboa
+O governo mandou contar os moradores, com idades, bens e rendimentos. Uma via foi para Lisboa e está no Arquivo Histórico Ultramarino. Serve para ver a família inteira junta quando o batismo se perdeu, e para quem não consegue entrar nos [Maços de População](https://web.arquivoestado.sp.gov.br/web/digitalizado/textual/macos_populacao). Grátis, sem login, e a letra é clara.
+
+| Lugares | Fotos |
+|---|---|
+| Atibaia, Nazaré e Bragança | [318](https://digitarq.arquivos.pt/documentDetails/0460efcf6e2b4a4887c1f29a9e2b1e7b), caixa 02103 |
+| Santana de Parnaíba, Araçariguama, São Roque, Itu, Porto Feliz, Jundiaí, Mogi Mirim e Mogi Guaçu | [688](https://digitarq.arquivos.pt/documentDetails/74370ac3d2144496973584c967c52517), caixa 02101 |
+| Mogi das Cruzes | [212](https://digitarq.arquivos.pt/documentDetails/7012a17b5b35448c9a1a6520c5e3a784), caixa 02102 |
+| Cidade de São Paulo, Guarulhos, Juqueri, Nossa Senhora do Ó, Cotia e Santo Amaro | [516](https://digitarq.arquivos.pt/documentDetails/6a6a92272cbd46609f835dcd246c70ff), caixa 02104 |
+| São Sebastião, Ubatuba, litoral sul, Paranaguá, Curitiba, Apiaí e Paranapanema | [741](https://digitarq.arquivos.pt/documentDetails/34dd626fa4e4443ebd7014710de62429), caixa 02105 |
+| Sorocaba, Itapetininga e Faxina (Itapeva) | [232](https://digitarq.arquivos.pt/documentDetails/573ce846c0a64710bb36243d687849b1), caixa 01270 |
+| Taubaté | [180](https://digitarq.arquivos.pt/documentDetails/e0e514b50211437d97676b1e49884139), caixa 02099 |
+| Guaratinguetá | [236](https://digitarq.arquivos.pt/documentDetails/225c6bf745c8431d8cd5bae8ea1712f4), caixa 02100 |
+| Pindamonhangaba | [80](https://digitarq.arquivos.pt/documentDetails/aa93329d4226454bac941150e5db2910), caixa 02096 |
+| Jacareí | [212](https://digitarq.arquivos.pt/documentDetails/ae62c8be95e1427d8b2197800f543238), caixa 02097 |
+| Santos | [78](https://digitarq.arquivos.pt/documentDetails/b70c53c012eb44618ab27376baa268b6), caixa 02098 |
+
+1. Abra o link da vila e clique na imagem. O sítio demora um pouco para carregar.
+2. Ache o bairro ou a companhia: cada lista tem um título.
+3. Leia casa por casa (o papel diz "fogo"). Vem o marido, a mulher, os filhos em casa, os agregados e a idade de cada um.
+4. Anote a caixa, o número da foto e o número da casa.
+5. Confira o casal no casamento ou no batismo de um filho.
+
+Exemplo inventado: na casa 48 estão Bento Jatobá, 50 anos, a mulher Rita Curió, 40, e os filhos João, 12, e Ana, 9. O batismo de Ana deve estar perto de 1763.
+
+*Engana:* a idade é arredondada, e uma mulher ali tinha no papel muito menos anos do que tinha de fato. Filho casado já está em outra casa. Nome igual não basta: o que prova é o casal com os filhos. Não há índice por nome. Testado em 01/01/2027: lemos todas as listas, menos a de Santos, só aberta. Dica de [rafaelss95](https://github.com/rafaelss95).
+
 ### Pirassununga: os livros da igreja, de casa
 
 Serve para achar família da região antes do cartório, ou quando o livro do cartório está fechado: os dois filmes de cartório da cidade que tentamos, 008154960 e 008154961, estavam com cadeado.
