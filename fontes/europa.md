@@ -41,6 +41,7 @@ Passo a passo: [Renânia do Norte-Vestfália](../metodos/11-imigrantes.md#aleman
 | Fonte | O que tem | 30/12/2026 |
 |---|---|---|
 | [Listas de passageiros de Bremen](https://www.public-juling.de/passagierlisten/) | 738 mil registros de quem embarcou, de 1920 a 1939. Busca por sobrenome, navio, destino e terra natal | abriu |
+| [Passaportes e partidas de navios de Bremen](https://die-maus-bremen.de/gesellschaft-fuer-familienforschung-e-v-bremen/datensammlungen/auswanderung-und-seefahrt/auswanderung/) | Pedidos de passaporte feitos em Bremen, de 1862 a 1936, e partidas dos navios de emigrantes, de 1834 a 1939, por porto de destino, sem nome de passageiro. [Como usar](../metodos/11-imigrantes.md#alemanha-o-porto-de-bremen-com-as-partidas-para-o-brasil) | abriu (01/01/2027) |
 | [Arquivo de Hamburgo, pesquisa de família](https://www.hamburg.de/politik-und-verwaltung/behoerden/behoerde-fuer-kultur-und-medien/einrichtungen/staatsarchiv/familienforschung-im-staatsarchiv-hamburg) | Como pesquisar no arquivo que guarda as listas de embarque do porto | não abriu |
 | [Livros de famílias por aldeia (OFB)](https://ofb.genealogy.net/) | Famílias já montadas, aldeia por aldeia, por voluntários | navegador |
 | [GenWiki](https://wiki.genealogy.net/) | Enciclopédia da genealogia alemã: explica cada lugar, livro e arquivo | navegador |

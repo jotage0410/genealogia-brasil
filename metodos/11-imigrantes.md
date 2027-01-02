@@ -2138,6 +2138,21 @@ A [base de Bremen](https://public-juling.de/passagierlisten/) tem 738 mil passag
 
 Testado em 30/12/2026: um sobrenome comum trouxe resultados de 1907 a 1928; o porto de Santos mostrou cerca de 240 partidas, de 1907 a 1938, a maioria de 1925 a 1935; e abrimos uma lista. Não comparamos com a chegada no Brasil. O prazo de duas a quatro semanas de viagem é estimativa nossa. Dica de [Avila237](https://github.com/Avila237).
 
+**Antes de 1920: os passaportes e as partidas dos navios.** A mesma sociedade de Bremen, a [Die Maus](https://die-maus-bremen.de/gesellschaft-fuer-familienforschung-e-v-bremen/datensammlungen/auswanderung-und-seefahrt/auswanderung/), tem mais quatro bases, grátis e em alemão. Duas servem para quem veio antes de 1920, quando não há lista de passageiros:
+
+- [**Passregister**](https://www.public-juling.de/auswanderung/passregister/index.php?lang=de), de 1862 a 1936: quem pediu passaporte **em Bremen**, com o lugar de origem, o destino e a idade ou o dia do nascimento. Clique em *Namen*, na letra e no sobrenome. Ele lista tudo de uma vez: confira as grafias com `ü`, `ue` e `u`.
+- [**Abfahrtsdaten von Auswandererschiffen**](https://www.public-juling.de/auswanderung/abfahrtsdaten/index.php?lang=de), de 1834 a 1939: as partidas dos navios de emigrantes. Cada linha traz o dia, o navio, a agência, o capitão, o porto de destino e quantos passageiros levava. **Não tem o nome de ninguém.** Clique em *Zielhäfen*, na letra e no porto. O Brasil está espalhado em dezenas de rótulos: `Brasilien`, `Südbrasilien`, `Rio de Janeiro`, `Rio Grande do Sul`, `Porto Alegre`, `Santos, Brasilien`, `Bahia, Santos & Rio de Janeiro` e outros. Abra todos.
+
+As outras duas são a [emigração de cidadãos de Bremen](https://www.public-juling.de/auswanderung/emigrationen/index.php?lang=de), de 1608 a 1874, e os [relatos de naufrágios](https://www.public-juling.de/auswanderung/lost_and_found/index.php?lang=de), de 1796 a 1885.
+
+Para que servem as partidas: a família sabe o ano da viagem e o mês da chegada, mas não o navio. A lista dos navios que saíram de Bremen para o Brasil naquele ano deixa poucos candidatos. Depois, procure o navio na lista de chegada daqui, como em [o navio que ninguém anotou](#alemanha-o-navio-que-ninguém-anotou-pelo-dia-da-chegada).
+
+**Exemplo inventado:** a família diz que Otto Curiomann veio em 1881 e desceu em Rio Grande em agosto. Nas partidas, `Brasilien` mostra um vapor por mês naquele ano. Só um saiu em junho ou julho.
+
+*Engana* de quatro jeitos. O Passregister é de quem pediu passaporte em Bremen, muito marinheiro e morador da cidade, e não de todo emigrante que embarcou lá: zero não prova nada. As partidas não têm passageiro. De 1864 a 1875 quase não achamos partida para o Brasil. E quem saiu do Hunsrück, do Mosela e do Sarre embarcava muito por Antuérpia, Le Havre ou Hamburgo.
+
+Testado em 01/01/2027: oito sobrenomes no Passregister e todas as partidas para o Brasil de 1880 a 1882. Não comparamos com a chegada no Brasil. Em dezembro de 2026 o site avisou que as bases tinham ficado um tempo com senha e que voltaram a abrir sem ela.
+
 ### Alemanha: o índice das igrejas católicas, pelo nome dos pais
 Serve quando os papéis do Brasil já dizem os pais do imigrante e falta o batismo ou o casamento na Alemanha. O FamilySearch tem índices de livros católicos alemães, grátis, com conta. Duas coleções que usamos:
 
