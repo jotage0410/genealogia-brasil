@@ -150,6 +150,25 @@ Testado em 31/12/2026, com um casal: o começo da pensão bateu no dia com um í
 | [ViaCEP](https://viacep.com.br) | As ruas com o sobrenome da família, em cada cidade. A lei que deu o nome costuma vir com uma biografia. [Passo a passo](#viacep-a-rua-com-o-sobrenome-da-família) | testado em 28/12/2026. Grátis, sem login |
 | [Dicionários biográficos do CPDOC, FGV](https://cpdoc.fgv.br/acervo/dicionarios) | Parente com cargo público de 1889 para cá: deputado, senador, ministro, governador, diplomata, militar. O verbete costuma dar nascimento, pais, casamento e a carreira. [Passo a passo](#cpdoc-o-parente-que-teve-cargo-público) | testado em 29/12/2026. Grátis, sem login |
 
+### Projeto Resgate: o endereço direto de cada capitania
+O [Projeto Resgate](https://resgate.bn.gov.br) tem a imagem dos papéis coloniais, mas a página de entrada dá voltas. Cada capitania tem um código, e o endereço abre direto:
+
+| Papéis | Endereço |
+|---|---|
+| São Paulo, 1618 a 1823 | [`bib=023-1_SP_MG`](https://resgate.bn.gov.br/docreader/DocReader.aspx?bib=023-1_SP_MG) |
+| São Paulo, avulsos, 1644 a 1830 | [`bib=023_SP_AV`](https://resgate.bn.gov.br/docreader/DocReader.aspx?bib=023_SP_AV) |
+| Bahia, avulsos | [`bib=005_BA_AV`](https://resgate.bn.gov.br/docreader/DocReader.aspx?bib=005_BA_AV) |
+| Rio de Janeiro, avulsos | [`bib=017_RJ_AV`](https://resgate.bn.gov.br/docreader/DocReader.aspx?bib=017_RJ_AV) |
+
+1. Abra o endereço no navegador e busque o nome **na grafia de hoje**: Melo, Cristóvão, Mateus. A busca lê os resumos, que foram escritos agora.
+2. Repita só com o sobrenome e com a vila.
+3. Achou? O resumo vem antes do papel. Avance as imagens até o manuscrito.
+4. Para guardar a página, anote o número da imagem. Ele entra no fim do endereço: `&pagfis=123`.
+
+Exemplo inventado: "Jatobá" traz o pedido de Bento Jatobá, capitão em Itu, de 1745. Nas imagens seguintes está a folha de serviços, com o nome do pai.
+
+*Engana:* o resumo não cita todo mundo que está no papel. O site às vezes recusa o acesso, com erro 403: espere e tente outro dia. Testado em 01/01/2027, quando os de São Paulo abriram e a busca respondeu. Em 02/01/2027 o site deu 403. Dica de [rafaelss95](https://github.com/rafaelss95).
+
 ### Guia das paróquias de 1960: que igreja servia cada lugar
 Há no FamilySearch um guia impresso das dioceses do Brasil, de 1960. Para cada paróquia ele dá o santo, o município, o endereço, o padre e quantas capelas havia. Serve para saber a que diocese pedir o livro, e se o povoado já tinha paróquia própria ou era capela de outra.
 
