@@ -1131,5 +1131,91 @@ class Ver(unittest.TestCase):
         self.assertIn("Ninguém", self.ver("--nome", "Curió"))
 
 
+GED_PRIVADO = """0 HEAD
+1 CHAR UTF-8
+0 @I1@ INDI
+1 NAME Simão /Jatobá/
+1 SEX M
+1 BIRT
+2 DATE 1 JAN 1850
+1 DEAT
+2 DATE 2 FEB 1910
+1 NOTE Era carpinteiro.
+1 NOTE Assunto guardado.
+2 RESN confidential
+1 FAMC @F1@
+0 @I2@ INDI
+1 NAME Bento /Jatobá/
+1 SEX M
+1 BIRT
+2 DATE 1 JAN 1820
+1 DEAT
+2 DATE 2 FEB 1890
+%s
+1 FAMS @F1@
+0 @I3@ INDI
+1 NAME Rita /Curió/
+1 SEX F
+1 BIRT
+2 DATE 1 JAN 1825
+1 DEAT
+2 DATE 2 FEB 1895
+1 FAMS @F1@
+0 @F1@ FAM
+1 HUSB @I2@
+1 WIFE @I3@
+1 CHIL @I1@
+1 MARR
+2 DATE 3 MAR 1845
+2 RESN privacy
+0 TRLR
+"""
+
+
+class MarcaDePrivado(unittest.TestCase):
+    def _importa(self, marca, **opcoes):
+        with tempfile.TemporaryDirectory() as d:
+            ged, csv_, arv = Path(d) / "a.ged", Path(d) / "nomes.csv", Path(d) / "dados"
+            ged.write_text(GED_PRIVADO % marca, "utf-8")
+            r = gedcom.importar(ged, csv_, arv, "@I1@", hoje=HOJE, **opcoes)
+            fichas = {x["pos"]: x for x in json.loads((arv / "pessoas.json").read_text("utf-8"))["pessoas"]}
+            return r, csv_.read_text("utf-8-sig"), fichas
+
+    def test_cada_marca_protege_o_falecido(self):
+        for marca in ("1 RESN privacy", "1 RESN CONFIDENTIAL, LOCKED", "1 _PRIV Y", "1 _PRIV", "1 _PRIVATE", "1 _FLGS\n2 __PRIVATE"):
+            with self.subTest(marca):
+                r, nomes_csv, fichas = self._importa(marca)
+                self.assertEqual((r["privados"], r["vivos"]), (1, 0))
+                self.assertNotIn("Bento", nomes_csv)
+                self.assertIn("Rita Curió", nomes_csv)
+                self.assertEqual(fichas[2], {"pos": 2, "nome": "Bento Jatobá", "sexo": "M", "vivo": True})
+
+    def test_marca_que_nao_esconde(self):
+        for marca in ("1 RESN locked", "1 _PRIV N", "1 NOTE Gostava de privacy."):
+            with self.subTest(marca):
+                r, nomes_csv, _ = self._importa(marca)
+                self.assertEqual(r["privados"], 0)
+                self.assertIn("Bento Jatobá", nomes_csv)
+
+    def test_evento_e_nota_marcados_ficam_de_fora(self):
+        r, _, fichas = self._importa("1 RESN locked")
+        self.assertEqual(r["itens_privados"], 2)
+        self.assertEqual(fichas[1]["historia"], ["Era carpinteiro."])
+        self.assertNotIn("Casa com", json.dumps(fichas[3], ensure_ascii=False))
+
+    def test_com_privados_traz_tudo(self):
+        r, nomes_csv, fichas = self._importa("1 RESN privacy", com_privados=True)
+        self.assertEqual((r["privados"], r["itens_privados"]), (0, 0))
+        self.assertIn("Bento Jatobá", nomes_csv)
+        self.assertEqual(len(fichas[1]["historia"]), 2)
+        self.assertIn("Casa com", json.dumps(fichas[3], ensure_ascii=False))
+
+    def test_ver_avisa(self):
+        with tempfile.TemporaryDirectory() as d:
+            ged = Path(d) / "a.ged"
+            ged.write_text(GED_PRIVADO % "1 _PRIV Y", "utf-8")
+            self.assertIn("Marcadas como privadas pelo dono do arquivo: 1.", "\n".join(gedcom.ver(ged, hoje=HOJE)))
+
+
 if __name__ == "__main__":
     unittest.main()

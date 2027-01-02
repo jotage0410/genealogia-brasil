@@ -18,6 +18,9 @@ Uso:
 Gente viva (sem óbito e nascida há menos de 110 anos) não entra em nomes.csv
 e, na árvore, só guarda nome e sexo. Com --sem-vivos, nem o nome sai no GEDCOM.
 Nota ou fonte de falecido que cita alguém vivo do arquivo não é importada.
+
+Quem o dono do arquivo marcou como privado recebe a mesma proteção de quem está vivo,
+mesmo já falecido. Com --com-privados, a marca é ignorada.
 """
 import argparse
 import datetime
@@ -307,8 +310,27 @@ def _anos_para_ged(texto_anos):
     return n_ged, m_ged, sem_data
 
 
-def parse_gedcom(texto):
-    """Converte o texto GEDCOM em dicionários (pessoas, familias, fontes), resolvendo NOTE/SNOTE."""
+def _privado(no):
+    """Diz se o dono do arquivo marcou este registro, evento ou nota como privado.
+
+    RESN é a marca do padrão: "confidential" e "privacy" escondem, "locked" só impede de editar. _PRIV é a do Legacy e do
+    Ancestris, e às vezes vem como _PRIVATE. O Family Historian escreve __PRIVATE dentro de _FLGS.
+    """
+    for f in no["filhos"]:
+        if f["tag"] == "RESN" and re.search(r"\b(?:confidential|privacy)\b", f["val"], re.I):
+            return True
+        if f["tag"] in ("_PRIV", "_PRIVATE") and f["val"].strip().upper() not in ("N", "NO", "0", "FALSE"):
+            return True
+        if f["tag"] == "_FLGS" and any(x["tag"] == "__PRIVATE" for x in f["filhos"]):
+            return True
+    return False
+
+
+def parse_gedcom(texto, sem_privados=False):
+    """Converte o texto GEDCOM em dicionários (pessoas, familias, fontes), resolvendo NOTE/SNOTE.
+
+    Com sem_privados, evento e nota marcados como privados não entram, e cada pessoa diz quantos ficaram de fora.
+    """
     raizes = []
     pilha = []
     for raw in texto.splitlines():
@@ -349,6 +371,15 @@ def parse_gedcom(texto):
         if v.startswith("@") and v.endswith("@") and v in notas_globais:
             return notas_globais[v]
         return v
+
+    retirados = {}
+    if sem_privados:
+        ligacoes = ("NAME", "SEX", "FAMC", "FAMS", "HUSB", "WIFE", "CHIL")  # sem elas, a árvore se desmonta
+        for r in raizes:
+            if r["tag"] in ("INDI", "FAM") and r["xref"]:
+                fica = [f for f in r["filhos"] if f["tag"] in ligacoes or not (_privado(f) or (r["tag"] == "FAM" and f["tag"] == "MARR" and _privado(r)))]
+                retirados[r["xref"]] = len(r["filhos"]) - len(fica)
+                r["filhos"] = fica
 
     fontes = {}
     for r in raizes:
@@ -420,6 +451,8 @@ def parse_gedcom(texto):
             "fontes": sours,
             "famc": [f["val"].strip() for f in todos(r, "FAMC") if f["val"].strip()],
             "fams": [f["val"].strip() for f in todos(r, "FAMS") if f["val"].strip()],
+            "privada": _privado(r),
+            "retirados": retirados.get(r["xref"], 0),
         }
 
     familias = {}
@@ -438,6 +471,7 @@ def parse_gedcom(texto):
             "wife": (primeiro(r, "WIFE")["val"].strip() if primeiro(r, "WIFE") else ""),
             "chil": [c["val"].strip() for c in todos(r, "CHIL") if c["val"].strip()],
             "casamento": cas,
+            "retirados": retirados.get(r["xref"], 0),
         }
     return pessoas, familias, fontes
 
@@ -607,17 +641,23 @@ def _escolher_raiz(pessoas, familias):
     return max(candidatos, key=lambda p: p["nasc"]["ano"] if p.get("nasc") and p["nasc"]["ano"] else -9999)["id"]
 
 
-def importar(caminho_ged, para_nomes=None, para_arvore=None, raiz_id=None, substituir=False, hoje=None):
+def importar(caminho_ged, para_nomes=None, para_arvore=None, raiz_id=None, substituir=False, hoje=None, com_privados=False):
     hoje = hoje or datetime.date.today().year
     texto = decodificar_gedcom(Path(caminho_ged).read_bytes())
-    pessoas, familias, fontes = parse_gedcom(texto)
+    pessoas, familias, fontes = parse_gedcom(texto, sem_privados=not com_privados)
     if not pessoas:
         raise ValueError("Nenhuma pessoa (INDI) encontrada no arquivo GEDCOM.")
 
     vivos_ids = {pid for pid, p in pessoas.items() if _pessoa_viva(p, pessoas, familias, hoje)}
+    # Quem o dono marcou como privado é tratado daqui em diante como gente viva: só nome e sexo na árvore, e nada em nomes.csv
+    privados_ids = set() if com_privados else {pid for pid, p in pessoas.items() if p["privada"]} - vivos_ids
+    total_vivos = len(vivos_ids)
+    vivos_ids |= privados_ids
     resumo = {
         "total_gedcom": len(pessoas),
-        "vivos": len(vivos_ids),
+        "vivos": total_vivos,
+        "privados": len(privados_ids),
+        "itens_privados": sum(x["retirados"] for x in (*pessoas.values(), *familias.values())),
         "nomes_novos": 0,
         "arvore_pessoas": 0,
         "implexos": 0,
@@ -896,9 +936,12 @@ def ver(caminho_ged, nome="", maximo=20, hoje=None):
         achados = [i for i, p in pessoas.items() if any(all(any(buscas.bate(a, b) for b in buscas.pedacos(n)) for a in pedido) for n in [p["nome"], *p["outros_nomes"]])]
         return [f"{len(achados)} com esse nome:", *lista(achados)] if achados else [f"Ninguém com o nome \"{nome}\" no arquivo. Tente só o sobrenome."]
     anos = [ev["ano"] for i, p in pessoas.items() if i not in vivos for ev in (p.get("nasc"), p.get("morte")) if ev and ev.get("ano")]
+    privadas = sum(p["privada"] for p in pessoas.values())
     linhas = [f"Pessoas: {len(pessoas)}. Podem estar vivas: {len(vivos)}. Famílias: {len(familias)}. Fontes: {len(fontes)}."]
     if anos:
         linhas.append(f"Datas de quem já morreu: de {min(anos)} a {max(anos)}.")
+    if privadas:
+        linhas.append(f"Marcadas como privadas pelo dono do arquivo: {privadas}. Ao importar, delas só entram nome e sexo na árvore.")
     sem = sum(not (p.get("nasc") or {}).get("ano") for i, p in pessoas.items() if i not in vivos)
     if sem:
         linhas.append(f"Mortos sem ano de nascimento: {sem}.")
@@ -1422,6 +1465,8 @@ def main(argv=None):
     imp.add_argument("--raiz", help="ID da pessoa na posição 1 (ex.: @I1@)")
     imp.add_argument("--substituir", action="store_true", help="permite trocar pessoas.json existente (cria cópia datada antes)")
 
+    imp.add_argument("--com-privados", action="store_true", help="importa por inteiro também o que está marcado como privado no .ged")
+
     exp = sub.add_parser("exportar", help="gera um .ged a partir de arvore/dados/")
     exp.add_argument("dados", help="pasta com pessoas.json")
     exp.add_argument("saida", help="caminho do arquivo .ged a criar")
@@ -1459,7 +1504,7 @@ def main(argv=None):
         if not args.para_nomes and not args.para_arvore:
             ap.error("use --para-nomes e/ou --para-arvore")
         try:
-            r = importar(args.arquivo, args.para_nomes, args.para_arvore, args.raiz, args.substituir)
+            r = importar(args.arquivo, args.para_nomes, args.para_arvore, args.raiz, args.substituir, com_privados=args.com_privados)
         except (OSError, ValueError) as e:
             sys.exit(f"Não deu: {e}")
         print(f"Lido {args.arquivo}: {r['total_gedcom']} pessoas ({r['vivos']} tratadas como vivas).")
@@ -1471,6 +1516,9 @@ def main(argv=None):
             print(f"  árvore: {r['arvore_pessoas']} posições gravadas em {args.para_arvore}" + (f" ({r['implexos']} com implexo)." if r["implexos"] else "."))
             print(f"  a árvore parte de {r['raiz']}." + ("" if args.raiz else " Escolhi a pessoa sem filhos mais nova do arquivo. Se não é ela, "
                   "repita com --substituir --raiz e o código da pessoa certa, que no .ged vem antes de INDI, como @I1@."))
+        if r["privados"] or r["itens_privados"]:
+            print(f"  marcado como privado no arquivo: {r['privados']} pessoa(s) já falecida(s), tratada(s) como gente viva, e "
+                  f"{r['itens_privados']} evento(s) ou nota(s), que não entraram. Para trazer tudo: --com-privados.")
         if r["textos_retirados"]:
             print(f"  {r['textos_retirados']} nota(s) ou fonte(s) não entraram porque citam gente viva. Elas continuam no arquivo original.")
         if r["lugares_encontrados"]:
