@@ -100,6 +100,28 @@ Protocolo de setembro de 2026. Confira antes de ir na [página de serviços](htt
 
 Vá com o pedido pronto (`modelos/PEDIDO-ARQUIVO.md`).
 
+### Escravidão: o número do maço antes da visita
+O catálogo antigo da seção colonial e provincial do Arquivo Público está no [Internet Archive](https://archive.org/details/cata-logos-colonial-apeb), com texto, grátis e sem login. Serve para chegar com o pedido pronto, porque o arquivo não pesquisa a distância.
+
+| Maço | O que é | Anos |
+|---|---|---|
+| 2870-1 | Mapas de pessoas escravizadas e dos donos, capital e interior | 1872 a 1887 |
+| 2870-2, 2871 e 2872 | Saídas, chegadas e passaportes | 1844 a 1848, 1855 e 1863 |
+| 2873-1 | Juntas de classificação: Camamu, Cachoeira, Nova Boipeba e Itaparica | 1876 a 1887 |
+| 2876 | Livro de classificação de Inhambupe | 1882 a 1886 |
+| 2880 | Cartas de alforria registradas na capital | 1878 a 1881 |
+| 2880-1 | Africanos livres, com uma relação de libertos da freguesia de Santana | 1849 a 1861 |
+| 2881 e 2882 | **Índices** de cartas de libertos | 1831 a 1851 e 1863 a 1871 |
+| 2883 a 2901 | "Escravos (assuntos)", com cartas de liberdade no meio | 1821 a 1889 |
+
+1. Comece pelos índices, 2881 e 2882, se souber o nome.
+2. Só sabe o lugar e o senhor? Peça o 2870-1 e o da junta daquela cidade.
+3. Confirme o número com o arquivo ao agendar.
+
+Exemplo inventado: Rita Curió, liberta, aparece em Salvador em 1868. Peça o 2882 e procure "Rita" e o nome do senhor.
+
+*Engana:* o catálogo é antigo e diz que alguns maços mudaram de lugar. O texto automático erra números: confira na página. Não abrimos os maços. Testado em 02/01/2027: o catálogo abriu e a lista foi lida no texto. Dica de [rafaelss95](https://github.com/rafaelss95).
+
 ## Igreja
 O que não está no FamilySearch pode estar na cúria. A diocese de hoje pode não ser a da época: muita paróquia do interior era de Salvador.
 
