@@ -834,13 +834,13 @@ Testado em 31/12/2026: lidas na imagem as cidades de Aracoiaba, Baturité, Lavra
 ### Recrutamento de 1931: a classe de 1909 no jornal *O Povo*
 Serve para homem nascido por volta de 1909 no interior, sem registro de nascimento. É outra lista, em outro jornal: a 17ª Circunscrição de Recrutamento publicou, município por município, os rapazes da classe de 1909, com o nome do pai ou da mãe.
 
-1. Abra a página na Hemeroteca: [18/05/1931](https://memoria.bn.gov.br/DocReader/DocReader.aspx?bib=126969&pagfis=6126), [19/05/1931](https://memoria.bn.gov.br/DocReader/DocReader.aspx?bib=126969&pagfis=6134) e [20/05/1931](https://memoria.bn.gov.br/DocReader/DocReader.aspx?bib=126969&pagfis=6144). É grátis. O site pede um código, e quem digita é a pessoa.
-2. Os municípios vêm em ordem alfabética. As três edições vão de Acaraú a Limoeiro.
+1. Abra a página na Hemeroteca: [18/05/1931](https://memoria.bn.gov.br/DocReader/DocReader.aspx?bib=126969&pagfis=6126), [19/05/1931](https://memoria.bn.gov.br/DocReader/DocReader.aspx?bib=126969&pagfis=6134), [20/05/1931](https://memoria.bn.gov.br/DocReader/DocReader.aspx?bib=126969&pagfis=6144), [21/05/1931](https://memoria.bn.gov.br/DocReader/DocReader.aspx?bib=126969&pagfis=6147) e [22/05/1931](https://memoria.bn.gov.br/DocReader/DocReader.aspx?bib=126969&pagfis=6160). É grátis. O site pede um código, e quem digita é a pessoa. Depois do código, vá de uma página a outra pela seta do leitor: abrir outro endereço pede código novo.
+2. Os municípios vêm em ordem alfabética. As três primeiras edições vão de Acaraú a Limoeiro. A do dia 21 tem Maranguape, Maria Pereira, Massapê e Milagres. A do dia 22 vai de Misericórdia a Quixeramobim, com Missão Velha, Morada Nova, Mulungu, Pacatuba, Pacoti, Palma, Pedra Branca, Pentecoste, Pereiro e Quixadá, e algumas cidades da Paraíba e de Pernambuco.
 3. Leia o município inteiro na imagem e procure pelo **pai**: o rapaz muitas vezes sai só com o primeiro nome.
 
 Exemplo inventado: falta o pai de Bento, nascido em 1909 em Limoeiro. Na lista está "Bento, filho de Simão Jatobá".
 
-*Engana* porque a busca por palavra falha nessas páginas, então zero na busca não quer dizer nada. Pai de nome comum é só pista. As edições com os municípios depois de Limoeiro ficaram por achar. Testado em 29/12/2026: li na imagem Limoeiro, com 26 nomes, e Jaguaribe-Mirim.
+*Engana* porque a busca por palavra falha nessas páginas, então zero na busca não quer dizer nada. Pai de nome comum é só pista. O edital diz que são os **sorteados**, não todos os rapazes da classe: Aracoiaba tem só 2 nomes, e Quixadá, 7. Alguns saem sem o nome do pai. As edições depois do dia 22, com os municípios que vêm depois de Quixeramobim, ficaram por achar. Testado em 29/12/2026: li na imagem Limoeiro, com 26 nomes, e Jaguaribe-Mirim. Em 02/01/2027, li na imagem as listas dos dias 18, 20, 21 e 22; com um código, a seta passou 17 páginas.
 
 ## Cuidados daqui
 
