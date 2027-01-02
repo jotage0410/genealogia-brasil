@@ -145,6 +145,20 @@ Exemplo inventado: "Jatobá Curió" mostra Ana Curió com Bento Jatobá.
 
 *Engana* porque a grafia foi modernizada: "Vianna" quase não acha nada, e "Viana" acha; "Christina" dá zero, e "Cristina" acha. A tabela não mostra o ano nem os pais. Testado em 01/01/2027: três casamentos que eu já conhecia estavam lá.
 
+### Cidade do Rio: as fichas de identificação, com pai e mãe
+Serve para confirmar os pais de quem viveu no Rio, quando falta o nascimento ou o óbito. Quem tirava documento passava pelo serviço de identificação da polícia, que depois virou o Instituto Félix Pacheco. O FamilySearch tem a coleção "Índices de registros de identificação: Rio de Janeiro", de 1905 a 2024. A ficha de 1949 que li traz nome, pai, mãe, data e motivo.
+
+1. Abra a [busca de texto completo](https://www.familysearch.org/pt/search/full-text), com conta grátis.
+2. Escreva o nome inteiro entre aspas, com o sinal de mais: `+"Bento Jatobá"`. Preencha também o campo do sobrenome. Sem ele, o site às vezes dá um aviso de erro, que não é zero.
+3. Na lista, abra o que vier como "registros de identificação".
+4. Não achou? Busque só pelo nome do pai ou da mãe: aparecem os filhos.
+
+Exemplo inventado: Bento Jatobá casou no interior e sumiu. A busca traz a ficha dele, tirada no Rio em 1949, com João Jatobá e Rita Curió como pais. Ele tinha ido para a capital.
+
+**Não se assuste com o título.** O formulário de 1949 fala em "estatística criminal", porque a polícia fazia as duas coisas. Ter ficha não quer dizer que a pessoa teve processo.
+
+*Engana* porque a ficha pode não dizer onde nem quando a pessoa nasceu, e porque nome comum traz homônimo. A coleção chega a 2024 e tem muita gente viva: abra só a de quem já morreu, e não copie número de documento. Testado em 01/01/2027, com alguém de quem eu já sabia os pais: a ficha bateu. A busca pelo nome do pai trouxe também a ficha de outra família. Dica de [rodrigoleonessa](https://github.com/rodrigoleonessa).
+
 ### Jornais e Almanak Laemmert sem código de verificação
 O Internet Archive tem jornais do Rio que abrem sem conta e sem código. Servem quando a Hemeroteca da Biblioteca Nacional não abre, ou quando você já sabe o dia.
 
