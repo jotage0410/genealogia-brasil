@@ -203,11 +203,14 @@ Os livros da matriz de Aracati estão fotografados no BrasilisGen, grátis e sem
 | Casamentos de 1930 a 1938 | Não há | Falta o livro |
 | Casamentos de 1938 a 1954 | [1938 a 1945](https://drive.google.com/drive/folders/1ceaZT-vFtDHga8HKbU_J2laO-W8NAUoi), e mais duas na pasta da cidade | Só duas páginas vistas. Há noivos que podem estar vivos: use só para quem já morreu |
 | Óbitos de 1909 a 1942 | [Uma pasta só](https://drive.google.com/drive/folders/1qNquYNvIDLptoxX_DhABrM0V3DUr1guZ) | O nome engana: **pula de 1919 para 1930** |
+| Batismos de 1764 a 1881 | Uma pasta por período na [pasta da cidade](https://drive.google.com/drive/folders/1jBjlIv7ANuzIjnWBG3MVDRl4gNEtx0L_), como [1796 a 1802](https://drive.google.com/drive/folders/1cy2zjUxYN1sTanchlXvmkXoYQDjMfcpi), [1802 a 1807](https://drive.google.com/drive/folders/1BQlJsOnVjL8KPuGqeNo2k5tsGSlU_Lfp) e [1808 a 1811](https://drive.google.com/drive/folders/1YjjY8aDDZckjJgeMJifNw54dZ8qVNbvs) | **No FamilySearch, esses anos estão fechados.** O filme de batismos de 1778 a 1850 (grupo 8019262) mostra "Image Restricted" e só abre em centro da FamilySearch ou biblioteca afiliada, e não entra na busca de texto. Aqui abrem em casa. Há pastas sobrepostas, como 1764 a 1809 e 1778 a 1809, que podem ser cópias do mesmo livro |
 
 1. Abra a pasta do ano e entre na primeira foto.
 2. Olhe só a margem de cada página e passe com a seta. O mês e o ano estão no texto do termo.
 3. Achou o nome? Aí sim leia o termo: ele costuma dizer idade, lugar e pais dos noivos.
 4. Anote o número da foto, para voltar nela.
+
+**Batismos antigos, antes de 1850:** o índice do FamilySearch traz parte dos casamentos de Aracati de 1786 a 1812, mas sem imagem e muitas vezes sem os pais do noivo. Para achar os filhos desse casal, abra a pasta de batismos dos anos seguintes ao casamento e leia foto a foto. A primeira foto é o cartão do microfilme: confira nela o tipo de registro e os anos de verdade. Serve também para quem é de Russas, Cascavel e do baixo Jaguaribe, que eram do termo de Aracati. Exemplo inventado: Bento Jatobá casou em Aracati em 1800, e o índice não diz os pais dele. Na pasta de 1796 a 1802, os batismos dos filhos trazem os avós. Testado em 02/01/2027: o filme 8019262 abriu a grade no FamilySearch, mas cada imagem deu "Image Restricted", e a busca de texto nos grupos 8019262, 8019263 e 8162203 deu zero. No BrasilisGen, a lista das pastas de batismo abriu sem login; as fotos ainda não foram lidas. *Engana* porque o título da pasta diz só o primeiro e o último ano, e pode haver buraco no meio.
 
 Exemplo inventado: Bento Curió casou por volta de 1919. Leia as margens de 1917 a 1921. A mulher dele morreu em 1927? Esse óbito não está na pasta, mesmo com o nome dizendo 1909 a 1942.
 
