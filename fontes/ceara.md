@@ -195,7 +195,7 @@ Exemplo inventado: Bento Jatobá nasceu nas Russas por volta de 1832 e não est�
 *Engana* de três jeitos. O título diz 1828, mas há batismos de 1827, e as datas vêm fora de ordem. Há fotos repetidas da mesma página, que parecem páginas novas. E há páginas com estrago de água, que só dá para ler em parte. Testado em 01/01/2027: as fotos 1 a 37, de 1827 a 1836, foram lidas na imagem, e cada entrada conferida trazia nome, pais, padrinhos e data.
 
 ### Aracati no BrasilisGen: casamentos pela margem, e o buraco nos óbitos
-Os livros da matriz de Aracati estão fotografados no BrasilisGen, grátis e sem login. Não há índice, mas nos casamentos o nome dos noivos está escrito na margem. Serve para achar um casamento lendo só essa coluna, sem ler o texto.
+Os livros da matriz de Aracati estão fotografados no BrasilisGen, grátis e sem login. Não há índice, mas nos casamentos o nome dos noivos está escrito na margem. Serve para achar um casamento lendo só essa coluna, sem ler o texto. Procura gente de antes de 1800? Veja [o que há em cada livro de 1742 a 1798](brasilisgen.md#aracati-ce-o-que-há-em-cada-livro-de-1742-a-1798).
 
 | O que procurar | Pastas | O que saber |
 |---|---|---|
