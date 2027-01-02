@@ -439,6 +439,13 @@ Cada livro em Imagens tem um **guardião**, o arquivo que tem o original: uma di
   3. Abra os resultados e procure o mesmo Image Number. A data deles é a data daquela folha.
 
   Exemplo inventado: "Bento Jatobá casou em 1900", com 34 anos e nascido em 1891. Outro casamento da mesma imagem 120 está indexado em 1925. O casamento é de 1925; "1900" era o primeiro ano do livro no catálogo. *Engana:* a imagem pode ter duas folhas, de datas diferentes, e o índice pode trocar gente entre assentos vizinhos. Testado em 28/12/2026, num livro de casamentos de um cartório do interior da Bahia, com imagem de cadeado: deu certo só com o índice. Dica de [helommr](https://github.com/helommr), no [PR 165](https://github.com/jotage0410/genealogia-brasil/pull/165).
+- **Filho que ninguém conhece? O índice pode ter dado a ele o nome do bebê do assento vizinho.** Serve para não criar uma criança que nunca existiu, e para não perder a que existiu.
+  1. Veja se a ficha do índice traz gente demais para um batismo só. Pode ser sinal de dois assentos misturados.
+  2. Abra a imagem. Leia o nome da criança na margem e dentro do texto, e depois os pais.
+  3. Compare com o assento de cima e com o de baixo.
+  4. O pai casou duas vezes? Confira também a mãe: o registro pode estar ligado à mulher errada na árvore.
+
+  Exemplo inventado: o índice diz "Simão, filho de Bento Jatobá e Rita Curió". Na imagem, a criança deles é Clara. Simão é do assento de baixo, de outra família. *Engana:* nomes a mais também podem ser só os padrinhos e o padre. Quem decide é a imagem. Testado em 01/01/2027, em um batismo do interior de São Paulo, do começo do século 20. Foi um caso só.
 - **Ano impossível, imagem fechada e vizinhos com o mesmo erro? O catálogo diz o ano do livro.** Serve para datar o registro e para saber que livro pedir ao cartório.
   1. Na ficha do índice, abra "Informações do documento" e copie o número do filme (DGS).
   2. Abra `https://www.familysearch.org/pt/search/catalog/results?q.filmNumber=DGS`, com o número no lugar de DGS, e entre no resultado.
