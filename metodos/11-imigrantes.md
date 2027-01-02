@@ -796,6 +796,48 @@ Exemplo inventado: o óbito de Rita Curió, no Brasil, diz "natural da Candelár
 
 *Engana* porque a busca na internet mistura as duas: a data de 1632, do Pico, aparece ao lado do nome da outra. Vale para qualquer freguesia de nome repetido. As duas páginas foram lidas em 30/12/2026. Dica de [rckmath](https://github.com/rckmath).
 
+#### Candelária de São Miguel: as fichas de família da paróquia
+Serve para subir várias gerações em uma noite, de 1900 até por volta de 1600. Alguém da paróquia leu os livros e fez um **boletim** para cada casal, numerado pela ordem do casamento. Ele traz os pais dos dois, com o número do boletim deles, as datas com a **folha** do livro e os filhos.
+
+Abre de casa, com conta grátis, em `https://www.familysearch.org/pt/search/film/NUMERO`:
+
+| Boletins | Filme | Imagem |
+|---|---|---|
+| 1 a 400 | 005231341 | número do boletim mais 11 |
+| cerca de 400 em diante | 005231342 | número menos 397 |
+| cerca de 800 em diante | 005231343 | número menos 799 |
+| cerca de 1200 em diante | 005231344 | número menos 1197 |
+
+1. Ache o boletim do casal. Não sabe o número? Comece pelo casamento, no índice: o jeito está logo abaixo.
+2. O número ao lado do nome dos pais é o boletim deles. Abra e suba.
+3. Nos quadrinhos estão dia, mês, ano e, embaixo, a folha. O de traço grosso é o óbito.
+4. "Mosteiros", "Feteiras" ou "Relva" no lugar do número quer dizer que a pessoa veio de outra freguesia.
+5. Com a folha na mão, abra o assento original. Casamentos de 1682 a 1773, filme 005228668: a imagem é a folha mais 3. Batismos de 1821 a 1851, filme 005228619: a folha mais 2.
+
+Exemplo inventado: no boletim de Bento Jatobá, o pai traz ao lado o número 600. A conta dá a imagem 203 do filme 005231342, com os avós. O quadrinho diz folha 70: no livro de casamentos é a imagem 73, e ali o padre escreveu os nomes dos bisavós.
+
+*Engana* porque é cópia feita depois, e não prova: leia o assento. Um dos boletins juntou dois casais de nome parecido; desconfie quando os filhos se espalham por mais de 25 anos. Os números 2, 4, 7 e 9 se confundem na letra: não deu no casal certo, tente o vizinho. Não achamos na internet os livros de casamento de 1773 a 1813: nesses anos, só o boletim. Testado em 01/01/2027, com mais de 40 boletins e 14 casamentos originais: os pais bateram em todos. Dica de [rckmath](https://github.com/rckmath).
+
+#### Açores no FamilySearch: o livro de igreja que o catálogo não mostra
+Serve quando o catálogo da freguesia só traz registro civil, ou quando a busca pelo número do filme dá zero.
+
+**Ver os livros.**
+1. Abra [Imagens](https://www.familysearch.org/pt/records/images/), escreva a freguesia e escolha a que tem o ano de criação ao lado.
+2. Peça 100 linhas por página e procure o tipo e os anos na lista.
+3. Abra o livro e vá pela data. Os mais antigos não têm índice.
+
+**Achar os pais dos noivos sem abrir folha por folha.** Troque os nomes neste endereço: `https://www.familysearch.org/pt/search/record/results?count=100&q.surname=SOBRENOME&q.marriageLikePlace=FREGUESIA, Ponta Delgada, Açores&q.marriageLikeDate.from=1682&q.marriageLikeDate.to=1773&f.collectionId=4449047`. A lista já mostra pais e cônjuge.
+
+Exemplo inventado: o catálogo de São Roque só tem cartório. Em Imagens há um livro de casamentos de 1622 em diante, e nele está o de Bento Jatobá. Na Candelária, a busca por "Jatobá" com o lugar traz Bento, filho de Gaspar Jatobá e Olívia Curió.
+
+*Engana* de quatro jeitos:
+- "Não foi possível mostrar os resultados" é erro do site, e não zero. Tente mais tarde.
+- A freguesia pode ter nome antigo: São Roque foi "Rosto de Cão".
+- O número do filme pode dar zero mesmo quando o livro tem índice. Procure pelo lugar.
+- O índice é leitura de máquina. Num casamento, deu ao noivo o nome do padre e errou o ano. Abra a imagem.
+
+Testado em 30/12/2026 e 01/01/2027. Em São Roque, o catálogo mostrava 2 itens e Imagens, 200 livros. Na Candelária, pelo filme 005228668 veio zero, e pelo lugar, 18 linhas. Abriram de casa, com conta. Dica de [rckmath](https://github.com/rckmath).
+
 ### Madeira: o livro de igreja com foto
 Serve quando você sabe a **freguesia** da Madeira e quer ver o livro.
 
