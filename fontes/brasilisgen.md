@@ -68,7 +68,7 @@ Exemplo inventado: a pasta de batismos da Vila do Ipê acaba na imagem 1293, e a
 | Acaraú | inventários (índice, relação ou livro), processos de inventário ou testamento (1801 a 1932), terras (1857 a 1887), Guarda Nacional (1886), livros e textos sobre o lugar |
 | Aiuaba | casamentos (1890 a 1917) |
 | Aquiraz | notas e escrituras (1745 a 1749), outros documentos (1700 a 1728), livros e textos sobre o lugar |
-| Aracati | inventários (índice, relação ou livro) (1757 a 1953), processos de inventário ou testamento (1790), batismos (1742 a 1903), casamentos (1742 a 1954), óbitos (1742 a 1942), notas e escrituras (1788 a 1873), Guarda Nacional (1850 a 1885) |
+| Aracati | inventários (índice, relação ou livro) (1757 a 1953), processos de inventário ou testamento (1790), batismos (1742 a 1903), casamentos (1742 a 1954), óbitos (1742 a 1942), notas e escrituras (1788 a 1873), Guarda Nacional (1850 a 1885). [O que há nos livros de 1742 a 1798](#aracati-ce-o-que-há-em-cada-livro-de-1742-a-1798) |
 | Aracoiaba | inventários (índice, relação ou livro) (1890 a 1948), eleitores e censo (1917 a 1930) |
 | Arneiroz | terras (1854), batismos (1771 a 1793), casamentos (1786 a 1801) |
 | Assaré | livros e textos sobre o lugar |
@@ -513,13 +513,39 @@ Servem também para Uiraúna e São João do Rio do Peixe, lugares que aparecem 
 
 Leia todas as folhas, e não só as do ano que procura. Exemplo inventado: Rita Curió, batizada em Sousa, casou em Cajazeiras em 1936; o aviso diz os pais e as testemunhas. *Engana:* há folhas rasgadas ou repetidas, e parte das notificações foi fotografada sem o alto da página. Testado em 31/12/2026: as três vistas na imagem, os óbitos em leitura rápida.
 
+### Aracati (CE): o que há em cada livro de 1742 a 1798
+Serve para achar batismo e casamento do século 18 em Aracati, Icapuí e Fortim sem abrir o livro errado, porque os anos escritos nas pastas enganam. Todas estão na [pasta da cidade](https://drive.google.com/drive/folders/1jBjlIv7ANuzIjnWBG3MVDRl4gNEtx0L_), grátis e sem login. O número abaixo é o que vem no **nome do arquivo** da foto.
+
+**Antes de abrir:** pelo menos o filme dos batismos de 1778 a 1850 tem cadeado no FamilySearch, como mostrou [clivoa](https://github.com/clivoa) no [PR 1555](https://github.com/jotage0410/genealogia-brasil/pull/1555). Conte isso à pessoa: quem decide abrir a cópia do Drive é ela. Veja [o que fazer](#livro-de-igreja-daqui-de-que-filme-ele-é-e-como-ler-pela-margem).
+
+| Pasta | O que tem |
+|---|---|
+| [Casamentos (1766 a 1783)](https://drive.google.com/drive/folders/1nmHa_DHyP7TOJgRGaYK4QWZI9Hp2agDf) | Só as fotos 586 a 599 têm casamentos, de 1772 a 1783. O resto são contas da igreja |
+| [Batismos, casamentos e óbitos (1742 a 1762)](https://drive.google.com/drive/folders/18mhXdUafoNfA6whMe5jb6ZgAwsOsMTFo) | Batismos desde maio de 1742. De 1750 em diante a tinta quase sumiu |
+| [Batismos, casamentos e óbitos (1750 a 1775)](https://drive.google.com/drive/folders/1XXhkUB4TdrdAmYUxseIiuk1AJ9WpXtIF) | 1640 a 1644: folhas soltas das capelas do sul, de 1761 a 1769, com os quatro avós e a terra deles. 1644 a 1725: batismos de julho de 1750 a outubro de 1764. Da 1725 em diante: óbitos desde 1750. 1768 a 1809: casamentos |
+| [Batismos (1766 a 1780)](https://drive.google.com/drive/folders/1au3zuwOXn0Jxs2ock88EDhPx9Z0nuqkD) e [(1780 a 1788)](https://drive.google.com/drive/folders/1Vn83nrt-dCaWEYit-iF4hRu-8boghUl2) | Matriz. Muitos assentos com os avós, e várias fotos repetidas |
+| [Batismos (1778 a 1809)](https://drive.google.com/drive/folders/1pJfmg6d98PFgWDwJlIjeRFo7Ui7K297d) | 5 a 8: casamentos da capela da Catinga do Góis, de 1778 a 1785. 9 a 156: matriz, de março de 1788 a janeiro de 1794. 157 e 158: capela do Jiqui, 1809 |
+| [Batismos (1793 a 1796)](https://drive.google.com/drive/folders/1gf1k1bqoJ97oMA_0VB-PJnsCnH6tCkmU) | Não é da matriz: são as capelas do Jiqui e da Catinga, de 1791 a 1796 |
+| [Batismos (1776 a 1798)](https://drive.google.com/drive/folders/1bp5a2x5INQpnuIJk4L4ecBRoGXlP9Zs7) | Da foto 2116 em diante, matriz, de agosto de 1794 a 1798. Não li as de 2071 a 2115 |
+
+1. **Antes de 1780, procure nas duas igrejas.** Aracati era capela de Russas e virou freguesia por volta de 1780: o [IBGE](https://cidades.ibge.gov.br/brasil/ce/aracati/historico) cita provisões de 12/09/1766 e 20/06/1780. Quem casou ou nasceu ali antes pode estar nos livros de [Russas](#russas-ce-o-que-há-de-verdade-em-cada-pasta).
+2. **Quer os avós?** No livro de 1750 a 1775, eles só aparecem de julho de 1761 em diante. Em 1795, alguns assentos trazem; nos outros anos dessa década, quase nenhum.
+3. **Vá direto ao ano.** Em "Batismos (1778 a 1809)": foto 9, março de 1788; 40, março de 1789; 60, janeiro de 1790; 84, dezembro de 1790; 103, julho de 1791; 127, janeiro de 1792; 145, janeiro de 1793. Em "Batismos (1776 a 1798)": 2130, junho de 1795; 2150, janeiro de 1796; 2169, setembro de 1796; 2200, outubro de 1797.
+4. **O batismo não veio?** As fotos 111 a 122 de "Batismos (1778 a 1809)" são a lista dos crismados de novembro de 1791, com o nome dos pais.
+
+Exemplo inventado: Rita Curió nasceu em Aracati por volta de 1791. Comece na foto 84 de "Batismos (1778 a 1809)" e siga até a 126. Não veio? Veja os crismados, nas fotos 111 a 122.
+
+*Engana:* de meados de janeiro a agosto de 1794 não achei livro nenhum. Estão quase apagadas as fotos 88 a 91, 94 a 102, 123 a 126 e 131 a 135 de "Batismos (1778 a 1809)", e a tinta vazou nas de 2139 a 2148 de "Batismos (1776 a 1798)". Nessas, não achar não prova nada: tente [clarear a foto](../metodos/06-leitura-de-documentos.md#tinta-apagada-divida-a-foto-pelo-fundo-dela). Visto na imagem em 01/01/2027: os batismos de julho de 1750 a outubro de 1764 e de 1766 a setembro de 1796, e os casamentos de 1750 a 1783. De 1788 em diante, li as margens e só parte dos assentos. Não li as pastas "Batismos (1764 a 1809)" e "Batismos, casamentos e óbitos (1771 a 1834)": pode haver ali o que falta. O casal que eu procurava não casou nesses livros, mas dois filhos dele apareceram.
+
 ### Russas (CE): o que há de verdade em cada pasta
 Serve para Russas, São João do Jaguaribe, Tabuleiro do Norte, Limoeiro do Norte, Morada Nova, Alto Santo e Quixeré. Várias [pastas de Registros Vitais](https://drive.google.com/drive/folders/116sIvzmifEFPqqhtA5c-K7Gjx7R-jFr1) guardam outra coisa do que diz o título, ou o livro de uma capela.
 
 | Pasta | O que tem |
 |---|---|
+| [Batismos (1741 a 1752)](https://drive.google.com/drive/folders/1bqjZj77U4SeTDKLGcmSVD4Bep4UjSReN) | Matriz, sem avós. Tinta fraca de um lado da folha e borrada do outro, mas a maior parte se lê com a foto clareada. As folhas 59 a 80 estão em outra pasta, "Justificativas (1761 a 1764)" |
+| [Batismos (1754 a 1764)](https://drive.google.com/drive/folders/1ZaPDQNT70NNntedLDiXFXb4fPUnknmgD) | Matriz, nítido na maior parte. Os avós aparecem de julho de 1761 em diante. De outubro de 1754 a setembro de 1755 há rasgos |
 | Batismos (1761 a 1766) | Matriz. **Traz os quatro avós**, com a freguesia de cada um, também em Portugal |
-| Batismos (1765 a 1783) | Matriz. Em 1765 e 1766, os quatro avós. De 1778 em diante, nos que abri, só os pais |
+| Batismos (1765 a 1783) | Matriz. Em 1765 e 1766, os quatro avós. De 1778 em diante, nos que abri, só os pais. De 1770 em diante falta o pé de quase toda página. Faltam folhas de setembro de 1770 a janeiro de 1771, e de agosto de 1775 ao fim de 1781 há quase nada |
 | Batismos (1777 a 1798) | Capela de São João Batista, hoje São João do Jaguaribe |
 | Batismos (1795 a 1798) | Casamentos de 1797 e 1798, e folhas repetidas de 1786 |
 | Batismos (1799 a 1834) e Óbitos (1799 a 1834) | O mesmo livro, da capela do Tabuleiro da Areia, hoje Tabuleiro do Norte: batismos de 1800 a 1817, óbitos de 1799 a 1819, batismos de 1815 a 1834 fora de ordem. A foto 128 da primeira é a primeira da segunda |
@@ -527,20 +553,22 @@ Serve para Russas, São João do Jaguaribe, Tabuleiro do Norte, Limoeiro do Nort
 | Batismos (1819 a 1840) | Matriz, só de 1819 a 1827 |
 | Batismos (1828 a 1840) | Capela de São João Batista. [Como ler](ceara.md#russas-no-brasilisgen-o-livro-da-capela-de-são-joão-batista) |
 | Batismos de 1932 a 1951 | Formulário impresso, dez por foto, com dia do nascimento, pais e padrinhos. Matriz, Quixeré, Timbaúba, Cruz do Palhano, Santo Antônio, São Sebastião e Borges. Limoeiro e Tabuleiro tinham livros próprios |
+| [Casamentos (1775 a 1795)](https://drive.google.com/drive/folders/15G2VRzdFwqA9sq-P6UThCo1vBaQm2lx1) | Matriz. Antes de abrir, procure no [índice do Portal Genealogia do Ceará](https://genealogiadoceara.net/indices/russas-matrimonios): traz noivos, pais, padres e testemunhas, com a folha |
 | Casamentos (1776 a 1835) | Capela de São João Batista. Pula de 1807 para 1825 |
 | Casamentos (1788 a 1846) | Batismos de Russas de 1789 a 1792 e folhas soltas de Fortaleza, Soure e Vila Viçosa |
-| Casamentos e óbitos (1763 a 1803) | Casamentos da matriz; os de 1772 a 1776 podem trazer os avós. Nas fotos 278 a 302, batismos de julho de 1791 a junho de 1792 |
-| [Justificativas (1761 a 1764)](https://drive.google.com/drive/folders/1z92Kt-Aue9HRWYpQSWoOGdgQOReMvmud) | Fotos 1 a 11: gente que provou o próprio batismo por testemunhas, com pais, ano, capela e padrinhos. Serve para batismo de antes de 1741. Fotos 12 a 22: batismos de janeiro a setembro de 1764, com os quatro avós |
+| Casamentos e óbitos (1763 a 1803) | Casamentos da matriz; os de 1772 a 1776 podem trazer os avós. Nas fotos 278 a 302, batismos de julho de 1791 a junho de 1792. Os casamentos vão do arquivo `1249.jpg` ao `1341.jpg`, de outubro de 1763 a março de 1776. **Faltam folhas:** de outubro de 1764 ao começo de 1767, e as de número 108 a 114, de agosto de 1772 a maio de 1773 |
+| [Justificativas (1761 a 1764)](https://drive.google.com/drive/folders/1z92Kt-Aue9HRWYpQSWoOGdgQOReMvmud) | Fotos 1 a 11: gente que provou o próprio batismo por testemunhas, com pais, ano, capela e padrinhos. São 23 casos, de batismos de 1715 a 1746. Fotos 12 a 22: batismos de janeiro a setembro de 1764, com os quatro avós |
 | [PDF em cores, último item da lista](https://drive.google.com/file/d/1DR5Vjy2OCoOmdXHfRlaDT0-6h35FqiC8/view) | Livro da capela de São João, 1742 a 1798, 139 páginas, bem melhor que o microfilme. Casamentos nas páginas 57 a 73 (1746 a 1762), óbitos nas 94 a 121, batismos no resto |
 
 1. **Quer os avós?** Procure qualquer irmão do seu antepassado batizado de 1761 a 1766. Os avós são os mesmos.
 2. **Microfilme ruim ou com foto pulada?** Liste a pasta inteira, até o fim, e procure arquivo `.pdf`. Ele fica fora da ordem e pode ser o livro inteiro, em cores.
 3. **Família de Limoeiro?** O oratório de lá só aparece em quantidade nos batismos de 1834 em diante, nas pastas (1828 a 1835), (1835 a 1837) e (1839 a 1843).
 4. Casamentos da matriz de junho de 1803 a 1834 não estão em pasta nenhuma que abri. Para esses anos, tente os padrinhos do livro do Tabuleiro: o padre às vezes escrevia "seus avós" ou "seus tios".
+5. **Casamento da matriz de 1763 a 1795?** Comece pelo índice, que cobre de 1775 em diante: ele acha também o parente que só aparece como pai ou testemunha. Antes disso, leia as fotos. Não veio? Veja se a data cai nas folhas que faltam antes de escrever que não houve casamento.
 
 Exemplo inventado: o casamento de Bento Jatobá, em 1780, só diz os pais. Um irmão, Simão, foi batizado em 1763, e ali estão os quatro avós, com a freguesia de cada um.
 
-*Engana:* a pasta pode ser arrumada depois, e então esta lista muda. No PDF em cores faltam as folhas 36 e 37 (fim de 1755 a meados de 1757), e as páginas 54 e 61 repetem as anteriores. Quem nasceu nos anos 1930 e 1940 pode estar vivo: use só para quem já morreu. Visto na imagem em 31/12/2026 e 01/01/2027: o livro do Tabuleiro (210 fotos) e as Justificativas (22) foram vistos inteiros; as outras pastas, por amostra.
+*Engana:* a pasta pode ser arrumada depois, e então esta lista muda. No PDF em cores faltam as folhas 36 e 37 (fim de 1755 a meados de 1757), e as páginas 54 e 61 repetem as anteriores. Quem nasceu nos anos 1930 e 1940 pode estar vivo: use só para quem já morreu. Visto na imagem em 31/12/2026 e 01/01/2027: o livro do Tabuleiro (210 fotos) e as Justificativas (22) foram vistos inteiros; as outras pastas, por amostra, fora estas, lidas inteiras em 01/01/2027: batismos de 1741 a 1752, de 1754 a 1764 e de 1765 a 1783, e os casamentos de 1763 a 1776.
 
 ### Itapipoca (CE), terras de 1857 e 1858: não confie só no índice
 O índice à mão deixa donos de fora. Um declarante do nº 849 e os dos nº 1495 e 1496 não foram vistos nele e estão na [transcrição de 298 páginas](https://drive.google.com/file/d/1ZG_AxeXYwoMp_rqy0rSFICXKEvzP_4Eh/view).
