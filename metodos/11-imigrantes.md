@@ -1526,6 +1526,19 @@ Exemplo inventado: Bento Jatobello casou em 1875 numa vila da Bassa Veronese, co
 
 *Engana:* o PDF fala só das cópias guardadas na diocese, não de tudo o que a paróquia tem. Paróquias se juntaram, e o pároco de hoje pode cuidar de várias vilas. Testado em 30/12/2026: lemos os dois PDFs e achamos a vila e a aldeia procuradas. O e-mail ainda não teve resposta.
 
+### Itália: Treviso antes de 1871, batismo e casamento se pedem à paróquia
+Serve quando o antepassado nasceu numa vila da província de Treviso antes de 1º de setembro de 1871, quando começa o registro civil no Vêneto, e você já sabe a vila mas ela não tem registro civil dessa época na internet. A [página da Diocese de Treviso](https://www.diocesitv.it/curia/ufficio-di-cancelleria/ricerca-certificati-di-battesimo-antenati/) diz onde pedir batismo e casamento desses anos. O livro original de batismos fica só na paróquia.
+
+1. **Ache a paróquia.** Procure a vila no [anuário da diocese](https://www.diocesitv.it/?post_type=wd-annuario-enti&wd-tipo-enti=parrocchia), que tem várias páginas de lista, e abra a página dela: ali ficam o e-mail e o telefone.
+2. **Escreva em italiano, curto.** Mande os nomes com as variantes, a data ou o período provável e o que você já sabe. Pergunte se o registro existe, com volume, página e número, e se há custo.
+3. **Não sabe a paróquia?** O arquivo da diocese tem as crismas de 1862 a 1918, de quem nasceu mais ou menos entre 1842 e 1912, e elas ajudam a descobrir de onde a pessoa era. Escreva ao e-mail que está na página, com nome, variantes, período e lugar. Para esse pedido, a diocese exige cópia de documento.
+
+**Custo na página:** 60 euros pela certidão de batismo para uso legal, pagos à paróquia, e 50 euros pela busca nas crismas feita pelo arquivo, mesmo que não ache nada. Feita por você, lá no arquivo, é grátis. A página não dá preço para casamento nem para busca simples. Tem também um PDF de instruções em português.
+
+Exemplo inventado: Rita Curió nasceu por volta de 1860 em uma vila de Treviso. A família escreve à paróquia da vila, dá os nomes dos pais e pede o batismo de 1858 a 1862.
+
+*Engana:* parte da província de Treviso é das dioceses de Vittorio Veneto e de Pádua, então confira antes de qual diocese é a sua vila. E a guerra destruiu os livros de algumas paróquias. Testado em 01/01/2027: lemos as páginas da diocese e mandamos um pedido, ainda sem resposta.
+
 ### Cabo Verde: o título do livro e as folhas que ele contém
 
 Descobriu a ilha do Sal na habilitação de casamento no Brasil? Abra os [23 livros de Nossa Senhora das Dores](https://atom.arquivonacional.cv/registos-de-nascimentos), de 1839 a 1914. O endereço fala em nascimentos, mas a série é de batismos. Anote as duas datas separadamente quando aparecerem.

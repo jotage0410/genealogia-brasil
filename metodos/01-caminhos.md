@@ -10,8 +10,8 @@ Os caminhos de 72 em diante estão na ordem em que chegaram. Esta tabela junta t
 | O que você procura | Caminhos |
 |---|---|
 | **Óbito** que não aparece, ou sem data | 46, 47, 51, 55, 56, 76, 93, 112, 115, 118, 131, 139, 146, 147, 181 |
-| **Casamento** que não aparece | 7, 36, 113, 115, 118, 119, 132, 140, 143, 147, 151, 155, 160, 165, 170, 173 |
-| **Nascimento ou batismo** que não aparece | 57, 58, 111, 133, 138, 141, 153, 154, 159, 163, 166, 170 |
+| **Casamento** que não aparece | 7, 36, 113, 115, 118, 119, 132, 140, 143, 147, 151, 155, 160, 165, 170, 173, 182 |
+| **Nascimento ou batismo** que não aparece | 57, 58, 111, 133, 138, 141, 153, 154, 159, 163, 166, 170, 182 |
 | Não sei quem são **os pais** | 10, 11, 14, 42, 45, 88, 111, 124, 125, 148, 149, 168, 169, 174, 180 |
 | **Viúvo**, viúva, segundo casamento | 7, 149, 175 |
 | **Padrinho**, testemunha, compadre, vizinho | 13, 34, 37, 43, 84, 86, 88, 121, 139, 145, 175, 180 |
@@ -26,7 +26,7 @@ Os caminhos de 72 em diante estão na ordem em que chegaram. Esta tabela junta t
 | Anos **sem livro** nenhum | 2, 72, 90, 130, 136 |
 | **Imigrante**, qualquer país | 95, 114, 116, 117, 137, 152, 155, 156, 158, 159, 162, 167, 172, 175 |
 | Veio de **Portugal**, Açores ou Madeira | 76, 96, 97, 98, 105, 169 |
-| Veio da **Itália** | 121, 151, 164, 168, 181 |
+| Veio da **Itália** | 121, 151, 164, 168, 181, 182 |
 | Veio da **Espanha** | 106, 123 |
 | **Pessoa escravizada** ou liberta | 78, 89, 114 |
 | Antepassado **indígena** | 108 |
@@ -38,7 +38,7 @@ Os caminhos de 72 em diante estão na ordem em que chegaram. Esta tabela junta t
 | Nome de **rua**, homenagem | 49, 120 |
 | **Ficha da árvore coletiva**: repetida, errada, filho que falta | 3, 19, 58, 70, 77, 78, 118, 134 |
 | Árvore ou **site de outra pessoa** | 28, 135 |
-| **Pedir** a cartório, cúria ou arquivo | 33, 69, 79, 90, 106, 152, 177 |
+| **Pedir** a cartório, cúria ou arquivo | 33, 69, 79, 90, 106, 152, 177, 182 |
 | **Já tentei tudo** | 72, 92, 93, 94, 124 |
 
 Tem uma ideia nova? Leia antes os caminhos da linha dela: o mesmo pode estar escrito com outras palavras. Ideia de [almeidafb](https://github.com/almeidafb), na [issue 676](https://github.com/jotage0410/genealogia-brasil/issues/676).
@@ -253,5 +253,7 @@ Tem uma ideia nova? Leia antes os caminhos da linha dela: o mesmo pode estar esc
 180. O óbito de alguém muito velho, declarado por um filho ou neto, dá uns pais que não batem com o casamento? Quem declara pode ter dado como pais os **padrinhos** que criaram a pessoa ou cujo sobrenome ela usava. Ler as duas margens do óbito na imagem, atrás de "retificação", "autos de retificação" ou "e não como consta do mesmo termo": o índice costuma guardar só os pais do termo, e não a correção. Comparar com o casamento, onde a própria pessoa disse os pais décadas antes. Depois ir ao batismo e ler os padrinhos: se o casal do óbito aparece ali como padrinho, está explicado. Filho ou filha natural de pai estrangeiro costuma ter o sobrenome do pai mal lido no índice: buscar só pelo primeiro nome da criança, com o nome e o sobrenome da mãe e um intervalo de anos de nascimento (o site pede algum sobrenome, e o da mãe serve). Exemplo inventado: o óbito de Rita, de 1930, declarado pelo filho, dá como pais Bento Jatobá e Ana Curió; na margem, um juiz corrige para Pedro Sabiá e Joana Ipê; o casamento de Rita, de 1870, diz Sabiá e Ipê; o batismo, de 1850, mostra Bento Jatobá e Ana Curió como padrinhos. Engana porque nem sempre houve retificação, o padrinho também pode ser parente de sangue (avô, tio) e o índice pode ter errado também a idade e o ano. Testado em 01/01/2027, no FamilySearch, num óbito dos anos 1930 com retificação na margem, num casamento e num batismo do século 19: a busca pelo sobrenome do pai, com curinga e em três grafias, não achou o batismo; a busca pelo primeiro nome com a mãe e os anos achou, com o pai indexado como outra pessoa e a idade errada.
 
 181. O óbito do antepassado é cópia de um papel feito em outra cidade, como o do hospital onde ele morreu? Procurar o **original** no livro daquela cidade, com a busca sem lugar e sem coleção, porque ele pode estar na província ou no estado vizinho. O original pode trazer a idade com meses e dias, e a conta para trás dá o nascimento. Exemplo inventado: a cópia diz que Simão Jatobá tinha 61 anos; o original, de 10/03/1879, diz "61 anos, 2 meses e 5 dias", e ele nasceu por volta de 05/01/1818. Engana: a conta pode errar um ou dois dias. Passo a passo, com a busca dos irmãos, em [imigrantes](11-imigrantes.md#itália-veneza-no-familysearch-os-irmãos-de-quem-nasceu-antes-de-1871). Testado em 01/01/2027, num caso só, na Itália.
+
+182. O antepassado nasceu antes de 1º de setembro de 1871 numa vila da província de Treviso, e não há registro civil dessa época na internet? Pedir o batismo, e o casamento, à paróquia da vila: a [Diocese de Treviso](https://www.diocesitv.it/curia/ufficio-di-cancelleria/ricerca-certificati-di-battesimo-antenati/) explica na página o caminho, e o livro original de batismos fica só na paróquia. Achar a paróquia no anuário da diocese, onde estão o e-mail e o telefone, e escrever em italiano curto: nomes com variantes, data ou período e o que já se sabe; perguntar se o registro existe, com volume, página e número, e se há custo. Sem a paróquia, as crismas de 1862 a 1918 do arquivo da diocese ajudam a descobrir a vila, mas exigem cópia de documento. Exemplo inventado: Rita Curió nasceu por volta de 1860 numa vila de Treviso, e a família pede o batismo de 1858 a 1862 à paróquia. Engana: parte da província é das dioceses de Vittorio Veneto e de Pádua, e a guerra destruiu livros de algumas paróquias. Passo a passo em [imigrantes](11-imigrantes.md#itália-treviso-antes-de-1871-batismo-e-casamento-se-pedem-à-paróquia). Lido em 01/01/2027; o pedido foi mandado e ainda não teve resposta.
 
 Descobriu outro? Entra aqui, com o próximo número. Ponha o número também na tabela [Achar pelo assunto](#achar-pelo-assunto).
