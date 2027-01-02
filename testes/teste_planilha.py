@@ -99,6 +99,14 @@ class Planilha(unittest.TestCase):
         self.assertIn("pai: Bento Jatobá (nasceu entre 1880 e 1885)", s)
         self.assertNotIn("não entendi", s)
 
+    def test_lugar_da_planilha_entra_na_arvore(self):
+        self.tabela.write_text("nome;sexo;nascimento;lugar de nascimento;morte;lugar da morte\nBento Jatobá;M;1850;Juiz de Fora, MG;1920;Vila do Ipê\n", "utf-8")
+        self.roda("montar", self.tabela)
+        p = json.loads((self.dados / "pessoas.json").read_text("utf-8"))["pessoas"][0]
+        fichas = {x["slug"]: (x["nome"], x["regiao"], x["lat"] is not None) for x in json.loads((self.dados / "lugares.json").read_text("utf-8"))["lugares"]}
+        self.assertEqual(fichas[p["nasc"]["lugar"]], ("Juiz de Fora", "Minas Gerais", True))
+        self.assertEqual(fichas[p["morte"]["lugar"]], ("Vila do Ipê", "", False))
+
     def test_c_antes_do_ano(self):
         for texto in ("c1880", "c 1880", "c. 1880", "ca. 1880", "cerca de 1880"):
             self.assertEqual(planilha.data_ged(texto), ("ABT 1880", True), texto)
