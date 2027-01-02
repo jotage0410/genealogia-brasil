@@ -66,6 +66,39 @@ Eles dizem o volume e os anos, quase nunca o nome das pessoas. Servem para chega
 - Não estar na lista não quer dizer que o papel não existe: os anos têm buracos.
 - Os talões de cartório são recentes e citam gente viva. Esses dados não se usam nem se guardam.
 
+### Fundaj: registros de terras em microfilme, e como pedir cópia
+
+**O que é.** O [catálogo de microfilmes da Fundação Joaquim Nabuco](https://www.gov.br/fundaj/pt-br/composicao/dimeca/acervo/catalogomicrofilmes.pdf), no Recife, lista registros de terras públicas de Pernambuco, quase todos de 1858 a 1861, por freguesia. Estão nas páginas 251 a 254 do PDF, com o título "Registros cartoriais de terras públicas".
+
+**Para que serve.** É outro lugar onde perguntar por esses registros, além do Arquivo Público. Não confirmei se são cópias dos mesmos volumes.
+
+| Freguesias, como estão no catálogo | Volume | Caixa |
+|---|---|---|
+| Afogados, Bezerros, Serinhaém, Santo Antão | 1 | 758 |
+| São Lourenço de Tejucupapo, Águas Belas | 2 e 3 | 759 |
+| Águas Belas, Itamaracá, Olinda, Mamanguape, Buíque | 3 | 760 |
+| Papacaça, Cabo, Ipojuca, Escada, Rio Formoso, Una, Santo Antão | 5 | 761 |
+| Brejo da Madre de Deus, Limoeiro | 10 e 11 | 766 |
+
+Há outras caixas e freguesias: procure a sua no PDF.
+
+**Como pedir cópia para pesquisa.** Está na [página oficial do serviço](https://www.gov.br/pt-br/servicos/obter-copia-de-documentos-historicos-e-obras-de-arte-para-fins-academicos-e-cientificos), lida em 02/01/2027:
+1. No catálogo, anote o número do item, o título, o volume, as datas e a caixa.
+2. O pedido de cópia pode ser presencial ou pelo e-mail que está na página do serviço, na etapa "Requerer cópias". A etapa "Consultar acervo" só traz atendimento presencial.
+3. A página pede documentos pessoais, comprovante de pagamento e termo de responsabilidade.
+4. As cópias podem chegar pelo e-mail informado no pedido. O tempo estimado é de 2 a 7 dias corridos.
+
+**Custo.** Há taxa de reprodução, que "varia de acordo com o serviço e a extensão do documento". A página não diz o valor: pergunte antes.
+
+**Exemplo inventado:** "Registros cartoriais de terras públicas, volume 99, caixa 999, freguesia de Jatobá, 1858. Procuro Bento Jatobá. O microfilme está disponível? Quantas páginas tem essa freguesia, e quanto custa a cópia?"
+
+**Quando engana:**
+- O catálogo não traz o nome de quem declarou a terra.
+- Há dois serviços parecidos, com e-mails diferentes: o de pesquisa, acima, e o de [fins comerciais](https://www.gov.br/pt-br/servicos/obter-copia-digital-de-documentos-historicos-e-obras-de-arte-para-fins-comerciais).
+- A [Política de Acervo](https://www.gov.br/fundaj/pt-br/composicao/dimeca/acervo/politicadeacervoago2010.pdf), de agosto de 2010, só isenta da taxa titulares de coleções, doadores, familiares e a imprensa, com limite de cópias (item 10.7). Ela permite reproduzir microfilme em domínio público "desde que não caracterize duplicação de acervo" (item 10.4). Confirme se as regras ainda são essas.
+
+**O que testei, em 02/01/2027:** procurei freguesias no catálogo e li as páginas dos dois serviços e a parte de reprodução da política. **Não vi os microfilmes nem pedi cópia.**
+
 ### Passaportes antigos: pessoas que seguiram viagem
 Os registros de passaportes podem servir para investigar a passagem de uma família por Pernambuco antes de se estabelecer em outra província. No [Catálogo dos Registros](https://www.acervo.arquivopublico.pe.gov.br/index.php/catalogo-dos-registros-pdf), do Arquivo Público Estadual Jordão Emerenciano, abra o PDF e procure **Registros de Passaportes**, páginas 17 e 18.
 
