@@ -1495,6 +1495,22 @@ Exemplo inventado: o óbito de Simão Jatobá, no comune dele, é cópia de um p
 
 Testado em 01/01/2027, logado, num comune da província, com três sobrenomes. Vieram oito irmãos e filhos, todos lidos na imagem: quatro eram desconhecidos, e quatro estavam na árvore sem prova. O óbito original de um hospital estava na coleção de Rovigo, com a idade em anos, meses e dias.
 
+### Itália: o nascimento não diz o nome da mãe? Leia a palavra antes de "affine"
+Serve quando o pai registrou o filho sem dizer quem era a mãe, ou quando a idade da mulher no Brasil não bate com a da noiva na Itália. A mulher do casamento pode ter morrido, e a mãe dos filhos que emigraram pode ser outra, até a irmã dela.
+
+1. Abra a imagem do nascimento, de 1871 em diante, e leia o que vem depois de "da". O comum é o nome da mãe e *sua moglie* (sua mulher).
+2. Está *dalla sua unione con donna non maritata*? Quer dizer "da sua união com mulher não casada": o papel não diz o nome dela.
+3. Amplie a palavrinha antes de *affine*. *Non parente nè affine* é nem parente de sangue, nem por casamento. *Non parente ma affine* é parente por casamento, como a cunhada.
+4. O pai já tinha casado antes? Procure o óbito da mulher entre o casamento e esse nascimento. Teste o primeiro nome dela também no masculino, porque o índice erra o sexo.
+5. Compare a idade da mãe na lista de navio e no óbito com a da noiva. Vários anos de diferença, sempre para o mesmo lado, podem ser outra pessoa.
+6. Procure os pais da mãe no óbito dela no Brasil. São os mesmos da noiva? Então podem ser irmãs.
+
+Exemplo inventado: Bento Jatobá casou com Rita Curió em 1872. Ela morreu em 1874, e o índice a pôs como "Rito". Em 1877, Bento registra um filho com mulher *non parente ma affine*. No Brasil, o óbito da mãe diz Rosa Curió, filha dos mesmos pais de Rita. Rosa é a irmã, e a mãe do menino.
+
+*Engana:* a fórmula muda de um filho para outro. No teste, dois nascimentos diziam *ma affine* e dois, *nè affine*. A palavra não dá o nome da mãe e, sozinha, não prova que era cunhada: falta outro papel que diga quem ela é.
+
+Testado em 01/01/2027, num comune da província de Veneza, com quatro nascimentos do mesmo pai, lidos na imagem e relidos às cegas. O óbito da primeira mulher apareceu no índice com nome de homem.
+
 ### Itália: o ano que falta no Trentino
 
 Se o papel brasileiro diz “Áustria” e a aldeia fica no Trentino, consulte o [Nati in Trentino](https://www.natitrentino.mondotrentino.net/) (1815 a 1923). Antes de mudar a grafia do sobrenome, procure a paróquia em [I registri mancanti](https://www.natitrentino.mondotrentino.net/I-registri-parrocchiali/I-registri-mancanti). Leia *Anni mancanti* (anos que faltam). Em Campi di Riva faltam 1815 a 1823 e um ano isolado, 1844. Encontrar irmãos em 1843 e 1845 não resolve essa lacuna.
