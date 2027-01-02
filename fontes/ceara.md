@@ -618,6 +618,24 @@ Exemplo inventado: Bento Jatobá, batizado em 1815, só tem os pais, Simão Jato
 
 *Engana* porque a mesma pessoa troca de sobrenome de um papel para outro, às vezes por completo: confirme pela mulher e pelos filhos. A máquina também parte o assento quando ele muda de página, e joga um pedaço no assento de outro. Houve casais de mesmo nome na mesma vila. Contagem feita em 01/01/2027 por palavra, na leitura automática dos livros S001 a S031, então é aproximada. Dez assentos achados assim foram abertos na imagem: os avós estavam lá, mas vários nomes estavam errados no texto.
 
+### Sobral: casamentos desde 1741, num livro que a coleção chama de 1762
+Serve para achar casamento de Sobral e da Ribeira do Acaraú antes de 1762. Na [coleção de Sobral](https://archive.org/details/s-049-batismos-de-sobral-1889-1900), o livro S050 se chama "Casamentos de Sobral 1762-1768", e parece que antes disso não há nada. Mas o mesmo livro, no FamilySearch, é **"Matrimônios 1741, Abr-1769, Jan"**, com 202 imagens (coleção 2175764, Sobral, Nossa Senhora da Conceição).
+
+1. Abra a [coleção 2175764, registros da Igreja Católica do Ceará](https://www.familysearch.org/search/collection/2175764), com conta grátis. Entre por Sobral, Nossa Senhora da Conceição, e escolha o livro pelo título acima. No texto do S050, o link de qualquer folha também leva a ele.
+2. Ande pelas imagens e confira o ano em cada assento. O ano por extenso está na primeira linha.
+3. No texto do S050, não pare no nome do arquivo: olhe também as primeiras folhas. O número da imagem no site costuma ser o do texto menos um.
+4. Não sabe o dia? A *Cronologia Sobralense*, vol. 1, do Pe. Sadoc de Araújo, traz a data de muitos casamentos dali. Com ela, a página aparece em minutos.
+
+| Onde, no site | O que há |
+|---|---|
+| perto da imagem 85 | 1758 |
+| imagem 147 | outubro de 1765 e janeiro de 1766 |
+| imagem 160 | agosto e setembro de 1766 |
+
+Exemplo inventado: Simão Jatobá e Rita Curió batizaram o primeiro filho em 1760. O nome do arquivo diz que os casamentos começam em 1762, mas o deles pode estar neste livro, perto da imagem 85.
+
+*Engana* porque a letra está muito apagada nas imagens de 1757 e 1758, e ali o texto sai quase vazio. Não achar o nome no texto não quer dizer que o casamento não está no livro: abra a imagem. Testado em 01/01/2027: abri as imagens 83 a 85 e as duas de 1765 e 1766. Pelo texto, as primeiras folhas são de 1742 e 1743; não abri essas na imagem.
+
 ## Icapuí e Areias (Ibicuitaba): que livros existem e quais não têm índice
 Serve para não confiar num zero do índice e para chegar ao centro do FamilySearch sabendo que livro pedir. Os anos são os do catálogo: [igreja de Icapuí](https://www.familysearch.org/pt/search/catalog/koha:762441) e [registro civil de Icapuí](https://www.familysearch.org/pt/search/catalog/koha:970108). O registro civil inclui Areias, hoje Ibicuitaba.
 
