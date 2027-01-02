@@ -1261,6 +1261,8 @@ Exemplo inventado: a família diz "Passarotti", e o mapa quase não mostra ningu
 
 *Engana* porque são famílias de hoje, não da época da viagem, e não prova parentesco. A página tem muito anúncio. Testado em 28/12/2026 com quatro grafias de um sobrenome: uma não existia, e duas apareciam em regiões bem diferentes. Dica de [rckmath](https://github.com/rckmath). O endereço veio deste [apanhado de Dan Munz](https://gist.github.com/danmunz/85b7725536aed8730d5b7f25018d78c2), que cita mattprusak/autoresearch-genealogy e ItIsCuthNotCup/genealogy-agent-skills.
 
+**Depois de enviar à PEC, olhe o lixo eletrônico.** A resposta pode chegar de um remetente de correio certificado, com assunto "POSTA CERTIFICATA", e cair no spam. "Avvenuta protocollazione" quer dizer que o pedido foi registrado, ainda não é a certidão. Exemplo inventado: Bento Jatobá pede um nascimento à PEC da Vila do Cedro e, dois dias depois, acha o aviso de protocolo no lixo eletrônico. *Engana:* nem todo comune manda aviso, e a falta dele não prova que o pedido se perdeu. Visto em 02/01/2027, num pedido mandado de um Hotmail. Dica de [renatoppinheiro](https://github.com/renatoppinheiro).
+
 ### Itália: de que comune era o sobrenome, pelos mortos da guerra de 1915
 Serve quando a família só sabe o sobrenome. O [Albo d'Oro](https://www.cadutigrandeguerra.it/CercaNome.aspx) lista os militares italianos mortos na Primeira Guerra Mundial, e cada ficha diz o nome do pai, o ano e o comune de nascimento. Um irmão ou primo que ficou na Itália pode mostrar a vila. Grátis, sem cadastro.
 
