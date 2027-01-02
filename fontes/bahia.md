@@ -39,6 +39,18 @@ Exemplo inventado: Bento Jatobá, português, já estava em Salvador em 1850. Co
 
 **Português que chegou a Salvador, 1830 a 1889.** O recém-chegado se inscrevia no Consulado de Portugal. De 1852 em diante, segundo [Tania Gandon](https://saberaberto.uneb.br/server/api/core/bitstreams/b65da201-c9a6-4c24-8867-be0694c68d64/content), o livro traz a freguesia, o concelho, o porto, o navio, a data da chegada, a profissão e a idade. Os originais foram para Lisboa em 1977. Os microfilmes ficaram num centro da UFBA que acabou em 2008: pergunte às [bibliotecas da UFBA](https://sibi.ufba.br/bibliotecas-universitarias-especiais) se ainda existem, que anos cobrem e se há índice. Exemplo inventado: Bento Jatobá, português, casou em Salvador em 1870. Peça as inscrições de 1860 a 1870. *Engana* porque muitos se inscreviam anos depois, e nem todos se inscreviam. Só li a descrição, em 29/12/2026; ninguém confirmou os microfilmes. Dica de [moreiralud](https://github.com/moreiralud), na issue [453](https://github.com/jotage0410/genealogia-brasil/issues/453).
 
+### Trabalhador negro em Salvador: as atas da Sociedade dos Desvalidos
+A Sociedade Protetora dos Desvalidos juntava trabalhadores negros, para ajudar na doença, na velhice e no enterro. Ela pôs na internet um [livro de 848 páginas](https://spd.org.br/wp-content/uploads/2026/05/Documentos-da-SPD_Livro_final.pdf) com a cópia dos papéis antigos, grátis e sem login. Há também as [fotos de códices](https://spd.org.br/codices/). Serve para achar ofício, idade, doença e pensão da viúva.
+
+1. Baixe o PDF. Ele tem texto: use Ctrl+F.
+2. Procure só o primeiro nome, ou só o sobrenome. A cópia manteve a grafia da época: "Joze", "Conçeicaõ".
+3. Achou a entrada como sócio? Leia a página toda: idade, ofício, estado civil e quem o apresentou.
+4. Continue procurando nos anos seguintes: cargo, falta, doença, pensão.
+
+Exemplo inventado: em 1853 entra Bento Jatobá, carpinteiro, 27 anos, solteiro. Em 1888, a viúva Rita recebe pensão. Ele morreu antes disso.
+
+*Engana:* quase nunca diz os pais. Os anos têm buracos: entradas de sócios de 1851 a 1875, atas de partes de 1832 a 1889 e diretoria de 1938 a 1945. O livro de matrículas depois de 1900 não está ali. Testado em 02/01/2027: o PDF abriu e li entradas com idade e ofício. Dica de [rafaelss95](https://github.com/rafaelss95).
+
 ### Parente médico ou farmacêutico: a dedicatória da tese
 Para se formar em medicina na Bahia, o estudante imprimia uma tese. As primeiras páginas costumam dizer de quem ele era filho, onde nasceu e a quem dedica o trabalho: mãe, irmãos, irmãs, avós, tios e padrinhos, muitas vezes com nome e profissão. É um retrato da família em um ano certo. Serve quando o batismo não aparece e para saber quem já tinha morrido.
 
