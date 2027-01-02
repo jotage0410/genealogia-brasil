@@ -268,7 +268,7 @@ Onde achar mais: [SciELO Livros](https://books.scielo.org), repositórios da [UN
 | [Almanak Administrativo, Mercantil e Industrial do Estado da Parahyba](https://archive.org/details/almanak-administrativo-mercantil-e-industrial-do-estado-da-parahyba-1899) | 1899 | pesquisado |
 | [Annuario Estatistico do Estado da Parahyba](https://archive.org/details/anuario1930pb) | 1930 | pesquisado |
 | [Almanak Militar e do Ministério da Guerra](https://memoria.bn.gov.br/DocReader/docreader.aspx?bib=829676) | 1857 a 1859: posto, arma e data de cada oficial | pesquisado |
-| [Almanak Laemmert](https://memoria.bn.gov.br/DocReader/docreader.aspx?bib=313394) | Brasil inteiro. Usamos 1908 a 1911 | pesquisado |
+| Almanak Laemmert: [1844 a 1885](https://memoria.bn.gov.br/DocReader/docreader.aspx?bib=313394x) e [1891 a 1940](https://memoria.bn.gov.br/DocReader/docreader.aspx?bib=313394) | Brasil inteiro. Usamos 1908 a 1911, e 1855 a 1877 na serra fluminense. O século 19 fica no código com "x" | pesquisado |
 
 ## Impressos do governo
 
