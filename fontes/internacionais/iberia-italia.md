@@ -119,6 +119,29 @@ Exemplo inventado: Bento Jatobá nasceu em Vieira de Leiria em 1905. Abra os bat
 
 *Engana* porque o número da imagem não é o do assento: o arquivo pode juntar o original e a cópia, fora de ordem. E até 1917 a Marinha Grande era do concelho de Leiria: o papel traz o concelho da época. Testado em 31/12/2026: um livro de batismos de 1909 da Marinha Grande, fechado no FamilySearch, abriu e foi lido.
 
+### Lisboa: testamentos copiados em livro, dos séculos 16 e 17
+Os testamentos de Lisboa eram copiados no Registo Geral. Vários livros estão fotografados na Torre do Tombo, grátis e sem login. Serve para quem tem na árvore um português de Lisboa que veio para o Brasil: os pais, que ficaram lá, podem citar o filho "casado no Brasil".
+
+| Livro | Anos na ficha | Fotos |
+|---|---|---|
+| [1](https://digitarq.arquivos.pt/documentDetails/9bf9727a3789473e8e79e94b26fc18ba) | 1593 a 1607 | 308 |
+| [2](https://digitarq.arquivos.pt/documentDetails/24f5034039dc49e88d8a6e2410d08ac7) | 1556 a 1608 | 262 |
+| [3](https://digitarq.arquivos.pt/documentDetails/e598c62d168a4d71b011a600fb53f7c7) | 1609 a 1651 | 766 |
+| [4](https://digitarq.arquivos.pt/documentDetails/6f28e99008c944d4b771b062d130926e) | 1588 a 1634 | 476 |
+| [6](https://digitarq.arquivos.pt/documentDetails/50d1ade310c64ffeab1877cfde6036c1) | 1598 a 1630 | 264 |
+| [7](https://digitarq.arquivos.pt/documentDetails/e31c7c5af6a244429bb5203d1e2f24f5) | 1621 a 1634 | 378 |
+| [8](https://digitarq.arquivos.pt/documentDetails/070f193f21ec4621bfb2807b51ee5e31) | 1618 a 1653 | 572 |
+
+1. Ache primeiro a data da morte, no óbito da paróquia ([tombo.pt](https://tombo.pt)). O óbito diz se houve testamento.
+2. Abra o livro daqueles anos.
+3. Sabe a folha, por um artigo ou livro? No livro 3, a frente da folha N está na imagem 2 x N + 1: a folha 100 é a imagem 201.
+4. Não sabe? Folheie até onde cada testamento começa. As primeiras linhas dizem o nome.
+5. Copie filhos, genros, lugar onde moram e o que cada um recebeu.
+
+Exemplo inventado: Ana Jatobá, de Lisboa, diz em 1640 que o filho Bento "está casado na Bahia". É a ligação entre as duas pontas.
+
+*Engana:* os livros não seguem a ordem dos anos, e a busca do Digitarq não lê os nomes de dentro. Muitos livros posteriores não têm foto: a ficha mostra zero imagens. Testado em 01/01/2027: um testamento do livro 3 foi lido inteiro. Os outros seis têm as fotos informadas na ficha em 02/01/2027, mas não foram lidos. Dica de [rafaelss95](https://github.com/rafaelss95).
+
 ## Fontes e créditos
 
 Seleção a partir do [diretório de danmunz](https://gist.github.com/danmunz/85b7725536aed8730d5b7f25018d78c2/d9f8a81a595d7141c19dbc19c9978a19e7c2e9cf). O [arquivo de origem](https://gist.githubusercontent.com/danmunz/85b7725536aed8730d5b7f25018d78c2/raw/d9f8a81a595d7141c19dbc19c9978a19e7c2e9cf/genealogy-sources-by-country.json) indica os créditos de cada entrada. As orientações e os testes de acesso são desta contribuição.
