@@ -226,6 +226,19 @@ class Exemplo(Base):
         self.assertEqual([a for a in avisos if 'pessoa viva' in a], [],
                          'com --com-vivos não há papel tirado, logo não há aviso disso')
 
+    def test_causa_da_morte_so_de_quem_morreu(self):
+        irmaos = [{'nome': 'Nina Jequitibá', 'sexo': 'F', 'anos': '1936 a 1996', 'causa': 'Tifo'}, {'nome': 'Zeca Jequitibá', 'sexo': 'M', 'anos': 'nasceu em 1960', 'causa': 'Engano A'}]
+        gente = [{'pos': 1, 'nome': 'Clara Sabiá', 'vivo': True, 'causa': 'Engano B'}, {'pos': 2, 'nome': 'Renato Jequitibá', 'nivel': 'certo', 'anos': '1940 a 2001', 'causa': ' Febre amarela ', 'irmaos': irmaos},
+                 {'pos': 3, 'nome': 'Rita Curió', 'nivel': 'certo', 'anos': '1942 a 2000', 'causa': ['lista']}]
+        self.grava(pessoas={'pessoas': gente}, parentes={'parentes': [{'slug': 'tome', 'nome': 'Tomé Ipê', 'sexo': 'M', 'anos': '1920 a 1980', 'causa': 'Varíola', 'casou_com': [{'com': 'p2>Nina'}]}]})
+        for modo in ({}, {'com_vivos': True}, {'sem_vivos': True}):
+            d = self.monta(**modo)[1]
+            p = {x['pos']: x for x in d['pessoas']}
+            self.assertEqual([p[q].get('causa') for q in (1, 2, 3)], [None, 'Febre amarela', None], modo)
+            self.assertEqual([x.get('causa') for x in p[2]['irmaos']], ['Tifo', None], modo)
+            self.assertIn('Varíola', json.dumps(d, ensure_ascii=False), modo)
+            self.assertNotIn('Engano', json.dumps(d, ensure_ascii=False), modo)
+
     def test_espera_so_de_quem_morreu_e_so_com_quem_responde(self):
         e = [{'quem': ' Cartório de Campinas ', 'o_que': 'O óbito.', 'desde': '10/03/2026', 'outro': 'x'}, {'o_que': 'Engano A'}, 'Engano B']
         gente = [{'pos': 1, 'nome': 'Clara Sabiá', 'vivo': True, 'espera': [{'quem': 'Engano C'}]},

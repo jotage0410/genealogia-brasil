@@ -197,6 +197,7 @@ Parente de lado sem `nivel` entra como `certo` até a altura dos avós. Mais par
       "id": null,
       "nasc": { "texto": "12/11/1899, em Juiz de Fora", "ano": 1899, "lugar": "juiz-de-fora" },
       "morte": { "texto": "08/07/1968, em São Paulo", "ano": 1968, "lugar": "sao-paulo" },
+      "causa": "Broncopneumonia",
       "anos": "1899 a 1968",
       "nivel": "provado",
       "passo": {
@@ -233,6 +234,7 @@ O que cada campo quer dizer:
 - `lugar` e `docs`: usam o `slug` do lugar e do documento. Slug é um apelido curto, sem espaço e sem acento.
 - `anos`: o resumo que aparece embaixo do nome. Formas que a página entende: `1901 a 1980`, `cerca de 1901 a 1980`, `nasceu em 1901`, `morreu em 1950`, `batizado em 1890`, `batizado em 1868, morreu em 1940`, `citado em 1900`, `1901, morreu bebê`. A data tem dúvida? Escreva a dúvida: `cerca de 1901`, `morreu antes de 1950`, `nasceu em 1901, morreu antes de 1950`, `cerca de 1901, morreu por volta de 1950`.
 - `nasc` e `morte`: o `texto` vale como está. "Antes de 1921", "entre 1910 e 1921" e "depois de 1915" são limites: as Datas mostram até onde se sabe, e não uma morte certa. O lugar do nascimento mudou de país? Escolha o país em `nasc.pais`: `"pais": "Polônia"`, o de hoje, ou `"pais": "Alemanha"`, se a família prefere o da época.
+- `causa`: opcional, a causa da morte, como está no registro de óbito. Aparece na ficha, embaixo das datas. Vale também para irmão, par, filho e quem está em `parentes.json`. Só entra para quem já morreu: se a pessoa está viva, ou pode estar, o campo sai do arquivo, até com `--com-vivos`. Morte recente é assunto delicado: pergunte à família antes de mandar a página a outras pessoas.
 - `origem`: de que estado ou país a pessoa é, para a bandeira. Só precisa quando a página não acerta sozinha: ela já olha o nascimento, o batismo, os irmãos, o casamento e os filhos. Escreva `"origem": "Portugal"` ou, se for palpite, `"origem": { "lugar": "Vicenza, Itália", "provavel": true, "porque": "A família conta." }`. Vale também para irmãos, tios e quem está em parentes.json. Quem está vivo fica sem bandeira.
 - `passo`: a prova da ligação entre a pessoa e o filho ou a filha. `por_que` diz como se sabe. `contra` diz o que pesa contra. `falta` diz o que procurar.
 - `fatos`: escreva no presente e comece pelo verbo, como "Nasce em", "É batizado em", "Casa com", "Mora em", "Vai para", "Morre em". As Datas e o Mapa usam essas palavras.
@@ -300,7 +302,7 @@ Os campos:
 - `casou_com`: com quem casou. Campos: `com`, `ano`, `texto`, `lugar` e `ordem` (1 para o primeiro casamento). Só `com` é obrigatório. Se o marido ou a mulher ainda não está na árvore, ponha o nome em `com`: `{ "com": "Elza Umbu", "sexo": "F", "ano": 1951 }`. Ela entra junto.
 - `irmao_de`: para quando ainda não se sabe os pais. Serve para o irmão de quem entrou por casamento.
 - `mesmo_que`: a mesma pessoa já está em outro lugar da árvore, como em casamento entre primos.
-- `nome`, `sexo`, `vivo`, `anos`, `nasc`, `morte`, `origem`, `nivel`, `por_que`, `nota`, `docs`, `pares` e `filhos`: como no pessoas.json. Só `nome` é obrigatório. Sem `slug`, vale o nome em letra pequena, com hífen no lugar do espaço.
+- `nome`, `sexo`, `vivo`, `anos`, `nasc`, `morte`, `causa`, `origem`, `nivel`, `por_que`, `nota`, `docs`, `pares` e `filhos`: como no pessoas.json. Só `nome` é obrigatório. Sem `slug`, vale o nome em letra pequena, com hífen no lugar do espaço.
 
 ### anotados.json
 
