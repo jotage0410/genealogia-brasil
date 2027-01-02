@@ -980,6 +980,43 @@ Exemplo inventado: "F.30; Rita, filha de Bento Jatobá e de Rita Curió". Procur
 
 Exemplo inventado: "Fl. 30; Rita, filha de Bento Jatobá". Procure perto da imagem 68. *Engana* porque folha rasgada vira [corr.], e a máquina gruda números. Testado em 29/12/2026: três batismos achados assim e lidos na imagem. Dica de [felipedavila](https://github.com/felipedavila), na issue [505](https://github.com/jotage0410/genealogia-brasil/issues/505).
 
+**De 1806 em diante: que filme abrir, e perto de que imagem.** Continua os livros de cima e inclui um de óbitos. Estão no FamilySearch, com conta grátis.
+
+| Filme | Livro | Imagem e época |
+|---|---|---|
+| [004637174](https://www.familysearch.org/search/film/004637174), item 1 | batismos | perto da 40: 1806 |
+| o mesmo, item 2 | batismos | perto da 240: 1819 |
+| [004637178](https://www.familysearch.org/search/film/004637178), item 1 | casamentos | perto da 40: 1808; da 170: 1830 |
+| [004637179](https://www.familysearch.org/search/film/004637179), item 2 | óbitos de 1800 a 1844 | perto da 140: 1820 |
+
+1. Abra o filme, escolha o item no alto da página e digite a imagem mais perto do ano.
+2. Ande de dez em dez até o ano, e depois folha por folha.
+3. No óbito, leia até o fim e vire a página: o padre podia copiar ali um trecho do testamento, com os filhos e os bens.
+
+Exemplo inventado: Bento Jatobá morreu em 1822. Comece na imagem 140 dos óbitos e ande para a frente.
+
+*Engana* porque a imagem é aproximada, e os anos da tabela são os que vi, não o começo e o fim de cada livro. Testado em 31/12/2026 e 01/01/2027: li na imagem um registro de cada época da tabela. Dica de [LucasMachadoAF](https://github.com/LucasMachadoAF).
+
+### Arroio dos Ratos: livros do cartório, de 1925 a 1972
+Serve para família de mineiros de carvão do baixo Jacuí. Arroio dos Ratos foi parte de São Jerônimo, e o cartório de lá tem livros próprios no FamilySearch, com conta grátis.
+
+| Filme | Livro | Imagem e época |
+|---|---|---|
+| [004208557](https://www.familysearch.org/search/film/004208557), item 14 | casamentos | perto da 100: 1928 |
+| [004208932](https://www.familysearch.org/search/film/004208932), item 1 | casamentos | perto da 50: 1929 |
+| o mesmo, item 4 | casamentos | perto da 130: 1942 |
+| o mesmo, item 10 | óbitos | perto da 110: 1925; da 200: 1929 |
+| [004208933](https://www.familysearch.org/search/film/004208933), item 6 | óbitos | perto da 130: 1959 |
+| o mesmo, sem escolher item | óbitos | perto da 1720: 1972 |
+
+1. Abra o filme, escolha o item no alto da página e digite a imagem mais perto do ano.
+2. Ande de dez em dez até a data, e depois folha por folha.
+3. Leia o termo inteiro: o casamento diz os pais dos noivos, e o óbito pode listar os filhos.
+
+Exemplo inventado: Rita Curió casou em 1930. Comece na imagem 50 do item 1 do filme 004208932 e ande para a frente.
+
+*Engana* porque a família pode dizer "São Jerônimo" e o papel estar aqui, ou o contrário: veja os dois. A imagem é aproximada, e há anos entre os livros que não procurei. Registro recente cita gente viva: esse dado não se copia. Testado em 31/12/2026 e 01/01/2027: li na imagem um registro de cada época da tabela. Dica de [LucasMachadoAF](https://github.com/LucasMachadoAF).
+
 ### Viamão, Passo do Sabão: óbitos do cartório, de 1977 a 1983
 Serve para quem morreu ali nesses anos: o óbito dá pais, cônjuge, filhos, endereço e se a pessoa deixou bens. Evita pagar busca nos cartórios da cidade. No FamilySearch, com conta grátis, está no filme 004211289, item 2. O título engana: diz "Escola Municipal de Ensino Infantil Querência", e na lista de resultados pode aparecer "Parque Harmonia, Viamão".
 
