@@ -31,6 +31,7 @@ Busque o município na época do ato. Compare registro civil, domicílio e menç
 | [Archives départementales du Finistère](https://archives.finistere.fr/) | fundos e séries, índices, registro civil, livros religiosos | francês | respondeu |
 | [Archives d’Alsace — Bas-Rhin](https://archives.bas-rhin.fr/) | fundos e séries, registro civil, livros religiosos, livros e estudos | francês | redirecionou |
 | [Archives d’Alsace — Haut-Rhin](https://archives.haut-rhin.fr/) | fundos e séries, livros religiosos, lugares e mapas | francês | redirecionou |
+| [Archives municipales de Marseille — état civil](https://archives.marseille.fr/archive/resultats/etatcivil/n:300?type=etatcivil) | registro civil de 1793 a 1903, índices, livros religiosos. [Passo a passo](../../metodos/11-imigrantes.md#frança-marselha-pelo-índice-do-ano) | francês | aberto no navegador em 02/01/2027 |
 | [Archives nationales d'outre-mer (ANOM)](https://recherche-anom.culture.gouv.fr/) | fundos e séries, registro civil, migração, serviço militar | francês | respondeu |
 | [Archives nationales — naturalisation dossiers, BB/11](https://www.siv.archives-nationales.culture.gouv.fr/) | migração, fundos e séries | francês | redirecionou |
 | [Base Leonore](https://www.leonore.archives-nationales.culture.gouv.fr/) | consulta ao acervo | francês | respondeu |

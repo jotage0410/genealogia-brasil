@@ -1890,6 +1890,23 @@ Serve para família que chegou como "francesa" ou "alemã" e veio do norte da Al
 
 Testado em 30/12/2026, com uma família, do nascimento do filho até o casamento dos avós na igreja, tudo lido na imagem. O campo do ID apareceu num índice do sul da Alsácia, e o filme abriu. Dica de [Avila237](https://github.com/Avila237).
 
+### França: Marselha, pelo índice do ano
+Serve para quem passou por Marselha antes de embarcar, inclusive italiano que morou lá alguns anos. O casamento diz a data e a aldeia de nascimento dos noivos e o nome dos pais, mesmo quando eles vieram de fora da França. É grátis e sem cadastro.
+
+O [arquivo da cidade](https://archives.marseille.fr/archive/resultats/etatcivil/n:300?type=etatcivil) diz ter on-line os atos de 1793 a 1903, os índices de cada ano de 1808 a 1949 e os de dez anos de 1793 a 1942.
+
+1. Em **Type d'acte**, clique em **Naissance** (nascimento), **Mariage** (casamento) ou **Décès** (óbito).
+2. Em **Type de registre**, clique em **Table annuelle**, o índice do ano. Não sabe o ano? Use **Table décennale**, de dez em dez.
+3. Escreva o ano em **Exacte** e clique em **Rechercher**. Abra o livro pela miniatura.
+4. Ache o sobrenome. Anote a data e o **número do registro**, que é a última ou a penúltima coluna.
+5. Volte à busca, tire o filtro do tipo de registro e abra o **Registre** daquele número, no mesmo ano. O título diz os dias que ele cobre: calcule a página pela data e escreva o número na caixa do visualizador.
+
+Exemplo inventado: o índice de 1884 traz "Jatobá, Bento, G, Tomé, 2, 11 8bre". É menino (*garçon*), filho de Tomé, no registro 2, em 11 de outubro. Se o título disser que o registro 2 vai de julho a dezembro, o ato está um pouco depois do meio.
+
+*Engana* de quatro jeitos. Antes de 1904 não há busca por nome, só o índice para folhear. A data do índice é a do registro: o nascimento pode ter sido na véspera (*hier*). No índice de dez anos a ordem é a letra e, dentro dela, o ano. E *7bre*, *8bre*, *9bre* e *Xbre* são setembro, outubro, novembro e dezembro. Mudar o número da página no endereço deu tela preta: use a caixa do visualizador.
+
+Testado em 02/01/2027, no navegador: um nascimento e um casamento achados pelo índice e lidos na imagem. Não testamos óbitos.
+
 ### França: o casamento pelo nome da mulher
 Serve quando a busca pelo marido dá zero. O sobrenome dele pode ter saído errado no índice. No FamilySearch, ponha só o nome e o sobrenome dela e a década. Exemplo inventado: Bento Jatobá virou "Jacoba", mas a busca por Rita Curió, de 1840 a 1850, traz o casamento. A foto fica no arquivo do departamento. No [Loiret](https://www.archives-loiret.fr), o site pede verificação humana, que é a pessoa quem faz. *Engana:* o mesmo casamento pode vir duas vezes, em duas comunas, e uma delas pode ser só a proclama. Testado em 28/12/2026, com um casal, só no índice. Dica de [pedroapsm](https://github.com/pedroapsm), na issue [270](https://github.com/jotage0410/genealogia-brasil/issues/270).
 
