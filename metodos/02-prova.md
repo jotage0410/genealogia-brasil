@@ -119,6 +119,20 @@ São três nomes para o pai, mas os filhos cabem numa fila só, e a madrinha é 
 
 *Engana:* fila que encaixa não prova sozinha, porque dois casais com poucos filhos também cabem nela. E a conta apertada também não prova que são dois: a idade da criança no batismo pode estar errada, ainda mais num livro copiado depois. Testado em dezembro de 2026, na imagem: em seis batismos o pai tinha cinco nomes, e a esposa, os padrinhos e a fila indicaram um casal só. Em outro caso, com duas meninas a menos de seis meses uma da outra, a dúvida continua. Dica de [viniciusdsandrade](https://github.com/viniciusdsandrade), no [PR 362](https://github.com/jotage0410/genealogia-brasil/pull/362).
 
+### Duas irmãs com o mesmo nome: a idade no nascimento do filho diz qual é a sua
+Serve quando o livro da freguesia traz duas filhas do mesmo casal com o mesmo nome. Pais, avós e lugar são iguais, e o batismo sozinho não separa uma da outra. Quem separa é a idade, em outro papel.
+
+1. Achou o batismo que bate? **Não pare nele.** Leia o livro até o fim dos anos em que a mãe podia ter filhos.
+2. Repare na frase "primeira do nome". O padre escrevia assim quando era a primeira filha do casal com aquele nome. É aviso de que pode haver outra depois.
+3. Procure, do outro lado, o papel que diga a idade dela. O nascimento de um filho no cartório costuma trazer a idade da mãe.
+4. Faça a conta. `python3 ferramentas/datas.py idade 12/05/1900:39` diz entre que dias nasceu quem tinha 39 anos naquele papel. Veja qual dos dois batismos cai ali, ou mais perto.
+5. Procure o óbito da primeira, entre um batismo e o outro. Se ela morreu, a dúvida acabou.
+6. Escreva na ficha por que é uma e não a outra.
+
+Exemplo inventado: o casal Jatobá batizou uma Rita em 1850 e outra em 1861. No Brasil, em 1900, Rita Jatobá tem um filho, e o registro diz que ela tem 39 anos. A primeira teria 50. É a segunda.
+
+*Engana* porque a idade é a que alguém falou na hora, e pode errar alguns anos: com irmãs de idade próxima, não decide. Mulher de 50 anos com recém-nascido é mais difícil que mulher de 39, e isso ajuda. Irmãs podem usar o mesmo nome as duas vivas, então falta de óbito não prova nada. Testado em 02/01/2027, em uma freguesia do distrito do Porto, com duas irmãs de onze anos de diferença: eu tinha escolhido a primeira, com o "primeira do nome" escrito no batismo, e o nascimento de um filho no Rio mostrou que era a segunda. O óbito da primeira não apareceu. Dica de [rodrigoleonessa](https://github.com/rodrigoleonessa).
+
 ### Padrinho estranho no índice pode ser a assinatura do vigário
 Serve para não criar um parente que nunca existiu. O índice automático às vezes lê a assinatura do padre, no fim do assento, como se fosse o nome de um padrinho.
 
