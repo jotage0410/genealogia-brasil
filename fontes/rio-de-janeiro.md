@@ -214,6 +214,18 @@ Exemplo inventado: Bento Jatobá foi batizado no Sacramento em 1859, livro 18, f
 
 Testado em 31/12/2026 e 01/01/2027. Folheados os anos de 1856 a 1858 em Sant'Ana, Santa Rita, São José e Glória. As quinze crianças de um mesmo nome achadas assim em Santa Rita, em São José e num livro da Glória estavam no índice do site, que trouxe mais uma. Engenho Velho, Candelária, Lagoa, Santo Antônio e São Cristóvão, só pelo índice. A busca pela mãe na Candelária de 1858 a 1879 deu erro. Dica de [ju-bi0207](https://github.com/ju-bi0207), na issue [1274](https://github.com/jotage0410/genealogia-brasil/issues/1274).
 
+### Cidade do Rio: escritura guardada como "registros do escravos"
+Serve para achar a casa, o terreno e a dívida de um antepassado, com o nome do casal e às vezes o do sogro. Livros de notas de cartório do Rio aparecem no FamilySearch com o título "Brazil, Rio de Janeiro, registros do escravos (parte 5)". Vi dois: o filme 100450278, de 17/10/1894 a 22/04/1895, e o 101317874, de 12/02 a 26/05/1897. São escrituras de venda, dívida, hipoteca e procuração, feitas anos depois da abolição.
+
+1. Na [busca de texto completo](https://www.familysearch.org/pt/search/full-text), com conta grátis, procure o nome entre aspas, com o lugar Rio de Janeiro.
+2. Veio um resultado com esse título? Não descarte e não se assuste. Abra e olhe a data.
+3. Depois de 13/05/1888 não há mais registro de escravizado. Em "Informações", leia o nome do volume, como "Livro de escrituras, Caixa 109".
+4. Leia até o fim. A escritura costuma passar para a página seguinte.
+
+Exemplo inventado: Bento Curió e a mulher, Rita, hipotecam em 1895 uma casa que ela herdou do pai. O site mostra o papel como registro de escravos. A escritura diz quem era o sogro.
+
+*Engana* porque só abri esses dois filmes do grupo. Nos livros de antes de 1888 pode haver mesmo compra, venda e alforria de pessoas escravizadas: leia o papel, e não o título. Testado em 31/12/2026 e 02/01/2027. Dica de [rodrigoleonessa](https://github.com/rodrigoleonessa).
+
 ### Petrópolis: os livros do site são dos outros distritos
 Serve para não concluir que a pessoa "não nasceu em Petrópolis". Na lista de nascimentos de 1899 a 1912, em Imagens, no FamilySearch, não achamos nenhum livro do 1º distrito, o Centro.
 
