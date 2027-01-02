@@ -543,6 +543,18 @@ Serve para não dar como desmentido um parentesco só porque o nome falta na lis
 
 **Quando engana:** continua sendo livro, e não registro da época. Cópias em páginas da internet podem não trazer as correções. Testado em 01/01/2027, com uma família de Sorocaba: a filha faltava no volume 6 e aparecia no 8 e nas correções. Dica de [ParksLorna](https://github.com/ParksLorna).
 
+### O inventário não aparece? Veja a lista dos estragados
+Em 1921, o Arquivo do Estado publicou a lista dos inventários antigos que estavam "inutilizados": o ano e o nome do morto, maço por maço (15, 20 a 25 e 34). Serve para duas coisas: saber que o inventário existiu, com o ano da morte aproximado, e parar de procurar em vão nos volumes impressos.
+
+1. Abra o [volume 11 dos Inventários e Testamentos](https://archive.org/details/inventarios-e-testamentos-vol-01-a-31/11%20Invent%C3%A1rios%20e%20Testamentos%20-%201921%20-%20vol%2011/page/n4/mode/2up), nas páginas V a XII, no começo.
+2. Leia na imagem. No texto automático, os anos ficam separados dos nomes.
+3. Achou? Anote maço, ano e nome, e pergunte ao Arquivo do Estado se hoje dá para consultar. Há uma série de inventários estragados, e um de 1638 já foi citado em artigo.
+4. Procure a família em outros inventários: o da viúva, o dos sogros, o dos irmãos.
+
+Exemplo inventado: a lista diz "1653, Bento Jatobá". Ele morreu até aquele ano, e o da viúva, de 1670, pode dizer os filhos.
+
+*Engana:* o ano é o do processo, e a morte pode ser de antes. Estar fora da lista não prova que o inventário exista. Testado em 02/01/2027: o volume abriu e a lista está lá. O pedido ao arquivo, não testamos. Dica de [rafaelss95](https://github.com/rafaelss95).
+
 ### Presidente Prudente: o jornal O Imparcial, de 1961 a 1983
 A [Biblioteca Digital da Unesp](https://bibdig.biblioteca.unesp.br) tem o jornal *O Imparcial* em PDF, grátis e sem login. Serve para quem viveu na região de Presidente Prudente: há proclamas de casamento, convites de missa e notas de falecimento, anos em que o cartório ainda não abre na internet.
 
