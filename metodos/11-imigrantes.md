@@ -120,6 +120,26 @@ Exemplo inventado: Bento Jatobá, 30 anos, entrou no Rio Grande do Sul em 20 de 
 
 A lista prova a chegada, não o nascimento, e a que lemos não dizia a cidade. Abra poucos PDFs por vez, no navegador. Testado em 29/12/2026, com uma família: nomes iguais, e uma idade com um ano de diferença. Dica de [Avila237](https://github.com/Avila237).
 
+**Chegou entre 1917 e 1949?** O mesmo endereço do passo 2 abre as listas desses anos. Ache na tabela o número mais perto da sua data, abra o PDF, leia o dia na primeira folha e ande para a frente ou para trás.
+
+| Número | Chegada ao Rio | Número | Chegada ao Rio |
+|---|---|---|---|
+| 16000 | 11/4/1917 | 22000 | 7/5/1927 |
+| 18000 | 5/7/1922 | 23000 | 7/5/1928 |
+| 19000 | 27/10/1923 | 24000 | 11/5/1929 |
+| 19781 | 16/11/1924 | 28000 | 1/11/1933 |
+| 20000 | 11/2/1925 | 32000 | 26/1/1939 |
+| 21000 | 10/4/1926 | 36000 | 20/4/1949 |
+
+1. Sabe o navio? Procure na primeira folha o nome dele, o dia e o porto de saída. Por volta de 1925 são perto de mil listas por ano, umas três por dia.
+2. Vá até a folha da terceira classe. As listas vêm separadas por classe, e há listas de navios que só passavam e de quem embarcava no sul.
+3. Leia a linha toda. Conforme a companhia, ela traz porto de embarque, idade, parentesco, nação, estado civil, ofício, volumes de bagagem e endereço no Rio.
+4. Não achou o sobrenome? Procure pela idade e pelo primeiro nome. A mulher pode estar com o sobrenome de solteira, e o filho com o da mãe.
+
+Exemplo inventado: Rita Curió desceu no Rio com o filho em 20 de novembro de 1924. Comece no 19781 e siga, lista por lista. Os dois aparecem na terceira classe, o menino como "filho" e com a idade errada em um ano.
+
+*Engana* porque o nome foi escrito de ouvido, a idade erra, e folha à mão ou apagada pede zoom. Marido e mulher podiam viajar em navios diferentes. Algum número pode não abrir: dois não abriram. Abra poucos por vez. Não há busca por nome: não achar em algumas listas não prova que a pessoa não veio. Testado em 2/1/2027: as datas da tabela foram lidas na imagem, e uma família apareceu na lista do dia que outro papel dizia. Entre um número e outro da tabela, não conferi todos. Dica de [asrfischer](https://github.com/asrfischer).
+
 **Chegou em 1893?** O FamilySearch tem listas do porto do Rio no [filme 004109383](https://www.familysearch.org/pt/search/film/004109383), dos [Registros de imigrantes, 1808 a 1922](https://www.familysearch.org/pt/search/catalog/379918). Trazem navio, dia, procedência, nome, estado civil e nação. É só imagem, com conta grátis.
 1. Vá à imagem 362 e siga pela data de chegada. O trecho lido vai de 24 de março a maio de 1893. O catálogo tem 72 filmes.
 2. Comece pela data do passaporte e leia os navios das semanas seguintes.
