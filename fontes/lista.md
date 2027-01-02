@@ -269,6 +269,7 @@ Onde achar mais: [SciELO Livros](https://books.scielo.org), repositórios da [UN
 | [Annuario Estatistico do Estado da Parahyba](https://archive.org/details/anuario1930pb) | 1930 | pesquisado |
 | [Almanak Militar e do Ministério da Guerra](https://memoria.bn.gov.br/DocReader/docreader.aspx?bib=829676) | 1857 a 1859: posto, arma e data de cada oficial | pesquisado |
 | [Almanak Laemmert](https://memoria.bn.gov.br/DocReader/docreader.aspx?bib=313394) | Brasil inteiro. Usamos 1908 a 1911 | pesquisado |
+| [Almanach da Comarca do Amparo](https://memoria.bn.gov.br/DocReader/docreader.aspx?bib=707252) | 1889 a 1918. As edições de 1912 e 1914 trazem também uma seção de Jardinópolis, cidade longe de Amparo, com câmara, escola, estação e o dono de cada comércio: serve para achar o ofício de comerciante, barbeiro, alfaiate ou hoteleiro. Abra com o nome entre aspas no fim do endereço (`&pesq="Bento Jatobá"`), digite o código que o site pede e, achado o nome, volte página a página até o título que diz a cidade. *Engana:* o nome do almanaque faz pensar que a pessoa morava em Amparo, e a lista não diz os pais | pesquisado em 30/12/2026, com um nome, em duas edições; só conferi a seção de uma cidade. Dica de [renatoppinheiro](https://github.com/renatoppinheiro) |
 
 ## Impressos do governo
 
