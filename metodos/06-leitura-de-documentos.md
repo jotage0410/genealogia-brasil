@@ -290,6 +290,47 @@ Exemplo inventado: numa página de 1888 só se vê uma mancha clara. Depois da c
 
 Testado em 31/12/2026, no navegador do aplicativo do Claude, em fotos do [BrasilisGen](../fontes/brasilisgen.md): num livro de óbitos de 204 fotos, as páginas fracas ficaram cinza com o contraste comum, e a maior parte voltou a dar leitura com a conta. Não testado no FamilySearch.
 
+### Ainda fraca? Contraste por pedaços
+Serve para livro do século 18 em que a tinta quase sumiu, ou em que metade da folha ficou clara e metade escura. A conta de cima tira a mancha do papel. Esta mede, em volta de cada ponto, o claro médio **e o quanto ele varia**: onde a letra é fraca, ela puxa mais.
+
+1. Abra a foto grande sozinha na aba. Foto do Google Drive aberta a todos: `https://lh3.googleusercontent.com/d/CÓDIGO=w2000`, em que o código é o que vem depois de `/d/` no link do arquivo. O livro tem cadeado no FamilySearch? [Conte à pessoa antes](../fontes/brasilisgen.md#livro-de-igreja-daqui-de-que-filme-ele-é-e-como-ler-pela-margem).
+2. Peça ao Claude para rodar a conta abaixo na foto. O original não muda.
+3. Vai ler o livro todo? Peça várias fotos em fila, uma por tela, e passe primeiro [pela margem](#varrer-um-livro-inteiro-pela-coluna-da-margem).
+4. Um nome continua borrado? Recorte só aquela palavra da foto original, amplie e rode com dois ou três valores: `raio` de 15 a 40, `forca` de 50 a 90. Compare as versões.
+
+```js
+function contrastePorPedacos(foto, raio = 28, forca = 75) {
+  const L = foto.naturalWidth, A = foto.naturalHeight, n = L + 1;
+  const quadro = Object.assign(document.createElement('canvas'), { width: L, height: A });
+  const q = quadro.getContext('2d');
+  q.drawImage(foto, 0, 0);
+  const img = q.getImageData(0, 0, L, A), d = img.data;
+  const soma = new Float64Array(n * (A + 1)), quad = new Float64Array(n * (A + 1));
+  for (let y = 0; y < A; y++)
+    for (let x = 0, s = 0, s2 = 0; x < L; x++) {
+      const i = 4 * (y * L + x), v = d[i] = (d[i] + d[i + 1] + d[i + 2]) / 3; // cinza
+      s += v; s2 += v * v;
+      soma[(y + 1) * n + x + 1] = soma[y * n + x + 1] + s;
+      quad[(y + 1) * n + x + 1] = quad[y * n + x + 1] + s2;
+    }
+  for (let y = 0; y < A; y++)
+    for (let x = 0; x < L; x++) {
+      const a = Math.max(0, x - raio), b = Math.min(L, x + raio);
+      const c = Math.max(0, y - raio), e = Math.min(A, y + raio);
+      const caixa = m => (m[e * n + b] - m[c * n + b] - m[e * n + a] + m[c * n + a]) / ((b - a) * (e - c));
+      const media = caixa(soma), desvio = Math.sqrt(Math.max(0, caixa(quad) - media * media));
+      const i = 4 * (y * L + x);
+      d[i] = d[i + 1] = d[i + 2] = 205 + forca * (d[i] - media) / (desvio + 5);
+    }
+  q.putImageData(img, 0, 0);
+  return quadro; // ponha na página com document.body.append(...)
+}
+```
+
+Exemplo inventado: numa folha de 1763, o nome da mãe de Bento Jatobá era um borrão que parecia "Rosa". Ampliada só a palavra, com três ajustes, deu para contar as letras: era "Rita".
+
+*Engana* porque mancha preta cheia não tem conserto: a informação se perdeu na foto. O papel fica granulado, e o contraste forte cria riscos que parecem letra. Leia o nome mais de uma vez, sem a resposta que você quer na cabeça, e confira no original. Testado em 01/01/2027, com conta igual a esta, em centenas de fotos de livros do século 18 do [BrasilisGen](../fontes/brasilisgen.md): folhas que pareciam em branco ficaram legíveis, e umas poucas não. Em 02/01/2027, numa folha feita para o teste, com tinta fraca e sombra, a letra saiu bem mais escura do que na conta de cima, e o papel, mais sujo. Comece pela de cima e use esta quando ela não bastar.
+
 ## Tinta que atravessou a folha: separe os dois lados
 
 Serve para página de livro antigo em que a escrita do outro lado passou pelo papel e as duas se cruzam. Contraste não resolve, porque escurece as duas. Mas o outro lado da mesma folha também foi fotografado: dá para virar essa foto no espelho, encaixar uma na outra e ver, traço por traço, de que lado a tinta é mais forte. Só tem a foto desta página, e ela é colorida? Vá para o [canal vermelho](#só-a-foto-desta-página-e-colorida-use-o-canal-vermelho).
