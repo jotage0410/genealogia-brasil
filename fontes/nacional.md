@@ -130,7 +130,7 @@ Testado em 31/12/2026, com um casal: o começo da pensão bateu no dia com um í
 
 | Fonte | Para quê | Situação |
 |---|---|---|
-| [SIAN, Arquivo Nacional](https://sian.an.gov.br) | Estrangeiros, naturalização, terras, governo | conferido |
+| [SIAN, Arquivo Nacional](https://sian.an.gov.br) | Estrangeiros, naturalização, terras, governo. O [SIAN novo](#sian-novo-procurar-pelo-nome-sem-login) procura pelo nome, sem login | conferido |
 | [Outras bases do Arquivo Nacional](https://www.gov.br/arquivonacional/pt-br/servicos/bases-de-dados/bases) | Acervo judiciário do Rio (casamentos, inventários, "Escravos"), ofícios de notas do Rio, portugueses de 1808 a 1842 | página conferida; algumas bases fora do ar no dia |
 | [Projeto Resgate](https://resgate.bn.gov.br) | Papéis do Brasil colônia guardados em Lisboa, por capitania. O Digitarq traz o resumo dos mesmos papéis, com a caixa e o documento: [como usar, com o exemplo do Maranhão](maranhao.md#papéis-do-maranhão-em-lisboa-o-resumo-no-digitarq) | conferido. Em 01/01/2027 recusou um acesso, com erro 403 |
 | [DIBRARQ, Arquivo Nacional](https://dibrarq.arquivonacional.gov.br/) | Achar qual arquivo guarda um acervo, por município, instituição ou assunto. É diretório de arquivos, não índice de pessoas | o endereço abriu em 29/12/2026 e pediu código de verificação, que é a pessoa quem digita. Falta testar a busca. Dica de [lulibrbs-lgtm](https://github.com/lulibrbs-lgtm), no [PR 239](https://github.com/jotage0410/genealogia-brasil/pull/239) |
@@ -149,6 +149,18 @@ Testado em 31/12/2026, com um casal: o começo da pensão bateu no dia com um í
 | [CNEFE do IBGE](#cnefe-o-comércio-que-a-família-lembra) | Procurar um estabelecimento pelo nome ou pela rua nos censos de 2010 e 2022. Mostra também [onde fica um córrego ou uma fazenda](#cnefe-onde-fica-o-córrego-ou-a-fazenda-da-família) | testado em 29/12/2026. Grátis, sem cadastro |
 | [ViaCEP](https://viacep.com.br) | As ruas com o sobrenome da família, em cada cidade. A lei que deu o nome costuma vir com uma biografia. [Passo a passo](#viacep-a-rua-com-o-sobrenome-da-família) | testado em 28/12/2026. Grátis, sem login |
 | [Dicionários biográficos do CPDOC, FGV](https://cpdoc.fgv.br/acervo/dicionarios) | Parente com cargo público de 1889 para cá: deputado, senador, ministro, governador, diplomata, militar. O verbete costuma dar nascimento, pais, casamento e a carreira. [Passo a passo](#cpdoc-o-parente-que-teve-cargo-público) | testado em 29/12/2026. Grátis, sem login |
+
+### SIAN novo: procurar pelo nome, sem login
+Serve para achar imigrante, e às vezes criança registrada no Rio, pelo nome. O Arquivo Nacional tem uma versão nova do catálogo, ainda em teste, em [novosian.an.gov.br](https://novosian.an.gov.br). Ela abre sem conta. Vieram processos de naturalização, fichas consulares de estrangeiros, com nascimento, pai e mãe, e registros de cartório do Rio de 1940 a 1959, com os pais no título.
+
+1. Escreva um sobrenome raro na busca da primeira página.
+2. Para uma criança, escreva o nome dela e o da mãe. O título vem assim: "Registro de Fulana, filho(a) de Beltrano e Sicrana".
+3. Anote o código, que começa com "BR RJANRIO". Com ele você acha a mesma ficha depois.
+4. "Possui Documento Digital" quer dizer que dá para abrir a imagem.
+
+Exemplo inventado: a busca por "Curió" traz a ficha consular de Pietro Curió, com a aldeia, o dia do nascimento, o pai e a mãe.
+
+*Engana* porque a busca junta todas as palavras: uma a mais pode zerar o resultado. Nome comum traz relatório da ditadura, que lista centenas de nomes. E zero não quer dizer que a pessoa não está nos livros: boa parte deles não tem nome no índice, e só se acha [folheando](rio-de-janeiro.md#cidade-do-rio-a-segunda-via-do-cartório-de-1929-a-1961). Há fichas de gente que pode estar viva: não use. Testado em 01/01/2027, com um imigrante que eu sabia que estava lá: veio em segundo lugar, com o processo digital. Vários nomes de gente que viveu na cidade deram zero. Dica de [rodrigoleonessa](https://github.com/rodrigoleonessa).
 
 ### Guia das paróquias de 1960: que igreja servia cada lugar
 Há no FamilySearch um guia impresso das dioceses do Brasil, de 1960. Para cada paróquia ele dá o santo, o município, o endereço, o padre e quantas capelas havia. Serve para saber a que diocese pedir o livro, e se o povoado já tinha paróquia própria ou era capela de outra.
