@@ -340,6 +340,18 @@ Exemplo inventado: `Bento Jatobá` dá zero. `Vila do Cedro`, na década certa, 
 
 *Engana* a cidade com nome de santo ou de rua, que traz páginas demais. O trecho que a busca mostra quase nunca é o da pessoa, e nome igual ainda pede outra prova. Testado em 31/12/2026: saíram papéis que a busca pelo nome não trazia. Dica de [leoporto15](https://github.com/leoporto15), na issue [1171](https://github.com/jotage0410/genealogia-brasil/issues/1171).
 
+### Documentos Interessantes: patentes, prisões e censos da capitania
+O Arquivo do Estado imprimiu as cartas do governo de São Paulo dos séculos 18 e 19. São 95 volumes na [Biblioteca Digital da Unesp](https://bibdig.biblioteca.unesp.br/handle/10/57), grátis e sem login. Serve para quem foi capitão, alferes, juiz ou vereador, para quem foi preso ou fugiu da tropa, e para quem só morava ali: o volume 62 traz os recenseamentos de 1765 a 1767.
+
+1. Na busca da biblioteca, escreva entre aspas `"costumes de São Paulo volume 62"`, com o número que quiser. Do 1 ao 9, ponha o zero: `volume 07`.
+2. Baixe o PDF. Ele tem texto: procure com Ctrl+F.
+3. Procure o nome inteiro, só o sobrenome e a forma antiga. Repita com a vila.
+4. Anote o volume, a página impressa e a data da carta. A folha do PDF é outro número.
+
+Exemplo inventado: uma carta de 1774 manda prender Bento Jatobá, filho de Simão, morador em Itu. Você ganha o pai, a vila e o ano.
+
+*Engana:* o texto automático parte e troca os nomes, e o volume 80 quase não tem texto. Zero não prova que a pessoa não está ali. Patente e carta raramente dizem os pais, então confira se não é homônimo. Testado em 01/01/2027: baixamos os 95 volumes e procuramos neles. Dica de [rafaelss95](https://github.com/rafaelss95).
+
 ### Capital: declarações de óbito de 1996, um volume por dia
 Serve quando a imagem do cartório está trancada e você sabe o dia da morte. A folha do Serviço Funerário traz pais, estado civil, filhos, hospital e cemitério. É o mesmo tipo de volume que a tabela descreve para 2021, e também não entra na busca de texto.
 
