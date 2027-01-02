@@ -1299,6 +1299,17 @@ Exemplo inventado: a ficha de Bento Jatobá diz "casado em 12/03/1890", sem font
 
 Imagem realmente fechada ou com aviso de acesso limitado se vê num [centro FamilySearch](https://www.familysearch.org/pt/centers/locator), de graça. Anote filme, item e número da imagem, junte várias e ligue antes de ir. Não tente adivinhar o texto testando palavras na busca.
 
+**Não dá para ir ao centro? A consulta on-line não costuma mostrar imagem restrita.** O FamilySearch tem uma [consulta grátis por vídeo](https://www.familysearch.org/en/library/online-genealogy-help), com atendimento também em português. Serve para saber o que pedir a distância antes de marcar hora à toa.
+
+1. A imagem diz "Imagem com restrição"? Não conte com a consulta para vê-la. A página responde que, por contrato, não mostram registro restrito, e que só alguns contratos deixam mostrar uns poucos.
+2. Anote o endereço da imagem, o filme, o item e o número dela.
+3. Peça a um parente ou amigo que more perto de um [centro](https://www.familysearch.org/pt/centers/locator). Mande o endereço da imagem, a data e os nomes, e peça foto da página inteira. Antes, ligue e pergunte se ali abrem imagem restrita.
+4. Use a consulta para outra coisa: são 20 minutos para orientar a pesquisa. Eles pedem no máximo uma por semana, e ela não serve para traduzir.
+
+Exemplo inventado: o casamento de Bento Jatobá está num livro fechado. A prima que mora perto de um centro abre o endereço, avança até a data e manda a foto.
+
+*Engana* porque a página está em inglês e pode mudar, e nem todo centro abre toda imagem. Só li as respostas da página, em 01 e 02/01/2027: não marquei consulta. A página antiga de pedido de leitura, "Record Lookup Service", deu "não encontrada".
+
 **Veja de casa se a imagem fechada deve abrir no centro.** Evita viagem perdida.
 1. Ache a pessoa, ou um vizinho de página, na busca por nome, e abra a ficha do índice (o endereço tem `1:1:`).
 2. No lugar da imagem aparece "Check Image Availability"? Clique. Se a janela disser "Access the site at a FamilySearch center", o caminho é o centro.
