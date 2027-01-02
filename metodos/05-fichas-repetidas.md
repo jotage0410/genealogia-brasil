@@ -151,3 +151,18 @@ Testado em 31/12/2026 e 01/01/2027, em Minas: a nota de uma ficha alheia levou a
 
 ## Escrever para quem fez
 Pode ser um primo com foto, certidão e história. Modelo em `modelos/MENSAGEM.md`. Quem manda lê e aprova o texto. Sem citar gente viva e sem pesquisar quem é a pessoa da conta.
+
+### O correio do FamilySearch virou chat
+Serve para mandar a mensagem, e para ler a que um parente mandou. O endereço antigo, `familysearch.org/messaging/mailbox`, agora abre um [artigo que apresenta o chat](https://www.familysearch.org/en/blog/new-familysearch-chat). As conversas ficam num painel, em qualquer página do site.
+
+1. Entre na conta e abra qualquer ficha da árvore.
+2. No alto da página, clique no ícone **Chat**. As conversas estão em **Privado**, com a data da última mensagem.
+3. Abra a conversa. Mensagem comprida aparece cortada: clique em **Mais** e leia até o fim.
+4. Escreva a resposta fora dali, num arquivo, e só cole quando quem assina aprovar. **A tecla Enter envia**: quem digita direto manda a mensagem pela metade.
+5. Confira o texto no campo e clique na seta. A mensagem entra na conversa com "Agora há pouco".
+
+O campo aceita até 5.000 letras. Foto entra em .jpg, .png ou .gif, até 5 MB, e o site avisa que pode levar 15 minutos para revisar.
+
+Exemplo inventado: a lista mostra "Curió1234". Ao abrir, a mensagem é assinada por Rita Curió, de Portugal, que pergunta por Bento Jatobá.
+
+*Engana* porque a lista mostra o nome da conta, que pode não ser o da pessoa: confira pelo texto antes de responder. Testado em 02/01/2027: li uma mensagem e respondi com 1.901 letras, que chegaram inteiras. Não testei começar uma conversa nova nem mandar foto. Dica de [rodrigoleonessa](https://github.com/rodrigoleonessa).
