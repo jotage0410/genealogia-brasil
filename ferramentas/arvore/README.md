@@ -410,6 +410,8 @@ O botão "Copiar o texto" leva a história inteira como texto, com negrito e it�
 
 `anos` é texto livre e põe as histórias em ordem, da mais antiga para a mais nova. Vale a primeira data escrita: `1908 a 1927`, `década de 1950`, `cerca de 1950 em diante`, `antes de 1437`. Século vale em romano ou em número e conta do primeiro ano dele: `século XVII` é 1601. História sem data vai para o fim, e no empate fica a ordem do arquivo.
 
+`destaque` é opcional e só serve ao mural (`python3 ferramentas/mural.py`): é a palavra, o nome ou o número que vai em letra grande no cartão, como `"Rita"` ou `"88 anos"`. Sem ele, o cartão usa o primeiro ano de `anos`. O mural segue a ordem do arquivo, não a das datas.
+
 Tipos de bloco:
 
 | `t` | O que é | Campos |

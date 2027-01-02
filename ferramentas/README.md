@@ -61,6 +61,7 @@ Python 3.9 ou mais novo, sem instalar nada (a única exceção está marcada na 
 | `planilha.py` | Começa a árvore por uma planilha do Excel ou `.csv`, uma linha por pessoa. Também cria o modelo em branco |
 | `verificar_links.py` | Confere se os links externos em `fontes/` e `metodos/` ainda abrem, separando erro real de bloqueio a robôs |
 | `livro.py` | Faz da árvore um livro em A4 para imprimir ou salvar em PDF: capa, gerações, histórias, papéis e índice de nomes. Ficou pesado para mandar? `--fotos-max 1100` põe fotos menores |
+| `mural.py` | Faz das histórias uma página que abre direto pelos achados, em cartões grandes, para mandar a quem não vai abrir a árvore. `--sem-vivos` para mandar para fora da família |
 
 ## Um livro em PDF, do começo ao fim
 
