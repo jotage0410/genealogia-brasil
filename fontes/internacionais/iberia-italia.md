@@ -68,6 +68,16 @@ Exemplo inventado: "Rita, 1790, sp. 1812 Bento Jatobá di Simone" diz que Rita c
 
 *Engana* porque é transcrição do autor, e não o registro. Tem falhas, e não estar ali não prova nada. As partes recentes podem ter gente viva: não copie. Testado em 31/12/2026, com um casal achado.
 
+### Frosinone: registros militares por ano de nascimento, 1877 a 1914
+
+Serve para achar o comune, os pais e os irmãos de quem emigrou da província, sem abrir livro. O [Archivio di Stato di Frosinone](https://archiviodistatofrosinone.cultura.gov.it/patrimonio-documentario/i-fondi/elenco-alfabetico-dei-fondi-c) publica em PDF os homens nascidos de 1877 a 1914, com pai, mãe, data e lugar de nascimento, ofício e, às vezes, data e lugar no exterior.
+
+1. Abra a página e vá até "Distretto militare di Frosinone".
+2. Escolha o ano do nascimento. Abra também o ano anterior e o seguinte: o arquivo de um ano traz gente de outro.
+3. No PDF, use Ctrl+F com o sobrenome. Sobrenome com "Di", teste com e sem o espaço.
+
+Exemplo inventado: Bento Jatobá, nascido em 1880, aparece com o nome da mãe. *Engana:* mulher não entra, quem nasceu antes de 1877 não está, e uma marca d'água corta algumas linhas na busca. Testado em 30/12/2026: os PDFs de 1877 a 1882 abriram sem login e a busca por sobrenome funcionou. Dica de [renatoppinheiro](https://github.com/renatoppinheiro).
+
 ## Portugal
 
 | Fonte | O que procurar | Idioma | Acesso ao endereço |
