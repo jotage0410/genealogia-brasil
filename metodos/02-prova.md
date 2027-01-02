@@ -56,6 +56,19 @@ Você procura um antepassado e ele aparece inteiro na árvore coletiva, com pais
 
 Testado em 28/12/2026, numa família de imigrantes: a única fonte da ficha era o mesmo óbito que já tinha sido lido. Dica de [araujogbs](https://github.com/araujogbs), no [PR 115](https://github.com/jotage0410/genealogia-brasil/pull/115).
 
+### O batismo que a árvore ligou é mesmo o dela? Faça a conta com o óbito
+Serve para ver, em poucos minutos, se o batismo que alguém pôs na ficha de uma mulher antiga é o dela. Nome comum engana: a árvore às vezes liga a primeira Rita que aparece no livro.
+
+1. Anote o dia do batismo que a árvore usa, os pais que ela dá e o dia da morte.
+2. Ache o óbito no livro da igreja e leia a idade na imagem. Não está no mês certo? Em freguesia com várias capelas, o padre recebia os óbitos da praia ou do sítio e lançava todos juntos, meses depois. Procure o nome da capela e siga adiante.
+3. Faça a conta. `python3 ferramentas/datas.py idade 10/05/1860:60` diz entre que dias nasceu quem tinha 60 anos naquele dia.
+4. Até uns 5 anos de diferença, não descarte. Perto de dez, desconfie e procure outro batismo.
+5. Veja também quando casaram os pais que a árvore dá. Se a idade do óbito cai antes desse casamento, é mais um sinal de que é outra pessoa.
+
+Exemplo inventado: a árvore diz que Rita Curió foi batizada em 1810, filha de um casal que casou em 1809. O óbito é de 10/05/1860, está entre os de agosto e dá 70 anos. Ela teria nascido por volta de 1790. A Rita de 1810 deve ser outra.
+
+*Engana* porque a idade do óbito é dita por quem avisou e costuma ser redonda. Sozinha ela derruba pouco: serve para baixar o nível do passo, e não para trocar os pais. Veja [a data não bate](#a-data-não-bate-ainda-pode-ser-a-pessoa). Testado em 01/01/2027, num livro de óbitos do Ceará dos anos 1850, na imagem: o óbito procurado estava lançado cinco meses depois da morte, e a idade não combinava com o batismo da árvore.
+
 ## A aba Recordações: o papel de casa que não está nas fontes
 
 Folha de Bíblia, caderno do avô, certidão guardada na gaveta: muita gente fotografa e põe na aba "Recordações" ("Memories", em inglês) da ficha, no FamilySearch. A foto não aparece na aba Fontes e pode estar sem título. Serve quando o livro da igreja não está na internet, e para conferir se os pais dados pela árvore são os certos.
