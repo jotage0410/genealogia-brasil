@@ -100,6 +100,18 @@ Exemplo inventado: batismo de Rita Curió, 02/02/1740. O link abre o livro, a ci
 
 *Engana* quando o arquivo muda de endereço: o link quebra, e só a citação completa salva. E o link abre o papel inteiro: se ele cita gente viva, não repita o nome dela na fonte. Testado em 30/12/2026, com dezenas de fontes de um arquivo de Portugal, que entraram na hora. No mesmo dia, parte das imagens de livro enviadas às Recordações foi restrita pelo site, sem dizer a regra. Dica de [fornalhacriativa](https://github.com/fornalhacriativa).
 
+### A foto enviada ficou restrita: como perceber e o que fazer
+Serve para não perder o papel que você subiu como fonte ou recordação. O FamilySearch confere cada arquivo pelas [regras de envio](https://www.familysearch.org/pt/legal/familysearch-upload-guidelines-and-policies) e pode restringir um deles sem dizer o motivo.
+
+1. **Antes de enviar**, guarde o original fora do site.
+2. Na fonte, escreva também a transcrição e a referência do arquivo. Esse texto continua lá, mesmo se a imagem cair.
+3. **Umas horas depois**, abra a fonte e a galeria de recordações e veja se algum item diz "Restrito". Olhar só a lista de fontes da ficha não basta: ela parece normal.
+4. Ficou restrito? Chega um e-mail. Para contestar, é você quem responde a ele, em até 30 dias. Diga o que é o papel, de que arquivo público veio e que o antepassado já morreu. Passado o prazo, o site apaga a imagem.
+
+Exemplo inventado: o processo de naturalização de Bento Jatobá, em PDF, entra como fonte. Na ficha está tudo certo, mas ao abrir a fonte aparece "Restrito". A transcrição continua lá, e a pessoa responde ao e-mail.
+
+*Engana* porque um arquivo passa e outro parecido não: não sabemos a regra. Testado em 29/12/2026, com cinco envios: quatro foram liberados em menos de uma hora, e um PDF de processo de naturalização ficou restrito, sem o motivo. Contestamos, e em 01/01/2027 ainda não havia resposta. Dica de [rodrigoleonessa](https://github.com/rodrigoleonessa).
+
 ### Uma fonte para a família inteira
 Lista de navio, de hospedaria ou de censo nomeia a família toda. Criar a mesma fonte em cada ficha espalha cópias, e um conserto depois teria de ser feito em todas. Crie uma vez e anexe a cada pessoa:
 
@@ -161,6 +173,47 @@ Exemplo inventado: a ficha de Rita Curió tem 7 fontes e nota "Médio". Faltam o
 - Cada cargo, posto, casa, viagem e aposentadoria com data e lugar. Cargo entra como "Ocupação".
 - "Breve história de vida": dois ou três parágrafos e as fontes. Qualquer pessoa lê.
 - Não entram: nome de gente viva, acusação, lembrança dolorosa sem o ok da família.
+
+## Antes de trocar um dado, leia o motivo antigo
+Uma ficha pode mostrar "0 fontes" e ter um papel por trás: quem pôs o nome às vezes colou o endereço da imagem só no campo do motivo.
+
+1. Clique no lápis ao lado do dado e leia o campo do motivo ("Reason This Information Is Correct", com o site em inglês).
+2. Há um endereço ali? Abra e leia.
+3. Cancele, sem salvar, e só depois decida.
+4. Vai trocar? Copie o endereço antigo para o motivo novo, para ele não se perder.
+
+O campo está vazio? O motivo pode estar no [histórico da ficha](03-familysearch-buscar.md#ficha-sem-fonte-nenhuma-leia-o-histórico-dela).
+
+Exemplo inventado: a ficha diz "Rita Curió", sem fontes, e você acha que é "Rita Sabiá". No motivo está o link do registro civil, e lá se lê Curió.
+
+*Engana:* se a imagem é restrita, você não leu o papel. Anote que ele existe e espere. Testado em 29/12/2026: duas fichas com "0 fontes" tinham no motivo a imagem de um registro civil, a favor do nome antigo.
+
+## Soltar pais errados, sem apagar ninguém
+Serve para ficha com pais impossíveis, como mãe mais nova que o filho. Só a ligação sai: as fichas dos pais continuam na árvore. A ficha é de todos, então mostre antes à pessoa o que vai mudar e espere o sim dela.
+
+1. Leia as fontes e as notas do filho e dos pais. Anote no diário o código dos pais que vai soltar: é o que permite desfazer.
+2. Abra a ficha do filho com `/en/` no endereço, porque os nomes dos botões abaixo são os do site em inglês.
+3. Em **Parents and Siblings**, clique no lápis ao lado do nome do filho.
+4. Embaixo, clique em **Delete Relationship**.
+5. Marque a caixa que diz que você leu as fontes e as notas, e clique em **Delete**.
+6. Abre uma **segunda janela**: escreva o motivo e confirme de novo.
+7. Recarregue a página. Os pais sumiram da ficha do filho, e as fichas deles continuam.
+
+Exemplo inventado: Bento Jatobá, nascido em 1702, tem como mãe Rita Curió, nascida em 1719. A nota dela fala de um papel de 1840: é outra Rita, de um século depois.
+
+*Engana* quem para na primeira janela: sem o motivo na segunda, nada muda. Pai com data estranha também pode ser o certo, com a data errada: solte só quando um papel mostra que é outra pessoa. Testado em 01/01/2027, no site em inglês: os alertas de data da ficha caíram de 3 para 1.
+
+### Alguém tirou os pais certos: o "Restaurar" não resolve
+Serve quando a ficha tinha os pais certos e outra conta tirou a ligação. Em "Últimas alterações", a linha do parentesco excluído aparece na ficha do filho e na do pai só como referência, sem o botão de restaurar.
+
+1. Leia o motivo que a outra pessoa escreveu. Ela pode ter razão: confira o papel antes.
+2. Com o sim da pessoa, ligue de novo pelo caminho normal: ficha do filho, "Acrescentar pai ou mãe", "Por número de ID". O pai já tem a mulher na árvore? Escolha **o casal** ("Select Couple"), e a mãe vem junto.
+3. O site não pede o motivo nessa hora. Abra o lápis dos pais, ache "Reason This Information Is Correct", que é o motivo de a informação estar certa, e escreva que papel prova. Sem isso, quem tirou uma vez pode tirar outra.
+4. A fonte também foi tirada? Essa, sim, volta pelo "Restaurar" ("Restore"), em "Últimas alterações".
+
+Exemplo inventado: Bento Jatobá ficou sem pais em fevereiro, com o motivo "duplicado". O registro de nascimento dele diz o pai e os quatro avós. Ligue Bento ao casal pelo número, escreva o registro no motivo e restaure a fonte.
+
+*Engana:* o "Restaurar" ao lado de uma nota repõe a nota, também a de quem tirou os pais. Leia a linha inteira antes de tocar. Testado em 31/12/2026, no site em inglês, em dois irmãos: as duas ligações voltaram, com o motivo escrito. Dica de [rarf](https://github.com/rarf).
 
 ## Alertas
 "Provável" vira anotação de alerta na ficha, com o que falta para provar. Pista boa sem prova vira alerta na ficha do último antepassado provado. Quem chegar depois não toma por certo.

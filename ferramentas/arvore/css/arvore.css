@@ -27,6 +27,7 @@ body[data-modo=arvore] .quadro::after{content:"";position:absolute;inset:0;point
 #svgArvore .casa.n-certo{stroke:none}
 #svgArvore .casa.n-familia{stroke-opacity:.75}
 #svgArvore .casa.n-pista{stroke-dasharray:5 4}
+#svgArvore .casa.esp{stroke:var(--espera);stroke-opacity:1;stroke-width:2.2;stroke-dasharray:6 4}
 .longeT{display:none}
 .longeT text{font-family:var(--nome);font-weight:600;fill:var(--f,var(--tinta));letter-spacing:-.01em}
 .longe .longeT{display:inline}

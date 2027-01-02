@@ -2,7 +2,7 @@
 
 Quem testou e quando: [FCoimbra90](https://github.com/FCoimbra90), no [PR 234](https://github.com/jotage0410/genealogia-brasil/pull/234), em 28 e 29/12/2026.
 
-Guia curto, começado por Viana, na Baixada Maranhense. Tudo o que está aqui foi visto no FamilySearch, com conta grátis. Há também um pouco de Codó, Barra do Corda, Riachão e São Luís.
+Guia curto, começado por Viana, na Baixada Maranhense. Tudo o que está aqui foi visto no FamilySearch, com conta grátis. Há também um pouco de Codó, Barra do Corda, Riachão, Rosário e São Luís, e os papéis que foram para Lisboa.
 
 ## Pela internet
 
@@ -72,6 +72,91 @@ Exemplo inventado: Rita Curió casou em São Luís em 1921. O filtro da cidade n
 
 *Engana* porque a transcrição erra nomes, e a busca só pelo texto pode deixar passar. O mesmo filme tem livros de outros lugares: confira no texto se a igreja é a matriz da Conceição. Testado em 31/12/2026: a transcrição das imagens 3 a 90 foi lida. As imagens 1 e 2 não têm texto.
 
+## São Luís: casamentos de igreja de 1886 a 1949, igreja por igreja
+Completa a seção de cima, que traz a Conceição de 1919 a 1927 e o livro de 1929 a 1949. Conta grátis no FamilySearch.
+
+| Igreja | Anos | Filme e item |
+|---|---|---|
+| Catedral | 1886 a 1926. Na busca aparece como "Coroatá, batismos, 1871 a 1886" | 004682630, item 8 |
+| Paço do Lumiar, com Anil | 1909 a 1916 | 004682630, item 9 |
+| São João Batista | 1890 a 1919, e outro livro de 1920 a 1929 | 004682634, item 12 (o primeiro) |
+| Santo Antônio | 1915 a 1946, livro curto | 004682634, item 15 |
+| Conceição, livro misto | 1914 a 1918 | 004682637, item 12 |
+| Conceição, folhas soltas de várias paróquias | 1903 a 1927 | 004682637, item 9 |
+| Anil e Vinhais | 1916 a 1924 | 004682639, item 25 |
+
+1. Ache o filme pelo número no catálogo: `https://www.familysearch.org/pt/search/catalog/results?q.filmNumber=004682630`. Ele diz o nome certo do livro.
+2. Abra o grupo de imagens e escolha o item.
+3. Não veio pelo nome? [Leia o filme em texto](../metodos/03-familysearch-buscar.md#o-filme-inteiro-em-texto-com-a-lista-dos-livros).
+
+Exemplo inventado: Bento Jatobá casou na Catedral em 1905. A busca mostra só um livro de batismos de Coroatá. É nele, no item 8, que o casamento está.
+
+*Engana* porque há buraco. Não apareceram em filme os casamentos da Conceição de 1909 a 1916, nem os da Catedral de fevereiro de 1801 a agosto de 1872. Livro que não está em filme pode existir no arquivo da arquidiocese. Testado em 01/01/2027: casamentos de 1905 a 1921 lidos na transcrição, sem passar por todos os anos de todos os livros. Dica de [victorfontenelleadv](https://github.com/victorfontenelleadv), na issue [1394](https://github.com/jotage0410/genealogia-brasil/issues/1394).
+
+## São Luís, século 18: casamentos da Catedral guardados como Rosário
+O casamento dessa época diz os pais dos dois noivos e de onde vinham, também quando o noivo era de fora do Brasil. A Catedral é a de Nossa Senhora da Vitória, mas no FamilySearch ao menos dois dos livros têm o título do Rosário. Quem filtra por São Luís não os vê.
+
+| Filme e item | O que o site diz | O que é |
+|---|---|---|
+| 004682630, item 3 | Rosário, casamentos, 1798 a 1801 | casamentos de 1707 a 1780 |
+| 004682626, item 2 | Rosário, batismos, 1747 a 1753 | batismos |
+| 004682629, item 5 | não anotado | casamentos de 1748 a 1759 |
+| 004682629, item 7 | não anotado | casamentos de 1759 a 1773 |
+| 004682629, item 6 | não anotado | casamentos de 1773 a 1790 |
+
+1. Ache o filme pelo número no catálogo, como na seção de cima.
+2. Abra o grupo de imagens e escolha o item pelo ano do assento, sem confiar no título.
+3. Confirme na primeira linha do assento: "nesta Cidade de São Luís" ou "nesta Cathedral".
+4. O casamento que começa no pé de uma folha termina na seguinte. Leia as duas.
+
+Exemplo inventado: Bento Jatobá casou em São Luís em 1745. A busca pela cidade não traz o livro, porque o título diz Rosário, 1798 a 1801. No filme 004682630, item 3, o casamento aparece, com os pais dele e os de Rita Curió.
+
+*Engana* porque há folha quase apagada e folha estragada pela água, e a transcrição troca nomes e datas. Testado em 01/01/2027: cinco assentos lidos na imagem, de 1743 a 1790, nos três filmes. Os livros não foram lidos inteiros. Dica de [victorfontenelleadv](https://github.com/victorfontenelleadv), na issue [1394](https://github.com/jotage0410/genealogia-brasil/issues/1394).
+
+## Rosário: batismos de 1846 a 1863 guardados como Chapadão do Céu, em Goiás
+São batismos da freguesia de São Miguel, no Rosário: Nossa Senhora da Lapa e Pias, com Itapú. Servem para quem morava nas fazendas entre o Rosário e o Itapecuru. Há também batismos de pessoas escravizadas, com o nome do senhor e dos padrinhos.
+
+1. No [texto completo](https://www.familysearch.org/pt/search/full-text), busque o sobrenome sem prender ao Maranhão. O título do resultado diz Chapadão do Céu, Goiás.
+2. Abra e veja o número da imagem. Os batismos estão entre a 722 e a 877 desse grupo. O código do grupo está na issue citada no fim.
+3. Confirme na abertura do assento, que diz a freguesia.
+
+Exemplo inventado: Rita Curió, batizada em Pias em 1850, aparece como se fosse de Goiás. O assento diz "freguesia de São Miguel", e os pais são Bento e Ana Curió.
+
+*Engana* porque o índice põe batismos de 1846 no ano de 1600, e a transcrição troca nomes: confira na imagem. Testado em 01/01/2027: imagens 724 a 877 lidas na transcrição, e três na imagem. Dica de [victorfontenelleadv](https://github.com/victorfontenelleadv), na issue [1394](https://github.com/jotage0410/genealogia-brasil/issues/1394).
+
+## Inventários de São Luís, Pedreiras, Cururupu e São Bento no texto completo
+Dizem filhos, genros, idade e morada. Vistos no FamilySearch, com conta grátis: São Luís (1852 a 1867 e 1939), Pedreiras (1903), Cururupu (1893 e 1930 a 1932) e São Bento (1910).
+
+1. Busque o sobrenome composto entre aspas, e ponha o sobrenome também no campo próprio.
+2. Achou uma folha? Abra o grupo inteiro. A procuração e a partilha ficam em imagens separadas.
+
+Exemplo inventado: `"Jatobá Curió"` traz uma procuração de 1903. Folheando o mesmo grupo, a partilha lista os filhos de Bento Jatobá Curió.
+
+*Engana* porque a transcrição erra nomes: zero não prova que não houve inventário. Testado em 01/01/2027: uma partilha deu os pais de uma pessoa que o índice não trazia. Dica de [victorfontenelleadv](https://github.com/victorfontenelleadv), na issue [1394](https://github.com/jotage0410/genealogia-brasil/issues/1394).
+
+## Testamentos no museu do Tribunal, em São Luís
+Serve quando o óbito da igreja diz "com testamento" e o site não tem os papéis daquele ano. O Museu Desembargador Lauro de Berredo Martins, do Tribunal de Justiça, guarda 84 livros de testamentos, do século 17 ao 20, pelo que diz quem deu a dica.
+
+1. Veja o ano da morte. As notas do livro [Por Carta de Mercê](https://novogerenciador.tjma.jus.br/storage/arquivos/portal_da_memoria/por_carta_de_merce_12_11_2024_09_52_19.pdf), do próprio Tribunal, citam os livros de 1823 a 1824, 1839 a 1840, 1853 a 1865, 1863 a 1865 e 1866 a 1870.
+2. Veja o endereço, o horário e o contato na [página do museu](https://www.tjma.jus.br/hotsite/memoria/item/2631/0/localizacao-funcionamento-e-agendamento).
+3. Pergunte se há livro do ano que você procura, e como consultar.
+
+Exemplo inventado: o óbito de Bento Jatobá, de 1839, diz "com testamento". Pergunte pelo livro de 1839 a 1840.
+
+*Engana* porque a lista das notas não é a do acervo inteiro: ano que não está nela pode ter livro. Só lidas a página e as notas, em 01/01/2027. A visita e o pedido não foram testados. Dica de [victorfontenelleadv](https://github.com/victorfontenelleadv), na issue [1394](https://github.com/jotage0410/genealogia-brasil/issues/1394).
+
+## Papéis do Maranhão em Lisboa: o resumo no Digitarq
+Serve para ler o resumo de cada papel que foi do Maranhão para Lisboa: pedidos, patentes, sesmarias (terras dadas pelo rei), prisões, heranças e passaportes. O resumo já diz idade, posto, morte dos pais, viúva e herdeiros. Os papéis são do Arquivo Histórico Ultramarino, e a mesma coleção está no [Projeto Resgate](https://resgate.bn.gov.br). O Digitarq ajuda a achar o número do papel antes de ir lá, ou quando o Resgate não abre.
+
+1. Abra a [busca do Digitarq](https://digitarq.arquivos.pt/search?query=Jatob%C3%A1+Maranh%C3%A3o&isAdvancedSearch=false), grátis e sem conta, e troque o sobrenome. Deixe a palavra Maranhão junto.
+2. Use a grafia de hoje: Filipe, e não Felippe.
+3. Leia a lista inteira. A busca junta palavras soltas e traz gente que não é.
+4. Anote a caixa (Cx.) e o documento (D.). Com os dois números se procura a imagem no Projeto Resgate.
+
+Exemplo inventado: Gil Jatobá pede em 1795 uma sesmaria no Mearim. O resumo diz que ele é alferes e filho de Bento Jatobá, já falecido.
+
+*Engana* porque é resumo, e não o papel: no Digitarq não apareceu a imagem. Nome igual pode ser pai, filho ou neto, e um dos nomes procurados aparece anos depois de a pessoa já ter morrido. Testado em 01/01/2027: cinco buscas por sobrenome, e três trouxeram papéis da família procurada, de 1721 a 1823. No mesmo dia o Projeto Resgate recusou o acesso, com erro 403, e nenhuma imagem foi conferida. Dica de [victorfontenelleadv](https://github.com/victorfontenelleadv), na issue [1409](https://github.com/jotage0410/genealogia-brasil/issues/1409).
+
 ## Cuidados daqui
 - **Muitos termos com `+` no texto completo dão erro.** Comece com um nome raro só, e junte o segundo depois.
 - Os testamentos do século 19 citam pessoas escravizadas, às vezes pelo nome. Anote: para outra família, pode ser o único papel. Veja [escravidão](../metodos/10-escravidao.md).
@@ -87,6 +172,6 @@ Exemplo inventado: Rita Curió casou em São Luís em 1921. O filtro da cidade n
 - Nascimentos de Viana nos anos fora da tabela: não achamos livro on-line. Não quer dizer que o cartório não tenha.
 
 ## Falta escrever
-- O resto de São Luís e as outras cidades.
+- De São Luís, os batismos e óbitos e os anos de casamento que faltam. E as outras cidades.
 - Livros de igreja de Viana antes de 1889.
 - O que há no [Arquivo Público do Maranhão](https://apem.cultura.ma.gov.br) e como pedir.

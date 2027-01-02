@@ -1,0 +1,46 @@
+name: Contribuidores
+
+# Opcional, e vem desligado. Refaz o painel de quem ajudou e grava no ramo "contribuidores".
+# Não mexe na main. Roda só com o código que já foi aprovado, nunca com o de um pull request aberto.
+#
+# Ligar: Settings, Secrets and variables, Actions, aba Variables. Crie PAINEL_DE_QUEM_AJUDOU com o valor: ligado
+# Desligar: apague a variável, ou troque o valor.
+# Fazer uma vez só, sem ligar: aba Actions, Contribuidores, Run workflow.
+# O resultado fica em https://github.com/jotage0410/genealogia-brasil/tree/contribuidores, que só existe depois da primeira vez.
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '30 9 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: contribuidores
+  cancel-in-progress: true
+
+jobs:
+  painel:
+    if: github.repository == 'jotage0410/genealogia-brasil' && github.ref == 'refs/heads/main' && (vars.PAINEL_DE_QUEM_AJUDOU == 'ligado' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Contar pull requests e issues
+        run: |
+          sleep 20 # o GitHub leva uns segundos para marcar o pull request como aceito
+          python3 .github/contribuidores.py --saida "$RUNNER_TEMP/painel"
+      - name: Gravar no ramo contribuidores
+        run: |
+          cd "$RUNNER_TEMP/painel"
+          git init -q -b contribuidores
+          git add README.md claro.svg escuro.svg
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -q -m 'Painel de contribuidores'
+          # um commit só, sempre refeito: o ramo não cresce
+          git push -q --force "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" contribuidores:contribuidores

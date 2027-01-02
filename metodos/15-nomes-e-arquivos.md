@@ -35,6 +35,18 @@ Vivos não entram. A lista vai para cada agente e cada busca.
 
 `nomes.py` conhece as grafias, as abreviações e as traduções. Devoção, apelido e sobrenome trocado, só você sabe: ponha em `outras_formas`.
 
+### O nome veio da folhinha? O santo do dia dá pista da data
+Muita família escolhia o nome do filho no calendário da parede, pelo santo do dia. Serve quando falta o dia do nascimento, ou para escolher entre dois homônimos.
+
+1. Pergunte a quem lembra, ou veja se os irmãos têm um segundo nome pouco comum: Expedito, Apolônia, Roque, Quitéria.
+2. Procure o dia daquele santo no **calendário antigo**, de antes de 1969. Várias festas mudaram de dia na reforma.
+3. Teste primeiro com um irmão de data já provada. Bateu? O costume valia naquela casa.
+4. Use o dia do santo para escolher em que mês do livro começar.
+
+**Exemplo inventado:** os filhos de Bento Jatobá se chamam Tomé Roque e Rita Apolônia. A certidão de Tomé diz 16 de agosto, dia de São Roque. O batismo de Rita se procura a partir de 9 de fevereiro, dia de Santa Apolônia.
+
+*Engana:* o nome pode vir do dia do batismo, de promessa, do padrinho ou da avó. É **pista** para procurar, e nunca vira data na ficha. Testado em 30/12/2026: bateu na única pessoa com data provada que conferi.
+
 ## Apareceu alguém: é da família?
 Do mais forte para o mais fraco:
 1. nome e cônjuge, ou nome e pais, no mesmo papel;

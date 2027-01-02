@@ -3,6 +3,8 @@
 ## Quando começou
 O registro civil passou a valer em todo o país em **1º de janeiro de 1889** ([Decreto 10.044, de 1888](https://www2.camara.leg.br/legin/fed/decret/1824-1899/decreto-10044-22-setembro-1888-542833-publicacaooriginal-52347-pe.html)). Algumas cidades têm livros antes disso, por causa do [regulamento de 1874](https://legis.senado.leg.br/norma/566340/publicacao/15778226). Antes, o papel é o da igreja.
 
+**Casal que não era católico, antes de 1889?** Pelo [Decreto 3.069, de 1863](https://www2.camara.leg.br/legin/fed/decret/1824-1899/decreto-3069-17-abril-1863-555008-publicacaooriginal-74026-pe.html), o casamento ia para um livro da Câmara Municipal, a cargo do secretário. Nascimento e óbito ficavam com o escrivão do juiz de paz. Em colônia, os livros podiam ficar com o diretor (artigo 19). Vale para qualquer cidade: pergunte no arquivo municipal. Exemplo inventado: Bento Jatobá, evangélico, casou em 1870 e não está na igreja católica. Procure o livro da Câmara. *Engana:* a lei mandava ter o livro, mas ele pode não ter sobrado. Só a lei foi lida, em 01/01/2027. Na capital do Império, veja também a [Igreja Evangélica Fluminense](../fontes/rio-de-janeiro.md#evangélicos-da-cidade-do-rio-a-igreja-evangélica-fluminense-desde-1858). Dica de [ju-bi0207](https://github.com/ju-bi0207), na issue [1275](https://github.com/jotage0410/genealogia-brasil/issues/1275).
+
 Muita gente nasceu e só foi registrada décadas depois. Registro tardio erra mais: veja a data em que foi feito e quem declarou.
 
 ## Registrado depois de grande: em que anos procurar
@@ -31,9 +33,33 @@ Testado: as leis, lidas em 29/12/2026. E um livro paulista de nascimentos, lido 
 
 **Procure também perto do casamento.** Quem não tinha registro podia ser registrado já adulto, pouco antes de casar. Já tem o casamento civil e não acha o nascimento? Olhe o livro de nascimentos do mesmo distrito nos meses **antes** do casamento. No texto completo, busque o nome do pai entre aspas com o da mãe, sem pôr ano. Exemplo inventado: Rita Curió casou em junho de 1915. Em março, o pai registrou o nascimento dela, de 1895, e disse os quatro avós. Testado em 29/12/2026, na imagem, em um caso da Paraíba: o registro saiu uns três meses antes do casamento, com os quatro avós. *Engana* porque nem todo noivo fez isso, e quem declara vinte anos depois erra o dia. Dica de [mandradegonzaga-glitch](https://github.com/mandradegonzaga-glitch), na issue [271](https://github.com/jotage0410/genealogia-brasil/issues/271).
 
+**Busque pelo número do decreto.** O termo de 1931 a 1934 costuma citar o Decreto 19.710, e o número vira palavra de busca. Serve para separar o registro do adulto dos registros de bebês, no país todo.
+
+1. Entre na conta grátis e abra o [texto completo do FamilySearch](https://www.familysearch.org/pt/search/full-text).
+2. Nas palavras-chave, escreva o número entre aspas e o sobrenome, cada um com o sinal de mais: `+"19.710" +Jatobá`. Veio muita coisa? Junte o primeiro nome ou o estado.
+3. Role a página até o fim antes de ler, porque os trechos carregam aos poucos.
+4. Abra a imagem e veja quem é o registrado: o nome pode ser de outra pessoa da página.
+
+Exemplo inventado: a busca mostra Bento Jatobá, nascido em 1907 e registrado em 1932, com os quatro avós.
+
+*Engana* porque só acha livro que está no site e já tem transcrição, e o oficial pode ter escrito o número por extenso. O sobrenome do oficial e o das testemunhas também contam: num cartório, o oficial tinha o sobrenome procurado e encheu a lista. Tirar a cidade com o sinal de menos não funcionou. Testado em 01/01/2027, com nomes e estados diferentes: vieram registros tardios de Pernambuco, Rio Grande do Sul, São Paulo, Rio de Janeiro e Pará.
+
 **O casamento antigo se perdeu? Veja o registro tardio de um irmão.** O nascimento no cartório pode trazer os quatro avós. Um irmão que nasceu antes, mas só foi registrado nos anos 1930 ou 1940, pode dar os avós que faltam. Procure os irmãos no índice e olhe os que têm o registro muito depois do nascimento. Veja também "outras pessoas neste registro": as testemunhas podem ser parentes. Exemplo inventado: Rita Curió se registrou aos quarenta anos, com o irmão Bento de testemunha, e o índice traz três nomes que não são os pais dela. São os avós. *Engana* porque o índice mistura os campos e põe avós em "pais": sem a imagem, é pista. Testado em 29/12/2026 em um registro do oeste paulista, só no índice. Dica de [benjenheiro](https://github.com/benjenheiro), na issue [398](https://github.com/jotage0410/genealogia-brasil/issues/398).
 
 **Na imagem, o registro tardio pode dizer onde os pais casaram.** O índice não traz isso. A frase aponta a paróquia ou o cartório, muitas vezes na cidade de onde a família veio. Exemplo inventado: Rita Curió foi registrada aos quarenta anos, na vila onde morava. O termo diz que os pais casaram na freguesia do Ipê: é lá que está o casamento, com os quatro avós. *Engana* porque quem declara décadas depois pode errar a freguesia, e o lugar pode ter mudado de nome. Visto em 28/12/2026, em dois registros da mesma vila; não fomos atrás do casamento. Dica de [carcaralivre](https://github.com/carcaralivre), na issue [469](https://github.com/jotage0410/genealogia-brasil/issues/469).
+
+**Só tem o índice e a imagem não abre? As testemunhas dizem em que época o registro foi feito.** O índice mostra a data do nascimento e pode não mostrar a do registro. Serve para saber quanto vale um nome de avó ou avô que destoa dos outros papéis.
+
+1. Abra o registro no índice e copie os nomes de "Outras pessoas neste registro". São testemunhas, declarante ou oficial do cartório.
+2. Procure cada nome na mesma coleção e na mesma cidade. Abra os resultados e veja as datas.
+3. O livro da época do nascimento está aberto? Confira também nele. Criança que não está lá reforça que o registro é tardio.
+4. Anote a época provável e dê menos peso ao nome que destoa.
+
+Exemplo inventado: o índice diz que Tomé Jatobá nasceu em 1902 e dá outra avó materna. Uma das outras pessoas, Bento Curió, nasceu em 1899. A outra, Simão Ipê, só aparece em casamentos de 1941 a 1943. Uma criança de três anos não é testemunha: o registro deve ser dos anos 1940.
+
+*Engana* porque nome comum pode ser de outra pessoa, e o índice lê nomes errado. Dá uma época provável, não a data. E registro tardio não é registro falso: o nome que destoa ainda precisa da imagem.
+
+Testado em 01/01/2027, em um caso de São Leopoldo, no Rio Grande do Sul: o livro de 1902 estava aberto, sem transcrição, e a criança não aparecia nas folhas das primeiras semanas depois do nascimento. A imagem do registro continua fechada, então a data não foi confirmada. Dica de [bruschu](https://github.com/bruschu).
 
 ## Breve relato ou inteiro teor
 - **Breve relato** é o resumo que vem na segunda via.
@@ -127,6 +153,17 @@ Serve quando o óbito ou o nascimento não tem cidade conhecida. A busca do [reg
 
 **O que testei, em 31/12/2026:** busca de óbito em Minas Gerais, R$ 5,00 por busca de 10 anos, Pix sem taxa (cartão tem). A minha voltou sem resultado; não vi como aparece um registro achado. *Engana:* o próprio portal avisa que há cartórios sem todos os registros na base. Zero não prova que o registro não existe.
 
+## O índice de falecidos pode errar o cartório e acertar o livro e o termo
+Às vezes o índice de falecidos do FamilySearch aponta um cartório de uma cidade, ou de um estado, onde a família nunca morou. Não descarte logo: o **livro, a folha e o termo** podem estar certos, e é com eles que se acha a certidão.
+
+1. Anote do índice o **livro, a folha e o termo**.
+2. Peça ou procure a certidão no cartório da cidade **onde a família morava**, com esses números.
+3. Na certidão nova, a **matrícula repete os mesmos números**: cartório (6 dígitos), ano, livro (5), folha (3) e termo (7). É assim que se confere se é o mesmo registro.
+
+Exemplo inventado: o índice diz que Bento Sabiá morreu em 2010 e põe o cartório em outro estado, livro 7, folha 20, termo 1500. A certidão pedida na cidade dele vem com a matrícula `... 2010 4 00007 020 0001500`.
+
+*Engana:* foi um caso só. Sem a certidão na mão, cartório distante também pode ser simplesmente **outra pessoa de mesmo nome**. Testado em 31/12/2026: livro, folha, termo e data bateram, e o cartório do índice estava em outro estado. Dica de [rckmath](https://github.com/rckmath).
+
 ## A matrícula diz onde está o livro
 A certidão nova traz 32 números. Eles são o endereço do registro:
 
@@ -161,6 +198,20 @@ Serve para pedir a certidão certa sem pagar busca, e para descobrir em que cida
 *Engana:* a letra da máquina confunde 8 com B. A identidade não diz o nome do marido nem o dia do casamento. As feitas antes da lei de 1983 podem não ter o campo. Identidade de gente viva não se guarda inteira.
 
 Testado em 31/12/2026, em duas identidades lidas na imagem: a de depois de 1983 tinha o campo, com livro, folha, número e cidade, e a de antes não tinha. A certidão ainda não foi pedida.
+
+## O recibo do cemitério também diz o livro e a folha do óbito
+Serve para pedir a certidão de óbito quando a família não sabe o dia nem o cartório, mas guardou algum papel do enterro: recibo da sepultura, da funerária ou do sepultamento.
+
+1. Leia o recibo inteiro, também os carimbos e o que foi escrito à mão. Procure "Óbito", "Livro", "Fls." e "Cartório" ou "Dist.".
+2. Veja de que lugar é esse cartório. O distrito daquela época pode ser um município hoje: `python3 ferramentas/lugar.py "CIDADE, UF" --ano AAAA`.
+3. Ligue ou escreva para o cartório do lugar certo, com número, livro e folha.
+4. Anote também a sepultura, a quadra e a idade. A idade ajuda a conferir o nascimento.
+
+**Exemplo inventado:** o recibo de Bento Jatobá, de 1975, diz "Óbito 120, Livro C2, Fls. 40, Cartório 3º Dist.". O cemitério fica em Cedro, mas o 3º distrito virou o município da Vila do Ipê. O pedido vai para o cartório da Vila do Ipê.
+
+*Engana* de dois jeitos. A data do recibo é a do pagamento, e não a da morte. E livro com o mesmo nome existe em vários cartórios: abri no FamilySearch dois livros "C2" da cidade do cemitério, e nenhum era aquele. Recibo com nome de gente viva, como quem pagou, não vai para lugar público.
+
+Testado em 30/12/2026, com um recibo só, de 1977, da Baixada Fluminense: trazia número, livro, folha e distrito. Por telefone, o cartório do município que hoje ocupa o distrito confirmou que tem o registro. A certidão ainda não foi pedida. Dica de [rodrigoleonessa](https://github.com/rodrigoleonessa).
 
 ## Filho adotivo: onde está o papel, em cada época
 "Foi criado por outra família" muitas vezes nunca virou papel. Quando virou, o lugar depende do ano:
@@ -276,6 +327,22 @@ Exemplo inventado: Bento Jatobá morreu em 1931, mas o óbito só foi registrado
 *Engana* porque quem declarou décadas depois não viu o nascimento: a cidade pode ter saído de uma árvore da família. Vale como pista forte, não como prova de época. A falta de anotação nos dois livros também não diz que a pessoa estava viva.
 
 O que testamos, em 29/12/2026, no FamilySearch: um óbito registrado mais de 50 anos depois, lido na imagem, com a cidade de nascimento no exterior e correções do nome por ordem judicial; e um casamento achado em dois livros, em que só o original tinha as anotações. É um caso de cada. O pedido do processo ao fórum e a busca no lugar de origem **ainda não foram feitos**. Dica de [Avila237](https://github.com/Avila237).
+
+## Óbito dos pais não aparece? Procure o filho que casou tarde
+
+Muito casal viveu junto por décadas e só foi ao cartório já velho. Desde 1917 o termo traz a data de nascimento ou de morte dos pais dos noivos ([tabela](#o-que-o-escrivão-era-obrigado-a-escrever)). Quando o óbito não aparece, o casamento de um filho pode dar o dia, o mês e o ano.
+
+1. Liste **todos** os filhos do casal, não só o seu antepassado.
+2. No texto completo do FamilySearch, procure o nome da mãe ou do pai nos casamentos civis da cidade, até uns 30 anos depois do último papel em que aparecem vivos.
+3. Abra a imagem e leia o trecho dos pais: "ambos falecidos, ele em..., ela no dia...".
+4. Procure o óbito nessa data, e no mesmo dia do ano anterior e do seguinte.
+5. Compare com o último papel em que a pessoa está viva.
+
+**Exemplo inventado:** Rita Jatobá casa em 1951, aos 50 anos, com o pai dos filhos dela. O termo diz que a mãe, Ana Curió, morreu em 11 de maio de 1938.
+
+**Testado** em 01/01/2027, num casamento de 1951 do Rio Grande do Sul, lido na imagem: trouxe a data da morte do pai e da mãe da noiva.
+
+**Quando engana:** a data costuma vir de memória. No teste, a do pai estava errada por um ano e um dia, conferida com o óbito dele. O óbito da mãe não foi achado. Sem o óbito, a data fica provável. O termo também pode listar os filhos do casal: quem pode estar vivo não se publica.
 
 ## Óbito de "solteiro", mas "casado só na igreja"
 O óbito diz "solteiro" e, mais abaixo, "casado que era só eclesiasticamente com Fulana"? Um dos dois pode ter tido um casamento civil antes. Até a [Lei 6.515, de 1977](https://www2.camara.leg.br/legin/fed/lei/1970-1979/lei-6515-26-dezembro-1977-366540-publicacaooriginal-1-pl.html), quem se separava ficava **desquitado**: a sociedade do casal acabava, mas o casamento só se dissolvia com a morte ([Lei 3.071, de 1916, art. 315](https://www2.camara.leg.br/legin/fed/lei/1910-1919/lei-3071-1-janeiro-1916-397989-publicacaooriginal-1-pl.html)). Não dava para casar de novo no cartório, e muita gente casava só na igreja. Leis lidas em 30/12/2026.

@@ -74,6 +74,34 @@ Separe o distrito de registro civil da paróquia. Procure uma certidão civil e 
 | [Virtual Record Treasury of Ireland](https://virtualtreasury.ie/) | livros religiosos, moradores e censos | inglês | respondeu |
 | [Virtual Record Treasury of Ireland – Population Portal](https://virtualtreasury.ie/portals/population-portal) | obras de referência, moradores e censos, arquivos digitais | inglês | respondeu |
 
+### Irlandês dos séculos 17 e 18: os pais pela escritura e pelo testamento
+Serve para achar os pais, os irmãos e os cunhados de um irlandês que veio ao Brasil antes do registro civil. Batismo de Dublin desse tempo é raro, e muito registro da Irlanda queimou em 1922. A escritura supre parte disso: cita a mulher, o filho mais velho, irmãos, rua e ofício. O testamento diz quem era cunhado de quem.
+
+**Onde procurar:**
+- A [busca por texto do FamilySearch](https://www.familysearch.org/pt/search/full-text), grátis, com conta. Tem escrituras registradas em Dublin desde 1708, resumos de licenças de casamento de 1629 a 1800, livros e índices de testamentos, e o *Civil Survey* de 1654, que diz quem era dono da terra em 1640. É da Irlanda inteira, com mais papéis de Dublin e dos condados em volta.
+- O livro [*Registry of Deeds, Dublin, Abstracts of Wills*, volume 1](https://www.irishmanuscripts.ie/digital/Registry%20Of%20Deeds%20Abstracts%20Of%20Wills%20Vol%201%201708-45/Registry%20Of%20Deeds%20Abstracts%20Of%20Wills%20Vol%201%201708-45.pdf), da Irish Manuscripts Commission, grátis e sem conta. Traz resumos de testamentos de 1708 a 1745. O PDF tem uns 37 MB e aceita busca por palavra.
+
+Tudo está em inglês: peça ao Claude para traduzir.
+
+1. Na busca por texto, ponha só o sobrenome no campo do nome, e `Ireland` no lugar. O nome completo perde folhas, porque a leitura automática erra.
+2. Tente as grafias da época. No Brasil, o sobrenome e até o primeiro nome podem ter mudado.
+3. Abra a escritura e vá ao fim. Ali estão as testemunhas, com ofício e cidade, e parente assina como testemunha.
+4. Procure "for the lives of" ou "during the life of". O arrendamento durava enquanto certas pessoas vivessem, e elas costumam ser a mulher e os filhos.
+5. Falta um testamento? Procure o sobrenome no índice do fim do livro e leia o resumo na página.
+6. "Brother-in-law" é cunhado. Junte com a licença de casamento, que dá o sobrenome de solteira da mulher, e pode sair o irmão da noiva.
+7. Confira a data. Até 1751, o ano inglês virava em 25 de março: fevereiro de 1731, no papel, é o nosso fevereiro de 1732.
+
+**Exemplo inventado:** Gil Jatobá morreu no Recife em 1765 e dizia ser de Cork. Um arrendamento de 1731 vale pelas vidas de Bento Jatobá, curtidor, da mulher, Rita Curió, e do filho Gil. No livro, um Curió de Cork deixa as terras ao filho e nomeia "Bento Jatobá his brother-in-law". Como a mulher de Bento era Curió, ela devia ser irmã de quem fez o testamento.
+
+*Engana* de cinco jeitos:
+- A escritura raramente diz quem eram os pais do dono.
+- A licença é um resumo copiado depois, e não o papel da época.
+- O livro também só traz resumos, e só dos testamentos registrados junto com as escrituras. Não estar ali não prova que não houve testamento. Há outros volumes, que não foram abertos.
+- "Brother-in-law" não diz por qual lado a pessoa era cunhada. Sem outro papel, é pista.
+- O mesmo homem aparece ora pelo ofício, ora como "Gent", que quer dizer homem de posição, e parece dois.
+
+Testado em 01/01/2027, para uma família só. A busca trouxe licença de casamento, escrituras e testamento. Mais de cinquenta folhas foram lidas na transcrição, e as que decidiam, na imagem. Um testamento que a busca do FamilySearch não achou apareceu no livro. Dica de [victorfontenelleadv](https://github.com/victorfontenelleadv), na issue [1421](https://github.com/jotage0410/genealogia-brasil/issues/1421).
+
 ## Jersey
 
 | Fonte | O que procurar | Idioma | Acesso ao endereço |

@@ -18,8 +18,9 @@ Quem testou e quando: [ednancosta](https://github.com/ednancosta), dezembro de 2
 | Antonio Pereira de Almeida, *Os Oliveira Ledo e a Genealogia de Santa Rosa*, 1978, [vol. 1](https://archive.org/details/livro-os-oliveira-ledo-e-a-geneologia-de-santa-rosa-vol-1) e [vol. 2](https://archive.org/details/livro-os-oliveira-ledo-e-a-genealogia-de-santa-rosa-vol-2) | Famílias de Campina Grande, Boa Vista, Fagundes, Queimadas, Cabaceiras e Cariri, do século 18 a 1978. Cita inventários, com o ano e a idade dos herdeiros | Grátis. Baixe "Full Text", busque sem acento e com variações, e confira na imagem. "c.c." é "casado com". O mesmo casal pode estar em um volume pelo marido e no outro pela mulher. Traz gente que pode estar viva | testado em 29/12/2026: um casal já provado estava nos dois, com os filhos certos. *Engana:* outro livro, *Ramificações Genealógicas do Cariri Paraibano* (1989), discorda dele em um grau. Confira no registro. Dica de [mandradegonzaga-glitch](https://github.com/mandradegonzaga-glitch), na issue [274](https://github.com/jotage0410/genealogia-brasil/issues/274) |
 | [Internet Archive: *Annuario Estatistico do Estado da Parahyba* (1930)](https://archive.org/details/anuario1930pb) | Listas estatísticas, localidades e nomes de comerciantes e proprietários por município em 1930. | Baixar o `_djvu.txt` e varrer com `ferramentas/nomes.py texto`. | testado em 27/12/2026: baixou em texto sem código de verificação |
 | [Internet Archive: *Annuario Estatistico da Parahyba do Norte* (1916)](https://archive.org/details/anuario1916pb) e [1931](https://archive.org/details/anuario1931pb) | Listas estatísticas, engenhos, propriedades e nomes por município em 1916 e 1931. | Baixar o `_djvu.txt` e varrer com `ferramentas/nomes.py texto`. | testado em 27/12/2026: os dois volumes baixaram em texto sem código de verificação |
-| [Internet Archive: *Recenseamento do Brazil (1920), Estado da Parahyba*](https://archive.org/details/recenseamento1920pb) | Directoria Geral de Estatística, 1926. Lista 18.378 proprietários de estabelecimentos rurais nos 39 municípios paraibanos. | Baixar o PDF escaneado (330 páginas) ou o `_djvu.txt`. Como o texto automático troca letras (`r` por `i`/`?`), rode OCR local nas páginas do município desejado. | testado em 27/12/2026: baixou texto e PDF sem código de verificação; conferido com OCR local em municípios do sertão |
+| [Internet Archive: *Recenseamento do Brazil (1920), Estado da Parahyba*](https://archive.org/details/recenseamento1920pb) | Directoria Geral de Estatística, 1926. Lista 18.378 proprietários de estabelecimentos rurais nos 39 municípios paraibanos. | Baixar o PDF escaneado (330 páginas) ou o `_djvu.txt`. Como o texto automático troca letras (`r` por `i`/`?`), rode OCR local nas páginas do município desejado. Para abrir direto a folha, tire 3 do número impresso: a página 276 é `/page/n273`. | testado em 27/12/2026: baixou texto e PDF sem código de verificação; conferido com OCR local em municípios do sertão |
 | [Internet Archive: *Recenseamento do Brazil (1920), Rio Grande do Norte*](https://archive.org/details/recenseamento1920rn) | Directoria Geral de Estatística, 1924. Proprietários rurais do RN, essencial para famílias de fronteira com o Seridó (ex.: Caicó e Jardim do Seridó). | Baixar o `_djvu.txt` ou PDF sem código de verificação e cruzar com os municípios paraibanos vizinhos. | testado em 28/12/2026: baixou em texto sem código de verificação |
+| João Bosco Fernandes e Antônio Fernandes Mousinho, [*Memorial de Família*](https://clubedeautores.com.br/livro/memorial-de-familia), 1ª edição de 1994, 2ª de 2017, 426 páginas | Famílias da Serra do Martins (RN) e da região de Uiraúna, do século 18 ao 20 | Pago. Clique em "Leia um trecho": o sumário, grátis, diz o casal e a página de cada capítulo. É livro de memória, e não registro: confira cada passo no cartório. Traz gente que pode estar viva | testado em 31/12/2026 e 01/01/2027: dois casais do livro foram confirmados em casamentos de 1923, na imagem |
 | [Internet Archive: *Revista do Instituto Histórico e Geográfico Paraibano* (IHGP)](https://archive.org/details/revista-do-instituto-histo-rico-e-geogra-phico-parahybano-n.-6-1928) | Volumes históricos abertos: [n. 6 (1928)](https://archive.org/details/revista-do-instituto-histo-rico-e-geogra-phico-parahybano-n.-6-1928), [n. 7 (1932)](https://archive.org/details/revista-do-instituto-histo-rico-e-geogra-phico-parahybano-n.-7-1932), [n. 8 (1935)](https://archive.org/details/revista-do-instituto-histo-rico-e-geogra-phico-parahybano-n.-8-1935), [n. 9 (1937)](https://archive.org/details/revista-do-instituto-histo-rico-e-geogra-phico-parahybano-n.-9-1937), [vol. 11](https://archive.org/details/revista-do-instituto-histo-rico-e-geogra-fico-paraibano-vol-11) e [n. 13 (1951)](https://archive.org/details/revista-do-instituto-historico-e-geografico-paraibano-n.-13-1951). | Baixar o `_djvu.txt` ou PDF para buscar nomes históricos, municípios e referências documentais. | testado em 27/12/2026: volumes n. 6, 7, 9 e vol. 11 baixaram em texto sem código de verificação |
 | [Internet Archive: *Contribuição à História Eclesiástica de Patos*](https://archive.org/details/contribuicao-a-historia-eclesiastica-de-patos) | J. Ozildo, 2ª ed., Gease, 2026 (publicada pelo próprio autor no Internet Archive). Histórico paroquial de Patos e região das Espinharas. | Baixar o `_djvu.txt` para situar freguesias, vigários e datas paroquiais do sertão central. | testado em 27/12/2026: baixou em texto sem código de verificação |
 | [Repositório Institucional da UFPB](https://repositorio.ufpb.br/jspui/) | Teses e dissertações em acesso aberto, muitas com transcrições de inventários, sesmarias e livros paroquiais da Paraíba. | Buscar pelo nome do município, comarca ou freguesia antiga e conferir primeiro a lista de fontes no final. | testado em 28/12/2026: respondeu HTTP 200 sem código de verificação |
@@ -54,6 +55,23 @@ Exemplo inventado: a família sabe que Rita Curió fazia anos em 3 de maio. Na e
 
 *Engana* porque o texto lido por máquina é ruim: mistura colunas e quebra os nomes. Zero no Ctrl+F não quer dizer que a pessoa não está ali. Os proclamas que vimos em junho, julho e agosto de 1943 eram todos do cartório da capital: não achar um casal do interior não prova nada. A busca do próprio site também falhou: não achou uma edição que está na lista. E a nota de aniversário pode ser de um homônimo: confira no registro. Testado em 30/12/2026: olhei a lista de anos e meses, passei o texto das 73 edições desses três meses de 1943 e conferi na imagem 50 páginas com proclamas.
 
+### Cruz do Espírito Santo e Sapé: casamentos de 1901 a 1909 e óbitos de 1934 e 1935
+Serve para famílias da várzea do rio Paraíba. No FamilySearch, com conta grátis:
+
+| Lugar e anos | Onde está | O que saber |
+|---|---|---|
+| Cruz do Espírito Santo, casamentos da igreja, março de 1901 a cerca de 1906 | grupo de imagens (DGS) 004815955, item 6 | Li a transcrição de dezembro de 1903 até o fim |
+| Cruz do Espírito Santo, casamentos da igreja, janeiro de 1907 a janeiro de 1909 | mesmo grupo, item 7 | As imagens 3 e 4 estão fechadas |
+| Sapé, óbitos do cartório, 02/02/1934 a 23/10/1935 | grupo de imagens (DGS) 004117190, item 9, com 237 imagens | O óbito lido diz a idade e os pais |
+
+1. Abra **Pesquisa**, **Texto completo**. Preencha "Número do grupo de imagens (DGS)" e um sobrenome da região. Abra qualquer resultado.
+2. No alto da imagem, escolha o item da tabela e folheie.
+3. Leia primeiro a transcrição, para achar os nomes, e confira na imagem.
+
+**Exemplo inventado:** o casamento de Rita Curió não aparece. O óbito dela, em Sapé, em 1935, diz que era filha de Simão Curió e Clara Sabiá.
+
+*Engana* porque o mesmo nome aparece em casais diferentes da região: compare sempre a mulher. E o sobrenome dos pais pode mudar de um papel para outro. Testado em dezembro de 2026: li a transcrição dos casamentos nas partes indicadas e um óbito de Sapé na imagem.
+
 ### Campina Grande: inventários de 1783 a 1890, em foto
 O núcleo de história da UEPB fotografou os [inventários do Fórum Afonso Campos](https://nucleos.uepb.edu.br/nupehl/acervos/comarca-de-campina-grande/inventarios-seculo-xix/), caixa por caixa. Serve para provar viúva, filhos e genros de Campina Grande, Boa Vista, Fagundes e Queimadas antes do cartório.
 
@@ -86,14 +104,14 @@ Serve para ir direto ao livro certo e para não tomar um buraco do livro por "n�
 
 | Livro | Filme |
 |---|---|
-| Teixeira, batismos | 004815938, itens 21 (1855 a 1858), 22 (1859 a 1867) e 23 (1867 a 1873), e 004815939 (1873 a 1937) |
+| Teixeira, batismos | 004815938, itens 20 (agosto de 1850 a agosto de 1853), 21 (1855 a 1858), 22 (1859 a 1867) e 23 (1867 a 1873), e 004815939 (1873 a 1937) |
 | Teixeira, casamentos de igreja | 004815941, itens 1 (1865 a 1912) e 6 (1943 a 1948) |
 | Teixeira, óbitos de igreja | 004815941, itens 8 (1792 a 1867), 9 (1867 a 1884), 10 (1884 a 1914) e 11 (tem 1916 e 1917) |
 | Teixeira, cartório | nascimentos de 1889 a 1931 e casamentos de 1890 a 1936 em 004116945; óbitos de 1889 a 1962 em 004116947, itens 7 a 17 |
 | Imaculada, cartório | nascimentos desde 1911 em 004965670; óbitos desde setembro de 1936 em 004965671 |
 | Patos, igreja | batismos de 1865 a 1920 em 004816012; casamentos desde novembro de 1884 em 004816015; óbitos em 004815938, com um buraco de 1850 a 1884 |
 
-1. **Não confie no rótulo do 004815941 e do 004815938.** O item 9 do primeiro aparece como casamentos de 1877 a 1884, mas são enterros de 1867 a 1884. O item 11 aparece como Patos, e o catálogo o dá como Teixeira. O item 23 do segundo aparece como 1867 a 1869, mas vai até dezembro de 1873.
+1. **Não confie no rótulo do 004815941 e do 004815938.** O item 9 do primeiro aparece como casamentos de 1877 a 1884, mas são enterros de 1867 a 1884. O item 11 aparece como Patos, e o catálogo o dá como Teixeira. O item 23 do segundo aparece como 1867 a 1869, mas vai até dezembro de 1873. O item 20 aparece como "Registros de Óbito paroquiais", mas as folhas abertas são de batismos da capela de Santa Maria Madalena, com os pais, o dia do nascimento e os padrinhos. Exemplo inventado: Benta Jatobá, nascida em 1851, não está no item 21, e sim no 20. As imagens 60 e 61 têm cadeado. Testado em 01/01/2027: imagens 7 a 59 pela transcrição, que troca muito os sobrenomes, e a 7 e a 32 na imagem.
 2. **A primeira imagem tem cadeado? Vá adiante.** No item 1 do 004815941, as sete primeiras estavam fechadas e as seguintes abriram. O mesmo aconteceu nos batismos do 004815939.
 3. **Anos que faltam em Teixeira:** batismos de dezembro de 1898 a setembro de 1906 (o catálogo diz que o volume 8 não foi filmado) e óbitos de cartório de 1903 a 1909. Nesse buraco, veja os óbitos de igreja do item 10.
 4. Nos casamentos de igreja de 1865 a 1867 há nome, idade, cor e testemunhas, **mas não os pais**. Os batismos dão os pais, o sítio e os padrinhos.
@@ -118,11 +136,41 @@ Exemplo inventado: a família sabe que Bento Jatobá nasceu em 5 de março de 19
 
 *Engana* porque o índice erra os sobrenomes: a busca pelo nome completo deu zero, e o registro existia. Ele pode ter sido feito mais de um ano depois do parto. De 1930 não apareceu nascimento nas buscas feitas, e isso não prova que o livro não exista. Testado em 30/12/2026, com conta grátis: as imagens abriram em casa, e um nascimento da década de 1920 deu os pais e os avós, confirmados por outros papéis. Dica de [IgorCifer](https://github.com/IgorCifer), no [PR 657](https://github.com/jotage0410/genealogia-brasil/pull/657).
 
+#### Uiraúna: casamentos de 1913 a 1930 com índice de noivos
+No mesmo [filme 004117329](https://www.familysearch.org/pt/search/film/004117329), o casamento civil dá os pais e a idade dos dois noivos. O cartório fez à mão um índice de casais, no começo de cada livro. Assim você vê anos de casamentos em poucas folhas.
+
+| Livro | Índice, imagens do filme | Assentos, imagens do filme |
+|---|---|---|
+| out/1913 a set/1922 | 1321 a 1327 | 1329 a 1408 |
+| set/1922 a fev/1923 | 1412 a 1417 | 1419 a 1471 |
+| fev/1923 a dez/1924 | 1477 a 1481 | 1483 em diante |
+| fev/1925 a fev/1930 | fechado | 1533 a 1550 |
+
+1. Abra o filme, com conta gratuita, e digite o número da imagem. A capa tem cadeado, e as outras folhas abrem.
+2. Procure no índice pelo noivo e pela noiva. Anote a folha ao lado do nome.
+3. Não achou o casamento? Procure o óbito dos filhos que morreram pequenos: `familysearch.org/pt/search/record/results?q.givenName=NOME DA MÃE&q.spouseGivenName=NOME DO PAI&q.filmNumber=004117329`. O óbito diz os pais e o sítio. De um filho para outro, a mãe pode aparecer com o sobrenome de casada ou com o de solteira.
+
+Exemplo inventado: num óbito de 1927 a mãe é "Rita Jatobá", igual ao marido. Em outro, de 1933, é "Rita Curió da Silva". O segundo leva ao casamento de uma irmã dela, com os pais das duas.
+
+*Engana* porque a tinta do índice de 1923 é fraca, e o pai pode ter os dois primeiros nomes trocados de um papel para outro. Muita gente casava só na igreja. **Nascimentos de dez/1922 a dez/1932:** todas as folhas vistas têm cadeado. **Igreja:** na [coleção católica da Paraíba](https://www.familysearch.org/search/collection/2177286) não há paróquia de Uiraúna. Há Sousa, com batismos até 1899 e casamentos até 1902, e Cajazeiras, com batismos até 1901 e casamentos até 1912. Testado em 01/01/2027, com conta grátis: índices de 1913 a 1924 e o livro de 1925 a 1930 lidos na imagem; dos outros, só algumas folhas. Dica de [IgorCifer](https://github.com/IgorCifer).
+
+### Uiraúna: o óbito que só aparece na busca pelos pais
+Serve para quem nasceu por volta de 1905, depois do fim dos livros de batismo de Sousa que estão no FamilySearch. O óbito dos anos 1980 dá a idade, onde nasceu, o estado civil, os pais e quem declarou.
+
+1. Abra `familysearch.org/pt/search/record/results?q.fatherGivenName=PAI&q.motherGivenName=MÃE&q.deathLikePlace=Uiraúna&f.collectionId=2015754`, com o primeiro nome do pai e o da mãe. Deixe o nome da pessoa em branco.
+2. Abra a imagem e leia tudo. Compare o **estado civil** e o sobrenome com o que você sabe do marido ou da mulher.
+3. Só depois procure o óbito do pai, que pode dizer os avós.
+
+Exemplo inventado: a busca por Bento Jatobá dá zero. A busca pelos pais, Simão e Rita, traz o óbito dele, de 1984.
+
+*Engana* porque o papel pode não dizer o nome do cônjuge. Vimos uma mulher "casada" anos depois da morte do homem que a árvore coletiva dava como marido: pode ser outra pessoa de mesmo nome. Quem declarou a morte e os filhos podem estar vivos: não copie. Testado em 01/01/2027, com conta grátis: três óbitos, de 1933 a 1989, foram lidos na imagem. Dica de [IgorCifer](https://github.com/IgorCifer).
+
 ### Sousa e a região de Uiraúna: batismos de 1876 a 1898 em um filme só
 
 O [filme 004016089](https://www.familysearch.org/pt/search/full-text/results?q.groupName=004016089), do FamilySearch, tem 830 imagens, com batismos de Sousa de 1876 a 1888 e de 1892 a 1898. Entram também capelas e altares da região de Uiraúna, então Belém. Diz os pais, os padrinhos e se eram solteiros ou casados.
 
 1. Na busca de texto completo, use `q.groupName=004016089`, sem o lugar.
+   Procura gente de Uiraúna? Busque `+Belem` nesse filme: vieram 40 folhas, com batismos feitos no Belém por um padre de lá. Veja as folhas vizinhas, porque a máquina também lê "Belém" errado. Há batismos em sítios, como Quixaba, no livro da matriz. Visto em 01/01/2027.
 2. Busque pela mãe, se o nome dela for raro. O do pai muda de um filho para outro.
 3. Abra cada folha e leia os padrinhos: costumam ser parentes.
 
@@ -160,6 +208,35 @@ Exemplo inventado: a lista traz o inventário de Bento Jatobá, de 1784, com Rit
 
 *Engana* porque são só os que a autora usou, menos de vinte: faltar ali não quer dizer que não exista. Testado em 30/12/2026: li a lista e os quadros. Não vi os inventários nem confirmei se continuam no fórum.
 
+### Pombal: livros da igreja de 1748 a 1902, abertos de casa
+Serve para gente do Piancó, das Piranhas, de Catolé do Rocha e de Brejo do Cruz, de antes de esses lugares terem freguesia própria. Os livros estão no [catálogo do FamilySearch](https://www.familysearch.org/pt/search/catalog/koha:593406), com conta grátis.
+
+| Livros | Anos |
+|---|---|
+| Batismos | 1748 a 1755, 1794 a 1796, 1829 a 1833, 1842 a 1902 |
+| Casamentos | 1817 a 1829, 1884 a 1900 |
+| Óbitos | 1825 a 1841 e 1879 a 1889, com buracos |
+
+1. Abra o catálogo e o filme do ano. Os batismos de 1748 a 1755 são a parte 5 do filme 004016090, com 77 fotos.
+2. Busque o sobrenome preso ao filme: `https://www.familysearch.org/pt/search/record/results?q.filmNumber=4016090&q.surname=SOBRENOME`. Tente também o [texto completo](https://www.familysearch.org/pt/search/full-text/results?q.groupName=004016090&q.text=%2BJatoba).
+3. Achou? Abra a foto e leia o assento inteiro. A transcrição fica ao lado.
+
+Exemplo inventado: Bento Jatobá morava perto de Catolé do Rocha em 1750, e não há livro de lá nessa época. O batismo do filho dele está em Pombal.
+
+*Engana:* os livros estão fora de ordem, a transcrição erra ano e nome, e não há casamento do século 18. Testado em 01/01/2027, de casa: a busca por sobrenome achou um batismo dos anos 1750, conferido na imagem. Os outros livros, só vi na lista.
+
+### Sertão de Pombal, 1700 a 1800: a família na tese que leu os livros de notas
+Serve para achar escritura, dote, procuração, testamento e herança de antes dos livros de igreja que sobraram, em Pombal, Piancó, Patu e Catolé do Rocha. Aparecem também famílias do Jaguaribe (CE), do Seridó (RN) e de Goiana (PE). Yan Bezerra de Morais usou os livros do 1º Ofício de Pombal na [tese da UFF, de 2023](https://www.historia.uff.br/academico/media/aluno/2471/projeto/YAN_-_Tese_-_Sert%C3%A3o_em_Movimento.pdf) e na [dissertação da UFRPE, de 2018](http://www.tede2.ufrpe.br:8080/tede2/handle/tede2/7573).
+
+1. Baixe os dois PDFs, grátis e sem cadastro. O texto se pesquisa.
+2. Passe todos os sobrenomes da família, com as grafias da época.
+3. Achou? Leia a nota de rodapé: ela dá o livro, a data e a folha do cartório.
+4. Peça a cópia ao cartório com esses dados.
+
+Exemplo inventado: Gaspar Sabiá e a mulher, Clara, só aparecem no batismo de um neto. A tese conta que em 1739 os dois deram um sítio em dote a uma filha, e cita livro e folha.
+
+*Engana* porque é o resumo do historiador: para provar parentesco, falta ver a folha. O mesmo nome serve para pai, filho padre e primo. Testado em 01/01/2027: os dois PDFs abriram e a busca por sobrenome trouxe escrituras e procurações. Não pedi cópia ao cartório.
+
 ## Presencial
 - **Arquivo Histórico Waldemar Bispo Duarte (FUNESC, João Pessoa):** acervo provincial, sesmarias, ofícios de câmaras municipais e jornais antigos. A ficha institucional está no [CONARQ](https://www.gov.br/conarq/pt-br/servicos-1/consulta-as-entidades-custodiadoras-de-acervos-arquivisticos-cadastradas/entidades-custodiadoras-no-estado-da-paraiba). As sesmarias dele estão fotografadas na internet (veja acima). Não fui presencialmente.
 - **Fóruns e arquivos do TJPB (comarcas do sertão e brejo):** inventários, testamentos e processos cíveis/criminais antigos. Não testei online.
@@ -184,7 +261,7 @@ Exemplo inventado: a lista traz o inventário de Bento Jatobá, de 1784, com Rit
 - **Almanaque de 1899 e listas municipais:** o livro repete a mesma grade de cargos (Prefeito, Sub-Prefeito, Conselheiros, Juiz, Tabeliães) em dezenas de cidades seguidas. Um trecho curto pode parecer da cidade vizinha; sempre volte no texto integral até o cabeçalho do município antes de atribuir o cargo a alguém. Além disso, o OCR do Internet Archive mistura duas colunas e troca letras (`r` por `n`, `u` por `n`, `f` por `w`), exigindo conferência no PDF original.
 
 ## Não serviu
-- Navegação por URL direta no FamilySearch com filtros de pais ou cônjuge frequentemente ignora os parâmetros; use a busca dentro de um filme ou abra a imagem.
+- Endereço pronto do FamilySearch com o nome dos pais ou do cônjuge: muitas vezes o site ignora esses campos. Veja se os nomes aparecem nos campos da busca antes de acreditar no resultado. Preso a um filme ou a uma coleção, como nos passos de Uiraúna acima, funcionou em 01/01/2027.
 - OCR/LLM local em manuscritos cursivos antigos do século XIX/XX tende a inventar nomes e datas. Use leitura visual cuidadosa do original e reserve OCR local apenas para livros impressos e relatórios digitais.
 
 ## Falta escrever

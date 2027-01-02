@@ -123,8 +123,9 @@ function htmlSabemos(n, c, pos) {
   const nivelH = raiz ? '' : `<div class="cartaoP nivelP t${n.ramo ?? 0}"><h4>${selo(k, n.ramo ?? 0)}${NIVEIS[k].rot}</h4><p>${T(ps.por_que || (pos ? NIVEIS : null)?.[k].diz || DE_LADO[k])}</p>${prova.length ? `<div class="provaP">${prova.slice(0, 3).map(miniDoc).join('')}</div>` : ''}
     ${parte('O que pesa contra', ps.contra)}${par ? parte(`Por que não está como ${porSexo(n, 'pai', 'mãe')} de ${T(nome(par >>> 1))}`, c.por_que_nao) : ''}${parte(k === 'certo' ? 'Papel para guardar' : 'O que falta', ps.falta)}
     ${pos ? `<p class="passoP">Isto vale para o passo entre ${T(primeiro(pos))} e ${eMulher(pos >>> 1) ? 'a filha' : 'o filho'}, ${T(nome(pos >>> 1))}.</p>` : ''}</div>`;
+  const esp = (c.espera || []).map(x => `<h5>${T(x.quem)}</h5>${x.o_que ? `<p>${T(x.o_que)}</p>` : ''}${x.desde || x.cobrar ? `<p class="passoP">${T([x.desde && `Pedido em ${x.desde}.`, x.cobrar && `Cobrar a partir de ${x.cobrar}.`].filter(Boolean).join(' '))}</p>` : ''}`).join('');
   const duv = [c.alerta, ...(c.duvidas || [])].filter(Boolean);
-  return bloco('Como sabemos', nivelH + (duv.length ? `<div class="cartaoP"><h4>${icone('duvidas')}O que ainda está em aberto</h4><ul>${duv.map(x => `<li>${T(x)}</li>`).join('')}</ul></div>` : '') + htmlCaminho(n, pos), 'sabP');
+  return bloco('Como sabemos', nivelH + (esp ? `<div class="cartaoP"><h4><i class="espP"></i>À espera de resposta</h4>${esp}</div>` : '') + (duv.length ? `<div class="cartaoP"><h4>${icone('duvidas')}O que ainda está em aberto</h4><ul>${duv.map(x => `<li>${T(x)}</li>`).join('')}</ul></div>` : '') + htmlCaminho(n, pos), 'sabP');
 }
 
 /* ---------- O que esta pessoa é de outra ---------- */
@@ -143,6 +144,11 @@ function htmlEntre(de, com) {
 }
 
 /* ---------- A ficha inteira ---------- */
+/* Quem tem mais de uma linha de pais (criação, sangue, um pai em dúvida) abre a página de cada uma daqui */
+function htmlPerspectivas(p) {
+  const l = p?.perspectivas || []; if (l.length < 2 || RECORTE) return '';
+  return `<section class="bl persP"><h3>Linhas de pais</h3><p>Cada linha tem uma página. Nesta: ${T(FAM.perspectiva)}.</p>${l.filter(o => o.nome !== FAM.perspectiva).map(o => `<a class="leva" href="${esc(encodeURIComponent(o.arquivo))}">${icone('arvore')}<span><small>Abrir a outra árvore</small>${T(o.nome)}</span>${icone('seta')}</a>`).join('')}</section>`;
+}
 function htmlImplexo(pos) {
   const p = PES.get(pos), outros = pos ? outrosLugares(pos) : []; if (!outros.length) return '';
   const l = p.mesmo_que && PES.has(p.mesmo_que) ? [p.mesmo_que, ...outros.filter(q => q !== p.mesmo_que)] : outros;
@@ -170,7 +176,7 @@ function htmlFicha(n, pos = n.pos || 0) {
   return cab + `<div class="corpo t${n.ramo ?? 0}">${htmlVida(vida)}${n.vivo ? '' : fichaOrigem(n.id)}${acoes(n, !vivo && lugaresDe(n, c, docs).length > 0)}
     ${vivo ? `<p class="notaP">${n.semNoticia ? 'Sem saber se a pessoa morreu' : 'De quem está vivo'}, a página só mostra o nome e a família.</p>` : ''}
     ${hist || hs.length ? `<section class="bl histP"><h3>${c.historia?.length ? 'História' : 'O que se sabe'}</h3>${hist}${outros.length ? `<p class="notaP">Nos papéis, também aparece como ${esc(outros.length > 1 ? outros.slice(0, -1).join('; ') + ' ou ' + outros.at(-1) : outros[0])}.</p>` : ''}${hs.map(h => `<button type="button" class="leva" data-hist="${esc(h.slug)}">${icone('historias')}<span><small>Ler a história inteira</small>${T(h.titulo)}</span>${icone('seta')}</button>`).join('')}</section>` : outros.length ? `<p class="notaP">Nos papéis, também aparece como ${esc(outros.join('; '))}.</p>` : ''}
-    ${pos ? htmlImplexo(pos) : ''}${htmlFamilia(n, c)}${GENTE.size > 2 ? campoEntre(n) : ''}${vivo ? '' : htmlFatos(c) + htmlDocs(docs) + htmlSabemos(n, c, pos)}
+    ${htmlPerspectivas(p)}${pos ? htmlImplexo(pos) : ''}${htmlFamilia(n, c)}${GENTE.size > 2 ? campoEntre(n) : ''}${vivo ? '' : htmlFatos(c) + htmlDocs(docs) + htmlSabemos(n, c, pos)}
     <div class="peP">${c.id ? `<a class="leva" href="https://www.familysearch.org/pt/tree/person/details/${encodeURIComponent(c.id)}" target="_blank" rel="noopener noreferrer">${icone('pessoa')}<span>Abrir a ficha no FamilySearch</span>${icone('seta')}</a>` : ''}<button type="button" class="leva impr" data-imprimir>${icone('imprimir')}<span>Imprimir esta ficha</span></button></div></div>`;
 }
 /* Quem falta descobrir também tem ficha: diz o que se anotou e de onde partir */

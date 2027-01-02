@@ -22,8 +22,8 @@ jobs:
         run: python3 -m unittest discover -s testes -p "teste_*.py"
       - name: Teste da árvore em HTML
         run: python3 -m unittest discover -s ferramentas/arvore -p "teste_*.py"
-      - name: Um lado só da família, e primos no mesmo andar da árvore
-        run: node --test ferramentas/arvore/testes/testa_recorte.mjs ferramentas/arvore/testes/testa_sobrinhos.mjs
+      - name: Um lado só da família, primos no mesmo andar e ordem das histórias
+        run: node --test ferramentas/arvore/testes/testa_recorte.mjs ferramentas/arvore/testes/testa_sobrinhos.mjs ferramentas/arvore/testes/testa_ordem_historias.mjs
       - name: Teste da árvore no navegador (Playwright)
         run: |
           npm --prefix /tmp/pw-arvore install --no-save playwright@1.61.1

@@ -1,0 +1,26 @@
+# O único script que precisa de pacote de fora. Instalar leva minutos, por isso só roda quando ele muda.
+name: Tinta que atravessa a folha
+
+on:
+  pull_request:
+    paths:
+      - ferramentas/tinta_que_atravessa.py
+      - testes/teste_tinta_que_atravessa.py
+      - .github/workflows/tinta.yml
+
+permissions:
+  contents: read
+
+jobs:
+  tinta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Testes com opencv e numpy
+        run: |
+          python3 -m venv /tmp/tinta
+          /tmp/tinta/bin/pip install --quiet opencv-python-headless==4.12.0.88
+          /tmp/tinta/bin/python -m unittest discover -s testes -p "teste_tinta_que_atravessa.py"

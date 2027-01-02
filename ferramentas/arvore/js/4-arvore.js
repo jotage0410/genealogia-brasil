@@ -158,7 +158,7 @@ const arvore = {
     const { pos, w, h } = q, c = this.C.get(pos), tr = ramo(pos), x = -w / 2, y = -h / 2, fora = S('g', { class: 'pes' });
     if (q.tipo === 'falta') { fora.append(S('g', { class: 'cel vaga', 'data-pos': pos, 'data-ch': q.ch, 'aria-hidden': 'true' }, S('rect', { class: 'alvo', x, y, width: w, height: h, rx: 10 }), S('text', { class: 'duvida', x: 0, y: 6, 'font-size': 17, 'text-anchor': 'middle' }, '?'))); return fora; }
     const vivo = oculto(pos), raiz = pos === 1, e = S('g', { class: `cel t${tr} n-${c.nivel}`, 'data-pos': pos, 'data-ch': q.ch, role: 'button', tabindex: -1, 'aria-label': rotuloFala(pos) }), mi = S('g', { class: 'mi' });
-    mi.append(S('rect', { class: `casa n-${c.nivel}`, x: x + .6, y: y + .6, width: w - 1.2, height: h - 1.2, rx: 12 }));
+    mi.append(S('rect', { class: `casa n-${c.nivel}${esperaDe(pos).length ? ' esp' : ''}`, x: x + .6, y: y + .6, width: w - 1.2, height: h - 1.2, rx: 12 }));
     const cabe = w - 24, q12 = medeAnos(anos(PES.get(pos)), cabe - (vivo || raiz ? 0 : 14), 12), an = q12.l, sobra = h - 23 - an.length * 14, ret = retratoDe('p' + pos), rh = Math.min(50, sobra), dx = ret ? rh * .75 + 8 : 0; let m = medeNome(nome(pos), cabe - dx, raiz ? 17 : 14.5, 9, 3); while (m.l.length * m.f * 1.17 > sobra && m.f > 9) m = medeNome(nome(pos), cabe - dx, m.f - .5, 9, 3); // com retrato, o nome fica ao lado dele
     const t = S('g', { class: 'txt' }), ya = h / 2 - 12 - Math.max(0, an.length - 1) * 14;
     if (ret) t.append(retratoSVG(ret, x + 10, y + 10, rh * .75, rh));
@@ -509,7 +509,7 @@ const arvore = {
   /* ---------- Legenda ---------- */
   legenda() {
     const casa = (x, w, n) => `<rect x="${x}" y="3" width="${w}" height="14" rx="3.5" class="casa n-${n}"/>`, fig = h => `<svg class="casaL t4" viewBox="0 0 30 20" aria-hidden="true">${h}</svg>`;
-    return `<ul>${['provado', 'certo', 'provavel', 'familia', 'pista', 'falta'].map(n => `<li>${casaPequena(n, 4)}${NIVEIS[n].rot}</li>`).join('')}</ul><ul class="tint">
+    return `<ul>${['provado', 'certo', 'provavel', 'familia', 'pista', 'falta'].map(n => `<li>${casaPequena(n, 4)}${NIVEIS[n].rot}</li>`).join('')}${legendaEspera()}</ul><ul class="tint">
       <li>${fig(`<rect class="capsula" x=".5" y=".5" width="29" height="19" rx="6"/>${casa(3, 11, 'provado')}${casa(16, 11, 'provado')}`)}Casal, com o ano do casamento</li>
       <li>${fig('<g class="deLado"><rect class="folhaL" x="2.5" y="3.5" width="25" height="13" rx="4"/></g>')}Parente de lado</li></ul><ul class="tint cores">${RAMOS_SIM.map(r => `<li class="t${r}"><i></i>${esc(RAMOS[r].nome)}</li>`).join('')}</ul>`;
   },

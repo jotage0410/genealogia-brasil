@@ -67,6 +67,14 @@ class Diario(unittest.TestCase):
         for i, achou in enumerate(("homônimo descartado; achei o batismo", "só o casamento de 1880")):
             self.assertNotIn("sem teste", self.anotar(onde=f"filme 471000{i}", como="busca", li="", resultado=achou), achou)
 
+    def test_frase_que_o_guia_manda_anotar_e_zero(self):
+        frases = ("não está no livro", "Não estava neste livro", "não deu para ver", "não localizado", "não localizei", "não foi encontrado", "não foram localizados", "não existe ali")
+        for i, zero in enumerate(frases):
+            self.assertIn("sem teste", self.anotar(onde=f"filme 485000{i}", como="busca", li="", resultado=zero), zero)
+        self.assertIn(f"achou em 0 de {len(frases)}", self.roda("placar"))
+        for i, achou in enumerate(("não está claro o nome do avô, mas é o batismo dele", "não foi batizado ali, e sim em casa: achei o assento")):
+            self.assertNotIn("sem teste", self.anotar(onde=f"filme 486000{i}", como="busca", li="", resultado=achou), achou)
+
     def test_zero_sem_teste(self):
         for i, zero in enumerate(("não achei", "0", "00", "não encontrado", "sem resultado", "não apareceu", "ninguém")):
             self.assertIn("sem teste", self.anotar(onde=f"filme 480000{i}", como="busca", li="", resultado=zero), zero)

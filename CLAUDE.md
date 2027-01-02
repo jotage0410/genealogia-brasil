@@ -133,6 +133,12 @@ Sempre diga:
 
 Árvore on-line e índice são pista. Nome igual não é a mesma pessoa. Detalhes em `metodos/02-prova.md`.
 
+**Leitura não é suposição.** Nome só conta como lido quando as letras estão ali, e não porque "devia ser" aquele.
+- Leia ampliado e tente derrubar a própria leitura: que outros nomes cabem nas mesmas letras?
+- A leitura que prova um parentesco pede outra, às cegas, por quem não sabe o nome esperado.
+- Não deu para ler? Escreva `[...]`. Ficha, índice e árvore de outra pessoa não completam o nome.
+- Nome que só viria desse papel, e que não se lê, **não entra na árvore** nem em página da família. O que a família lembra segue com o nível dela. O passo a passo está em `metodos/06-leitura-de-documentos.md`.
+
 ## Todo dia
 
 - Achado vai para a proposta do ramo, com link, palavras exatas e nível.

@@ -95,6 +95,15 @@ def _converter_ansel(texto):
 
 
 TIPO_NOME = {"married": "casad", "maiden": "solteir"}
+# A dúvida da data fora do padrão: com o ponto da abreviatura, por extenso ou em português
+PREFIXOS_GED = (
+    ("ABT", r"ABT|ABOUT|CIRCA|CA|C|CERCA DE|POR VOLTA DE"),
+    ("EST", r"EST|ESTIMATED"),
+    ("CAL", r"CAL|CALCULATED"),
+    ("BEF", r"BEF|BEFORE|ANTES DE"),
+    ("AFT", r"AFT|AFTER|DEPOIS DE|AP[ÓO]S"),
+    ("BET", r"BET|BETWEEN|ENTRE"),
+)
 
 
 def _limpar_nome_ged(valor):
@@ -110,7 +119,9 @@ def parse_data_ged(texto):
     if not raw:
         return None, None, ""
     up = raw.upper()
-    m_bet = re.match(r"^(?:BET\s+.*?(\d{4}).*?AND|FROM\s+.*?(\d{4}).*?TO)\s+.*?(\d{4})", up)
+    for padrao, formas in PREFIXOS_GED:
+        up = re.sub(rf"^(?:{formas})\b\.?\s*(?=\w)", f"{padrao} ", up)
+    m_bet = re.match(r"^(?:BET\s+.*?(\d{4}).*?(?:AND|\bE\b)|FROM\s+.*?(\d{4}).*?TO)\s+.*?(\d{4})", up)
     if m_bet:
         a1, a2 = int(m_bet.group(1) or m_bet.group(2)), int(m_bet.group(3))
         return max(a1, a2), None, f"entre {a1} e {a2}"
@@ -163,17 +174,30 @@ def _qualificador_antes(texto, inicio):
     )
     if re.search(r"antes\s+de\s+$", antes):
         return "BEF "
-    if re.search(r"(?:depois\s+de|após)\s+$", antes):
+    if re.search(r"(?:depois\s+de|após|a\s+partir\s+de)\s+$", antes):
         return "AFT "
     if re.search(r"(?:(?:por volta|cerca)\s+de|c\.)\s+$", antes):
         return "ABT "
     return ""
 
 
+def _faixa_dita(texto, ano=None):
+    """(primeiro, último) ano de "1880 ou 1885" e de "década de 1880", no começo do texto. None quando não é isso, ou quando o ano da ficha é outro."""
+    t = monta.MORREU.sub("", texto)
+    ou, decada = monta.OU.match(t), monta.DECADA.match(t)
+    if not ou and not decada:
+        return None
+    de, ate = sorted((int(ou[1]), int(ou[2]))) if ou else (int(decada[1] + "0"), int(decada[1] + "9"))
+    a = monta.ano_de(ano)
+    return (de, ate) if de < ate and (a is None or de <= a <= ate) else None
+
+
 def para_data_ged(data=None, ano=None, texto=None):
     """Converte data brasileira / texto do kit para formato GEDCOM, sem fabricar data exata."""
     txt = str(texto or "")
     s = str(data or "").strip()
+    if re.match(r"(?:entre|após|(?:antes|depois|por volta|cerca) de) ", s, re.I):  # a importação guarda assim o casamento "antes de 12/05/1880"
+        txt, s = s, ""
     # Quando o campo estruturado 'data' está preenchido, a data é exata: nunca aplica prefixo do texto.
     if s:
         m = re.search(r"\b(\d{1,2})/(\d{1,2})/(\d{4})\b", s)
@@ -186,6 +210,9 @@ def para_data_ged(data=None, ano=None, texto=None):
             ms, a = int(m_my.group(1)), int(m_my.group(2))
             if 1 <= ms <= 12:
                 return f"{NUM_MES_GED[ms]} {a}"
+    faixa = _faixa_dita(txt, ano)
+    if faixa:
+        return "BET {} AND {}".format(*faixa)
     # Só aproveita DD/MM/AAAA do texto se não houver 'ano' ou se o ano da data bater com 'ano'.
     if txt:
         m = re.search(r"\b(\d{1,2})/(\d{1,2})/(\d{4})\b", txt)
@@ -220,6 +247,8 @@ def _anos_para_ged(texto_anos):
         return "", "", False
     # as contas abaixo leem "12/3/1890" e "3/1890": passa a data por extenso para número
     low = DATA_POR_EXTENSO.sub(lambda m: "/".join(filter(None, (m[1], str(_mes(m[2])), m[3]))), t.lower())
+    # "nasceu em 1880 ou 1885" é o mesmo que "nasceu entre 1880 e 1885"
+    low = re.sub(r"\b(nasceu|nascid[oa]|batizad[oa]|morreu|faleceu|falecid[oa])\s+(?:em\s+)?(\d{4})\s+ou\s+(\d{4})\b", r"\1 entre \2 e \3", low)
     if re.match(r"^(?:citad[oa]|casad[oa]|casou|vivia)\b", low):
         return "", "", False
 
@@ -743,8 +772,12 @@ def importar(caminho_ged, para_nomes=None, para_arvore=None, raiz_id=None, subst
                         outro_id = fam["wife"] if fam["husb"] == pid else fam["husb"]
                         outro = pessoas.get(outro_id)
                         if outro and outro_id not in vivos_ids:
-                            onde = f" em {fam['casamento']['lugar']}" if fam["casamento"]["lugar"] else ""
-                            fatos.append({"ano": fam["casamento"]["ano"], "data": fam["casamento"]["data"], "texto": f"Casa com {outro['nome']}{onde}.", "lugar": None, "docs": []})
+                            cas = fam["casamento"]
+                            onde = f" em {cas['lugar']}" if cas["lugar"] else ""
+                            # "antes de 1880" vai na frase e na data: o ano sozinho pareceria certo
+                            duvida = cas["texto"] if re.match(r"(?:entre|antes de|depois de|por volta de) ", cas["texto"]) else ""
+                            quando = f" {duvida}{',' if onde else ''}" if duvida else ""
+                            fatos.append({"ano": cas["ano"], "data": cas["data"] or duvida or None, "texto": f"Casa com {outro['nome']}{quando}{onde}.", "lugar": None, "docs": []})
                 if (
                     _tem_obito_confirmado(p.get("morte"))
                     and p["morte"].get("ano")

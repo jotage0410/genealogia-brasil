@@ -48,6 +48,18 @@ Serve quando você tem um batismo com o nome certo e os pais certos, mas falta p
 
 *Engana* quando o padre não anotava: margem vazia não quer dizer que a pessoa não casou. A nota traz só o nome do cônjuge, sem os pais dele. Ela fica entre dois assentos, então confira de qual batismo é. E o livro pode ser cópia, sem as notas do original. Testado em 31/12/2026, num livro de batismos de 1912 a 1916 de uma paróquia do sul de Minas: a nota estava na margem do batismo procurado, e a transcrição automática do FamilySearch trouxe só o começo dela, sem o nome do cônjuge.
 
+### Nota entre as linhas do batismo: o livro e a folha do casamento dos pais
+Serve para achar o casamento religioso dos pais, e por ele os avós, quando o índice não traz o casal. A nota da seção de cima fala do casamento da criança. Esta fala do casamento dos pais dela.
+
+1. Abra a imagem do batismo de um filho, de preferência um dos mais velhos. Amplie a margem e o espaço entre as linhas, em cima do nome do pai.
+2. Procure uma anotação curta, às vezes a lápis, como "Cas. 3.112 15.5.72". Ela quer dizer: casamento, livro 3, folha 112, dia 15/05/1872. Um "v" depois da folha é o verso.
+3. No FamilySearch, abra o livro de casamentos da mesma igreja e daqueles anos, e vá pulando imagens até a folha.
+4. No casamento, olhe de novo entre as linhas. Pode haver outras notas, como a morte e as datas de cópias tiradas depois.
+
+**Exemplo inventado:** no batismo de Rita Curió, de 1875, há "Cas. 3.112" em cima do nome do pai. No livro 3, folha 112, está o casamento de Bento Curió, com os nomes dos pais dos dois noivos.
+
+*Engana* porque a nota é de outra pessoa, feita décadas depois. No teste, livro, folha e dia bateram, mas outra nota, no casamento, não batia com os registros da época: confira cada uma em outro papel. E muito batismo não tem nota nenhuma. Testado em 01/01/2027, em um livro do Rio Grande do Sul: o índice não dava o casamento, e a nota levou à folha certa. Dica de [marciomsantos-pmw](https://github.com/marciomsantos-pmw), na issue [1415](https://github.com/jotage0410/genealogia-brasil/issues/1415).
+
 ## Abreviações e palavras
 
 | No papel | Quer dizer |
@@ -99,6 +111,19 @@ Serve para quem tem na mão um assento de morte italiano do século 19: dá para
 
 Trocar um pelo outro transforma um irmão em filho. Desenhe antes de concluir.
 
+**Filha ou irmã? Faça a conta duas vezes.** Serve quando um livro de família diz que uma mulher era filha de um casal e a data ou a herança não combina.
+
+1. Procure o casamento de um descendente dela com um descendente do casal.
+2. Leia o grau no fim do assento.
+3. Desenhe as duas linhas e conte os passos de cada lado, primeiro como se ela fosse filha, depois como se fosse irmã.
+4. Veja qual das duas dá o grau do papel.
+
+Exemplo inventado: o livro diz que Rita é filha de Ana Jatobá. Um neto de Rita casa com uma neta de Ana, "dispensados no terceiro gráo". Se Rita fosse filha de Ana, seria segundo com terceiro. Se as duas eram irmãs, é terceiro igual. Eram irmãs.
+
+**"Duplicado"** quer dizer dois casais em comum, e não um. "Terceiro gráo duplicado": dois dos quatro casais de bisavós se repetem dos dois lados. Se a sua árvore só mostra um, falta achar o outro.
+
+*Engana* porque alguns padres escreviam só o grau mais longe: veja se o mesmo padre escreve "segundo com terceiro" em outros assentos. Testado em 31/12/2026 e 01/01/2027, em assentos dos séculos 18 e 19 do Ceará: duas dispensas fecharam com a árvore, uma delas duplicada, e uma terceira mudou um parentesco que dois livros repetem.
+
 **O processo pode provar o que o livro da igreja não diz.** Serve quando a avó troca de sobrenome em cada papel ou o casamento antigo não traz o sobrenome da família.
 1. Procure o processo de qualquer neto ou bisneto do casal, não só o do seu antepassado. A árvore de cima é a mesma.
 2. Leia do começo ao fim: pedido, testemunhas, árvore e cópias dos assentos.
@@ -115,6 +140,16 @@ python3 ferramentas/parentesco.py casais
 O primeiro diz se o antepassado comum já está na árvore. Se não está, mostra quem pode ser irmão de quem, e de quem falta achar os pais. O segundo passa a árvore inteira: quem casou com parente, e em que casamento transcrito há um grau que ninguém seguiu.
 
 **Exemplo inventado.** No casamento de Bento Jatobá e Rita Curió, de 1875: "dispensados no segundo gráo de consanguinidade". São primos-irmãos, então o pai ou a mãe dele era irmão do pai ou da mãe dela. O pai de Bento é Manoel Jatobá, e a mãe de Rita é Anna Jathobá. O casamento de Anna diz que ela é filha de Simão Jatobá e Thereza Sabiá, os pais de Manoel. Pronto: são os avós dos dois, e Rita ganhou uma geração.
+
+**O grau pode confirmar o que só um livro de genealogia diz.** Serve quando o livro impresso, como a *Genealogia Paulistana*, dá os pais do seu antepassado, mas a folha do casamento dele sumiu.
+
+1. Liste os casamentos de todos os filhos dele, não só o da sua linha. Procure "dispensados" e "consanguinidade".
+2. No livro impresso, ache os pais do outro noivo e conte a distância até o casal em comum.
+3. O grau bate? Anote o livro e a dispensa juntos. Não bate? Desconfie do livro.
+
+Exemplo inventado: o livro diz que Bento Jatobá é filho de Rita Curió, e o casamento de Bento não existe mais. Em 1820, um filho dele casa com a filha de João Curió, "dispensados do terceiro gráo de consanguinidade". No livro, João é sobrinho de Rita. Os noivos são filhos de primos-irmãos: terceiro grau. Fecha.
+
+*Engana* porque o parentesco pode vir por outro lado da família, e dispensa de afinidade não é de sangue: leia a palavra "consanguinidade" na imagem. Sozinho, não prova. Testado uma vez, em Itapetininga, São Paulo, num casamento de 1819 lido na imagem, em 01/01/2027: o grau bateu.
 
 **Pai incógnito: o grau aponta a família dele.** Quando o filho de pai incógnito casava com parente do pai, também precisava de licença. O processo pode calar o nome do pai e mesmo assim dizer o grau, com palavras como "consanguinidade illicita". Serve quando batismo, casamento e óbito não dizem quem era o pai.
 
@@ -175,6 +210,31 @@ Exemplo inventado: o batismo de Bento Jatobá está numa imagem coberta de azul,
 
 *Engana* porque não abre imagem com cadeado, e não se deve tentar: imagem fechada é no [centro FamilySearch](03-familysearch-buscar.md#porta-fechada). O endereço é interno do site e pode mudar sem aviso; se parar de funcionar, volte ao visor e tente ler aproximando a imagem. Testado em 30/12/2026, numa imagem aberta de um livro de batismos de 1925 da Diocese de Registro (SP): no visor o realce cobria os três assentos da página, e pela foto sozinha os três ficaram legíveis.
 
+## Ler não é supor: como tentar derrubar a própria leitura
+
+Em letra antiga, tinta fraca ou borrão, quem já sabe o nome esperado acaba "vendo" esse nome. Um nome suposto vira pessoa, e a pessoa ganha pais e avós que nunca existiram.
+
+1. **Amplie antes de ler.** Foto da tela inteira não serve para conferir nome.
+2. **Leia sem olhar a resposta.** Ficha da paróquia, índice e árvore de outra pessoa ficam fechados até a transcrição acabar.
+3. **Dê uma nota a cada nome, e não ao papel inteiro:** **claro** (dá para apontar cada letra), **parcial** (parte das letras; diga quais) ou **ilegível**.
+4. **Procure outras leituras.** Para cada nome, escreva pelo menos uma alternativa que caiba nas mesmas letras e compare com a mesma letra em outra palavra da página.
+5. **Releia outro dia, ou com outro leitor, às cegas.** `python3 ferramentas/verificar.py reler "NOME"` dá o pedido sem a resposta.
+6. **As leituras discordam?** Vale a dúvida, não a mais bonita. Escreva as duas.
+7. **Compare com a ficha só no fim.** Ela pode apoiar um nome parcial, e então a prova é "parcial, com apoio da ficha". Ela não transforma ilegível em lido.
+
+| Nota do nome | Até onde pode ir |
+|---|---|
+| claro, em duas leituras, uma delas às cegas | pode ser provado, se o papel diz o parentesco |
+| parcial, com outro papel independente que diz o mesmo | provável |
+| parcial, só com ficha, índice ou árvore de apoio | pista |
+| ilegível | nada: por esse papel a pessoa não entra |
+
+**Exemplo inventado.** No casamento de 1690 lê-se "filho de M... Jat...". A árvore da internet diz Manoel Jatobá. Às cegas, outro leitor escreve "M[...] Jat[...]". Manoel, Miguel e Mathias cabem nas mesmas letras. O pai fica como pista, e não como Manoel Jatobá provado.
+
+*Engana* quando os dois leitores são o mesmo programa: podem errar igual. Nome que segura um ramo inteiro pede os olhos de uma pessoa, ou um segundo papel.
+
+Testado em 01/01/2027, em 94 papéis de igreja dos séculos 16 a 19, relidos na imagem por agentes de IA, às cegas. De 158 pessoas, 148 estavam como provadas; com a regra, ficaram 126. Um casamento anotado como dia 20, igual ao das árvores da internet, dizia "vuyto" (oito). E, em seis casos, o nome apagado estava legível em outro papel da mesma família, quase sempre o de um irmão: procure esse papel antes de desistir.
+
 ## Letra muito inclinada: endireite a imagem
 Serve quando a foto está nítida, mas a letra é tão deitada que nem você nem a transcrição automática leem. Antes de achar que a página está espelhada ou perdida, incline a imagem para o lado contrário.
 
@@ -224,11 +284,72 @@ Exemplo inventado: numa página de 1888 só se vê uma mancha clara. Depois da c
 
 *Engana* de quatro jeitos:
 - Não traz de volta a tinta que sumiu.
-- Mancha pequena e letra do verso também escurecem e parecem traço.
+- Mancha pequena e letra do verso também escurecem e parecem traço. Para a letra do verso, veja [tinta que atravessou a folha](#tinta-que-atravessou-a-folha-separe-os-dois-lados).
 - Junto da borda escura do livro, a letra some. Leia esse pedaço na foto original.
 - Só funciona se o site deixar o programa ler a foto. Não deixou? Não force.
 
 Testado em 31/12/2026, no navegador do aplicativo do Claude, em fotos do [BrasilisGen](../fontes/brasilisgen.md): num livro de óbitos de 204 fotos, as páginas fracas ficaram cinza com o contraste comum, e a maior parte voltou a dar leitura com a conta. Não testado no FamilySearch.
+
+## Tinta que atravessou a folha: separe os dois lados
+
+Serve para página de livro antigo em que a escrita do outro lado passou pelo papel e as duas se cruzam. Contraste não resolve, porque escurece as duas. Mas o outro lado da mesma folha também foi fotografado: dá para virar essa foto no espelho, encaixar uma na outra e ver, traço por traço, de que lado a tinta é mais forte. Só tem a foto desta página, e ela é colorida? Vá para o [canal vermelho](#só-a-foto-desta-página-e-colorida-use-o-canal-vermelho).
+
+1. Ache a foto do outro lado. Em livro aberto, com duas páginas por foto: a **página da esquerda** tem o verso na foto **anterior**; a **da direita**, na foto **seguinte**.
+2. Baixe as duas no maior tamanho que o site der.
+3. Anote o retângulo da página que você quer ler, sem a borda escura **e sem pedaço da página vizinha**, que tem outro verso: esquerda, topo, direita e base, em pontos da foto.
+4. Rode:
+
+```
+uv run --no-project --with opencv-python-headless --with numpy \
+  python ferramentas/tinta_que_atravessa.py FOTO.jpg VERSO.jpg 1200,280,2450,2250 SAIDA.png 1,5
+```
+
+5. Veja a nota do encaixe. De 0,5 para cima, a folha é a certa. **Abaixo de 0,25, a folha é outra** ou falta folha no livro: não use a imagem. Entre as duas, a tinta pode só ter atravessado pouco: confira se o laranja é mesmo a letra da outra foto, no espelho.
+6. Leia a saída ao lado da foto original. Preto é desta página, laranja claro é do outro lado, marrom é onde as duas têm a mesma força.
+
+Exemplo inventado: num batismo de 1809, o nome do padrinho está embaixo de uma linha do verso, e só se lê "Gaspar". Com os lados separados, lê-se "Gaspar Imbuia".
+
+*Engana* de quatro jeitos:
+- No marrom o programa não sabe de quem é a tinta. Não complete a palavra por ele.
+- Borrão e mancha de água que passaram o papel aparecem dos dois lados com a mesma força.
+- Traço fino desta página, em cima de traço grosso do outro lado, pode sair claro. Confira na original antes de dizer que uma letra não existe.
+- Livro com folha solta, perdida ou fotografada duas vezes quebra a regra da foto vizinha. A nota baixa avisa; tente a foto seguinte ou a de antes.
+
+Anote a leitura como imagem tratada, e guarde a foto original junto.
+
+Testado em 01/01/2027 num livro de casamentos do século XVIII, de microfilme, do [BrasilisGen](../fontes/brasilisgen.md). Em 20 páginas, a folha certa deu nota de 0,37 a 0,85 (só uma folha ficou abaixo de 0,5), e a errada, no máximo 0,18. Nomes que estavam cobertos pelo verso deram leitura; alguns continuaram sem dar, e página muito apagada continuou apagada. Não testado em foto colorida nem no FamilySearch.
+
+### Só a foto desta página, e colorida? Use o canal vermelho
+Serve para o mesmo problema, quando falta a foto do outro lado da folha ou o encaixe deu nota baixa. Só funciona com **foto colorida**.
+
+Toda foto colorida é a soma de três: uma vermelha, uma verde e uma azul. A tinta que vazou costuma ser marrom, e a da frente, quase preta. Na parte vermelha, que se chama canal vermelho, o marrom fica claro e o preto continua escuro.
+
+1. Baixe a foto no maior tamanho que o site der e trabalhe numa cópia.
+2. Peça ao Claude para salvar o código abaixo como `limpar_verso.py` e rodar: `python3 limpar_verso.py foto.jpg limpa.png`. Ele precisa dos mesmos dois pacotes do programa de cima, `opencv-python-headless` e `numpy`.
+3. Ainda sobra letra do verso? Baixe `claro` para .72. Sumiu letra da frente? Suba para .85.
+4. Leia as duas fotos lado a lado e confirme cada nome na original.
+
+```python
+import cv2, numpy as np, sys
+
+foto = cv2.imread(sys.argv[1])
+papel = np.dstack([
+    cv2.medianBlur(cv2.morphologyEx(foto[..., c], cv2.MORPH_CLOSE,
+                                    np.ones((25, 25), np.uint8)), 51)
+    for c in range(3)]).astype(np.float32)
+letra = np.clip(foto / np.maximum(papel, 1), 0, 1).astype(np.float32)
+cinza = .75 * letra[..., 2] + .25 * letra[..., 1]  # quase só o vermelho
+cinza = cv2.bilateralFilter(cinza, 7, .12, 3)
+escuro, claro = .38, .78
+saida = np.clip((cinza - escuro) / (claro - escuro), 0, 1)
+cv2.imwrite(sys.argv[2], (saida * 255).astype(np.uint8))
+```
+
+Exemplo inventado: num casamento de 1821, a margem parece dizer "Be?to Ja?obá", com riscos do verso por cima. Na foto limpa os riscos clareiam, e lê-se "Bento Jatobá".
+
+*Engana* de três jeitos. Não traz de volta papel furado nem tinta que sumiu. Se a tinta da frente também é marrom, ela clareia junto. E pode apagar traço fino e fazer uma letra parecer outra: a prova é sempre a foto original.
+
+Testado em 01/01/2027, em seis fotos coloridas de um livro de casamentos de igreja da Bahia, de 1819 a 1822, no Internet Archive. Antes só dava para ler parte das margens. Com a foto ampliada e limpa, deu para ler todas as margens e a maior parte do texto. Três páginas de tinta muito pesada continuaram com trechos sem leitura. Parte do ganho veio de ampliar a foto, e não só da limpeza. Dica de [felipefjo](https://github.com/felipefjo), na issue [1303](https://github.com/jotage0410/genealogia-brasil/issues/1303).
 
 ## Varrer um livro inteiro pela coluna da margem
 
@@ -258,6 +379,27 @@ Testado em 29/12/2026, num livro de óbitos de colônia de 1819 a 1821: 66 pági
 Exemplo inventado: você procura Jacinto, nascido por volta de 1840. Em 60 imagens são 12 telas. Numa delas aparece "Jacintho" na tira da imagem 37, e só essa é lida inteira, para conferir os pais.
 
 *Engana* porque há muitos meninos com o mesmo nome (confira sempre os pais no assento), o nome é pequeno numa tela cheia e passa batido (releia a tela antes de avançar), e "não vi" não prova que não está. Testado em 29/12/2026, num livro de batismos português do começo do século 19, no [Digitarq](https://digitarq.arquivos.pt): 60 imagens vistas em 12 telas, e o assento procurado apareceu, confirmado pelos nomes dos pais. Dica de [erickrusty](https://github.com/erickrusty), no [PR 642](https://github.com/jotage0410/genealogia-brasil/pull/642).
+
+**A margem não ajuda? Leia só a primeira linha de cada assento.** Serve quando a margem está vazia, cortada ou traz um nome comum demais. No século 19 a primeira linha do batismo costuma dizer a criança, o pai e a mãe.
+
+1. Confira em três ou quatro páginas que o padre segue essa ordem. Use só fotos que o site deixa baixar, e só do livro de que precisa. Nada de programa que baixa tudo sozinho: [os termos do FamilySearch](03-familysearch-buscar.md#antes-os-termos-do-site) não aceitam.
+2. Peça ao Claude um programa pequeno que endireite a foto, ache o vão em branco antes de cada assento, corte a primeira linha e junte 60 linhas numa folha, cada uma com o número da foto.
+3. **Antes de confiar, conte.** Em cinco ou seis páginas, compare o número de assentos com o de linhas cortadas.
+4. Leia as folhas e abra a página inteira só quando os pais baterem.
+
+Exemplo inventado: o batismo de Bento Jatobá, num livro de 260 fotos e uns 4 mil assentos, aparece na folha 31 de 70.
+
+*Engana* porque página torta e lombada escura fazem o programa pular assentos sem avisar. No primeiro teste, em sete páginas contadas à mão, faltavam 19 de 49; endireitar a página antes de cortar resolveu quase tudo. Sem essa conta, não escreva "não está no livro". Testado em 31/12/2026, em dois livros da mesma paróquia, com fotos abertas: dois batismos achados.
+
+**Uma página por foto? O texto muda de lado.** Nos livros portugueses do [Digitarq](https://digitarq.arquivos.pt), cada foto pode trazer uma página só. Na página da direita, o texto fica no meio da imagem; na da esquerda, fica encostado à esquerda. Quem corta a tira sempre no mesmo lugar perde metade do livro, e página cheia parece página em branco.
+
+1. Em cada foto, ache onde o texto começa e corte a partir dali.
+2. O nome está colado na costura e a tira não se lê? Corte o bloco de texto inteiro e amplie.
+3. Antes de pular as "em branco", abra duas ou três e confira.
+
+Exemplo inventado: num livro de 48 fotos, as tiras de 24 saem vazias. Você abre a foto 2 e lá está o fim do casamento de Bento Jatobá, que começou na foto 1.
+
+*Engana* porque a borda preta do filme parece tinta para um programa: conte como texto só a parte clara com letras. Testado em 01/01/2027, em três livros de casamento de 1860 a 1862, 48 fotos: com o corte fixo, páginas cheias passaram por vazias; com o bloco inteiro, os 13 casamentos foram lidos. Dica de [rarf](https://github.com/rarf).
 
 ## Quando há dois livros do mesmo ato
 
@@ -289,6 +431,15 @@ Exemplo inventado: o casamento de Bento Jatobá e Rita Curió foi numa segunda, 
 - **O calendário era outro.** A conta vale para Brasil, Portugal e Espanha depois de outubro de 1582. A Inglaterra só mudou em 1752 e a Rússia, em 1918.
 
 Dica de [gustafonciuu](https://github.com/gustafonciuu), na [issue 20](https://github.com/jotage0410/genealogia-brasil/issues/20), testada em duas datas do mesmo casal. Nós refizemos a conta do exemplo.
+
+**Folhinha ou calendário sem o ano?** Calendário de armazém, de paróquia ou de cooperativa às vezes conta a história de uma fazenda ou de uma família, e a foto corta o ano. Dá para achar pela grade dos dias:
+
+1. Veja em que coluna caiu o dia 1º de janeiro.
+2. Veja um dia de **março**: ele separa o ano bissexto do comum.
+3. Rode os dois: `python3 ferramentas/datas.py semana terça 01/01 --de 1990 --ate 2020` e `python3 ferramentas/datas.py semana domingo 02/03 --de 1990 --ate 2020`. O ano é o que está nas duas listas.
+4. Apareceu a Páscoa ou outra festa que muda de dia? Use para confirmar.
+
+Exemplo inventado: a folhinha da Fazenda Jatobá tem 1º de janeiro na terça e 2 de março no domingo. Entre 1990 e 2020, só 2008 serve. O texto foi escrito muito depois dos fatos: vale como lembrança impressa, e não como registro. Testado em 01/01/2027, em um calendário.
 
 ## Assentos paroquiais em latim: detalhes que mudam a filiação
 Serve ao ler batismos e casamentos católicos europeus em latim, nos séculos XVIII e XIX. Pequenas marcas gramaticais e assinaturas evitam erros de filiação e separações falsas de pessoas.
@@ -352,3 +503,15 @@ Transcreva e separe o que a pessoa viu, o que ouviu contar e o que acha. Depois 
 *Engana:* nome próprio raro sai trocado (um apelido virou outra palavra). Confira cada nome com quem falou. Sotaque forte e barulho pioram. No Windows e no Linux há versões prontas na página do projeto (não testei).
 
 Testado em 31/12/2026, num Mac com chip M4: um áudio de WhatsApp de cerca de um minuto saiu em poucos segundos, quase todo certo.
+
+**O áudio pode já estar no FamilySearch.** Serve para ouvir um parente ou genealogista da família que já morreu: alguém gravou e pôs nas Recordações da ficha de um antepassado.
+
+1. Na ficha do antepassado, abra a aba **Recordações** ("Memories") e veja se há cartão de áudio. Olhe também a ficha dos pais e a dos avós dele.
+2. No menu de três pontos do áudio, use **Download**.
+3. Transcreva no próprio computador, como acima.
+4. Passe de novo só os trechos com nomes, sem dar à máquina dica de nome. Saiu igual? Dá para confiar mais.
+5. Confira cada data num papel.
+
+*Exemplo inventado:* numa gravação de 1988, a professora Clara Curió conta que o avô casou "na Vila do Ipê, no ano da seca". O livro de casamentos de lá traz o casal em 1877.
+
+*Engana:* quem fala repete o que os livros da família dizem, então áudio e livro contam como uma prova só. Ele pode citar gente viva: não copie esses trechos. Testado em 01/01/2027, num áudio de 20 minutos: uma data que ele dizia estava certa no livro impresso, e a filiação de uma pessoa foi contrariada por um batismo.

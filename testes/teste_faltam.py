@@ -123,6 +123,11 @@ class Faltam(unittest.TestCase):
         self.assertEqual(self.item(self.le(self.bento(), diario=[busca(procurei="Bento Jatobá", anos="1840-1850", resultado="não achei")]), 2, "nascimento")["situacao"], "nunca", "outros anos")
         self.assertEqual(self.item(self.le(self.bento(), diario=[busca(procurei="óbito de Bento Jatobá", resultado="erro, fora do ar")]), 2, "óbito")["situacao"], "metade")
 
+    def test_frase_que_o_guia_manda_anotar_nao_e_achado(self):
+        for resultado, falta, quer in (("não está no livro", "", "zero"), ("não localizado", "", "zero"), ("não foi encontrado", "", "zero"), ("não deu para ver", "abril a agosto de 1901", "metade")):
+            i = self.item(self.le(self.bento(), diario=[busca(procurei="batismo de Bento Jatobá", anos="1900-1902", falta=falta, resultado=resultado)]), 2, "nascimento")
+            self.assertEqual(i["situacao"], quer, i["frase"])
+
     def janela(self, fato, *pessoas, pos=2):
         i = self.item(self.le([ficha(1, "Clara Jatobá", vivo=True), *pessoas]), pos, fato)
         return i["de"], i["ate"], faltam.quando(i)
@@ -151,6 +156,13 @@ class Faltam(unittest.TestCase):
         self.assertEqual(self.janela("casamento", *avo({"ano": 1895, "texto": "antes de 1895"}, {"ano": 1950}), pos=4)[:2], (1880, 1901))
         self.assertEqual(self.janela("casamento", *avo({"ano": 1895, "texto": "entre 1870 e 1895"}, {"ano": 1950}), pos=4)[:2], (1884, 1901))
 
+    def test_casamento_com_limite_abre_o_periodo(self):
+        for data, quer in (("antes de 1899", (1879, 1899)), ("entre 1890 e 1899", (1890, 1899)), ("depois de 12/05/1899", (1899, 1919)), ("por volta de 1899", (1894, 1904)),
+                           ("12/05/1899", (1899, 1899)), (None, (1899, 1899))):
+            with self.subTest(data=data):
+                casa = ficha(2, "Bento Jatobá", 1870, 1950, fatos=[{"ano": 1899, "data": data, "texto": "Casa com Rita Curió."}])
+                self.assertEqual(self.janela("casamento", casa)[:2], quer)
+
     def test_achado_de_outra_pessoa_da_mesma_linha_nao_vale(self):
         for procurei, resultado, quer in (("batismos: Bento Jatobá; Rita Curió", "achei Rita Curió, imagem 12", "metade"), ("batismos: Bento Jatobá, Rita Curió, Tomé Umbu", "achei o de Rita Curió", "metade"),
                                           ("batismos: Bento Jatobá; Rita Curió", "achei Bento Jathobá, imagem 12", "achado"), ("batismos: Bento Jatobá; Rita Curió", "não achei", "zero"),
@@ -159,6 +171,14 @@ class Faltam(unittest.TestCase):
                 i = self.item(self.le(self.bento(), diario=[busca(procurei=procurei, anos="1900-1902", resultado=resultado)]), 2, "nascimento")
                 self.assertEqual(i["situacao"], quer, i["frase"])
                 self.assertEqual("Confira se esta foi achada" in i["frase"], quer == "metade")
+
+    def test_grafias_da_mesma_pessoa_nao_sao_varias_pessoas(self):
+        for procurei, quer in (("batismos: Bento Jatobá; Bento Jathobá", "achado"), ("Bento Jatobá, Bento Jatubá, Bento Jatobbá", "achado"), ("batismos: Bento Jatobá; Bento Jathobá; Rita Curió", "metade")):
+            i = self.item(self.le(self.bento(), diario=[busca(procurei=procurei, anos="1900-1902", resultado="achei, imagem 12")]), 2, "nascimento")
+            self.assertEqual(i["situacao"], quer, procurei)
+        casal = [ficha(1, "Clara Jatobá", vivo=True), ficha(2, "Bento Jatobá", 1901, 1970), ficha(3, "Rita Curió", 1905, 1980)]
+        r = self.le(casal, diario=[busca(procurei="casamentos: Bento Jatobá; Rita Curió", resultado="achei, imagem 4")])
+        self.assertEqual(self.item(r, 2, "casamento")["situacao"], "achado", "os dois noivos")
 
     def test_casamento_vale_pelo_nome_de_um_dos_dois(self):
         casal = [ficha(1, "Clara Jatobá", vivo=True), ficha(2, "Bento Jatobá", 1901, 1970), ficha(3, "Rita Curió", 1905, 1980)]
@@ -237,6 +257,13 @@ class Faltam(unittest.TestCase):
         casamento = papel(arquivo="1898_casamento_bento-jatoba.jpg", ano="1898", tipo="casamento", pessoas="Bento Jatobá|Rita Curió", lido="imagem")
         texto_com_papel = "\n".join(faltam.resumo(faltam.da_lista((bento, rita), indice=[casamento], hoje=2026)))
         self.assertIn("casamento   1 de 1 em casa", texto_com_papel)
+
+    def test_ano_mais_ou_menos_na_lista_e_no_indice(self):
+        r = faltam.da_lista([nomes.linha("Rita Curió", nasceu="c1880"), nomes.linha("Tomé Vivo", nasceu="c1960")], hoje=2026)
+        self.assertEqual(([p["nome"] for p in r["pessoas"]], r["vivos"], r["sem_data"]), (["Rita Curió"], 1, 0))
+        batismo = {"arquivo": "batismo.jpg", "tipo": "batismo", "pessoas": "Rita Curió", "ano": "c1870", "lido": "imagem"}
+        acha = lambda ano: len(faltam.do_indice(["Rita Curió"], "nascimento", [batismo], ano, ano))
+        self.assertEqual((acha(1872), acha(1905)), (1, 0), "o batismo de c1870 não é de quem nasceu em 1905")
 
     def test_sem_arvore_usa_a_lista_de_nomes(self):
         linhas = [nomes.linha("Bento Jatobá", nasceu="1870", morreu="1930", lugares="Vila do Ipê, BA", pais="Tomé Jatobá e Ana Ipê"), nomes.linha("Rita Curió", nasceu="1880"),

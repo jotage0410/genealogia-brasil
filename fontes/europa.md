@@ -36,7 +36,7 @@ Testou um deles com um nome? Conte em uma issue o que voltou. É o que mais falt
 | [Censo de 1918, Universidade de Graz](https://albanischevolkszaehlung.uni-graz.at/de/quellen-und-daten/) | Explicação e dados do mesmo censo | abriu |
 
 ## Alemanha
-Passo a passo: [Renânia do Norte-Vestfália](../metodos/11-imigrantes.md#alemanha-renânia-do-norte-vestfália), [Hesse Renano](../metodos/11-imigrantes.md#alemanha-hesse-renano-da-aldeia-ao-livro-da-igreja), [Mosela e Sarre](../metodos/11-imigrantes.md#alemanha-mosela-e-sarre-listas-de-quem-emigrou), [livros de famílias da região de Trier](../metodos/11-imigrantes.md#alemanha-região-de-trier-os-índices-dos-livros-de-famílias-das-aldeias) e [o resto do país](../metodos/11-imigrantes.md#alemanha-o-resto-do-país).
+Passo a passo: [Renânia do Norte-Vestfália](../metodos/11-imigrantes.md#alemanha-renânia-do-norte-vestfália), [Hesse Renano](../metodos/11-imigrantes.md#alemanha-hesse-renano-da-aldeia-ao-livro-da-igreja), [Mosela e Sarre](../metodos/11-imigrantes.md#alemanha-mosela-e-sarre-listas-de-quem-emigrou), [cartório do Hunsrück e do Mosela](../metodos/11-imigrantes.md#alemanha-cartório-de-1798-em-diante-no-hunsrück-e-no-mosela-com-imagem), [livros de famílias da região de Trier](../metodos/11-imigrantes.md#alemanha-região-de-trier-os-índices-dos-livros-de-famílias-das-aldeias) e [o resto do país](../metodos/11-imigrantes.md#alemanha-o-resto-do-país).
 
 | Fonte | O que tem | 30/12/2026 |
 |---|---|---|
@@ -47,6 +47,7 @@ Passo a passo: [Renânia do Norte-Vestfália](../metodos/11-imigrantes.md#aleman
 | [CompGen](https://compgen.de/) | A associação que mantém o GenWiki e outras bases | navegador |
 | [Grabsteine](https://grabsteine.genealogy.net/) | Fotos de lápides, por cemitério | navegador |
 | [Casamentos da Renânia](https://www.landesarchiv-nrw.de/digitalisate/Abt_Rheinland/PA_3102/PA_3102_01.html) | Segunda via do registro civil, de 1874/76 a 1899, em foto. O que vem depois só se vê na sala de leitura, em Duisburg | abriu |
+| [APERTUS, arquivos da Renânia-Palatinado](https://apertus.rlp.de/) | Cartório do Hunsrück e do Mosela desde 1798, sem conta, com imagem de parte dos livros. Tem também um banco de emigrantes. [Como usar](../metodos/11-imigrantes.md#alemanha-cartório-de-1798-em-diante-no-hunsrück-e-no-mosela-com-imagem) | abriu (01/01/2027) |
 | [Arcinsys](https://arcinsys.hessen.de/) | Catálogo dos arquivos de Hesse | navegador |
 | [Arquivo de Hesse](https://landesarchiv.hessen.de/) | O arquivo do estado | abriu |
 | [LAGIS, registro civil de Hesse](https://www.lagis-hessen.de/de/subjects/intro/sn/pstr) | Nascimentos, casamentos e óbitos | não abriu |
@@ -168,6 +169,7 @@ Passo a passo: [por onde começar](../metodos/11-imigrantes.md#espanha-por-onde-
 | Fonte | O que tem | 30/12/2026 |
 |---|---|---|
 | [Livros de igreja do País Basco](https://www.artxibo.euskadi.eus/webartxi00-container/es/ad53aArchivoHistoricoWar/sacramentales/maintSimple?locale=es) | Batismo, casamento e óbito por sobrenome, nas dioceses de Bilbao, San Sebastián e Vitoria | abriu |
+| [Catálogo do Arquivo Foral de Bizkaia](https://apps.bizkaia.eus/ARIT/) | Processos, escrituras, famílias, comércio e câmaras da Biscaia, com resumo de cada documento. [Passo a passo](../metodos/11-imigrantes.md#espanha-biscaia-gente-comum-no-catálogo-do-arquivo-foral) | testado em 31/12/2026 |
 | [Arquivo Histórico do País Basco](https://www.artxibo.euskadi.eus/) | A página principal | abriu |
 | [Arxius en Línia](https://arxiusenlinia.cultura.gencat.cat/) | Arquivos da Catalunha | navegador |
 | [Arquivos da Andaluzia](https://www.juntadeandalucia.es/cultura/archivos/) | A rede de arquivos da região | abriu |
@@ -279,6 +281,7 @@ Comece pelo [Portale Antenati](../metodos/11-imigrantes.md#itália-descobrir-o-c
 | [Cemety](https://cemety.lv/) | Sepulturas | abriu |
 
 ## Lituânia
+O que cada site faz: [fontes da Lituânia](lituania.md). Passo a passo: [nomes da cidade e onde abrir o livro](../metodos/11-imigrantes.md#lituânia-nomes-da-cidade-e-onde-abrir-o-livro).
 
 | Fonte | O que tem | 30/12/2026 |
 |---|---|---|

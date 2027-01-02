@@ -85,7 +85,9 @@ Exemplo inventado: Bento Jatobá casou com Rita Curió em Natal por volta de 189
 *Engana* o título "[1870-1782]": a descrição diz 1870 a 1872. Os anos são os dos títulos, e pode haver outras falhas dentro dos livros. São Gonçalo do Amarante e Macaíba não estão lá. Dica de [Mp455](https://github.com/Mp455), na issue [1055](https://github.com/jotage0410/genealogia-brasil/issues/1055).
 
 ### Santo Antônio: livros do cartório só na busca de Imagens
-O catálogo não mostra os livros do cartório de Santo Antônio, e parece que não há nada online. Há: óbitos de 1949 a 2014 (livros C-08 a C-15, sem 1998 a 2004), casamentos de 1949 a 1954 e alguns nascimentos. Serve para quem viveu em Santo Antônio e arredores, como Lagoa d'Anta, que foi do município até 1962. Conta grátis.
+O catálogo não mostra os livros do cartório de Santo Antônio, e parece que não há nada online. Há: óbitos de 1949 a 2014 (livros C-08 a C-15, sem 1998 a 2004), casamentos de 1949 a 1954 e alguns nascimentos. Serve para quem viveu em Santo Antônio e arredores. Lagoa d'Anta, ali perto, foi de [Nova Cruz](#nova-cruz-casamentos-de-1887-a-1909-e-de-1917-a-1924) até 1962. Conta grátis.
+
+**Santo Antônio já teve outro nome:** foi Padre Miguelinho de 30/12/1943 a 23/12/1948 ([IBGE](https://biblioteca.ibge.gov.br/visualizacao/dtb/riograndedonorte/santoantonio.pdf)). Em papel desses anos, procure pelos dois.
 
 1. Vá em **Pesquisa**, **Imagens**. No lugar, escolha "Santo Antônio, Rio Grande do Norte, Brasil (Município, 1948 - Atual)" e clique em **Pesquisar**. A lista mostra cada livro com os anos.
 2. Os livros não têm índice: abra o dos anos certos e folheie.
@@ -94,6 +96,23 @@ O catálogo não mostra os livros do cartório de Santo Antônio, e parece que n
 Exemplo inventado: Bento Jatobá morreu em Santo Antônio em 1975. O catálogo não mostra livro de óbito. Na busca de Imagens aparece o livro C-11, de 1973 a 1983, e o óbito está lá.
 
 *Engana* o lugar "Santo Antônio (1890 a 1943)": traz só três livros de casamento. Não há livro de 2015 em diante. Os batismos de dezembro de 1941 a maio de 1944 (itens 8 e 9 do filme) têm cadeado. Visto em 30/12/2026: a lista tinha 23 grupos de imagens; nenhum óbito do cartório foi lido, só os anos que cada livro diz cobrir.
+
+### Nova Cruz: casamentos de 1887 a 1909 e de 1917 a 1924
+Serve para famílias de Nova Cruz e de Lagoa d'Anta, que fez parte do município até 1962. No FamilySearch, com conta grátis, há dois livros de casamentos da igreja com imagem aberta:
+
+| Anos | Onde está | O que traz |
+|---|---|---|
+| Janeiro de 1887 a janeiro de 1909 | grupo de imagens (DGS) 008163615, item 4, com 109 imagens | Na mesma página, um assento diz os pais dos noivos e outro não |
+| 1917 a 1924 | grupo de imagens (DGS) 008163624, item 2, com 167 imagens | No assento lido, os pais dos dois noivos. A letra é muito deitada para a esquerda |
+
+1. Abra **Pesquisa**, **Texto completo**. Preencha "Número do grupo de imagens (DGS)" e um sobrenome da região. Abra qualquer resultado.
+2. No alto da imagem, escolha o item da tabela e folheie. Os nomes dos noivos ficam na margem.
+
+**Exemplo inventado:** Bento Jatobá casou com Rita Curió em 1895, e o assento não diz os pais. O casamento da filha deles, em 1919, repete os dois nomes e confirma o casal.
+
+**Onde pedir o papel do cartório:** Lagoa d'Anta virou município em 11/05/1962, separada de Nova Cruz ([IBGE](https://biblioteca.ibge.gov.br/visualizacao/dtb/riograndedonorte/lagoadanta.pdf)). Para antes disso, pergunte em Nova Cruz.
+
+*Engana* porque a transcrição automática erra muito no livro de 1917 a 1924: zero na busca não prova nada. Testado em 31/12/2026: li na imagem um assento de cada livro. Não folheei os livros inteiros nem testei os cartórios.
 
 ### Caicó: os livros antigos estão em "Diocese de Caicó"
 Os livros de igreja mais antigos do Seridó não aparecem quando se procura pela cidade. Serve para ler na imagem casamentos e batismos de antes de 1850. No FamilySearch, [Imagens, Diocese de Caicó](https://www.familysearch.org/pt/records/images/search-results?place=10307492), havia 123 volumes da paróquia de Sant'Ana. Entre eles, casamentos de 1788 a 1809 e batismos de 1803 a 1805.
@@ -141,6 +160,26 @@ Há livros mais novos na [lista do lugar](https://www.familysearch.org/pt/record
 - Não vi óbitos da igreja de Mossoró do século XIX nessa lista.
 
 Testado em 31/12/2026, de casa, com conta grátis: busquei nos livros 1, 2, 4, 5 e 6, e li cinco casamentos na imagem, nos livros 1 e 2. O livro 3 eu só vi na lista.
+
+### Luís Gomes: casamentos e batismos da paróquia, de 1921 a 1936
+A paróquia de Senhora Santana, de Luís Gomes, tem livros abertos no FamilySearch. Serve para famílias da divisa com a Paraíba: nos casamentos aparecem noivos de Sousa, de São João do Rio do Peixe, de Belém (hoje Uiraúna) e de Pau dos Ferros. O assento de casamento costuma dizer a idade e os pais dos noivos.
+
+| Livro | Anos | Número do grupo |
+|---|---|---|
+| Casamentos | 1921 a 1936, 366 imagens | 106795295 |
+| Batismos | 1921 a 1924 | 106795182 |
+| Batismos | 1924 a 1927; a lista diz 90 imagens, que devem ser só as abertas | 106795183 |
+| Batismos | 1928 a 1931, 404 imagens, quase todas com cadeado | 106795184 |
+
+1. Com a conta grátis aberta, abra [Imagens, Luís Gomes](https://www.familysearch.org/pt/records/images/search-results?place=8117911) e clique no número do grupo.
+2. As duas primeiras imagens do livro de casamentos têm cadeado. Clique duas vezes em uma página sem cadeado.
+3. Escreva o número da imagem na caixa do alto. Para se localizar: 1924 começa na 84, 1925 na 103, 1926 na 127, 1927 na 139 e 1928 perto da 170.
+4. **Abra só as imagens ímpares.** Elas mostram a página da esquerda inteira e, no canto, a margem da página da direita, com o nome dos noivos. Assim se folheia um ano na metade do tempo. Achou o nome? Abra a imagem seguinte.
+5. Clique em **Transcrição** para ler ao lado, e confira na imagem.
+
+Exemplo inventado: Bento Jatobá casou com Rita Curió em 1926. Da imagem 127 em diante, a margem da 133 mostra "Bento Jatobá e Rita Curió". O assento, na 134, diz os pais dos dois.
+
+*Engana* porque a busca por texto dá zero falso: um prenome escrito com clareza em uma folha não veio na busca presa ao livro. Folheie. Algumas páginas do meio têm cadeado: anote o número para ver num centro do FamilySearch. Os batismos chegam a 1931: quem nasceu de 1917 em diante e não tem óbito conta como vivo. Testado em 01/01/2027: casamentos lidos de outubro de 1923 a dezembro de 1928. **O "Número de imagens" da lista engana:** ele conta só as que abrem. O livro de batismos de 1928 a 1931 aparece com 2, mas tem 404, e as outras têm cadeado: ficam para um centro do FamilySearch. Para saber o total, abra o livro e olhe a caixa do número da imagem. A lista pula dos casamentos de 1936 para os de 1944. Dos outros livros de batismo, só vi a lista. Dica de [IgorCifer](https://github.com/IgorCifer).
 
 ### Seridó: livros de famílias que copiam os assentos
 [Velhas Famílias do Seridó](https://archive.org/details/velhas-familias-do-serido), de Olavo de Medeiros Filho, 1981, no Internet Archive, grátis. Traz doze famílias do Rio Grande do Norte e da Paraíba, de 1700 a cerca de 1850, com cópia de batismos, casamentos, óbitos e trechos de inventários. Serve para subir de um casamento de 1820 ou 1830 até quem povoou a região, e para conferir assento difícil de ler.
@@ -190,9 +229,18 @@ Exemplo inventado: Bento Curió casou em Icapuí em 1897, e ninguém acha o bati
 
 *Engana* porque a máquina corta e troca nomes: vimos "Maria" virar "veia". Zero não prova ausência: tente só um sobrenome, ou outra grafia. "Faça sua busca novamente" é erro do site, e não zero: repita mais tarde. E nome igual do outro lado da divisa ainda precisa de um papel que ligue os dois, como o casamento que diga de onde o noivo era. Testado em 31/12/2026, com conta grátis, em casa: a busca trouxe batismos e casamentos de Mossoró, e um batismo do livro de 1860 a 1876 foi lido na imagem.
 
+## São José de Mipibu: inventários on-line na UFRN
+O [repositório do LABIM/UFRN](https://repositoriolabim.cchla.ufrn.br) tem a coleção "Inventários e Partilhas" do 1º Cartório de São José de Mipibu: dez pastas, da 3 à 12, de 1870 a 1930, com 206 PDFs (originais sob guarda do LABRE/UFRN). Grátis, sem login. Serve para achar viúva, filhos e genros.
+
+1. Busque "Inventários e Partilhas" e abra a pasta dos anos que interessam.
+2. Na **pasta 6** (1890 a 1895), leia o resumo: traz inventariante e inventariado de boa parte dos processos.
+3. Nas **outras pastas** o resumo não traz nomes, e o PDF só tem um código, como "P10V13-1922". Abra a primeira página de cada um: quase sempre diz quem morreu e quem fez o inventário.
+4. Achou o sobrenome? Siga no PDF até a lista de herdeiros.
+
+**Exemplo inventado:** a busca por "Bento Jatobá" dá zero. Na primeira página de um PDF da pasta 10 está "Rita Curió, inventariante, Bento Jatobá, inventariado".
+
+*Engana* porque a busca do site lê só o resumo: zero nela não prova nada. A primeira página também não traz os herdeiros, e em alguns processos ela é uma petição difícil de ler. Testado em 01/01/2027: abri a primeira página dos PDFs de todas as pastas, menos parte da 6, que li pelo resumo. Um PDF de 1921 não abriu. Não li os processos inteiros.
+
 ## Falta escrever
 - Arquivo público do estado, cartórios, dioceses e jornais.
 - As outras cidades. É do Rio Grande do Norte? Uma linha já ajuda.
-
-## São José de Mipibu: inventários on-line na UFRN
-O [repositório do LABIM/UFRN](https://repositoriolabim.cchla.ufrn.br) tem a coleção "Inventários e Partilhas" do 1º Cartório de São José de Mipibu, com pastas vistas de 1870 a 1930 (originais sob guarda do LABRE/UFRN). Grátis, sem login. Busque "Inventários e Partilhas", abra a pasta e leia o resumo, que traz inventariante e inventariado. Exemplo inventado: procurar "Bento Jatobá" como inventariado. Testado em 30/12/2026. Quando engana: a busca lê só o resumo, não o manuscrito; nome ausente do resumo pode estar no PDF.

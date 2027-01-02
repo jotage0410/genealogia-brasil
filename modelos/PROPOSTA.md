@@ -8,7 +8,7 @@
 - Registro: (tipo, lugar, data, link, livro e folha)
 - Palavras exatas: 
 - Papel de cada pessoa: 
-- Lido em: imagem, transcrição, só índice ou livro
+- Lido em: imagem, transcrição (feita por gente), transcrição automática, só índice ou livro
 - Pesa contra: 
 - Recorte: `evidencias/`
 

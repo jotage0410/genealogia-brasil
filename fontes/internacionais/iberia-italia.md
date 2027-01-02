@@ -45,6 +45,29 @@ Use a naturalidade de um casamento no Brasil para identificar o município. No c
 | [State Archives of Salerno — Conscription lists](https://assa.cultura.gov.it/vistadb/listeleva.php) | serviço militar, fundos e séries, nascimentos | italiano | respondeu |
 | [State Archives of Salerno — Family history research](https://archiviodistatosalerno.cultura.gov.it/ricerche/ricerche-anagrafiche) | árvores e famílias, fundos e séries, registro civil, serviço militar | italiano | respondeu |
 
+### Susegana, Treviso: planilha com pai e mãe
+O [GeneaIndex](https://sites.google.com/view/geneaindex/elenco-comuni/Susegana) é uma planilha aberta, sem conta, com nascimentos, óbitos e casamentos de Susegana, de 1874 a 1941, com buracos. Serve para achar todos os filhos de um casal de uma vez.
+
+1. Abra a página e entre na planilha.
+2. Nas abas "Nascite-Alfabetico" e "Morti-Alfabetico", procure o sobrenome. Teste com uma e com duas letras: Rossi e Rosi.
+3. Separe as linhas com o mesmo pai e a mesma mãe. Anote o ano e o número do ato.
+4. Abra o livro daquele ano no FamilySearch e leia o ato.
+
+Exemplo inventado: "Jatobá Bento, 1890, ato 12, pai Jatobá Simão, mãe Curió Rita" leva ao ato 12 de 1890.
+
+*Engana* porque faltam anos inteiros: os óbitos começam em 1900, e não vi casamentos antes de 1910. Alguns atos não trazem os pais, e na aba de óbitos há datas que aparecem como número. É índice: confira na imagem. A planilha chega a 1941: quem nasceu há menos de 110 anos e não tem óbito conta como vivo, e não se copia. Testado em 31/12/2026: quatro nascimentos já lidos na imagem estavam certos.
+
+### Pordenone: casamentos de Fontanafredda, Vigonovo e Nave
+Nilo Pes montou as famílias dessas paróquias a partir dos casamentos, desde o século 16. Há também gente de Sacile e Caneva. O [livro em PDF](https://nilopes.altervista.org/matrimoni/Matrimoni_di_cinque_secoli.pdf) é grátis e sem conta. Serve para ligar casais e filhos antes do registro civil italiano de 1871.
+
+1. Abra o PDF e procure o sobrenome com Ctrl+F.
+2. Não veio? O título de cada família tem as letras separadas por espaço. Procure pelo nome do genro ou da nora.
+3. A abreviação "sp." quer dizer que casou. Leia o ano e o nome do pai do noivo, e procure a família dele no mesmo livro.
+
+Exemplo inventado: "Rita, 1790, sp. 1812 Bento Jatobá di Simone" diz que Rita casou em 1812 com Bento, filho de Simone.
+
+*Engana* porque é transcrição do autor, e não o registro. Tem falhas, e não estar ali não prova nada. As partes recentes podem ter gente viva: não copie. Testado em 31/12/2026, com um casal achado.
+
 ## Portugal
 
 | Fonte | O que procurar | Idioma | Acesso ao endereço |

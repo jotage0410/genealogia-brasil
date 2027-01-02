@@ -88,6 +88,18 @@ O sítio da família não está no mapa nem na lista do IBGE? O Serviço Geológ
 
 **O que testei, em 29/12/2026:** baixei um relatório da Bahia e li o anexo. A busca do site mostrou perto de 220 itens da Bahia, da Paraíba e do Piauí, 184 do Ceará, 168 de Pernambuco, 160 do Rio Grande do Norte, 102 de Alagoas e 74 de Minas. De Sergipe não veio nenhum. A conta inclui algum item repetido. Dica de [olucasfarias](https://github.com/olucasfarias), no [PR 617](https://github.com/jotage0410/genealogia-brasil/pull/617).
 
+## Fazenda ou córrego sem mapa: o nome do posto de saúde e da escola
+A família cita uma fazenda, e o nome não está no mapa. Muita fazenda virou comunidade, e o posto de saúde ou a escola rural ficou com o nome dela. Serve para saber em que município de hoje ela fica.
+
+1. Procure na internet o nome do lugar, entre aspas, com "posto de saúde", "escola municipal" ou "comunidade" e o nome da região.
+2. Achou? Veja de que município é o posto.
+3. Descubra a quem aquele lugar pertencia no ano que interessa: `python3 ferramentas/lugar.py "CIDADE, UF" --ano 1920`.
+4. Confirme com um papel da época. Em Minas e em outros estados, o [recenseamento de 1920](../fontes/nacional.md) lista o dono da terra e o nome da propriedade.
+
+**Exemplo inventado:** a família fala na "Fazenda Jatobá". Há um posto de saúde "Jatobá" no município do Ipê, que em 1920 era distrito de Vila do Cedro. O registro de 1920 se procura nos dois.
+
+*Engana:* o mesmo nome se repete em vários municípios, e lugar pequeno pode não ter posto nem escola. Zero aqui não prova nada. Testado em 30/12/2026, em um caso de Minas: o lugar bateu com o recenseamento de 1920. Num segundo caso, em 01/01/2027, não veio nada.
+
 ## A lista oficial: todo distrito do Brasil, com município e comarca
 
 Em 1938, uma lei mandou cada estado publicar a lista das suas comarcas, municípios e distritos, e só mudar essa lista de cinco em cinco anos ([Decreto-Lei 311/1938](https://www2.camara.leg.br/legin/fed/declei/1930-1939/decreto-lei-311-2-marco-1938-351501-publicacaooriginal-1-pe.html), art. 16). O IBGE juntou todas em dois livros, que estão de graça na internet:

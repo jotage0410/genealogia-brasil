@@ -33,6 +33,8 @@ POS_MORTE_OK = re.compile(r"(morr|falec|óbito|obito|enterr|sepult|invent[áa]ri
 # O registro do neto traz os avós mesmo já mortos, e nem sempre o papel avisa. Só o parentesco puro passa:
 # "avó materna e madrinha" ou "avó, testemunha" diz que ela estava lá, e aí a data é contradição.
 SO_AVO = re.compile(r"(?:[oa]s?\s+)?(?:bis|tris|tatar|tetr|pent|hex|hept|oct|non)?av[ôóo]s?(?:\s+(?:patern|matern)[oa]s?)?(?:\s+d[aeo]s?\s+(?:batiz(?:ad|and)|registr(?:ad|and)|noiv|crian[çc])\w+)?", re.I)
+# "Citado como pai" diz que a pessoa só dá nome à filiação: o papel do filho adulto traz o pai já morto, seja ele qual for.
+SO_CITADO = re.compile(r"(?:s[óo]\s+)?citad[oa]s?\s+como\s+(?:[oa]s?\s+)?(?:pais?|m[ãa]es?)(?:\s+(?:del[ea]s?|d[aeo]s?\s+\w+))?", re.I)
 CITA_AVOS = ("nascimento", "batismo", "certidão", "certidao", "casamento")
 TITULAR_NASC = re.compile(r"^(?:[oa]\s+|quem\s+(?:foi\s+)?)?(?:nasceu|registrad|batizad|nascid|rec[ée]m|beb[êe]|crian[çc]a)", re.I)
 TITULAR_OBITO = re.compile(r"^(?:[oa]\s+|quem\s+(?:foi\s+|j[áa]\s+)?)?(?:morreu|faleceu|falecid|finad|defunt|mort|enterrad|sepultad)", re.I)
@@ -60,6 +62,28 @@ def data_exata(texto):
         return datetime.date(int(m.group(3)), int(m.group(2)), int(m.group(1)))
     except ValueError:
         return None
+
+
+def _nascimento_irmao(irm):
+    """Não confundir casamento e óbito com a data de nascimento."""
+    for campo in ("anos", "nota"):
+        texto = str(irm.get(campo) or "").strip()
+        prefixo = r"(?:nasceu em |nascid[oa] em )" + ("?" if campo == "anos" else "")
+        m = re.match(prefixo + r"(\d{1,2}/\d{1,2}/\d{4})\b(?!\s*\?)", texto, re.I)
+        if m and data_exata(m[1]):
+            return data_exata(m[1])
+
+
+def _registro_tardio_confere(doc, nascimento, ano):
+    """Só dispensar a diferença de anos com um titular e data completa idêntica."""
+    if not nascimento or nascimento.year >= ano:
+        return False
+    titulares = [x for x in monta.lista(doc.get("papeis")) if isinstance(x, dict)
+                 and TITULAR_NASC.match(str(x.get("papel") or ""))]
+    texto = str(doc.get("explicacao") or "").strip()
+    m = re.match(r"(?:Registro tardio\b[^.]*\.\s*)?Nasceu em (\d{1,2}/\d{1,2}/\d{4})\b(?!\s*\?)", texto, re.I)
+    marcado = re.match(r"registro tardio\b", texto, re.I) or re.match(r"registrad[oa] em\b", str(doc.get("data") or ""), re.I)
+    return bool(marcado and len(titulares) == 1 and m and data_exata(m[1]) == nascimento)
 
 
 def _ano_e_aprox(bloco, texto_anos="", tipo="nasc"):
@@ -125,7 +149,7 @@ def _limites_data(bloco, texto_anos="", tipo="nasc"):
 
 
 def auditar(pasta_dados, hoje=None):
-    """Retorna dicionário com erros, avisos e passos_fracos."""
+    """Retorna dicionário com erros, avisos, passos_fracos e sem_foto."""
     pasta = Path(pasta_dados)
     hoje = hoje or datetime.date.today().year
     avisos_leitura = []
@@ -149,7 +173,7 @@ def auditar(pasta_dados, hoje=None):
             pessoas[pos] = p
     docs = {d["slug"]: d for d in monta.fichas(bd, "documentos", "documentos.json", avisos_leitura) if d.get("slug")}
 
-    erros, avisos = [], []
+    erros, avisos, referencias = [], [], []
 
     # 1. Valida implexo (mesmo_que)
     def resolve(pos):
@@ -249,7 +273,7 @@ def auditar(pasta_dados, hoje=None):
         for irm in monta.lista(p.get("irmaos")):
             if not isinstance(irm, dict) or irm.get("lado") or irm.get("par") or irm.get("vivo"):
                 continue
-            d_irm = data_exata(irm.get("anos")) or data_exata(irm.get("nota"))
+            d_irm = _nascimento_irmao(irm)
             if d_irm:
                 datas_irmaos.append((d_irm, irm.get("nome", "irmão")))
         datas_irmaos.sort()
@@ -315,12 +339,13 @@ def auditar(pasta_dados, hoje=None):
             p = resolve(pos) or pessoas[pos]
             if p.get("vivo") is True:
                 continue
-            na, na_ap, _, n_min, n_max, ma, ma_ap, _, m_min, m_max = info.get(pos, (None, False, None, None, None, None, False, None, None, None))
+            na, na_ap, nd, n_min, n_max, ma, ma_ap, _, m_min, m_max = info.get(pos, (None, False, None, None, None, None, False, None, None, None))
             papel = str(item.get("papel") or "")
             nome = p.get("nome", f"pos {pos}")
             folga_div_n = 0 if na_ap else 5
             folga_div_m = 0 if ma_ap else 5
-            if tipo in ("nascimento", "batismo", "certidão") and TITULAR_NASC.match(papel) and na:
+            if tipo in ("nascimento", "batismo", "certidão") and TITULAR_NASC.match(papel) and na and not (
+                    tipo == "nascimento" and not na_ap and nd and nd.year == na and _registro_tardio_confere(d, nd, da)):
                 if (n_min is not None and da < n_min - folga_div_n) or (n_max is not None and da > n_max + folga_div_n):
                     avisos.append(f"pos {pos} ({nome}): nascimento na ficha ({na}) difere {abs(da - na)} anos de {slug} ({da}); confira se não é registro tardio ou outra pessoa")
             if tipo in ("óbito", "obito") and TITULAR_OBITO.match(papel) and ma:
@@ -330,8 +355,13 @@ def auditar(pasta_dados, hoje=None):
             folga_m = 0 if ma_ap else 1
             if n_min is not None and da < n_min - folga_n:
                 erros.append(f"pos {pos} ({nome}): citado em {slug} ({da}) antes de nascer ({na})")
-            if m_max is not None and da > m_max + folga_m and tipo not in ("óbito", "obito", "inventário", "inventario", "testamento") and not POS_MORTE_OK.search(papel) and not (tipo in CITA_AVOS and SO_AVO.fullmatch(papel.strip())):
-                avisos.append(f"pos {pos} ({nome}): citado em {slug} ({da}) como '{papel}' depois da morte ({ma})")
+            if m_max is not None and da > m_max + folga_m and tipo not in ("óbito", "obito", "inventário", "inventario", "testamento") and not POS_MORTE_OK.search(papel) and not SO_CITADO.fullmatch(papel.strip()) and not (tipo in CITA_AVOS and SO_AVO.fullmatch(papel.strip())):
+                # Ano da publicação não implica presença. Manter papéis ativos ou ambíguos em revisão.
+                retrospectiva = tipo in ("livro", "livro de família") and re.fullmatch(
+                    r"(?:citado|citada|(?:provável )?(?:filh[oa]|pai|mãe|av[ôó]|net[oa]|irmã|irmão|marido|mulher)(?: de [A-ZÀ-Ý][a-zà-ÿ]+|, [A-ZÀ-Ý][a-zà-ÿ]+)?)",
+                    papel.strip())
+                destino = referencias if retrospectiva else avisos
+                destino.append(f"pos {pos} ({nome}): citado em {slug} ({da}) como '{papel}' depois da morte ({ma})")
 
     # 4b. Passo marcado provado ou certo, mas apoiado só em documento lido de resumo ou índice
     for pos, p in sorted(pessoas.items()):
@@ -365,7 +395,13 @@ def auditar(pasta_dados, hoje=None):
             })
     passos_fracos.sort(key=lambda x: (-x["pendurados"], monta.ger(x["pos"]), x["pos"]))
 
-    return {"erros": erros, "avisos": avisos, "passos_fracos": passos_fracos}
+    # 6. Papel lido na foto, mas sem a foto na página: quem abre a árvore só vê a transcrição.
+    # Papel de menos de 110 anos fica de fora: ele pode citar gente viva, e deixar sem a foto pode ser de propósito.
+    sem_foto = [{"slug": s, "titulo": d.get("titulo") or s, "link": bool(d.get("link"))}
+                for s, d in docs.items() if str(d.get("lido") or "").lower() == "foto" and not d.get("foto")
+                and (monta.ano_de(d.get("ano")) or hoje) <= hoje - monta.IDADE]
+
+    return {"erros": erros, "avisos": avisos, "referencias_postumas": referencias, "passos_fracos": passos_fracos, "sem_foto": sem_foto}
 
 
 def main(argv=None):
@@ -382,6 +418,10 @@ def main(argv=None):
             print(f"ERROS ({len(r['erros'])}):")
             for x in r["erros"]:
                 print(f"  - {x}")
+        if r["referencias_postumas"]:
+            print(f"\nCITADOS EM LIVRO DEPOIS DA MORTE ({len(r['referencias_postumas'])}). O ano é o do livro, e não quer dizer que a pessoa estava viva:")
+            for x in r["referencias_postumas"]:
+                print("  -", x)
         if r["avisos"]:
             print(f"\nAVISOS ({len(r['avisos'])}):")
             for x in r["avisos"]:
@@ -393,6 +433,13 @@ def main(argv=None):
                 print(f"  - pos {x['pos']} {x['nome']} [{x['nivel']}{dep}]")
         if not r["erros"] and not r["avisos"]:
             print("Nenhuma contradição cronológica encontrada.")
+        if r["sem_foto"]:
+            print(f"\nLIDOS NA FOTO, MAS SEM A FOTO NA PÁGINA ({len(r['sem_foto'])}):")
+            for x in r["sem_foto"][:10]:
+                print(f"  - {x['slug']}: {x['titulo']}{'' if x['link'] else ' (sem link também)'}")
+            if len(r["sem_foto"]) > 10:
+                print(f"  ... e mais {len(r['sem_foto']) - 10}")
+            print('  Já tem a imagem? Ponha na pasta de fotos e escreva o nome do arquivo no campo "foto".')
     falha = bool(r["erros"]) or (args.estrito and bool(r["avisos"]))
     sys.exit(1 if falha else 0)
 

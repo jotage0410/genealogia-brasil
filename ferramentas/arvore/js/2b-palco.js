@@ -1,5 +1,5 @@
 /* O que os jeitos de ver têm em comum: a dica, o mouse, o toque, o teclado, acender o caminho e trazer a pessoa para a tela. */
-const rotuloFala = pos => [nome(pos), pos > 1 ? grau(pos) : '', anos(PES.get(pos)), pos > 1 && !oculto(pos) ? NIVEIS[nivel(pos)].rot : ''].filter(Boolean).join(', ');
+const rotuloFala = pos => [nome(pos), pos > 1 ? grau(pos) : '', anos(PES.get(pos)), pos > 1 && !oculto(pos) ? NIVEIS[nivel(pos)].rot : '', esperaDe(pos).length ? 'à espera de resposta' : ''].filter(Boolean).join(', ');
 
 /* Dica: aparece em cima da casa e escorrega de uma casa para a outra. `baixo` é o pé da casa, para quando não há lugar em cima. */
 const dica = $('#dica'), dicaM = { html: '', w: 0, h: 0 };
@@ -16,7 +16,7 @@ const escondeDica = () => { dica.hidden = true; };
 function htmlDica(c) {
   if (c.tipo === 'falta') { const f = c.pos >>> 1; return `<b>Falta descobrir</b><span>${c.dois ? 'os pais' : c.pos % 2 ? 'a mãe' : 'o pai'} de ${esc(nome(f))}</span>`; }
   const p = PES.get(c.pos);
-  return `<b>${esc(nome(c.pos))}</b><span>${[c.pos === 1 ? '' : maiuscula(grau(c.pos)), anos(p)].filter(Boolean).map(esc).join(', ')}</span>${c.pos > 1 && !oculto(c.pos) ? `<span class="dn">${selo(nivel(c.pos), ramo(c.pos))}${esc(NIVEIS[nivel(c.pos)].rot)}</span>` : ''}`;
+  return `<b>${esc(nome(c.pos))}</b><span>${[c.pos === 1 ? '' : maiuscula(grau(c.pos)), anos(p)].filter(Boolean).map(esc).join(', ')}</span>${c.pos > 1 && !oculto(c.pos) ? `<span class="dn">${selo(nivel(c.pos), ramo(c.pos))}${esc(NIVEIS[nivel(c.pos)].rot)}</span>` : ''}${esperaDe(c.pos).length ? '<span>À espera de resposta</span>' : ''}${p?.perspectivas && !RECORTE ? `<span>${p.perspectivas.length} linhas de pais</span>` : ''}`;
 }
 /* Casa pequena: a dica fica presa em cima dela. Casa grande, como as do leque: acompanha o mouse */
 function dicaEm(alvo, html, e) {

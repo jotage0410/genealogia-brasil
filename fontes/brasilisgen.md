@@ -16,6 +16,8 @@ Exemplo inventado: falta o batismo de Rita Curió. No resumo do inventário de S
 
 **Quando engana**
 - Os anos são os do nome do arquivo e juntam do mais antigo ao mais novo. Pode haver anos faltando no meio, e o nome pode estar errado.
+- **Confira antes de dizer "não está aqui".** Abra a primeira foto: o cartão do microfilme costuma dizer o tipo de registro e os anos. Confira também nas folhas, porque o cartão erra: às vezes uma pasta chamada "Casamentos" traz só batismos soltos. Depois olhe uma foto a cada cinco e anote o ano e o número da folha, no canto de cima. Se a folha pula (de 50 para 62) e o ano pula junto (de 1805 para 1825), faltam folhas ali. Anote os anos que faltam no diário e procure-os em outro livro ou na paróquia vizinha. Exemplo inventado: o casamento de Bento Jatobá, de perto de 1815, não aparece na pasta "Casamentos 1790-1840" de Vila do Ipê, mas a pasta vai da folha 50, de 1805, direto para a folha 62, de 1825. Isso não prova que ele não casou ali.
+- **"Óbitos" sem anos pode ser cemitério, e não livro.** Em várias cidades, o que há é índice de sepulturas, lista de sepultados ou foto de lápide. Em 01/01/2027 abrimos essas pastas, e a linha de cada cidade já diz o que tem. Lápide dá o nome, as datas e às vezes o cônjuge. Quase nunca dá os pais, e a mais antiga pode não se ler. Dica de [rarf](https://github.com/rarf).
 - Índice e relação não são o processo. A transcrição de Mombaça troca anos, como 1976 por 1876, e o texto automático do índice de Tauá junta linhas vizinhas.
 - Cidade fora da lista não prova que não haja documento: só foi fotografado o que alguém levou para lá.
 - Há papéis recentes, que podem citar gente viva. Não copie dado de quem está vivo.
@@ -29,6 +31,32 @@ Serve para ler e buscar em índice guardado no Google sem baixar nada, quando a 
 Exemplo inventado: o índice de inventários da cidade de Rita Curió não abre. Com `/mobilebasic` ele vira uma página de texto, e a busca por "Curió" mostra o ano e o número do processo.
 
 *Engana* porque só vale para arquivo público, e PDF ou foto dentro da pasta aparece só pelo nome. Índice grande demora a abrir: espere a página terminar antes de buscar, para não tomar por zero. Testado em 31/12/2026, sem login: quatro índices de Aracati abriram em texto, e as pastas do Ceará, em lista.
+
+### Livro de igreja daqui: de que filme ele é, e como ler pela margem
+Serve para não ler duas vezes o mesmo livro, para citar a fonte certa e para achar um nome sem índice. Muitas fotos do BrasilisGen são de livros que o FamilySearch também filmou. O nome da foto costuma trazer o código da imagem do filme, e isso mostra que é o mesmo livro.
+
+1. No FamilySearch, anote o número do filme e os anos do livro.
+2. Aqui, abra o estado, a cidade e a pasta de registros da paróquia. Procure os mesmos anos e veja se o nome das fotos traz o número do filme. Não traz? Ele pode estar [dentro da foto](#que-imagem-do-filme-é-esta-e-quais-faltam-na-pasta).
+3. **O livro tem cadeado no FamilySearch? Pare e conte à pessoa.** Esta pasta não serve para passar por cima do cadeado. O caminho é o [centro FamilySearch](../metodos/03-familysearch-buscar.md#porta-fechada) ou um pedido à paróquia ou à diocese. Abrir ou não a cópia que está no Drive é decisão dela, e não do Claude.
+4. Sem cadeado, ou com o sim dela, abra cada foto no tamanho original. A prévia do Drive é pequena demais para letra de 1830. Não precisa baixar.
+5. O padre escrevia o nome da criança na margem? Leia só a margem, página por página, e abra a entrada inteira quando o nome bate.
+6. Anote no diário as folhas desbotadas, que só deu para ler em parte.
+
+Exemplo inventado: falta o batismo de Rita Curió, de 1831, em Vila do Ipê. Aqui há a pasta "Batismos 1828 a 1835", com 200 fotos, e o nome delas traz o número do filme. Lendo só a margem, aparece "Rita" na foto 87. Aí se lê a entrada inteira e se conferem os pais.
+
+*Engana* porque nem todo padre escrevia o nome na margem, sobretudo antes de 1834, e aí é preciso ler a entrada inteira. Há folhas marcadas "Página(s) Desbotada(s)" que não dá para ler inteiras. O fim do livro pode ter registros feitos com atraso, de anos anteriores. Nome igual na margem não quer dizer a mesma criança: confira os pais. Testado em 01/01/2027: um livro de batismos do Ceará de 1828 a 1835, com 213 fotos, foi lido inteiro, e umas 35 entradas do mesmo prenome foram conferidas. A pessoa procurada não estava. Lendo pela margem, foram uns 10 minutos para cada 20 fotos.
+
+### Que imagem do filme é esta, e quais faltam na pasta
+Serve para pedir a imagem certa num centro do FamilySearch e para saber se o ano que falta existe no filme. Em pastas que vieram de microfilme, a foto guarda por dentro o número do filme e o da imagem.
+
+1. Baixe a **foto original**, pelo botão de baixar do Drive. A miniatura não serve: o Google apaga essa parte.
+2. Leia o comentário do arquivo JPEG. Peça ao Claude: "leia o comentário deste JPEG". Ele traz `film`, que é o filme, e `frame`, que é a imagem.
+3. Faça isso na primeira e na última foto de cada pasta da cidade, e ponha os números em ordem.
+4. Há um pulo entre uma pasta e outra? São as imagens que faltam. Anote filme e números e veja no centro.
+
+Exemplo inventado: a pasta de batismos da Vila do Ipê acaba na imagem 1293, e a seguinte começa na 1334. As 40 do meio estão no filme, mas não no Drive.
+
+*Engana* porque a folha pode ter sido pulada na própria filmagem, e aí nem no centro ela aparece: se a numeração não pula e o ano falta, ele não está naquele trecho do filme. Pode estar em outro item ou em outro filme. Testado em 31/12/2026 com seis filmes de Russas (CE): num deles faltavam 40 imagens nas pastas; noutro, de casamentos, não faltava nenhuma.
 
 ## Ceará
 **Do estado todo:** listas do que o Arquivo Público (APEC) guarda, com o acervo de cartórios (2023 e 2026) e os livros de terras; índices do cartório de órfãos (1717 a 1943); índice da Guarda Nacional (1850 a 1897); listas de inventários de várias cidades (1709 a 1964) e índice de testamentos (1825 a 1975) do NEDHIS; sesmarias; Acervo Studart; mapa das freguesias; índice da Diocese de Iguatu; donos de terra em 1920.
@@ -84,7 +112,7 @@ Exemplo inventado: o índice de inventários da cidade de Rita Curió não abre.
 | Lavras da Mangabeira | inventários (índice, relação ou livro) (1742 a 1903), processos de inventário ou testamento (1847 a 1925), terras (1856), livros e textos sobre o lugar |
 | Limoeiro do Norte | batismos, casamentos, óbitos, Guarda Nacional (1883 a 1887), livros e textos sobre o lugar |
 | Maranguape | inventários (índice, relação ou livro), processos de inventário ou testamento (1874 a 1917), terras (1854 a 1858), casamentos, Guarda Nacional, eleitores e censo (1875 a 1895), livros e textos sobre o lugar |
-| Massapê | nascimentos (1913 a 1926), casamentos (1900 a 1931), óbitos (1904 a 1933) |
+| Massapê | nascimentos (1906 a 1926), casamentos (1900 a 1931), óbitos (1904, 1905 e 1930 a 1933). [Os anos que faltam](#massapê-os-anos-que-as-fotos-cobrem-de-verdade) |
 | Milagres | inventários (índice, relação ou livro) (1811 a 1939), notas e escrituras (1878 a 1890), outros documentos |
 | Missão Velha | terras (1854 a 1857), batismos (1773 a 1838), casamentos (1881 a 1901), outros documentos (1748 a 1818) |
 | Mombaça | inventários (índice, relação ou livro) (1768 a 1897), terras (1855 a 1858), livros e textos sobre o lugar |
@@ -99,7 +127,7 @@ Exemplo inventado: o índice de inventários da cidade de Rita Curió não abre.
 | Quixeramobim | inventários (índice, relação ou livro) (1722 a 1949), processos de inventário ou testamento (1844 a 1858), terras (1855 a 1857) |
 | Redenção | inventários (índice, relação ou livro), outros documentos (1863 a 1940), casamentos (1890 a 1939). [A lista de noivos fica escondida](#redenção-a-lista-de-noivos-escondida-nos-autos-do-cartório) |
 | Reriutaba | inventários (índice, relação ou livro) |
-| Russas | inventários (índice, relação ou livro) (1719 a 1970), terras (1855), batismos (1730 a 1951), casamentos (1742 a 1955), óbitos (1737 a 1973), Guarda Nacional (1851 a 1891), outros documentos (1761 a 1764), livros e textos sobre o lugar |
+| Russas | inventários (índice, relação ou livro) (1719 a 1970), terras (1855), batismos (1730 a 1951), casamentos (1742 a 1955), óbitos (1737 a 1973), Guarda Nacional (1851 a 1891), outros documentos (1761 a 1764), livros e textos sobre o lugar. [O que há em cada pasta](#russas-ce-o-que-há-de-verdade-em-cada-pasta) |
 | Saboeiro | inventários (índice, relação ou livro) (1772 a 1943), processos de inventário ou testamento (1912), nascimentos (1889 a 1937), eleitores e censo (1897), livros e textos sobre o lugar |
 | Santa Quitéria | terras (1855 a 1858), Guarda Nacional (1852), livros e textos sobre o lugar |
 | Santana do Acaraú | inventários (índice, relação ou livro) (1891 a 1940), processos de inventário ou testamento (1861 a 1882), terras (1856 a 1859), livros e textos sobre o lugar |
@@ -158,6 +186,23 @@ Exemplo inventado: Rita Curió morreu em 1912. Pelo nome da pasta, você desisti
 
 *Engana* porque a tinta está fraca em 1877 a 1880 e em 1894 a 1896, e muito apagada de 1886 a 1892. Nesses anos muito adulto tem só o primeiro nome, e não achar ali vale pouco. Há umas dez fotos repetidas. Testado em 31/12/2026, sem login: as 204 fotos foram vistas na tela.
 
+### Massapê: os anos que as fotos cobrem de verdade
+Serve para saber onde o "não achei" não vale. A [pasta](https://drive.google.com/drive/folders/1-MAv2jpglBCLs5ILLEAlCVACFUfpBWez) tem fotos do cartório de Massapê, e os nomes das pastas prometem mais anos do que há dentro.
+
+| Livros | O que há nas fotos |
+|---|---|
+| Óbitos, pasta "1904 a 1933" | só de setembro de 1904 a maio de 1905 e de fevereiro de 1930 a fevereiro de 1933 |
+| Casamentos, 1908 a 1924 | atos 610 a 884, sem os 625, 629 a 633, 669, 709 a 711 e 753 |
+| Nascimentos | folhas soltas de 1906 a 1921; depois, termos 1 a 369, de abril de 1921 a outubro de 1926 |
+
+1. Abra a pasta do tipo de registro. Nos óbitos, conte a primeira foto como 0: as de 13 a 68 são de 1930 a 1933, e as de 69 a 80, de 1904 e 1905.
+2. Nos nascimentos, procure também o adulto: de 1918 a 1922, muita gente nascida entre 1880 e 1905 se registrou, e o termo traz os pais e os quatro avós.
+3. Morreu entre junho de 1905 e janeiro de 1930? Ali não há livro. Procure o óbito na igreja ou peça ao cartório.
+
+Exemplo inventado: Bento Jatobá nasceu em 1894 e não tem batismo achado. Em 1920 ele se registrou no cartório, e ali estão os pais e os avós.
+
+*Engana* porque há folhas rasgadas, cobertas, repetidas e fora de ordem. Quem nasceu de 1917 em diante e não tem óbito conta como vivo: não copie. Testado em 31/12/2026: as 558 fotos de 1904 a 1933 dessas pastas foram lidas uma vez só, com ajuda de IA, e pode faltar nome. Os casamentos de 1900 a 1911 e de 1924 a 1931, em outras duas pastas, não foram abertos. Dica de [MagnusIIIBR](https://github.com/MagnusIIIBR).
+
 ## Outros estados
 "Do estado" é a pasta de documentos gerais. Depois vêm as cidades.
 
@@ -171,7 +216,7 @@ Exemplo inventado: Rita Curió morreu em 1912. Pelo nome da pasta, você desisti
 - **Palmeira dos Índios:** eleitores e censo (1876 a 1880), livros e textos sobre o lugar
 - **Pão de Açúcar:** terras (1857 a 1858)
 - **Penedo:** batismos (1855 a 1902)
-- **Quebrangulo:** óbitos, eleitores e censo (1854)
+- **Quebrangulo:** 308 fotos do cemitério municipal, eleitores e censo (1854)
 - **Santana do Ipanema:** terras (1856 a 1859), eleitores e censo (1847 a 1879)
 - **Traipu:** eleitores e censo (1880)
 - **Viçosa:** notas e escrituras (1870 a 1872)
@@ -219,7 +264,7 @@ Exemplo inventado: Rita Curió morreu em 1912. Pelo nome da pasta, você desisti
 - **Itapemirim:** eleitores e censo (1834)
 - **Santa Teresa:** livros e textos sobre o lugar
 - **São Pedro de Itabapoana:** eleitores e censo (1878)
-- **Vitória:** óbitos, eleitores e censo (1886 a 1887)
+- **Vitória:** lista de óbitos do cemitério de Santo Antônio, eleitores e censo (1886 a 1887)
 
 ### Goiás
 **Do estado:** só livro; nenhuma pasta de cidade com arquivo.
@@ -271,7 +316,7 @@ Exemplo inventado: Rita Curió morreu em 1912. Pelo nome da pasta, você desisti
 - **Serro:** inventários (índice, relação ou livro) (1805 a 1844), processos de inventário ou testamento (1829), outros documentos (1743 a 1747)
 - **Tiros:** óbitos (1913 a 1941)
 - **Tombos:** notas e escrituras (1849 a 1856), outros documentos (1856 a 1857)
-- **Uberaba:** batismos, óbitos
+- **Uberaba:** índices de sepulturas de três cemitérios (Paineiras, Medalha Milagrosa e São João Batista)
 - **Viçosa:** batismos (1813 a 1928)
 
 ### Pará
@@ -279,7 +324,7 @@ Exemplo inventado: Rita Curió morreu em 1912. Pelo nome da pasta, você desisti
 
 - **Belém:** livros e textos sobre o lugar
 - **Benevides:** livros e textos sobre o lugar
-- **Bragança:** óbitos, livros e textos sobre o lugar
+- **Bragança:** lista de sepultados do cemitério Santa Rosa de Lima, livros e textos sobre o lugar
 - **Cametá:** livros e textos sobre o lugar
 - **Marapanim:** outros documentos (1898)
 
@@ -308,7 +353,7 @@ Exemplo inventado: Rita Curió morreu em 1912. Pelo nome da pasta, você desisti
 **Do estado:** livros; catálogo de documentos de imigrantes (1861 a 1984); nenhuma pasta de cidade com arquivo.
 
 ### Pernambuco
-**Do estado:** Fundo Orlando Cavalcanti, caixas 1 a 218; Memorial da Justiça.
+**Do estado:** Fundo Orlando Cavalcanti, caixas 1 a 218 (só a lista; os papéis estão no IAHGP, no Recife: [como pedir](pernambuco.md#iahgp-o-fundo-orlando-cavalcanti-e-como-pedir)); Memorial da Justiça.
 
 - **Bom Conselho:** casamentos (1842 a 1882)
 - **Brejo da Madre de Deus:** casamentos (1799 a 1940)
@@ -343,15 +388,15 @@ Exemplo inventado: Rita Curió morreu em 1912. Pelo nome da pasta, você desisti
 - **Bom Jardim:** batismos
 - **Cabo Frio:** batismos (1675 a 1733), casamentos (1675 a 1733), óbitos (1678 a 1733), outros documentos (1900 a 1925), livros e textos sobre o lugar
 - **Cambuci:** batismos (1872 a 1894), casamentos (1878 a 1889), outros documentos (1949)
-- **Campos dos Goytacazes:** processos de inventário ou testamento (1721 a 1938), batismos (1720 a 1899), casamentos (1743 a 1900), óbitos, notas e escrituras (1841 a 1861), sesmarias (1798 a 1801), outros documentos (1823 a 1928), livros e textos sobre o lugar
-- **Cantagalo:** batismos (1833 a 1902), casamentos (1850 a 1957), óbitos (1780 a 1889)
-- **Carapebus:** óbitos, eleitores e censo (1887 a 1888), livros e textos sobre o lugar
-- **Conceição de Macabu:** óbitos, livros e textos sobre o lugar
+- **Campos dos Goytacazes:** processos de inventário ou testamento (1721 a 1938), batismos (1720 a 1899), casamentos (1743 a 1900), sepultamentos do cemitério de Morro do Coco (1875 a 1888), notas e escrituras (1841 a 1861), sesmarias (1798 a 1801), outros documentos (1823 a 1928), livros e textos sobre o lugar
+- **Cantagalo:** batismos (1833 a 1902), casamentos (1850 a 1957), óbitos (1780 a 1889). O índice de batismos e o de casamentos têm aqui só uma letra de cada: o [completo está em outro site](rio-de-janeiro.md#cantagalo-o-índice-da-igreja-letra-por-letra-e-três-filmes-que-são-da-capital)
+- **Carapebus:** 36 fotos do cemitério, eleitores e censo (1887 a 1888), livros e textos sobre o lugar
+- **Conceição de Macabu:** lista de sepultados da Capelinha do Amparo, com pai, mãe e cônjuge (cerca de 390 linhas), 63 fotos de três cemitérios, livros e textos sobre o lugar
 - **Itaboraí:** livros e textos sobre o lugar
 - **Itaperuna:** outros documentos, livros e textos sobre o lugar
 - **Laje do Muriaé:** batismos (1872 a 1891), casamentos (1887 a 1892), livros e textos sobre o lugar
-- **Macaé:** batismos, casamentos, óbitos, outros documentos, livros e textos sobre o lugar
-- **Macuco:** batismos, óbitos
+- **Macaé:** batismos, casamentos e óbitos da freguesia das Neves, lista de sepultados do cemitério do Santana, 108 fotos dos cemitérios do Rosário e do Santíssimo Sacramento, outros documentos, livros e textos sobre o lugar
+- **Macuco:** 122 fotos do cemitério São João Batista
 - **Natividade:** batismos (1845 a 1907), casamentos (1851 a 1893), óbitos (1850 a 1911), outros documentos
 - **Niterói:** livros e textos sobre o lugar
 - **Nova Friburgo:** outros documentos, livros e textos sobre o lugar
@@ -368,7 +413,7 @@ Exemplo inventado: Rita Curió morreu em 1912. Pelo nome da pasta, você desisti
 - **Sapucaia:** batismos (1856 a 1893), casamentos (1885 a 1898), óbitos (1855 a 1904)
 - **Saquarema:** batismos (1858 a 1925)
 - **Teresópolis:** livros e textos sobre o lugar
-- **Trajano de Moraes:** óbitos
+- **Trajano de Moraes:** 86 fotos do cemitério de São Francisco de Paula
 
 ### Rio Grande do Norte
 **Do estado:** sesmarias (1600 a 1831).
@@ -388,8 +433,8 @@ Exemplo inventado: Rita Curió morreu em 1912. Pelo nome da pasta, você desisti
 
 - **Ijuí:** outros documentos (1891 a 1920)
 - **Pelotas:** livros e textos sobre o lugar
-- **Porto Alegre:** óbitos
-- **Santa Cruz do Sul:** óbitos
+- **Porto Alegre:** lista de sepultados nos cemitérios da comunidade São José
+- **Santa Cruz do Sul:** relação de lápides do antigo cemitério evangélico de Alto Linha Santa Cruz
 - **São Leopoldo:** livros e textos sobre o lugar
 - **São Lourenço do Sul:** livros e textos sobre o lugar
 
@@ -412,13 +457,13 @@ Exemplo inventado: Rita Curió morreu em 1912. Pelo nome da pasta, você desisti
 - **Campinas:** batismos (1869 a 1933), casamentos (1864 a 1920), óbitos (1864 a 1941)
 - **Guaratinguetá:** casamentos (1785 a 1798), livros e textos sobre o lugar
 - **Jacareí:** outros documentos (1775 a 1814)
-- **Ourinhos:** óbitos
+- **Ourinhos:** índice de sepulturas do cemitério municipal
 - **Ribeirão Preto:** livros e textos sobre o lugar
 - **Rio Claro:** livros e textos sobre o lugar
-- **Santos:** óbitos, livros e textos sobre o lugar
+- **Santos:** índices de sepulturas de três cemitérios (Areia Branca, Filosofia e Paquetá), livros e textos sobre o lugar
 - **São José do Barreiro:** livros e textos sobre o lugar
 - **São Paulo:** inventários (índice, relação ou livro), eleitores e censo (1765 a 1883), livros e textos sobre o lugar
-- **Sorocaba:** óbitos
+- **Sorocaba:** índices de sepulturas de quatro cemitérios (Aparecida, Consolação, Saudade e Santo Antônio)
 
 ### Sergipe
 **Do estado:** donos de terra em 1920.
@@ -467,6 +512,35 @@ Servem também para Uiraúna e São João do Rio do Peixe, lugares que aparecem 
 - [Notificações de casamento, 1933 a 1947](https://drive.google.com/file/d/1oXvrnRrCdXFRsC5OdLMzDv-c4GrWUrPL/view), 120 folhas. Quase todas são avisos à paróquia de Sousa sobre quem foi batizado lá e casou em outro lugar.
 
 Leia todas as folhas, e não só as do ano que procura. Exemplo inventado: Rita Curió, batizada em Sousa, casou em Cajazeiras em 1936; o aviso diz os pais e as testemunhas. *Engana:* há folhas rasgadas ou repetidas, e parte das notificações foi fotografada sem o alto da página. Testado em 31/12/2026: as três vistas na imagem, os óbitos em leitura rápida.
+
+### Russas (CE): o que há de verdade em cada pasta
+Serve para Russas, São João do Jaguaribe, Tabuleiro do Norte, Limoeiro do Norte, Morada Nova, Alto Santo e Quixeré. Várias [pastas de Registros Vitais](https://drive.google.com/drive/folders/116sIvzmifEFPqqhtA5c-K7Gjx7R-jFr1) guardam outra coisa do que diz o título, ou o livro de uma capela.
+
+| Pasta | O que tem |
+|---|---|
+| Batismos (1761 a 1766) | Matriz. **Traz os quatro avós**, com a freguesia de cada um, também em Portugal |
+| Batismos (1765 a 1783) | Matriz. Em 1765 e 1766, os quatro avós. De 1778 em diante, nos que abri, só os pais |
+| Batismos (1777 a 1798) | Capela de São João Batista, hoje São João do Jaguaribe |
+| Batismos (1795 a 1798) | Casamentos de 1797 e 1798, e folhas repetidas de 1786 |
+| Batismos (1799 a 1834) e Óbitos (1799 a 1834) | O mesmo livro, da capela do Tabuleiro da Areia, hoje Tabuleiro do Norte: batismos de 1800 a 1817, óbitos de 1799 a 1819, batismos de 1815 a 1834 fora de ordem. A foto 128 da primeira é a primeira da segunda |
+| Batismos (1803 a 1837) | Misturada. Fotos 1 a 18, matriz, 1803. 19 a 48, capela de São João, 1803 a 1805 e 1822 a 1823. 48 a 170, matriz, 1805 a 1808. 171 a 242, capela de São João, anos 1820 |
+| Batismos (1819 a 1840) | Matriz, só de 1819 a 1827 |
+| Batismos (1828 a 1840) | Capela de São João Batista. [Como ler](ceara.md#russas-no-brasilisgen-o-livro-da-capela-de-são-joão-batista) |
+| Batismos de 1932 a 1951 | Formulário impresso, dez por foto, com dia do nascimento, pais e padrinhos. Matriz, Quixeré, Timbaúba, Cruz do Palhano, Santo Antônio, São Sebastião e Borges. Limoeiro e Tabuleiro tinham livros próprios |
+| Casamentos (1776 a 1835) | Capela de São João Batista. Pula de 1807 para 1825 |
+| Casamentos (1788 a 1846) | Batismos de Russas de 1789 a 1792 e folhas soltas de Fortaleza, Soure e Vila Viçosa |
+| Casamentos e óbitos (1763 a 1803) | Casamentos da matriz; os de 1772 a 1776 podem trazer os avós. Nas fotos 278 a 302, batismos de julho de 1791 a junho de 1792 |
+| [Justificativas (1761 a 1764)](https://drive.google.com/drive/folders/1z92Kt-Aue9HRWYpQSWoOGdgQOReMvmud) | Fotos 1 a 11: gente que provou o próprio batismo por testemunhas, com pais, ano, capela e padrinhos. Serve para batismo de antes de 1741. Fotos 12 a 22: batismos de janeiro a setembro de 1764, com os quatro avós |
+| [PDF em cores, último item da lista](https://drive.google.com/file/d/1DR5Vjy2OCoOmdXHfRlaDT0-6h35FqiC8/view) | Livro da capela de São João, 1742 a 1798, 139 páginas, bem melhor que o microfilme. Casamentos nas páginas 57 a 73 (1746 a 1762), óbitos nas 94 a 121, batismos no resto |
+
+1. **Quer os avós?** Procure qualquer irmão do seu antepassado batizado de 1761 a 1766. Os avós são os mesmos.
+2. **Microfilme ruim ou com foto pulada?** Liste a pasta inteira, até o fim, e procure arquivo `.pdf`. Ele fica fora da ordem e pode ser o livro inteiro, em cores.
+3. **Família de Limoeiro?** O oratório de lá só aparece em quantidade nos batismos de 1834 em diante, nas pastas (1828 a 1835), (1835 a 1837) e (1839 a 1843).
+4. Casamentos da matriz de junho de 1803 a 1834 não estão em pasta nenhuma que abri. Para esses anos, tente os padrinhos do livro do Tabuleiro: o padre às vezes escrevia "seus avós" ou "seus tios".
+
+Exemplo inventado: o casamento de Bento Jatobá, em 1780, só diz os pais. Um irmão, Simão, foi batizado em 1763, e ali estão os quatro avós, com a freguesia de cada um.
+
+*Engana:* a pasta pode ser arrumada depois, e então esta lista muda. No PDF em cores faltam as folhas 36 e 37 (fim de 1755 a meados de 1757), e as páginas 54 e 61 repetem as anteriores. Quem nasceu nos anos 1930 e 1940 pode estar vivo: use só para quem já morreu. Visto na imagem em 31/12/2026 e 01/01/2027: o livro do Tabuleiro (210 fotos) e as Justificativas (22) foram vistos inteiros; as outras pastas, por amostra.
 
 ### Itapipoca (CE), terras de 1857 e 1858: não confie só no índice
 O índice à mão deixa donos de fora. Um declarante do nº 849 e os dos nº 1495 e 1496 não foram vistos nele e estão na [transcrição de 298 páginas](https://drive.google.com/file/d/1ZG_AxeXYwoMp_rqy0rSFICXKEvzP_4Eh/view).

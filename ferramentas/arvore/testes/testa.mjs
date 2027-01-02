@@ -4,6 +4,7 @@
 //   node testes/testa.mjs pagina.html     testa uma página já montada
 //   node testes/testa.mjs --telas PASTA   também guarda fotos das telas
 //   node testes/testa.mjs --so exemplo-mesa   só uma parte: exemplo, sem-vivos ou com-vivos, mesa ou celular, e vistas, paginas, vivos, tamanhos, lados ou tema (para rodar as partes ao mesmo tempo)
+//   node testes/testa.mjs --so retrato-externo   só as fotos servidas por HTTP, com retrato, busca e exportação
 //   node testes/testa.mjs --http          abre por http://127.0.0.1 em vez do disco: um erro da página aparece com o nome e a linha, e não só como "Script error."
 //
 // Precisa do Playwright (npm install playwright). Se ele estiver em outra pasta, diga onde:
@@ -21,12 +22,12 @@ const pw = process.env.PLAYWRIGHT_DIR ? createRequire(path.join(path.resolve(pro
 const { chromium } = pw.chromium ? pw : pw.default;
 
 const args = process.argv.slice(2), it = args.indexOf('--telas'), telas = it < 0 ? null : path.resolve(args.splice(it, 2)[1]);
-const is = args.indexOf('--so'), so = is < 0 ? '' : args.splice(is, 2)[1];
+const is = args.indexOf('--so'), so = is < 0 ? '' : args.splice(is, 2)[1], soExterno = so === 'retrato-externo';
 const ih = args.indexOf('--http'), porHttp = ih >= 0 && !!args.splice(ih, 1);
 if (telas) fs.mkdirSync(telas, { recursive: true });
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'arvore-')), vivosDe = {}; process.on('exit', () => fs.rmSync(tmp, { recursive: true, force: true })); // só a pasta desta rodada
 let paginas = args.map(a => path.resolve(a));
-if (!paginas.length) {
+if (!paginas.length && !soExterno) {
   // os nomes de quem está vivo: os marcados nos arquivos e os que o monta.py tratou como vivos, em qualquer profundidade
   const nomes = new Set(), junta = x => { if (x.vivo) for (const s of [x.nome, ...(x.outros_nomes || []).map(o => o.replace(/\s*\((?!ou )[^)]*\)/, ''))]) nomes.add(s); for (const k of ['irmaos', 'pares', 'filhos', 'irmaos_e_filhos', 'outro_lado']) (x[k] || []).forEach(junta); };
   const fotosDir = fs.existsSync(EXEMPLO_FOTOS) ? EXEMPLO_FOTOS : path.join(tmp, 'fotos');
@@ -63,19 +64,31 @@ const TELAS = [['mesa', 1440, 860], ['celular', 390, 844]].filter(t => !so || !/
 const PALCO = { familia: '#palcoFamilia', leque: '#svgLeque', arvore: '#svgArvore', datas: '#palcoDatas', mapa: '#palcoMapa' };
 let feitas = 0; const falhas = [];
 // só esta máquina enxerga, e só as páginas em teste (e as vizinhas delas, para o botão da outra árvore)
-const servidor = porHttp && await new Promise(f => { const s = http.createServer((q, r) => { const [, i, n] = decodeURIComponent(new URL(q.url, 'http://x').pathname).split('/'), arq = paginas[i] && path.join(path.dirname(paginas[i]), path.basename(n || '')); if (!arq || !arq.endsWith('.html') || !fs.existsSync(arq)) { r.writeHead(404); r.end(); return; } r.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); fs.createReadStream(arq).pipe(r); }); s.listen(0, '127.0.0.1', () => f(s)); });
-const enderecoDe = arq => servidor ? `http://127.0.0.1:${servidor.address().port}/${paginas.indexOf(arq)}/${encodeURIComponent(path.basename(arq))}` : pathToFileURL(arq).href;
+const completos = !args.length && !so;
+const servidor = (porHttp || completos || soExterno) && await new Promise(f => {
+  const s = http.createServer((q, r) => {
+    const [, i, n, foto, mais] = new URL(q.url, 'http://x').pathname.split('/').map(decodeURIComponent);
+    const pagina = paginas[i], tipos = { jpg: 'jpeg', png: 'png', webp: 'webp' };
+    const img = pagina && n === path.basename(pagina) + '-midia' && !mais && /^[0-9a-f]{64}\.(jpg|png|webp)$/.exec(foto);
+    const html = pagina && !foto && n === path.basename(n || '') && n.endsWith('.html');
+    const arq = img ? path.join(path.dirname(pagina), n, foto) : html ? path.join(path.dirname(pagina), n) : null;
+    if (!arq || !fs.existsSync(arq)) { r.writeHead(404); r.end(); return; }
+    r.writeHead(200, { 'content-type': img ? `image/${tipos[img[1]]}` : 'text/html; charset=utf-8' }); fs.createReadStream(arq).pipe(r);
+  });
+  s.listen(0, '127.0.0.1', () => f(s));
+});
+const enderecoDe = (arq, peloSite = porHttp) => peloSite ? `http://127.0.0.1:${servidor.address().port}/${paginas.indexOf(arq)}/${encodeURIComponent(path.basename(arq))}` : pathToFileURL(arq).href;
 
 // abre a página e só segue quando ela terminou de se montar: com o computador ocupado, um tempo fixo não basta
 const pronta = async p => { for (let i = 0; i < 400; i++) { try { if (await p.evaluate(() => { try { return document.readyState === 'complete' && GENTE.size > 0 && !!estado.modo; } catch { return false; } })) return; } catch { /* ainda trocando de página */ } await p.waitForTimeout(50); } };
-const abre = async (p, arq) => { await p.goto(enderecoDe(arq)); await pronta(p); };
+const abre = async (p, arq, peloSite) => { await p.goto(enderecoDe(arq, peloSite)); await pronta(p); };
 
 const PARTES = ['vistas', 'paginas', 'vivos', 'tamanhos', 'lados', 'tema'], soParte = so.replace(/exemplo|sem-vivos|com-vivos/g, ''), faz = q => !PARTES.some(x => soParte.includes(x)) || soParte.includes(q); // --so exemplo-mesa-vistas. "sem-vivos" e "com-vivos" são nomes de página, não a parte "vivos"
 
 async function testa(b, arq, [tela, width, height]) {
   if (!PARTES.slice(0, 5).some(faz)) return;
   const onde = `${path.basename(arq, '.html')}, ${tela}`, cel = tela === 'celular';
-  const c = await b.newContext({ viewport: { width, height }, isMobile: cel, hasTouch: cel, reducedMotion: 'reduce', offline: !servidor }), p = await c.newPage(), erros = [];
+  const c = await b.newContext({ viewport: { width, height }, isMobile: cel, hasTouch: cel, reducedMotion: 'reduce', offline: !porHttp }), p = await c.newPage(), erros = [];
   p.on('pageerror', e => erros.push(e.message)); p.on('console', m => m.type() === 'error' && erros.push(`${m.text()} (linha ${m.location().lineNumber + 1})`));
   const ok = (cond, oque) => { feitas++; if (!cond) falhas.push(`${onde}: ${oque}`); };
   const esp = ms => p.waitForTimeout(ms), foto = async n => { if (telas) await p.screenshot({ path: path.join(telas, `${path.basename(arq, '.html')}-${tela}-${n}.png`) }); };
@@ -338,6 +351,10 @@ async function testa(b, arq, [tela, width, height]) {
     await p.evaluate(() => arvore.tudo(false));
   }
 
+  // a data com dúvida entra na ordem pelo ano que ela diz, e não no fim de tudo
+  const ordem = (await p.evaluate(() => ['12/05/1880', '05/1880', '1880', 'antes de 1880', 'depois de 12/05/1880', 'sem data', null].map(dataNum))).join(', ');
+  ok(ordem === '18800512, 18800500, 18800000, 18800000, 18800000, 99990000, 99990000', `a ordem das datas saiu errada: ${ordem}`);
+
   // Datas: a conta de quem vivia, o texto "1870 a 1950" de quem não tem outra data, e o passeio dos anos sem o botão fugir da mão
   const dat = await p.evaluate(async () => {
     const r = [], espera = ms => new Promise(f => setTimeout(f, ms)), C = datas.confere(), HOJE = new Date().getFullYear(); modo('datas'); await espera(300);
@@ -360,24 +377,25 @@ async function testa(b, arq, [tela, width, height]) {
   // morte com "antes de", "entre" ou "depois de" e o ano preenchido é um limite, e não a morte certa
   const limMorte = await p.evaluate(() => {
     const { vidaDe, frase } = datas.confere(), a = t => t == null ? '-' : Math.floor(t), l = [], ditos = [];
-    for (const [i, [ano, texto]] of [[1921, 'antes de 1921'], [1921, 'foi sepultada antes de 1921'], [1921, 'entre 1910 e 1921'], [1915, 'depois de 1915'], [1921, '1921']].entries()) {
+    for (const [i, [ano, texto]] of [[1921, 'antes de 1921'], [1921, 'foi sepultada antes de 1921'], [1921, 'entre 1910 e 1921'], [1915, 'depois de 1915'], [1921, '1921'], [1920, '1920 ou 1925'], [1920, 'foi sepultada na década de 1920'], [1915, 'após 1915']].entries()) {
       const pos = 999901 + i; PES.set(pos, { pos, nome: 'Simão Teste', nasc: { ano: 1859, texto: '1859' }, morte: { ano, texto } }); try { const v = vidaDe(pos); l.push([a(v.morte), a(v.baixo), a(v.alto)].join(' ')); ditos.push(frase(v, false)); } finally { PES.delete(pos); }
     }
     return { l: l.join(', '), ditos };
   });
-  ok(limMorte.l === '- - 1921, - - 1921, - 1910 1921, - 1915 -, 1921 - -', `datas: morte com limite foi lida errado: ${limMorte.l}`);
+  ok(limMorte.l === '- - 1921, - - 1921, - 1910 1921, - 1915 -, 1921 - -, - 1920 1925, - 1920 1929, - 1915 -', `datas: morte com limite foi lida errado: ${limMorte.l}`);
   ok(/1921 já tinha morrido/.test(limMorte.ditos[0]) && /1910/.test(limMorte.ditos[2]) && /1921/.test(limMorte.ditos[2]) && /1915/.test(limMorte.ditos[3]), `datas: a frase não diz o limite da morte: ${limMorte.ditos.join(' | ')}`);
   // nascimento com "antes de", "entre" ou "depois de" também é um limite: a certeza só começa no último ano possível, e Ano a ano diz a dúvida
   const limNasc = await p.evaluate(() => {
     const { vidaDe, frase, noAno } = datas.confere(), a = t => t == null ? '-' : Math.floor(t), l = [], ditos = [];
-    for (const [i, [ano, texto, anos]] of [[1870, 'antes de 1870', '1870 a 1920'], [1870, 'batizada antes de 1870', 'batizada em 1870, morreu em 1920'], [1885, 'entre 1880 e 1885'], [null, 'antes de 1870'], [1870, 'depois de 1870'], [1870, '1870']].entries()) {
+    for (const [i, [ano, texto, anos]] of [[1870, 'antes de 1870', '1870 a 1920'], [1870, 'batizada antes de 1870', 'batizada em 1870, morreu em 1920'], [1885, 'entre 1880 e 1885'], [null, 'antes de 1870'], [1870, 'depois de 1870'], [1870, '1870'], [1880, '1880 ou 1885'], [1880, 'década de 1880'], [1870, 'após 1870']].entries()) {
       const pos = 999911 + i; PES.set(pos, { pos, nome: 'Simão Teste', anos, nasc: { ano, texto }, morte: { ano: 1920, texto: '1920' } }); try { const v = vidaDe(pos); l.push([a(v.nasc), a(v.t0), a(v.de), noAno(v, a(v.t0)) || '-'].join(' ')); ditos.push(frase(v, false)); } finally { PES.delete(pos); }
     }
-    const pos = 999921, x = { pos, nome: 'Simão Teste', nasc: { ano: 1870, texto: 'antes de 12/11/1870' } }; PES.set(pos, x); D.pessoas.push(x); try { const e = eventos().find(e => e.gente.includes(pos)); return { l: l.join(', '), ditos, ano: [e.data, e.obs].join('|') }; } finally { D.pessoas.pop(); PES.delete(pos); }
+    const pos = 999921, doAno = nasc => { const x = { pos, nome: 'Simão Teste', nasc }; PES.set(pos, x); D.pessoas.push(x); try { const e = eventos().find(e => e.gente.includes(pos)); return [e.data, e.obs].join('|'); } finally { D.pessoas.pop(); PES.delete(pos); } };
+    return { l: l.join(', '), ditos, ano: [{ ano: 1870, texto: 'antes de 12/11/1870' }, { ano: 1880, texto: '12/05/1880 ou 12/05/1885' }, { ano: 1880, texto: 'década de 1880' }, { ano: 1880, texto: '12/05/1880' }].map(doAno).join(', ') };
   });
-  ok(limNasc.l === '- 1845 1870 talvez, - 1845 1870 talvez, - 1880 1885 talvez, - 1845 1870 talvez, - 1870 1920 talvez, 1870 1870 1870 certo', `datas: nascimento com limite foi lido errado: ${limNasc.l}`);
-  ok(limNasc.ditos.join('|') === 'Nasceu antes de 1870.|Nasceu antes de 1870.|Nasceu entre 1880 e 1885.|Nasceu antes de 1870.|Nasceu depois de 1870.|', `datas: a frase não diz o limite do nascimento: ${limNasc.ditos.join(' | ')}`);
-  ok(limNasc.ano === '|antes de 12/11/1870', `ano a ano: nascimento com limite saiu como data certa: ${limNasc.ano}`);
+  ok(limNasc.l === '- 1845 1870 talvez, - 1845 1870 talvez, - 1880 1885 talvez, - 1845 1870 talvez, - 1870 1920 talvez, 1870 1870 1870 certo, - 1880 1885 talvez, - 1880 1889 talvez, - 1870 1920 talvez', `datas: nascimento com limite foi lido errado: ${limNasc.l}`);
+  ok(limNasc.ditos.join('|') === 'Nasceu antes de 1870.|Nasceu antes de 1870.|Nasceu entre 1880 e 1885.|Nasceu antes de 1870.|Nasceu depois de 1870.||Nasceu em 1880 ou 1885.|Nasceu na década de 1880.|Nasceu após 1870.', `datas: a frase não diz o limite do nascimento: ${limNasc.ditos.join(' | ')}`);
+  ok(limNasc.ano === '|antes de 12/11/1870, |12/05/1880 ou 12/05/1885, |década de 1880, 12/05/1880|', `ano a ano: nascimento com limite saiu como data certa: ${limNasc.ano}`);
   // com --com-vivos, quem está vivo tem a ficha inteira e conta como vivo hoje. Com "Esconder vivos", volta a ter só o nome trocado e a família
   if (await p.evaluate(() => !!FAM.com_vivos)) {
     const inteira = await p.evaluate(() => {
@@ -804,7 +822,7 @@ async function testa(b, arq, [tela, width, height]) {
 async function testaTema(b, arq, [tela, width, height]) {
   if (!faz('tema')) return;
   const onde = `${path.basename(arq, '.html')}, ${tela}, tema`, cel = tela === 'celular', erros = [], ok = (cond, oque) => { feitas++; if (!cond) falhas.push(`${onde}: ${oque}`); };
-  const c = await b.newContext({ viewport: { width, height }, isMobile: cel, hasTouch: cel, colorScheme: 'dark', offline: !servidor }), p = await c.newPage(), esp = ms => p.waitForTimeout(ms);
+  const c = await b.newContext({ viewport: { width, height }, isMobile: cel, hasTouch: cel, colorScheme: 'dark', offline: !porHttp }), p = await c.newPage(), esp = ms => p.waitForTimeout(ms);
   p.on('pageerror', e => erros.push(e.message)); p.on('console', m => m.type() === 'error' && erros.push(`${m.text()} (linha ${m.location().lineNumber + 1})`)); await abre(p, arq); await esp(1000);
   /* A cor de cada texto contra o que está atrás dele, e as duplas de cor que o desenho usa */
   const cores = () => p.evaluate(async partes => {
@@ -884,7 +902,7 @@ async function testaPrimos(b, marcado) {
     x(8, ...F), x(9, ...M), x(12, ...F, marcado ? { mesmo_que: 8 } : {}), x(13, ...M, marcado ? { mesmo_que: 9 } : {}), x(16, 'Abel Buriti', '1820 a 1880'), ...(marcado ? [] : [x(24, 'Abel Buriti', '1820 a 1880')])];
   for (const [n, d] of [['pessoas', { pessoas }], ['familia', { titulo: 'Família Buriti' }], ['documentos', { documentos: [] }], ['lugares', { lugares: [] }]]) fs.writeFileSync(path.join(pasta, n + '.json'), JSON.stringify(d));
   execFileSync(process.env.PYTHON || 'python3', ['-B', path.join(FERRA, 'monta.py'), pasta, path.join(pasta, 'fotos'), arq], { stdio: ['ignore', 'ignore', 'inherit'] }); paginas.push(arq);
-  const c = await b.newContext({ viewport: { width: 1440, height: 860 }, reducedMotion: 'reduce', offline: !servidor }), p = await c.newPage(); await abre(p, arq); await p.waitForTimeout(500);
+  const c = await b.newContext({ viewport: { width: 1440, height: 860 }, reducedMotion: 'reduce', offline: !porHttp }), p = await c.newPage(); await abre(p, arq); await p.waitForTimeout(500);
   const z = await p.evaluate(async () => { aba('resumo'); await new Promise(f => setTimeout(f, 500)); const s = $('#cruzaR'), t = s?.textContent || '', l = s && $('a.lk', s); l?.click(); await new Promise(f => setTimeout(f, 300)); const v = { t, nome: l?.textContent, abriu: $('.nomeP h2', painel)?.textContent, nota: $('.sangueP', painel)?.textContent }; fechaPainel(); aba('arvore'); await new Promise(f => setTimeout(f, 400)); return v; });
   ok(z.t.includes('Eram primos.') && z.t.includes('Tomé Buriti e Clara Angico') && !/const |undefined|=>/.test(z.t), `o casal de primos no Resumo: ${JSON.stringify(z.t)}`); ok(z.nome === z.abriu?.replace(/\u00a0/g, ' ') && z.nota === 'Eram primos.', `tocar no nome abre a ficha, que diz o parentesco: ${JSON.stringify(z)}`);
   const r = await p.evaluate(async () => { modo('arvore'); await new Promise(f => setTimeout(f, 500)); $('#aAbrir').click(); await new Promise(f => setTimeout(f, 1200)); const l = [...$$('#svgArvore .cel:not(.vaga)').map(e => +e.dataset.pos).filter(q => !ePonteiro(q)).map(q => 'p' + q), ...$$('#svgArvore .deLado').map(e => noDe(e.dataset.irm).id)]; return { n: l.length, dois: l.filter((q, i) => l.indexOf(q) !== i), pont: [...PES.keys()].filter(ePonteiro), gente: [...GENTE.values()].filter(x => !x.mesmo).length }; });
@@ -908,7 +926,7 @@ async function testaRel(b, comVivos) {
   const pessoas = [x(1, 'Rita Buriti', '1930 a 1999', { irmaos: [{ nome: 'Ivo Umbu', sexo: 'M', anos: '1931 a 1990', rel: 'primo' }, { nome: 'Lia Buriti', sexo: 'F', anos: '1934 a 1998', rel: 'caçula' }] }), x(2, 'Bento Buriti', '1900 a 1970', { irmaos: [primo] }), x(3, 'Joana Angico', '1904 a 1980', { irmaos: [viva] }), x(4, 'Raul Buriti', '1875 a 1940'), x(6, 'Hugo Angico', '1878 a 1944')];
   for (const [n, d] of [['pessoas', { pessoas }], ['familia', { titulo: 'Família Buriti' }], ['documentos', { documentos: [] }], ['lugares', { lugares: [] }]]) fs.writeFileSync(path.join(pasta, n + '.json'), JSON.stringify(d));
   execFileSync(process.env.PYTHON || 'python3', ['-B', path.join(FERRA, 'monta.py'), pasta, path.join(pasta, 'fotos'), arq, ...(comVivos ? ['--com-vivos'] : [])], { stdio: ['ignore', 'ignore', 'inherit'] }); paginas.push(arq);
-  const c = await b.newContext({ viewport: { width: 1440, height: 860 }, reducedMotion: 'reduce', offline: !servidor }), p = await c.newPage(); await abre(p, arq); await p.waitForTimeout(500);
+  const c = await b.newContext({ viewport: { width: 1440, height: 860 }, reducedMotion: 'reduce', offline: !porHttp }), p = await c.newPage(); await abre(p, arq); await p.waitForTimeout(500);
   const olha = () => p.evaluate(async () => {
     const e = ms => new Promise(f => setTimeout(f, ms)), l = [], ve = onde => { const t = [document.body.innerText, ...$$('svg text, svg title').map(o => o.textContent), ...$$('[aria-label],[title]').flatMap(o => [o.getAttribute('aria-label'), o.title])].join(' '); l.push([onde, /primo d/i.test(t), /marina/i.test(t), /1983/.test(t)]); };
     for (const m of MODOS) { modo(m); await e(300); if (m === 'arvore') { arvore.tudo(true); await e(900); } ve(m); }
@@ -922,11 +940,12 @@ async function testaRel(b, comVivos) {
 }
 
 /* O retrato sai recortado no cartão e na ficha. O que vem de um papel que cita gente viva some com ela, na tela e na imagem salva. A figura de teste é metade vermelha, metade azul */
-async function testaRetrato(b) {
-  const pasta = path.join(tmp, 'retrato'), arq = pasta + '.html', ok = (cond, oque) => { feitas++; if (!cond) falhas.push(`retrato: ${oque}`); }; fs.mkdirSync(path.join(pasta, 'fotos'), { recursive: true });
+async function testaRetrato(b, midia = false) {
+  const pasta = path.join(tmp, midia ? 'retrato externo' : 'retrato'), arq = pasta + '.html', ok = (cond, oque) => { feitas++; if (!cond) falhas.push(`${path.basename(pasta)}: ${oque}`); }; fs.mkdirSync(path.join(pasta, 'fotos'), { recursive: true });
   const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAADAAAAAgCAIAAADbtmxLAAAANUlEQVR42u3OMQ0AAAzDsCIZfyiFNRLTLku5I6czJx1tGiAgICAgICAgICAgICAgICCgT9ACzqQYW+mQU1AAAAAASUVORK5CYII=', 'base64');
   for (const [i, n] of ['casal.png', 'festa.png'].entries()) fs.writeFileSync(path.join(pasta, 'fotos', n), Buffer.concat([png, Buffer.from([i])])); // um byte depois do fim: são dois arquivos diferentes
-  const c = await b.newContext({ viewport: { width: 1440, height: 860 }, reducedMotion: 'reduce', offline: !servidor }), p = await c.newPage();
+  const c = await b.newContext({ viewport: { width: 1440, height: 860 }, reducedMotion: 'reduce', offline: !(midia || porHttp) }), p = await c.newPage(), erros = [];
+  p.on('pageerror', e => erros.push(e.message));
   const verde = await p.evaluate(() => {
     const t = document.createElement('canvas'), g = t.getContext('2d'); t.width = 24; t.height = 32;
     g.fillStyle = '#00ff00'; g.fillRect(0, 0, t.width, t.height); return t.toDataURL().split(',')[1];
@@ -935,17 +954,47 @@ async function testaRetrato(b) {
   const x = (pos, nome, anos, o = {}) => ({ pos, nome, sexo: pos % 2 ? 'F' : 'M', anos, nivel: 'certo', ...o }), pessoas = [{ pos: 1, nome: 'Marina Ipê Buriti', sexo: 'F', vivo: true, retrato: 'perfil.png' }, x(2, 'Bento Buriti', '1900 a 1970', { retrato: { foto: 'casal.png', corte: [0, 0, .5], por: 'A Marina disse quem é.' } }), x(3, 'Joana Angico', '1904 a 1980', { retrato: { foto: 'festa.png', corte: [.5, 0, .5] } })];
   const documentos = [{ slug: 'casal', titulo: 'Retrato antigo', tipo: 'foto', ano: 1905, foto: 'casal.png', papeis: [{ pos: 2, papel: 'na foto' }] }, { slug: 'festa', titulo: 'Festa na roça', tipo: 'foto', ano: 1960, foto: 'festa.png', transcricao: 'Marina Ipê Buriti no colo da mãe.', papeis: [{ pos: 3, papel: 'na foto' }] }];
   for (const [n, d] of [['pessoas', { pessoas }], ['familia', { titulo: 'Família Buriti' }], ['documentos', { documentos }], ['lugares', { lugares: [] }]]) fs.writeFileSync(path.join(pasta, n + '.json'), JSON.stringify(d));
-  execFileSync(process.env.PYTHON || 'python3', ['-B', path.join(FERRA, 'monta.py'), pasta, path.join(pasta, 'fotos'), arq, '--com-vivos'], { stdio: ['ignore', 'ignore', 'inherit'] }); paginas.push(arq);
-  await abre(p, arq); await p.waitForTimeout(500);
-  const olha = sem => p.evaluate(async sem => {
+  execFileSync(process.env.PYTHON || 'python3', ['-B', path.join(FERRA, 'monta.py'), pasta, path.join(pasta, 'fotos'), arq, '--com-vivos', ...(midia ? ['--midia-externa'] : [])], { stdio: ['ignore', 'ignore', 'inherit'] }); paginas.push(arq);
+  const olha = (sem, soSalva = false) => p.evaluate(async ({ sem, soSalva }) => {
     const e = ms => new Promise(f => setTimeout(f, ms)), cor = async f => { const i = await createImageBitmap(f), t = document.createElement('canvas'); t.width = i.width; t.height = i.height; const g = t.getContext('2d'); g.drawImage(i, 0, 0); const d = g.getImageData(0, 0, t.width, t.height).data; let r = 0, a = 0, v = 0; for (let k = 0; k < d.length; k += 4) { if (d[k] > 170 && d[k + 1] < 60 && d[k + 2] < 60) r++; if (d[k] < 60 && d[k + 1] < 60 && d[k + 2] > 170) a++; if (d[k] < 60 && d[k + 1] > 230 && d[k + 2] < 60) v++; } return [r > 200, a > 200, v > 200]; };
+    if (soSalva) return cor((await imagem.faz({ sem })).arquivo);
     modo('arvore'); await e(700); const r = { cartao: [1, 2, 3].map(q => !!$(`#svgArvore .cel[data-pos="${q}"] image`)?.getAttribute('href')?.startsWith('data:image/jpeg')), ficha: [], ret: '' };
     for (const q of [1, 2, 3]) { abrePessoa(q); const i = $('.retP img', painel); if (i) await i.decode(); r.ficha.push(!!i && i.naturalHeight > i.naturalWidth); if (q === 2) r.ret = $('.retP', painel)?.textContent; } fechaPainel(); await e(300);
     r.salva = await cor((await imagem.faz({ sem })).arquivo); return r;
-  }, sem);
+  }, { sem, soSalva });
+  if (midia) {
+    const d = JSON.parse(/<script type="application\/json" id="dados">([^]*?)<\/script>/.exec(fs.readFileSync(arq, 'utf8'))[1]);
+    const perfil = new URL(d.fotos[d.pessoas[0].retrato.foto], enderecoDe(arq, true)).href;
+    let solta; const espera = new Promise(f => { solta = f; });
+    await p.route(perfil, async rota => { await espera; await rota.continue(); });
+    await abre(p, arq, true);
+    await p.evaluate(() => { aba('arvore'); modo('arvore'); });
+    const ret = '#svgArvore .cel[data-pos="1"] image[data-ret]';
+    await p.waitForSelector(ret, { state: 'attached' });
+    await p.evaluate(ret => {
+      const svg = $('#svgArvore'), clona = svg.cloneNode;
+      svg.cloneNode = function (tudo) { window.retratoAindaCarregando = $(ret)?.matches(':not([href])'); return clona.call(this, tudo); };
+    }, ret);
+    const saiu = olha(false, true);
+    try { await p.waitForFunction(() => window.retratoAindaCarregando); } finally { solta(); }
+    ok((await saiu)[2], 'a imagem salva antes da foto abrir perdeu o retrato');
+    await p.evaluate(() => aba('documentos'));
+    await p.waitForFunction(() => $('#aba-documentos .pap img')?.naturalWidth > 0);
+    const r = await p.evaluate(async () => {
+      const d = DOCS.get('casal'), a = pagina.largo(d), p = pagina.proporcao(d);
+      const saida = await imagem.cartaz({ modelo: 'documento', formato: 'status', documento: d.slug, sem: false });
+      abreBusca(); const campo = $('#buscaTexto'); campo.value = 'Retrato antigo'; campo.dispatchEvent(new Event('input', { bubbles: true }));
+      return [a, p, saida.arquivo.type];
+    });
+    ok(r.join() === '48,1.5,image/png', `medidas e cartaz do papel: ${r}`);
+    await p.waitForFunction(() => $('#buscaLista [data-slug="casal"] img')?.naturalWidth === 48);
+    await p.evaluate(() => { busca.close(); aba('arvore'); });
+  } else await abre(p, arq);
+  await p.waitForFunction(() => D.pessoas.every(p => !p.retrato || !esperaRetrato(retratoDe('p' + p.pos)?.chave)));
   const a = await olha(false), s = await olha(true); ok(JSON.stringify([a.cartao, a.ficha, a.salva]) === '[[true,true,true],[true,true,true],[true,true,true]]' && a.ret === 'A Marina disse quem é.', `com os nomes à mostra: ${JSON.stringify(a)}`); ok(s.cartao[0] && s.cartao[2] && s.salva.join() === 'true,false,false', `a imagem salva sem os vivos: ${JSON.stringify(s)}`);
   await p.evaluate(() => $('#bVivos').click()); await p.waitForTimeout(400); const v = await olha(true); ok(JSON.stringify([v.cartao, v.ficha, v.salva]) === '[[false,true,false],[false,true,false],[true,false,false]]' && !v.ret.includes('Marina'), `com os vivos escondidos: ${JSON.stringify(v)}`);
-  ok(await p.evaluate(() => { abrePessoa(2); $('.retP [data-doc]', painel).click(); return visor.open && visor.dataset.slug === 'casal'; }), 'o retrato não abre a foto de onde saiu'); await c.close();
+  ok(await p.evaluate(async () => { abrePessoa(2); $('.retP [data-doc]', painel).click(); const i = $('#imgFoto', visor); await i?.decode(); return visor.open && visor.dataset.slug === 'casal' && i?.naturalWidth === 48; }), 'o retrato não abre a foto de onde saiu');
+  ok(!erros.length, `erros da página: ${erros.join('; ')}`); await c.close();
 }
 
 // Muitas histórias: os botões de tema e a busca por palavra. Sem tema, a página fica como era.
@@ -956,7 +1005,7 @@ async function testaTemas(b, comTema) {
   const historias = [conta('a-roca', 'A roça', 'Terra', 'Plantavam milho e feijão na beira do rio.'), conta('o-navio', 'O navio', 'Viagens', 'Bento atravessou o mar em trinta dias.'), conta('a-divisa', 'A divisa', 'Terra', 'A briga durou anos, por causa de uma cerca.')];
   for (const [n, d] of [['pessoas', { pessoas }], ['familia', { titulo: 'Família Buriti' }], ['documentos', { documentos: [] }], ['lugares', { lugares: [] }], ['historias', { historias }]]) fs.writeFileSync(path.join(pasta, n + '.json'), JSON.stringify(d));
   execFileSync(process.env.PYTHON || 'python3', ['-B', path.join(FERRA, 'monta.py'), pasta, path.join(pasta, 'fotos'), arq], { stdio: ['ignore', 'ignore', 'inherit'] }); paginas.push(arq);
-  const c = await b.newContext({ viewport: { width: 1440, height: 860 }, reducedMotion: 'reduce', offline: !servidor }), p = await c.newPage(); await abre(p, arq); await p.evaluate(() => aba('historias')); await p.waitForTimeout(500);
+  const c = await b.newContext({ viewport: { width: 1440, height: 860 }, reducedMotion: 'reduce', offline: !porHttp }), p = await c.newPage(); await abre(p, arq); await p.evaluate(() => aba('historias')); await p.waitForTimeout(500);
   const vistos = () => p.evaluate(() => $$('#aba-historias .hsL > li:not([hidden]) [data-hist]').map(e => e.dataset.hist).sort().join()), todas = 'a-divisa,a-roca,o-navio';
   ok(await vistos() === todas, 'não começou com todas'); ok(await p.evaluate(() => !!$('#hsBusca')) === !!comTema, 'o campo de busca');
   if (comTema) {
@@ -969,7 +1018,9 @@ async function testaTemas(b, comTema) {
 const b = await chromium.launch({ headless: true, ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {}) });
 const quais = [...paginas]; // testaPrimos, testaRel e testaRetrato põem mais páginas na lista
 const roda = (f, a, t) => () => f(b, a, t).catch(e => falhas.push(`${path.basename(a)}, ${t[0]}: parou: ${e.message.split('\n')[0]}`));
-const fila = [testa, testaTema].flatMap(f => quais.flatMap(a => TELAS.map(t => roda(f, a, t)))); if (!args.length && !so) fila.push(() => testaTemas(b, 1), () => testaTemas(b, 0), () => testaPrimos(b, 1), () => testaPrimos(b, 0), () => testaRel(b, 0), () => testaRel(b, 1), () => testaRetrato(b));
+const fila = [testa, testaTema].flatMap(f => quais.flatMap(a => TELAS.map(t => roda(f, a, t))));
+if (completos) fila.push(() => testaTemas(b, 1), () => testaTemas(b, 0), () => testaPrimos(b, 1), () => testaPrimos(b, 0), () => testaRel(b, 0), () => testaRel(b, 1), () => testaRetrato(b));
+if (completos || soExterno) fila.push(() => testaRetrato(b, true));
 try { await Promise.all(Array.from({ length: 6 }, async () => { while (fila.length) await fila.shift()(); })); } // seis de cada vez: com mais, a máquina da checagem atrasa os movimentos, e o teste mede no meio deles
 
 finally { await b.close(); if (servidor) servidor.close(); }

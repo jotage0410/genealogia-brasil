@@ -61,6 +61,20 @@ Exemplo inventado: a busca por Bento Jatobá em Minas traz milhares de folhas. C
 
 Testado em 30/12/2026, em Ubá, Minas Gerais: 318 processos de 1855 a 1867, em 55 filmes. As capas foram lidas pela transcrição automática. Num volume de 1.174 imagens, o começo do sobrenome com asterisco trouxe 10 folhas. Dica de [nicolasbicalho](https://github.com/nicolasbicalho), na issue [834](https://github.com/jotage0410/genealogia-brasil/issues/834).
 
+### Todos os sobrenomes de uma vez, na planilha da comarca
+Buscar um nome por vez faz esquecer o genro, a cunhada e a grafia antiga. Com a lista da comarca no computador, você passa a família inteira numa rodada e sai com a fila de processos pronta.
+
+1. Baixe a planilha da comarca. Em Minas, estão na [pasta do Tribunal](https://drive.google.com/drive/folders/152nBoY8EfYG8kaeRMg12PQ7Ghpp-AH11). Salve em `minha-familia/`.
+2. Faça a lista dos sobrenomes: os da linha direta, os de solteira, os dos cônjuges dos irmãos e as grafias de cada um (`python3 ferramentas/grafias.py SOBRENOME`).
+3. Peça ao Claude: "filtre esta planilha linha por linha, com todos estes sobrenomes". À mão, use o filtro da planilha na coluna das partes, um sobrenome por vez. A sua lista de nomes já está pronta? Salve a planilha em CSV e rode `python3 ferramentas/nomes.py texto PLANILHA.csv`: ele lê linha por linha. O `buscar_texto.py` lê o CSV como uma página só: aqui não serve.
+4. Corte pelos anos que servem e anote número, data, caixa e partes de cada um.
+5. Ponha primeiro na fila: inventário, arrolamento, partilha e tutela. Depois, divisão de terra, que cita muitos vizinhos.
+6. Repita nas comarcas em volta. Guarde a lista com a data: é dela que você risca o que já leu.
+
+**Exemplo inventado:** a família é Jatobá, Curió e Sabiá. Na planilha saem 14 processos de 1870 a 1930. Um é o arrolamento de Tomé Sabiá, em que Rita Curió aparece como nora. Quem buscasse só Jatobá e Curió passaria por ele.
+
+*Engana:* a planilha costuma trazer só parte das pessoas do processo, então zero não quer dizer que a família não está lá dentro. Sobrenome comum traz dezenas de homônimos: o lugar e a idade é que decidem. Testado em 01/01/2027, em Ubá, Muriaé e Piranga: com o índice dessas comarcas já no computador e um filtro linha por linha, saíram 744 processos de 1870 a 1930 com os sobrenomes procurados. Ainda não lemos quase nenhum.
+
 ### Quanto valeria hoje: três contas para um valor em réis
 Serve para contar à família o tamanho de uma herança ou de uma venda. Não há um valor certo: cada conta responde a uma pergunta. Mostre as três juntas.
 
@@ -109,6 +123,32 @@ Sem filhos e sem pais vivos, os herdeiros costumam ser os irmãos e os **sobrinh
 Exemplo inventado: Quirino Jatobá morreu solteiro. O inventário lista cinco sobrinhos, e uma delas é Rita, "filha do finado Simão Jatobá". Nenhum registro civil dela trazia o pai.
 
 *Engana* porque o título e o ano no catálogo podem estar errados: uma divisão de terras de 1900 estava guardada como habilitação de casamento de 1881 a 1899. Testado em 27/12/2026, num inventário de 1913 do interior de Minas. Dica de [rodrigoleonessa](https://github.com/rodrigoleonessa), no [PR 64](https://github.com/jotage0410/genealogia-brasil/pull/64).
+
+### Edital de herdeiros ausentes: a herança que reaparece décadas depois
+Quando um herdeiro morava longe ou ninguém sabia dele, o juiz mandava chamar pelo jornal oficial. O edital diz de quem é o inventário e dá o nome dos herdeiros que faltavam, muitas vezes com marido, mulher e o lugar onde moravam. Serve quando o óbito e os autos não aparecem, e para saber para onde foi um ramo que sumiu.
+
+1. Procure no diário oficial ou no diário da justiça do estado o nome do **morto**, e também o dos filhos e netos.
+2. **Não pare nos anos perto da morte.** O inventário podia abrir ou continuar muito depois. Procure até uns cinquenta anos adiante, e mais se havia terra.
+3. Procure também "sobrepartilha", que é a divisão do que ficou de fora da primeira vez.
+4. Compare os herdeiros chamados com os filhos que você já conhece. Vários nomes iguais, no mesmo lugar, mostram que o morto é mesmo o seu.
+5. Anote a comarca, a data e o cartório. É com isso que se pede a cópia dos autos, onde está a lista completa com o parentesco.
+
+Exemplo inventado: Bento Jatobá morreu em 1930 na Vila do Ipê. Um edital de 1972 chama, no inventário dele, "Rita Jatobá Curió e seu marido". Rita era filha de Simão Jatobá, já morto. É apoio para dizer que Simão era filho de Bento, e os autos podem confirmar.
+
+*Engana* porque o edital quase nunca diz se o herdeiro é filho, neto ou sobrinho, e só chama quem estava ausente: a lista não é a família toda. A data do edital não é a da morte: prova só que a pessoa já tinha morrido. Herdeiro de edital recente pode estar vivo, e o nome dele não vai para página pública. Testado em 01/01/2027, no texto automático de 740 volumes do diário oficial da Bahia, com a imagem aberta nos achados: um inventário ainda corria 44 anos depois da morte, e uma sobrepartilha, 79 anos depois. Num terceiro, os seis herdeiros chamados tinham os nomes de seis filhos já conhecidos. Pedido dos autos, não testei.
+
+### O óbito não diz a mãe? Ela pode estar entre os herdeiros
+Serve para subir uma geração quando o óbito diz "filiação ignorada", o que acontece muito quando quem avisou foi um vizinho. Quem fazia testamento podia deixar uma parte dos bens a quem quisesse, mesmo tendo filhos, e às vezes deixava para a mãe ou o pai. Essa parte era a **terça**, um terço. O [Decreto 1.839](https://www2.camara.leg.br/legin/fed/decret/1900-1909/decreto-1839-31-dezembro-1907-580742-publicacaooriginal-103597-pl.html), de 31/12/1907, art. 2º, passou para a metade.
+
+1. No [texto completo](https://www.familysearch.org/pt/search/full-text), procure o inventário pelo nome do **viúvo** ou da **viúva**, que costuma ser quem abre o processo.
+2. Leia a declaração dele, nas primeiras folhas. Ela diz se houve testamento e quem são os herdeiros.
+3. Procure "terça", "sua mãe", "sua sogra" e "seu sogro".
+4. Vá à partilha, no fim. O mesmo nome tem de voltar ali.
+5. Procure o testamento dentro do processo: ele pode dizer a terra da família.
+
+Exemplo inventado: o óbito de Rita Curió, de 1890, diz "filiação ignorada". No inventário, o viúvo Bento declara que ela deixou a filha Clara e "a terça a sua mãe Eulália Jatobá". Na partilha, Eulália aparece como "sogra do inventariante".
+
+*Engana* porque "sua mãe" e "sua sogra" dependem de quem está falando: leia desde o começo da frase. O nome do pai pode não aparecer. E sem testamento, com filhos vivos, a mãe não costuma entrar na lista. Testado em 31/12/2026, num inventário só, do Rio, de 1893: o nome da mãe estava na declaração do viúvo e de novo na partilha, e o óbito, copiado no mesmo processo, dizia filiação ignorada. O testamento ainda não foi achado. Dica de [rodrigoleonessa](https://github.com/rodrigoleonessa).
 
 ### Sem inventário na família? Leia o de quem emprestava dinheiro
 Padre e comerciante costumavam emprestar na vila. O inventário deles lista quem devia, e mostra quem vivia ali e quando.
@@ -200,6 +240,7 @@ O índice costuma dar livro e folha. A data final é, muitas vezes, a da morte: 
 - O livro pode ter três números: no índice, na capa e no catálogo. Confirme pela folha e pelo tabelião.
 - A folha pode ter dois números, a tinta e a lápis. Não achou? Olhe as vizinhas.
 - Cada imagem é um lado da folha. Abra uma no meio, leia o número e calcule.
+- **O livro de notas pode ter ata de eleição**, às vezes do município vizinho. O tabelião copiava ali os mesários, os votados e, em algumas, a lista de quem votou. Não achou a pessoa no livro da cidade dela? Folheie também o da cidade ao lado. Exemplo inventado: Bento Jatobá, de uma vila, aparece como mesário num livro da vila vizinha. *Engana:* a ata não diz idade nem pais. Visto em 01/01/2027, em dois livros de [Araci, na Bahia](../fontes/bahia.md#fora-de-salvador). Dica de [felipefjo](https://github.com/felipefjo), na issue [1232](https://github.com/jotage0410/genealogia-brasil/issues/1232).
 
 ### Escritura de lugar sem livro: procure dentro dos processos da comarca
 Serve quando o distrito não tem nenhum livro de igreja nem de cartório no FamilySearch, no começo do século 20. Quem vendeu terra, recebeu doação ou passou procuração aparece copiado dentro de um processo do fórum da comarca, mesmo sem ser herdeiro. O traslado traz os nomes inteiros, quem é marido de quem, quem é pai de quem e onde cada um mora.

@@ -8,6 +8,7 @@ no município de Sorocaba, e é lá que o papel está. Procurar pelo nome de hoj
   python3 ferramentas/lugar.py "Votorantim, SP"               a história inteira do lugar
   python3 ferramentas/lugar.py "Votorantim, SP" --perto 25    os municípios em volta, até 25 km, do mais perto ao mais longe
   python3 ferramentas/lugar.py "Villa Platina, MG"            nome antigo: diz que cidade é hoje
+  python3 ferramentas/lugar.py "Sarandira, Juiz de Fora, Minas Gerais, Brasil"    copiado do FamilySearch, com o distrito e a cidade
 
 Sem internet, responde com a tabela do IBGE que está em ferramentas/lugares/, que vai de 1872 a 2010. Com
 internet, lê também a "formação administrativa" do município no IBGE, que tem os distritos, os nomes de antes de
@@ -148,9 +149,8 @@ def indice():
     return r
 
 
-def acha(nome, uf=""):
-    """Os lugares com esse nome: [{codigo, como, nome, de, ate}]. como é "hoje", "antigo" ou "vila"."""
-    nome, uf = separa(nome, uf)
+def acha_nome(nome, uf=""):
+    """Os lugares com esse nome, já sem o estado: [{codigo, como, nome, de, ate}]. como é "hoje", "antigo" ou "vila"."""
     for tentativa in (nome, re.sub(r"(?i)^(?:vil+a|cidade|freguesia|arraial|povoado|distrito|munic[ií]pio)(?: d[aeo]s?)? ", "", nome)):
         k = chave(tentativa)
         achados = [dict(zip(("codigo", "como", "nome", "de", "ate"), x)) for x in indice().get(k, [])]
@@ -161,6 +161,26 @@ def acha(nome, uf=""):
         if achados:
             return achados
     return []
+
+
+def acha(nome, uf=""):
+    """Os lugares com esse nome, como em acha_nome. Em "Sarandira, Juiz de Fora, Minas Gerais, Brasil", como o FamilySearch escreve,
+    vale a vila que fica na cidade, ou o município que saiu dela. Não está na tabela? Vale a cidade, e "falta" diz o que não foi achado."""
+    nome, uf = separa(nome, uf)
+    achados = acha_nome(nome, uf)
+    dentro, _, cidade = (x.strip() for x in nome.rpartition(","))
+    if achados or not dentro or not cidade:
+        return achados
+    da_cidade = acha_nome(cidade, uf)
+    codigos = {x["codigo"] for x in da_cidade}
+
+    def dela(codigo):
+        m = tabela()[codigo]
+        return codigo in codigos or any((d := mae(n, m, f["uf"])) and d["codigo"] in codigos for f in m["fatos"] if f["tipo"] == "de" for n in f["maes"])
+
+    achados = [x for x in acha_nome(dentro, uf) if dela(x["codigo"])]
+    # sem o estado, "Paris, França" viraria a vila França, que existe no Brasil
+    return achados or ([{**x, "falta": dentro} for x in da_cidade] if uf else [])
 
 
 def mae(nome, filho, uf=""):
@@ -666,6 +686,8 @@ def main(argv=None):
     achados = acha(o.lugar, o.uf)
     if not achados:
         sys.exit("\n".join(sem_achar(o.lugar, o.uf)))
+    if achados[0].get("falta"):
+        print(f"\"{achados[0]['falta']}\" não está na tabela: pode ser paróquia, bairro, fazenda ou distrito antigo. Vale a cidade:")
     mostra, resto = escolhe(achados)
     if not mostra:
         print(f"{len(resto)} lugares com esse nome. Rode de novo com o estado, ou com o nome de hoje:")

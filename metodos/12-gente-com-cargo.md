@@ -5,6 +5,7 @@ Quem teve farda, batina ou cargo deixou papel fora da igreja. Ao achar uma profi
 | Quem | Onde procurar |
 |---|---|
 | **Capitão, alferes, tenente, sargento-mor** (colônia e Império) | patentes no Arquivo Nacional e no arquivo do estado, [Projeto Resgate](https://resgate.bn.gov.br), almanaques, listas de ordenanças, Guarda Nacional |
+| **Soldado ou oficial da guerra dos Farrapos** (RS, 1835 a 1845) | recibos, listas e cartas da época, [publicados em livro](../fontes/rio-grande-do-sul.md#guerra-dos-farrapos-1835-a-1845-os-papéis-publicados-em-livro) |
 | **Oficial do Exército ou da Marinha** | fé de ofício, almanaque militar, jornal do Rio (publicava os atos do governo para o país todo), discurso na Câmara |
 | **Padre** | dicionários do clero, processo de ordenação na cúria, escritura de patrimônio, relatório do presidente da província, jornal da diocese (veja abaixo) |
 | **Professor** | relatório de presidente de província, jornal ("despachos"), concurso, diário oficial |

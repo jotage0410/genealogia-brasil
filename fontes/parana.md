@@ -24,6 +24,7 @@ Guia montado e conferido nas páginas oficiais em **26/12/2026**, com **testes r
 | [Revista do Círculo de Estudos Bandeirantes](https://periodicos.pucpr.br/ceb), PUCPR | Artigos de história e memória paranaense (acesso livre) | Abriu `HTTP 200` com navegador em 26/12/2026 (antes retornou `HTTP 429` para robôs), mas a busca direta por URL (`/search/search?query=`) retornou zero até para controle comum — testar manualmente no navegador antes de confiar em zero. Acervo físico em Curitiba (ver contato na página da revista) | não feito — busca por URL falhou no controle (testar no navegador) |
 | FamilySearch: [óbitos do cartório de Mercedes](https://www.familysearch.org/pt/search/) | Maio de 1964 a fevereiro de 1992, grupo de imagens 004581342, item 7. O óbito traz os pais, a terra natal e os filhos com a idade: diz de onde veio quem saiu do Sul para o oeste do Paraná | Conta grátis. Busque o nome com o lugar "Mercedes, Paraná" e abra a imagem. Não veio? Folheie o livro pelo ano, porque há óbito que o índice não mostra, e tente o da viúva ou do viúvo. Quem morreu em hospital de outra cidade está no livro de lá | testado em 29/12/2026 (logado): óbitos lidos na imagem, com os pais e os filhos; um deles não vinha na busca por nome. Dica de [patrickbatista42](https://github.com/patrickbatista42) |
 | FamilySearch: [óbitos do cartório de Ivaiporã](https://www.familysearch.org/pt/search/) | Dois livros: junho de 1954 a outubro de 1961 (340 imagens) e outubro de 1961 a maio de 1964 (333 imagens). Traz os pais e a terra natal de quem saiu de Santa Catarina para o norte do Paraná | Conta grátis. Busque o nome com o lugar "Ivaiporã, Paraná" e abra a imagem. A idade e o estado civil podem estar errados: confira em outro papel | testado em 29/12/2026 (logado): lido na imagem um óbito de cada livro, os dois com os pais. Dica de [patrickbatista42](https://github.com/patrickbatista42) |
+| FamilySearch: [livros da igreja de Tibagi](https://www.familysearch.org/pt/search/) | Batismos de 1850 a 1886 (filme 103619806, 367 imagens), casamentos de 1850 a 1874 (filme 005701843, 107 imagens) e casamentos de 1886 a 1890. Em vários assentos, alguém anotou depois na margem onde está outro registro da mesma pessoa, às vezes com a data da morte ou outro nome | Conta grátis. Amplie a margem na imagem: a transcrição automática embaralha essas notas. "B. I" é o primeiro livro de batismos, "C. I" o primeiro de casamentos e "Ob." é óbito; depois vêm a folha ("v" é o verso) e o número. Vá ao outro livro pela data, porque folha e imagem não têm o mesmo número, e veja se a margem de lá aponta de volta. A nota é posterior e pode errar: quem prova é o assento | testado em 01/01/2027 (logado): uma nota de casamento levou ao batismo da noiva e ao casamento dos pais dela, lidos na imagem. A nota errava o dia do nascimento |
 | [Ofícios Diversos (1822–1921)](https://web.arquivoestado.sp.gov.br/web/digitalizado/textual/oficios_diversos) e [Maços de População (1765–1866)](https://web.arquivoestado.sp.gov.br/web/digitalizado/textual/macos_populacao), APESP ([Acervo Digitalizado](https://web.arquivoestado.sp.gov.br/web/acervo/digitalizados)) | Documentos paulistas que incluem o Paraná **antes de 1853**: *Ofícios Diversos* tem várias vilas do PR online; *Maços de População* online traz **somente `Paranaguá`** | Grátis, mas **a busca pede login gratuito**, que é a pessoa quem faz (visto em 29/12/2026). Sem CAPTCHA nos formulários de busca de `web.arquivoestado.sp.gov.br` (o CAPTCHA da página é só na newsletter do rodapé). Mais detalhes e outras vilas pré-1853 na seção *Antes de 1853 (São Paulo)* | passou (26/12/2026): cobertura online de localidades do PR conferida nos formulários |
 | *Genealogia Paranaense*, Francisco Negrão (6 vols., 1926–1950) | Famílias antigas do Paraná (domínio público; ex. [Vol. 1](https://archive.org/details/genealogia-paranaense-vol.-1-francisco-negrao) e [Vol. 3](https://archive.org/details/genealogia-paranaense-vol.-3-francisco-negrao_202108/Genealogia%20Paranaense%20-%20Vol.%203%20-%20Francisco%20Negr%C3%A3o) no Internet Archive) | Grátis, leitura/PDF direto. Obra secundária clássica — usar como pista e sempre conferir no documento original | não se aplica |
 
@@ -112,6 +113,17 @@ Exemplo inventado: Bento Jatobá foi batizado em Castro em 1855. O livro não es
 
 *Engana* porque o filme vizinho pode ser de outra cidade: leia na folha o nome da vila. Testado em 29/12/2026: no `005702147`, os assentos dizem "Matriz desta Villa de Castro" e citam bairros de lá, e a busca por um nome de mãe trouxe batismos que li na imagem. Dos outros dois números só vi o catálogo, não abri. Algumas imagens do começo do livro são restritas. Dica de [otavioxfran](https://github.com/otavioxfran), no [PR 449](https://github.com/jotage0410/genealogia-brasil/pull/449).
 
+**Castro e Tibagi: há dispensas de casamento de 1861 guardadas como "Leme, São Paulo".** Serve quando o casamento diz que os noivos eram parentes e você quer saber por qual avó ou avô. O processo conta o que o assento não diz.
+
+1. No casamento, procure a palavra "dispensados" e o grau, como "terceiro grau de consanguinidade".
+2. Com a conta aberta, abra o grupo de imagens [`004004615`](https://www.familysearch.org/pt/records/images/search-results?page=1&imageGroupNumbers=004004615): "Leme. Registros de casamento 1861, Dispensas matrimoniais 1861", 722 imagens, do Arquivo da Cúria Metropolitana de São Paulo.
+3. Para procurar por nome, use o texto completo preso ao grupo: `https://www.familysearch.org/pt/search/full-text/results?q.surname=Jatoba&q.groupName=004004615&count=100`. Sem prender ao grupo, marque São Paulo, e não Paraná, no lugar.
+4. Achou a folha? Leia o processo inteiro. Ele junta petição, certidões de batismo, testemunhas e sentença. A petição explica de quem cada noivo descende.
+
+Exemplo inventado: o casamento de Bento Jatobá e Rita Curió diz só "segundo grau". A petição conta que a mãe dele, Ana, e a mãe dela, Lina, eram irmãs.
+
+*Engana* porque só um processo foi lido, e era de Tibagi e Castro: o resto do volume pode ser de outros lugares. Filtro de ano na busca fez o site recusar o pedido, e a recusa parece zero. Testado em 01/01/2027: a petição foi lida na imagem; as outras folhas do processo, só na transcrição. Um sobrenome comum, preso ao grupo, trouxe 67 folhas.
+
 **Piraí do Sul: livros de igreja que aparecem como "Piraí, Rio de Janeiro".** Serve para quem procura batismo ou casamento em Piraí do Sul e não acha os livros com o nome certo. Serve também para quem é do sul fluminense não tomar por seu um registro do Paraná.
 
 1. Na busca por texto do FamilySearch, procure o nome sem marcar o Paraná. O livro vem com o título "Piraí, Rio de Janeiro", entre 1860 e 1926.
@@ -121,6 +133,29 @@ Exemplo inventado: Bento Jatobá foi batizado em Castro em 1855. O livro não es
 Exemplo inventado: Bento Ipê, de Piraí, no Rio, parece estar num batismo de 1890. O painel diz "Paraná" e diocese de Ponta Grossa. É outro Bento.
 
 *Engana* porque só uma pasta foi conferida, a `005700499`: nas outras com o mesmo título, olhe o painel antes. No catálogo, o Piraí fluminense [só tem cartório](rio-de-janeiro.md#barra-do-piraí-e-piraí-no-familysearch-só-há-cartório). Testado em 31/12/2026.
+
+**Tomazina e São Jerônimo da Serra: os livros certos e o que o título esconde.** Serve para famílias que passaram do sul de São Paulo para o norte do Paraná entre 1890 e 1950.
+
+| Lugar | Livro | Filme |
+|---|---|---|
+| [Tomazina](https://www.familysearch.org/pt/search/catalog/347433), igreja (tem gente de Jaboti) | Batismos 1886-1899 | `004640525` |
+| Tomazina, igreja | Batismos 1899-1920 e casamentos 1886-1898 | `004640526` |
+| Tomazina, igreja | Casamentos 1898-1921 | `004640527` |
+| [São Jerônimo](https://www.familysearch.org/pt/search/catalog/347455), igreja (no catálogo, sob Jataizinho) | Batismos 1855-1905 e 1925-1926 | `004640527` |
+| São Jerônimo, igreja | Casamentos 1855-1928 | `004001345` |
+| São Jerônimo, cartório | Nascimentos 1922-1933 | `004583646` |
+| São Jerônimo, cartório | Casamentos 1921-1954 | `004583647` |
+| São Jerônimo, cartório | Óbitos 1930-1995 | `004583648` |
+
+1. Escolha o filme pelo ano.
+2. Nos livros de igreja, procure no texto completo só dentro do filme, com `q.groupName=NÚMERO`.
+3. Antes de aceitar um zero, teste com um nome muito comum, como Maria.
+4. O teste também deu zero? O filme não está no texto completo, mas pode ter índice de nomes: procure com `q.filmNumber=NÚMERO` e sobrenome `*`. Assim dá para achar só pelo prenome.
+5. Nem um nem outro? Folheie a imagem.
+
+Exemplo inventado: o batismo de Lina Jatobá, de 1905, parece cair numa falha entre "1899-1904" e "1906-1910". Não há falha: o primeiro livro vai até julho de 1906.
+
+*Engana* porque a letra do vigário de 1905 é difícil, e a transcrição erra muito: zero ali pede leitura na imagem. Testado em 01/01/2027: o livro "Batismos 1899-1904" de Tomazina tem 161 imagens, com março de 1905 na 130 e julho de 1906 na 159. O nome comum achou folhas em `004640527` e `004001345` e deu zero em `004583647`, que respondeu pelo índice de nomes.
 
 ### Inventários de arquivos nos anais da ANPUH
 
@@ -144,6 +179,19 @@ Para registros anteriores a 1853, cruzar sempre acervos paulistas e coloniais (a
 | [Inventários e Testamentos (vols. 1–31)](https://archive.org/details/inventarios-e-testamentos-vol-01-a-31), APESP no Internet Archive | Transcrições impressas da série colonial de SP (1578–1801) | Grátis, leitura/PDF direto. Originais microfilmados no FamilySearch; pedidos oficiais ao APESP em `certidoes@arquivoestado.sp.gov.br` ou `consulta@arquivoestado.sp.gov.br` (parte fica fora de circulação para conservação). Cruzar com os catálogos do Museu da Justiça do TJPR (desde 1711) e os Boletins de Curitiba (desde 1668) | não feito |
 | [Registros da Igreja Católica em São Paulo](https://www.familysearch.org/search/collection/2177299), FamilySearch (ID `2177299`) | Batismos, casamentos e óbitos (**1640 a 2013**) da jurisdição paulista | Conta grátis no navegador; útil para paróquias paranaenses ligadas à Diocese de SP até 1892 | não feito — exige login no navegador |
 | [Projeto Resgate](https://resgate.bn.gov.br/) ([catálogo São Paulo – Mendes Gouveia](https://www.gov.br/bn/pt-br/central-de-conteudos/projeto-resgate/catalogos-tematicos/historia-dos-povos-indigenas/sao-paulo-mendes-gouveia)), BN / AHU | Documentos coloniais do Arquivo Histórico Ultramarino (1618–1823): minas de Paranaguá, sesmarias, patentes e devassas | Grátis no navegador (`resgate.bn.gov.br` carrega como SPA/redirecionamento mínimo). Procurar sempre na rubrica **"Capitania de São Paulo"** (não existe pasta "Paraná" no período colonial) | não feito — exige navegador |
+
+**Listas de habitantes de Castro: leia a coluna de notas até o fim.** Serve para achar o nome da mãe da mulher, que a lista de moradores não mostra, e para ligar duas casas da mesma família.
+
+1. Com a conta aberta, abra o grupo de imagens [`008162428`](https://www.familysearch.org/pt/records/images/search-results?page=1&imageGroupNumbers=008162428). O item 5 é Castro, 1789 a 1803, com 788 imagens; o item 6, Castro, 1804 a 1806, com 353. Os itens 1 a 4 são de Antonina, 1804 a 1846. Outras listas de Castro, até 1847, estão no catálogo `koha:1124622`.
+2. Ache a casa pelo nome do dono e anote o número do fogo.
+3. Leia cada pessoa: nome, idade, estado civil e, às vezes, a terra do dono.
+4. Leia a coluna da direita inteira. Em 1804 ela conta o que mudou desde a lista anterior. Procure "nasceu", "falta nesta", "sogra", "genro", "exposta" e "se mudou para".
+5. Se a nota citar outra casa, procure o dono dela na mesma lista.
+6. Com o nome da sogra, busque o casamento dela. Se ficou viúva e casou de novo, o assento costuma dizer o nome do primeiro marido, que pode ser o pai da mulher.
+
+Exemplo inventado: na casa de Bento Jatobá, a nota diz que falta a sogra, Rita, que foi para a casa do genro Gil. O segundo casamento de Rita a chama de viúva de Simão Curió. Simão pode ser o pai da mulher de Bento: confirme no batismo dela.
+
+*Engana* porque a nota só dá o primeiro nome, e a idade é aproximada: no teste, errou uns quatro anos. Testado em 01/01/2027: uma casa de 1804 lida na imagem, que se ligou a dois casamentos. As listas dos outros anos não foram lidas na imagem.
 
 ## Centro-Oeste (Campo Mourão, Pitanga e Guarapuava)
 

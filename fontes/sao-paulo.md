@@ -7,12 +7,14 @@ Quem conferiu e quando: brunomartinsmv, dezembro de 2026. O aviso sobre nomes de
 | Fonte | O que tem e que anos cobre | Como usar | Controle |
 |---|---|---|---|
 | [Acervo Digitalizado do APESP](https://web.arquivoestado.sp.gov.br/web/acervo/digitalizados), Arquivo Público do Estado de São Paulo | Maços de população, correspondências, registro de terras, livros de notas e inventários | Grátis, mas **algumas buscas pedem login gratuito**, que é a pessoa quem faz: veja os Maços de População e os Ofícios Diversos, logo abaixo. O portal novo ([arquivoestado.sp.gov.br](https://www.arquivoestado.sp.gov.br)) usa bloqueio para programas; os formulários diretos em `web.arquivoestado.sp.gov.br` abriram normalmente | endereço abriu em 27/12/2026; pedido de login visto em 29/12/2026; falta busca de controle com nome |
-| [Maços de População (1765 a 1866)](https://web.arquivoestado.sp.gov.br/web/digitalizado/textual/macos_populacao), APESP | Listas nominativas casa por casa, por vila e ano: nome, idade, parentesco, cor, ocupação e pessoas escravizadas | Grátis, mas **a busca pede login gratuito**, que é a pessoa quem faz. Entre na sua conta e selecione a vila antiga (antes dos desmembramentos) e o ano. Cobre também parte do antigo Paraná (Paranaguá). **Atenção à cobertura:** a lista tem só 179 combinações de vila e ano. Veja primeiro se a sua vila aparece. Em 29/12/2026, Sorocaba e Campo Largo não apareciam. Exemplo inventado: Bento Jatobá casou em 1802; entre na conta, escolha a vila e um ano perto desse e leia casa por casa | endereço e seletor conferidos em 29/12/2026 (179 opções carregadas); sem entrar na conta, a busca respondeu "Efetuar o Login". *Engana:* sem login, o vazio não quer dizer que a vila não tem lista. Falta busca de controle com nome. Dica de [rafaelss95](https://github.com/rafaelss95), no [PR 633](https://github.com/jotage0410/genealogia-brasil/pull/633) |
+| [Maços de População (1765 a 1866)](https://web.arquivoestado.sp.gov.br/web/digitalizado/textual/macos_populacao), APESP | Listas nominativas casa por casa, por vila e ano: nome, idade, parentesco, cor, ocupação e pessoas escravizadas | Grátis, mas **a busca pede login gratuito**, que é a pessoa quem faz. Entre na sua conta e selecione a vila antiga (antes dos desmembramentos) e o ano. Cobre também parte do antigo Paraná (Paranaguá). **Atenção à cobertura:** a lista tem só 179 combinações de vila e ano. Veja primeiro se a sua vila aparece. Em 29/12/2026, Sorocaba e Campo Largo não apareciam. Sorocaba, Itapetininga e Itapeva [abrem no FamilySearch](#listas-de-habitantes-sorocaba-itapetininga-e-itapeva-no-familysearch). Exemplo inventado: Bento Jatobá casou em 1802; entre na conta, escolha a vila e um ano perto desse e leia casa por casa | endereço e seletor conferidos em 29/12/2026 (179 opções carregadas); sem entrar na conta, a busca respondeu "Efetuar o Login". *Engana:* sem login, o vazio não quer dizer que a vila não tem lista. Falta busca de controle com nome. Dica de [rafaelss95](https://github.com/rafaelss95), no [PR 633](https://github.com/jotage0410/genealogia-brasil/pull/633) |
+| [Maços de População no catálogo do FamilySearch](https://www.familysearch.org/pt/search/catalog) (os mesmos maços, filmados) | Listas casa por casa, vila por vila, com nome, idade, estado civil, cor, muitas vezes a naturalidade e os agregados. Tem vilas que o formulário do APESP não mostra | Grátis, com conta. Sorocaba, Itapetininga e Itapeva já têm [os filmes anotados](#listas-de-habitantes-sorocaba-itapetininga-e-itapeva-no-familysearch). Para outra vila, busque o lugar no catálogo com o assunto "Census". A freguesia fica dentro da vila a que pertencia no ano, às vezes como uma "companhia" própria. **Atenção:** a capa da companhia pode vir dobrada no **fim** do maço, depois da lista. Confira o título da primeira página antes de ler, senão você lê a companhia vizinha. Idades são aproximadas. Exemplo inventado: Bento Jatobá está na 2ª companhia da vila, em 1828, com a mulher e três filhos | testado em 01/01/2027: uma vila, ano de 1828, duas companhias, cerca de 300 casas lidas na imagem |
 | [Ofícios Diversos (1822 a 1921)](https://web.arquivoestado.sp.gov.br/web/digitalizado/textual/oficios_diversos), APESP | Correspondência das câmaras, juízes de paz e autoridades municipais com o governo provincial | Grátis, mas **a busca passou a pedir login gratuito**, que é a pessoa quem faz. Entre as 2.665 opções de lugar há freguesias e vilas do interior, como `Sorocaba` e `Freguesia de Nossa Senhora das Dores de Campo Largo, São Paulo` (hoje Araçoiaba da Serra). Exemplo inventado: entre no portal com sua conta gratuita, escolha `Sorocaba` em Localidade e leia os ofícios enviados pelas autoridades locais. Bom para nomes de juízes, professores, delegados e conflitos locais | testado em 29/12/2026: a página abriu com 2.665 lugares, e a busca sem login respondeu "Efetuar o Login". *Engana:* sem entrar na conta, o vazio não quer dizer que não há documento. Dica de [er1carruda](https://github.com/er1carruda), no [PR 240](https://github.com/jotage0410/genealogia-brasil/pull/240) |
 | [Matrículas da Hospedaria de Imigrantes](https://www.museudaimigracao.org.br/acervo/registro-de-matricula), Museu da Imigração | Livros de registro da Hospedaria do Brás (1887 em diante) e listas de bordo de Santos, com imagem do livro em PDF | Grátis, sem login. Busque por um pedaço do sobrenome sem partículas ("De", "Di", "Da") e pelo ano. A lista costuma mostrar só o chefe da família; abra o PDF e olhe a folha seguinte se a família cortar (caminho 95 de [01-caminhos.md](../metodos/01-caminhos.md)). **Antes do PDF, clique em "Ver Mais"**: a ficha mostra [a família inteira](#hospedaria-a-família-inteira-na-ficha) | testado por [imptrck](https://github.com/imptrck) em 27/12/2026 |
 | [Pesquisa em livros de cemitérios da capital](https://prefeitura.sp.gov.br/web/cultura/w/arquivo_historico/servicos/pesquisa-registro-cemiterios), Arquivo Histórico Municipal | Livros de sepultamento da cidade de São Paulo, 1858 a 1977 | Grátis, formulário online. Pede o nome do cemitério e aceita até 3 anos por pedido; resposta em até 20 dias úteis | endereço abriu em 27/12/2026; não testado com pedido |
-| [Sepultamentos de Bauru, EMDURB](https://www.emdurb.bauru.sp.gov.br/NET/cemiterios/sepultamentosNET/sepultamentos.php) | Cemitérios municipais. Vimos registros dos séculos XX e XXI, com nome, idade e data do sepultamento. | Grátis, sem cadastro nem código. Em **Nome do Falecido**, escreva parte do nome, deixe **Data do Sepultamento** em branco e clique em **Pesquisar**. Se houver homônimos, compare as idades. | Em 29/12/2026, a busca por parte do nome trouxe registros de anos diferentes. Use a data para procurar o óbito também nos dias anteriores ao enterro. Dica de [lucasguerras](https://github.com/lucasguerras), no [PR 562](https://github.com/jotage0410/genealogia-brasil/pull/562) |
+| [Sepultamentos de Bauru, EMDURB](https://www.emdurb.bauru.sp.gov.br/NET/cemiterios/sepultamentosNET/sepultamentos.php) | Cemitérios municipais. Vimos registros dos séculos XX e XXI, com nome, idade, data do sepultamento, cemitério e **número do jazigo**. | Grátis, sem cadastro nem código. Em **Nome do Falecido**, escreva parte do nome, deixe **Data do Sepultamento** em branco e clique em **Pesquisar**. Se houver homônimos, compare as idades. **Para juntar um casal**, quando o óbito de um não cita o outro: anote o cemitério e o jazigo, busque os outros sobrenomes da família, com todas as grafias, e compare o número. Exemplo inventado: o óbito de Bento Jatobá não diz o nome da esposa; ele e Rita Curió estão no mesmo cemitério e no mesmo jazigo, com meses de diferença | Em 29/12/2026, a busca por parte do nome trouxe registros de anos diferentes. Use a data para procurar o óbito também nos dias anteriores ao enterro. Em 01/01/2027, o mesmo jazigo juntou três pessoas de uma família, e os óbitos do cartório confirmaram o casal. *Engana:* jazigo pode ser vendido ou emprestado, e por isso apoia, mas não prova sozinho. O número só vale dentro do mesmo cemitério. O titular pode estar vivo: não anote o nome dele. Dica de [lucasguerras](https://github.com/lucasguerras), no [PR 562](https://github.com/jotage0410/genealogia-brasil/pull/562) |
 | [Cemitérios de Itapuí, Prefeitura](https://www.itapui.sp.gov.br/portal/cemiterios/) | Fichas de falecidos com idade e data de falecimento. Vimos registros do século XX. | Grátis, sem cadastro nem código. Selecione o cemitério. Em **Consulta de Sepultados**, preencha **Nome do falecido** e clique em **Buscar**. Abra o nome na lista e confira o cabeçalho antes de guardar o link. | Em 29/12/2026, a busca por sobrenome levou às fichas individuais. A mesma pessoa aparecia nas listas de várias páginas. Só conte uma vez. Dica de [lucasguerras](https://github.com/lucasguerras), no [PR 562](https://github.com/jotage0410/genealogia-brasil/pull/562) |
+| [Consulta de sepultados de Presidente Prudente](https://www.presidenteprudente.sp.gov.br/site/cemiterio/index.xhtml), Prefeitura | Cemitérios municipais: nome, **data do falecimento**, quadra e lote. Vimos mortes de 1963 a 2018 | Grátis, sem login nem código. Escreva o nome ou parte dele e clique em "Pesquisar". Abra a ficha e anote quadra e lote. Depois busque os outros sobrenomes da família e compare. Exemplo inventado: Bento Jatobá e Rita Curió estão na quadra 12, lote 30. Procure no cartório se eram marido e mulher | testado de 29/12/2026 a 01/01/2027: um sobrenome trouxe 39 fichas, todas abertas, e duas no mesmo lote eram de irmãos, segundo a família. *Engana:* a ficha não diz pais, idade nem cônjuge, e o lote pode ter gente de mais de uma família. Serve de pista, não de prova. Dica de [julioy1](https://github.com/julioy1). |
 | [Consulta de Sepultados da Prefeitura de Sorocaba](https://sepultados.sorocaba.sp.gov.br/), PMS | Sepultamentos nos cemitérios municipais de Sorocaba (Santo Antônio, Saudade, Consolação e Aparecida): nome, data de sepultamento, remoção, cemitério, quadra, sepultura, **número do livro e da folha**; registros históricos até os atuais (com lacunas em livros mais antigos) | Grátis, sem login e sem código. Busque **sem acento** (o campo diferencia "Ç" e "É"). Achou a sepultura? Refaça a busca filtrando apenas por cemitério, quadra e sepultura para ver todos os sepultados no mesmo jazigo — costuma revelar pais, cônjuges e filhos mesmo com sobrenome diferente. Exemplo inventado: buscar "JOSE JATOBA" sem acento, achar Consolação, Quadra X, Sepultura 12 e consultar só esse jazigo para descobrir quem mais está ali | testado em 28/12/2026: buscas reais por nome, data e jazigo voltaram com livro, folha e demais ocupantes. *Engana:* buscar com acento dá zero para nomes gravados sem acento, e óbitos antigos (como crianças dos anos 1950) podem faltar na base; zero não prova sepultamento em outra cidade. Dica de [er1carruda](https://github.com/er1carruda), no [PR 201](https://github.com/jotage0410/genealogia-brasil/pull/201) |
 | [Consulta de Falecidos do Grupo Memorial](https://fenix.grupomemorial.net/finados/) | Sepultamentos nos cemitérios atendidos pelo grupo, entre eles o Jardim Vale da Paz, em Diadema: nome, cemitério, lugar do jazigo, nascimento, falecimento, inscrição e titular. Os anos que cobre não estão no site | Grátis, sem login nem código. Escreva o nome e clique em **Consultar**. Leve a data à certidão de óbito. Exemplo inventado: Bento Jatobá aparece no Jardim Vale da Paz, com o dia da morte, e com isso você pede o óbito. **O titular é quem responde pelo jazigo e pode estar vivo:** não pesquise o nome dele, a não ser que você já saiba que morreu | Em 30/12/2026, a busca por uma pessoa falecida trouxe cemitério, datas e inscrição; outra deu zero. *Engana:* gente do mesmo jazigo nem sempre é parente, a data de nascimento pode ser só preenchimento, e a cidade do cemitério pode não ser a da morte. Dica de [kauelopes7](https://github.com/kauelopes7), na issue [833](https://github.com/jotage0410/genealogia-brasil/issues/833). |
 | [Obituário público da OSSEL](https://obituario.ossel.com.br/), Sorocaba e região | Notas públicas de falecimento antigas e recentes (vimos páginas de 2013 a 2026): data exata da morte, idade, cônjuge, nomes e idades dos filhos, horário e cemitério do sepultamento | Grátis, sem login. O formulário de busca pede verificação humana; a lista pública de notas abre por páginas numeradas (`?pag=N`). Quando você já sabe a data aproximada da morte (por exemplo, pela lista de sepultados da prefeitura), pule manualmente na paginação até a data desejada — sem automatizar o formulário nem baixar em massa. Exemplo inventado: pela prefeitura, Bento Jatobá foi sepultado em março de 2018; abrindo páginas próximas desse mês, a nota traz a idade (79 anos) e os filhos | testado em 28/12/2026: páginas públicas abertas em 2013 (`pag=6105`), 2016 (`pag=5015`) e 2018 (`pag=4108`), com nota real conferida. *Engana:* quase nunca traz o nome dos pais e só cobre quem foi sepultado por essa funerária; não achar não prova que a pessoa morreu em outra cidade. Evite anotar dados de filhos vivos. Dica de [er1carruda](https://github.com/er1carruda), no [PR 201](https://github.com/jotage0410/genealogia-brasil/pull/201) |
@@ -31,10 +33,10 @@ Quem conferiu e quando: brunomartinsmv, dezembro de 2026. O aviso sobre nomes de
 | FamilySearch, "São Paulo. Batismos 1838–1849" (filme 004624423, item 2) | Batismos da década de 1840, citados em índices de famílias de Santo Amaro | Em casa aparece "Imagem com restrição". Tente em um centro do FamilySearch ou biblioteca afiliada | testado em 29/12/2026: imagem fechada em casa. Dica de [tmoreiradev](https://github.com/tmoreiradev), no [PR 242](https://github.com/jotage0410/genealogia-brasil/pull/242) |
 | [Projeto Compartilhar](http://www.projetocompartilhar.org/) | Transcrições de inventários, testamentos e genealogias antigas de São Paulo e Minas Gerais | Grátis, sem login. Trate como pista e confira no documento original quando possível | endereço abriu em 27/12/2026; falta busca de controle |
 | [Diário Oficial do Estado de São Paulo](https://www.doe.sp.gov.br) e [Imprensa Oficial](https://www.imprensaoficial.com.br) | Nomeações, aposentadorias, concursos, atos estaduais e **editais de casamento** da capital, com o lugar de nascimento e os pais dos noivos, e **transferência de título de eleitor**, [com os pais de quem se mudou](#diário-oficial-o-edital-de-título-de-eleitor-diz-os-pais) | Grátis no navegador, sem login. **São duas buscas, e elas não alcançam os mesmos anos.** A **Busca por Palavra**, na página inicial da [Imprensa Oficial](https://www.imprensaoficial.com.br), lê o texto desde os anos 1890: [passo a passo](#diário-oficial-o-edital-de-casamento-diz-onde-os-noivos-nasceram). A [avançada](https://www.imprensaoficial.com.br/DO/BuscaDO2001_11_2.aspx) deixa escolher o caderno e a data, **mas só lê de 01/01/2003 em diante**: serve para aposentadoria, pensão, nomeação, licença-prêmio e processo desse período. Ponha o nome entre aspas e junte palavras soltas (cargo, bairro, sobrenome do cônjuge): volta só a página que tem todas. Não escreva AND, que é procurado como palavra. Zero na avançada, para antes de 2003, não quer dizer nada | endereços abriram em 27/12/2026. Na avançada, em 28/12/2026, um nome de controle que sabidamente sai em atos antigos e recentes deu dezenas de páginas de 2003 em diante e zero de 1960 a 1990; o calendário do formulário também começa em 01/01/2003. Na busca da página inicial, em 29/12/2026, `professor` trouxe 4.277 páginas só dos anos 1890 |
-| *Genealogia Paulistana*, de Silva Leme, 1903 a 1905, nove volumes, no [texto completo do FamilySearch](https://www.familysearch.org/pt/search/full-text) | Famílias antigas de São Paulo, do século 16 ao 19, com cônjuge, filhos, lugar e ano, e às vezes o cartório de onde saiu a informação. Serve também para quem saiu de São Paulo para o Sul e para Minas | Conta grátis. Busque marido e mulher juntos, entre aspas e com `+`, na grafia antiga: `+"Bento Jatobá" +"Rita Curió"`. O livro aparece com o título errado, como "Recife. Genealogies 1904" ou "1905": abra assim mesmo. "Tit." é o capítulo da família, e "V. 3.º pag. 100" manda para outro volume. Os números à esquerda são as gerações: 5-2 é o segundo filho de um 4. **Sem conta:** os nove volumes também estão no [Internet Archive](https://archive.org/details/GenealogiaPaulistana), em PDF com texto. Serve para procurar com Ctrl+F e para citar volume, título e página. Depois, procure o casal na [Revista da ASBRAP](https://www.asbrap.org.br), com artigos em PDF grátis que corrigem partes do livro. Exemplo inventado: o Tit. Jatobás diz que Bento nasceu em São Paulo, e um artigo mostra que ele veio de Portugal | testado em 29/12/2026: buscas por casais trouxeram as páginas certas dos volumes 2, 3 e 7. *Engana:* é livro, não registro, e as linhagens nobres em nota de rodapé podem não ter prova. Achamos um casal com a origem corrigida por artigo da ASBRAP. Anote como provável até achar o papel. A mesma pessoa pode ter outro sobrenome, ou outro número, em outro volume: siga as remissões e confira o cônjuge antes de juntar ou separar. Dica de [Anamolia](https://github.com/Anamolia), no [PR 250](https://github.com/jotage0410/genealogia-brasil/pull/250). Internet Archive e diferença entre volumes: dica de [rafaelss95](https://github.com/rafaelss95), no [PR 637](https://github.com/jotage0410/genealogia-brasil/pull/637), em 29/12/2026 |
+| *Genealogia Paulistana*, de Silva Leme, 1903 a 1905, nove volumes, no [texto completo do FamilySearch](https://www.familysearch.org/pt/search/full-text) | Famílias antigas de São Paulo, do século 16 ao 19, com cônjuge, filhos, lugar e ano, e às vezes o cartório de onde saiu a informação. Serve também para quem saiu de São Paulo para o Sul e para Minas | Conta grátis. Busque marido e mulher juntos, entre aspas e com `+`, na grafia antiga: `+"Bento Jatobá" +"Rita Curió"`. O livro aparece com o título errado, como "Recife. Genealogies 1904" ou "1905": abra assim mesmo. "Tit." é o capítulo da família, e "V. 3.º pag. 100" manda para outro volume. Os números à esquerda são as gerações: 5-2 é o segundo filho de um 4. **Sem conta:** os nove volumes também estão no [Internet Archive](https://archive.org/details/GenealogiaPaulistana), em PDF com texto. Serve para procurar com Ctrl+F e para citar volume, título e página. **Só o texto, no navegador:** o [arvore.net.br](http://www.arvore.net.br/Paulistana/) tem o livro digitado por voluntários, com um link por título e o número da página do livro no meio do texto. Clique no título e use Ctrl+F. Ajuda a achar a mulher, que fica dentro do título do marido ou do pai: no Tit. Curiós, buscar "Jatobá" mostra Rita Curió casada com Bento Jatobá (exemplo inventado). O nome falta na lista de filhos? Veja as [correções do autor](#silva-leme-veja-as-correções-e-a-família-do-marido). Depois, procure o casal na [Revista da ASBRAP](https://www.asbrap.org.br), com artigos em PDF grátis que corrigem partes do livro. Exemplo inventado: o Tit. Jatobás diz que Bento nasceu em São Paulo, e um artigo mostra que ele veio de Portugal | testado em 29/12/2026: buscas por casais trouxeram as páginas certas dos volumes 2, 3 e 7. *Engana:* é livro, não registro, e as linhagens nobres em nota de rodapé podem não ter prova. Achamos um casal com a origem corrigida por artigo da ASBRAP. Anote como provável até achar o papel. A mesma pessoa pode ter outro sobrenome, ou outro número, em outro volume: siga as remissões e confira o cônjuge antes de juntar ou separar. Dica de [Anamolia](https://github.com/Anamolia), no [PR 250](https://github.com/jotage0410/genealogia-brasil/pull/250). Internet Archive e diferença entre volumes: dica de [rafaelss95](https://github.com/rafaelss95), no [PR 637](https://github.com/jotage0410/genealogia-brasil/pull/637), em 29/12/2026. Texto no arvore.net.br: testado em 01/01/2027, com cerca de 80 páginas abertas e buscadas, sem conferir se todos os títulos estão lá. Uma data de casamento do livro estava dez anos antes da que o registro da igreja mostra. Dica de [dantaspg](https://github.com/dantaspg) |
 | *Os Amparenses*, site de genealogia, em [cópia de 04/12/2023 na Wayback Machine](https://web.archive.org/web/20231204063552/https://osamparenses.com.br/) | Famílias de Amparo, Bragança e região, com casamentos e, às vezes, o livro e a folha de escrituras | Grátis, sem login. As famílias ficam em páginas por sobrenome: abra a cópia, entre na do seu e procure o nome com Ctrl+F. Achou livro e folha? Vá ao original. Exemplo inventado: a página dos Jatobá diz que Bento casou com Rita Curió em 1850, e o passo seguinte é o livro de casamentos da igreja | em 29/12/2026 o site de hoje não abriu, e a cópia abriu. *Engana:* é trabalho de pesquisador, então use como pista e confirme no assento. A cópia é de 2023, e alguma página pode não ter sido guardada. Dica de [rafaelss95](https://github.com/rafaelss95), no [PR 637](https://github.com/jotage0410/genealogia-brasil/pull/637) |
 | [Diário da Justiça Eletrônico (DJE/TJSP)](https://dje.tjsp.jus.br) | Editais, inventários e despachos judiciais recentes | Grátis no navegador; busca por palavra-chave e comarca | endereço abriu em 27/12/2026; falta busca de controle |
-| [Inventários e Testamentos (vols. 1 a 31)](https://archive.org/details/inventarios-e-testamentos-vol-01-a-31), APESP no Internet Archive | Transcrições impressas da série colonial de São Paulo, 1578 a 1801 | Grátis, PDF baixável. Rode `ferramentas/pdf_texto.py` e `ferramentas/nomes.py texto` | link conferido em 26/12/2026; falta controle |
+| [Inventários e Testamentos (vols. 1 a 31)](https://archive.org/details/inventarios-e-testamentos-vol-01-a-31), APESP no Internet Archive | Transcrições impressas da série colonial de São Paulo, 1578 a 1801 | Grátis, PDF baixável. Rode `ferramentas/pdf_texto.py` e `ferramentas/nomes.py texto` | testado em 01/01/2027. O pacote tem também volumes depois do 31: [passo a passo](#inventários-e-testamentos-um-nome-em-todos-os-volumes-de-uma-vez) |
 | Projeto Compartilhar, índices por nome dos inventários [publicados](http://projetocompartilhar.org/SAESPp/indiceSAESPp.htm) e [não publicados](http://projetocompartilhar.org/SAESPn/indiceSAESPn.htm) | Inventários e testamentos antigos de São Paulo já transcritos por pesquisadores. Serve para saber, antes de ler volume por volume, se o do seu antepassado está entre eles | Grátis, sem login. Procure o nome com Ctrl+F, também na grafia antiga, e abra a transcrição. Se é dos publicados, confira a leitura no volume digitalizado, na linha de cima. Ao citar, dê crédito aos autores e ao Projeto. Exemplo inventado: Bento Jatobá está no índice dos publicados, e a transcrição traz a viúva Rita Curió e os filhos | os dois índices abriram em 29/12/2026; falta busca de controle. *Engana:* só tem o que alguém transcreveu, então zero não prova que não houve inventário. É transcrição: confira no original. Dica de [rafaelss95](https://github.com/rafaelss95), no [PR 635](https://github.com/jotage0410/genealogia-brasil/pull/635) |
 | [Índice de inventários do Arquivo do Estado](http://asbrap.org.br/pdf/inventario_daesp_versao13-08-14.pdf), publicado pela ASBRAP | Quem foi inventariado, quem foi o inventariante, o ano e o número de ordem, separados por ofício (cartório). Nas partes que vimos, do começo do século 17 a meados do 19. O título diz DAESP, nome antigo do APESP. Serve para saber se há inventário antes de pedir o processo | Grátis, sem login. PDF de 68 páginas, versão de 13/08/2014, com texto: procure o sobrenome com Ctrl+F, também na grafia antiga. Olhe as duas colunas de nomes, porque o seu parente pode ser o inventariante. Anote o ofício, o ano e a ordem e leve no pedido (`modelos/PEDIDO-ARQUIVO.md`). Exemplo inventado: "Bento Jatobá" está como inventariado em 1760, e a inventariante é Rita Curió | PDF aberto em 29/12/2026; não testamos o pedido ao arquivo. *Engana:* há muito homônimo, então confira o inventariante e o ano. É índice, não traz os filhos. Dica de [rafaelss95](https://github.com/rafaelss95), no [PR 635](https://github.com/jotage0410/genealogia-brasil/pull/635) |
 | [Centro de Memória da Unicamp (CMU)](https://atom.cmu.unicamp.br/index.php/informationobject/browse?topLod=0&sort=relevance), em Campinas | Campinas e distritos (Sousas, Joaquim Egídio e outros), 1793 a 1990. Três séries rendem para família comum: **denominação de ruas** (fundo Arthur N. P. Villagelin), em que cada rua com nome de pessoa traz a lei e uma biografia de 1 a 5 folhas, com datas, pais, cônjuge, filhos e ofício; **recortes de jornal** (fundo João Falchi Trinca e outros), muitos do *Diário do Povo* e do *Correio Popular*, que não estão na Hemeroteca; e **processos-crime da Comarca de Campinas**, com vítimas, comerciantes e testemunhas, e o endereço de cada um | Grátis, sem login nem código. Ponha o sobrenome no campo de busca do catálogo. Cada registro tem PDF para baixar. Os de recorte e de rua já têm texto: procure o nome dentro com Ctrl+F. Os processos são só imagem. Busque as grafias com e sem acento e com letra dobrada. Exemplo inventado: o avô Bento Jatobá deu nome a uma rua em 1970, e a ficha da rua diz "nasceu em 1890, filho de..., casado com Rita, 7 filhos, teve armazém" | testado por [helommr](https://github.com/helommr) em 28/12/2026 com dois sobrenomes raros: 66 registros, entre eles 2 biografias de rua, 2 processos-crime e 5 recortes. A biografia de rua é homenagem escrita a pedido da família: boa para nascimento, casamento e morte, fraca para data de chegada e feitos. A leitura automática troca letras e dá falso acerto em palavra solta. Programas de busca automática podem falhar nesse site; no navegador abre |
@@ -120,6 +122,19 @@ Exemplo inventado: a matrícula de Bento Jatobá diz vapor "Sabiaa", 3 de março
 
 *Engana* porque o PDF pode não ter todos os portos em que o navio parou: a família do teste não estava em nenhuma folha. Não achar não prova que ela não veio nele. Testado em 31/12/2026, com um vapor de 1895: o dia trouxe uma lista só, a certa, com uma letra diferente no nome. O arquivo de número seguinte foi visto em um livro só. Dica de [lucasalmeida80](https://github.com/lucasalmeida80), na issue [1103](https://github.com/jotage0410/genealogia-brasil/issues/1103).
 
+### Da ficha de Registro de Estrangeiro ao navio, e daí ao PDF
+Serve quando a matrícula da Hospedaria não acha o nome: a pessoa não dormiu lá, chegou mais tarde ou o sobrenome saiu trocado. O dia do desembarque, escrito na ficha de Registro de Estrangeiro (R.E.), leva ao navio, e o navio leva à lista de passageiros. As buscas são grátis e sem login.
+
+1. **Leia o dia do desembarque na ficha inteira.** O índice da [pesquisa de Registro de Estrangeiro](https://web.arquivoestado.sp.gov.br/web/acervo/solicitacao_certidoes/delegacia) só mostra o ano em que a ficha foi feita, e não o da chegada. O dia, o porto e o navio estão na ficha, que vem na certidão. Quem pede é a pessoa, com a conta gov.br dela.
+2. Achou "20/08/1938" impresso na carteira? É a data do Decreto 3.010, e não a da chegada.
+3. **Ache os navios daquele dia.** Na [busca de listas de passageiros do Arquivo do Estado](https://web.arquivoestado.sp.gov.br/web/acervo/solicitacao_certidoes/lista_passageiros_pesquisa), escolha dia, mês e ano e clique em **Buscar**. Espere até um minuto: o resultado aparece embaixo dos campos. A [busca do Museu](#navio-para-santos-ache-a-lista-pela-data-e-não-pelo-nome) também procura por dia.
+4. **Abra o PDF de cada navio e leia a capa.** Um PDF pode ser só uma parte da chegada: quem embarcou num porto, só a 3ª classe, ou só quem entrou já na costa do Brasil. A família não está? Procure a parte do porto dela, como Lisboa, Leixões ou Hamburgo.
+5. Volte à matrícula da Hospedaria com o navio e o dia, e teste o sobrenome com outra grafia.
+
+Exemplo inventado: o índice mostra Bento Jatobá com o ano de 1945. A ficha diz "desembarque em Santos, 14/05/1922". Nesse dia chegaram três navios, e no PDF do segundo está Bento, 24 anos, sozinho, embarcado em Lisboa.
+
+*Engana* de quatro jeitos. Quem desembarcou no Rio ou veio por terra não está nas listas de Santos. Bebê viaja no grupo da mãe, sem sobrenome: procure o adulto. Para quem chegou depois de 1938, o ano da ficha pode ser o da chegada: confira na ficha. E a ficha pode citar gente viva: use só para quem já morreu. Testado em 01/01/2027, com duas datas tiradas de fichas lidas na imagem: a busca por dia trouxe os navios certos nas duas. Um dos PDFs era só a parte de um porto, e outro só trazia gente em trânsito de Buenos Aires. Dica de [joaomj](https://github.com/joaomj).
+
 ### A estação da fazenda não existe mais: os relatórios da Sorocabana
 A lista do navio ou a Hospedaria diz só o nome da estação. O relatório de 1923 da Estrada de Ferro Sorocabana lista as estações com ramal, quilômetro e altitude: pelas vizinhas, dá para achar a cidade.
 
@@ -185,6 +200,38 @@ Serve para família que passou pelo café da região de Ribeirão Preto e só ap
 Testado em 31/12/2026: busca de texto nos filmes 004618128, 004618131, 004618132, 004618133 e 004618134, e leitura folha por folha de cerca de 150 imagens dos casamentos de Cravinhos, de 1898 a 1906. Os casamentos que li dizem os pais dos noivos. Dica de [LeAlencar](https://github.com/LeAlencar).
 
 
+### Caconde, Tambaú e Santa Rosa de Viterbo: livros de cartório que abrem em casa
+Na coleção "Brasil, São Paulo, Registro Civil, 1925-2023" há muitos **talões**: a certidão que o cartório escrevia no dia e mandava para o arquivo do estado. Trazem os pais, a idade e a terra de cada um. Estes abriram em casa, com conta grátis.
+
+| Cidade | Filme | O que é |
+|---|---|---|
+| Caconde | [102473299](https://www.familysearch.org/search/film/102473299) | casamentos, de maio de 1929 a outubro de 1931 |
+| Caconde | [102680733](https://www.familysearch.org/search/film/102680733) | óbitos; vimos 1934 |
+| Caconde | [103208878](https://www.familysearch.org/search/film/103208878) | óbitos, de dezembro de 1935 a dezembro de 1936 |
+| Caconde | [103596008](https://www.familysearch.org/search/film/103596008) | óbitos, de abril a dezembro de 1940 |
+| Caconde | [102681999](https://www.familysearch.org/search/film/102681999) | casamentos; vimos 1945 |
+| Caconde | [102708238](https://www.familysearch.org/search/film/102708238) | casamentos; vimos 1947 |
+| Caconde | [103068908](https://www.familysearch.org/search/film/103068908) | óbitos; vimos 1951 |
+| Tambaú | [103240193](https://www.familysearch.org/search/film/103240193) | casamentos; vimos 1934 |
+| Tambaú | [103354470](https://www.familysearch.org/search/film/103354470) | óbitos, de abril de 1971 a junho de 1973 |
+| Santa Rosa de Viterbo | [102708943](https://www.familysearch.org/search/film/102708943) | óbitos; vimos 1943 |
+| Santa Rosa de Viterbo | série com o título "São Simão", de maio de 1929 a junho de 1932 | casamentos; vimos um de Santa Rosa, de 1931 |
+
+1. Busque o nome na coleção. Diz "Imagem indisponível"? Não pare aí.
+2. Veja na tabela se há talão daquele ano e abra o filme.
+3. Vá pela data. Os termos estão quase sempre em ordem.
+4. Leia o talão: ele diz o livro, a folha e o termo, que servem para pedir a certidão.
+
+**Exemplo inventado:** o índice do casamento de Bento Jatobá, de 1931, não mostra a imagem. No filme 102473299, pela data, está o talão, com os pais dos noivos e o número do livro.
+
+**Quando engana:**
+- **Santa Rosa aparece como São Simão.** O distrito saiu de lá. Leia o nome do cartório no alto da folha.
+- O índice erra o ano e o nome: confira sempre na imagem.
+- Há buracos. Na lista de imagens de Tambaú não vimos óbitos de 1945 a 1948; uma ficha de 1946, de outra série, só abria em centro do FamilySearch. Um casamento de Caconde de 1955 também não abriu.
+- Os livros mais novos citam gente viva. Use só para quem já morreu.
+
+Testado em 31/12/2026 e 01/01/2027: uma ou mais páginas de cada filme, lidas na imagem. Nenhum foi folheado inteiro, e pode haver outros. Dica de [julioy1](https://github.com/julioy1).
+
 ### Jaboticabal: o livro que guarda a capela de Pitangueiras
 
 Serve para quem nasceu ou casou em Pitangueiras no fim do século 19. Na igreja de lá, os casamentos que estão no FamilySearch começam em 1902 e os batismos em 1904. Antes, o lugar era uma capela, e o padre anotava no livro de Jaboticabal.
@@ -211,6 +258,47 @@ Serve para quem nasceu ou casou em Pitangueiras no fim do século 19. Na igreja 
 
 Testado em 31/12/2026: busca de texto nos filmes 004633102, 004633103, 004633110 e 004633111, e imagens abertas de casa nos batismos de 1874 a 1895 e nos casamentos de 1890 a 1895. O filme 004633104 só vi no catálogo. Dica de [LeAlencar](https://github.com/LeAlencar).
 
+
+### Avaí: o livro que guarda a capela de Tibiriçá
+
+Serve para quem casou na igreja em Tibiriçá, hoje distrito de Bauru, e não aparece nos livros de Bauru. Pelo menos parte dos casamentos da capela está no livro de Avaí, cidade vizinha que saiu de Bauru em 1919. O catálogo do FamilySearch diz só "Avaí".
+
+1. Com a conta grátis aberta, abra o filme 004632019 e escolha o item 13, casamentos de 1924 a 1935. São 211 imagens.
+2. Para pular de ano, escreva o número da imagem. A 30 é do fim de 1925, e a 148, do começo de 1932.
+3. Procure "Tibiriçá" no começo de cada termo e leia o nome dos noivos.
+4. Não achou? Siga para os livros da igreja de Bauru e para o cartório.
+
+**Exemplo inventado:** Bento Jatobá e Rita Curió moravam em Tibiriçá e casaram em 1930. Nos livros de Bauru não há nada. O casamento está no de Avaí, e o padre escreveu que foi na capela de Tibiriçá.
+
+**Quando engana:** não sei se todos os casamentos da capela foram para esse livro, nem onde estão os batismos. Não achar ali não quer dizer que não casaram.
+
+Testado em 01/01/2027: li na imagem um casamento da capela, de 1932, e a transcrição automática de novembro de 1925 a junho de 1926. O resto do livro não folheei.
+
+### Taquaritinga e Jurema: onde cada livro de casamento começa e termina
+Jurema, hoje Jurupema, era capela da paróquia de São Sebastião de Taquaritinga. Os casamentos das duas estão em dois filmes do [catálogo 166856](https://www.familysearch.org/pt/search/catalog/koha:166856) do FamilySearch. Serve para não dar por lido um livro que continua no outro filme.
+
+| Filme | Imagens | O que é |
+|---|---|---|
+| [004633140](https://www.familysearch.org/search/film/004633140) | até a 666 | Matriz de Taquaritinga, casamentos de 1899 até maio de 1921 |
+| [004633141](https://www.familysearch.org/search/film/004633141), item 1 | 5 a 62 | continuação da matriz, de 19/05/1921 a 21/10/1922. Inclui atos da capela de Santa Ernestina |
+| [004633141](https://www.familysearch.org/search/film/004633141), itens 2 e 3 | | óbitos de 1912 a 1920, segundo o catálogo |
+| [004633141](https://www.familysearch.org/search/film/004633141), itens 4 e 5 | 235 a 311 | Jurema, casamentos de 04/01/1913 a 11/12/1920. Muitos foram na capela de Santo Antônio de Pádua, e alguns citam Fernando Prestes ou Cândido Rodrigues |
+
+1. Entre na conta grátis e abra o filme pelo ano do casamento.
+2. Leia o nome dos noivos na margem. É mais rápido que o texto do termo.
+3. Casou em 1921? Veja o fim do primeiro filme e o começo do segundo.
+4. Não achou na matriz? Procure em Jurema, e o contrário também.
+
+**Exemplo inventado:** Bento Jatobá casou em junho de 1921. O filme 004633140 termina em maio, e parece que o casamento não existe. Ele está no outro filme, no item 1.
+
+**Quando engana:**
+- Algumas imagens têm cadeado: 562 a 566 e 668 a 670 no primeiro filme; 1 a 4 e 63 no segundo.
+- Há tinta apagada perto do fim do primeiro filme.
+- O texto automático erra nomes: um casamento que está no livro pode não aparecer na busca.
+- Neste catálogo não há livro de Jurema depois de 11/12/1920, nem da matriz depois de 21/10/1922.
+- O cartório de Jurema (filme 008152569, de 1912 a 1922) não abriu em casa.
+
+Testado em 29 e 30/12/2026: percorridos os casamentos de janeiro de 1919 a outubro de 1922 na matriz e os de 1918 a 1920 em Jurema, quase todos pelo texto automático. Lemos na imagem cerca de dez páginas, entre elas as do começo e do fim dos livros. O resto não foi folheado. Dica de [julioy1](https://github.com/julioy1).
 
 ### Cerquilho: o livro que aparece como Tupã
 
@@ -253,6 +341,29 @@ Serve quando a coluna Destino da matrícula da Hospedaria traz o nome do fazende
 
 Testado em 29/12/2026 com um nome cortado, que a lista completou. Não vimos o livro impresso. Dica de [bzangi](https://github.com/bzangi).
 
+### São Carlos: óbitos, cemitérios e habilitações de casamento
+O Arquivo Público e Histórico de São Carlos, da [Fundação Pró-Memória](https://promemoria.saocarlos.sp.gov.br/registroscivisdigitalizados), pôs parte do acervo no FamilySearch. Segundo a página da fundação, estão lá:
+
+| O que | Anos |
+|---|---|
+| Registros civis de óbito | 1889 a 1999 |
+| Guias de sepultamento | 1896 a 2013 |
+| Livros do Cemitério Nossa Senhora do Carmo | 1896 a 2007 |
+| Livros do Cemitério Santo Antônio de Pádua | 1964 a 1990 |
+| Habilitações de casamento de São Carlos | 1890 a 1921 |
+| Habilitações de casamento de Santa Eudóxia | 1913 a 1921 |
+
+A habilitação é o maço de papéis que os noivos entregavam para casar. Costuma ter a certidão de nascimento ou de batismo dos dois, e por isso pode dizer a cidade de origem de quem veio da Itália, de Portugal ou de outro estado.
+
+1. Entre na conta grátis do FamilySearch e abra [Imagens](https://www.familysearch.org/pt/records/images/).
+2. Em localidade, escreva São Carlos, São Paulo, e escolha o grupo pelo tipo e pelo ano.
+3. Repita com Santa Eudóxia, Água Vermelha e os outros distritos.
+4. Não sabe o ano da morte? Comece pelos livros do cemitério.
+
+**Exemplo inventado:** o casamento de Bento Jatobello, de 1905, só diz "natural da Itália". Na habilitação está a certidão que ele trouxe, com o nome do *comune*, o município italiano.
+
+*Engana* porque guia de sepultamento dá o dia do enterro, e não o da morte. Os documentos mais novos citam gente viva: use só para quem já morreu. **Não testado:** em 01/01/2027 lemos a página da fundação, com os anos acima, mas não abrimos os livros no FamilySearch. Pode haver cadeado. Dica de [julioy1](https://github.com/julioy1).
+
 ### Ibitinga e Ibaté: dois livros de óbitos com o título errado
 
 Serve para achar óbito da igreja nessas cidades, e para não dizer "não achei" por ter aberto o livro errado. Os dois estão no FamilySearch, em **Imagens**, e pedem conta grátis.
@@ -270,6 +381,24 @@ Serve para achar óbito da igreja nessas cidades, e para não dizer "não achei"
 **Quando engana:** de 1902 a 1920 não há óbito de Ibitinga nesses dois livros. Em 1922 o bispo autorizou copiar assentos de folhas soltas, então pode haver registro fora de ordem. Sete imagens do primeiro têm cadeado. Do segundo só abrimos quatro (7, 60, 90 e 120, de 150), e pode haver um trecho de Ibitinga.
 
 Testado em 29/12/2026, por amostra: 14 imagens do primeiro e 4 do segundo. Dica de [bzangi](https://github.com/bzangi).
+
+### Macatuba: os óbitos de 1930 a 1932 estão em Bocaiúva, Minas Gerais
+
+Macatuba chamava-se **Bocaiúva** de 1912 a 1944, e há uma Bocaiúva em Minas Gerais. No FamilySearch, em **Imagens**, um livro de óbitos do cartório de Macatuba está guardado na cidade mineira. Serve para achar óbito de 1930 a 1932 em Macatuba, e para quem pesquisa a Bocaiúva mineira não juntar gente de outra cidade à família.
+
+| O site diz | O que é |
+|---|---|
+| Grupo de imagens 103302852, "Óbitos", Bocaiúva, Bocaiúva, Minas Gerais, outubro de 1930 a agosto de 1932, 196 imagens | Óbitos do **registro civil de Macatuba, São Paulo**, guardados no Arquivo do Estado de São Paulo |
+
+1. Com conta grátis, abra [o grupo 103302852](https://www.familysearch.org/pt/records/images/search-results?page=1&imageGroupNumbers=103302852). Pela cidade, o caminho é Imagens, lugar "Bocaiúva, Minas Gerais", data de 1930 a 1932.
+2. Abra o livro e clique em **Informações**. O "Criador" diz Registro Civil de Macatuba (e de Bocaina), e o "Guardião" é o Arquivo do Estado de São Paulo. A coleção do grupo é a do registro civil de São Paulo, não a de Minas.
+3. Folheie pela data: os assentos estão em ordem. A leitura começa na imagem 4.
+
+**Exemplo inventado:** Bento Jatobá morreu em Macatuba em 1931. Procurar só por Macatuba pode dar zero, porque um livro desse ano está guardado em Bocaiúva, Minas Gerais.
+
+**Quando engana:** as três primeiras imagens têm cadeado. O painel cita também Bocaina, São Paulo, então um trecho pode ser de lá: confira a cidade no corpo do assento, que na época se escrevia "Bocayuva". Não sabemos se outros livros de Macatuba estão no mesmo lugar.
+
+Testado em 01/01/2027: painel lido e uma página aberta, de outubro de 1930, que diz "cidade de Bocayuva". O [IBGE](https://cidades.ibge.gov.br/brasil/sp/macatuba/historico) confirma o nome antigo. Não folheamos o resto do livro nem testamos a busca pelo nome de Macatuba.
 
 ### A rua mudou de nome: o endereço antigo no Diário da Justiça
 Serve quando a certidão diz "Rua X, nº 3" e ninguém sabe qual é a casa de hoje. O edital de processo de imóvel costuma trazer o endereço novo e o antigo, a matrícula e o cartório de imóveis.
@@ -340,6 +469,19 @@ Exemplo inventado: `Bento Jatobá` dá zero. `Vila do Cedro`, na década certa, 
 
 *Engana* a cidade com nome de santo ou de rua, que traz páginas demais. O trecho que a busca mostra quase nunca é o da pessoa, e nome igual ainda pede outra prova. Testado em 31/12/2026: saíram papéis que a busca pelo nome não trazia. Dica de [leoporto15](https://github.com/leoporto15), na issue [1171](https://github.com/jotage0410/genealogia-brasil/issues/1171).
 
+### Diário Oficial: a lista militar do interior diz o nome do pai
+O Diário Oficial publicava, município por município, os rapazes alistados e os chamados para o Exército. Nas listas que lemos, cada linha traz o nome do rapaz e o do pai: "Bento, filho de Simão Jatobá". Serve para achar irmãos e para saber o nome do pai de quem não tem batismo nem registro.
+
+1. Na [Imprensa Oficial](https://www.imprensaoficial.com.br), em **Busca por Palavra**, escreva o nome completo do **pai**. O rapaz costuma sair só com o primeiro nome.
+2. Deu zero? Escreva a cidade e `filho de`, ou a cidade e `incorporação`, e escolha a década.
+3. Abra a página e ache o título "MUNICIPIO DE", com o nome da cidade.
+4. Leia a lista inteira da cidade. Irmãos podem estar em anos diferentes.
+5. O rapaz era chamado com cerca de 20 anos. Use isso só para escolher os anos do nascimento.
+
+**Exemplo inventado:** a busca por "Simão Jatobá" traz duas páginas. Na de 1920 está "Bento, filho de Simão Jatobá". Na de 1932, "Pedro, filho de Simão Jatobá". São dois filhos que a família não conhecia.
+
+*Engana* porque a lista não diz a mãe nem a idade, e dois pais podem ter o mesmo nome na cidade. Ser chamado não quer dizer que o rapaz serviu. Testado em 01/01/2027, em duas listas de um mesmo município do interior, de 1920 e de 1932, lidas na página: cada uma trouxe filhos de dois pais que procurávamos. Não testamos outras cidades nem outros anos. Em outros estados: [Minas](minas-gerais.md#jornal-minas-gerais-o-sorteio-militar-traz-o-nome-do-pai) e [Ceará](ceara.md#sorteio-militar-de-1927-no-jornal-com-o-nome-do-pai). Dica de [julioy1](https://github.com/julioy1).
+
 ### Documentos Interessantes: patentes, prisões e censos da capitania
 O Arquivo do Estado imprimiu as cartas do governo de São Paulo dos séculos 18 e 19. São 95 volumes na [Biblioteca Digital da Unesp](https://bibdig.biblioteca.unesp.br/handle/10/57), grátis e sem login. Serve para quem foi capitão, alferes, juiz ou vereador, para quem foi preso ou fugiu da tropa, e para quem só morava ali: o volume 62 traz os recenseamentos de 1765 a 1767.
 
@@ -376,6 +518,61 @@ Exemplo inventado: Rita Curió morava em Minas e não está nos óbitos de lá. 
 
 *Engana* porque o índice trocou a cidade do óbito, e o título do rolo trazia outra: vale o que está no papel. Cônjuge e filhos não estavam no formulário: isso se vê na certidão. Testado em 30/12/2026 com um só, dos anos 1980, que abriu de casa. Dica de [stormofsteel](https://github.com/stormofsteel), na issue [670](https://github.com/jotage0410/genealogia-brasil/issues/670).
 
+### Birigui: a ficha do cemitério traz o nome da mãe
+A [consulta de falecidos](https://pmbirigui01.smarapd.com.br/smarit/#!/consultafalecido) da prefeitura cobre os cemitérios da Saudade e da Consolação. É grátis e sem conta. Serve para achar irmãos: a ficha traz a mãe, o nascimento, a morte e a idade.
+
+1. Abra no navegador e clique em "Falecido/CPF".
+2. Digite **parte** do sobrenome e aperte Enter. A lista mostra cinco por vez.
+3. Clique no olho, ao lado do nome, para abrir a ficha.
+4. Compare a mãe de todas as fichas do mesmo sobrenome.
+
+Exemplo inventado: "JATOB" traz Bento Jatobá e Ana Jatobá Curió. As duas fichas dizem mãe Rita Canário: devem ser irmãos.
+
+*Engana* porque a mãe só aparece dentro da ficha, e não dá para buscar por ela. O nome dela muda de uma ficha para outra. A data do sepultamento pode ser a da mudança de túmulo. Vi mortes de 2006 a 2019 e não sei o ano da mais antiga. A ficha mostra o CPF: não copie. A mãe de quem morreu há pouco pode estar viva: não pesquise. Testado em 01/01/2027: a busca juntou irmãos pelo nome da mãe.
+
+### Inventários e Testamentos: um nome em todos os volumes de uma vez
+Serve para achar pais, genros, filhas com dote e irmãos no século 17, quando quase não há livro de igreja. A pessoa aparece também no inventário dos outros. O pacote do [Internet Archive](https://archive.org/details/inventarios-e-testamentos-vol-01-a-31) diz "vol. 1 a 31", mas tem também volumes depois do 31, como 32, 33, 45, 46 e 47. São 42 textos prontos.
+
+1. Veja o nome no índice do [Projeto Compartilhar](http://projetocompartilhar.org/SAESPp/indiceSAESPp.htm), que diz o volume.
+2. Na lista de arquivos do Internet Archive, abra os que terminam em `_djvu.txt` e procure o nome em todos.
+3. Tente as grafias: Alvares, Alves, Alvres; Suzana, Susana; Fernandes, Frz.
+4. Achou? Abra o volume na página e leia na imagem impressa.
+5. Procure também o sogro, a sogra e o cunhado.
+
+**Exemplo inventado:** o inventário de Bento Jatobá não diz o nome do sogro. No da sogra, o juiz lista os dotes das filhas, e Bento está lá como genro.
+
+**Quando engana:** o texto automático troca letras, e zero nele é fraco. A edição é cópia: partes estão cortadas com pontinhos, e o manuscrito pode dizer mais. Nome comum pede vila, mulher e irmãos iguais. Testado em 01/01/2027: 41 textos abriram e o do volume 46 falhou; cinco papéis de 1607 a 1638 foram lidos na página impressa. Dica de [ParksLorna](https://github.com/ParksLorna).
+
+### Silva Leme: veja as correções e a família do marido
+Serve para não dar como desmentido um parentesco só porque o nome falta na lista de filhos da *Genealogia Paulistana*. O autor publicou uma lista de correções, a "Addenda", por volume e página. Às vezes corrige também no meio de outro volume, na família do marido.
+
+1. Ache a família e anote volume, página e número da pessoa.
+2. No [texto completo](https://www.familysearch.org/pt/search/full-text), busque o nome do pai entre aspas e veja todas as páginas do livro.
+3. Procure uma página com "ADDENDA" que cite aquele volume e aquela página.
+4. Leia também a família do marido ou da mulher.
+
+**Exemplo inventado:** Rita Jatobá não está entre os filhos de Bento Jatobá no volume 2. Na família do marido, no volume 5, o autor diz que ela foi omitida, e a lista de correções a põe no lugar.
+
+**Quando engana:** continua sendo livro, e não registro da época. Cópias em páginas da internet podem não trazer as correções. Testado em 01/01/2027, com uma família de Sorocaba: a filha faltava no volume 6 e aparecia no 8 e nas correções. Dica de [ParksLorna](https://github.com/ParksLorna).
+
+### Presidente Prudente: o jornal O Imparcial, de 1961 a 1983
+A [Biblioteca Digital da Unesp](https://bibdig.biblioteca.unesp.br) tem o jornal *O Imparcial* em PDF, grátis e sem login. Serve para quem viveu na região de Presidente Prudente: há proclamas de casamento, convites de missa e notas de falecimento, anos em que o cartório ainda não abre na internet.
+
+1. Na busca do site, escreva o sobrenome mais raro e `Imparcial`. A busca lê o texto de dentro das edições.
+2. Veio demais? Junte outra palavra com `AND`: `Jatobá AND proclamas`, `Jatobá AND missa`.
+3. Repita com cada grafia do sobrenome, e com o nome do cônjuge.
+4. Abra o PDF e procure com Ctrl+F. Depois leia a página, e não só o trecho.
+
+**Exemplo inventado:** ninguém sabe quando Bento Jatobá morreu. `Jatobá AND missa` traz uma edição de março de 1971: "a família de Bento Jatobá convida para a missa de sétimo dia". A morte foi cerca de uma semana antes, e o óbito já tem onde ser procurado.
+
+**Quando engana:**
+- O programa que leu o jornal troca letras, mais ainda em sobrenome japonês, italiano ou polonês. Zero não prova nada.
+- Proclama diz que o casal queria casar, não que casou.
+- Nome igual é comum: confirme com pais ou cônjuge.
+- São edições recentes e citam gente viva. Use só para quem já morreu, e não publique.
+
+Testado de 28/12/2026 a 01/01/2027: a busca pelo título trouxe 5.642 resultados, do começo de 1961 a 31/12/1983. Achamos proclamas e convites de missa de pessoas que conhecíamos por outros papéis. Não conferimos se falta alguma edição. Dica de [julioy1](https://github.com/julioy1).
+
 ### Piracicaba: notas de falecimento e um dicionário de moradores
 Serve para subir uma geração a partir de quem morreu há pouco, sem esperar a certidão. Os três sites são grátis e abrem sem login.
 
@@ -392,6 +589,49 @@ Serve para subir uma geração a partir de quem morreu há pouco, sem esperar a 
 Exemplo inventado: a nota de Rita Curió diz que ela era filha de Bento Jatobá. O verbete de Bento traz o ano em que nasceu e a mulher.
 
 *Engana:* a nota tem erro de digitação e é pista, não certidão. Ela cita filhos vivos: **não anote nem pesquise quem está vivo.** Testado em 31/12/2026: as pessoas procuradas vieram nas notas, com os pais. Vimos notas de 2024 e 2026 e um mês só do Pirapop; não sabemos se elas cobrem todos os óbitos. Dica de [fooabobabar](https://github.com/fooabobabar), na issue [1007](https://github.com/jotage0410/genealogia-brasil/issues/1007).
+
+### Listas de habitantes: Sorocaba, Itapetininga e Itapeva no FamilySearch
+
+São os maços de população do Arquivo do Estado, microfilmados. Servem para achar a família inteira quando falta o livro de batismo. O formulário do Arquivo não mostrou Sorocaba nem Itapetininga; aqui as imagens abrem de casa, com conta grátis.
+
+| Vila | Anos do catálogo | Filmes |
+|---|---|---|
+| [Sorocaba](https://www.familysearch.org/pt/search/catalog/koha:1124513) | 1765 a 1844; o catálogo avisa que falta 1784 | 008019305 (até 1811) e 008162421 (de 1813) |
+| [Itapetininga](https://www.familysearch.org/pt/search/catalog/koha:1052848) | 1769 a 1850; o catálogo não lista 1800 nem 1837 a 1839 | 008162405 (até 1829) e 008162406 |
+| [Itapeva, a antiga Faxina](https://www.familysearch.org/pt/search/catalog/koha:1015403) | 1775 a 1846 | 008162398 (até 1815, no fim do rolo) e 008162399 (de 1816) |
+
+Cada casa traz nome, idade, estado civil, cor, ofício, filhos, agregados e pessoas escravizadas. Nas de Itapeva de 1805 e 1806 há também a terra natal.
+
+1. Abra o catálogo e clique na câmera do filme. Outra vila: procure no catálogo o nome antigo dela e "maços de população".
+2. Abra a grade de miniaturas. Cartões quadriculados separam os anos. O ano está no cartão ou no título da primeira folha.
+3. Em Itapeva, 1803 começa na imagem 2698, 1805 na 2790 e 1806 na 2838. Em Sorocaba, 1790 vai da 1450 à 1532. Em Itapetininga, o cartão de 1790 é a 492. Digite o número no campo "Imagem".
+4. Leia o chefe de cada casa e a última coluna. "Falta nesta casa" diz quem casou, morreu ou mudou.
+5. O número das casas voltou ao 1? É outra companhia do mesmo ano. Siga até o próximo cartão.
+
+**Exemplo inventado:** em 1805, a casa 11 tem Bento Jatobá, 49 anos, de Sorocaba, a mulher e cinco filhos. A última coluna diz que Rita e Ana casaram naquele ano: vá aos casamentos da vila.
+
+**Quando engana:** no primeiro filme de cada vila, a busca por texto não achou nem "Maria", porque não há transcrição. É preciso folhear, e zero na busca não vale. A idade é aproximada, e a letra de alguns anos está apagada.
+
+Testado em 01/01/2027: li casas de Sorocaba, 1790, e de Itapeva, 1805 e 1806. De Itapetininga, só vi as miniaturas. O segundo filme de cada vila não foi testado.
+
+### O cartório do distrito fechou: quem ficou com os livros
+Muitos distritos paulistas tiveram cartório e perderam. A [lista de cartórios anexados e extintos](https://www.arpensp.org.br/cartorios-anexados-e-extintos), da associação dos registradores (Arpen-SP), tem mais de 390 linhas. De um lado está o nome antigo, e do outro, o cartório que guarda os livros hoje. É grátis e não pede login.
+
+1. Abra a lista e procure o distrito com Ctrl+F. Tente também o nome antigo.
+2. Anote o "Cartório Atual".
+3. Pegue o contato dele na [lista de cartórios paulistas](https://www.arpensp.org.br/cartorios-paulistas), da mesma associação. Prefira esse endereço ao de sites de lista: dois e-mails que tiramos de outros lugares voltaram, porque não existiam mais.
+4. Confira desde quando o distrito tem cartório. Antes disso, o registro está no distrito de onde ele saiu.
+
+| Lugar | O que vimos |
+|---|---|
+| Ururaí | os livros estão em Santa Adélia. O distrito é de 1919, com a grafia "Ururahy" ([Lei 1.665](https://www.al.sp.gov.br/repositorio/legislacao/lei/1919/lei-1665-27.11.1919.html)) |
+| Jurema | hoje é Jurupema |
+| Bastos | o distrito só foi criado em 14/01/1936, com terra de Varpa ([Lei 2.620](https://www.al.sp.gov.br/repositorio/legislacao/lei/1936/lei-2620-14.01.1936.html)). Nasceu na colônia antes disso? Comece por Varpa |
+| Varpa | passou de Campos Novos para Marília em dezembro de 1933 ([Decreto 6.204](https://www.al.sp.gov.br/repositorio/legislacao/decreto/1933/decreto-6204-11.12.1933.html)), para Pompéia em 1938 e para Tupã em 1944, segundo o IBGE ([Marília](https://biblioteca.ibge.gov.br/visualizacao/dtb/saopaulo/marilia.pdf), [Tupã](https://biblioteca.ibge.gov.br/visualizacao/dtb/saopaulo/tupa.pdf)). No FamilySearch está em Tupã, com [nascimentos de 1929 em diante](https://www.familysearch.org/en/search/catalog/olib:4282558); as imagens que tentamos tinham restrição |
+
+**Exemplo inventado:** a avó dizia que nasceu em Vila do Sabiá, e a cidade não tem cartório. A lista diz "Vila do Sabiá" e, ao lado, "Vila do Cedro". A certidão se pede em Vila do Cedro.
+
+*Engana* porque a lista não traz datas, nem diz se todos os livros foram para o mesmo lugar: pergunte ao cartório antes de pagar. A data da lei também não é o dia em que o cartório abriu. Testado em 01/01/2027: a lista abriu, com Ururaí e Jurema. As leis foram lidas de 29 a 31/12/2026; em 01/01/2027 o site da Assembleia dava erro. Não pedimos certidão por esse caminho. Dica de [julioy1](https://github.com/julioy1).
 
 ## Presencial
 
@@ -463,6 +703,42 @@ O [catálogo do FamilySearch](https://www.familysearch.org/pt/search/catalog/346
 **Quando engana:** o catálogo não mostra tudo. Procure também em Imagens, pelo lugar. E resumo não é o assento: use como pista. Não confunda com Parnaíba, no Piauí.
 
 Lista do catálogo lida em 29/12/2026. Não pedimos nada à diocese nem abrimos a revista ou o livro de 1662. Dica de [rafaelss95](https://github.com/rafaelss95), no [PR 634](https://github.com/jotage0410/genealogia-brasil/pull/634).
+
+### Ibiúna (antiga Una): o padre anotava a origem da família
+
+Serve para conferir a memória de um antepassado indígena, quando a família passou por Una na primeira metade do século 19. Nos registros que lemos, de 1836 a 1842, o mesmo padre escreve depois dos nomes: "pessoas brancas", "semibrancos", "pardos" ou "Indios". Como ele marcava as outras famílias, ali a palavra e o silêncio pesam.
+
+Os livros são os da paróquia de Nossa Senhora das Dores, no FamilySearch: batismos de 1827 a 1840 e de 1840 a 1849 (este no filme 004624519, item 3) e óbitos de 1824 a 1861. Conta grátis, e abriram de casa.
+
+1. Na [busca de texto completo](https://www.familysearch.org/pt/search/full-text), escreva o sobrenome e a palavra, cada um com `+`: `+Jatobá +Indios`. Troque depois por `+pardos` e `+brancas`.
+2. Abra a imagem e leia o registro inteiro. A palavra vem depois dos nomes dos pais, ou do morto e da mulher.
+3. Leia também os vizinhos da mesma página. O padre anotava todo mundo? Então a falta da palavra quer dizer alguma coisa. Não anotava ninguém? Não quer dizer nada.
+4. Não achou pela busca? Folheie o livro: a máquina erra nomes.
+
+**Exemplo inventado:** a família conta que Rita Curió era indígena. O batismo do irmão dela, em 1838, diz "filho de Simão Curió e sua mulher Joana, Indios". O da vizinha, na mesma página, diz "pardos".
+
+**Quando engana:** a palavra é do padre, e não da família. "Brancas" não prova que não houve antepassado indígena, e só vale para aquele casal. O costume mudava com o padre: nas páginas que lemos de Una em 1870 e de São Roque em 1846, nenhuma pessoa livre tem a origem anotada.
+
+Testado em 01/01/2027: três registros lidos na imagem, um batismo de 1841 e dois óbitos, de 1836 e 1842. Não lemos os livros inteiros. Dica de [dantaspg](https://github.com/dantaspg).
+
+### Sorocaba: casamentos de 1679 a 1773, com os avós desde 1754
+Serve para ligar um casal de 1740 aos pais dele sem achar o casamento antigo: o de um filho ou sobrinho, depois de 1754, pode dizer quem eram. Daí em diante, muitos assentos dizem os quatro avós e a terra de cada um. É o [filme 004632386](https://www.familysearch.org/search/film/004632386), com 645 imagens, grátis, com conta.
+
+| Imagens | O que tem |
+|---|---|
+| 1 a 306 | casamentos até 1757 |
+| 315 até perto da 444 | outro livro: casamentos de pessoas escravizadas e de "administrados" (indígenas postos a serviço de colonos), de 1736 em diante |
+| dali até a 645 | casamentos até 1773 |
+
+1. Liste os filhos e os sobrinhos do casal.
+2. Abra o filme, com a transcrição ao lado, e vá ao ano pelo número da imagem.
+3. Procure o sobrenome dos pais em cada folha.
+4. Leia a imagem e anote os avós e a terra de cada um.
+5. Compare com a terra que aparece no casamento mais antigo.
+
+**Exemplo inventado:** Rita Jatobá casou em 1742, e o papel só diz os pais. A filha dela casou em 1766, e o papel diz que a avó, mãe de Rita, era de Itu. Combina com uma noiva de 1718 que também era de Itu.
+
+**Quando engana:** o padre às vezes parece pôr um avô do lado errado, ou o da primeira mulher. A transcrição erra sobrenomes. As imagens 105 a 108, 307 a 313, 523 a 531 e 642 a 645 estão restritas. Testado em 01/01/2027: seis assentos de 1754 a 1770 lidos na imagem, todos com avós, e outros só na transcrição. As imagens 348 a 399 e 401 a 439 não foram lidas. Dica de [ParksLorna](https://github.com/ParksLorna).
 
 ### Dispensas de casamento: comece pelo nome do noivo
 
@@ -541,6 +817,34 @@ A mesma entrada tem cartório de Rio Preto, Cedral, Uchoa, Nova Aliança, Tanabi
 
 Exemplo inventado: `"Rita Maria do Curió"`, entre aspas, no livro 004634152. *Engana* porque faltam os batismos de 1890 a 1895, algumas folhas têm cadeado e o título do livro erra os anos. Testado em 30/12/2026: abri os batismos e os casamentos; dos livros 004634153 em diante, só vi os anos na lista.
 
+### Santa Cruz do Rio Pardo e Palmital: casamentos dentro de um filme só
+Serve para achar os pais e a origem de quem casou no oeste paulista entre 1912 e 1926, inclusive imigrante. Os casamentos da **capela de Palmital** estão num filme cujo título só fala em Santa Cruz do Rio Pardo, Bernardino de Campos e Timburi. Quem procura por "Palmital" na lista de livros não o encontra.
+
+No [filme 004594909](https://www.familysearch.org/pt/search/film/004594909), com conta grátis:
+
+| Imagens | O que tem |
+|---|---|
+| 6 a 97 | casamentos da capela de Santa Cruz do Palmital, 1915 a 1926; índice à mão, pelo nome do marido, nas imagens 6 a 12 |
+| 102 a 211 | matriz de Santa Cruz do Rio Pardo, abril a dezembro de 1912 |
+| 217 a 333 | matriz, 1913 |
+| 339 a 380 | matriz, 1914 |
+| 381 a 431 | matriz, 1915; depois segue 1916 |
+
+1. Use a busca de texto completo, presa ao filme: `https://www.familysearch.org/pt/search/full-text/results?q.groupName=004594909&q.text=SOBRENOME`.
+2. Não veio? Folheie pela data, com a tabela acima. Os registros da matriz trazem idade, pais, lugar de batismo e testemunhas.
+3. Para antes de abril de 1912, faça a mesma busca no filme 004594908, que tem casamentos de Santa Cruz e de Bernardino de Campos.
+
+**Exemplo inventado:** Bento Jatobá casou em Santa Cruz em maio de 1913, e a busca comum não o mostra. A busca presa ao filme, com `Jatobá`, traz a página. Se a máquina leu "Jatolá", abra a imagem 217 e avance até maio.
+
+**Quando engana:**
+- A máquina erra nomes. Zero na busca não prova nada: folheie.
+- No filme 004594908 não vimos as folhas 117 a 128 do livro 5, de fevereiro e março de 1912.
+- Há imagens com cadeado entre um livro e outro, e o visualizador trava nelas. Volte à grade e abra a imagem seguinte.
+- Depois de várias buscas seguidas, o site pode mostrar "Faça sua busca novamente". Pare e volte mais tarde.
+- Campos Novos Paulista, ali perto, não tem casamentos de 1910 a 1915 no site. Da igreja de lá, o [catálogo](https://www.familysearch.org/pt/search/catalog/koha:212026) só traz batismos de 1910 a 1912 e de 1943 a 1944.
+
+Testado em 01/01/2027: folheamos a matriz de abril de 1912 a dezembro de 1915. Um sobrenome raro lido num casamento de 1915 não veio na primeira página da busca comum, mas veio na de texto completo presa ao filme. De Palmital, só lemos parte do índice à mão.
+
 ### Itaporanga e Coronel Macedo: a igreja abre, o cartório tem cadeado
 Serve para famílias do sudoeste do estado, na divisa com o Paraná. Coronel Macedo foi distrito de Itaporanga até 1964, então os batismos da capela de lá estão nos livros de Itaporanga.
 
@@ -557,12 +861,30 @@ Exemplo inventado: Bento Jatobá foi batizado na capela de Coronel Macedo em 191
 
 *Engana* porque o título pode trazer outra cidade: no filme 8158782, o item 4 aparece como Itapeva, e o catálogo diz Coronel Macedo, 1928 a 1933. Testado em 30/12/2026, com um batismo lido na imagem. Dica de [stormofsteel](https://github.com/stormofsteel), na issue [668](https://github.com/jotage0410/genealogia-brasil/issues/668).
 
+### Itapeva, a antiga Faxina: livros da igreja com o nome de outra cidade
+
+No FamilySearch, dois livros da igreja de Itapeva da Faxina aparecem com outro lugar. Quem filtra por Itapeva não os vê, e pode achar que se perderam.
+
+| O que é | Anos | Lugar que aparece no título |
+|---|---|---|
+| Casamentos, filme 004634168, item 6 | janeiro de 1796 a fevereiro de 1816 | Itapevi |
+| Batismos | maio de 1798 a março de 1804 | Fartura |
+
+1. Na [busca de texto completo](https://www.familysearch.org/pt/search/full-text), procure o nome sem pôr a cidade.
+2. Apareceu Itapevi ou Fartura antes de 1830? Abra e leia como o padre chama a vila.
+3. Para buscar só no livro de casamentos, ponha `q.groupName=004634168` no endereço da busca, com os nove algarismos.
+
+Exemplo inventado: Bento Jatobá casou na Faxina em 1805. Com o lugar "Itapeva", nada. Sem o lugar, aparece em "Itapevi".
+
+*Engana* porque o catálogo pode ser corrigido, e os livros mais novos de Itapevi e de Fartura são mesmo dessas cidades. Testado em 01/01/2027: no de casamentos, li na imagem registros de 1804 e 1805; no de batismos, só a transcrição automática. Não conferi outros livros.
+
 ## Cuidados daqui
 
 - **Cartões de imigração de São Paulo (1902 a 1980) no FamilySearch:** a busca esconde boa parte dos nomes, e muitas imagens estão restritas. Zero ali não descarta chegada por Santos; use a matrícula da Hospedaria no Museu da Imigração. Em alguns filmes a imagem abre a partir de um cartão já ligado à árvore, e a família está nas imagens ao lado: [como usar](../metodos/11-imigrantes.md#cartões-de-são-paulo-quando-a-imagem-abre-a-família-está-ao-lado).
 - **Declarações de óbito do Serviço Funerário da capital** (caminho 103) citam gente viva, endereço e documento. Guarde apenas os dados de pessoas já falecidas.
 - **Oeste paulista e fronteira do café (1890 a 1950):** muitos municípios da Alta Paulista, Alta Sorocabana e Noroeste se desmembraram rápido. Se não achar o registro na cidade lembrada pela família, suba para o município-mãe da década do evento.
 - **Livros anteriores a 1853:** incluem vilas que hoje pertencem ao Paraná (veja [parana.md](parana.md)).
+- **"Natural deste distrito de Paz" vira "Paz, Candói, Paraná".** Na coleção "Brasil, São Paulo, Registro Civil, 1925-2023", o índice do FamilySearch pode dar Candói, no Paraná, como lugar de nascimento de quem nunca saiu do município. O escrivão escreveu "natural deste districto de Paz", e o computador tomou "Paz" por nome de lugar. Abra a imagem e leia depois de "natural de". O distrito é o do cartório, que está no alto da folha. Vale também para os pais: o mesmo erro aparece no lugar deles. Exemplo inventado: o índice diz que Bento Jatobá nasceu em "Paz, Candói, Paraná, Brasil". Na folha do cartório de Vila do Cedro está "natural deste districto de Paz", então ele nasceu ali mesmo. *Engana* ao contrário: Candói existe, e há quem tenha nascido lá. Sem a imagem, deixe o lugar em aberto. Testado em 01/01/2027, em dois óbitos de 1936 de um mesmo cartório, lidos na imagem. Dica de [julioy1](https://github.com/julioy1).
 - **No ABC, sobrenome que também é nome de sítio.** Nos livros de batismo da região de Ribeirão Pires e do Alto da Serra, de 1914 a 1921, o escrivão anota onde a família morava, e muitos sítios têm nome que também é sobrenome comum. A busca de texto completo conta essas linhas como se fossem pessoas. Leia a frase em volta antes de contar o resultado: "morador no Alto do Jatobá" é lugar; "José do Jatobá, filho de" é sobrenome. Conferido um a um na imagem em 28/12/2026, num sobrenome em que **todas** as ocorrências daqueles livros eram topônimo, nenhuma era gente. Vale para Serra, Campo, Pinheiro, Olaria, Barreiro e outros.
 - **Colônia alemã de Santo Amaro e Itapecerica (colonos de 1827 a 1829).** Quem tem sobrenome alemão em Santo Amaro, Parelheiros ou Itapecerica da Serra costuma chegar a um colono dessa leva. Os descendentes casam entre si por gerações e aparecem nos livros católicos de Santo Amaro. O padre escreve o sobrenome alemão de ouvido e o índice piora: o mesmo sobrenome aparece sem o H inicial, com vogais trocadas e com a terminação mudada ("Jatobahn" vira "Atobá", "Jatoban", "Jatobar"). Busque pelo prenome, pelo ano e pelo cônjuge, e leia a página inteira. O índice também erra o lugar e o ano: um casamento de 1870 apareceu como "Santo Amaro, Bahia" e outro, do século 20, com o ano "1721". Irmãos de uma família casam com irmãos de outra, muitas vezes no mesmo dia ou na véspera: o registro vizinho na página costuma ser de um cunhado e confirma os pais. Lido na imagem em 29/12/2026. Não testei o livro *A Colônia Alemã de Santo Amaro: sua instalação em 1829* (1949), as listas de passageiros de 1827 nem os livros de Itapecerica. Dica de [tmoreiradev](https://github.com/tmoreiradev), no [PR 242](https://github.com/jotage0410/genealogia-brasil/pull/242).
 

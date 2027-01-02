@@ -22,7 +22,7 @@ O caminho até um antepassado vale o que vale o passo mais fraco dele. Para ver 
 **Prova por dedução.** Um assento chama Ana de "filha" de João. Outro chama a mesma Ana de "irmã" de Tomé. João **pode** ser o pai de Tomé, mas os dois podem ser irmãos só por parte de mãe. Exemplo inventado: Ana Curió é filha de João Curió e Rita Sabiá. João morreu, Rita casou com Simão Jatobá e teve Tomé. Ana é irmã de Tomé, e João não é o pai dele. A mesma dúvida vale para a mãe. Anote como hipótese e procure um papel que diga quem são os pais de Tomé. Correção de [pjfpl-prog](https://github.com/pjfpl-prog), no [PR 647](https://github.com/jotage0410/genealogia-brasil/pull/647).
 
 ## Armadilhas que encontramos de verdade
-1. **Padrinho confundido com pai.** O índice lista todo mundo do batismo.
+1. **Padrinho confundido com pai.** O índice lista todo mundo do batismo. E o contrário: no óbito tardio, quem declara pode dar os padrinhos como pais. Leia a margem e o batismo ([caminho 180](01-caminhos.md)).
 2. **Batismo do afilhado anexado ao filho.** Criança com o mesmo nome, e o casal da família como padrinhos.
 3. **O índice junta dois assentos.** O pai de um batismo e a mãe do batismo de baixo viram casal.
 4. **A transcrição automática inventa sobrenome.** Se é esquisito e aparece uma vez só, abra a imagem.
@@ -74,6 +74,17 @@ Folha de Bíblia, caderno do avô, certidão guardada na gaveta: muita gente fot
 
 Testado em 28/12/2026, em um caso, com a foto e o óbito lidos na imagem. Dica de [bruschu](https://github.com/bruschu), no [PR 177](https://github.com/jotage0410/genealogia-brasil/pull/177). No mesmo dia, [felipewilliam2](https://github.com/felipewilliam2) abriu as Recordações de 52 fichas, uma a uma: a foto de uma certidão deu os pais de um noivo cujo livro estava fechado, e em outra ficha seis fotos confirmaram três irmãos ([issue 166](https://github.com/jotage0410/genealogia-brasil/issues/166)).
 
+### A recordação presa numa fonte
+O contrário também acontece: o papel está nas Fontes, e a aba Recordações não mostra. Serve para achar passaporte, certidão ou foto que outro parente subiu.
+
+1. Abra a aba Fontes da ficha e desça até as fontes sem data, no fim da lista.
+2. Procure títulos escritos à mão, como "Passaporte" ou "Foto da família", sem nome de coleção.
+3. Abra a fonte e clique em "Ver recordação". A imagem abre em outra página e pode ser baixada.
+
+**Exemplo inventado:** a aba Recordações de Bento Jatobá tem uma foto só. Nas Fontes há um "Registro de Passaporte", com a idade e o pai dele.
+
+**Quando engana:** quem subiu pode não ter anotado o arquivo nem o livro. Leia a imagem e procure a cota antes de citar. Testado em 31/12/2026, em uma ficha: a aba mostrava um item, e as Fontes tinham outras três imagens.
+
 ## Homônimos: a linha do tempo
 Dois homens com o mesmo nome no mesmo lugar? Faça uma linha para cada registro com data, estado civil, profissão, cônjuge e moradia. Se um é "solteiro" num ano em que o outro já é "viúvo", são dois. Isso já derrubou um ramo inteiro que parecia pronto.
 
@@ -108,6 +119,17 @@ São três nomes para o pai, mas os filhos cabem numa fila só, e a madrinha é 
 
 *Engana:* fila que encaixa não prova sozinha, porque dois casais com poucos filhos também cabem nela. E a conta apertada também não prova que são dois: a idade da criança no batismo pode estar errada, ainda mais num livro copiado depois. Testado em dezembro de 2026, na imagem: em seis batismos o pai tinha cinco nomes, e a esposa, os padrinhos e a fila indicaram um casal só. Em outro caso, com duas meninas a menos de seis meses uma da outra, a dúvida continua. Dica de [viniciusdsandrade](https://github.com/viniciusdsandrade), no [PR 362](https://github.com/jotage0410/genealogia-brasil/pull/362).
 
+### Padrinho estranho no índice pode ser a assinatura do vigário
+Serve para não criar um parente que nunca existiu. O índice automático às vezes lê a assinatura do padre, no fim do assento, como se fosse o nome de um padrinho.
+
+1. Veio um padrinho, uma testemunha ou "outra pessoa" com nome sem sentido? Anote a data e a paróquia.
+2. Abra um assento com imagem da mesma paróquia e dos mesmos anos, no mesmo livro ou em outro, e leia a assinatura do fim.
+3. Compare o som e as letras com o nome estranho. Repita com outro assento.
+
+**Exemplo inventado:** o índice dá "Bentha Jatubaia" como madrinha. Os assentos da paróquia nesse ano são assinados pelo cônego Bento Jatobá.
+
+**Quando engana:** o padre também podia ser padrinho de verdade, e só a imagem decide. Testado em 31/12/2026, em índices de uma paróquia de capital, dos anos 1920 a 1940, comparados com a assinatura de um casamento lido na imagem. A imagem do assento original estava fechada: a troca é provável, não provada.
+
 ### O nome do pai ou da mãe parece engano? Confira num irmão
 Um registro só dá o nome dos pais uma vez, e o escrivão erra: repete o nome da sogra na linha da mãe, troca o sobrenome, copia do assento de cima. Quando o nome parecer estranho, procure o mesmo casal de pais no registro de **outro filho**, de preferência mais antigo e feito por outra mão.
 
@@ -119,6 +141,29 @@ Um registro só dá o nome dos pais uma vez, e o escrivão erra: repete o nome d
 **Exemplo inventado:** no casamento de Rita Curió, de 1931, a mãe dela e a mãe do noivo têm o mesmo nome, e o escrivão refez o assento. Engano? O casamento de Bento Curió, de 1915, no mesmo cartório, dá os mesmos pais, com a mesma mãe. Bento morreu no sítio onde Rita morava. O nome está certo: eram duas mulheres com o mesmo nome.
 
 **Quando engana:** nome de devoção, como "Maria das Dores", repete-se em muitas famílias; sem o lugar ou outro dado, dois casais iguais podem ser dois casais. E nenhum papel junta os irmãos: que são irmãos é conclusão sua, e fica dito assim. Testado em 29/12/2026, num caso, na Paraíba, com os quatro registros lidos na imagem. Dica de [dantba](https://github.com/dantba).
+
+### O escrivão trocou os avós de lado? Leia o registro do irmão
+Serve para não subir pela linha errada quando o termo põe os pais da mãe no lugar dos pais do pai. Aqui o erro está no próprio papel. Quando o erro é do índice, veja [os avós no lugar errado](03-familysearch-buscar.md#nascimento-com-a-imagem-fechada-os-avós-podem-estar-no-lugar-errado-do-índice).
+
+1. O sobrenome dos avós paternos não combina com o do pai, e o dos maternos combina? Desconfie de troca.
+2. Leia os termos seguintes do mesmo livro. Quem registrava um filho às vezes voltava na mesma semana para registrar os outros.
+3. Compare os avós nos dois termos e confira com o casamento dos pais ou com uma dispensa de parentesco.
+
+**Exemplo inventado:** Bento Jatobá registra um filho, e o termo dá o casal Curió como avós paternos. Três dias depois ele registra mais três, e os Curió passam a avós maternos.
+
+**Quando engana:** o filho podia usar só o sobrenome da mãe. Sem o segundo papel, a troca é hipótese. Testado em 31/12/2026, em dois termos do mesmo pai, com três dias de diferença, lidos na imagem.
+
+### "Sua mãe" em vez de "sua mulher": pode ser filho fora do casamento
+Serve para não inventar um segundo casamento, nem um homônimo, quando o mesmo homem aparece com outra mulher. Em alguns livros antigos, o padre escreve "filho de Fulano e de sua mulher Beltrana" para pais casados, e "de Fulano e de sua mãe Beltrana" quando não eram.
+
+1. Leia a frase na imagem, e não só o índice, que costuma pôr os dois como casal.
+2. Veja como o mesmo padre escreve os outros assentos do livro.
+3. Procure "natural" ou "ilegítima" nos irmãos.
+4. Compare as testemunhas com a família já conhecida.
+
+**Exemplo inventado:** o índice dá Bento Jatobá casado com Rita Curió e com Ana Sabiá. Na imagem, Rita é "sua mulher" e Ana é "sua mãe", isto é, mãe da noiva.
+
+**Quando engana:** o costume muda de padre para padre, e "sua mãe" também pode ser só jeito de escrever. É sinal, não prova. Testado em 01/01/2027, em dois casamentos de Sorocaba, de 1749 e 1750, do mesmo vigário. Dica de [ParksLorna](https://github.com/ParksLorna).
 
 ### Nenhum papel diz quem é o pai? Compare duas listas de irmãos
 Serve para antepassado antigo, dos séculos 16 e 17, que mudou de terra: aqui não sobrou o nome do pai dele, e lá a genealogia da família não conta que ele existiu.
@@ -134,6 +179,41 @@ Serve para antepassado antigo, dos séculos 16 e 17, que mudou de terra: aqui n�
 **Quando engana:** quem pedia nobreza tinha interesse em escolher a família, então a lista dele não vale sozinha. Gaspar, Tomé e Clara existem em toda casa: sem o dado raro, são só três nomes comuns. Um nobiliário pode ter copiado o outro, e aí é uma lista só. E o silêncio do livro de lá sobre o seu antepassado é uma dúvida que fica anotada.
 
 *Testado* em 31/12/2026, em um caso do século 16, entre São Paulo e a Ilha da Madeira. As duas listas foram lidas em estudos que citam os documentos, e não nos originais.
+
+### O casamento não abre? Cruze os padrinhos de duas famílias
+Serve para achar o pai **provável** de alguém, quando o casamento e o batismo dele estão fechados e você já desconfia de uma família. O [caminho 13](01-caminhos.md) olha os padrinhos de um casal só. Aqui são duas listas, uma de cada casa.
+
+1. Liste os filhos do casal e abra a ficha de cada batismo no [FamilySearch](https://www.familysearch.org/pt/search/record/results).
+2. O mesmo batismo pode ter duas fichas. Abra a da coleção "Registros da Igreja Católica": ela mostra padrinhos e testemunhas em **Outras pessoas neste registro**. Em "Batizados da Espanha", o mesmo batismo vem sem eles.
+3. Anote todos os nomes que aparecem ali.
+4. Faça o mesmo com os filhos e os casamentos da família candidata, a do possível avô.
+5. Cruze as duas listas. Conte só quem aparece dos dois lados, e procure com quem cada um casou.
+6. Veja os nomes dos filhos do casal. O segundo ou o terceiro pode repetir o do avô.
+
+**Exemplo inventado:** Bento Ipê batiza três filhos na Vila do Cedro, entre 1820 e 1826. Tomé Sabiá é padrinho de um e testemunha de outro. Nos batismos dos filhos de Raimundo Ipê, da mesma vila, Tomé aparece duas vezes, e o casamento dele mostra que a mulher é filha de Raimundo. Raimundo passa a candidato a pai de Bento.
+
+**Quando engana:** testemunha que volta em muitos batismos da mesma igreja pode ser o sacristão. Procure o nome dela sozinho antes de contar. O candidato pode ser tio ou irmão mais velho, e não pai. Por isso o cruzamento dá **provável**, nunca provado. Testado em 01/01/2027, num caso de Granada do século 18, com seis batismos e dois casamentos, lidos nas fichas do índice.
+
+### Cinco casais podem ser os pais? Risque pela lista de herdeiros
+Serve quando você sabe o nome do antepassado e a região, o sobrenome é comum e não há batismo. Em vez de procurar o casal certo, você elimina os errados.
+
+1. No índice de processos da comarca, liste todos os casais com aquele sobrenome, nos anos em que os pais dele podem ter morrido.
+2. Abra o inventário ou arrolamento de cada um e leia o **título de herdeiros** inteiro.
+3. Anote, para cada casal: o dia da morte, os filhos com idade, os genros e os filhos já mortos representados por netos.
+4. O seu não está? Risque o casal, com o número do processo ao lado.
+5. Está? Confira idade, lugar e cônjuge antes de comemorar.
+6. Guarde a lista dos riscados no dossiê. Ela evita refazer a busca e mostra quem sobrou.
+
+**Exemplo inventado:** Bento Jatobá, nascido por volta de 1875, pode ser filho de quatro casais. Três inventários listam todos os filhos, e nenhum é Bento. Sobra Simão e Clara, sem inventário achado. Simão vira **pista**, e não prova: pode haver um quinto casal.
+
+*Engana* de quatro jeitos:
+
+- **Filho pode faltar na lista:** o que morreu sem filhos, o que já tinha recebido a parte dele, o natural não reconhecido. Por isso "riscado" quer dizer improvável.
+- **O mesmo homem casou duas vezes?** São duas listas. Leia as duas.
+- **Homônimo aparece no caminho.** Um filho com o nome de outro antepassado seu não é ele só por isso. Anote idade e pais e deixe de lado.
+- **Sobrar um só não prova.** O casal só entra na árvore quando um papel disser que ele é o pai.
+
+Testado em 01/01/2027, numa comarca de Minas: cinco casais do mesmo sobrenome riscados pela leitura dos herdeiros, três deles conferidos na imagem. O pai certo ainda não apareceu.
 
 ## Para não trocar de pessoa
 Todos com família inventada.
@@ -210,6 +290,31 @@ O batismo de filho natural cala o pai, mas muitas vezes diz os avós maternos. C
 **Exemplo inventado.** Rita, batizada em 1882, é filha natural de Ana, neta de Bento Jatobá e Luzia Sabiá. Em 1900, o batismo de uma filha de Rita diz que o avô é Tomé Curió. A busca por Bento e Luzia traz o casamento de Clara, irmã de Ana, com José Curió, em 1879. O óbito da mãe de José lista os filhos: José e Tomé. O nome de 1900 ganhou apoio, e o batismo de 1882 também.
 
 *Engana* porque mostra que as famílias eram ligadas, não que aquele homem é o pai: podia ser outro irmão. E os avós podem ter o mesmo nome de outro casal do lugar. O passo sobe de pista para **provável** e para ali, até um papel juntar os dois. Testado em 31/12/2026, em uma paróquia do Rio Grande do Sul, de 1877 a 1893: casamento e batismo lidos na imagem, óbito pela transcrição automática.
+
+## A mãe some dos livros: procure o óbito dos bebês dela
+O livro de óbitos da igreja registra também recém-nascidos, com o nome da mãe. Uma mulher pobre ou solteira deixa pouco papel próprio, mas os filhos que ela perdeu mostram onde vivia, em que ano e que nome usava. Serve quando ela aparece num batismo e depois some, ou quando o sobrenome dela muda de um papel para outro.
+
+1. Abra um óbito daquela paróquia e anote o número do filme.
+2. No FamilySearch, em texto completo, busque só o **primeiro nome da mãe**, com o número do filme no campo do grupo de imagens. O sobrenome muda e a máquina lê mal.
+3. Abra todas as páginas que vierem, também aquelas em que o morto é outro: ela aparece como "filho natural de" ou "filho legítimo de".
+4. Repita com o sobrenome das irmãs e da mãe dela. Uma irmã adulta pode vir com o nome dos pais.
+5. Compare a data com os batismos dos filhos já conhecidos. Dois partos com poucos meses de diferença desmentem.
+
+**Exemplo inventado.** Em 1893, Rita é batizada como filha natural de Inês Curió. No casamento de Rita, a mãe é Inês **Clara** Jatobá. São a mesma? O livro de óbitos da paróquia traz Tomé, recém-nascido, filho natural de Inês Clara Jatobá, morto em 1892, um ano antes do batismo. Havia ali uma Inês com o segundo nome, na época certa e também solteira.
+
+*Engana* porque o óbito de bebê quase nunca diz os avós: pode ser outra mulher com o mesmo nome, e nome comum pede ainda mais cuidado. Dá apoio, não prova: o passo fica **provável**. E não achar nenhum bebê não diz nada. Testado em 01/01/2027, em uma paróquia do Rio Grande do Sul, óbitos de 1878 a 1882: a busca pelo óbito da mãe não o achou, mas trouxe um recém-nascido de mãe com o mesmo nome e uma irmã adulta com os dois pais, lidos na imagem.
+
+## O casamento dela se perdeu: procure quando foi madrinha
+Serve para provar o pai de uma mulher do século 18 quando o casamento dela não existe mais. Ao anotar uma madrinha moça, o padre costumava escrever "solteira, filha de fulano".
+
+1. Veja de quando são os primeiros filhos dela. Os batismos que interessam são os dos 15 anos **antes**.
+2. Procure o nome dela como **madrinha** de filhos dos vizinhos e dos parentes, na mesma freguesia.
+3. Há livro de genealogia da região? Procure ali também: o autor às vezes copia a madrinha. Pegue a data e abra a imagem.
+4. Confira que é a mesma mulher: a freguesia, o ano em que casou e os padrinhos dos filhos dela.
+
+Exemplo inventado: o casamento de Clara Sabiá sumiu. No batismo de uma vizinha, três anos antes do primeiro filho dela, a madrinha é "Clara, solteira, filha de Tomé Sabiá".
+
+*Engana* porque pode haver duas moças de mesmo nome na freguesia, e o assento costuma dar só o pai: a mãe fica por provar. Testado em 01/01/2027, em um caso do século 18, com o assento lido na imagem.
 
 ## O zero
 "Não achei" só vale com a lista do que foi procurado: palavras, grafias, anos e livros. Teste a busca com um registro que você sabe que existe, **no mesmo livro ou filme**, incluindo as letras trocáveis (`B`/`P`, `C`/`K`, `F`/`V`). Número de filme digitado errado também dá zero, e a tela é igual. Conte quantos registros de um sobrenome comum há naquele ano: sem cobertura, a ausência não diz nada. **Amostra não é varredura:** folhear páginas soltas (uma a cada cinco, por exemplo) e não achar nada não prova ausência; anote sempre como amostra no diário.

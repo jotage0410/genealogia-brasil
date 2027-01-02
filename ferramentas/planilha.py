@@ -5,7 +5,7 @@
   python3 ferramentas/planilha.py ver minha-familia/familia.xlsx        confere a planilha e mostra a árvore, sem gravar
   python3 ferramentas/planilha.py montar minha-familia/familia.xlsx     grava em minha-familia/arvore/dados/
 
-Serve para a planilha que a tia já tem, também em .csv. Só a coluna "nome" é obrigatória. As outras são: sexo, nascimento, lugar
+Serve para a planilha que a tia já tem, também em .csv ou no "Texto Unicode" do Excel (.txt). Só a coluna "nome" é obrigatória. As outras são: sexo, nascimento, lugar
 de nascimento, casamento, morte, lugar da morte, pai, mãe, cônjuge e observações. A data pode ser "12/03/1880", "março de
 1880", "1880" ou "cerca de 1880". Pai e mãe vão pelo nome, igual ao da linha deles; quem não tem linha própria também entra.
 
@@ -29,6 +29,7 @@ from xml.sax.saxutils import escape
 
 AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI))
+import buscar_texto  # noqa: E402
 import datas  # noqa: E402
 import gedcom  # noqa: E402
 import nomes  # noqa: E402
@@ -43,6 +44,7 @@ TITULOS = ["nome", "sexo", "nascimento", "lugar de nascimento", "casamento", "mo
 LARGURAS = [30, 7, 18, 24, 18, 18, 24, 30, 30, 30, 50]
 AJUDA = ["Como preencher", "Uma linha por pessoa. Comece por você e vá para trás: pais, avós, bisavós. O que não souber fica em branco.",
          "Pai, mãe e cônjuge: escreva o nome igual ao da linha dele. Se ele ainda não tem linha, tudo bem.",
+         "Casou mais de uma vez? Separe os cônjuges com ponto e vírgula, e as datas do casamento também, na mesma ordem: Rita Curió; Ana Ipê e 1880; 1895.",
          "Datas: 12/03/1880, março de 1880, 1880, cerca de 1880 ou entre 1880 e 1885.", "Sexo: M ou F.",
          "Morte: se a pessoa morreu e você não sabe quando, escreva sim. Sem isso, quem nasceu há menos de 110 anos conta como vivo e só o nome entra na árvore.",
          "Duas pessoas com o mesmo nome? Ponha o ano depois do nome, também nas linhas dos filhos: Bento Jatobá (1850)."]
@@ -142,11 +144,7 @@ def tabela(folha, textos, datas_de, epoca):
 
 
 def ler_csv(caminho):
-    bruto = Path(caminho).read_bytes()
-    try:
-        texto = bruto.decode("utf-8-sig")
-    except UnicodeDecodeError:
-        texto = bruto.decode("cp1252", errors="replace")
+    texto = buscar_texto.ler_texto(caminho)
     primeira = texto.split("\n", 1)[0]
     return [[c.strip() for c in x] for x in csv.reader(io.StringIO(texto, newline=""), delimiter=max(";\t,", key=primeira.count))]
 
@@ -168,6 +166,10 @@ def data_ged(texto):
     t = nomes.limpo(texto)
     if not t:
         return "", True
+    decada = re.fullmatch(r"(?:na |em )?(?:decada de|anos(?: de)?) (1[4-9]\d|20\d)0", t)
+    if decada:
+        return "BET {0}0 AND {0}9".format(decada[1]), True
+    t = re.sub(r"^a partir de ", "depois de ", t)
     # "entre 1910 e 1920", "1910-1920": a dúvida continua, e a idade de quem pode estar vivo se conta pelo ano mais novo
     faixa = re.fullmatch(r"(?:entre |de )?(1[4-9]\d\d|20\d\d) ?(?:-|\u2013|/|a|ate|e|ou) ?(1[4-9]\d\d|20\d\d)", nomes.limpo(re.sub(r"(?<=\d)-(?=\d)", " - ", texto)))
     if faixa:
@@ -175,7 +177,7 @@ def data_ged(texto):
     duas = re.fullmatch(r"(\d{4}) ou (\d\d/\d\d/\d{4})", t)
     if duas:  # célula de data do Excel: em 1597 é mais fácil ser 15/05/1904
         return data_ged(duas[2] if int(duas[1]) < 1700 else duas[1])[0], False
-    antes = next((g for rx, g in ((r"^(?:cerca de|c\.|ca\.?|por volta de|aprox\w*\.?|uns|~)\s*", "ABT "), (r"^antes de\s*", "BEF "), (r"^(?:depois de|apos)\s*", "AFT ")) if re.match(rx, t)), "")
+    antes = next((g for rx, g in ((r"^(?:cerca de|c(?:\.|(?= ?\d))|ca\.?|por volta de|aprox\w*\.?|uns|~)\s*", "ABT "), (r"^antes de\s*", "BEF "), (r"^(?:depois de|apos)\s*", "AFT ")) if re.match(rx, t)), "")
     m = re.fullmatch(r"(\d{4})-(\d\d)-(\d\d)(?:[ t].*)?", texto.strip().lower())  # no texto como veio: o limpo() junta "1880-03-12" em "18800312"
     lidas = [] if m else [x for x in datas.ler(texto) if x["de"]]
     try:
@@ -190,7 +192,7 @@ def data_ged(texto):
         n = int(m[1]) if m[1].isdigit() else meses.index(m[1])
         return (f"{antes}{gedcom.NUM_MES_GED[n]} {m[2]}", True) if 1 <= n <= 12 else ("", False)
     ano = nomes.ano_de(t)
-    if ano and re.search(r"\d\?|\?\s*$", t):
+    if ano and re.search(r"\d\?|\?\W*$|\b(?:mais ou menos|talvez|acho|provavel|aproximad)", t):
         antes = antes or "ABT "
     return (f"{antes}{ano}", bool(re.sub(r"[^\d]", "", t) == str(ano))) if ano else ("", False)
 
@@ -214,9 +216,12 @@ def entender(linhas):
         sys.exit('Não achei a linha dos títulos. A planilha precisa de uma coluna "nome" e de mais uma, como "pai", "mãe" ou "nascimento".')
     inicio, onde = achou
     pessoas, avisos = {}, []
+    sobra = [c for i, c in enumerate(linhas[inicio]) if c and i not in onde.values() and any(x[i:i + 1] not in ([], [""]) for x in linhas[inicio + 1:])]
+    if sobra:
+        avisos.append(f"não li {'a coluna' if len(sobra) == 1 else 'as colunas'} {', '.join(sobra)}. Cada coisa vai em uma coluna só, com um destes títulos: {', '.join(TITULOS)}")
 
     def nova(nome, sexo="", linha=None):
-        return {"nome": re.sub(r"\s+", " ", nome).strip(), "sexo": sexo, "linha": linha, "pai": "", "mae": "", "conjuge": [], "notas": "", **{k: "" for k in ("nasceu", "onde_nasceu", "casou", "morreu", "onde_morreu")}}
+        return {"nome": re.sub(r"\s+", " ", nome).strip(), "sexo": sexo, "linha": linha, "pai": "", "mae": "", "conjuge": [], "casamentos": [], "notas": "", **{k: "" for k in ("nasceu", "onde_nasceu", "casou", "morreu", "onde_morreu")}}
 
     for n, linha in enumerate(linhas[inicio + 1:], inicio + 2):
         x = {k: (linha[i] if i < len(linha) else "").strip() for k, i in onde.items()}
@@ -240,6 +245,12 @@ def entender(linhas):
                 continue
             if c == "morreu" and sem_morte(v):
                 continue
+            if c == "casou" and re.search(r"[;|]", v):  # uma data para cada cônjuge
+                lidas = [(d.strip(), *data_ged(d)) for d in re.split(r"[;|]", v)]
+                p["casamentos"] = [ged for _, ged, _ in lidas]
+                p[c] = next(filter(None, p["casamentos"]), "")
+                avisos += [f"linha {n}: não entendi bem a data de casamento \"{d}\"" + (f", guardei {ged[-4:]}" if ged else ", ficou em branco") for d, ged, entendeu in lidas if not entendeu]
+                continue
             p[c], entendeu = data_ged(v)
             if not entendeu:
                 avisos.append(f"linha {n}: não entendi bem a data de {rotulo} \"{v}\"" + (f", guardei {p[c][-4:]}" if p[c] else ", ficou em branco"))
@@ -247,6 +258,8 @@ def entender(linhas):
                     p[c] = "Y"  # algo está escrito ali: a pessoa morreu
         p["pai"], p["mae"] = x.get("pai", ""), x.get("mae", "")
         p["conjuge"] = [c.strip() for c in re.split(r"[;|]", x.get("conjuge", "")) if c.strip()]
+        if p["casou"] and len(p["conjuge"]) > 1 and len(p["casamentos"]) != len(p["conjuge"]):
+            avisos.append(f"linha {n}: são {len(p['conjuge'])} cônjuges, e não sei de qual é a data de casamento \"{x['casou']}\". Escreva uma data para cada um, na mesma ordem, com ponto e vírgula. Não sabe uma? Deixe o lugar dela vazio")
     soltos_de = {}  # quem só aparece como pai ou mãe: {nome: {casal: filho}}
     for p in list(pessoas.values()):
         for papel, sexo in (("pai", "M"), ("mae", "F")):
@@ -294,11 +307,13 @@ def em_gedcom(pessoas):
         if p["pai"] or p["mae"]:
             familias.setdefault((p["pai"], p["mae"]), {"filhos": [], "casou": ""})["filhos"].append(k)
     for k, p in pessoas.items():
-        for c in p["conjuge"]:
+        for i, c in enumerate(p["conjuge"]):
             par = (c, k) if p["sexo"] == "F" or pessoas[c]["sexo"] == "M" else (k, c)
             f = familias.setdefault(par, {"filhos": [], "casou": ""})
             if len(p["conjuge"]) == 1:
                 f["casou"] = f["casou"] or p["casou"]
+            elif len(p["casamentos"]) == len(p["conjuge"]):
+                f["casou"] = f["casou"] or p["casamentos"][i]
     for k, p in pessoas.items():  # casamento sem a coluna do cônjuge: vale se só há um casal com a pessoa
         dela = [f for par, f in familias.items() if k in par]
         if p["casou"] and len(dela) == 1:

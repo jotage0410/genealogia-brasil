@@ -132,6 +132,29 @@ class Gedcom(unittest.TestCase):
         ]:
             self.assertEqual(gedcom._anos_para_ged(texto), espera, texto)
 
+    def test_ou_decada_e_a_partir_de_nao_viram_data_certa(self):
+        for texto, ano, espera in (
+            ("1880 ou 1885", 1880, "BET 1880 AND 1885"),
+            ("1885 ou 1880, em Campinas", 1880, "BET 1880 AND 1885"),
+            ("12/05/1880 ou 12/05/1885", 1880, "BET 1880 AND 1885"),
+            ("década de 1880", 1880, "BET 1880 AND 1889"),
+            ("nasceu na década de 1880", None, "BET 1880 AND 1889"),
+            ("foi sepultado em 1920 ou 1925", 1920, "BET 1920 AND 1925"),
+            ("a partir de 1880", 1880, "AFT 1880"),
+            # o começo do texto é que diz a data, e o ano da ficha manda
+            ("12/05/1880, registrado em 1890 ou 1891", 1880, "12 MAY 1880"),
+            ("1880 ou 1885", 1900, "1900"),
+            ("1880", 1880, "1880"),
+        ):
+            with self.subTest(texto=texto, ano=ano):
+                self.assertEqual(gedcom.para_data_ged(None, ano, texto), espera)
+        self.assertEqual(gedcom.para_data_ged("12/05/1880", 1880, "1880 ou 1885"), "12 MAY 1880")  # a data do campo próprio é exata
+        for texto, espera in (("nasceu em 1880 ou 1885, morreu em 1950", ("BET 1880 AND 1885", "1950", False)),
+                              ("nasceu em 1880, morreu em 1950 ou 1952", ("1880", "BET 1950 AND 1952", False)),
+                              ("1880 a 1950", ("1880", "1950", False))):
+            with self.subTest(texto=texto):
+                self.assertEqual(gedcom._anos_para_ged(texto), espera)
+
     def test_importar_protege_vivos_e_marca_implexo(self):
         arq = self.pasta / "fam.ged"
         arq.write_text(GED_EXEMPLO, "utf-8")
@@ -340,6 +363,34 @@ class Gedcom(unittest.TestCase):
         arq.write_text("0 HEAD\n0 @I1@ INDI\n1 NAME Rita /Curió/\n1 BIRT\n2 DATE 1910-1920\n0 @I2@ INDI\n1 NAME Bento /Jatobá/\n1 BIRT\n2 DATE 1850-1860\n0 TRLR\n", "utf-8")
         gedcom.importar(arq, para_nomes=csv_out, hoje=HOJE)
         self.assertEqual({x["nome"] for x in nomes.ler(csv_out)}, {"Bento Jatobá"})  # Rita pode ter nascido em 1920
+
+    def test_prefixo_da_data_fora_do_padrao_continua_duvida(self):
+        for ged, certo in (
+            ("Abt. 1850", (1850, None, "por volta de 1850")),
+            ("circa 1850", (1850, None, "por volta de 1850")),
+            ("c. 1850", (1850, None, "por volta de 1850")),
+            ("Bef. 12 MAY 1850", (1850, None, "antes de 12/05/1850")),
+            ("before 1850", (1850, None, "antes de 1850")),
+            ("Aft. 1910", (1910, None, "depois de 1910")),
+            ("after MAY 1910", (1910, None, "depois de maio de 1910")),
+            ("depois de 1910", (1910, None, "depois de 1910")),
+            ("Bet. 1910-1930", (1930, None, "entre 1910 e 1930")),
+            ("Between 1910 and 1930", (1930, None, "entre 1910 e 1930")),
+            ("entre 1910 e 1930", (1930, None, "entre 1910 e 1930")),
+            # no padrão, e sem dúvida nenhuma, continua igual
+            ("BET 12 MAY 1910 AND 3 JUN 1930", (1930, None, "entre 1910 e 1930")),
+            ("CAL 1850", (1850, None, "por volta de 1850")),
+            ("12 MAY 1850", (1850, "12/05/1850", "12/05/1850")),
+        ):
+            with self.subTest(ged=ged):
+                self.assertEqual(gedcom.parse_data_ged(ged), certo)
+        for data in ("Aft. 1910", "after 1910", "Between 1910 and 1930", "depois de 1910"):
+            with self.subTest(data=data):
+                arq, csv_out = self.pasta / "prefixo.ged", self.pasta / "prefixo.csv"
+                csv_out.unlink(missing_ok=True)
+                arq.write_text(f"0 HEAD\n0 @I1@ INDI\n1 NAME Rita /Curió/\n1 BIRT\n2 DATE {data}\n0 @I2@ INDI\n1 NAME Bento /Jatobá/\n1 BIRT\n2 DATE Bef. 1850\n0 TRLR\n", "utf-8")
+                gedcom.importar(arq, para_nomes=csv_out, hoje=HOJE)
+                self.assertEqual({x["nome"] for x in nomes.ler(csv_out)}, {"Bento Jatobá"})  # Rita pode ter nascido em 1925
 
     def test_importar_olha_netos_de_quem_nao_tem_data(self):
         ged = """0 HEAD
@@ -886,6 +937,22 @@ class Privacidade(unittest.TestCase):
         self.assertEqual(ficha("CHR", "AFT 1870"), ("batizado depois de 1870", ["Morre."]))
         self.assertEqual(ficha("BIRT", "1870"), ("1870", ["Nasce.", "Morre."]))
         self.assertEqual(ficha("BIRT", "ABT 1870"), ("por volta de 1870", ["Nasce.", "Morre."]))
+
+    def test_casamento_com_limite_guarda_a_duvida_e_volta_igual(self):
+        for data, duvida in (("BEF 1880", "antes de 1880"), ("AFT 12 MAY 1880", "depois de 12/05/1880"), ("BET 1870 AND 1880", "entre 1870 e 1880"), ("ABT 1880", "por volta de 1880"), ("1880", None), ("12 MAY 1880", "12/05/1880")):
+            for lugar in ("", "Vila do Ipê"):
+                with self.subTest(data=data, lugar=lugar):
+                    plac = f"2 PLAC {lugar}\n" if lugar else ""
+                    ged = (f"0 HEAD\n0 @I1@ INDI\n1 NAME Simão /Jatobá/\n1 SEX M\n1 DEAT\n2 DATE 1950\n1 FAMC @F1@\n0 @I2@ INDI\n1 NAME Bento /Jatobá/\n1 SEX M\n1 DEAT\n2 DATE 1910\n1 FAMS @F1@\n"
+                           f"0 @I3@ INDI\n1 NAME Rita /Curió/\n1 SEX F\n1 DEAT\n2 DATE 1915\n1 FAMS @F1@\n0 @F1@ FAM\n1 HUSB @I2@\n1 WIFE @I3@\n1 CHIL @I1@\n1 MARR\n2 DATE {data}\n{plac}0 TRLR\n")
+                    dados, volta = self.pasta / "arvore" / "dados", self.pasta / "volta.ged"
+                    self.importa(ged, para_arvore=dados, raiz_id="@I1@", substituir=True)
+                    bento = next(p for p in json.loads((dados / "pessoas.json").read_text("utf-8"))["pessoas"] if p["pos"] == 2)
+                    casa = next(f for f in bento["fatos"] if f["texto"].startswith("Casa com"))
+                    na_frase = f" {duvida}{',' if lugar else ''}" if duvida and " " in duvida else ""
+                    self.assertEqual((casa["ano"], casa["data"], casa["texto"]), (1880, duvida, f"Casa com Rita Curió{na_frase}{' em ' + lugar if lugar else ''}."))
+                    gedcom.exportar(dados, volta, hoje=HOJE)
+                    self.assertIn(f"1 MARR\n2 DATE {data}\n", volta.read_text("utf-8"))
 
 
 class TesteVerificarVivos(unittest.TestCase):

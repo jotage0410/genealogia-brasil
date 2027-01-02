@@ -99,6 +99,18 @@ Testado em 27/12/2026 no Almanak Laemmert: uma frase com 12 ocorrências caiu pa
 
 Engana quando a página não repete o nome do lugar: a lista de uma cidade pode continuar da página anterior. Zero com uma palavra só não descarta. Teste duas ou três, e a grafia antiga do lugar. Deu ocorrência com o seu lugar? Aí vale abrir e ler.
 
+### Só um ano, ou só uma edição, pelo endereço
+Serve quando o nome dá ocorrência demais na década, ou quando você já sabe o ano. A contagem aparece antes do código de verificação.
+
+1. Abra o jornal com a frase, como no passo 1 aí de cima.
+2. No fim do endereço, ponha `&pasta=ano 1964`. O leitor abre na primeira ocorrência daquele ano. No alto, ao lado do ano e da edição, o número entre parênteses diz quantas há naquela edição.
+3. Troque só o ano e repita. Dez endereços dão o mapa da década.
+4. Quer uma edição só? `&pasta=ano 1964\Edição 20001`. Serve para ver se outro nome da família está no mesmo jornal do aviso de missa.
+
+Exemplo inventado: "Simão Jatobá" dá 40 páginas nos anos 60. Com `ano 1964`, o leitor abre na edição 20001, com (1): é a missa dele. Na mesma edição, "Rita Curió" vem sem número: ela não assina o aviso.
+
+*Engana:* sem ocorrência naquele ano, o leitor abre do mesmo jeito, só que sem o número entre parênteses. Isso é o zero. Cada década tem o seu código, como `030015_08` para o *Jornal do Brasil* de 1960 a 1969: ano fora da década não vale. E o nome que a máquina leu errado continua de fora. Testado em 31/12/2026 e 01/01/2027, no *Jornal do Brasil* e no *Correio da Manhã* dos anos 60: uma palavra comum abriu no ano pedido, com o número, e uma frase inventada veio sem número. Dica de [rarf](https://github.com/rarf).
+
 ### O zero da contagem: espere, e use dois controles
 
 Enquanto o site soma, a tabela das décadas aparece com **0** em todas as linhas, igual a um resultado vazio de verdade. Quem anota nessa hora guarda um zero que não existe.
@@ -123,6 +135,21 @@ Há edições em PDF em `hemeroteca-pdf.bn.gov.br/CODIGO/perCODIGO_ANO_EDICAO.pd
 **O que testamos:** em 23 e 29/12/2026, a busca por buscador devolveu endereços nesse formato, com trecho de texto automático citando um sobrenome e um município na mesma página. **Baixar o PDF não funcionou**: as tentativas caíram antes de o arquivo chegar, e não sabemos se a causa é o servidor ou a rede de quem tentou. No navegador, em 29/12/2026, no Chrome, abriram uma edição de 1875 da *Gazeta de Noticias*, pelo calendário, e a 193 de 1921, pelo endereço direto, com seis páginas. No endereço, o código foi sem o final da década: `103730`, e não `103730_05`.
 
 **Quando engana:** o resumo do buscador junta linhas distantes da mesma página, então o nome e o lugar podem não ter relação nenhuma; e o índice do buscador cobre só parte do acervo. Dica de [gabrielfirminus-cmd](https://github.com/gabrielfirminus-cmd), no [PR 294](https://github.com/jotage0410/genealogia-brasil/pull/294).
+
+**Em 01/01/2027, baixar já funcionou.** Serve quando a busca do leitor não acha o nome numa edição que você conhece:
+
+1. No leitor, anote o código (o número depois de `bib=`), o ano e a edição. Eles aparecem na pasta, como "Ano 1901, Edição 00252".
+2. Monte o endereço e baixe só a edição de que precisa.
+3. Procure no texto do PDF um pedaço curto do nome, e não o nome inteiro: a máquina parte palavras em duas linhas e troca letras.
+4. Achou? Leia a página na imagem. O número da página do PDF costuma ser diferente do número impresso no papel.
+
+Vale também para revista com documentos antigos, como os *Anais da Biblioteca Nacional* (código `402630`, 1876 a 2022).
+
+**Exemplo inventado:** a busca do leitor não acha "Engenho Curupaiti". No PDF da edição, procurando só "Curup", aparece "Curupai-" no fim de uma linha e "ti" no começo da outra.
+
+**O que testamos:** em 01/01/2027, de uma rede de casa, quatro volumes dos *Anais* baixaram inteiros, de 5 a 16 MB, sem cadastro nem código. O mais longo tem 631 páginas, e todos vieram com o texto dentro. Edição com letra também responde no endereço, como `per402630_1881_A00009.pdf`; essa não baixamos.
+
+**Quando engana:** é preciso já saber o ano e a edição, porque o PDF não substitui a busca por nome no acervo todo. Ano ou edição errada dá erro 404, como vimos em dois testes. Nome que não aparece no texto pode estar na página, mal lido pela máquina.
 
 ## Opcional: pela rua ou pelo trabalho
 Gasta muito. Só use quando a busca pelo nome falhou **e** você já sabe, por um papel, a rua com número, a loja ou a fábrica. Com "lavrador" e nome de cidade não adianta.
@@ -210,6 +237,18 @@ Exemplo inventado: a lista de 1878 diz "Bento Jatobá, 41 annos, casado, lavrado
 
 Exemplo inventado: Simão Jatobá está na revisão de 1890 em Olinda e numa lista de 1904 no Recife. Se for o mesmo homem, mudou de cidade nesse meio tempo. *Engana* porque nome igual pode ser outra pessoa, e a lista não ajuda a separar. Quem não aparece não estava por isso morto nem ausente: mulher e analfabeto ficavam de fora. Testado em 29/12/2026, em jornais de Alagoas: o mesmo nome apareceu em duas listas, de 1883 e de 1905. Dica de [armand1m](https://github.com/armand1m).
 
+### Eleição brigada: a lista de eleitores saiu no jornal da capital
+Serve para achar, com posto e profissão, os homens de posse de uma paróquia do interior no tempo do Império.
+
+1. No Internet Archive, em "Text contents", busque o nome antigo do lugar entre aspas e a palavra `eleição`.
+2. Houve briga ou morte? Leia o número da notícia e os dez seguintes. A primeira notícia pode vir errada, e a correção pode trazer a mesa e a lista completa de eleitos.
+3. Copie a lista para um arquivo e rode `python3 ferramentas/nomes.py texto ARQUIVO.txt`.
+4. Procure o lugar nos discursos da Câmara nos meses seguintes: a eleição brigada costumava ser discutida lá.
+
+Exemplo inventado: o jornal dá Bento Jatobá como morto numa eleição. Seis dias depois, corrige: está vivo e foi eleito, e o irmão Pedro também está na lista.
+
+*Engana:* a lista não traz idade nem parentesco, e ata de eleição podia ser falsa. O nome na lista não prova que a pessoa votou. Testado em 31/12/2026, numa eleição de 1860 em Pernambuco: a lista de trinta e um nomes trouxe cinco parentes de uma mesma família.
+
 ## Sociedade de socorro mútuo: o dia da morte e quem era sócio
 Serve para achar o dia da morte quando o óbito não aparece, e para descobrir nomes em volta da família. Entre o fim do século 19 e os anos 1940, muita gente pagava a uma sociedade para a família receber um dinheiro quando o sócio morresse, o **pecúlio**. Para cobrar a cota dos outros, a sociedade punha um aviso no jornal.
 
@@ -265,9 +304,23 @@ Alguns tribunais e estados têm o acervo com busca por palavra. Procure:
 - recurso trabalhista, com o nome do empregado e da empresa;
 - homenagem de centenário: conte 100 anos do nascimento.
 
-Boletim Eleitoral, 1946 a 1952: lista de eleitores excluídos por morte, com a data.
+Boletim Eleitoral, 1946 a 1954: lista de eleitores excluídos por morte e de eleitores que mudaram de cidade. A data é a da decisão, não a da morte: veja [como ler](#eleitor-falecido-e-eleitor-transferido).
 
 Edital recente cita gente viva. Guarde só a parte dos pais.
+
+### Eleitor falecido e eleitor transferido
+Quando um eleitor morria ou se mudava, o tribunal eleitoral cancelava o título e publicava o nome no diário oficial. Serve para dois buracos comuns: o óbito que não aparece e o parente que "foi embora" e sumiu dos livros.
+
+1. No acervo do diário oficial do estado, busque entre aspas e sem acento: "eleitor falecido", "eleitores falecidos", "exclusao por falecimento" e "transferencia de domicilio". Busque também o nome inteiro.
+2. Abra o mês e procure o número da **zona** da cidade. A sede podia ser em outro município, e a zona podia mudar de número quando um município novo ganhava a dele.
+3. Anote o número do processo e siga nos meses seguintes. O mesmo nome sai na pauta, às vezes num pedido de documento, e só depois na decisão.
+4. Leia a imagem. A leitura automática come nomes, e pode pular justamente o primeiro.
+
+Exemplo: "N. 10.001, eleitor falecido, Bento Jatobá" na pauta de dezembro de 1951, e a exclusão em outubro de 1952. Bento morreu **até** dezembro de 1951. O óbito se procura dali para trás. Já "transferência para a zona de Ipê Novo, São Paulo, da eleitora Rita Curió" manda procurar o óbito dela, e o casamento dos filhos, naquela cidade paulista.
+
+Engana porque a data é a do tribunal. Num caso conferido com o jornal da cidade, o título caiu 16 meses depois da morte. O ato não diz idade nem pais, e muitos dizem só "fulano e outros": sozinho, é pista, e zero não prova que a pessoa estava viva.
+
+Testado em janeiro de 2027 no [acervo do Tribunal de Justiça da Bahia](https://acervo.tjba.jus.br/ConsultaWeb/). Ali, quase todos os nomes saem entre 1946 e meados de 1954. Outros estados não foram testados.
 
 ### Contrato social: o antepassado que teve negócio
 O homem que a família lembra como "tinha uma loja", "mexia com gado" ou "tinha serraria" pode não estar em livro de igreja nem de cartório, mas estar no diário oficial. Antes de a empresa existir, o contrato social era arquivado na Junta Comercial, e o pedido saía publicado na seção de atos do comércio, com o **nome inteiro de cada sócio**, o capital, o ramo e a **cidade da sede**.

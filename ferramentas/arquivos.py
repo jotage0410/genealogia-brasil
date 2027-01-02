@@ -243,7 +243,7 @@ def main():
     s.add_argument("--de", action="append", default=[], help="quem aparece; repita para cada pessoa. A primeira dá nome ao arquivo")
     s.add_argument("--titulo", help="usa isto no nome do arquivo em vez da pessoa")
     s.add_argument("--lugar")
-    s.add_argument("--lido", choices=["imagem", "transcrição", "índice", "livro", "não lido"])
+    s.add_argument("--lido", choices=["imagem", "transcrição", "transcrição automática", "índice", "livro", "não lido"])
     s.add_argument("--resumo", help="uma frase: o que o papel diz")
     s.add_argument("--link")
     s.add_argument("--pasta", choices=GUARDADAS)

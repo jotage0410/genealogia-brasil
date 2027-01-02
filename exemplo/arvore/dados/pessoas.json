@@ -770,6 +770,14 @@
    "duvidas": [
     "Pode haver duas mulheres com o mesmo nome em Manaus."
    ],
+   "espera": [
+    {
+     "quem": "Cartório de São Paulo",
+     "o_que": "O registro de óbito dela, de 1975, com os nomes dos filhos.",
+     "desde": "02/09/2026",
+     "cobrar": "17/09/2026"
+    }
+   ],
    "alerta": null
   },
   {

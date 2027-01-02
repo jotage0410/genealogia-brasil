@@ -21,6 +21,22 @@ class Auditar(unittest.TestCase):
         for nome, conteudo in arquivos.items():
             (self.dados / f"{nome}.json").write_text(json.dumps(conteudo, ensure_ascii=False), "utf-8")
 
+    def test_datas_irmaos(self):
+        for texto in ("janeiro de 1889 a 12/05/1909", "morreu em 12/05/1909", "cerca de 1886"):
+            self.assertIsNone(auditar._nascimento_irmao({"anos": texto, "nota": "Casou em 06/01/1909"}))
+        for dados in ({"anos": "01/02/1880 a 1910"}, {"nota": "Nasceu em 01/02/1880."}):
+            self.assertEqual(auditar._nascimento_irmao(dados), auditar.data_exata("01/02/1880"))
+
+    def test_registros_tardios(self):
+        d = {"slug": "teste", "ano": 1920, "tipo": "nascimento", "papeis": [{"pos": 2, "papel": "registrado"}]}
+        for texto, alerta in [("Registro tardio. Nasceu em 01/01/1900.", False),
+                              ("Registro tardio.", True), ("Nasceu em 02/01/1900.", True),
+                              ("Nasceu em 01/01/1900.", False), ("O pai nasceu em 01/01/1900.", True)]:
+            d.update(explicacao=texto, data="registrado em 03/01/1920")
+            self.grava(pessoas={"pessoas": [{"pos": 2, "nome": "Teste", "nasc": {"texto": "01/01/1900"}}]},
+                       documentos={"documentos": [d]})
+            self.assertEqual(any("nascimento na ficha" in a for a in auditar.auditar(self.dados)["avisos"]), alerta, texto)
+
     def test_pendurados_atravessam_ficha_que_falta_e_nao_contam_pista(self):
         self.grava(pessoas={"pessoas": [
             {"pos": 1, "nome": "Clara Sabiá", "vivo": True},
@@ -101,6 +117,25 @@ class Auditar(unittest.TestCase):
         r = auditar.auditar(self.dados, hoje=2026)
         self.assertTrue(any("mais de um ano antes do filho" in e for e in r["erros"]))
         self.assertTrue(any("teria 60 anos no nascimento do filho" in a for a in r["avisos"]))
+
+    def test_papel_lido_na_foto_sem_a_foto_na_pagina(self):
+        self.grava(
+            pessoas={"pessoas": [{"pos": 1, "nome": "Clara Sabiá", "vivo": True}]},
+            documentos={"documentos": [
+                {"slug": "batismo-sem-foto", "titulo": "Batismo de Tomé Jatobá", "ano": 1880, "tipo": "batismo", "lido": "foto", "foto": None, "link": "https://exemplo.org/1", "papeis": []},
+                {"slug": "obito-sem-nada", "ano": 1890, "tipo": "óbito", "lido": "foto", "papeis": []},
+                {"slug": "batismo-com-foto", "ano": 1881, "tipo": "batismo", "lido": "foto", "foto": "1881.jpg", "papeis": []},
+                {"slug": "recente", "ano": 1958, "tipo": "nascimento", "lido": "foto", "foto": None, "papeis": []},  # pode citar gente viva
+                {"slug": "sem-ano", "tipo": "batismo", "lido": "foto", "foto": None, "papeis": []},
+                {"slug": "indice", "ano": 1870, "tipo": "batismo", "lido": "resumo", "foto": None, "papeis": []},
+            ]},
+        )
+        r = auditar.auditar(self.dados, hoje=2026)
+        self.assertEqual(r["sem_foto"], [
+            {"slug": "batismo-sem-foto", "titulo": "Batismo de Tomé Jatobá", "link": True},
+            {"slug": "obito-sem-nada", "titulo": "obito-sem-nada", "link": False},
+        ])
+        self.assertEqual((r["erros"], r["avisos"]), ([], []))  # é lembrete, não erro: --estrito não reprova
 
     def test_implexo_invalido_e_sexo_trocado(self):
         self.grava(pessoas={"pessoas": [
@@ -241,6 +276,17 @@ class Auditar(unittest.TestCase):
         )
         return [x for x in auditar.auditar(self.dados, hoje=2026)["avisos"] if "citado em" in x]
 
+    def test_referencia_em_livro_preservada_separadamente(self):
+        for tipo in ("livro", "livro de família"):
+            for papel in ("filha", "pai de Ângela", "citado", "provável neta, Maria"):
+                self.assertEqual(self.citada_depois(papel, tipo), [])
+                self.assertEqual(len(auditar.auditar(self.dados)["referencias_postumas"]), 1)
+
+    def test_livro_papel_ativo_ou_incerto(self):
+        for papel in ("pai e testemunha", "filha, viva", "autor", "declarante", ""):
+            self.assertEqual(len(self.citada_depois(papel, "livro")), 1)
+        self.assertEqual(len(self.citada_depois("pai", "casamento")), 1)
+
     def test_avo_ja_morto_no_registro_do_neto_nao_e_contradicao(self):
         for papel in ("avó materna", "avô paterno", "Avó", "a avó materna", "avós maternos", "bisavó materna", "trisavó", "tataravó", "tetravó materna", "avo materna", "avó da noiva", "avó materna do batizando"):
             for tipo in ("batismo", "nascimento", "certidão", "casamento"):
@@ -257,6 +303,15 @@ class Auditar(unittest.TestCase):
     def test_outros_papeis_depois_da_morte_continuam_no_aviso(self):
         for papel in ("mãe", "madrinha", "testemunha"):
             self.assertEqual(len(self.citada_depois(papel)), 1, papel)
+
+    def test_pai_so_citado_na_filiacao_depois_de_morto_nao_e_contradicao(self):
+        for papel in ("citado como pai", "citada como mãe", "Citada como mae", "só citada como mãe dele", "citados como pais do noivo", "citado como o pai dela"):
+            for tipo in ("naturalização", "passaporte", "casamento", "jornal"):
+                self.assertEqual(self.citada_depois(papel, tipo), [], (papel, tipo))
+
+    def test_citado_que_tambem_estava_la_continua_no_aviso(self):
+        for papel in ("citado como pai e testemunha", "citada como mãe, declarante", "citada como madrinha", "citada", "pai"):
+            self.assertEqual(len(self.citada_depois(papel, "naturalização")), 1, papel)
 
     def sexos(self, *pessoas):
         self.grava(pessoas={"pessoas": [{"pos": 1, "nome": "Zelda Ximbica", "vivo": True}, *pessoas]})
