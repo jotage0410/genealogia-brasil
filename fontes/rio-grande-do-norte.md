@@ -181,6 +181,27 @@ Exemplo inventado: Bento Jatobá casou com Rita Curió em 1926. Da imagem 127 em
 
 *Engana* porque a busca por texto dá zero falso: um prenome escrito com clareza em uma folha não veio na busca presa ao livro. Folheie. Algumas páginas do meio têm cadeado: anote o número para ver num centro do FamilySearch. Os batismos chegam a 1931: quem nasceu de 1917 em diante e não tem óbito conta como vivo. Testado em 01/01/2027: casamentos lidos de outubro de 1923 a dezembro de 1928. **O "Número de imagens" da lista engana:** ele conta só as que abrem. O livro de batismos de 1928 a 1931 aparece com 2, mas tem 404, e as outras têm cadeado: ficam para um centro do FamilySearch. Para saber o total, abra o livro e olhe a caixa do número da imagem. A lista pula dos casamentos de 1936 para os de 1944. Dos outros livros de batismo, só vi a lista. Dica de [IgorCifer](https://github.com/IgorCifer).
 
+### Martins e Apodi: livros de igreja do século 19
+As paróquias de Martins e de Apodi têm livros antigos abertos no FamilySearch, guardados pelo Arquivo Diocesano de Mossoró. Serve para famílias do oeste do estado, antes do registro civil.
+
+| Paróquia | Casamentos | Batismos | Óbitos |
+|---|---|---|---|
+| [Martins](https://www.familysearch.org/pt/search/catalog/olib:3740428) | 1840 a 1866 (grupo 106937236), 1875 a 1889 (106937237), 1879 a 1890 (106937238), 1890 a 1903 (106937239), 1903 a 1922 (106937240) e 1922 a 1930 (106937241) | 1850 a 1861, 1871 a 1897, 1901 a 1908 e 1920 a 1930 | 1865 a 1878 e 1903 a 1931 |
+| [Apodi](https://www.familysearch.org/pt/search/catalog/olib:3740423) | só de 1920 em diante | 1824 a 1901 (106936987), 1901 a 1910 (106936982) e 1910 a 1921 | não vi na lista |
+
+1. Entre na conta grátis e abra o link da paróquia, na tabela. É a página dela no **Catálogo**.
+2. Desça até "Informações sobre microfilme/imagem digital" e ponha **100** em "Resultados por página". Senão, só aparecem dez livros.
+3. Escolha o livro pelos anos e clique no ícone do fim da linha, que abre as imagens.
+4. Abre uma grade com as folhas. Escreva o número da imagem na caixa do alto e clique duas vezes na folha.
+
+**Outras paróquias do mesmo arquivo.** Na página do livro, em "Autores", clique em **Arquivo Diocesano de Mossoró**. Em 02/01/2027 eram 13 conjuntos, entre eles os de Açu (1823 a 2019) e Caraúbas (1859 a 2019).
+
+**A lista por lugar esconde livros.** Em uma paróquia dessa diocese, dois livros de batismo não apareciam em **Imagens** com o nome da cidade, porque estavam com o lugar "Vila de Santa Luzia de Mossoró". No Catálogo, estavam junto dos outros. Antes de dizer que falta um livro, olhe nos dois.
+
+Exemplo inventado: Bento Jatobá casou com Rita Curió em Martins, por volta de 1885. Dois livros cobrem esse ano: o de 1875 a 1889 e o de 1879 a 1890. Olhe os dois.
+
+*Engana* porque os anos são os do título: pode haver folha faltando ou fora de ordem. Em Martins, não há na lista casamentos de 1867 a 1874 nem batismos de 1862 a 1870. Testado em 02/01/2027, com conta grátis, de casa: li a lista inteira das duas paróquias e abri a grade de dois livros, o de casamentos de Martins de 1879 a 1890 (302 imagens) e o de batismos de Apodi de 1824 a 1901 (308 imagens). Não li assentos nem testei a busca por nome.
+
 ### Seridó: livros de famílias que copiam os assentos
 [Velhas Famílias do Seridó](https://archive.org/details/velhas-familias-do-serido), de Olavo de Medeiros Filho, 1981, no Internet Archive, grátis. Traz doze famílias do Rio Grande do Norte e da Paraíba, de 1700 a cerca de 1850, com cópia de batismos, casamentos, óbitos e trechos de inventários. Serve para subir de um casamento de 1820 ou 1830 até quem povoou a região, e para conferir assento difícil de ler.
 
