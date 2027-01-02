@@ -239,6 +239,7 @@ No Brasil, a data do papel muitas vezes não é a do nascimento.
 
 - **Registro feito anos depois.** Um [decreto de 1931](https://legis.senado.leg.br/norma/437557/publicacao/15619002) mandou registrar, sem multa, quem nasceu desde 1889 e não tinha registro. O adulto ia ao cartório e dizia ele mesmo quando nasceu. Houve outras janelas, de 1914 a 1949: veja [em que anos procurar](07-certidoes.md#registrado-depois-de-grande-em-que-anos-procurar).
 - **Idade no óbito e no casamento** é a que alguém falou na hora. Dois papéis, duas idades? `python3 ferramentas/datas.py idade 12/05/1870:45 1882:60` mostra se há um nascimento que sirva para os dois.
+- **A idade do casamento pode vir a menos, e os irmãos mostram.** Não achou o batismo no ano da conta? Compare, em cada irmão, a idade dita no casamento com o batismo. Se eles tiraram anos, abra a sua busca primeiro para trás. Exemplo inventado: Rita Curió casa em 1910 com "20 anos", e o livro de 1890 não traz o batismo. O irmão Tomé disse 26 e tinha 28. O batismo de Rita está em 1887. *Engana* porque a idade também vem a mais: não achou para trás, vá para a frente. Visto em dezembro de 2026, numa família: de cinco irmãos, três disseram no casamento de dois a quatro anos a menos do que o batismo mostra.
 - **Dia do batismo, do registro e do nascimento** são três datas. A árvore às vezes guarda a errada.
 
 Por isso:
