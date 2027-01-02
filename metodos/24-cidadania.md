@@ -35,7 +35,7 @@ Só o endereço oficial, conferido em 30/12/2026. Leia no dia em que for pedir.
 
 | País | Página oficial |
 |---|---|
-| Portugal | [gov.pt, para quem mora fora de Portugal](https://www.gov.pt/pt/servicos/pedir-a-atribuicao-de-nacionalidade-portuguesa-para-cidadao-residente-no-estrangeiro) |
+| Portugal | [gov.pt, para quem mora fora de Portugal](https://www.gov.pt/pt/servicos/pedir-a-atribuicao-de-nacionalidade-portuguesa-para-cidadao-residente-no-estrangeiro). A lei mudou em maio de 2026: [conte os graus](#portugal-conte-os-graus-pela-lei-de-2026) |
 | Itália | [Consulado em São Paulo](https://conssanpaolo.esteri.it/it/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/cittadinanza/). A página avisa da lei 74, de 23/05/2025, que limitou a transmissão: [conte os graus](#itália-conte-os-graus-antes-de-pagar-certidão) |
 | Espanha | [Consulado em São Paulo](https://www.exteriores.gob.es/Consulados/saopaulo/es/ServiciosConsulares/Paginas/index.aspx?scca=Nacionalidad&scco=Brasil&scd=270&scs=Nacionalidad+espa%C3%B1ola) |
 | Alemanha | [Embaixada e consulados no Brasil](https://brasil.diplo.de/br-pt/servicos/nacionalidade) |
@@ -43,6 +43,27 @@ Só o endereço oficial, conferido em 30/12/2026. Leia no dia em que for pedir.
 Você é atendido pelo consulado do estado onde mora, e cada um tem a sua página. Outro país? Procure o site da embaixada, e não o de quem vende o serviço.
 
 **Olhe o prazo.** Alguns pedidos têm dia para acabar. Em 30/12/2026, a página alemã avisava que um tipo de pedido só valia se chegasse lá até o dia seguinte.
+
+### Portugal: conte os graus pela lei de 2026
+Serve para ver cedo até que parente a regra alcança. A [Lei Orgânica 1/2026](https://www.madeira.gov.pt//Portals/25/Documentos/Legislacao/Lei_Organica_1_2026.pdf), de 18/05/2026, mudou a lei da nacionalidade e vale desde o dia seguinte. O link é uma cópia do Diário da República, no site do Governo da Madeira, com a lei inteira republicada no fim. Lido em 02/01/2027. Para quem nasceu fora e tem antepassado português:
+
+| Parentesco com o português | O que a lei diz | Onde |
+|---|---|---|
+| Filho ou filha | inscreve o nascimento no registro civil português, ou declara que quer ser português | art. 1.º, n.º 1, c |
+| Neto ou neta | declara que quer, e mostra laços com a comunidade portuguesa. Entram língua, cultura, história e símbolos, e não ter certas condenações | art. 1.º, n.º 1, d, e n.º 3 |
+| Bisneto ou bisneta | o Governo **pode** conceder a quem já mora legalmente em Portugal há cinco anos | art. 6.º, n.º 8 |
+| Trineto em diante | não achei caso próprio | |
+
+1. Escreva a linha, do português até hoje.
+2. Conte a partir de **cada parente vivo**, e não só de você. Sua mãe pode ser neta onde você é bisneto.
+3. Veja se o português se naturalizou em outro país, e quando. No caso do neto, a lei pede um avô ou avó que **não tenha perdido** a nacionalidade.
+4. Alguém da linha foi reconhecido pelo pai ou pela mãe depois de adulto? Leia o art. 14.º: só conta quando passou pela Justiça, e o pedido tem prazo de **três anos** depois da decisão final. Adotado por português tem regra própria, no art. 5.º.
+5. Quem já tinha pedido em andamento quando a lei mudou segue a regra antiga (art. 7.º da lei de 2026).
+6. Releia o artigo no dia do pedido e leve a dúvida ao consulado ou a um advogado.
+
+Exemplo inventado: Simão Jatobá nasceu em Portugal e nunca se naturalizou. A neta Rita está viva e cabe no caso dos netos. Bento, filho de Rita, é bisneto: pela conta dele, só morando lá. Por isso a família começa pela Rita. Se ela conseguir, vale perguntar o que muda para o Bento, porque a atribuição conta desde o nascimento dela (art. 11.º).
+
+*Engana* porque isto é leitura de leigo. Não li o regulamento, que diz como provar os laços e que papéis levar, e não acompanhei nenhum pedido. Caber na conta não garante. Dica de [rodrigoleonessa](https://github.com/rodrigoleonessa).
 
 ### Itália: conte os graus antes de pagar certidão
 Serve para ver cedo quem da família a regra de 2025 ainda alcança. Ela está no [artigo 3-bis da lei 91/1992](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1992-02-05;91~art3bis), no site oficial das leis italianas, lido em 31/12/2026. Quem nasceu fora e tem outra cidadania precisa caber em **um** destes casos:
