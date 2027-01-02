@@ -18,7 +18,7 @@ addEventListener('pointerdown', e => { if ($('#recado').matches('.comBt:not(.foi
 
 /* ---------- Vistas ---------- */
 function legenda() {
-  const v = atual(), casas = () => `<ul>${['provado', 'certo', 'provavel', 'familia', 'pista'].filter(n => n !== 'pista' || estado.pistas).map(n => `<li>${casaPequena(n, 4)}${NIVEIS[n].rot}</li>`).join('')}</ul><ul class="tint">${RAMOS_SIM.map(r => `<li class="t${r}"><i></i>${esc(RAMOS[r].nome)}</li>`).join('')}</ul>`;
+  const v = atual(), casas = () => `<ul>${['provado', 'certo', 'provavel', 'familia', 'pista'].filter(n => n !== 'pista' || estado.pistas).map(n => `<li>${casaPequena(n, 4)}${NIVEIS[n].rot}</li>`).join('')}${estado.modo === 'familia' ? legendaEspera() : ''}</ul><ul class="tint">${RAMOS_SIM.map(r => `<li class="t${r}"><i></i>${esc(RAMOS[r].nome)}</li>`).join('')}</ul>`;
   $('#legendaCorpo').innerHTML = (v.legenda ? v.legenda() : casas()) + legendaOrigem();
 }
 const dedo = new Mola({ valor: MODOS.indexOf(estado.modo), resposta: .34, aoMudar: x => { $('.vistas .dedo').style.transform = `translateX(${n2(x * 100)}%)`; } });

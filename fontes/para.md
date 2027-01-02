@@ -46,6 +46,9 @@ O formulário pede dados seus e uma autorização de uso. Quem preenche e envia 
 ## Cuidados daqui
 - **O índice erra a data.** Já vimos casamento com décadas de diferença e os nomes cortados. Não achou? Busque sem o ano e na busca de texto completo.
 - **Cidade sem livro no FamilySearch.** Há lugar do interior que aparece no catálogo sem nenhum livro de igreja. Nesse caso, escreva para a diocese de hoje e, depois, para a de Belém.
+  - **Conferido no Marajó.** Em 01/01/2027, São Sebastião da Boa Vista e Muaná deram zero no [Catálogo](https://www.familysearch.org/pt/search/catalog) e em [Imagens](https://www.familysearch.org/pt/records/images/) do FamilySearch, e também o "Cartório do Único Ofício da Comarca de Muaná". O que aparece dessas cidades vem só da Base de Dados de Pessoas Falecidas: óbitos recentes, só índice, sem imagem. Nesse caso, a certidão de óbito em inteiro teor de um parente que morreu em Belém pode dizer onde ele nasceu e quem eram os pais ([como pedir](../metodos/07-certidoes.md#onde-pedir)).
+  - **Exemplo inventado:** Bento Jatobá nasceu em Muaná em 1930 e morreu em Belém. Nem o batismo nem o nascimento estão no site, mas o inteiro teor do óbito dele diz a cidade e os pais.
+  - *Engana:* o livro pode estar catalogado com outro nome, como a comarca ou Belém. E no texto completo o lugar "São Sebastião da Boa Vista" não filtra: vieram 425 páginas de cidades vizinhas (Igarapé-Miri, Moju, Barcarena, Vigia) e nenhuma da própria cidade. No mesmo dia, Imagens abriu normalmente livros de Igarapé-Miri.
 
 ## Falta escrever
 - Que paróquias e que anos a Arquidiocese guarda, quanto cobra e quanto demora.

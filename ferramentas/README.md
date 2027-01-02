@@ -1,6 +1,6 @@
 # Ferramentas
 
-Python 3.9 ou mais novo, sem instalar nada. No Windows, troque `python3` por `py`. O Claude roda sozinho quando precisa.
+Python 3.9 ou mais novo, sem instalar nada (a única exceção está marcada na tabela). No Windows, troque `python3` por `py`. O Claude roda sozinho quando precisa.
 
 **Windows, se não houver Python ainda.** O `python` que já vem no menu Iniciar costuma ser só um atalho para a Microsoft Store, e não roda nada. Instale de verdade com `winget install --id Python.Python.3.13 --source winget --scope user`. O `--source winget` não é enfeite: em alguns computadores a loja da Microsoft falha com `0x8a15005e: O certificado do servidor não correspondeu a nenhum dos valores esperados`, por causa de antivírus ou proxy, e o comando morre antes de instalar. Com `--source winget` ele passa. O `--scope user` instala sem pedir administrador. Testado em 31/12/2026, num Windows 11 Home. Dica de [ferrazrafael2003-art](https://github.com/ferrazrafael2003-art).
 
@@ -11,6 +11,7 @@ Python 3.9 ou mais novo, sem instalar nada. No Windows, troque `python3` por `py
 | `pdf_texto.py` | Tira o texto de um PDF (todo ou com `--de`/`--ate`) ou de uma foto avulsa. Com `--ocr`, lê PDF que é foto (e `--sem-cortar` evita partir páginas largas ao meio) |
 | `abreviaturas.py` | Escreve por extenso as abreviaturas do escrivão: "M.el f.o leg.mo" vira "M[anu]el f[ilh]o leg[íti]mo", com o completado entre colchetes |
 | `desinclinar.html` | Põe em pé a letra muito inclinada. Abra no navegador, escolha a foto e mexa até dar para ler. Salva uma cópia, sem internet |
+| `tinta_que_atravessa.py` | Separa a tinta da página da tinta que atravessou do outro lado da folha, usando a foto vizinha. **Único que precisa de dois pacotes**, `opencv-python-headless` e `numpy`; o começo do arquivo diz como rodar |
 | `nomes.py` | A lista de nomes da família: monta, anota formas novas e diz **quem dela aparece** em um papel, livro ou índice |
 | `circulo.py` | **Quem anda em volta da família**: padrinho, testemunha e vizinho que se repetem nos papéis, mesmo com outra grafia ou só na transcrição, e ainda não têm lugar na árvore. Costumam ser tios e cunhados |
 | `arquivos.py` | Dá nome e pasta aos papéis, faz o índice, acha repetidos e mostra os papéis de cada pessoa |
@@ -47,7 +48,7 @@ Python 3.9 ou mais novo, sem instalar nada. No Windows, troque `python3` por `py
 | `mapa_kml.py` | Leva os lugares da família para o Google Earth ou o My Maps, em um arquivo `.kml`. Com `--sem-nomes`, só a conta |
 | `comparar.py` | Põe a sua árvore ao lado de outra (a do primo, a do MyHeritage): quem é a mesma pessoa, o que só a outra tem e onde as duas discordam |
 | `mesma.py` | É a mesma pessoa? Põe dois registros lado a lado e diz o que bate, o que pesa contra e que papel resolve. Compara duas pessoas da árvore, uma da árvore com um papel que você achou, ou dois papéis. Sem nome nenhum, lista quem tem nome repetido na árvore. Nunca junta ninguém |
-| `auditar.py` | Confere contas impossíveis, datas divergentes (régua de 5 anos), implexos e passos fracos na árvore |
+| `auditar.py` | Confere contas impossíveis, datas divergentes (régua de 5 anos), implexos e passos fracos na árvore. Lembra também os papéis antigos lidos na foto que ficaram sem a foto |
 | `geracoes.py` | Quanto da árvore já se sabe, geração por geração, e **em quem cada linha para** |
 | `lancar.py` | O que a pesquisa já achou e **ainda não foi para o FamilySearch**: quem tem novidade, o que entra e com que certeza. `ficha "NOME"` dá o texto de cada campo, `pagina` faz disso uma página com botão de copiar, e `feito` anota no diário o que entrou. Dado que mudou depois volta para a fila. Nada é enviado sozinho |
 | `verificar.py` | **A peneira antes do FamilySearch.** Quem está firme para ajudar também outras famílias, e quem ainda não pode ir, com o motivo. Pede uma segunda leitura da imagem às cegas e confere se bateu. Não envia nada |
@@ -96,6 +97,37 @@ py -m pip install pypdf
 Depois, o Claude lê o PDF com ela. Funciona em qualquer sistema, sem programa de fora, e dá conta de volume grande: testado em 31/12/2026 com um diário oficial de 1955, de 961 páginas e 109 MB. Ela só lê PDF que **já tem texto**; PDF que é foto pura continua precisando do `--ocr`. Dica de [ferrazrafael2003-art](https://github.com/ferrazrafael2003-art).
 
 Achou? Abra a imagem da página. A leitura automática troca letra e data.
+
+## Já usa o Gramps? Leve a árvore para cá
+
+O [Gramps](https://gramps-project.org) é um programa grátis de genealogia, que guarda a árvore no seu computador. Quem já o usa não precisa digitar tudo de novo: o arquivo GEDCOM dele entra no `gedcom.py`.
+
+1. No Gramps, faça antes uma cópia de segurança da árvore.
+2. Exporte a árvore no formato GEDCOM, pelo menu do programa. Ou, com o Gramps fechado, pelo terminal:
+
+```sh
+gramps -O "NOME DA ÁRVORE" -e familia.ged
+```
+
+3. Veja o que veio, sem gravar nada:
+
+```sh
+python3 ferramentas/gedcom.py ver familia.ged
+```
+
+4. Importe. Troque `@I0001@` pelo código da pessoa em quem a árvore começa, que o comando anterior mostra:
+
+```sh
+python3 ferramentas/gedcom.py importar familia.ged --para-nomes minha-familia/nomes.csv --para-arvore minha-familia/arvore/dados --raiz @I0001@
+```
+
+5. Compare a contagem de pessoas com a do Gramps.
+
+Exemplo inventado: a árvore de Bento Jatobá, Rita Curió e do filho Simão saiu do Gramps com três pessoas, e as três entraram em `nomes.csv`, com pais, cônjuge e lugares.
+
+*Engana* a data aproximada. "Depois de 1940" entrou em `nomes.csv` como 1940, e "entre 1874 e 1876", como 1876: o problema está na [issue 1359](https://github.com/jotage0410/genealogia-brasil/issues/1359). Confira essas datas no Gramps, que continua sendo o original. Fotos e documentos não vão no `.ged`. O `.ged` tem os dados de todo mundo, também dos vivos: guarde em `minha-familia/` e não mande a ninguém.
+
+Testado em 01/01/2027 com o Gramps 6.0.8, no Windows, e uma família inventada de três pessoas: a exportação e a importação foram pelo terminal. O caminho de volta, do kit para o Gramps, não foi testado. Dica de [julioy1](https://github.com/julioy1).
 
 ## Conferir um GEDCOM antes de mostrar
 

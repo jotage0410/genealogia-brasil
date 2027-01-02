@@ -12,7 +12,7 @@ const familia = (() => {
   const nasceu = n => n.nasc?.ano || +(/^(?:cerca de |por volta de )?(\d{4})/i.exec(n.anos || '') || /(?:nasc\w+|batizad[oa])\D{0,24}(\d{4})/i.exec(n.anos || '') || [])[1] || null;
   const curto = id => { const n = noDe(id); if (n.pos) return primeiro(n.pos); const p = nomeDe(id).split(' '); return /^(Maria|José|João|Anna|Ana|Ant[oôó]ni[oa]|Joanna|Manoel|Manuel|Francisc[oa])$/.test(p[0]) && p[1] && !/^d[aeo]s?$/.test(p[1]) ? p[0] + ' ' + p[1] : p[0] === 'Pessoa' ? 'pessoa viva' : p[0]; };
   const relacao = id => { const n = noDe(id); if (n.pos === 1) return 'A árvore começa aqui'; const r = relacaoCom(id); return r ? maiuscula(r) + daRaiz() + (n.pos && lado(n.pos) ? ', ' + lado(n.pos) : '') : ''; };
-  const fala = id => { const n = noDe(id), r = relacaoCom(id); return [nomeDe(id), r && r + daRaiz(), anosDe(id), n.pos === 1 || omite(n) ? '' : NIVEIS[n.nivel].rot].filter(Boolean).join(', '); };
+  const fala = id => { const n = noDe(id), r = relacaoCom(id); return [nomeDe(id), r && r + daRaiz(), anosDe(id), n.pos === 1 || omite(n) ? '' : NIVEIS[n.nivel].rot, esperaDe(id).length ? 'à espera de resposta' : ''].filter(Boolean).join(', '); };
 
   /* A cor do ramo é de quem é do sangue da família. Quem entrou por casamento fica em folha branca, como na Árvore. */
   const sangue = new Map();
@@ -34,7 +34,7 @@ const familia = (() => {
 
   /* ---------- as peças ---------- */
   const chave = id => { let k = id; for (let i = 2; usados.has(k); i++) k = `${id}*${i}`; usados.add(k); return k; };
-  const classe = n => `t${n.ramo} n-${n.pos === 1 ? 'raiz' : n.nivel}${omite(n) ? ' vivo' : ''}${daFamilia(n.id) ? '' : ' fora'}`;
+  const classe = n => `t${n.ramo} n-${n.pos === 1 ? 'raiz' : n.nivel}${omite(n) ? ' vivo' : ''}${daFamilia(n.id) ? '' : ' fora'}${esperaDe(n.id).length ? ' esp' : ''}`;
   const inteiro = t => esc(t).replace(/(?<!\S)(?=\S{3,14}(?!\S))\S+-\S+/g, '<span class="nq">$&</span>'); // "Bem-te-vi" não quebra no hífen
   const seloDe = n => n.pos === 1 || omite(n) ? '' : selo(n.nivel, n.ramo);
   function cartao(id, { cl = '', nm = nomeDe(id), linhas = [anosDe(id)], depois = '' } = {}) {

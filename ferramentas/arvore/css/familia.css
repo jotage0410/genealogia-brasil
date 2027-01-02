@@ -38,6 +38,7 @@
 .n-provavel .fd{background:var(--c2)}
 .n-familia .fd{background:var(--folha);border-width:1.2px}
 .n-pista .fd{background:var(--fundo);border-width:1.2px;border-style:dashed}
+.cx.esp .fd,.cx.esp.fora:not(.foco) .fd{border:2px dashed var(--espera)}
 .nq{white-space:nowrap}
 .fora:not(.foco){--c:var(--folha);--c2:var(--folha);--f:var(--tinta)} /* entrou por casamento: folha branca */
 .fora:not(.foco) .fd{border:1px solid var(--fio2)}.fora.n-pista:not(.foco) .fd{border:1.2px dashed var(--tinta2)}

@@ -33,6 +33,18 @@ Exemplo inventado: "Jatobá" dá zero, mas o recibo de Bento Jatobá está nos a
 
 *Engana* porque a busca lê a ficha, não o manuscrito. Zero não prova que não há papel. Dica de [jadsonalmeidac2-netizen](https://github.com/jadsonalmeidac2-netizen), no [PR 243](https://github.com/jotage0410/genealogia-brasil/pull/243).
 
+## Famílias do tempo da colônia, na Revista do Instituto Histórico
+Serve para famílias que tinham terra em Sergipe de 1600 a 1800, e para sergipanos que foram para o Ceará. A [Revista do Instituto Histórico e Geográfico de Sergipe](https://periodicos.ufs.br/rihgse) publicou a série "Famílias Sergipanas do Período Colonial" e, no nº 36, "A participação sergipana na colonização cearense". Grátis, sem cadastro.
+
+1. Abra a revista, clique em **Arquivos** e vá número por número.
+2. Baixe o PDF do artigo.
+3. Procure o sobrenome sem acento e com as grafias da época.
+4. Anote o documento que o autor cita, como carta de sesmaria ou testamento, e procure o original.
+
+Exemplo inventado: Gaspar Sabiá casa no Ceará por volta de 1750 e é "natural de Sergipe del-Rei". Um artigo da série traz os Sabiá de Lagarto, com pais e filhos.
+
+*Engana* porque só trata de quem tinha terra e cargo: zero ali não quer dizer que a pessoa não existiu. O site pede que programas não usem a busca dele, então vá pela lista de números. Testado em 01/01/2027: os PDFs que abri baixaram e têm texto que se pesquisa.
+
 ## Cartórios de Aracaju que fecharam
 O 12º, o 13º, o 14º e o 15º Ofícios foram extintos no fim de 2023, e os livros deles foram para o **9º Ofício**. Foram também os de nascimento, casamento e óbito do 6º Ofício ([cronograma de fevereiro de 2024](https://www.irib.org.br/cronograma-para-desativacao-de-cartorios-e-reorganizacao-de-servicos-de-notas-e-registro-civil-em-aracaju/)). A sua certidão antiga traz um desses números? Peça a segunda via no 9º.
 
@@ -198,6 +210,40 @@ Outro caderno da mesma paróquia, com 200 imagens. Traz a criança, **o pai e a 
 Exemplo inventado: "Rita, Jé Jatobá e Mª Curió, livro 18, folha 40" aqui é a Rita do livro 19, folha 40, no outro índice.
 
 *Engana* porque começa na letra E de 1914 e acaba na J de 1922. As imagens 68 e 69 (letra D de 1917) não abrem, e delas a seta não passa: digite outro número a partir de uma página que abre. Não estar no índice não prova que não houve batismo. O índice irmão, de 1872 a 1931, abriu até a imagem 114, que está em 1882; as nove que testei adiante estavam fechadas. Testado em 29/12/2026: folheadas as outras 198 imagens atrás de um casal. A soma do livro bateu em duas crianças. Dica de [jadsonalmeidac2-netizen](https://github.com/jadsonalmeidac2-netizen), no [PR 490](https://github.com/jotage0410/genealogia-brasil/pull/490).
+
+### Itabaiana: índice de batismos de 1893 a 1923
+Livro-índice da paróquia de Santo Antônio e Almas. Traz a criança, os pais, o livro e a folha. Serve para achar um batismo sem folhear o livro inteiro.
+
+1. Entre na conta grátis e abra a [coleção da igreja de Sergipe](https://www.familysearch.org/pt/search/collection/2177298). Nas imagens, escolha Itabaiana, Santo Antônio e Almas, e "Índice de Batismos 1893-1921".
+2. Vá à letra do primeiro nome da criança e, dentro dela, ao ano.
+3. Anote o livro e a folha.
+4. Volte à lista da paróquia, abra os batismos daqueles anos e procure a folha.
+
+Exemplo inventado: na letra B de 1905 está "Bento, Simão Jatobá e Rita Curió, livro 31, folha 12". Você abre os batismos daquele ano, acha o livro 31 e lê os padrinhos na folha 12.
+
+*Engana* porque quem não tem pai no registro aparece só com a mãe, e o número da imagem não é o da folha. O título diz 1921, mas a letra que li vai até 1923. Algumas imagens têm cadeado. Não estar no índice não prova que não houve batismo. Quem nasceu de 1917 em diante e não tem óbito conta como vivo: não copie. Testado em 01/01/2027: li uma letra inteira, de 1904 a 1923, e um batismo estava na folha indicada.
+
+### Ribeirópolis: era o Saco do Ribeiro, e a paróquia começa em 1936
+Ribeirópolis era um povoado de Itabaiana chamado **Saco do Ribeiro**. Virou distrito em 29/10/1927 e município em 18/12/1933, instalado em 01/01/1934 ([ficha do IBGE](https://biblioteca.ibge.gov.br/visualizacao/dtb/sergipe/ribeiropolis.pdf)). Serve para saber em que cidade procurar cada época.
+
+Os livros da paróquia do Sagrado Coração de Jesus estão no [catálogo 1482847](https://www.familysearch.org/pt/search/catalog/olib:1482847) do FamilySearch:
+
+| Livro | Anos | Filme | Abriu em casa? |
+|---|---|---|---|
+| Casamentos 1 | dezembro de 1936 a 1941 | [005537254](https://www.familysearch.org/search/film/005537254) | sim, menos a imagem 3. A lista de nomes embaixo da imagem quase sempre traz os pais e a idade |
+| Casamentos 2 | 1941 a 1950 | [005537255](https://www.familysearch.org/search/film/005537255) | sim, menos a imagem 2. Está no texto completo |
+| Batismos 1 e 2 | 1936 a 1941 | [005537248](https://www.familysearch.org/search/film/005537248) e [005537249](https://www.familysearch.org/search/film/005537249) | no segundo, nenhuma imagem apareceu; o primeiro só buscamos pelo índice |
+| Batismos 3 | 1941 a 1943 | [005537250](https://www.familysearch.org/search/film/005537250) | não, nas páginas que tentamos |
+| Batismos 4 a 6 | 1943 a 1949 | [005537251](https://www.familysearch.org/search/film/005537251), [005537252](https://www.familysearch.org/search/film/005537252) e [005537253](https://www.familysearch.org/search/film/005537253) | não |
+
+1. Casou de 1936 a 1950? Abra o livro e vá pela lista de nomes embaixo da imagem.
+2. O batismo está fechado? Procure o casamento da pessoa, ou o dos irmãos, que também traz os pais.
+3. Antes de 1936, procure a igreja em Itabaiana e em Frei Paulo.
+4. Antes de 1934, peça o registro civil em Itabaiana. Procure pelos dois nomes, Ribeirópolis e Saco do Ribeiro.
+
+**Exemplo inventado:** Rita Curió, já falecida, nasceu em 1944, e o batismo não abre. O casamento de um irmão mais velho, também falecido, é de 1949. Está no livro 2 e dá o nome dos pais dos dois.
+
+*Engana* porque o livro 1 aparece com duas numerações, com dois números de diferença. A lista de nomes e o texto são automáticos e erram: não achar não prova que não casou. Muita gente desses livros pode estar viva: use só para quem já morreu. Testado em 28 e 29/12/2026: o livro 1 de casamentos foi percorrido inteiro pela lista de nomes, e o 2, pelo texto automático. Alguns termos foram lidos na imagem. Dica de [julioy1](https://github.com/julioy1).
 
 ## Cuidados daqui
 - **Simão Dias já se chamou Anápolis**, de 1912 até o fim de 1943 ([ficha do IBGE](https://biblioteca.ibge.gov.br/visualizacao/dtb/sergipe/simaodias.pdf)). Papel dessa época que diz "Anápolis" pode ser daqui, e não de [Goiás](goias.md).

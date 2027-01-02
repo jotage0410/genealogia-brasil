@@ -139,6 +139,13 @@ class Lista(Base):
         self.assertIn("Entrou", self.nomes("anotar", "Simão Jatobá", "--nasceu", "c1870"))
         self.assertIn("Entrou", self.nomes("anotar", "Olívia Imbuia", "--nasceu", f"entre 1900 e {recente}", "--morreu", "c1990"))
 
+    def test_c_antes_do_ano_e_mais_ou_menos(self):
+        for texto, ano in (("c1870", 1870), ("C1870", 1870), ("c. 1870", 1870), ("1870", 1870), ("12/05/1870", 1870), ("entre c1870 e 1880", 1870), ("sem-ano", None), ("c18701", None), ("abc1870", None), ("", None)):
+            self.assertEqual(nomes.ano_de(texto), ano, texto)
+        bento = nomes.Pessoa(nomes.linha("Bento Jatobá", nasceu="c1880", morreu="c1930"))
+        self.assertFalse(bento.no_ano(1790)[0])
+        self.assertIn("já tinha morrido em 1940", bento.no_ano(1940)[1])
+
     def test_pai_e_filho_com_o_mesmo_nome(self):
         self.nomes("anotar", "Bento Jatobá", "--nasceu", "1840")
         self.nomes("anotar", "Bento Jatobá", "--nasceu", "1870", "--novo")
@@ -300,6 +307,22 @@ class Lista(Base):
         self.assertIn("PODEM SER A MESMA PESSOA: 1", s)
         self.assertIn("combina: nascimento", s)
         self.assertEqual(self.lista.read_bytes(), antes, "só mostra, não muda a lista")
+
+
+class AnoDoPapel(unittest.TestCase):
+    def no_ano(self, ano, **datas):
+        return nomes.Pessoa(nomes.linha("Bento Jatobá", **datas)).no_ano(ano)
+
+    def test_nascimento_com_limite(self):
+        self.assertEqual(self.no_ano(1870, nasceu="antes de 1880"), (True, ""))
+        for nasceu in ("1880", "12/05/1880", "depois de 1880", "entre 1880 e 1890", "cerca de 1880"):
+            self.assertFalse(self.no_ano(1870, nasceu=nasceu)[0], nasceu)
+
+    def test_morte_com_limite(self):
+        for morreu in ("depois de 1900", "após 1900", "entre 1900 e 1910", "1900 ou 1910", "década de 1900"):
+            self.assertEqual(self.no_ano(1908, morreu=morreu), (True, ""), morreu)
+        for morreu in ("1900", "antes de 1900", "entre 1900 e 1910", "1900 ou 1910", "década de 1900"):
+            self.assertIn("já tinha morrido em 1915", self.no_ano(1915, morreu=morreu)[1], morreu)
 
 
 class Letras(unittest.TestCase):

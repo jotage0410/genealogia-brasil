@@ -298,7 +298,8 @@ def solta(o, hoje):
     nasceu, casou, morreu = (buscas.periodo(x) or (None, None) for x in (o.nasceu, o.casou, o.morreu))
     if not morreu[0] and (nasceu[1] or hoje) > hoje - nomes.VIVO:
         sys.exit("Só entra quem já morreu. Diga o ano, com --morreu, ou um --nasceu de mais de 110 anos atrás.")
-    cidade, _, regiao = o.lugar.rpartition(",") if "," in o.lugar else (o.lugar, "", "")
+    onde = re.sub(r"(?i)(,.*),\s*bra[sz]il\s*$", r"\1", o.lugar)  # o FamilySearch põe o país depois do estado
+    cidade, _, regiao = onde.rpartition(",") if "," in onde else (onde, "", "")
     lugar = {"nome": cidade.strip(), "regiao": regiao.strip()}
     if not casou[0] and nasceu[0]:
         casou = nasceu[0] + 14, nasceu[1] + 50

@@ -127,11 +127,18 @@ const datas = (() => {
     if (/^(?:(?:cerca|por volta) de )?\d{4}(?: a |, morreu bebê$)/i.test(s)) return;
     poe(/\bbatizad[oa] em (\d{4})/i.exec(s), 'vida'); poe(/\bcitad[oa] em (\d{4})$/i.exec(s), 'cita'); poe(/(?<!tinha )(?:maior de idade|filh[oa]s? adult[oa]s?) em (\d{4})/i.exec(s), 'vida'); poe(/tinha filh[oa]s? adult[oa]s? em (\d{4})/i.exec(s), 'cita'); // o ano é do filho: não prova que ela ainda vivia
   }
-  /* "Antes de 1870", "entre 1880 e 1885" e "depois de 1870" são limites do nascimento, e não a data. { baixo, alto, dito }, ou null */
+  /* "Antes de 1870", "após 1870", "entre 1880 e 1885", "1880 ou 1885" e "década de 1880" são limites, e não a data. { baixo, alto }, ou null */
+  function limiteDito(s) {
+    const decada = /^(?:na )?d[ée]cada de (\d{3})0(?!\d)/i.exec(s); if (decada) return { baixo: +`${decada[1]}0` + .5, alto: +`${decada[1]}9` + .5 };
+    const [a, b] = datasNo(s), dois = /^(?:entre\b|(?:em )?(?:(?:cerca|por volta) de )?(?:\d{1,2}\/){0,2}\d{4}\s+ou\s+(?:\d{1,2}\/){0,2}\d{4}(?!\d))/i.test(s); if (a == null) return null;
+    if (dois) return b == null ? null : { baixo: Math.min(a, b), alto: Math.max(a, b) };
+    return /^antes\b/i.test(s) ? { baixo: null, alto: a } : /^(?:depois|após|a partir)\b/i.test(s) ? { baixo: a, alto: null } : null;
+  }
+  /* O limite do nascimento, com a frase dele: { baixo, alto, dito }, ou null */
   function limiteDoNasc(texto) {
-    const s = String(texto || '').replace(/^(?:nasceu|nascid[oa]|(?:foi )?(?:batizad|registrad)[oa])\s+/i, ''), q = /^(?:entre|antes|depois)\b/i.exec(s)?.[0].toLowerCase(), [a, b] = q ? datasNo(s) : [];
-    if (a == null || q === 'entre' && b == null || /sem fonte/i.test(s)) return null; const dito = s.split(/[,;(]/)[0].trim();
-    return { baixo: q === 'antes' ? null : a, alto: q === 'antes' ? a : q === 'entre' ? b : null, dito: dito[0].toLowerCase() + dito.slice(1) };
+    const s = String(texto || '').replace(/^(?:nasceu|nascid[oa]|(?:foi )?(?:batizad|registrad)[oa])\s+/i, ''), l = /sem fonte/i.test(s) ? null : limiteDito(s);
+    if (!l) return null; const dito = s.split(/[,;(]/)[0].trim(), liga = /^\d/.test(dito) ? 'em ' : /^d[ée]cada/i.test(dito) ? 'na ' : '';
+    return { ...l, dito: liga + dito[0].toLowerCase() + dito.slice(1) };
   }
   const nascFirme = p => { const z = p && !omite(p) ? leAnos(p).nasc : null; return z && !/^(?:por volta|cerca)|sem fonte/i.test(z.texto) && !limiteDoNasc(z.texto) ? quando(z.texto, z.ano) : null; };
   function monta1(p0) {
@@ -154,9 +161,9 @@ const datas = (() => {
     if (nasc != null) { v.nasc = nasc; v.nascTipo = semFonte ? 'fraco' : cerca ? 'cerca' : 'firme'; v.margem = cerca ? (/de \p{L}+ de \d{4}/iu.test(nt) ? 1 : 5) : 0; }
     // morte: com data, ou só um limite
     const lim = mt.replace(/^(?:morreu|(?:foi )?(?:sepultad|enterrad)[oa])\s+/i, ''); // "foi sepultada antes de 1921": o ano é o limite, e não o da morte
-    if (p.morte?.ano && !/^(?:entre|antes|depois)\b/i.test(lim)) v.morte = quando(mt, p.morte.ano);
+    const lm = limiteDito(lim); if (p.morte?.ano && !lm && !/^(?:entre|antes|depois)\b/i.test(lim)) v.morte = quando(mt, p.morte.ano);
     else {
-      const l = datasNo(lim); if (/^entre\b/i.test(lim) && l.length > 1) { v.baixo = l[0]; v.alto = l[1]; } else if (/^antes\b/i.test(lim) && l.length) v.alto = l[0]; else if (/^depois\b/i.test(lim) && l.length) v.baixo = l[0];
+      if (lm?.baixo != null) v.baixo = lm.baixo; if (lm?.alto != null) v.alto = lm.alto;
       const m = /já falecid[oa] em (\d{4})|morreu antes de (\d{4})/i.exec(an); if (v.alto == null && m) v.alto = +(m[1] || m[2]);
     }
     // depois da morte, tudo é citação. Papel que só tem o ano é comparado só pelo ano

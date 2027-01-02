@@ -2,7 +2,7 @@
    Cada página se refaz inteira por PAGINAS[nome](); os filtros só mexem no que mudou. */
 const filtro = { ramo: 0, tipo: '', tramo: 0, pessoa: 0, dec: 0, brasil: 0 };
 const PAGINAS = {};
-const dataNum = s => { const m = /^(?:(\d{1,2})\/)?(\d{1,2})\/(\d{4})$/.exec(s || ''); return m ? +m[3] * 10000 + +m[2] * 100 + +(m[1] || 0) : (parseInt(s, 10) || 9999) * 10000; };
+const dataNum = s => { const m = /^(?:(\d{1,2})\/)?(\d{1,2})\/(\d{4})$/.exec(s || ''); return m ? +m[3] * 10000 + +m[2] * 100 + +(m[1] || 0) : (+(/\d{4}/.exec(s || '') || [])[0] || 9999) * 10000; }; // "antes de 1880" fica em 1880
 const ordemDocs = () => [...DOCS.values()].sort((a, b) => (a.ano || 9999) - (b.ano || 9999) || dataNum(a.data) - dataNum(b.data));
 const plu = (n, um, mais) => `${n} ${n === 1 ? um : mais}`;
 const decada = a => Math.floor(a / 10) * 10;
@@ -19,7 +19,12 @@ const pagina = (() => {
   const props = new Map();
   function medidas(d) {
     if (props.has(d.foto)) return props.get(d.foto);
-    const s = foto(d), i0 = s.indexOf(',') + 1, le0 = n => atob(s.slice(i0, i0 + n)); let b = le0(64), w = 0, h = 0; const c = i => b.charCodeAt(i), be = i => c(i) * 256 + c(i + 1), le = i => c(i) + c(i + 1) * 256;
+    const s = foto(d);
+    if (!s?.startsWith('data:')) {
+      const [w, h] = D.medidas_fotos?.[s] || [1e4, 1e4 / 1.5], m = { w, p: w / h };
+      props.set(d.foto, m); return m;
+    }
+    const i0 = s.indexOf(',') + 1, le0 = n => atob(s.slice(i0, i0 + n)); let b = le0(64), w = 0, h = 0; const c = i => b.charCodeAt(i), be = i => c(i) * 256 + c(i + 1), le = i => c(i) + c(i + 1) * 256;
     if (b.startsWith('RIFF')) {
       const t = b.slice(12, 16);
       if (t === 'VP8X') { w = le(24) + c(26) * 65536 + 1; h = le(27) + c(29) * 65536 + 1; }
@@ -290,7 +295,7 @@ function eventos() {
     for (const [c, v, r1, r2] of [['nasc', 'Nasce', /nasc/i, /registrad|^quem nasceu/i], ['morte', 'Morre', /morr|óbito|falec/i, /falecid|finad|^quem (?:já )?(?:morreu|faleceu)/i]]) {
       const z = p[c]; if (!z || !z.ano || tem(z.ano, r1) || temDoc(z.ano, r2)) continue;
       if (c === 'nasc' && /^batizad/i.test(z.texto || '') && (tem(z.ano, /batizad/i) || temDoc(z.ano, /batizad/i))) continue; // só se sabe o batismo, e ele já está na lista
-      const limite = /^(?:(?:nasceu|morreu|(?:foi )?(?:batizad|registrad|sepultad|enterrad)[oa])\s+)?(?:entre|antes|depois)\b/i.test(z.texto || ''); // "antes de 12/11/1870" não é o dia
+      const limite = /^(?:(?:nasceu|morreu|(?:foi )?(?:batizad|registrad|sepultad|enterrad)[oa])\s+)?(?:(?:entre|antes|depois|após|a partir)\b|(?:na )?d[ée]cada de|(?:em )?(?:(?:cerca|por volta) de )?(?:\d{1,2}\/){0,2}\d{4}\s+ou\s+(?:\d{1,2}\/){0,2}\d{4})/i.test(z.texto || ''); // "antes de 12/11/1870" não é o dia
       ev.push({ ano: z.ano, data: limite ? '' : (/\d{2}\/\d{2}\/\d{4}/.exec(z.texto) || [''])[0], titulo: `${v} ${nomeCru(p.pos)}`, gente: [p.pos], lugar: z.lugar, obs: limite || /cerca|por volta|provável|segundo|\?/.test(z.texto || '') ? z.texto : '' });
     }
   }

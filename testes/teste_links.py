@@ -202,6 +202,15 @@ class SemArvore(Base):
         self.assertIn('Folha inteira ("Bento Jatobá" e Sabiá)', t)
         self.assertIn("Alguém já fez a ficha de Rita Curió?", t)
 
+    def test_pais_no_fim_do_lugar_nao_tira_o_estado(self):
+        def com(lugar):
+            return self.roda("--nome", "Rita Curió", "--nasceu", "1880", "--lugar", lugar)
+        for lugar in ("Vila do Ipê, Bahia, Brasil", "Vila do Ipê, BA, Brazil", "Vila do Ipê, Bahia,brasil "):
+            self.assertEqual(com(lugar), com("Vila do Ipê, Bahia"), lugar)
+        self.assertIn("q.anyPlace=Bahia%2C%20Brasil", com("Vila do Ipê, Bahia, Brasil"))
+        self.assertIn("q.birthLikePlace=Bahia%2C%20Brasil", com("Bahia, Brasil"))
+        self.assertIn("q.birthLikePlace=Vicenza%2C%20V%C3%AAneto%2C%20It%C3%A1lia", com("Vicenza, Vêneto, Itália"))
+
     def test_gente_viva_nao_entra(self):
         for args in (("--nasceu", "1950"), (), ("--nasceu", "1917")):
             with self.subTest(args=args), self.assertRaisesRegex(SystemExit, "Só entra quem já morreu"):

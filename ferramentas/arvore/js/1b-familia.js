@@ -134,6 +134,12 @@ const { noDe, nomeDe, anosDe, paisDe, unioesDe, filhosDe, irmaosDo, relacaoCom, 
   /* ---------- quem foi anotado aqui na página ---------- */
   // As datas e a notícia da morte, lidas como no monta.py. Só o verbo: Morretes, Morrinhos e Morro do Chapéu são cidades
   const MORTE = /\bmorr(?:e|eu|em|er|era|eram|endo|ia|iam|id[oa]s?)(?!\p{L})|\bfalec|óbito|\bfoi (?:enterrad|sepultad)|†/iu, SEM = /não (?:se sabe|sabemos|há notícia)|sem notícia|se (?:já )?morreu|não (?:morreu|faleceu)/i;
+  // A morte de um parente, escrita na nota de outra pessoa: "citada no óbito do pai", "a mãe faleceu em 2001". A mesma lista do monta.py
+  const PAR = '(?:pais?|mãe|padrasto|madrasta|marido|mulher|espos[oa]|av[ôóo]s?|filh[oa]s?|irm(?:ão|ãos|ã|ãs)|net[oa]s?|ti[oa]s?|sogr[oa]s?)', INI = '(?<![\\p{L}\\d])', FIM = '(?![\\p{L}\\d])';
+  const DE_PARENTE = new RegExp([`${INI}(?:óbitos?|falecimento) d(?:[oa]s?|e)(?: (?:seus?|suas?))? ${PAR}${FIM}`, `${INI}(?:[oa]s?|seus?|suas?) ${PAR} (?:já )?(?:morr(?:e|eu|em|era|eram)|falec(?:e|eu|em|era|eram)|foi (?:enterrad|sepultad)[oa])${FIM}`,
+    `${INI}(?:morr(?:e|eu|eram)|falec(?:e|eu|eram)) (?:[oa]s?|seus?|suas?) ${PAR}${FIM}`, `${INI}${PAR} d[oa]s? falecid[oa]s?${FIM}`].join('|'), 'giu');
+  const CITADO = /(?<![\p{L}\d])(?:citad[oa]|nomead[oa]|declar(?:ou|ante)|testemunha)(?![\p{L}\d])[^.;]*?(?<![\p{L}\d])óbito d(?:[oa]s?|e) ([\p{L}\d]+)/giu;
+  const soADela = (x, t) => { const nome = String(x.nome || '').toLowerCase().match(/[\p{L}\d]+/gu) || []; return t.replace(CITADO, (m, q) => nome.includes(q.toLowerCase()) ? m : ' ').replace(DE_PARENTE, ' '); };
   const VIDA_NA_NOTA = /^(?:cerca de )?(?:\d{1,2}\/\d{1,2}\/\d{4} (?:a|até) \d{1,2}\/\d{1,2}\/\d{4}(?!\d)|\d{4} (?:a|até) \d{4}[^\p{L}\d]*$)/u; // "14/08/1936 a 09/11/1996, no Rio"
   const ABERTA = /^[^\p{L}\d]*(?:(?:nasceu|nascid[oa]|batizad[oa]|registrad[oa])\s+)?(?:depois de|após|a partir de)\s/iu, ENTRE = /^[^\p{L}\d]*(?:(?:nasceu|nascid[oa]|batizad[oa]|registrad[oa])\s+)?entre\s.*?(?<!\d)(\d{4})(?!\d).*?(?<!\d)(\d{4})(?!\d)/iu;
   const OU = /^[^\p{L}\d]*(?:(?:nasceu|nascid[oa]|batizad[oa]|registrad[oa])\s+)?(?:em )?(?:(?:cerca|por volta) de )?(?:\d{1,2}\/){0,2}(\d{4})\s+ou\s+(?:\d{1,2}\/){0,2}(\d{4})(?!\d)/iu, DECADA = /^[^\p{L}\d]*(?:(?:nasceu|nascid[oa]|batizad[oa]|registrad[oa])\s+)?(?:na )?d[ée]cada de (\d{3})0(?!\d)/iu;
@@ -145,7 +151,7 @@ const { noDe, nomeDe, anosDe, paisDe, unioesDe, filhosDe, irmaosDo, relacaoCom, 
   /* Uma faixa de anos só vale como nascimento e morte em "anos", ou quando a nota começa por ela. "Morou lá de 1975 a 1990" não diz que alguém morreu */
   const jaMorreu = x => {
     const t = [x.anos, x.nota].filter(Boolean).join('; '), m = escrita(x.morte); if (x.morte?.ano || m && !SEM.test(m)) return true;
-    return !SEM.test(t) && (MORTE.test(t) || /\d{4}\s*(?:a|até|-|\u2013)\s*\d{4}/.test(String(x.anos || '').replace(/\b(?:citad[oa]s?|entre)\b[^,;.]*/gi, '')) || VIDA_NA_NOTA.test(x.nota || ''));
+    return !SEM.test(t) && (MORTE.test(soADela(x, t)) || MORTE.test(x.anos || '') || /\d{4}\s*(?:a|até|-|\u2013)\s*\d{4}/.test(String(x.anos || '').replace(/\b(?:citad[oa]s?|entre)\b[^,;.]*/gi, '')) || VIDA_NA_NOTA.test(x.nota || ''));
   };
   const morreuAte = n => { // o último ano em que pode ter morrido
     const t = escrita(n.morte), ano = n.morte?.ano || !SEM.test(t) && +(/(?<!\d)\d{4}(?!\d)/.exec(t) || [])[0]; if (!ano) return +(/\d{4}\s*(?:a|até|-)\s*(\d{4})/.exec(n.anos || '') || [])[1] || null;

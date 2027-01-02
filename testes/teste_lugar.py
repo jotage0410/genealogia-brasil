@@ -128,6 +128,20 @@ class Achar(unittest.TestCase):
         self.assertEqual({lugar.tabela()[c]["uf"] for c in self.codigos("Leopoldina, PE")}, {"PE"})
         self.assertEqual({lugar.tabela()[c]["uf"] for c in self.codigos("Porto Nacional, GO")}, {"TO"})  # Goiás até 1988
 
+    def test_distrito_e_cidade_juntos_como_no_familysearch(self):
+        self.assertEqual(lugar.acha("Sarandira, Juiz de Fora, Minas Gerais, Brasil"), lugar.acha("Sarandira, MG"))
+        self.assertEqual(self.codigos("Sarandira, Juiz de Fora"), self.codigos("Sarandira, MG"))
+        self.assertEqual(self.codigos("Votorantim, Sorocaba, São Paulo, Brasil"), [VOTORANTIM])  # era de Sorocaba e hoje é município
+        sorocaba = self.codigos("Sorocaba, SP")
+        for texto, falta in (("Paróquia do Curió, Sorocaba, São Paulo, Brasil", "Paróquia do Curió"), ("Sítio Ipê, Bairro do Jatobá, Sorocaba, SP", "Sítio Ipê, Bairro do Jatobá"),
+                             ("Sarandira, Sorocaba, SP", "Sarandira")):  # a Sarandira que existe é de outro estado
+            with self.subTest(texto=texto):
+                self.assertEqual(self.codigos(texto), sorocaba)
+                self.assertEqual({a["falta"] for a in lugar.acha(texto)}, {falta})
+        for texto in ("Paróquia do Curió, Sorocaba", "Paris, França", "Sarandira, Lugar Que Não Existe, MG"):
+            with self.subTest(texto=texto):
+                self.assertEqual(lugar.acha(texto), [])
+
     def test_homonimo_vira_lista_e_nao_chute(self):
         mostra, resto = lugar.escolhe(lugar.acha("Santa Cruz"))
         self.assertEqual(mostra, [])
@@ -246,6 +260,12 @@ class Comando(unittest.TestCase):
         with self.assertRaises(SystemExit) as c:
             roda("Vitorantim, SP")
         self.assertIn("Votorantim (SP)", str(c.exception))
+
+    def test_distrito_e_cidade_dao_a_mesma_resposta(self):
+        self.assertEqual(roda("Votorantim, Sorocaba, São Paulo, Brasil", "--ano", "1930", "--so-tabela"), roda("Votorantim, SP", "--ano", "1930", "--so-tabela"))
+        r = roda("Paróquia do Curió, Sorocaba, São Paulo, Brasil", "--so-tabela")
+        self.assertIn('"Paróquia do Curió" não está na tabela', r)
+        self.assertIn("Sorocaba (SP)", r)
 
     def test_ano_impossivel(self):
         with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()):

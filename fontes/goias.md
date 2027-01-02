@@ -8,7 +8,7 @@ Quem testou e quando: [heitordelima](https://github.com/heitordelima), na [issue
 |---|---|---|---|
 | [Hemeroteca do IHGG](https://hemeroteca.ihgg.org), Instituto Histórico e Geográfico de Goiás | Jornais que não estão na Biblioteca Nacional, como *O Anápolis* (1938 a 1950) e o *Correio Oficial*. São 119 títulos, de 31 cidades | Grátis, sem login. Escolha a cidade ou o jornal e abra o PDF por ano | abriu em 28 e 29/12/2026. *Engana:* a busca falha em página manchada; folheie os editais. [Como buscar](#jornais-do-ihgg-a-busca-perde-nomes) |
 | [Recenseamento de 1920, donos de terra de Goiás](https://archive.org/details/recenseamento1920go), no Internet Archive | Nome do dono e da propriedade, por município. Anápolis aparece como "Annapolis", com 670 propriedades | Grátis, sem login. Use a lupa do livro com o município ou o sobrenome | abriu em 28/12/2026. Só mostra quem era dono naquele ano, sem pais nem idade. [Como achar a página](#recenseamento-de-1920-do-nome-à-página) |
-| [Acervo do Tribunal de Justiça de Goiás](https://atom.tjgo.jus.br) | Fichas de processos e inventários | Grátis. Busque o sobrenome ou a comarca | deu erro 502 em 28/12/2026 e abriu em 29/12. Falta testar com um nome |
+| [Acervo do Tribunal de Justiça de Goiás](https://atom.tjgo.jus.br) | Fichas de processos e inventários | Grátis. Busque o sobrenome ou a comarca | às vezes sai do ar: deu erro 502 em 28/12/2026 e em 01/01/2027, e abriu em 29 e 31/12/2026. Testado com [Luziânia](#luziânia-inventários-de-1824-a-1932-em-pdf) |
 | FamilySearch, registro civil de Goiás | Livros de cartório | Conta grátis. Folheie pelo lugar ou busque por nome | falta testar |
 
 ## Jornais do IHGG: a busca perde nomes
@@ -69,6 +69,18 @@ Até 31/12/1943 a cidade se chamava **Santa Luzia** ([ficha do IBGE](https://bib
 *Engana* porque quem mora perto do Distrito Federal pode ter morrido em hospital de lá, e o óbito fica lá. Há outras cidades chamadas Santa Luzia. Visto em 29/12/2026, sem fazer pedido. Dica de [MagnusIIIBR](https://github.com/MagnusIIIBR), na issue [342](https://github.com/jotage0410/genealogia-brasil/issues/342).
 
 **Livro das famílias antigas.** Gelmires Reis publicou em 1929 uma genealogia das famílias de Santa Luzia. Procure o livro em biblioteca pelo autor. Exemplo inventado: o livro traz os filhos de Bento Curió. *Engana* porque livro não é registro: serve de pista.
+
+### Luziânia: inventários de 1824 a 1932, em PDF
+Serve para achar filhos, netos e genros na lista de herdeiros, antes do registro civil. Os processos de Santa Luzia, hoje Luziânia, estão no [arquivo histórico do Tribunal de Justiça](https://atom.tjgo.jus.br), grátis e sem conta.
+
+1. Escreva "Luziânia" na busca e abra um processo. Quase todos se chamam "Inventário de" e o nome do morto.
+2. Abra o PDF da ficha. A lista se chama "título de herdeiros" e fica quase sempre nas 16 primeiras páginas.
+3. Anote nome, idade, estado civil e com quem cada filha casou.
+4. Não sabe o nome do morto? Abra os processos dos anos em que o avô da pessoa pode ter morrido e leia só essa lista.
+
+Exemplo inventado: o inventário de Bento Jatobá, de 1860, dá os filhos Ana, José e Rita, com as idades, e diz que Rita era casada com Simão Curió.
+
+*Engana* porque a busca só acha o nome do morto: herdeiro, testemunha e tabelião não aparecem nela. Alguns processos não têm PDF, e nos grandes há herdeiros fora das primeiras páginas. Testado em 31/12/2026, com mais de 40 processos abertos. No mesmo dia, Corumbá tinha três, e não achei nenhum de Bonfim, Pirenópolis ou Planaltina.
 
 ## Goiânia: em qual cartório pedir, pelo ano
 Serve para não pedir certidão a um cartório que ainda não existia. As datas são as da [lista do Tribunal](https://www.tjgo.jus.br/files/2026/07%20-%20Julho/Lista_Vacancia.pdf) de julho de 2026.

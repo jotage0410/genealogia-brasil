@@ -321,8 +321,9 @@ def partes(campo):
 
 
 def ano_de(valor):
-    m = re.search(r"\b(1[4-9]\d\d|20\d\d)\b", str(valor or ""))
-    return int(m.group()) if m else None
+    """O primeiro ano do texto. "c1870" é "mais ou menos 1870", e vale 1870."""
+    m = re.search(r"\b[cC]?(1[4-9]\d\d|20\d\d)\b", str(valor or ""))
+    return int(m.group(1)) if m else None
 
 
 def ler(caminho=LISTA):
@@ -595,7 +596,10 @@ class Pessoa:
     def __init__(self, dados):
         self.dados = dados
         self.nome, self.tipo = dados["nome"], dados["tipo"]
-        self.nasceu, self.morreu = ano_de(dados["nasceu"]), ano_de(dados["morreu"])
+        regras = regras_da_arvore()
+        # só o que o papel pode desmentir: "antes de 1880" não diz desde quando, e "depois de 1900" não diz até quando
+        self.nasceu = None if re.match(r"\W*antes\b", dados["nasceu"], re.I) else regras.ano_de(dados["nasceu"])
+        self.morreu = regras.morreu_ate({"texto": dados["morreu"], "ano": regras.ano_de(dados["morreu"])})
         self.formas = [palavras(n) for n in [self.nome, *partes(dados["outras_formas"])]]
         self.formas = [f for f in self.formas if f]
         if dados["sexo"] != "M":  # mulher aparece com o sobrenome do marido
@@ -1042,7 +1046,7 @@ def repetidas(lista):
         if x["tipo"] == "não é" or pode_estar_viva(x["nasceu"], x["morreu"]):
             continue
         chaves = chaves_de(x["nome"], *partes(x["outras_formas"]))
-        anos = [ano_de(re.sub(r"^c(?=[0-9])", "", x[c])) for c in ("nasceu", "morreu")]  # c1882 é "por volta de 1882"
+        anos = [ano_de(x[c]) for c in ("nasceu", "morreu")]
         for s in {s for _, sobrenomes in chaves for s in sobrenomes}:
             por_sobrenome.setdefault(s, []).append(len(gente))
         gente.append((x, chaves, anos, [chaves_de(*partes(x[c])) for c in ("pais", "conjuge")]))

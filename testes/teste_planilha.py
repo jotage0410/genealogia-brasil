@@ -63,6 +63,15 @@ class Planilha(unittest.TestCase):
         for morte in ("sim", "faleceu jovem", "não está mais viva", "viveu até 2020", "morreu em 2020, deixou viva a irmã"):
             self.assertIn("Rita Curió (nasceu 12/03/1950", ver(morte), morte)
 
+    def test_le_o_que_o_excel_salva(self):
+        certo = planilha.ler_csv(self.tabela)
+        self.assertEqual(certo[1][0], "Zelda Ximbica")
+        for arquivo, texto, letras in (("unicode.txt", CSV.replace(";", "\t"), "utf-16"), ("marca.csv", CSV, "utf-8-sig"), ("windows.csv", CSV, "cp1252")):
+            caminho = self.pasta / arquivo
+            caminho.write_bytes(texto.replace("\n", "\r\n").encode(letras))
+            self.assertEqual(planilha.ler_csv(caminho), certo, arquivo)
+        self.assertIn("pai: Bento Jatobá (nasceu 12/03/1890", self.roda("ver", self.pasta / "unicode.txt"))
+
     def test_montar_da_a_posicao_certa(self):
         self.roda("montar", self.tabela)
         por = {p["pos"]: p for p in json.loads((self.dados / "pessoas.json").read_text("utf-8"))["pessoas"]}
@@ -90,14 +99,35 @@ class Planilha(unittest.TestCase):
         self.assertIn("pai: Bento Jatobá (nasceu entre 1880 e 1885)", s)
         self.assertNotIn("não entendi", s)
 
+    def test_c_antes_do_ano(self):
+        for texto in ("c1880", "c 1880", "c. 1880", "ca. 1880", "cerca de 1880"):
+            self.assertEqual(planilha.data_ged(texto), ("ABT 1880", True), texto)
+
     def test_duas_avos_com_o_mesmo_nome_avisa(self):
         self.tabela.write_text("nome;sexo;nascimento;morte;pai;mãe\nBento Jatobá;M;1850;1900;Simão Jatobá;Maria de Jesus\nRita Curió;F;1855;1910;Lucas Curió;Maria de Jesus\n", "utf-8")
         self.assertIn("São duas?", self.roda("ver", self.tabela, "--raiz", "Bento Jatobá"))
+
+    def test_decada_a_partir_de_e_talvez(self):
+        for texto, quer in (("década de 1910", "BET 1910 AND 1919"), ("na década de 1910", "BET 1910 AND 1919"), ("anos 1910", "BET 1910 AND 1919"), ("a partir de 1915", "AFT 1915"),
+                            ("talvez 1880", "ABT 1880"), ("1880 mais ou menos", "ABT 1880"), ("acho que 1880", "ABT 1880"), ("1880 (?)", "ABT 1880"), ("1880?", "ABT 1880"), ("antes de 1880, talvez", "BEF 1880"), ("1880", "1880")):
+            self.assertEqual(planilha.data_ged(texto), (quer, True), texto)
+        for nasceu in ("década de 1910", "a partir de 1915"):
+            self.tabela.write_text(f"nome;sexo;nascimento;lugar de nascimento\nRita Curió;F;{nasceu};Vila do Ipê\n", "utf-8")
+            self.assertIn("Rita Curió (pode estar viva", self.roda("ver", self.tabela), nasceu)
 
     def test_outra_raiz(self):
         self.assertTrue(self.roda("ver", self.tabela, "--raiz", "Bento Jatobá").startswith("Bento Jatobá"))
         with self.assertRaises(SystemExit):
             self.roda("ver", self.tabela, "--raiz", "Quirino")
+
+    def test_coluna_que_nao_foi_lida_avisa(self):
+        self.assertNotIn("não li", self.roda("ver", self.tabela))
+        self.tabela.write_text("nome;dt. nasc.;morte;pai;obs;história;vazia;\nBento Jatobá;12/03/1850;1910;Simão Jatobá;Tropeiro;Veio de longe;;\n", "utf-8")
+        s = self.roda("ver", self.tabela)
+        self.assertIn("não li as colunas dt. nasc., história. ", s)
+        self.assertIn("nascimento, lugar de nascimento", s)
+        self.tabela.write_text("nome;nascimento;padrinhos\nBento Jatobá;1850;Lucas Curió\n", "utf-8")
+        self.assertIn("não li a coluna padrinhos. ", self.roda("ver", self.tabela))
 
     def test_data_com_hifen(self):
         for texto in ("1880-03-12", "1880-03-12 00:00:00", "1880-03-12T00:00:00", "12-03-1880"):
@@ -109,6 +139,22 @@ class Planilha(unittest.TestCase):
         s = self.roda("ver", self.tabela)
         self.assertIn("Bento Jatobá (nasceu 12/03/1880, morreu 01/07/1950)", s)
         self.assertNotIn("não entendi", s)
+
+    def test_quem_casou_duas_vezes(self):
+        def casas(casamento):
+            self.tabela.write_text(f'nome;sexo;nascimento;casamento;morte;cônjuge\nBento Jatobá;M;1850;"{casamento}";1920;"Rita Curió; Ana Ipê"\n', "utf-8")
+            pessoas, avisos = planilha.entender(planilha.ler_csv(self.tabela))
+            _, familias, _ = planilha.gedcom.parse_gedcom(planilha.em_gedcom(pessoas)[0])
+            return [(f["casamento"] or {}).get("ano") for f in familias.values()], avisos
+
+        self.assertEqual(casas("1880; 12/05/1895"), ([1880, 1895], []))
+        self.assertEqual(casas("; 1895"), ([None, 1895], []))
+        self.assertEqual(casas(""), ([None, None], []))
+        for casamento in ("1880", "1880; 1895; 1901"):
+            anos, avisos = casas(casamento)
+            self.assertEqual(anos, [None, None], casamento)
+            self.assertIn("linha 2: são 2 cônjuges", avisos[0], casamento)
+        self.assertIn('data de casamento "ontem", ficou em branco', casas("1880; ontem")[1][0])
 
     def test_o_modelo_abre_como_planilha_e_volta(self):
         x = self.pasta / "modelo.xlsx"

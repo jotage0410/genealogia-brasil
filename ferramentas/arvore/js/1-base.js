@@ -393,3 +393,6 @@ const selo = (n, r = 0) => seloHTML(n, r, 'selo-f', 16);
 const amostra = (n, r = 0) => seloHTML(n, r, 'amostra', 18);
 /* A casa em miniatura, com o selo, como na árvore: para a legenda */
 const casaPequena = (n, r = 0) => { const s = S('svg', { class: 'casaL t' + r, viewBox: '0 0 30 20', 'aria-hidden': 'true' }); if (n !== 'falta') s.append(S('rect', { x: .8, y: .8, width: 28.4, height: 18.4, rx: 5, class: 'casa n-' + n })); s.append(seloSVG(n, 15, 10, 5.6)); return s.outerHTML; };
+/* Pedido já feito e ainda sem resposta: a casa ganha um tracejado laranja. `id`: a posição do antepassado, ou o endereço de quem está de lado */
+const esperaDe = id => fichaDe(typeof id === 'number' ? 'p' + id : id).espera || [];
+const legendaEspera = () => [...PES.keys()].some(q => esperaDe(q).length) ? '<li><svg class="casaL t4" viewBox="0 0 30 20" aria-hidden="true"><rect x="1.2" y="1.2" width="27.6" height="17.6" rx="5" class="casa esp"/></svg>À espera de resposta</li>' : '';

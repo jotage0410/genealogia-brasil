@@ -43,6 +43,7 @@ FATOS = (("batismo", "batis|batiz"), ("nascimento", "nasc|registrad"), ("casamen
 # O que deixa a frase do papel mais fraca: "mãe, só com o primeiro nome", "pai?", "pai adotivo"
 RESSALVA = re.compile(r"\bso (?:com|o|a)\b|primeiro nome|talvez|provavel|duvid|\?|ilegivel|rasgad|apagad|sem sobrenome|parece|pode ser|supost|adotiv|criacao")
 SEM_NOME = re.compile(r"incognit|ignorad|desconhecid|ilegivel|\bnao (?:diz|declar|const|inform|sab)")
+TRANSCRITO = "lido na transcrição"
 FORCA = {"provado": 3, "certo": 3, "provavel": 2, "familia": 1, "pista": 0}
 NIVEL = {"provado": "provado", "certo": "certo", "provavel": "provável", "familia": "memória da família", "pista": "pista"}
 
@@ -68,7 +69,7 @@ def leitura(d):
     t = nomes.limpo(str(d.get("lido") or ""))
     if not t or t.startswith("nao") or faltam.SO_INDICE.search(t):
         return ("sem dizer como foi lido" if not t else "ainda não lido" if t.startswith("nao") else "só o índice ou o resumo"), False
-    return next((frase for rx, frase in (("foto|imagem|original", "lido na imagem"), ("transcri", "lido na transcrição"), ("jornal", "lido no jornal")) if re.search(rx, t)), f"lido: {t}"), True
+    return next((frase for rx, frase in (("foto|imagem|original", "lido na imagem"), ("transcri", TRANSCRITO), ("jornal", "lido no jornal")) if re.search(rx, t)), f"lido: {t}"), True
 
 
 def palavras(texto):
@@ -207,6 +208,9 @@ class Provas:
         for x in por["avos"]:  # o registro de nascimento diz os quatro
             lado = re.search("matern|patern", nomes.limpo(x["papel"]))
             deles = [y for y in por["pais"] if lado and mulher(y) == (lado[0] == "matern")]
+            de = re.search(r"\bd[ao] (noiv[ao])\b", nomes.limpo(x["papel"]))
+            if de:  # no casamento há dois pais: "avô paterno da noiva" é pai do pai dela, e não do pai do noivo
+                deles = [y for y in deles if re.search(rf"\bd[ao] {de[1]}\b", nomes.limpo(y["papel"]))]
             r += [(y, x) for y in deles if len(deles) == 1]
         cabeca = por["dono"] or ([] if por["pais"] else por[""])  # "o falecido" e "filha", "chefe da família" e "filho"
         return r + [(y, x) for x in cabeca for y in por["filho"] if len(cabeca) == 1]
@@ -313,7 +317,7 @@ def situacao(p):
         return "sobe" if firmes else "abre" if any(not x["imagem"] and not x["ressalva"] for x in p["papeis"]) else ""
     if p["nivel"] == "certo":  # a família conhece a pessoa, mesmo sem papel
         return ""
-    return "confere" if not firmes else "um" if len(p["papeis"]) == 1 else ""
+    return "confere" if not firmes else "abre_imagem" if all(x["lido"] == TRANSCRITO for x in firmes) else "um" if len(p["papeis"]) == 1 else ""
 
 
 def fala(p):
@@ -349,7 +353,7 @@ def resumo(titulo, passos, novos, quantos):
             r.extend(["", f"{cabeca}: {len(itens)}", *(linha for i in itens[:quantos] for linha in i)])
             r.extend([f"  e mais {len(itens) - quantos}. Para ver: --quantos {len(itens)}"] if len(itens) > quantos else [])
             r.extend([depois] if depois else [])
-    grupos = {x: sorted((p for p in passos if situacao(p) == x), key=lambda p: (-p["acima"], p["pos"])) for x in ("discorda", "sobe", "abre", "confere", "um")}
+    grupos = {x: sorted((p for p in passos if situacao(p) == x), key=lambda p: (-p["acima"], p["pos"])) for x in ("discorda", "sobe", "abre", "confere", "abre_imagem", "um")}
     lista("JÁ ESTÁ NO PAPEL, E AINDA NÃO ESTÁ NA ÁRVORE",
           [[f"  {x['parente']} de {x['filho']}: {x['nome'] or 'o nome está lá, e pode ser de gente viva'}. {x['titulo']}, {x['lido']}."] for x in novos])
     lista("OS PAPÉIS DISCORDAM", [[f"  {fala(p)}", *os_papeis(p)] for p in grupos["discorda"]])
@@ -357,6 +361,8 @@ def resumo(titulo, passos, novos, quantos):
     lista("FALTA SÓ ABRIR A IMAGEM", [[f"  {fala(p)}: está como {NIVEL[p['nivel']]}.", *os_papeis(p), *notas(p, "contra")] for p in grupos["abre"]])
     lista("ESTÁ COMO PROVADO, E NENHUM PAPEL LIDO DIZ ISSO", [[f"  {fala(p)}", *os_papeis(p), *notas(p, "por_que")] for p in grupos["confere"]],
           "  O papel diz, e só falta anotar? Complete \"papeis\" em documentos.json: ferramentas/arvore/README.md")
+    lista("PROVADO, MAS LIDO SÓ NA TRANSCRIÇÃO", [[f"  {fala(p)}", *os_papeis(p)] for p in grupos["abre_imagem"]],
+          "  Abra a imagem e confira o nome. Foi a máquina que transcreveu? Troque \"lido\" por \"transcrição automática\", que não conta como prova.")
     lista("PROVADO, COM UM PAPEL SÓ. Já vale; um segundo protege quem está acima",
           [[f"  {fala(p)}" + (f" ({p['acima']} acima)" if p["acima"] else ""), *os_papeis(p), *notas({**p, "ajudam": p["ajudam"][:1]}, "ajudam")] for p in grupos["um"]])
     return [*r, "", "Quem decide é você, com a imagem aberta. O script não sabe se o papel é de um homônimo."]

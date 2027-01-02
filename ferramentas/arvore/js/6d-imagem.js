@@ -34,8 +34,15 @@ const imagem = (() => {
     copia.style.transform = 'none'; copia.style.position = 'static'; copia.style.overflow = solto ? 'visible' : 'hidden';
     for (const [a, x] of Object.entries({ x: 0, y: 0, width: c.r - c.l, height: c.b - c.t })) copia.setAttribute(a, x);
     const w = v.r - v.l, h = v.b - v.t, fora = S('svg', { width: Math.ceil(w * k), height: Math.ceil(h * k), viewBox: `${v.l - c.l} ${v.t - c.t} ${w} ${h}`, preserveAspectRatio: 'none' }); fora.append(copia);
-    const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(fora)], { type: 'image/svg+xml' })), img = new Image();
-    const pronta = new Promise((sim, nao) => { img.onload = sim; img.onerror = () => nao(new Error('o desenho não abriu')); }).finally(() => URL.revokeObjectURL(url)); img.src = url;
+    const img = new Image(), abre = () => {
+      const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(fora)], { type: 'image/svg+xml' }));
+      return new Promise((sim, nao) => { img.onload = sim; img.onerror = () => nao(new Error('o desenho não abriu')); img.src = url; }).finally(() => URL.revokeObjectURL(url));
+    };
+    const esperando = D.medidas_fotos && [...copia.querySelectorAll('image[data-ret]:not([href])')].flatMap(e => {
+      const p = esperaRetrato(e.dataset.ret);
+      return p ? [p.then(src => { if (src) e.setAttribute('href', src); })] : [];
+    });
+    const pronta = esperando?.length ? Promise.all(esperando).then(abre) : abre();
     return { pronta, pinta: x => x.drawImage(img, v.l, v.t, w, h) };
   }
 

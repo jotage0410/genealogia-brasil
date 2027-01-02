@@ -12,6 +12,16 @@ Em árvore coletiva, outro parente pode ter feito a mesma pessoa com o nome erra
 
    Exemplo inventado: o óbito de Rita Curió Jatobá mostra "Anexado na árvore familiar: Rita Curió, 1921–1996". A ficha já tem os pais, os irmãos e o marido, Bento Jatobá. *Engana:* registro anexado à pessoa errada aparece do mesmo jeito, e estar anexado a uma ficha não quer dizer que as outras pessoas do registro tenham ficha. Testado em 28/12/2026, em um óbito de Santa Catarina. Dica de [almeidafb](https://github.com/almeidafb), no [PR 116](https://github.com/jotage0410/genealogia-brasil/pull/116).
 
+**Use o formulário de criar só para procurar.** Só para quem já morreu, e com o sim da pessoa: um clique a mais cria uma ficha na árvore de todos. Serve quando a busca por nome da árvore não mostrou ninguém. O formulário compara nome, lugar e datas, e pode mostrar a família já montada por outra pessoa, às vezes com mais gerações.
+
+1. Na ficha, aba **Detalhes**, clique em "Acrescentar pai ou mãe" (ou "Acrescentar filho") e fique na aba "Por nome".
+2. Ponha o nome, o sexo, "falecido", o ano e o lugar como estão no papel. Não sabe o lugar? Deixe em branco.
+3. Clique em **Próximo**. Antes de criar, o site lista as fichas parecidas. Ainda não criou nada.
+4. Alguma parece a sua? Anote o código. Parecida ou não, **feche sem criar e sem ligar**, recarregue a sua ficha e confira que ninguém entrou. Abra a parecida em outra página e compare cônjuge, pais, irmãos e fontes.
+5. Repita com a irmã, com o sobrenome de casada: ele pode estar guardado como nome alternativo.
+
+Exemplo inventado: Rita Curió só tem o óbito, com o nome de casada. Ao preencher "Rita Curió" como filha, o site mostra "Rita Jatobá", com os pais e os avós já ligados por outra família. *Engana:* a lista também traz homônimos. Cônjuge e lugar iguais valem mais que nome igual. E lista vazia não prova que a ficha não existe. Testado em 01/01/2027: em dois ramos a família já estava na árvore, com uma a três gerações a mais, e a busca por nome não tinha mostrado. Em outro, com quatro pessoas, só veio um homônimo.
+
 **Vai criar um filho?** Antes, abra a ficha do pai e a da mãe, aba **Detalhes**, parte **Outros parentescos**. Às vezes o filho já existe, ligado só como "Parente", e não aparece entre os filhos. Abra essa ficha e compare cônjuge e datas com o registro. Bateu? Ligue por **Acrescentar Filho(a)**, aba **Por Número de ID**, em vez de criar outra. Exemplo inventado: o casamento diz que Rita Curió é filha de Bento Jatobá; há uma "Rita Curió" como parente dele, com o marido certo. *Engana* porque "Parente" também guarda sobrinhos, afilhados e homônimos: só ligue com um registro que diga a filiação. Testado em 29/12/2026, um caso. Dica de [uaijoaopaulo](https://github.com/uaijoaopaulo), no [PR 241](https://github.com/jotage0410/genealogia-brasil/pull/241).
 
 **Vai criar uma pessoa nova, ou pagar uma certidão?** Antes, compare o código da imagem, o número do termo e a data com os que você já tem. O índice e a leitura automática podem dar dois nomes ao mesmo registro. Bateu tudo? É uma pessoa só, lida de dois jeitos. Fique com o nome que se lê na imagem e guarde o outro como forma do nome. Exemplo inventado: a lista tem duas irmãs, Olívia e Otília Jatobá. As duas casaram em 12 de maio de 1921, no termo 48, na imagem 120. É uma só, e a certidão também. *Engana* porque uma imagem pode ter vários registros, e irmãs podiam casar no mesmo dia: quem separa é o número do termo. Testado em dezembro de 2026: aconteceu duas vezes na nossa pesquisa, com dois agentes lendo o mesmo registro, e numa delas quase pedimos duas certidões. Dica de [viniciusdsandrade](https://github.com/viniciusdsandrade), no [PR 362](https://github.com/jotage0410/genealogia-brasil/pull/362).
@@ -32,6 +42,16 @@ Exemplo inventado: a ficha dizia "Bento Jatobá, 1931". Com o óbito, virou "Ben
 3. A tela traz os campos preenchidos da outra quando os seus estão vazios, e pode não deixar recusar. Anote o que vai entrar sem prova.
 4. Reabra a ficha e os parentes: um casal de pais só, nenhum filho em dobro, "Possíveis repetições (0)".
 5. Corrija data errada que veio junto. Já vimos o ano do filho no lugar do ano do pai.
+
+**O site avisou "mesclagem não recomendada"?** O aviso compara os dados das duas fichas, e um deles pode estar errado. Antes de desistir ou de insistir, ache o dado que causou o aviso.
+
+1. Leia o motivo na tela de unir e anote. Saia sem unir.
+2. Se for a distância entre os lugares, abra o lápis do nascimento nas duas fichas. Compare o lugar **escrito** com o lugar **padronizado**: o sistema às vezes troca um país ou uma cidade por outro lugar.
+3. Veja no histórico de alterações se quem padronizou foi o sistema, e não uma pessoa.
+4. Se for o ano, veja se ele tem fonte. Ano sem fonte não derruba um batismo lido na imagem.
+5. Era erro, e há papel que liga as duas? Mostre o aviso e o papel à pessoa. Só una com o sim dela, explique o erro no motivo e fique com o valor que tem prova.
+
+Exemplo inventado: a ficha de Bento Jatobá diz "Bélgica", e o sistema padronizou como um lugar em Minas Gerais. A outra ficha dele diz Bélgica, e está certa. O aviso mediu a distância entre os dois lugares. *Engana* porque o mesmo aviso aparece quando são mesmo duas pessoas. Sem papel que ligue as duas, obedeça e não junte. Testado em 01/01/2027, em duas uniões: numa, o lugar padronizado estava errado; na outra, o ano e o país não tinham fonte.
 
 Unir mexe no trabalho de outra pessoa. Por isso a decisão é sempre de quem é dono da pesquisa, par por par ou pela lista.
 
@@ -103,6 +123,31 @@ Uma fonte pode continuar na lista de documentos e perder a ligação com o nasci
 **Exemplo inventado.** Na primeira árvore, o nascimento de Rita Curió cita o registro civil. Na segunda, cita um batismo que informa o dia do nascimento. Depois da união, abra o nascimento de Rita e siga cada referência até o respectivo documento.
 
 **Teste de 29/12/2026.** Em dois arquivos fictícios com homônimos, o [programa nesta versão](https://github.com/rodoslovje/ged-merge/tree/1224d5595a46ec39620f860cc84a62b6e3efeff5) sugeriu o par com os mesmos pais. Sem escolher os campos, a nota recebida ficou de fora e só a primeira fonte continuou ligada ao nascimento. Com as duas escolhas acima, ficaram as duas notas e as duas referências. O teste usou as funções do programa. Os nomes dos botões foram conferidos no código da interface em inglês. Dica de [viniciusfoscaches](https://github.com/viniciusfoscaches), no [PR 237](https://github.com/jotage0410/genealogia-brasil/pull/237).
+
+## Siga o rastro de quem fez a ficha
+Achou na árvore coletiva uma ficha de falecido que pode ser da sua família? Quem a fez costuma ter subido também os pais, os irmãos e, às vezes, **a fonte que você nem sabia que existia**. Serve quando o índice dá zero e a ficha é a única pista.
+
+1. Abra a ficha e espere carregar tudo. Lida depressa, ela parece vazia.
+2. Em **Fontes**, abra cada uma. Anote o título, o dia e quem anexou. Interessa o livro ou a lista de onde saiu, e não só o nome.
+3. Em **Recordações**, veja fotos, papéis e histórias.
+4. Em **Últimas alterações**, veja quem criou a ficha e o que foi alterado. Um nome trocado ou uma união desfeita conta muito.
+5. Vá aos **pais, irmãos, cônjuge e filhos** ligados a ela e repita os passos 2 a 4. Anote quem aparece de novo como autor.
+6. **Veja as outras cargas da mesma pessoa.** Quem é da família costuma subir a família inteira, em poucos dias. Nas fichas vizinhas, procure o mesmo autor e **datas próximas**: irmãos, tios e sogros postos na mesma semana costumam ser do mesmo ramo, mesmo sem ligação entre si. Anote o que cada carga trouxe de fonte e de foto.
+7. Registro achado na busca com o sinal de "anexado"? Abra a ficha a que ele está ligado: é por ali que se entra na árvore do outro.
+8. Achou uma fonte nova? Volte a ela e leia **as páginas vizinhas**, atrás dos seus.
+9. Ficou sem resposta? Escreva a quem fez, como está logo abaixo.
+
+**Exemplo inventado:** a busca por Bento Jatobá na Vila do Cedro dá zero. Existe uma ficha de Simão Jatobá, feita por um desconhecido, com a nota "41 anos na lista de eleitores de 1890". Ninguém sabia dessa lista. Aberto o volume, Bento está duas linhas abaixo, com o nome do pai.
+
+**Cuidados:**
+
+- É olhar, e não mexer: não edite, não anexe e não junte fichas nesse passeio.
+- Leia o que a pessoa publicou sobre **falecidos**. Não pesquise quem ela é, não entre em ficha de vivo e não guarde o e-mail dela.
+- Não gaste tempo na ficha que a sua própria família fez: ela costuma repetir o que você já sabe.
+
+**Quando engana:** ficha sem fonte é opinião, e árvore grande copia de outra árvore grande. Três fichas iguais da mesma pessoa valem uma. O que sobe de nível é o papel que você leu, e não a ficha.
+
+Testado em 31/12/2026 e 01/01/2027, em Minas: a nota de uma ficha alheia levou a uma lista de eleitores de 1895 que não vinha em nenhuma busca nossa por nome. Muitas outras fichas não tinham fonte nenhuma e ficaram só como pista.
 
 ## Escrever para quem fez
 Pode ser um primo com foto, certidão e história. Modelo em `modelos/MENSAGEM.md`. Quem manda lê e aprova o texto. Sem citar gente viva e sem pesquisar quem é a pessoa da conta.

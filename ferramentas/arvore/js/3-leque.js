@@ -492,7 +492,7 @@ const leque = {
   },
   casa(pos) {
     const c = this.C.get(pos), r = pos === this.raiz; if (c.tipo === 'falta') return S('path', { class: 'casa n-falta', style: `fill:url(#lqv${ramo(pos >>> 1)}-${this.rel(pos)})` });
-    return S('path', { class: `casa t${ramo(pos)} ${r ? 'disco' : 'n-' + (c.tipo === 'pessoa' ? c.nivel : c.tipo)}` });
+    return S('path', { class: `casa t${ramo(pos)} ${r ? 'disco' : 'n-' + (c.tipo === 'pessoa' ? c.nivel : c.tipo)}${c.tipo === 'pessoa' && esperaDe(pos).length ? ' esp' : ''}` });
   },
   /* As linhas de cada geração e o tom que se perde para fora, onde a família ainda não é conhecida */
   fundos() {
@@ -642,6 +642,6 @@ const leque = {
 
   legenda() {
     const li = ['provado', 'certo', 'provavel', 'familia', ...(estado.pistas ? ['pista'] : []), 'falta'].map(n => `<li>${casaPequena(n, 4)}${NIVEIS[n].rot}</li>`).join('');
-    return `<ul>${li}${this.G < this.fundoR ? '<li><svg class="casaL t4 segue" viewBox="0 0 30 20" aria-hidden="true"><circle cx="9" cy="10" r="1.8"/><circle cx="15" cy="10" r="1.8"/><circle cx="21" cy="10" r="1.8"/></svg>A família continua</li>' : ''}</ul>${this.deitado || ger(this.raiz) > 2 ? `<ul class="tint">${(ger(this.raiz) < 3 ? RAMOS_SIM.filter(r => this.dentro(r) || ger(this.raiz) < 3 && this.C.has(r)) : [ramo(this.raiz)]).map(r => `<li class="t${r}"><i></i>${esc(RAMOS[r].nome)}</li>`).join('')}</ul>` : ''}`;
+    return `<ul>${li}${legendaEspera()}${this.G < this.fundoR ? '<li><svg class="casaL t4 segue" viewBox="0 0 30 20" aria-hidden="true"><circle cx="9" cy="10" r="1.8"/><circle cx="15" cy="10" r="1.8"/><circle cx="21" cy="10" r="1.8"/></svg>A família continua</li>' : ''}</ul>${this.deitado || ger(this.raiz) > 2 ? `<ul class="tint">${(ger(this.raiz) < 3 ? RAMOS_SIM.filter(r => this.dentro(r) || ger(this.raiz) < 3 && this.C.has(r)) : [ramo(this.raiz)]).map(r => `<li class="t${r}"><i></i>${esc(RAMOS[r].nome)}</li>`).join('')}</ul>` : ''}`;
   }
 };

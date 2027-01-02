@@ -121,6 +121,58 @@ O filme **005537397** está na [lista de Maceió](https://www.familysearch.org/p
 
 **Quando engana:** a busca por nome não trouxe nada nesse filme, então é preciso folhear. O fim tem cadeado, já em 1930. Li só três imagens, de 1929 e 1930, em 29/12/2026: não sei se os outros anos cobrem os mesmos lugares. Dica de [reuterfrancadesigner-create](https://github.com/reuterfrancadesigner-create), no [PR 311](https://github.com/jotage0410/genealogia-brasil/pull/311).
 
+### Livros de outras cidades guardados como "Maceió"
+Serve para achar o livro de casamento da igreja certa, entre 1918 e 1922. Na [lista de Maceió](https://www.familysearch.org/pt/records/images/search-results?place=3055303&startDate=1918-10-01&endDate=1922-01-31&page=1) do FamilySearch estão livros destas paróquias:
+
+| Paróquia | Filme |
+|---|---|
+| Passo de Camaragibe | 005537207 (até 22/02/1919) e 005537208 (19/09/1920 a 22/02/1921) |
+| São Luís do Quitunde | 005537212 |
+| São José da Laje | 005536951 e 005536971 |
+| Marechal Deodoro | 005536943 |
+| Atalaia | 005537717 |
+| Porto Calvo | 005537387 |
+| União dos Palmares | 005537605 |
+
+O 005537216 está na lista como casamento, mas é um índice manuscrito de batismos de Passo de Camaragibe, de 1921 a 1928.
+
+1. Abra o livro em `familysearch.org/pt/search/film/` e o número. O nome da paróquia aparece no título da aba do navegador.
+2. Olhe o painel "Índice de imagens". Quase todos têm índice, com os pais dos noivos.
+
+**Exemplo inventado:** o casamento de Rita Curió em Passo de Camaragibe, em 1918, está na lista como "Maceió, Livro-01".
+
+**Quando engana:** de março de 1919 a setembro de 1920 não achei livro de casamento de Passo de Camaragibe nessa lista. Testado em 31/12/2026, abrindo cada livro. Nas páginas que abri, o 005536971 e o 005537216 não tinham índice.
+
+### Cemitérios de Maceió no FamilySearch
+Serve para achar o sepultamento depois dos anos em que os livros do cartório param no site. Estão na [lista de Maceió de 1926 a 1990](https://www.familysearch.org/pt/records/images/search-results?place=3055303&startDate=1926-01-01&endDate=1990-12-31&page=1&pageSize=100).
+
+| Cemitério | O que tem | Filme |
+|---|---|---|
+| Nossa Senhora da Piedade | fichas de ossário e guias, com partes de 1943 a 2021 | 109325985, 109325986 e 109278783 |
+| São José | guias de 1965 a 1993 | 109071103 a 109071109 |
+| Santo Antonio | declarações de óbito de 1973 a 1990 | 109071115 a 109071122 |
+| São Luiz | guias de 1976 a 1990 | 109128322 a 109128336 |
+| Mãe do Povo | livros e guias desde 1953 | 109259250 a 109259257 e 109278780 |
+
+1. Descubra antes o cemitério e o ano, na certidão de óbito ou com a família.
+2. Procure na lista pelo nome do cemitério e pelo ano.
+3. Folheie. Na Piedade, cada ficha é de um túmulo, com a rua, o número, o nome da família e quem foi enterrado.
+
+**Exemplo inventado:** na ficha do túmulo da família de Bento Jatobá aparecem Bento, a mulher e um neto, cada um com o dia do enterro.
+
+**Quando engana:** a data pode ser a da mudança dos ossos ou do pagamento, e não a da morte. Há fichas recentes: não copie nome de gente viva. Declaração de óbito traz a causa da morte: pegue só nome, datas, lugar e parentes. Testado em 31/12/2026: abri quatro fichas da Piedade, de casa, com conta grátis. Não tinham índice nem ordem alfabética. Os outros cemitérios só vi na lista.
+
+### Leis da Câmara de Maceió: quem deu nome à rua
+Serve para ler a lei que deu nome a uma rua e pegar o número do projeto, onde costuma estar a biografia. O jeito geral está em [o projeto de lei que deu o nome à rua](nacional.md#o-projeto-de-lei-que-deu-o-nome-à-rua). Aqui vai o endereço de Maceió.
+
+1. Abra as [leis da Câmara](https://www.maceio.al.leg.br/leis) e filtre por número, ano ou assunto.
+2. Clique em "Visualizar". Abre a lei digitalizada.
+3. Veja o verso: traz o número do projeto e o dia do Diário Oficial. Com ele, peça a justificativa à Câmara.
+
+**Exemplo inventado:** a Rua Professora Zulmira Jatobá leva à lei, e o verso da lei leva ao número do projeto.
+
+**Quando engana:** a lei pode não dizer quem foi a pessoa, e nome igual não basta. Testado em 31/12/2026, com o filtro por número e uma lei de 1981 lida na imagem. Não pedi a justificativa.
+
 ### São Miguel dos Campos, Boca da Mata e Anadia: os livros do cartório
 Serve para saber até que ano dá para pesquisar de casa, no FamilySearch, com conta grátis.
 

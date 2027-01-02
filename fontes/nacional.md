@@ -68,6 +68,16 @@ Quando o pai aparece, ele também serve de busca: sobrenome mais o primeiro nome
 
 **Quando engana:** não tem imagem, o pai quase nunca aparece e o nome da mãe vem com erro. Quando o pai aparece, o nome dele vem com erro tão grande quanto o da mãe, e **muda de ficha para ficha entre os próprios irmãos**: num grupo de três, o mesmo pai estava escrito de três jeitos, trocando uma letra no meio do nome em cada uma. Por isso, uma letra diferente no nome do pai não separa irmãos. E sobrenome igual, sozinho, não junta: confira também a mãe, o lugar e as datas. Testado em 31/12/2026, num grupo de três irmãos com óbito entre 2015 e 2017, mesmo estado e mesma mãe. Às vezes falta o dia da morte, ou o sexo vem trocado. Muita gente não está nela. A ficha pode citar gente viva: use só para quem já morreu. Testado em 30/12/2026, com cinco pessoas: uma data bateu com outro papel oficial, e outra ficou dois dias antes.
 
+**A anotação não tem cartório, livro nem folha? Trate a data como pista.** Algumas fichas trazem só a sigla do estado. Nelas, a data e o estado da morte podem estar errados.
+
+1. Abra a ficha e olhe a anotação. Tem cartório, livro, folha e termo? A data vem do registro, e dá para pedir a certidão.
+2. Só tem o estado? Não lance a data. Procure outro papel: a lápide, o aviso da missa, a certidão de um filho.
+3. Na busca, não marque "exato": num teste deu zero para quem estava lá.
+
+**Exemplo inventado:** Benta Jatobá aparece morta em 2009 em outro estado, e a ficha não diz o cartório. A lápide, na cidade dela, diz 2005.
+
+**Quando engana:** a amostra é pequena, e não sei de onde vem a data dessas fichas. Testado em 31/12/2026: quatro fichas sem cartório, de pessoas diferentes, traziam todas o mesmo mês e ano; numa delas, outros dois sites davam a morte mais de dois anos antes e em outro estado.
+
 **A cidade do óbito pode estar errada.** Ela vem do cadastro do cartório, e o cadastro pode estar trocado. Não descarte um parente só porque a cidade não bate, nem conclua que a família era de lá.
 
 1. Copie o CNPJ da anotação e veja a cidade dele na [consulta da Receita Federal](https://solucoes.receita.fazenda.gov.br/servicos/cnpjreva/cnpjreva_solicitacao.asp).
@@ -122,7 +132,7 @@ Testado em 31/12/2026, com um casal: o começo da pensão bateu no dia com um í
 |---|---|---|
 | [SIAN, Arquivo Nacional](https://sian.an.gov.br) | Estrangeiros, naturalização, terras, governo | conferido |
 | [Outras bases do Arquivo Nacional](https://www.gov.br/arquivonacional/pt-br/servicos/bases-de-dados/bases) | Acervo judiciário do Rio (casamentos, inventários, "Escravos"), ofícios de notas do Rio, portugueses de 1808 a 1842 | página conferida; algumas bases fora do ar no dia |
-| [Projeto Resgate](https://resgate.bn.gov.br) | Papéis do Brasil colônia guardados em Lisboa, por capitania | conferido |
+| [Projeto Resgate](https://resgate.bn.gov.br) | Papéis do Brasil colônia guardados em Lisboa, por capitania. O Digitarq traz o resumo dos mesmos papéis, com a caixa e o documento: [como usar, com o exemplo do Maranhão](maranhao.md#papéis-do-maranhão-em-lisboa-o-resumo-no-digitarq) | conferido. Em 01/01/2027 recusou um acesso, com erro 403 |
 | [DIBRARQ, Arquivo Nacional](https://dibrarq.arquivonacional.gov.br/) | Achar qual arquivo guarda um acervo, por município, instituição ou assunto. É diretório de arquivos, não índice de pessoas | o endereço abriu em 29/12/2026 e pediu código de verificação, que é a pessoa quem digita. Falta testar a busca. Dica de [lulibrbs-lgtm](https://github.com/lulibrbs-lgtm), no [PR 239](https://github.com/jotage0410/genealogia-brasil/pull/239) |
 | [Biblioteca Digital do Senado](https://www2.senado.leg.br/bdsf) | Livros raros em PDF | usado. Pode pedir verificação: a pessoa baixa |
 | [Biblioteca Digital da Câmara](https://bd.camara.leg.br) | Annaes dos deputados, com eleição contestada e nomes do interior | usado |
@@ -130,15 +140,28 @@ Testado em 31/12/2026, com um casal: o começo da pensão bateu no dia com um í
 | [SciELO Livros](https://books.scielo.org) | Livros acadêmicos abertos | usado |
 | [Memória Estatística do Brasil](https://archive.org/details/memoriaestatisticadobrasil) | Relatórios de presidente de província, ministérios e censos, de todos os estados | usado |
 | [Obras raras, UFRJ](https://bdor.sibi.ufrj.br/) | Viajantes, história regional | conferido |
-| [Internet Archive](https://archive.org) | Relatórios de província, almanaques, índices de arquivo | usado |
+| [Internet Archive](https://archive.org) | Relatórios de província, almanaques, índices de arquivo. Há busca por nome dentro de todos os livros: [como fazer](../metodos/13-fontes-novas.md#internet-archive-procurar-um-nome-dentro-de-todos-os-livros) | usado |
 | [Endangered Archives, Biblioteca Britânica](https://eap.bl.uk) | Arquivos brasileiros fotografados: cartórios, paróquias | usado. Pede verificação humana |
 | Ficha da carteira de trabalho, [acervo da DRT-RS na UFPel](https://wp.ufpel.edu.br/acervosdocumentaisndh/delegacia-regional-do-trabalho/) | Só Rio Grande do Sul, [1933 a 1968](https://anais-siiepe.ufpel.edu.br/2024/CH_05150.pdf): cerca de 630 mil fichas, com pais, data e lugar de nascimento, estado civil, número de filhos, endereço, profissão, firma e foto. Umas 46 mil, de 1933 a 1944, estão num banco de dados | página conferida. Pergunte ao [núcleo, em Pelotas](https://wp.ufpel.edu.br/ndh/contato/): não sabemos se atende à distância |
 | [Diário Oficial da União](https://pesquisa.in.gov.br/imprensa/core/start.action) | Nomeação, aposentadoria, naturalização. **A [busca por texto](https://www.in.gov.br/consulta/-/buscar/dou) não acha nada de 1964 a 1990:** esses anos só se leem por data, página a página. Zero ali não quer dizer que a pessoa não saiu no diário | conferido. Em 28/12/2026, um nome de controle que saiu no diário nos anos 1970 deu zero de 1970 a 1990 e achou atos de 2018 a 2024 |
 | [*Brasil: Nunca Mais*](https://www.marxists.org/portugues/tematica/livros/nunca/03.htm), cópia em PDF dos tomos | Presos políticos e processos da Justiça Militar, 1964 a 1979: quadros com os denunciantes, os agentes citados e o número de cada processo ("BNM"), e trechos dos depoimentos. Serve para parente já falecido que foi preso, processado ou citado. Passo a passo em [Brasil: Nunca Mais](#brasil-nunca-mais-do-quadro-ao-depoimento) | pesquisado em 28/12/2026, com o site do BNM Digital fora do ar |
 | [Justiça Aberta, CNJ](https://justicaaberta.cnj.jus.br/produtividade-e-localizacao-de-serventias-extrajudiciais) | Todo cartório em funcionamento, inclusive os de distrito: endereço, telefone, e-mail, horário, **data de criação** e **que cartório fechado ele recolheu**. [Passo a passo](#justiça-aberta-para-onde-foi-o-livro-do-cartório-que-fechou) | testado em 29/12/2026. Grátis, sem login |
-| [CNEFE do IBGE](#cnefe-o-comércio-que-a-família-lembra) | Procurar um estabelecimento pelo nome ou pela rua nos censos de 2010 e 2022 | testado em 29/12/2026. Grátis, sem cadastro |
+| [CNEFE do IBGE](#cnefe-o-comércio-que-a-família-lembra) | Procurar um estabelecimento pelo nome ou pela rua nos censos de 2010 e 2022. Mostra também [onde fica um córrego ou uma fazenda](#cnefe-onde-fica-o-córrego-ou-a-fazenda-da-família) | testado em 29/12/2026. Grátis, sem cadastro |
 | [ViaCEP](https://viacep.com.br) | As ruas com o sobrenome da família, em cada cidade. A lei que deu o nome costuma vir com uma biografia. [Passo a passo](#viacep-a-rua-com-o-sobrenome-da-família) | testado em 28/12/2026. Grátis, sem login |
 | [Dicionários biográficos do CPDOC, FGV](https://cpdoc.fgv.br/acervo/dicionarios) | Parente com cargo público de 1889 para cá: deputado, senador, ministro, governador, diplomata, militar. O verbete costuma dar nascimento, pais, casamento e a carreira. [Passo a passo](#cpdoc-o-parente-que-teve-cargo-público) | testado em 29/12/2026. Grátis, sem login |
+
+### Guia das paróquias de 1960: que igreja servia cada lugar
+Há no FamilySearch um guia impresso das dioceses do Brasil, de 1960. Para cada paróquia ele dá o santo, o município, o endereço, o padre e quantas capelas havia. Serve para saber a que diocese pedir o livro, e se o povoado já tinha paróquia própria ou era capela de outra.
+
+1. Abra o [texto completo](https://www.familysearch.org/pt/search/full-text), com a conta grátis.
+2. Escreva três cidades vizinhas, cada uma com `+` na frente: `+CIDADE1 +CIDADE2 +CIDADE3`.
+3. Procure na lista o resultado chamado **"United States. Genealogies 1960"**. O título está errado: é o guia brasileiro.
+4. Abra. As primeiras páginas da diocese dão os municípios com um código (M1, M2). Depois vêm as paróquias, em ordem de letra, cada uma com o código do município.
+5. Avance pelas setas até a letra do seu lugar.
+
+**Exemplo inventado:** Rita Curió nasceu na Vila do Cedro. No guia, a Vila do Cedro tem a paróquia de Santo Antônio, com uma capela, no município do Ipê. O pedido de batismo vai para lá e, se o ano for antigo, também para o Ipê.
+
+*Engana:* é o retrato de 1960. Ele **não diz quando a paróquia foi criada**: antes disso, os livros podem estar na paróquia-mãe. A leitura automática troca letras e números, então confira na imagem. Testado em 01/01/2027, só na Arquidiocese de Mariana, em cinco páginas. Não abri as outras dioceses.
 
 ### Justiça Aberta: para onde foi o livro do cartório que fechou
 Serve quando a certidão ou a família cita o cartório de um distrito, e ele não existe mais. O cadastro do Conselho Nacional de Justiça diz quem ficou com os livros.
@@ -151,6 +174,13 @@ Serve quando a certidão ou a família cita o cartório de um distrito, e ele n�
 Exemplo de verdade, sem família nenhuma: em Itapeva, São Paulo, a lista tem quatro cartórios, e nenhum é o do distrito de Guarizinho. A ficha do registro civil da sede mostra que ele recolheu esse acervo.
 
 **Tem uma certidão nova na mão?** Os seis primeiros números da matrícula são o código do cartório. Ponha os seis, sem ponto nem traço, no fim deste endereço e a ficha abre direto: `https://justicaaberta.cnj.jus.br/produtividade-serventia-extrajudicial/115857` é a de Itapeva.
+
+**O formulário não responde, ou o município não entra?** Procure pela lista do estado. Testado em 01/01/2027:
+1. Feche primeiro o aviso de cookies, que trava os campos. Em **Configurações**, clique em **Somente necessários**.
+2. Escolha só a **UF** e clique em **Pesquisar**. Vem a lista do estado inteiro.
+3. Escreva a cidade na caixa **Pesquisar** que aparece logo acima da lista.
+
+A lista do estado também mostra o cartório que foi juntado a outro. Exemplo inventado: o código do registro civil da Vila do Ipê, tirado de uma lista antiga, responde "Nenhum dado do cartório encontrado". O filtro por "Vila do Ipê" mostra o Ofício Único que faz o registro civil hoje, com telefone e e-mail. Nos testes, com duas cidades do interior da Bahia, foi assim: os códigos da lista do Tribunal não abriram ficha, e o filtro trouxe o cartório atual das duas.
 
 *Engana:*
 - A **data de criação** é a do cartório que está ali hoje. Pode haver livro mais antigo, vindo de outro cartório, ou livro perdido.
@@ -170,6 +200,25 @@ O Cadastro Nacional de Endereços para Fins Estatísticos do IBGE ajuda a locali
 **Exemplo inventado.** A Sapataria do Ipê aparece em 2022. Em 2010, no mesmo número, está escrito só “sapataria”. Procure um anúncio da época para conferir o nome.
 
 **Teste de 29/12/2026.** A comparação por rua e número localizou um comércio com descrição genérica em um censo e nome no outro. Os arquivos abriram sem cadastro nem código. O endereço pode mudar de número. A coincidência, por si só, não demonstra quem era o dono nem que a loja funcionou ali durante todo o intervalo. Dica de [rhacius](https://github.com/rhacius), no [PR 558](https://github.com/jotage0410/genealogia-brasil/pull/558).
+
+### CNEFE: onde fica o córrego ou a fazenda da família
+O mesmo cadastro de endereços do IBGE tem o nome da **localidade rural** de cada endereço e a **coordenada**. Serve quando a família, um censo ou um processo cita um córrego ou uma fazenda que não está no mapa.
+
+1. Abra a lista do [CNEFE de 2022](https://ftp.ibge.gov.br/Cadastro_Nacional_de_Enderecos_para_Fins_Estatisticos/Censo_Demografico_2022/Arquivos_CNEFE/CSV/Municipio/) e a pasta do estado. Baixe o ZIP do município **e o de todos os vizinhos**.
+2. Procure o nome, sem acento, em três colunas: `DSC_LOCALIDADE`, `NOM_SEGLOGR` (a estrada ou rua) e `DSC_ESTABELECIMENTO` (escola, posto de saúde, fazenda).
+3. Achou? Copie `LATITUDE` e `LONGITUDE` de uma linha e cole num mapa.
+4. Liste as outras localidades em volta, até uns 10 km. Os nomes delas costumam ser os que a família também cita, e às vezes trazem um sobrenome: "Córrego dos Jatobás".
+5. Veja de que município o lugar era na época: `python3 ferramentas/lugar.py "CIDADE, UF" --ano 1920`.
+
+**Exemplo inventado:** o censo de 1920 põe Bento Jatobá no Córrego do Ipê, em Vila do Cedro. Hoje o Córrego do Ipê está no cadastro do município ao lado, a 2 km da divisa. O óbito de Bento se procura nos dois cartórios.
+
+*Engana* de três jeitos:
+
+- **Nome igual, lugar diferente.** Num teste, o nome da fazenda apareceu como bairro dentro de uma cidade. Veja se as ruas são urbanas antes de comemorar.
+- **O cadastro é de hoje.** Fazenda que mudou de nome não aparece. Zero não prova que não existiu.
+- **Tem morador de hoje.** Algum estabelecimento leva o nome do dono, que está vivo. Não anote, não publique e não procure a pessoa: daqui sai só o lugar.
+
+Testado em 01/01/2027, em 17 municípios da Zona da Mata de Minas: um córrego citado no recenseamento de 1920 apareceu com 317 endereços, na divisa de outro município, perto de duas localidades que a família citava. Outro nome, de fazenda, não apareceu. Abre sem cadastro nem código.
 
 ### ViaCEP: a rua com o sobrenome da família
 Serve para achar parente que virou nome de rua, no começo da pesquisa ou quando o ramo travou. O [ViaCEP](https://viacep.com.br) lista as ruas de uma cidade que têm CEP próprio.

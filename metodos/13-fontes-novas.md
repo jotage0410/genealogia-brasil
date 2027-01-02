@@ -74,5 +74,34 @@ Serve para achar opúsculos, necrológios e pequenas biografias impressas em tip
 
 **Quando engana:** nem toda biblioteca desdobrou no campo de assunto todos os títulos encadernados numa miscelânea antiga; quando essa catalogação analítica não foi feita, vale procurar também pelos colecionadores ou sócios da mesma época que costumavam encadernar os folhetos recebidos pela instituição. Dica de [davimaciel1](https://github.com/davimaciel1), no [PR 199](https://github.com/jotage0410/genealogia-brasil/pull/199).
 
+## Internet Archive: procurar um nome dentro de todos os livros
+O [Internet Archive](https://archive.org) guarda livros, almanaques, censos, jornais e até livros de igreja já transcritos. É grátis e abre sem conta. A busca comum olha só o título e a descrição, e por isso dá zero para quase todo nome de gente. Há outra, que lê o texto dos livros.
+
+| O que você quer | Endereço |
+|---|---|
+| Nome dentro de todos os livros | `archive.org/search?query=%22Bento+Jatobá%22&tab=fulltext`. Na tela, é a aba **Text Contents** |
+| Livros sobre uma cidade | `archive.org/search?query=CIDADE+AND+mediatype%3Atexts`. À esquerda dá para filtrar por ano e assunto |
+| Nome dentro de um livro só | `archive.org/details/CODIGO-DO-LIVRO?q=Jatobá`. A lista das páginas abre do lado |
+| O texto corrido de um livro, para usar Ctrl+F | abra o item e escolha **FULL TEXT** em Download options |
+
+1. Comece pelo nome inteiro entre aspas, na aba Text Contents. Ela demora uns quinze segundos.
+2. Leia o trecho que vem em cada resultado. Ele já mostra se a pessoa é noivo, pai ou testemunha.
+3. Abra o livro e procure de novo lá dentro. O resultado mostra só alguns trechos por arquivo.
+4. Veio pouco? Troque a grafia, tire o sobrenome do meio e procure pelo cônjuge ou por um filho.
+5. Procure a cidade na busca de livros, com o nome antigo também. Dali saem os livros para ler um a um.
+6. Achou? Confira na imagem do livro ou do FamilySearch.
+
+Exemplo inventado: a busca comum por "Bento Jatobá" dá zero. Na aba Text Contents, aparece um casamento de 1936 em que o noivo é filho legítimo de Bento. É um filho que ninguém conhecia, num livro que não estava na lista.
+
+**O livro é de casamentos? Leia também a dispensa.** O grau de parentesco dos noivos ajuda a ver se dois homens eram irmãos: [como ler](06-leitura-de-documentos.md#parentesco-na-dispensa-de-casamento).
+
+*Engana:*
+- "The search engine encountered an error" é falha do site, e não zero. Espere e refaça.
+- A máquina erra letras, e a busca com o nome inteiro entre aspas só acha quando ela leu tudo certo. Num livro em que o nome aparecia cortado, a busca geral não mostrou aquele registro.
+- Um item pode ter dezenas de livros dentro. Veja de qual arquivo veio o trecho.
+- O [Wayback Machine](https://web.archive.org) não serve para abrir registro do FamilySearch. Das três páginas testadas, duas nunca foram guardadas e a outra era uma tela de erro.
+
+Testado em 01/01/2027: o nome inteiro de um homem do século 19 trouxe 7 resultados, um deles de um filho que não conhecíamos; a busca por uma cidade do Ceará trouxe 24 itens; a busca dentro do censo de 1920 trouxe 24 páginas; uma busca deu erro do site. Dois casamentos achados assim foram conferidos na imagem. Para saber mais, em inglês: [guia de busca do próprio site](https://help.archive.org/help/search-a-basic-guide/) e [tutorial da Family Tree Magazine](https://familytreemagazine.com/websites/internet-archive-genealogy). Dica de [IgorCifer](https://github.com/IgorCifer).
+
 ## Anote mesmo quando não serviu
 Endereço, o que é, o que cobre, como busca, controle feito, resultado, dia. Fonte ruim anotada poupa a tarde do próximo.

@@ -53,6 +53,18 @@ python3 ferramentas/arvore/monta.py minha-familia/arvore/dados minha-familia/arv
 
 O programa nunca muda os seus dados. O que estiver fora do formato é pulado, e um aviso aparece na tela. Leia os avisos.
 
+### Fotos em arquivos separados
+
+Para servir uma árvore com muitas fotos em um site, use `--midia-externa`. Sem essa opção, continua saindo um HTML só para abrir sem internet ou mandar como arquivo.
+
+```sh
+python3 ferramentas/arvore/monta.py exemplo/arvore/dados --sem-vivos --midia-externa
+```
+
+O exemplo gera `arvore-sem-vivos.html` e a pasta `arvore-sem-vivos.html-midia` ao lado. Sirva os dois juntos no mesmo endereço do site, por HTTP ou HTTPS. O navegador baixa as fotos conforme precisa. O programa tira os metadados das fotos como na versão de arquivo único e grava uma cópia só de cada imagem igual.
+
+Se sobram fotos da montagem anterior, o programa para, mesmo ao voltar para o HTML único. Monte em uma pasta nova ou mova a pasta de mídia anterior para fora do site. Ao atualizar a publicação, retire também os arquivos da versão antiga. Use `--sem-vivos` para compartilhar e confira os dados e as fotos antes. Nunca publique uma versão feita com `--com-vivos`.
+
 ## Quem está vivo
 
 A página protege quem está vivo:
@@ -61,7 +73,7 @@ A página protege quem está vivo:
 - De quem está vivo, só entram na página o nome, o sexo e o lugar na família: de quem é filho, com quem casou, quem são os irmãos e os filhos. Datas, lugares, fatos e textos ficam de fora. A data do casamento também, mesmo que o outro já tenha morrido.
 - O papel dessa pessoa nos documentos também sai, com um aviso. O documento fica.
 - O registro de nascimento ou de batismo dela fica só como prova de quem são os pais. A data, o lugar, a foto, o link e o texto saem.
-- Se não há notícia da morte e a pessoa pode ter nascido há menos de 110 anos, o programa protege do mesmo jeito e avisa. A página diz "sem notícia da morte", e não que está viva. A conta olha as datas dela e também as dos pais e dos filhos: quem teve um filho em 1890 não está vivo. Data aberta não prova a morte: "entre 1930 e 1990" conta pelo ano mais novo, e "depois de 1950" não diz até quando. Com a morte dos pais é igual: quem perdeu o pai "depois de 1910" pode ter nascido bem mais tarde. Uma faixa de anos na `nota`, como "prefeito de 1973 a 1976", também não: para isso, use `anos` ou `morte`. Se ela já morreu e você não sabe a data, escreva `"morte": {"texto": "Já morreu"}`.
+- Se não há notícia da morte e a pessoa pode ter nascido há menos de 110 anos, o programa protege do mesmo jeito e avisa. A página diz "sem notícia da morte", e não que está viva. A conta olha as datas dela e também as dos pais e dos filhos: quem teve um filho em 1890 não está vivo. A morte de um parente, escrita na nota ("citada no óbito do pai"), não conta como a dela. Data aberta não prova a morte: "entre 1930 e 1990" conta pelo ano mais novo, e "depois de 1950" não diz até quando. Com a morte dos pais é igual: quem perdeu o pai "depois de 1910" pode ter nascido bem mais tarde. Uma faixa de anos na `nota`, como "prefeito de 1973 a 1976", também não: para isso, use `anos` ou `morte`. Se ela já morreu e você não sabe a data, escreva `"morte": {"texto": "Já morreu"}`.
 - O mesmo vale para irmãos, tios, primos e qualquer parente, em todos os arquivos.
 
 A chave **Esconder vivos**, no menu **Como mostrar** (o botão com três pontos), tira os nomes da tela e das imagens, e com eles as fotos de papel que podem citar um vivo. A escolha fica guardada no aparelho. Mas os nomes continuam dentro do arquivo, e quem recebe o arquivo vê todos. Para mandar a página a alguém, use a opção abaixo.
@@ -229,6 +241,7 @@ O que cada campo quer dizer:
 - `filhos`: os filhos da pessoa. Na 1, é a geração de baixo. Num antepassado, são os que não estão na linha direta.
 - `casamento`: o ano, uma frase ou os dois: `{ "ano": 1926, "texto": "Casa em Campinas." }`. Se faltar, a página usa o fato que começa com "Casa com". Quem casou mais de uma vez diz com quem foi: `"com": "Eulália Pitanga"`.
 - `irmaos_e_filhos`: um jeito rápido de anotar filhos e irmãos, em texto. Campos: `nome`, `relacao` e `nota`. Veja [Quem aparece em mais de um lugar](#quem-aparece-em-mais-de-um-lugar).
+- `espera`: opcional, os pedidos já feitos e ainda sem resposta, a um cartório, uma paróquia, um arquivo ou um parente. A casa da pessoa ganha um tracejado laranja na Família, no Leque e na Árvore, e a ficha diz quem vai responder e quando cobrar. Campos: `quem`, `o_que`, `desde` e `cobrar`. Só `quem` é obrigatório. Chegou a resposta? Apague o pedido. Só entra para quem já morreu, e não escreva ali o nome de gente viva: ponha "Um parente". Exemplo: `"espera": [{ "quem": "Cartório de Campinas", "o_que": "O óbito dele.", "desde": "10/03/2026", "cobrar": "25/03/2026" }]`.
 - `alerta`: um recado curto que aparece no alto da ficha.
 - `mesmo_que`: número da posição canônica quando a mesma pessoa aparece em dois ramos (implexo, como casamento entre primos). A ascendência fica na posição canônica, sem precisar duplicar os pais nem as gerações acima, e cada posição mantém a prova do seu próprio `passo`. Se os dois galhos já vieram preenchidos sem `mesmo_que`, o `monta.py` também reconhece sozinho quem é a mesma pessoa falecida (pelo mesmo código `id`, ou pelo mesmo nome completo com datas compatíveis e mesmo cônjuge ou pais) e deixa um atalho no lugar da cópia. Ele avisa quem juntou. Sem data dos dois lados, nome igual não basta. Juntou quem não devia? Use `pessoas_distintas`, no `familia.json`.
 - `retrato`: a foto da pessoa. Vale para antepassado, irmão, par, filho e quem está em `parentes.json`. Veja [Retrato de cada pessoa](#retrato-de-cada-pessoa).
@@ -339,7 +352,7 @@ Em `irmaos_e_filhos`, a `relacao` pode ser "filha", "filho, provável", "filho, 
 ```
 
 - `foto`: o nome do arquivo na pasta de fotos (JPG, PNG ou WebP), ou `null`. A página funciona sem foto nenhuma.
-- `papeis`: quem aparece no documento. Use `pos` para quem está na árvore e `nome` para os outros.
+- `papeis`: quem aparece no documento. Use `pos` para quem está na árvore e `nome` para os outros. O papel só dá o nome do pai ou da mãe, e a pessoa já tinha morrido? Escreva "citado como pai" ou "citada como mãe": assim o `auditar.py` não avisa que a data não bate.
 - `lido`: como o papel foi lido. Vale `foto` (a imagem do original), `resumo` (o índice de um site), `transcricao` ou `jornal`.
 - `tipo`: por exemplo batismo, casamento, óbito, nascimento, certidão, inventário, testamento, jornal, imigração, passaporte, carta, escritura.
 
@@ -387,11 +400,15 @@ Opcional. Sem ele, a aba Histórias não aparece.
 }
 ```
 
+`capa` é opcional: `"capa": "chegada-1908-familia-aroeira"` escolhe o papel que abre a história, pelo `slug` do documento. Ele precisa estar citado em algum bloco dela. Sem `capa`, sem foto ou com a foto escondida por causa de gente viva, a página escolhe sozinha a foto de formato mais próximo.
+
 `tema` é opcional. Com dois temas ou mais, a aba ganha um botão para cada tema e um campo que procura por título, nome, lugar ou palavra do texto. Acento não faz diferença. Serve para quem já tem muitas histórias.
 
 O botão "Copiar o texto" leva a história inteira como texto, com negrito e itálico do WhatsApp, o que ainda não é certo e as fontes. Os links viram texto comum e as fotos ficam de fora. Com "Esconder vivos" ligado, o texto copiado também sai sem os nomes.
 
 `quem` diz quem aparece no alto da história. `liga` diz em que fichas ela aparece.
+
+`anos` é texto livre e põe as histórias em ordem, da mais antiga para a mais nova. Vale a primeira data escrita: `1908 a 1927`, `década de 1950`, `cerca de 1950 em diante`, `antes de 1437`. Século vale em romano ou em número e conta do primeiro ano dele: `século XVII` é 1601. História sem data vai para o fim, e no empate fica a ordem do arquivo.
 
 Tipos de bloco:
 
@@ -494,6 +511,23 @@ O título vira "Título: lado da mãe". Para escolher outro, ponha no `familia.j
 "lados": { "pai": "Família Jequitibá", "mae": "Família Aroeira" }
 ```
 
+##### Um arquivo só com um lado, para mandar
+
+O menu muda a tela, e o arquivo continua com a família inteira. Para mandar aos primos do lado do pai uma página **sem nada da família da mãe**, monte com `--lado`:
+
+```sh
+python3 ferramentas/arvore/monta.py minha-familia/arvore/dados --lado pai
+python3 ferramentas/arvore/monta.py minha-familia/arvore/dados --lado mae
+```
+
+Saem `arvore-lado-do-pai-sem-vivos.html` e `arvore-lado-da-mae-sem-vivos.html`.
+
+- A posição 1 continua embaixo. Do outro lado fica só o nome do pai ou da mãe: nem ficha, nem parente, nem papel, foto, lugar ou história.
+- Papel que é dos dois, como o casamento dos pais, fica. Papel só da posição 1 também.
+- Quem aparece nos dois lados, por casamento entre primos, fica, com quem está acima.
+- Sai **sempre sem os nomes de quem está vivo**, e não aceita `--com-vivos`.
+- Um texto que ficou pode citar alguém do outro lado. O programa avisa quem é: **leia antes de mandar**. Foto de papel ele não lê.
+
 #### Quem tem dois casais de pais
 
 Foi criado por um casal e nasceu de outro? Faça duas páginas, uma para cada família, com um botão que leva de uma para a outra.
@@ -509,6 +543,17 @@ python3 ferramentas/arvore/monta.py minha-familia/arvore/dados-de-sangue minha-f
 ```
 
 Exemplo inventado: Rita Curió nasceu de Serafina Imbuia e foi criada por Bento e Joana Jatobá. Uma página sobe pelos Jatobá, a outra pelos Imbuia.
+
+**E se a dúvida é de um avô, ou há mais de duas linhas?** O botão do alto vale para a página inteira. Para pôr a escolha na ficha de uma pessoa, use `perspectivas` nela, em `pessoas.json`, com todas as linhas, e em todas as páginas:
+
+```json
+{ "pos": 4, "nome": "Otávio Jequitibá", "perspectivas": [
+  { "nome": "Pelos Jequitibá", "arquivo": "arvore.html" },
+  { "nome": "Pelos Imbuia", "arquivo": "arvore-pelos-imbuia.html" }
+] }
+```
+
+No `familia.json` de cada página, diga qual das linhas é a dela: `"perspectiva": "Pelos Jequitibá"`. A ficha ganha o bloco **Linhas de pais**, com um botão para cada uma das outras páginas. São precisas duas linhas ou mais, e só vale arquivo da mesma pasta. Com `--sem-vivos`, os botões levam só para páginas sem os vivos. Ideia e primeira versão de [douglascas](https://github.com/douglascas).
 
 Com `--sem-vivos`, o botão procura o arquivo com `-sem-vivos` no fim, como `arvore-de-sangue-sem-vivos.html`. Assim a página sem os nomes nunca leva para a que tem. Para o botão funcionar, mande os dois arquivos juntos. Antes de mostrar a alguém, pergunte à família: essa história pode ainda não ter sido contada.
 
@@ -574,10 +619,12 @@ python3 ferramentas/arvore/teste_monta.py
 
 Se houver Node no computador, ele também confere quem é parente de quem na página (`js/1b-familia.js`).
 
-O recorte de um lado só e o lugar dos primos têm testes que só precisam do Node:
+Ao combinar alterações ou remendos em `js/`, rode `python3 ferramentas/arvore/teste_monta.py` com tudo aplicado junto. Como os arquivos JavaScript entram no HTML montado, um nome fictício escrito num comentário de código pode coincidir com os nomes que o teste de privacidade procura. Se o teste acusar ocorrência no HTML, verifique antes a origem: se vier de um comentário de exemplo, troque o texto do comentário e mantenha o teste de privacidade intacto.
+
+O recorte de um lado só, o lugar dos primos e a ordem das histórias têm testes que só precisam do Node:
 
 ```sh
-node --test ferramentas/arvore/testes/testa_recorte.mjs ferramentas/arvore/testes/testa_sobrinhos.mjs
+node --test ferramentas/arvore/testes/testa_recorte.mjs ferramentas/arvore/testes/testa_sobrinhos.mjs ferramentas/arvore/testes/testa_ordem_historias.mjs
 ```
 
 O teste da página abre um navegador de verdade e precisa do Node e do Playwright:

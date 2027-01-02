@@ -81,6 +81,17 @@ class QuemOPapelLiga(Base):
         self.assertEqual(self.liga({"testemunha": 4, "pai de Bento": 8, "pai de Rita": 16}), {(4, 8)})
         self.assertEqual(self.liga({"a registrada": "Alice Jatobá", "pai": 4, "mãe": 5, "avô paterno": 8, "avó paterna": 9, "avô materno": 16}), {(None, 4), (None, 5), (4, 8), (4, 9), (5, 16)})
 
+    def test_casamento_com_os_avos_dos_dois_noivos(self):
+        casal = {"o noivo": 4, "a noiva": 5, "pai do noivo": 8, "mãe do noivo": 9, "pai da noiva": 10, "mãe da noiva": 11}
+        avos = {"avô paterno do noivo": 16, "avó materna do noivo": 19, "avô paterno da noiva": 20, "avó materna da noiva": 23}
+        pessoas = FAMILIA + [gente(p, n) for p, n in ((10, "Tomé Curió"), (11, "Ana Sabiá"), (19, "Inês Bem-te-vi"), (20, "Lauro Curió"), (23, "Rosa Sabiá"))]
+        pais = {(4, 8), (4, 9), (5, 10), (5, 11)}
+        self.assertEqual(self.liga({**casal, **avos}, pessoas), pais | {(8, 16), (9, 19), (10, 20), (11, 23)})
+        # sem dizer de qual dos noivos, continua sem ligar: há dois pais no papel
+        self.assertEqual(self.liga({**casal, "avô paterno": 16}, pessoas), pais)
+        # o pai da noiva não está no papel: o avô dela não vai para o pai do noivo
+        self.assertEqual(self.liga({"o noivo": 4, "a noiva": 5, "pai do noivo": 8, "avô paterno da noiva": 20}, pessoas), {(4, 8)})
+
     def test_estar_no_mesmo_papel_nao_basta(self):
         for papeis in ({"testemunha": 8, "padrinho": 4}, {"o batizado": 4, "pai da madrinha": 8}, {"quem escreve": 8, "quem recebe": 4}, {"o inventariado": 16, "a inventariada": 9, "filho": 4}):
             self.assertEqual({x for x in self.liga(papeis) if x[0] == 4}, set(), papeis)
@@ -150,6 +161,15 @@ class NivelEPapel(Base):
         for lido, certo in {"foto": ("lido na imagem", True), "transcricao": ("lido na transcrição", True), "jornal": ("lido no jornal", True), "resumo": ("só o índice ou o resumo", False), "Índice do site": ("só o índice ou o resumo", False),
                             "transcrição automática": ("só o índice ou o resumo", False), "": ("sem dizer como foi lido", False), None: ("sem dizer como foi lido", False), "não": ("ainda não lido", False), "no arquivo": ("lido: no arquivo", True)}.items():
             self.assertEqual(provas.leitura({"lido": lido}), certo)
+
+    def test_provado_so_na_transcricao(self):
+        """Continua valendo, mas com aviso próprio: ninguém sabe se a transcrição é de gente ou da máquina."""
+        self.assertEqual(self.situacoes([papel("Batismo", "batismo", self.BATISMO, "transcrição")], "provado"), {8: "abre_imagem", 9: "abre_imagem"})
+        s = self.roda()
+        self.assertIn("PROVADO, MAS LIDO SÓ NA TRANSCRIÇÃO: 2", s)
+        self.assertIn("NENHUM PAPEL LIDO DIZ ISSO: 1", s, "só o passo que não tem papel nenhum")
+        casamento = papel("Casamento", "casamento", {"o noivo": 4, "a noiva": 5, "pai do noivo": 8}, ano=1905)
+        self.assertEqual(self.situacoes([papel("Batismo", "batismo", self.BATISMO, "transcrição"), casamento], "provado"), {8: "", 9: "abre_imagem"})
 
     def test_ressalva_nao_vale_como_papel_lido(self):
         doc = papel("Batismo", "batismo", {"o batizado": 4, "pai?": 8, "mãe, só com o primeiro nome": 9})
