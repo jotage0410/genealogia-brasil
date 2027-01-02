@@ -37,6 +37,18 @@ Exemplo inventado: a ficha dizia "Bento Jatobá, 1931". Com o óbito, virou "Ben
 - Escreva o que pesa contra.
 
 ## Juntar (depois do sim)
+**Link direto para a tela de revisão:** quando você já tem os dois códigos e quer revisar lado a lado (ou mandar o link para um parente conferir antes de confirmar), abra:
+
+`https://www.familysearch.org/tree/person/merge/verify/CODIGO-QUE-FICA/CODIGO-QUE-ENTRA`
+
+1. Ponha primeiro (à esquerda) o código da ficha que **permanece** (em geral a mais antiga ou com mais fontes).
+2. Ponha depois (à direita) o código da ficha repetida que **será absorvida**.
+3. O endereço abre apenas a tela de comparação lado a lado: não une nada sozinho. Só clique para concluir depois de conferir pais, cônjuge e datas.
+
+Exemplo inventado: Bento Jatobá tem duas fichas, `AAAA-BBB` (com fontes) e `CCCC-DDD` (sem fontes). O link `.../merge/verify/AAAA-BBB/CCCC-DDD` abre direto a revisão, mantendo `AAAA-BBB`.
+
+*Engana* quem inverte os códigos sem perceber: a ficha da direita é absorvida e passa a redirecionar para a da esquerda. Nunca clique em confirmar se pais, datas ou cônjuge forem de outra pessoa. Testado em 02/01/2027 na árvore do FamilySearch.
+
 1. Anote como as duas estavam. Copie o texto dos alertas.
 2. Fique com a que tem fontes. Escreva a prova no motivo.
 3. A tela traz os campos preenchidos da outra quando os seus estão vazios, e pode não deixar recusar. Anote o que vai entrar sem prova.
