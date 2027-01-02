@@ -556,6 +556,16 @@ Exemplo inventado: no FamilySearch, a paróquia de Bento Jatobá só tem batismo
 
 **Diocese de Pouso Alegre (sul de Minas):** os livros das paróquias dela que estão no FamilySearch aparecem em Imagens com o guardião **"Arquivo Diocesano de Pouso Alegre"**. Para ver só esses livros, filtre a busca de Imagens pelo guardião ([como fazer](../metodos/03-familysearch-buscar.md#quem-guarda-o-livro-o-filtro-por-guardião)). Visto em 28/12/2026, com a conta logada, num município da diocese: o próprio site gerou o endereço com esse filtro. Não contei os livros nem as paróquias. Dica de [felipera11](https://github.com/felipera11), no [PR 150](https://github.com/jotage0410/genealogia-brasil/pull/150).
 
+**Diocese de Pouso Alegre: que livros cada paróquia tinha em 1942.** A Revista Genealógica Brasileira nº 5 publicou a lista, paróquia por paróquia, com os anos de cada livro de batismo, casamento, óbito e crisma. Serve para saber se o livro existiu antes de procurar ou pedir.
+1. Abra a [revista no Internet Archive](https://archive.org/details/revista-genealo-gica-brasileira-ano-iii-no-5-1942), grátis e sem login, e vá à página 459.
+2. Ache a paróquia: estão em ordem alfabética, de Andradas em diante, até a página 466.
+3. Veja se há livro para o ano que você quer. Há? Procure em Imagens, no FamilySearch, ou peça à diocese pelo número e pelos anos.
+4. Não há? O livro pode ter se perdido antes de 1942: tente a paróquia de onde aquela saiu.
+
+Exemplo inventado: Bento Jatobá nasceu em 1845, e a lista da paróquia dele pula de 1840 a 1854. Melhor procurar o casamento dele, ou o batismo na vila vizinha.
+
+*Engana:* é a situação de 1942, e livro pode ter sumido ou reaparecido. O nome da paróquia é o daquele ano, e o texto automático erra números: confira na imagem. Testado em 01/01/2027. Dica de [rafaelss95](https://github.com/rafaelss95).
+
 **Diocese de Itabira–Coronel Fabriciano:** o [inventário público da Cúria](https://dioceseitabira.org.br/acervo-de-livros-de-registros-na-curia-diocesana/) relaciona livros por município, paróquia, sacramento e período. Em Coronel Fabriciano, lista cópia do livro de batizados de São Sebastião de 1944 a 1951, além de índices e livros posteriores. O inventário ajuda a saber se vale pedir uma busca, mas não oferece consulta às imagens. As [orientações da Diocese](https://dioceseitabira.org.br/publicacoes_oficiais/orientacoes-para-emissao-de-certidoes-declaracoes-e-para-pesquisa-nos-arquivos-paroquiais-e-diocesano/) pedem nome completo, cidade, paróquia e comunidade, data aproximada e filiação; o solicitante também deve apresentar identificação e requerimento assinado com a finalidade. Para certidão de outra pessoa, é exigida comprovação de parentesco. Funcionários consultam os livros, que não ficam nas mãos do requerente; taxa e envio podem ser cobrados. Páginas e regras conferidas em 30/12/2026; não consultei imagem nem assento individual. Dica de [canedoga](https://github.com/canedoga), no [PR 654](https://github.com/jotage0410/genealogia-brasil/pull/654).
 
 ### Campanha: batismos desde 1741 e processos de casamento
