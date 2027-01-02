@@ -437,6 +437,13 @@ class Aparece(Base):
         for papel in ("Nogt.ª", "Nogr.º", "No.ª"):
             self.assertFalse(nomes.abrevia(nomes.limpo(papel), "nogueira"), papel)
 
+    def test_formas_de_santa_anna(self):
+        for escrito in ("Santa-Anna", "Sant’Anna", "Stª Anna", "Sta Anna", "Sta. Ana", "S.ta Anna",
+                        "St. Anna", "S.t'Anna", "Sant´Anna", "Sant‘Anna", "Sancta Anna"):
+            self.assertEqual(nomes.palavras("Bento " + escrito), ["bento", "santana"])
+        self.assertEqual(nomes.palavras("Rita Costa Anna"), ["rita", "costa", "anna"])
+        self.assertEqual(nomes.palavras("Rita S. Anna"), ["rita", "s", "anna"])
+
     def test_abreviacao_em_minuscula_nao_e_sobrenome(self):
         for nome, texto in (("Rita Moraes", "Madrinha Rita Curió mor.es nesta villa."), ("Bento Natal", "Bento Jatobá nat.al do Cedro."),
                             ("Bento Moraes", "Gaspar e Rita mor.es, Bento Jatobá e outros.")):
