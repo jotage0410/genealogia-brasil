@@ -105,6 +105,17 @@ Exemplo inventado: `Jatobá` traz centenas de papéis. `Jatobá São Borja` traz
 
 *Engana* porque a busca é por som e mistura sobrenomes parecidos. Cidade com nome de gente, como São Leopoldo, atrapalha. Nem todo papel está no índice: zero não prova nada. Papel recente pode ser de gente viva: esse não se pesquisa. Testado em 01/01/2027 com um sobrenome e uma cidade só: o sobrenome sozinho trouxe 817 registros; com São Borja, 62, todos do município. Dica de [LucasMachadoAF](https://github.com/LucasMachadoAF).
 
+**Mariana Pimentel e Sertão Santana aparecem como Porto Alegre.** Eram parte do 8º distrito da capital, e o casamento feito ali está no cartório de Porto Alegre. Serve para achar pais e origem das famílias alemãs e polonesas dessa colônia.
+
+1. Na mesma busca, escreva só o sobrenome e deixe os anos em branco.
+2. No resultado, procure "Cartório do Registro Civil de Porto Alegre" e clique na linha.
+3. Leia o campo **Localidade**: só ali a ficha diz "Mariana Pimentel".
+4. Abra todas as folhas. Pode haver certidão de batismo estrangeira, com o sobrenome de solteira da mãe.
+
+Exemplo inventado: Bento Jatobá aparece como casado em Porto Alegre em 1904. Na ficha, a Localidade é Mariana Pimentel. Os pais dele, então, podem ser da colônia, e não da cidade.
+
+*Engana* porque a lista do resultado mostra só Porto Alegre, e a busca por som mistura sobrenomes. Não sei que anos estão completos. Testado em 31/12/2026: quatro sobrenomes, quatro fichas de 1900 a 1907, todas dessa colônia e com as folhas fotografadas. Dica de [LucasMachadoAF](https://github.com/LucasMachadoAF).
+
 ### Colonos chegados a Porto Alegre de 1857 a 1863
 O livro diz o dia da chegada e a colônia de destino. Tem um índice datilografado por sobrenome. A busca comum por nome pode não mostrar este livro, mas a busca por texto entra no filme: [comece por ela](#o-mesmo-filme-pela-busca-de-texto) e folheie se vier zero.
 
