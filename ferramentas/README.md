@@ -129,6 +129,21 @@ Exemplo inventado: a árvore de Bento Jatobá, Rita Curió e do filho Simão sai
 
 Testado em 01/01/2027 com o Gramps 6.0.8, no Windows, e uma família inventada de três pessoas: a exportação e a importação foram pelo terminal. O caminho de volta, do kit para o Gramps, não foi testado. Dica de [julioy1](https://github.com/julioy1).
 
+### O mapa do Gramps está vazio? Faltam as coordenadas
+
+O Gramps não descobre onde fica um lugar pelo nome. A vista **Geografia** só desenha o ponto de um lugar que tem **latitude** e **longitude** preenchidas. Lugar escrito e ligado ao evento não basta.
+
+1. No [OpenStreetMap](https://www.openstreetmap.org), procure a cidade, só pelo nome e o estado.
+2. Copie os dois números do ponto da cidade.
+3. No Gramps, abra **Lugares**, dê dois cliques no lugar, preencha **Latitude** e **Longitude** e salve.
+4. Volte à **Geografia**.
+
+Exemplo inventado: "Vila do Ipê, SP" está em três eventos e não aparece. Depois das coordenadas, o ponto é um só para os três.
+
+*Engana* a busca pelo nome de um município: o resultado pode ser o **meio do território**, a muitos quilômetros da cidade. Escolha o ponto marcado como cidade ou vila. Lugar com nome antigo ou repetido no estado pode cair no lugar errado: sem certeza de qual é, deixe em branco e anote a dúvida numa nota do lugar.
+
+Testado em 02/01/2027 com o Gramps 6.0.8, no Windows: uma árvore com dezenas de lugares e nenhuma coordenada, que foram preenchidas por programa. Os passos à mão e a tela do mapa não foram testados. Dica de [julioy1](https://github.com/julioy1).
+
 ## Conferir um GEDCOM antes de mostrar
 
 `exportar ... --sem-vivos` troca o nome de quem está vivo por "Pessoa viva" e tira os dados dele. Antes de mandar o arquivo a alguém, releia o que saiu:
