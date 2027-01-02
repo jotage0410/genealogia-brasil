@@ -1113,6 +1113,59 @@ class Ver(unittest.TestCase):
             self.assertNotIn(dado, s + self.ver("--nome", "Zelda"))
         self.assertNotIn("Pais", self.ver("--nome", "Zelda"))
 
+    def dois_casais(self, pasta, sem_vivos=False, vivo=False):
+        """Rita nasceu de Otávio e Clara e foi criada por Simão e Dalva, que são os pais da Clara."""
+        rita = {"pos": 1, "nome": "Rita Curió", "sexo": "F", **({"vivo": True} if vivo else {"anos": "1930 a 1999"})}
+        simao, dalva = {"nome": "Simão Jatobá", "sexo": "M", "anos": "1870 a 1950"}, {"nome": "Dalva Ipê", "sexo": "F", "anos": "1875 a 1960"}
+        irmaos = [{"nome": "Zulmira Curió", "sexo": "F", "anos": "1928 a 1990"}]
+        criou = [{**rita}, {"pos": 2, **simao}, {"pos": 3, **dalva}, {"pos": 6, "nome": "Maria Aroeira", "sexo": "F"}]
+        sangue = [{**rita, "irmaos": irmaos}, {"pos": 2, "nome": "Otávio Curió", "sexo": "M", "anos": "1900 a 1970"}, {"pos": 3, "nome": "Clara Jatobá", "sexo": "F", "anos": "1905 a 1931"},
+                  {"pos": 5, "nome": "Maria Aroeira", "sexo": "F"}, {"pos": 6, **simao}, {"pos": 7, **dalva}]
+        for nome, gente in (("criou", criou), ("sangue", sangue)):
+            (Path(pasta) / nome).mkdir()
+            (Path(pasta) / nome / "pessoas.json").write_text(json.dumps({"pessoas": gente}), "utf-8")
+        saida = Path(pasta) / "a.ged"
+        r = gedcom.exportar(Path(pasta) / "criou", saida, sem_vivos=sem_vivos, hoje=HOJE, de_sangue=Path(pasta) / "sangue")
+        regs = {x.split()[1]: x for x in re.split(r"\n(?=0 )", saida.read_text("utf-8"))}
+        return r, regs
+
+    def test_dois_casais_de_pais_no_mesmo_arquivo(self):
+        with tempfile.TemporaryDirectory() as pasta:
+            r, regs = self.dois_casais(pasta)
+        gente = {k: x for k, x in regs.items() if k.startswith("@") and " INDI" in x.split("\n")[0]}
+        nome = {k: re.search(r"1 NAME (.*)", x)[1].replace("/", "") for k, x in gente.items()}
+        # Simão e Dalva criaram a Rita e são avós dela: um registro só para cada um. As duas Marias, sem data, não se juntam
+        self.assertEqual(sorted(nome.values()), ["Clara Jatobá", "Dalva Ipê", "Maria Aroeira", "Maria Aroeira", "Otávio Curió", "Rita Curió", "Simão Jatobá", "Zulmira Curió"])
+        self.assertEqual(r["pessoas"], 8)
+        # quem criou vem primeiro; os de sangue, depois, cada um com o seu tipo
+        pais = re.findall(r"1 FAMC (@\S+@)\n2 PEDI (\w+)", gente["@I1@"])
+        self.assertEqual([t for _, t in pais], ["foster", "birth"])
+        casal = lambda f: {nome[i] for i in re.findall(r"1 (?:HUSB|WIFE) (@\S+@)", regs[f])}
+        self.assertEqual([casal(f) for f, _ in pais], [{"Simão Jatobá", "Dalva Ipê"}, {"Otávio Curió", "Clara Jatobá"}])
+        # todo ponteiro existe, e vai e volta
+        volta = {"HUSB": "FAMS", "WIFE": "FAMS", "CHIL": "FAMC"}
+        for k, x in regs.items():
+            for tag, alvo in re.findall(r"\n1 (HUSB|WIFE|CHIL|FAMC|FAMS) (@\S+@)", x):
+                if tag in volta:
+                    self.assertIn(f"\n1 {volta[tag]} {k}", regs[alvo])
+                else:
+                    self.assertRegex(regs[alvo], rf"\n1 (HUSB|WIFE|CHIL) {k}")
+
+    def test_dois_casais_de_pais_sem_os_vivos(self):
+        with tempfile.TemporaryDirectory() as pasta:
+            _, regs = self.dois_casais(pasta, sem_vivos=True, vivo=True)
+        self.assertNotIn("Rita", "\n".join(regs.values()))
+        self.assertEqual(regs["@I1@"].count("1 FAMC"), 2)
+
+    def test_dois_casais_de_pais_pedem_a_mesma_pessoa_no_comeco(self):
+        with tempfile.TemporaryDirectory() as pasta:
+            for nome, quem in (("a", "Rita Curió"), ("b", "Bento Jatobá")):
+                (Path(pasta) / nome).mkdir()
+                (Path(pasta) / nome / "pessoas.json").write_text(json.dumps({"pessoas": [{"pos": 1, "nome": quem, "anos": "1900 a 1960"}]}), "utf-8")
+            with self.assertRaises(ValueError):
+                gedcom.exportar(Path(pasta) / "a", Path(pasta) / "x.ged", hoje=HOJE, de_sangue=Path(pasta) / "b")
+            self.assertFalse((Path(pasta) / "x.ged").exists())
+
     def test_nome_de_casada_vai_e_volta_com_o_tipo(self):
         with tempfile.TemporaryDirectory() as pasta:
             dados = Path(pasta) / "dados"
