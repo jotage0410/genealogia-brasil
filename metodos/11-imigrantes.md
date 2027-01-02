@@ -248,6 +248,7 @@ O seu país não está na tabela, ou você quer mais sites? Veja [Europa: onde p
 | Holanda | [Open Archives](#holanda-quem-morreu-no-porto-antes-de-embarcar): óbito de emigrante que morreu no porto. [Alemães anotados na fronteira](#holanda-alemães-anotados-na-fronteira-de-1823-a-1828), de 1823 a 1828 |
 | França | [FranceArchives](#frança-uma-busca-só-em-muitos-arquivos), uma busca por nome em muitos arquivos |
 | Inglaterra | [FreeREG](#inglaterra-o-batismo-no-freereg-sem-conta), batismos, casamentos e enterros transcritos, sem conta |
+| Suécia | [Censos nacionais no Riksarkivet](#suécia-a-paróquia-pelo-censo-nacional-no-riksarkivet): a paróquia de nascimento, a profissão e a casa, de 1860 a 1930. Grátis, sem conta |
 | Irlanda | Séculos 17 e 18: [escrituras, licenças de casamento e testamentos de Dublin](../fontes/internacionais/ilhas-britanicas.md#irlandês-dos-séculos-17-e-18-os-pais-pela-escritura-e-pelo-testamento) |
 | Polônia | [Geneteka e GenBaza](#polônia-do-índice-ao-livro), índices e livros da Mazóvia. Outras regiões: [três impérios, três arquivos](#polônia-e-ucrânia-que-império-era) |
 | Hungria | [Aldeias alemãs do Bakony](#hungria-aldeias-alemãs-do-bakony-em-veszprém), livros de igreja. Mapas, jornais, anuários e papéis de arquivo: [Hungaricana](https://library.hungaricana.hu/hu/), na [lista](../fontes/lista.md) |
@@ -2207,6 +2208,26 @@ O [FreeREG](https://www.freereg.org.uk/search_queries/new) é uma base de transc
 Exemplo inventado: "Bento ASHDOWN / Bento REED", 1825, filho de John Ashdown, açougueiro, e Mary Reed. Em 1830, a irmã Rita tem os mesmos pais, e ele já é professor.
 
 *Engana* porque é transcrição, com letra trocada, e há igreja com décadas quase vazias: zero não prova nada. Confira no livro antes de dar como provado. Testado em 31/12/2026, em Suffolk: só com o sobrenome, o condado e os anos de 1822 a 1840 vieram 231 resultados, e o batismo de 1825 estava lá. Dica de [gustoleao](https://github.com/gustoleao), na issue [1169](https://github.com/jotage0410/genealogia-brasil/issues/1169).
+
+### Suécia: a paróquia pelo censo nacional, no Riksarkivet
+Serve quando o papel brasileiro diz só "natural da Suécia" e o índice do FamilySearch não acha o imigrante. O Arquivo Nacional sueco, o [Riksarkivet](https://sok.riksarkivet.se/folkrakningar), tem um índice dos censos de 1860, 1870, 1880, 1890, 1900, 1910 e 1930. A ficha dá o ano e a **paróquia de nascimento**, a profissão, o estado civil, o endereço e quem morava na casa. É grátis e sem conta, em sueco e inglês.
+
+1. Abra a busca de censos ("Folkräkningar"). Ponha o prenome ("Förnamn") e o sobrenome ("Efternamn") como ele se chamava lá: Carlos volta a ser Karl, Augusto volta a ser August. Nome composto vale por inteiro.
+2. O site pode pedir a caixa "Jag är inte en robot" (ALTCHA). Quem marca é a pessoa.
+3. Abra a ficha e anote três campos: "Födelseförsamling" (paróquia de nascimento), "Yrke" (profissão) e "Civilstånd" (estado civil: "ogift" é solteiro, "gift" é casado).
+4. Leve a paróquia e o ano para o FamilySearch, nos livros "Sweden, Household Examination Books" (o rol de família da igreja, casa por casa). Ali aparecem a mãe, o padrasto, os irmãos e o dia em que ele se mudou.
+5. Solteiro num censo e casado no Brasil pouco depois? O casamento ficou entre o censo e a chegada. Procure na paróquia onde ele morava no censo.
+
+Exemplo inventado: Bento Jatobá morreu em Campinas em 1920, "sueco, 50 anos". No censo de 1890 aparece "Jatobå, Bengt Oskar, f. 1870 i Sankt Nikolai, Örebro län, snickare, ogift", morando em Estocolmo. No rol de família de Örebro, Bengt Oskar é filho ilegítimo de Rita Curió, e a mudança para Estocolmo foi em 1888.
+
+*Engana* porque:
+- Sobrenome comum (Johansson, Andersson) devolve centenas de pessoas.
+- A mulher aparece com o patronímico de solteira, "Gustafsdotter" (filha de Gustaf), e não com o sobrenome do marido.
+- Filho nascido fora do casamento pode ter um sobrenome que ninguém mais da casa tem.
+- A busca de casamentos do mesmo site ("Vigselregister") **não cobre Estocolmo**: só Blekinge, Gotland, Jämtland, Kristianstad, Malmöhus e Västernorrland.
+- O índice do FamilySearch às vezes não acha quem o Riksarkivet acha, e o contrário também.
+
+Testado em 02/01/2027: um imigrante sem nenhum resultado em Estocolmo no FamilySearch apareceu no censo de 1890 com a paróquia de nascimento. A paróquia bateu com o rol de família, lido na imagem no FamilySearch. A busca de casamentos não cobria a cidade, e a busca do arquivo municipal de Estocolmo (Stadsarkivet) não abriu nesse dia.
 
 ### Holanda: quem morreu no porto, antes de embarcar
 Muito alemão vinha para o Brasil por um porto holandês. Se alguém morria ali, ou no navio ainda parado, o óbito podia ficar no registro civil holandês. Serve quando a família chega aqui com o pai ou a mãe **sozinho com filhos pequenos** e ninguém sabe o porquê.
