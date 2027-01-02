@@ -23,6 +23,19 @@ Nomes como Isabel, Branca, Violante e Beatriz Dias, ou Fernandes, se repetem mui
 - O **tribunal** também separa: quem morava em Trás-os-Montes ia para Coimbra; quem foi preso em Pernambuco, para Lisboa.
 - Ficha marcada "Não tratado arquivisticamente" ou "Registo migrado" pode ter só o nome. Abra as imagens antes de descartar.
 
+## Habilitação: quem quis entrar para o Santo Ofício
+Além dos réus, há os candidatos. Quem queria ser "familiar" do Santo Ofício, ou casar com um, tinha a família investigada. O processo copia batismos e casamentos dele, dos pais e dos avós, às vezes de livros que não existem mais, e ouve vizinhos. Vale para todo o Brasil, até o começo do século 19. Comerciante, capitão ou padre na família é bom motivo para procurar.
+
+1. No [Digitarq](https://digitarq.arquivos.pt), busque "Diligência de habilitação de" e o nome. Busque também o nome do sogro e dos irmãos.
+2. Veja se a ficha diz quantas imagens há. A letra da cota é o primeiro nome: "Habilitações, José, maço 1".
+3. Folheie até achar as certidões copiadas. Elas dizem a igreja, o livro e a folha.
+4. Anote, para cada parentesco, se veio de uma certidão ou da fala de uma testemunha.
+5. Leia os boatos com calma. As testemunhas contam filhos de fora do casamento, inclusive de mulheres escravizadas ou indígenas, que não aparecem em outro papel.
+
+Exemplo inventado: o livro de batismos de 1690 se perdeu, mas a habilitação do neto de Bento Jatobá, de 1750, copia o batismo de Bento, com os pais.
+
+*Engana:* testemunha repete o que ouviu, e isso não prova. O processo pode trazer dois batismos diferentes para a mesma pessoa, porque o primeiro era de homônima: vale o que o tribunal aceitou depois. Muitas fichas dizem só o nome, sem os pais. Testado em 01/01/2027, em processos de paulistas do século 18 lidos na imagem. Dica de [rafaelss95](https://github.com/rafaelss95).
+
 ## Nome entre colchetes na ficha
 
 A ficha pode dizer "filha de [Simão Jatobá] e de Rita Curió". **O que está entre colchetes foi completado pelo arquivista**, por outra fonte ou por leitura dele. Não é o que se lê no papel.
