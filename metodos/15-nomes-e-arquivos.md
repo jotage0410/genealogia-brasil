@@ -47,6 +47,19 @@ Muita família escolhia o nome do filho no calendário da parede, pelo santo do 
 
 *Engana:* o nome pode vir do dia do batismo, de promessa, do padrinho ou da avó. É **pista** para procurar, e nunca vira data na ficha. Testado em 30/12/2026: bateu na única pessoa com data provada que conferi.
 
+
+### A mãe muda de sobrenome a cada filho: prenome do marido e padrinho
+No interior do Brasil, sobretudo no Nordeste dos séculos 19 e 20, a mesma mulher pode aparecer com três ou quatro nomes diferentes nos batismos e registros civis dos próprios filhos, sem que haja troca de pessoa:
+
+1. **Prenome do marido como sobrenome:** se o pai se chama Bento Jatobá, a esposa pode sair como "Rita Benta" ou "Rita Jatobá" nos primeiros filhos.
+2. **Forma devocional:** em outro assento, o padre anota apenas "Rita Maria de Jesus" ou "Rita da Conceição".
+3. **Sobrenome do ramo materno ou paterno:** nos registros civis tardios, volta a usar o nome de solteira ou o sobrenome composto do marido ("Rita Curió Jatobá").
+4. **Sobrenome do padrinho:** uma criança batizada só com o primeiro nome pode adotar na vida adulta o sobrenome do padrinho ou da madrinha que aparece no assento ("Manoel Gomes dos Santos" vira a origem do "dos Santos" da afilhada).
+
+**Como não se enganar:** compare sempre o **par** (pai e mãe), o lugar e os nomes dos filhos mais velhos e mais novos antes de criar outra pessoa na árvore ou descartar um registro.
+
+**Exemplo inventado:** nos batismos de quatro filhos de Bento Jatobá, a mãe aparece como "Rita Benta da Serra" (1884), "Rita Maria de Jesus" (1891), "Rita Jatobá de Lima" (1893) e "Rita Jatobá da Serra" (1898). É a mesma mulher nos quatro papéis; e a filha batizada em 1886 com padrinho "Pedro dos Santos" casa em 1910 assinando "Maria Jatobá dos Santos".
+
 ## Apareceu alguém: é da família?
 Do mais forte para o mais fraco:
 1. nome e cônjuge, ou nome e pais, no mesmo papel;
