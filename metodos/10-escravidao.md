@@ -42,6 +42,19 @@ Se a matrícula menciona “africano livre” e o navio, procure a embarcação 
 4. Siga o **grupo**: mãe, irmãos e padrinhos costumam aparecer juntos na mesma casa.
 5. Quando o senhor morre, o inventário diz para quem cada pessoa foi. É a ponte para o dono seguinte.
 
+## Listas de moradores: a mesma pessoa, ano após ano
+Em São Paulo, as listas de 1765 a 1836 eram refeitas quase todo ano, casa por casa. Muitas dão o nome e a idade de cada pessoa escravizada, e algumas a origem, como Angola, Benguela ou "crioulo". Serve para seguir alguém que só tem o primeiro nome, antes de haver matrícula. Onde estão: [Maços de População e filmes do FamilySearch](../fontes/sao-paulo.md).
+
+1. Ache a casa do senhor em um ano. Copie todos da casa, com idade, estado civil e origem.
+2. Abra o ano anterior e o seguinte. Ponha tudo em uma tabela: uma linha por pessoa, uma coluna por ano.
+3. Leia a última coluna, das mudanças. Ela diz quem nasceu, morreu, foi comprado ou vendido.
+4. Alguém sumiu? Procure o mesmo nome, com a idade certa, na casa dos filhos, genros e vizinhos do senhor.
+5. O senhor morreu? Vá ao inventário, que diz quem ficou com cada pessoa.
+
+Exemplo inventado: em 1811, na casa de Bento Jatobá, estão Joaquim, de Angola, 40 anos, e Rita, crioula, 30. Em 1814, Rita não está mais, e a última coluna diz "vendida". Na casa do genro aparece Rita, crioula, 33, com uma filha de 1 ano.
+
+*Engana:* a idade pula de um ano para outro, e uma criança pode vir com a idade do pai por erro de quem copiou. Nome igual é comum: só vale com idade, origem e companheiros batendo. Há lista que só diz o total, como "nove escravos". Testado em 01/01/2027, em listas de duas vilas paulistas, de 1800 a 1836, e nas de 1772, lidas na imagem. Dica de [rafaelss95](https://github.com/rafaelss95).
+
 ## Guianas e Curaçao: como voltar ao prenome anterior
 
 **Guiana Francesa.** Se um documento do Amapá menciona o Oiapoque, procure também *Oyapock*. Nas [transcrições da Universidade da Guiana](https://esclavesaffranchisguyane.manioc.org/), escolha a circunscrição da época. [Quartier d’Oyapock](https://www.manioc.org/recherch/T20023) cobre 1834 a 1848 e [Poste de Mapa](https://www.manioc.org/recherch/T20021), 1838 a 1840. Para um nascimento em 1843, só o primeiro dos dois cobre o ano.
