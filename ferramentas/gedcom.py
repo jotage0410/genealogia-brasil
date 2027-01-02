@@ -1123,11 +1123,14 @@ def exportar(pasta_dados, saida_ged, sem_vivos=False, hoje=None):
         "1 SOUR GenealogiaBrasil",
         "2 NAME Genealogia Brasil (ferramentas/gedcom.py)",
         f"1 DATE {hoje_str}",
+        "1 SUBM @U1@",  # a norma 5.5.1 exige um remetente. Vai o nome do programa, e não o de quem exporta
         "1 GEDC",
         "2 VERS 5.5.1",
         "2 FORM LINEAGE-LINKED",
         "1 CHAR UTF-8",
         "1 LANG Portuguese",
+        "0 @U1@ SUBM",
+        "1 NAME Genealogia Brasil",
     ]
 
     sour_id_por_slug = {slug: f"@S{i}@" for i, slug in enumerate(sorted(docs), 1)}

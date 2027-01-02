@@ -1124,6 +1124,15 @@ class Ver(unittest.TestCase):
         pessoas, _, _ = gedcom.parse_gedcom(texto)
         self.assertEqual(next(p for p in pessoas.values() if p["nome"] == "Rita Curió")["outros_nomes"], ["Rita Curió Jatobá (de casada)", "Ritta Curió"])
 
+    def test_cabecalho_traz_o_remetente_que_a_norma_exige(self):
+        with tempfile.TemporaryDirectory() as pasta:
+            saida = Path(pasta) / "a.ged"
+            gedcom.exportar(EXEMPLO, saida, hoje=HOJE)
+            texto = saida.read_text("utf-8")
+        cabeca = texto.split("\n0 ")[0]
+        self.assertIn("\n1 SUBM @U1@", cabeca)
+        self.assertEqual(texto.count("\n0 @U1@ SUBM\n1 NAME Genealogia Brasil\n"), 1)
+
     def test_ver_acha_pelo_nome_com_outra_grafia(self):
         self.assertIn("@I2@  Bento Jathobá, 1901 a 1970. Pais: Simão Jatobá", self.ver("--nome", "Bento Jatobá"))
         self.assertIn("2 com esse nome", self.ver("--nome", "jatoba"))
