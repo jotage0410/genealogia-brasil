@@ -18,6 +18,7 @@ Uso:
 Gente viva (sem óbito e nascida há menos de 110 anos) não entra em nomes.csv
 e, na árvore, só guarda nome e sexo. Com --sem-vivos, nem o nome sai no GEDCOM.
 Nota ou fonte de falecido que cita alguém vivo do arquivo não é importada.
+A cidade vai para lugares.json. Com o estado escrito, já entra com a posição no mapa, sem internet.
 """
 import argparse
 import datetime
@@ -31,6 +32,7 @@ from pathlib import Path
 AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI))
 sys.path.insert(0, str(AQUI / "arvore"))
+import lugar  # noqa: E402
 import monta  # noqa: E402
 import nomes  # noqa: E402
 import tabela_csv  # noqa: E402
@@ -53,6 +55,13 @@ NIVEL_ROTULO = {
     "familia": "Memória da família",
     "pista": "Pista",
 }
+# De onde mais se veio, em português e como os sites exportam. Com acento: "França" é país, e "Franca" é cidade de São Paulo
+PAISES = set("""alemanha|angola|argentina|armênia|áustria|áustria-hungria|bélgica|bolívia|cabo verde|chile|china|colômbia|coreia|coreia do sul|croácia|dinamarca|egito|escócia|eslovênia
+espanha|estados unidos|eua|finlândia|frança|grécia|guiné-bissau|holanda|hungria|inglaterra|irlanda|israel|itália|japão|letônia|líbano|lituânia|luxemburgo|marrocos|moçambique|nigéria|noruega
+países baixos|paraguai|peru|polônia|portugal|prússia|reino unido|república tcheca|romênia|rússia|síria|suécia|suíça|turquia|ucrânia|uruguai|venezuela
+argentine|armenia|austria|austria-hungary|belgium|bolivia|cape verde|colombia|croatia|czech republic|denmark|egypt|england|españa|finland|france|germany|greece|hungary|ireland|italia|italy
+japan|latvia|lebanon|lithuania|luxembourg|morocco|mozambique|netherlands|nigeria|norway|paraguay|poland|prussia|romania|russia|scotland|slovenia|south korea|spain|sweden|switzerland|syria
+turkey|ukraine|united kingdom|united states|united states of america|uruguay|usa""".replace("\n", "|").split("|"))
 SUFIXOS_NOME = {"filho", "filha", "neto", "neta", "junior", "júnior", "sobrinho", "sobrinha", "segundo", "terceiro"}
 
 # Diacríticos ANSEL mais comuns em português (o combinador vem antes da letra)
@@ -537,7 +546,66 @@ def _anos_resumo(p):
     return ", ".join(texto for ano, texto in ((n, inicio), (m, fim)) if ano) or None
 
 
-def _texto_evento(ev, sexo=""):
+def _ficha_do_lugar(texto):
+    """O lugar do arquivo como o lugares.json pede: "Juiz de Fora, Minas Gerais, Brasil" vira {nome, regiao, lat, lon, nota}.
+
+    Só o estado ou só o país não diz a cidade: devolve None, e o lugar fica no texto. A posição sai da tabela de municípios do
+    lugar.py, sem internet, e só quando o estado está escrito: há uma cidade chamada Cedro no Ceará e outra em Pernambuco."""
+    partes = [p for p in map(str.strip, texto.split(",")) if p]
+    do_brasil = bool(partes) and nomes.limpo(partes[-1]) in ("brasil", "brazil")
+    if do_brasil:
+        partes.pop()
+    if partes and not do_brasil and partes[-1].lower() in PAISES:
+        regiao, uf = partes.pop(), ""
+        nome = ", ".join(partes)
+    else:
+        nome, uf = lugar.separa(", ".join(partes))
+        regiao = lugar.UFS.get(uf) or ("Brasil" if do_brasil else "")
+        if not uf and lugar.sigla_uf(nome) and nomes.limpo(nome) not in ("sao paulo", "rio de janeiro"):  # os dois também são cidade
+            return None
+    if not re.search(r"[^\W\d_]{2}", nome):
+        return None
+    achados = lugar.escolhe(lugar.acha(nome, uf))[0] if uf else []
+    achado = achados[0] if len(achados) == 1 else {}
+    municipio = lugar.tabela()[achado["codigo"]] if achado else {}
+    ponto = achado if achado.get("como") == "vila" else municipio
+    lat, lon = (float(ponto[k]) if ponto.get(k) else None for k in ("lat", "lon"))
+    nota = f"Ponto aproximado: é o de {municipio['nome']}." if achado.get("falta") and lat is not None else None
+    return {"nome": nome, "regiao": regiao, "lat": lat, "lon": lon, "nota": nota}
+
+
+class _Lugares:
+    """As fichas do lugares.json. As que a pessoa já tinha ficam como estão, e entra só o lugar que falta."""
+
+    def __init__(self, antes):
+        self.antes, self.novos, self.so_no_texto, self.vistos, self.slugs = antes, [], [], {}, {}
+        for x in monta.lista(antes.get("lugares")):
+            if isinstance(x, dict) and x.get("slug"):
+                self.slugs.setdefault(self.chave(x), x["slug"])
+
+    @staticmethod
+    def chave(x):
+        regiao = str(x.get("regiao") or "")
+        return nomes.limpo(str(x.get("nome") or "")), lugar.sigla_uf(regiao) or nomes.limpo(regiao)
+
+    def slug(self, texto):
+        """O slug do lugar escrito no arquivo, com a ficha criada se ela ainda não existe. None se o texto não diz a cidade."""
+        if texto and texto not in self.vistos:
+            ficha = _ficha_do_lugar(texto)
+            if ficha and self.chave(ficha) not in self.slugs:
+                base = monta.apelido(f"{ficha['nome']} {ficha['regiao']}") or "lugar"
+                slug, n = base, 2
+                while slug in self.slugs.values():
+                    slug, n = f"{base}-{n}", n + 1
+                self.slugs[self.chave(ficha)] = slug
+                self.novos.append({"slug": slug, **ficha})
+            elif not ficha:
+                self.so_no_texto.append(texto)
+            self.vistos[texto] = self.slugs[self.chave(ficha)] if ficha else None
+        return self.vistos.get(texto)
+
+
+def _texto_evento(ev, sexo="", slug=lambda texto: None):
     if not ev:
         return None
     if ev.get("tag") in ("DEAT", "BURI") and not _tem_obito_confirmado(ev):
@@ -551,7 +619,7 @@ def _texto_evento(ev, sexo=""):
     if verbo:
         liga = "em " if ev.get("texto") and not re.match(r"(?:entre|antes|depois|por volta)\b", texto) else ""
         texto = f"{verbo} {liga}{texto}"
-    return {"texto": texto, "ano": ev.get("ano"), "lugar": None}
+    return {"texto": texto, "ano": ev.get("ano"), "lugar": slug(ev.get("lugar"))}
 
 
 def _cita_vivo(pessoas, vivos_ids):
@@ -622,6 +690,8 @@ def importar(caminho_ged, para_nomes=None, para_arvore=None, raiz_id=None, subst
         "arvore_pessoas": 0,
         "implexos": 0,
         "lugares_encontrados": set(),
+        "lugares_novos": [],
+        "lugares_no_texto": [],
         "backup": None,
         "textos_retirados": 0,
     }
@@ -660,6 +730,10 @@ def importar(caminho_ged, para_nomes=None, para_arvore=None, raiz_id=None, subst
                 f"Já existe {pessoas_check}. Para evitar apagar a árvore atual, passe --substituir "
                 "(uma cópia datada dos arquivos antigos será guardada antes)."
             )
+        nao_leu = []
+        lugares = _Lugares(monta.le(pasta_check, "lugares.json", "lugares", nao_leu))
+        if nao_leu:
+            raise ValueError(f"{nao_leu[0]}. Conserte esse arquivo, ou tire da pasta, e rode de novo.")
         raiz = raiz_id or _escolher_raiz(pessoas, familias)
         if raiz not in pessoas:
             raise ValueError(f"Raiz {raiz} não encontrada no GEDCOM.")
@@ -765,7 +839,7 @@ def importar(caminho_ged, para_nomes=None, para_arvore=None, raiz_id=None, subst
                 if p.get("nasc") and p["nasc"]["ano"] and not re.match(r"^(?:entre|antes|depois)\b", str(p["nasc"].get("texto") or ""), re.I):
                     verbo = ("É batizada" if p["sexo"] == "F" else "É batizado") if p["nasc"]["tag"] in ("CHR", "BAPM") else "Nasce"
                     onde = f" em {p['nasc']['lugar']}" if p["nasc"]["lugar"] else ""
-                    fatos.append({"ano": p["nasc"]["ano"], "data": p["nasc"]["data"], "texto": f"{verbo}{onde}.", "lugar": None, "docs": []})
+                    fatos.append({"ano": p["nasc"]["ano"], "data": p["nasc"]["data"], "texto": f"{verbo}{onde}.", "lugar": lugares.slug(p["nasc"]["lugar"]), "docs": []})
                 for fid in p["fams"]:
                     fam = familias.get(fid)
                     if fam and fam["casamento"] and fam["casamento"]["ano"]:
@@ -777,7 +851,7 @@ def importar(caminho_ged, para_nomes=None, para_arvore=None, raiz_id=None, subst
                             # "antes de 1880" vai na frase e na data: o ano sozinho pareceria certo
                             duvida = cas["texto"] if re.match(r"(?:entre|antes de|depois de|por volta de) ", cas["texto"]) else ""
                             quando = f" {duvida}{',' if onde else ''}" if duvida else ""
-                            fatos.append({"ano": cas["ano"], "data": cas["data"] or duvida or None, "texto": f"Casa com {outro['nome']}{quando}{onde}.", "lugar": None, "docs": []})
+                            fatos.append({"ano": cas["ano"], "data": cas["data"] or duvida or None, "texto": f"Casa com {outro['nome']}{quando}{onde}.", "lugar": lugares.slug(cas["lugar"]), "docs": []})
                 if (
                     _tem_obito_confirmado(p.get("morte"))
                     and p["morte"].get("ano")
@@ -785,7 +859,7 @@ def importar(caminho_ged, para_nomes=None, para_arvore=None, raiz_id=None, subst
                 ):
                     onde = f" em {p['morte']['lugar']}" if p["morte"]["lugar"] else ""
                     verbo = ("É sepultada" if p["sexo"] == "F" else "É sepultado") if p["morte"]["tag"] == "BURI" else "Morre"
-                    fatos.append({"ano": p["morte"]["ano"], "data": p["morte"]["data"], "texto": f"{verbo}{onde}.", "lugar": None, "docs": []})
+                    fatos.append({"ano": p["morte"]["ano"], "data": p["morte"]["data"], "texto": f"{verbo}{onde}.", "lugar": lugares.slug(p["morte"]["lugar"]), "docs": []})
                 irmaos = []
                 if p["famc"]:
                     fam_pais = familias.get(p["famc"][0])
@@ -826,8 +900,8 @@ def importar(caminho_ged, para_nomes=None, para_arvore=None, raiz_id=None, subst
                     "sexo": p["sexo"] or ("F" if pos % 2 else "M"),
                     "vivo": False,
                     "outros_nomes": p["outros_nomes"],
-                    "nasc": _texto_evento(p.get("nasc"), p["sexo"]),
-                    "morte": _texto_evento(p.get("morte"), p["sexo"]),
+                    "nasc": _texto_evento(p.get("nasc"), p["sexo"], lugares.slug),
+                    "morte": _texto_evento(p.get("morte"), p["sexo"], lugares.slug),
                     "anos": _anos_resumo(p),
                     "nivel": "familia",
                     "passo": {
@@ -856,6 +930,10 @@ def importar(caminho_ged, para_nomes=None, para_arvore=None, raiz_id=None, subst
 
         fichas.sort(key=lambda x: x["pos"])
         pessoas_arq.write_text(json.dumps({"pessoas": fichas, "descartados": []}, ensure_ascii=False, indent=2) + "\n", "utf-8")
+        if lugares.novos:
+            todos = [*monta.lista(lugares.antes.get("lugares")), *lugares.novos]
+            (pasta / "lugares.json").write_text(json.dumps({**lugares.antes, "lugares": todos}, ensure_ascii=False, indent=2) + "\n", "utf-8")
+        resumo["lugares_novos"], resumo["lugares_no_texto"] = lugares.novos, sorted(lugares.so_no_texto)
         # Trata os arquivos da árvore juntos: limpa documentos antigos e remove familia.json/historias.json
         # antigos (já salvos no backup) para não aplicar título, 'fora' ou histórias às posições da nova árvore.
         if docs_usados or docs_arq.exists():
@@ -983,7 +1061,9 @@ def exportar(pasta_dados, saida_ged, sem_vivos=False, hoje=None):
     m = re.search(r'<script type="application/json" id="dados">(.*?)</script>', pagina, re.S)
     pacote = json.loads(m.group(1))
     pessoas = {p["pos"]: p for p in pacote["pessoas"]}
-    lugares = {l["slug"]: l for l in pacote["lugares"]}
+    # A página pula o lugar sem latitude e longitude. Aqui o nome basta
+    fichas_lugar = monta.fichas(monta.le(pasta, "lugares.json", "lugares", []), "lugares", "lugares.json", [])
+    lugares = {l["slug"]: l for l in reversed(fichas_lugar) if l.get("slug") and l.get("nome")}
     docs = {d["slug"]: d for d in pacote["documentos"]}
 
     def nome_lugar(slug):
@@ -1406,6 +1486,10 @@ def verificar(caminho_ged, dados=None, original=None, hoje=None):
     return {"problemas": problemas, "avisos": avisos, "vivos": len(vivos)}
 
 
+def _alguns(lista, quantos=10):
+    return "; ".join(lista[:quantos]) + (f" e mais {len(lista) - quantos}" if len(lista) > quantos else "")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -1473,8 +1557,16 @@ def main(argv=None):
                   "repita com --substituir --raiz e o código da pessoa certa, que no .ged vem antes de INDI, como @I1@."))
         if r["textos_retirados"]:
             print(f"  {r['textos_retirados']} nota(s) ou fonte(s) não entraram porque citam gente viva. Elas continuam no arquivo original.")
-        if r["lugares_encontrados"]:
-            print(f"  lugares citados ({len(r['lugares_encontrados'])}): ponha coordenadas em lugares.json se quiser o mapa.")
+        if args.para_arvore:
+            novos, sem = r["lugares_novos"], [l["nome"] for l in r["lugares_novos"] if l["lat"] is None]
+            if novos:
+                print(f"  lugares.json: entraram {len(novos)}, {len(novos) - len(sem)} já com a posição no mapa.")
+            if sem:
+                print(f"  sem a posição ({len(sem)}): {_alguns(sem)}. Falta o estado, é fora do Brasil ou não está na tabela. Ponha lat e lon em lugares.json se quiser no mapa.")
+            if r["lugares_no_texto"]:
+                print(f"  só no texto, porque não dizem a cidade ({len(r['lugares_no_texto'])}): {_alguns(r['lugares_no_texto'])}.")
+        elif r["lugares_encontrados"]:
+            print(f"  lugares citados: {len(r['lugares_encontrados'])}.")
     else:
         r = exportar(args.dados, args.saida, args.sem_vivos)
         print(f"Gravado {args.saida}: {r['pessoas']} pessoas, {r['familias']} famílias, {r['fontes']} fontes.")

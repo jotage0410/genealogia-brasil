@@ -43,7 +43,7 @@ Python 3.9 ou mais novo, sem instalar nada (a única exceção está marcada na 
 | `traduz.py` | O nome de batismo em italiano, alemão, polonês, ucraniano, espanhol, francês e latim, e o caminho de volta |
 | `orfaos.py` | Quem perdeu o pai ou a mãe antes dos 21 anos: de quem procurar inventário e tutela, em que ano e onde |
 | `parentesco.py` | Lê o grau da dispensa de casamento ("terceiro atingente ao segundo") e diz em que geração está o antepassado comum dos noivos |
-| `gedcom.py` | Importa arquivo `.ged` para `nomes.csv` e `arvore/dados/`, e exporta a árvore para GEDCOM 5.5.1 (com `--sem-vivos`). `verificar` relê o arquivo exportado e acusa restos de gente viva em notas, fontes e outros textos |
+| `gedcom.py` | Importa arquivo `.ged` para `nomes.csv` e `arvore/dados/`, com as cidades em `lugares.json`, e exporta a árvore para GEDCOM 5.5.1 (com `--sem-vivos`). `verificar` relê o arquivo exportado e acusa restos de gente viva em notas, fontes e outros textos |
 | `sobrenomes.py` | Os sobrenomes da árvore, com as grafias já vistas, e **quem é o mais antigo de cada um**: é onde a busca continua |
 | `mapa_kml.py` | Leva os lugares da família para o Google Earth ou o My Maps, em um arquivo `.kml`. Com `--sem-nomes`, só a conta |
 | `comparar.py` | Põe a sua árvore ao lado de outra (a do primo, a do MyHeritage): quem é a mesma pessoa, o que só a outra tem e onde as duas discordam |
@@ -58,7 +58,7 @@ Python 3.9 ou mais novo, sem instalar nada (a única exceção está marcada na 
 | `conversa.py` | Acha as lembranças da família na conversa exportada do WhatsApp, com os áudios e as fotos que vieram logo depois. Só grava a lista que você já viu. Se é o Claude que roda, as mensagens mostradas entram na conversa com ele |
 | `quem_e.py` | As fotos sem nome de `fotos/` viram uma página: a avó toca no rosto, diz quem é, e a resposta volta para a sua pasta. Mostra quais fotos entraram, para tirar as de gente viva antes de mandar. Não funciona no iPhone |
 | `confere.py` | Procura dado pessoal, link ou âncora quebrada e roteiro sem descrição antes de publicar aqui |
-| `planilha.py` | Começa a árvore por uma planilha do Excel ou `.csv`, uma linha por pessoa. Também cria o modelo em branco |
+| `planilha.py` | Começa a árvore por uma planilha do Excel ou `.csv`, uma linha por pessoa. Cidade com o estado, como "Campinas, SP", já entra no mapa. Também cria o modelo em branco |
 | `verificar_links.py` | Confere se os links externos em `fontes/` e `metodos/` ainda abrem, separando erro real de bloqueio a robôs |
 | `livro.py` | Faz da árvore um livro em A4 para imprimir ou salvar em PDF: capa, gerações, histórias, papéis e índice de nomes. Ficou pesado para mandar? `--fotos-max 1100` põe fotos menores |
 

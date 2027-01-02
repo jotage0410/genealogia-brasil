@@ -367,7 +367,7 @@ Em `irmaos_e_filhos`, a `relacao` pode ser "filha", "filho, provável", "filho, 
 ```
 
 - `regiao`: o estado, no Brasil, ou o país, fora dele. É por ela que o mapa junta as cidades.
-- `lat` e `lon`: a posição no mapa. Sul e oeste levam sinal de menos.
+- `lat` e `lon`: a posição no mapa. Sul e oeste levam sinal de menos. Não sabe? Deixe `null`: o lugar fica fora do Mapa, mas vale para a viagem, o pedido de certidão e as buscas. `gedcom.py` e `planilha.py` já preenchem as duas quando o arquivo traz a cidade com o estado.
 - `nota`: se tiver a palavra "aproximado", o mapa mostra o lugar com um círculo tracejado.
 - O Mapa só lê os campos `lugar` de `nasc`, `morte` e `fatos`. Lugar escrito só no texto da `historia` não aparece. Quando alguém que já morreu não tem lugar em nenhum desses campos, o programa avisa na tela quem ficou fora do Mapa.
 

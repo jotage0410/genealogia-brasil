@@ -954,6 +954,113 @@ class Privacidade(unittest.TestCase):
                     gedcom.exportar(dados, volta, hoje=HOJE)
                     self.assertIn(f"1 MARR\n2 DATE {data}\n", volta.read_text("utf-8"))
 
+    FAMILIA_COM_LUGARES = """0 HEAD
+0 @I1@ INDI
+1 NAME Clara /Jatobá/
+1 BIRT
+2 DATE 1995
+2 PLAC Curitiba, Paraná, Brasil
+1 FAMC @F1@
+0 @I2@ INDI
+1 NAME Bento /Jatobá/
+1 SEX M
+1 BIRT
+2 DATE ABT 1850
+2 PLAC Juiz de Fora, Minas Gerais, Brasil
+1 DEAT
+2 DATE 1920
+2 PLAC Campinas, SP
+1 FAMS @F1@
+0 @I3@ INDI
+1 NAME Rita /Curió/
+1 SEX F
+1 BIRT
+2 DATE 1860
+2 PLAC Vicenza, Vêneto, Itália
+1 DEAT
+2 DATE 1930
+2 PLAC Vila do Ipê
+1 FAMS @F1@
+0 @F1@ FAM
+1 HUSB @I2@
+1 WIFE @I3@
+1 CHIL @I1@
+1 MARR
+2 DATE 1891
+2 PLAC Campinas, São Paulo, Brazil
+0 TRLR
+"""
+
+    def test_lugar_entra_na_arvore_e_volta_na_exportacao(self):
+        dados, volta = self.pasta / "arvore" / "dados", self.pasta / "volta.ged"
+        r = self.importa(self.FAMILIA_COM_LUGARES, para_arvore=dados, raiz_id="@I1@")
+        texto = (dados / "lugares.json").read_text("utf-8")
+        fichas = {x["slug"]: x for x in json.loads(texto)["lugares"]}
+        _, bento, rita = json.loads((dados / "pessoas.json").read_text("utf-8"))["pessoas"]
+        onde = lambda x: (fichas[x["lugar"]]["nome"], fichas[x["lugar"]]["regiao"], fichas[x["lugar"]]["lat"] is not None)
+        self.assertEqual(onde(bento["nasc"]), ("Juiz de Fora", "Minas Gerais", True))
+        self.assertEqual(onde(bento["morte"]), ("Campinas", "São Paulo", True))
+        self.assertEqual(onde(rita["nasc"]), ("Vicenza, Vêneto", "Itália", False))
+        self.assertEqual(onde(rita["morte"]), ("Vila do Ipê", "", False))
+        # o fato leva o mesmo lugar, e "Campinas, SP" e "Campinas, São Paulo, Brazil" são uma ficha só
+        self.assertEqual([f["lugar"] for f in bento["fatos"]], [bento["nasc"]["lugar"], bento["morte"]["lugar"], bento["morte"]["lugar"]])
+        self.assertEqual(len(fichas), 4)
+        self.assertEqual(len(r["lugares_novos"]), 4)
+        self.assertNotIn("Curitiba", texto)  # Clara está viva
+        avisos = "\n".join(gedcom.exportar(dados, volta, hoje=HOJE)["avisos"])
+        self.assertIn("ficam fora do Mapa (2): Vicenza, Vêneto; Vila do Ipê", avisos)
+        self.assertNotIn("lugar sem ficha", avisos)
+        ged = volta.read_text("utf-8")
+        for linhas in ("2 DATE ABT 1850\n2 PLAC Juiz de Fora, Minas Gerais\n", "2 DATE 1920\n2 PLAC Campinas, São Paulo\n", "2 DATE 1860\n2 PLAC Vicenza, Vêneto, Itália\n",
+                       "2 DATE 1930\n2 PLAC Vila do Ipê\n", "1 MARR\n2 DATE 1891\n2 PLAC Campinas, São Paulo\n"):
+            self.assertIn(linhas, ged)
+
+    def test_ficha_do_lugar(self):
+        for texto, espera in (
+            ("Juiz de Fora, Minas Gerais, Brasil", ("Juiz de Fora", "Minas Gerais", True)),
+            ("Juiz de Fora,,MG,Brazil", ("Juiz de Fora", "Minas Gerais", True)),
+            ("Sarandira, Juiz de Fora, Minas Gerais, Brasil", ("Sarandira, Juiz de Fora", "Minas Gerais", True)),
+            ("São Paulo, São Paulo, Brasil", ("São Paulo", "São Paulo", True)),
+            ("Vila do Ipê, Bahia", ("Vila do Ipê", "Bahia", False)),  # não está na tabela
+            # sem o estado não há posição: a tabela tem Ipê no Rio Grande do Sul e mais de um Cedro
+            ("Vila do Ipê", ("Vila do Ipê", "", False)),
+            ("Cedro, Brasil", ("Cedro", "Brasil", False)),
+            ("São Paulo", ("São Paulo", "", False)),
+            ("Lisboa, Portugal", ("Lisboa", "Portugal", False)),
+            ("Paraná, Argentina", ("Paraná", "Argentina", False)),
+            ("Rovigo, RO, Italia", ("Rovigo, RO", "Italia", False)),
+            ("Paris, França", ("Paris", "França", False)),
+            ("Franca", ("Franca", "", False)),
+            # só o estado ou o país não diz a cidade
+            *((x, None) for x in ("Bahia, Brasil", "Minas Gerais", "MG", "Brasil", "Brazil", "Itália", "?", ", ,", "")),
+        ):
+            with self.subTest(texto=texto):
+                f = gedcom._ficha_do_lugar(texto)
+                self.assertEqual(f and (f["nome"], f["regiao"], f["lat"] is not None and f["lon"] is not None), espera)
+        self.assertIn("aproximado", gedcom._ficha_do_lugar("Fazenda do Curió, Juiz de Fora, MG")["nota"])
+
+    def test_lugares_que_a_pessoa_ja_tinha_ficam_como_estao(self):
+        dados = self.pasta / "arvore" / "dados"
+        dados.mkdir(parents=True)
+        minha = {"slug": "jf", "nome": "Juiz de Fora", "regiao": "MG", "lat": -21.5, "lon": -43.5, "nota": "a matriz"}
+        (dados / "lugares.json").write_text(json.dumps({"lugares": [minha], "fonte": "caderno"}), "utf-8")
+        self.importa(self.FAMILIA_COM_LUGARES, para_arvore=dados, raiz_id="@I1@")
+        d = json.loads((dados / "lugares.json").read_text("utf-8"))
+        self.assertEqual((d["lugares"][0], d["fonte"], len(d["lugares"])), (minha, "caderno", 4))
+        self.assertEqual(json.loads((dados / "pessoas.json").read_text("utf-8"))["pessoas"][1]["nasc"]["lugar"], "jf")
+        # de novo, com tudo já lá: nada repete
+        r = self.importa(self.FAMILIA_COM_LUGARES, para_arvore=dados, raiz_id="@I1@", substituir=True)
+        self.assertEqual((r["lugares_novos"], json.loads((dados / "lugares.json").read_text("utf-8"))), ([], d))
+
+    def test_lugares_json_quebrado_para_antes_de_gravar(self):
+        dados = self.pasta / "arvore" / "dados"
+        dados.mkdir(parents=True)
+        (dados / "lugares.json").write_text('{"lugares": [', "utf-8")
+        with self.assertRaisesRegex(ValueError, "lugares.json"):
+            self.importa(self.FAMILIA_COM_LUGARES, para_arvore=dados, para_nomes=self.pasta / "nomes.csv", raiz_id="@I1@")
+        self.assertEqual([x.name for x in dados.iterdir()], ["lugares.json"])
+        self.assertFalse((self.pasta / "nomes.csv").exists())
+
 
 class TesteVerificarVivos(unittest.TestCase):
     """Árvore inventada: Bento Jatobá e Rita Curió já morreram; a filha deles, Serena Jatobá, está viva."""
