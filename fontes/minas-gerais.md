@@ -572,6 +572,24 @@ Serve para quem acha, em São Paulo ou no Paraná, um antepassado "natural da Ca
 
 Testado em 01/01/2027: três batismos lidos na imagem. O volume de 1777 a 1789 foi passado só na transcrição, e o casamento procurado não apareceu. Dica de [ParksLorna](https://github.com/ParksLorna).
 
+### Aiuruoca: o livro de batismos de 1790 a 1808 vai por capela, e não por data
+Serve para não desistir cedo. O filme 004531686 do FamilySearch, grátis com conta, tem no item 2 os batismos de dezembro de 1780 a novembro de 1790, e no item 3 os de 1790 a 1808. No item 3, as primeiras páginas já são de 1797, e parece que os anos de antes se perderam. É que cada capela tem o seu bloco, com datas próprias:
+
+| Bloco, no item 3 | Anos | Imagens |
+|---|---|---|
+| Capela de Serranos | de 1797 em diante | perto das 10 a 19 |
+| Ermida do Livramento | 1794 a 1797 | perto das 46 a 57 |
+| Outros | por volta de 1800 em diante | depois da 62 |
+
+1. Olhe o nome da capela na margem, embaixo do nome da criança.
+2. Vá ao bloco da capela da família. Não sabe qual é? Passe por todos.
+3. Dá também para buscar por palavra: `https://www.familysearch.org/pt/search/full-text/results?q.text=SOBRENOME&q.groupName=004531686`.
+4. Não achou? Há outro caderno, da capela do Varador, de setembro de 1792 em diante: filme 004005694, item 7. Esse não apareceu na busca por palavra: folheie.
+
+Exemplo inventado: Rita Curió foi batizada na ermida do Livramento em 1796. Quem lê o começo do item 3 só vê 1797. Na imagem 50 estão os batismos da ermida.
+
+*Engana* porque a leitura automática troca "sete", "nove" e "cinco" no ano: confira na imagem. De 1791 a 1793, só vi o caderno do Varador, então o zero nesses anos não prova nada. Testado em 01/01/2027: abri umas 25 imagens do item 3, só para ver data e capela. O livro não foi lido inteiro.
+
 ### Passos: os livros da matriz, de 1835 a 1903
 Serve para achar o batismo quando a criança só aparece com o primeiro nome e a busca devolve o estado inteiro. A coleção da igreja de Minas, vista **por cidade**, tem de Passos 20 livros de batismo (1835 a 1901), 9 de casamento (1836 a 1902) e 8 de óbito (1836 a 1903), cada um com os anos no nome.
 
