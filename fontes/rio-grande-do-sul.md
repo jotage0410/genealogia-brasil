@@ -497,6 +497,18 @@ Exemplo inventado: o batismo de Rita Jatobá só diz os pais; o do irmão Simão
 
 *Engana* de três jeitos. O título do item 4 no site diz "1800 a 1864", mas há batismos de 1867 nele. Às vezes o padre só põe os avós paternos. E dois irmãos podem trazer nomes diferentes para a mesma avó: compare com outro papel. Lido na imagem em 28/12/2026: quatro páginas, de 1861 a 1871, com avós de sete famílias. Em dois batismos, de 1873 e 1879, o índice não mostra avós; não abri a imagem deles. Dica de [math251](https://github.com/math251), no [PR 163](https://github.com/jotage0410/genealogia-brasil/pull/163).
 
+### Santa Cruz do Sul: batismos da capela, de 1862, que estão no livro de Rio Pardo
+Serve para o filho de colono nascido em 1862 que não aparece no livro de batismos de Santa Cruz. O vigário de Rio Pardo batizou na capela de Santa Cruz no fim de outubro de 1862 e escreveu os assentos no livro dele. Procure também quem morava no caminho entre as duas.
+
+1. Com a conta grátis, abra no FamilySearch o [filme 004634195](https://www.familysearch.org/search/film/004634195), batismos de Rio Pardo, e digite 828 no número da imagem. No alto da folha está escrito "S.ª Cruz".
+2. Leia da 828 à 834, uma a uma. O termo diz "na Capella de Santa Cruz baptisei". O nome da criança está na margem.
+3. Não há avós na maioria: o termo traz os pais, de onde eram e os padrinhos. Para os avós, procure os irmãos nos [batismos de Santa Cruz](#santa-cruz-do-sul-batismos-que-dizem-os-quatro-avós).
+4. O padre escreveu o sobrenome alemão de ouvido. Leia em voz alta, e confira pelos pais, pelo dia do nascimento e pelos padrinhos.
+
+Exemplo inventado: Bento Jatobá nasceu em 1862 perto de Santa Cruz e não está no livro de lá. No de Rio Pardo está "na Capella de Santa Cruz baptisei a Bento, filho legitimo de Simão Jotobar". Jotobar é Jatobá, como o padre ouviu.
+
+*Engana* de três jeitos. O índice do site mostra Rio Pardo como lugar, e parece que a família morava lá. O índice também erra o ano: a imagem 656 é de 1860 e aparece como 1870. E faltam anos: na lista de batismos da paróquia de Rio Pardo, três outros volumes, de 1867 a 1873, de 1857 a 1879 e de 1871 a 1888, abriram com "Imagem com restrição" na primeira imagem. Testado em 02/01/2027, na imagem: da 828 à 834 uma a uma, e da 835 à 886, que vai até o fim de 1863, com leitura rápida, sem outro batismo na capela. Da 806 à 827, que são os meses de antes, abri só seis imagens, e da 808 à 810 estão com restrição: pode haver outros batismos da capela ali.
+
 ### São Jerônimo e Triunfo: batismos, casamentos e óbitos da igreja, e em que imagem está cada época
 Serve para subir do século 19 ao 18 no baixo Jacuí. Há batismos que dizem os pais, os quatro avós e de onde cada avô vinha. São livros longos do FamilySearch, com conta grátis, e a tabela poupa folhear.
 
