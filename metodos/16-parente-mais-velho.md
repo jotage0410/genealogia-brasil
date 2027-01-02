@@ -46,6 +46,18 @@ Exemplo inventado: ninguém achava os pais de Zeca Sabiá. O certificado dele, d
 
 *Engana* de dois jeitos. A data pode diferir da do registro civil. E o nome da mãe pode vir em outra forma. Testado em 30/12/2026 com um certificado de 3ª categoria. Dica de [bruschu](https://github.com/bruschu).
 
+### A foto prometida não chegou
+Serve para a pesquisa não parar à espera de uma gaveta. Muita gente diz que vai procurar a certidão e não manda.
+
+1. Agradeça e não cobre.
+2. Anote quem ficou de procurar o quê, com o dia.
+3. Siga no mesmo dia por outro caminho: o índice, o registro de um irmão, o pedido ao cartório.
+4. Volte ao assunto outro dia, com um achado para contar.
+
+Exemplo inventado: tia Zilda ficou de procurar a certidão de Bento Jatobá. Enquanto isso, o casamento de um irmão dele deu os pais dos dois. A certidão, se vier, confirma.
+
+*Engana* quando o papel só existe naquela casa, como carta ou certificado de reservista. Aí vale se oferecer para ir lá e fotografar junto. Visto em dezembro de 2026, numa pesquisa: muita foto prometida não chegou. A ida até a casa não testamos.
+
 ## Cruzar cada lembrança com um papel
 
 | Se ele disser | Procure | O que o papel pode dar |
