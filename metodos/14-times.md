@@ -43,6 +43,21 @@ Testado em 29/12/2026, uma vez: a segunda pesquisa apontou um conflito entre um 
 
 Quando engana: gasta o dobro. Use em passo travado ou que muda muita coisa. Dica de [virgiliojr94](https://github.com/virgiliojr94).
 
+## O que você conta ao time também precisa de fonte
+Serve para um erro seu não virar verdade para todo mundo. O agente novo não viu a pesquisa: o que está no pedido, ele toma como certo e constrói em cima.
+
+1. Cada fato do pedido leva a fonte e o nível: "casou em 1875, lido na imagem, provado", ou "pai Simão, só no índice, pista".
+2. Não lembra de onde veio? Escreva "a conferir".
+3. Não escreva "isso já está decidido" nem "não volte atrás". Diga o que já foi lido, para ninguém repetir o trabalho, e deixe a conclusão aberta.
+4. Peça que ele avise, com o link, se achar papel que desminta um fato do pedido.
+5. Desmentiu? Corrija o dossiê antes de lançar o próximo time.
+
+Exemplo inventado: o pedido diz "Rita Curió nasceu em Cedro", sem fonte. O time varre Cedro e não acha nada. Com a fonte ao lado, "Cedro, só no índice", ele abriria primeiro a imagem, que diz Vila do Ipê.
+
+Quando engana: fonte escrita não quer dizer fonte certa. Passo que segura muita gente pede a imagem aberta de novo (roteiro `conferir`). E pedido comprido demais se perde: leve só os fatos de que aquele time precisa.
+
+Visto em dezembro de 2026, numa pesquisa com vários agentes: um pedido que dizia "não volte atrás" congelou três dados errados.
+
 ## O arquivo do time
 Resumo curto no topo. Depois: achados com link e citação curta, propostas com nível, o que pesa contra, onde ainda procurar, buscas sem resultado, portas que a pessoa abre, dicas de método sem nome de ninguém.
 
