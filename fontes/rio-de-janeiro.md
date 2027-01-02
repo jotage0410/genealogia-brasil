@@ -523,6 +523,30 @@ Exemplo inventado: Bento Jatobá morreu em Nova Friburgo em 1898. No "Índice de
 
 Testado em 01/01/2027: os índices de óbito de Nova Friburgo de 1889 a 1901, as 130 imagens de 1901-1902 e os quatro livros de óbito de Duas Barras, de 1889 a 1901, lidos inteiros.
 
+### Sumidouro: procure por Paquequer, e um casamento que o índice chama de óbito
+Sumidouro já foi a freguesia de Nossa Senhora da Conceição do Paquequer, e os livros do cartório continuam com esse nome depois de 1890, quando virou município. O dono do lugar também muda: o IBGE põe a freguesia em Nova Friburgo, mas um registro de 1889 diz "termo do Carmo", comarca de Cantagalo. Em 1901 já é "termo de Sumidouro", comarca de Nova Friburgo. Procure pelos dois nomes, e também em Nova Friburgo, Carmo e Cantagalo.
+
+Livros do cartório que abri no FamilySearch, com conta grátis, na coleção do registro civil do Rio:
+
+| Filme | O que é |
+|---|---|
+| 004365665, item 7 | nascimentos, 1889 e 1890 |
+| 004366676, item 9 | casamentos, maio de 1894 a maio de 1902 |
+| 004365586, item 6 | nascimentos, 1908 a 1910. Há gente nascida dez anos antes |
+| 004365586, item 7 | nascimentos, 1910 e 1911 |
+
+**O casamento sumiu? Procure como óbito.** Um casamento de 1901 desse livro está no índice como "Death Registration", com a data do casamento no lugar da morte.
+
+1. A busca por casamento deu zero. Procure o casal como óbito.
+2. Desconfie quando o "óbito" traz os pais dos dois, e a mesma data para marido e mulher.
+3. Abra a imagem. O assento diz se é casamento.
+
+Exemplo inventado: Bento Jatobá e Rita Curió aparecem como mortos em 9 de maio de 1900. Na imagem, foi o dia em que casaram. Os filhos nasceram depois.
+
+**Leia o nascimento do irmão até o fim.** Um de 1889 trazia a lista dos filhos anteriores do casal, com dia, mês e ano de cada um.
+
+*Engana* porque óbito de casado também traz o nome do cônjuge. O que não é comum é trazer os pais dele. Testado em 01/01/2027: li na imagem um casamento e dois nascimentos, e na transcrição mais três. Não li nenhum livro inteiro. Não sei quantas linhas do índice têm o erro. Dica de [rodrigoleonessa](https://github.com/rodrigoleonessa).
+
 ## Presencial
 
 **Arquivo Nacional**, na Praça da República, Rio de Janeiro ([gov.br/arquivonacional/pt-br](https://www.gov.br/arquivonacional/pt-br), página abriu em 27/12/2026). Guarda inventários antigos da Corte, livros de notas da capital, processos de estrangeiros e registros de entrada no porto do Rio.
