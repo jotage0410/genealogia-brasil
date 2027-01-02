@@ -316,6 +316,19 @@ Exemplo inventado: o casamento de Clara Sabiá sumiu. No batismo de uma vizinha,
 
 *Engana* porque pode haver duas moças de mesmo nome na freguesia, e o assento costuma dar só o pai: a mãe fica por provar. Testado em 01/01/2027, em um caso do século 18, com o assento lido na imagem.
 
+## Compadres cruzados: quem eram os irmãos da viúva
+Serve para achar os pais de uma mulher quando o casamento dela só diz "viúva de Fulano" e não cita pai nem mãe. Dois casais que batizam o filho um do outro costumam ser parentes. Num deles pode estar a irmã ou o irmão dela, com os pais escritos.
+
+1. Anote as testemunhas do casamento da viúva e os padrinhos dos primeiros filhos que ela teve com o segundo marido.
+2. Algum casal se repete? Procure o casamento desse casal. Ali a mulher, ou o homem, costuma ter pai e mãe escritos.
+3. Procure os batismos dos filhos desse casal e veja os padrinhos. São a viúva e o marido dela? Então os dois casais são compadres cruzados.
+4. Veja se a mulher do casal veio da mesma freguesia da viúva. O casamento costuma dizer "natural da freguesia de".
+5. Vá à freguesia de origem e procure o **primeiro** casamento da viúva, agora com o nome dos pais que você tem.
+
+Exemplo inventado: Rita Curió, viúva, casa em 1870, e o papel não diz os pais. A testemunha é Bento Jatobá. Em 1871, Bento e a mulher, Ana Imbuia, são padrinhos da filha da Rita. Em 1872, Rita é madrinha da filha deles. O casamento de Ana diz que ela é filha de Simão Imbuia, da mesma vila da Rita. Lá está o primeiro casamento da Rita, filha de Simão Imbuia.
+
+*Engana* porque compadre também é vizinho, patrão ou amigo: sozinho, é **pista**. Fica forte com a mesma freguesia de origem, o casamento de solteira e o pai dela como padrinho de um neto. Dá **provável**, e não provado. O segundo nome da mulher muda de um papel para outro, "de Jesus" num, "da Conceição" noutro. E o índice pode pôr o primeiro marido como se fosse o pai dela: confira na imagem. Testado em 01/01/2027, em um caso do século 19 no Nordeste: os papéis se encaixaram, e o primeiro casamento da viúva apareceu com o mesmo pai e a mesma mãe.
+
 ## O zero
 "Não achei" só vale com a lista do que foi procurado: palavras, grafias, anos e livros. Teste a busca com um registro que você sabe que existe, **no mesmo livro ou filme**, incluindo as letras trocáveis (`B`/`P`, `C`/`K`, `F`/`V`). Número de filme digitado errado também dá zero, e a tela é igual. Conte quantos registros de um sobrenome comum há naquele ano: sem cobertura, a ausência não diz nada. **Amostra não é varredura:** folhear páginas soltas (uma a cada cinco, por exemplo) e não achar nada não prova ausência; anote sempre como amostra no diário.
 
