@@ -119,6 +119,30 @@ Exemplo inventado: Bento Jatobá nasceu em Vieira de Leiria em 1905. Abra os bat
 
 *Engana* porque o número da imagem não é o do assento: o arquivo pode juntar o original e a cópia, fora de ordem. E até 1917 a Marinha Grande era do concelho de Leiria: o papel traz o concelho da época. Testado em 31/12/2026: um livro de batismos de 1909 da Marinha Grande, fechado no FamilySearch, abriu e foi lido.
 
+### Vinhais: os livros que abrem de casa, e o buraco de 1848
+Serve para ir direto ao livro certo de Vinhais, no distrito de Bragança, e para não concluir que alguém não foi batizado ali. Os livros são do Arquivo Distrital de Bragança e abrem no Digitarq, grátis e sem login. A lista completa está no [tombo.pt](https://tombo.pt/f/vnh35). Abri estes:
+
+| Livro | Código | Anos |
+|---|---|---|
+| [Batismos de São Facundo](https://digitarq.arquivos.pt/fileViewer/c5e9e90c86d94c69adbc4fe44d7af30f?isRepresentation=false) | PT/ADBGC/PRQ/VNH35/001/00010 | 1838 a 1859 |
+| [Batismos](https://digitarq.arquivos.pt/fileViewer/e52986f82f8e4b688caf08153344f3b7?isRepresentation=false) | VNH35/001/00023 | 1865 |
+| [Batismos](https://digitarq.arquivos.pt/fileViewer/4ee4a31e718443928a63d8924cb99c0a?isRepresentation=false) | VNH35/001/00048 | 1886 |
+| [Batismos](https://digitarq.arquivos.pt/fileViewer/cc33de3262024a6e9551b3cb21944748?isRepresentation=false) | VNH35/001/00056 | 1890 |
+| [Casamentos](https://digitarq.arquivos.pt/fileViewer/ecad143222df481f9b1c6a18289c04c5?isRepresentation=false) | VNH35/002/00015 | 1870 |
+| [Casamentos](https://digitarq.arquivos.pt/fileViewer/77d467c5cad441d59d2e7a8a99c973b9?isRepresentation=false) | VNH35/002/00030 | 1885 |
+
+1. No tombo.pt, escolha o ano. De 1860 em diante, cada ano costuma ser um livro.
+2. Corra as margens: ali vêm o nome da criança e o bairro, como "Eiró" ou "Campo".
+3. Abra o assento. Ele costuma dar os quatro avós. A margem pode trazer com quem a pessoa casou e quando morreu.
+
+**As folhas 96 e 97 do livro de 1838 a 1859 não foram fotografadas.** São de setembro a dezembro de 1848. Quem nasceu nesses meses não aparece, e isso não prova nada: peça ao Arquivo Distrital de Bragança.
+
+**Dois livros de casamentos de antes de 1860 são de outros lugares.** Estão na lista de Vinhais, mas um é de Rio de Fornos e o outro, de Moaz. Não achei o de São Facundo.
+
+Exemplo inventado: Bento Jatobá nasceu no fim de 1848, filho de um casal do Eiró. Os irmãos estão todos no livro, e ele não. A falta é das folhas, e não dele.
+
+*Engana* porque nem toda imagem abre: no livro de 1890, a 21 ficou cinza. Testado de 31/12/2026 a 02/01/2027: li inteiro o livro de 1838 a 1859, as margens dos de 1865 e 1886, e partes dos outros. Dica de [rodrigoleonessa](https://github.com/rodrigoleonessa).
+
 ## Fontes e créditos
 
 Seleção a partir do [diretório de danmunz](https://gist.github.com/danmunz/85b7725536aed8730d5b7f25018d78c2/d9f8a81a595d7141c19dbc19c9978a19e7c2e9cf). O [arquivo de origem](https://gist.githubusercontent.com/danmunz/85b7725536aed8730d5b7f25018d78c2/raw/d9f8a81a595d7141c19dbc19c9978a19e7c2e9cf/genealogy-sources-by-country.json) indica os créditos de cada entrada. As orientações e os testes de acesso são desta contribuição.
