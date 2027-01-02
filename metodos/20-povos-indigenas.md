@@ -24,6 +24,19 @@ No século 18, após o **[Diretório dos Índios](https://www2.senado.leg.br/bds
 | **Inventários e testamentos** | No período colonial (especialmente em São Paulo e no Norte), indígenas "administrados" apareciam listados nos inventários de fazendeiros ao lado de bens e herdeiros | Busque nos inventários da comarca onde a família vivia ([inventários e escrituras](08-inventarios-e-escrituras.md)) |
 | **Relatórios de presidentes de província**, na [Memória Estatística do Brasil](https://archive.org/details/memoriaestatisticadobrasil) | Seção "Catequese e civilização dos índios": lista diretores de aldeia, nomes de aldeamentos ativos, população aproximada e mudanças de local | Grátis em PDF; rode `ferramentas/pdf_texto.py` e `ferramentas/buscar_texto.py` pelo nome da região |
 
+## "Gente forra" e "peças forras" nos inventários paulistas
+Nos inventários de São Paulo dos anos 1600, depois dos bens, costuma vir uma lista com o título "Gente forra" ou "Peças forras". Quase sempre são **indígenas**, e não africanos libertos. "Forro" queria dizer livre no papel, mas a família do morto repartia essas pessoas entre os herdeiros. Serve para achar casais, filhos e às vezes o povo.
+
+1. Abra os [Inventários e Testamentos](../fontes/sao-paulo.md#inventários-e-testamentos-um-nome-em-todos-os-volumes-de-uma-vez) e procure "forra", "forras", "gentio da terra", "negra da terra", "carijó" e "tememinó".
+2. Copie a lista como está: casal, filhos, idade e povo, quando o papel diz.
+3. Veja se há preço. Pessoa com preço vinha na lista de escravizados. A "gente forra" vinha sem preço.
+4. Leia a "Partilha da gente forra". Ela diz com que herdeiro cada casal ficou.
+5. Procure o inventário desse herdeiro, anos depois. A mesma gente pode estar lá.
+
+Exemplo inventado: no inventário de Bento Jatobá, de 1645, estão "Tomé e sua mulher Luzia, com um filho". Na partilha, os três vão para a filha Rita. No inventário dela, de 1660, aparece o filho, já casado.
+
+*Engana:* só há o primeiro nome, de batismo. A mesma casa podia ter africanos e indígenas, e havia casais dos dois. O nome do povo é o que o escrivão escreveu. Testado em 02/01/2027, no texto dos volumes 1, 3 e 14: os títulos estão nos três, e a partilha, nos volumes 3 e 14. Dica de [rafaelss95](https://github.com/rafaelss95).
+
 ## Caminho prático
 
 1. **Suba com os papéis comuns** (certidões civis, casamentos, óbitos e batismos) até chegar à geração mencionada pela família. Nunca pule gerações para ligar direto a um aldeamento famoso.
