@@ -2425,6 +2425,21 @@ A coleção é "República Tcheca, Livros de Igreja, 1552-1981", no [FamilySearc
 - Zero na busca não quer dizer que o batismo não existe: não testei quanto de cada paróquia está no índice.
 
 Testado em 30/12/2026, com uma família da Boêmia: vieram o batismo, um casamento e irmãos. As duas imagens que abri, o batismo e o casamento, apareceram em casa, só com a conta grátis.
+### Império Austro-Húngaro: o soldado ferido, morto ou preso, de 1914 a 1918
+Serve para quem era súdito austro-húngaro na Primeira Guerra (Boêmia, Áustria, Galícia, Hungria e vizinhos) e some dos papéis nesses anos. A lista de baixas, *Verlustliste*, dá o ano em que o soldado nasceu, o município da família e o regimento. Se ele caiu prisioneiro, pode dar o lugar da prisão.
+
+O índice é do grupo alemão CompGen, grátis. A busca e a imagem abriram sem conta.
+
+1. Abra a [busca das listas de baixas da Áustria-Hungria](https://des.genealogy.net/ou1wk/search).
+2. Ponha o sobrenome em *Last name*, o primeiro nome em *First name* e o ano em *Geburtsjahr*. Use a forma alemã do nome. Clique em *Search*.
+3. Compare o município (*Heimatort*) e o distrito (*Bezirk*) com os da família.
+4. Abra o resultado. A página impressa aparece com a linha do soldado. Leia na imagem: *kriegsgef.* quer dizer prisioneiro de guerra, *verw.* é ferido e *tot* é morto.
+5. Repita sem o primeiro nome, só com o sobrenome e o *Heimatort*. Podem aparecer irmãos e primos.
+
+Exemplo inventado: Josef Jatobá, nascido em 1888 numa aldeia da Boêmia, chega ao Brasil em 1923 vindo da Rússia. A lista de 1916 traz um Josef Jatobá, de 1888, do mesmo município, preso na Rússia. Isso explicaria a viagem, e falta um papel que ligue os dois.
+
+*Engana* porque nome e ano iguais não bastam: o sobrenome comum tem vários soldados. O *Heimatort* é o município onde a família tinha direito de morar, e pode não ser onde ele nasceu. O mesmo homem pode estar em mais de uma lista. Quem não foi ferido, morto nem preso não aparece, e não testei quanto das listas já está no índice. Testado em 2/1/2027: a busca por nome e ano trouxe resultados, e a página aberta confere com o índice. O parentesco com o soldado achado ficou em aberto. Dica de [asrfischer](https://github.com/asrfischer).
+
 ### Europa Central e Oriental: ofício e endereço, no Genealogy Indexer
 Serve para saber em que cidade a pessoa vivia, com que ofício e em que rua. O [Genealogy Indexer](https://genealogyindexer.org/) lê o texto de anuários de endereços e de comércio, listas militares, livros de memória de comunidades judaicas e relatórios de escola. Em 30/12/2026 a página anunciava 2,2 milhões de páginas de 3.724 anuários. É grátis e sem cadastro.
 
