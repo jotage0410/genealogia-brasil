@@ -90,6 +90,21 @@ Exemplo inventado: Bento Jatobá aparece na lista do Rio Negro com casa de negó
 
 **Quando engana:** só traz quem pagava imposto. Lavrador pobre e vaqueiro não aparecem, e não achar não quer dizer que a pessoa não morava ali. Testado em 30/12/2026: abrimos oito páginas, pela transcrição.
 
+### Teófilo Otoni: o catálogo dá zero, mas há 123 conjuntos de processos em Imagens
+
+Serve para subir gerações na região do Mucuri antes de 1923, e para não perder tempo procurando ali nascimento do século 20.
+
+A busca no [Catálogo](https://www.familysearch.org/pt/search/catalog) do FamilySearch, por lugar ou por palavra, não acha nada de Teófilo Otoni. Em [Imagens, Teófilo Otoni](https://www.familysearch.org/pt/records/images/search-results?place=3056134) há 123 conjuntos da justiça local, de 1881 a 1923: inventários, arrolamentos de bens, tutelas, testamentos, petições, alguns casamentos e papéis de alforria de pessoas escravizadas. Não há livro de cartório nem de igreja dos anos 1950.
+
+1. Entre na conta grátis e abra [Imagens](https://www.familysearch.org/pt/records/images/).
+2. No campo do lugar, escreva "Teófilo Otoni" e escolha o município, e não o cemitério ou a igreja com o mesmo nome. Ou use direto o link acima.
+3. São 3 páginas de resultados. A coluna do tipo diz o que é cada conjunto, e a da data, o ano.
+4. Abra o conjunto e folheie: não há índice de nomes.
+
+Exemplo inventado: Bento Jatobá morreu em Teófilo Otoni em 1915. O inventário dele está num dos conjuntos de "Inventários" daquele ano e dá a viúva, Rita Curió, e os filhos com as idades.
+
+*Engana* porque nada ali tem índice de nomes, e quem nasceu ou morreu depois de 1923 não aparece. Testado em 02/01/2027: li as 3 páginas da lista. O mais recente era de 1923. Procurei livros de 1951 e não havia.
+
 ### Donos de terra de 1920: o volume e a página de cada município
 Os quatro PDFs têm de 70 a 120 MB. Com esta lista você abre só o certo, e lê o município inteiro quando a busca por nome falha.
 
