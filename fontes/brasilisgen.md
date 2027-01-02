@@ -127,7 +127,7 @@ Exemplo inventado: a pasta de batismos da Vila do Ipê acaba na imagem 1293, e a
 | Quixeramobim | inventários (índice, relação ou livro) (1722 a 1949), processos de inventário ou testamento (1844 a 1858), terras (1855 a 1857) |
 | Redenção | inventários (índice, relação ou livro), outros documentos (1863 a 1940), casamentos (1890 a 1939). [A lista de noivos fica escondida](#redenção-a-lista-de-noivos-escondida-nos-autos-do-cartório) |
 | Reriutaba | inventários (índice, relação ou livro) |
-| Russas | inventários (índice, relação ou livro) (1719 a 1970), terras (1855), batismos (1730 a 1951), casamentos (1742 a 1955), óbitos (1737 a 1973), Guarda Nacional (1851 a 1891), outros documentos (1761 a 1764), livros e textos sobre o lugar. [O que há em cada pasta](#russas-ce-o-que-há-de-verdade-em-cada-pasta) |
+| Russas | inventários (índice, relação ou livro) (1719 a 1970), terras (1855, também [transcritas em livro](ceara.md#russas-no-brasilisgen-os-registros-de-terras-de-1855-a-1857-em-livro-com-índice)), batismos (1730 a 1951), casamentos (1742 a 1955), óbitos (1737 a 1973), Guarda Nacional (1851 a 1891), outros documentos (1761 a 1764), livros e textos sobre o lugar. [O que há em cada pasta](#russas-ce-o-que-há-de-verdade-em-cada-pasta) |
 | Saboeiro | inventários (índice, relação ou livro) (1772 a 1943), processos de inventário ou testamento (1912), nascimentos (1889 a 1937), eleitores e censo (1897), livros e textos sobre o lugar |
 | Santa Quitéria | terras (1855 a 1858), Guarda Nacional (1852), livros e textos sobre o lugar |
 | Santana do Acaraú | inventários (índice, relação ou livro) (1891 a 1940), processos de inventário ou testamento (1861 a 1882), terras (1856 a 1859), livros e textos sobre o lugar |

@@ -194,6 +194,19 @@ Exemplo inventado: Bento Jatobá nasceu nas Russas por volta de 1832 e não est�
 
 *Engana* de três jeitos. O título diz 1828, mas há batismos de 1827, e as datas vêm fora de ordem. Há fotos repetidas da mesma página, que parecem páginas novas. E há páginas com estrago de água, que só dá para ler em parte. Testado em 01/01/2027: as fotos 1 a 37, de 1827 a 1836, foram lidas na imagem, e cada entrada conferida trazia nome, pais, padrinhos e data.
 
+### Russas no BrasilisGen: os registros de terras de 1855 a 1857 em livro, com índice
+Os registros de terra das freguesias das Russas e de São Bernardo, feitos pelo vigário de 1855 a 1857, foram transcritos no livro *Russas: Sítios e Fazendas 1855*, de Limério Moreira da Rocha (Recife, 2017), com 438 páginas. O [PDF](https://drive.google.com/file/d/1g3gSSdrHZkghr99QOGjal6aTXtFaCjz_/view) está no BrasilisGen, grátis e sem login, na pasta da cidade, em Registros de Terras. Na mesma pasta estão as fotos do livro original, "Freguesia de S. Bernardo - Registro de terras (1855)", volumes 1 e 2. Cada registro diz o dono, o sítio, o riacho, como a terra veio (herança, compra, meação) e os vizinhos de cada lado. Serve para saber se a família tinha terra ali, onde, de quem herdou e quem eram os vizinhos, que muitas vezes eram parentes. Serve também para ver que a família já não estava ali nessa época.
+
+1. Abra o PDF no Drive. Não precisa baixar: o PDF tem texto, e o leitor acha palavras.
+2. Vá às últimas páginas. Lá estão o índice de pessoas e o de sítios, com o número da página.
+3. O número do índice é o que vem impresso no alto da página do livro, não o do leitor do Drive.
+4. Leia o registro inteiro. "Por herança de seus falecidos pais" às vezes traz o nome dos pais. Anote os vizinhos.
+5. Para a prova, confira o mesmo registro nas fotos do livro original.
+
+Exemplo inventado: Bento Jatobá declara em 1856 "10 braças no Sítio Pedra Branca, riacho Quixeré, por herança de seus falecidos pais Simão Jatobá e Rita Curió". O registro dá os pais, e os vizinhos de cima e de baixo podem ser irmãos dele.
+
+*Engana* de quatro jeitos. É uma transcrição moderna e pode ter erro de leitura. O índice deixa de fora quem só aparece como vizinho, então busque também no texto. Quem não tinha terra, ou não registrou, não aparece. E o leitor do Drive carrega as páginas aos poucos: role até o fim antes de concluir que um nome não está. Testado em 02/01/2027: o texto do livro inteiro e o índice de nomes foram lidos pelo Drive. Os registros traziam herança de pais falecidos e vizinhos. A família procurada não estava, e outras famílias da mesma região estavam.
+
 ### Aracati no BrasilisGen: casamentos pela margem, e o buraco nos óbitos
 Os livros da matriz de Aracati estão fotografados no BrasilisGen, grátis e sem login. Não há índice, mas nos casamentos o nome dos noivos está escrito na margem. Serve para achar um casamento lendo só essa coluna, sem ler o texto.
 
