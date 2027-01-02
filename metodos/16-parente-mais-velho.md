@@ -59,6 +59,7 @@ Exemplo inventado: ninguém achava os pais de Zeca Sabiá. O certificado dele, d
 | "Tinha uma loja, uma fazenda" | Almanaque, inventário, escritura, recenseamento rural de 1920 | Sócio, herdeiros, vizinhos |
 | "Veio de outro estado, de outro país" | Lista de passageiros, passaporte, naturalização | Idade, origem, companheiros de viagem |
 | "Morreu novo" | Óbito, na igreja e no cartório, dez anos para cada lado | Pais, idade, causa, quem declarou |
+| "Morreu lá por 1960" | Óbito, do ano lembrado para fora, até cinco anos para cada lado, também no distrito vizinho | A data certa, os pais, o cônjuge e os filhos |
 | "Casou duas vezes" | Os dois casamentos. O segundo cita o cônjuge morto | Pais, e a data-limite da primeira morte |
 | "Todo mundo chamava de Nenê" | Irmãos com os mesmos pais, um por um | O nome de verdade |
 | "O sobrenome era outro" | Batismo dos filhos mais velhos, nas grafias antigas | A forma original |
@@ -66,6 +67,18 @@ Exemplo inventado: ninguém achava os pais de Zeca Sabiá. O certificado dele, d
 | "Foi criado pela madrinha" | Batismo, com os pais de sangue. Testamento e inventário de quem criou | Os dois casais, cada um no seu papel |
 
 Cada resultado volta para o lado da frase: **confirmado**, **não bate** ou **sem papel ainda**.
+
+### O ano lembrado é o meio da busca, não o fim
+Serve para não desistir cedo quando a família diz "foi lá por 1960" e o livro daquele ano não traz ninguém.
+
+1. Comece no ano lembrado e vá abrindo: um ano para cada lado, depois dois, até cinco.
+2. Não veio? Repita no distrito vizinho e na cidade do hospital, antes de ir mais longe no tempo.
+3. Procure o que prende a data: "foi antes do casamento da Clara?", "o Tomé já tinha nascido?". O casamento de um filho também ajuda, quando diz se o pai já tinha morrido.
+4. Anote no diário os anos e os lugares que leu. "Não está em 1960" é diferente de "não achei".
+
+Exemplo inventado: a família lembra que Bento Jatobá morreu "lá por 1960", na Vila do Ipê. Os livros de 1959 a 1961 não trazem nada. O óbito está em 1962, em Cedro, onde ficava o hospital.
+
+*Engana* porque nem toda lembrança tem a mesma folga: "no ano da Copa" é mais firme do que "lá por 1960", e de quem morreu antes de o parente nascer a diferença pode passar de cinco anos. Visto em dezembro de 2026, num caso: foram lidos o ano lembrado, o de antes e o de depois, sem achar. O óbito estava dois anos depois do lembrado, em outro distrito.
 
 ## O valor da lembrança
 - É pista forte, não prova. Sem papel, a ligação entra como "memória da família".
