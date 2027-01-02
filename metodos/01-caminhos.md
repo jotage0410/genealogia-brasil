@@ -12,9 +12,9 @@ Os caminhos de 72 em diante estão na ordem em que chegaram. Esta tabela junta t
 | **Óbito** que não aparece, ou sem data | 46, 47, 51, 55, 56, 76, 93, 112, 115, 118, 131, 139, 146, 147, 181 |
 | **Casamento** que não aparece | 7, 36, 113, 115, 118, 119, 132, 140, 143, 147, 151, 155, 160, 165, 170, 173 |
 | **Nascimento ou batismo** que não aparece | 57, 58, 111, 133, 138, 141, 153, 154, 159, 163, 166, 170 |
-| Não sei quem são **os pais** | 10, 11, 14, 42, 45, 88, 111, 124, 125, 148, 149, 168, 169, 174, 180 |
-| **Viúvo**, viúva, segundo casamento | 7, 149, 175 |
-| **Padrinho**, testemunha, compadre, vizinho | 13, 34, 37, 43, 84, 86, 88, 121, 139, 145, 175, 180 |
+| Não sei quem são **os pais** | 10, 11, 14, 42, 45, 88, 111, 124, 125, 148, 149, 168, 169, 174, 180, 182 |
+| **Viúvo**, viúva, segundo casamento | 7, 149, 175, 182 |
+| **Padrinho**, testemunha, compadre, vizinho | 13, 34, 37, 43, 84, 86, 88, 121, 139, 145, 175, 180, 182 |
 | **Mulher** que muda de nome | 9, 44, 60, 160 |
 | Dois com **o mesmo nome** | 29, 38, 39, 59, 85, 86, 87, 110, 135, 173 |
 | **Nome escrito errado** ou trocado | 5, 43, 54, 82, 85, 116, 133, 144, 148, 153, 161, 165 |
@@ -253,5 +253,7 @@ Tem uma ideia nova? Leia antes os caminhos da linha dela: o mesmo pode estar esc
 180. O óbito de alguém muito velho, declarado por um filho ou neto, dá uns pais que não batem com o casamento? Quem declara pode ter dado como pais os **padrinhos** que criaram a pessoa ou cujo sobrenome ela usava. Ler as duas margens do óbito na imagem, atrás de "retificação", "autos de retificação" ou "e não como consta do mesmo termo": o índice costuma guardar só os pais do termo, e não a correção. Comparar com o casamento, onde a própria pessoa disse os pais décadas antes. Depois ir ao batismo e ler os padrinhos: se o casal do óbito aparece ali como padrinho, está explicado. Filho ou filha natural de pai estrangeiro costuma ter o sobrenome do pai mal lido no índice: buscar só pelo primeiro nome da criança, com o nome e o sobrenome da mãe e um intervalo de anos de nascimento (o site pede algum sobrenome, e o da mãe serve). Exemplo inventado: o óbito de Rita, de 1930, declarado pelo filho, dá como pais Bento Jatobá e Ana Curió; na margem, um juiz corrige para Pedro Sabiá e Joana Ipê; o casamento de Rita, de 1870, diz Sabiá e Ipê; o batismo, de 1850, mostra Bento Jatobá e Ana Curió como padrinhos. Engana porque nem sempre houve retificação, o padrinho também pode ser parente de sangue (avô, tio) e o índice pode ter errado também a idade e o ano. Testado em 01/01/2027, no FamilySearch, num óbito dos anos 1930 com retificação na margem, num casamento e num batismo do século 19: a busca pelo sobrenome do pai, com curinga e em três grafias, não achou o batismo; a busca pelo primeiro nome com a mãe e os anos achou, com o pai indexado como outra pessoa e a idade errada.
 
 181. O óbito do antepassado é cópia de um papel feito em outra cidade, como o do hospital onde ele morreu? Procurar o **original** no livro daquela cidade, com a busca sem lugar e sem coleção, porque ele pode estar na província ou no estado vizinho. O original pode trazer a idade com meses e dias, e a conta para trás dá o nascimento. Exemplo inventado: a cópia diz que Simão Jatobá tinha 61 anos; o original, de 10/03/1879, diz "61 anos, 2 meses e 5 dias", e ele nasceu por volta de 05/01/1818. Engana: a conta pode errar um ou dois dias. Passo a passo, com a busca dos irmãos, em [imigrantes](11-imigrantes.md#itália-veneza-no-familysearch-os-irmãos-de-quem-nasceu-antes-de-1871). Testado em 01/01/2027, num caso só, na Itália.
+
+182. O casamento de uma viúva não diz os pais dela? Ver se um casal se repete como testemunha e como padrinho dos filhos, e se ela também batizou os filhos deles. Um dos dois pode ser irmão ou irmã dela, e o casamento desse casal diz os pais. Depois, procurar o primeiro casamento da viúva na freguesia de origem. Passo a passo em [prova](02-prova.md#compadres-cruzados-quem-eram-os-irmãos-da-viúva). Testado em 01/01/2027.
 
 Descobriu outro? Entra aqui, com o próximo número. Ponha o número também na tabela [Achar pelo assunto](#achar-pelo-assunto).
