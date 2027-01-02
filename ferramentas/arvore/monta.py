@@ -1724,14 +1724,21 @@ def monta(dados, fotos, sem_vivos=False, hoje=None, com_vivos=False, so_nomes=Fa
                 avisos.append(f'{onde}: o texto ainda diz {dia}, o dia do registro de uma pessoa viva. Tire')
 
     # lugares
-    lugares, ls = [], set()
+    lugares, ls, sem_ponto = [], set(), {}
     for l in fichas(bl, 'lugares', 'lugares.json', avisos):
         n = lambda k: isinstance(l.get(k), (int, float)) and not isinstance(l.get(k), bool)
         if l.get('slug') and l.get('nome') and n('lat') and n('lon') and abs(l['lat']) <= 85 and abs(l['lon']) <= 180 and l['slug'] not in ls:
             ls.add(l['slug'])
             lugares.append(l)
+        elif l.get('slug') and l.get('nome') and l.get('lat') is None and l.get('lon') is None and l['slug'] not in ls:
+            sem_ponto[l['slug']] = str(l['nome'])  # só não tem ponto no mapa: o nome serve para as outras ferramentas
         else:
             avisos.append(f'lugar pulado (sem slug, sem nome, sem latitude e longitude, ou repetido): {l.get("slug") or l.get("nome")}')
+
+    if sem_ponto:
+        l = list(sem_ponto.values())
+        avisos.append(f'lugares sem latitude e longitude, ficam fora do Mapa ({len(l)}): ' + '; '.join(l[:15]) + (f' e mais {len(l) - 15}' if len(l) > 15 else ''))
+    com_ficha = ls | set(sem_ponto)
 
     # histórias
     historias = []
@@ -1775,16 +1782,16 @@ def monta(dados, fotos, sem_vivos=False, hoje=None, com_vivos=False, so_nomes=Fa
             citados += f['docs']
             lug.append(f.get('lugar'))
         avisos += [f'{p["pos"]}: documento citado não existe: {s}' for s in citados if s not in slugs]
-        avisos += [f'{p["pos"]}: lugar sem ficha: {s}' for s in lug if s and s not in ls]
+        avisos += [f'{p["pos"]}: lugar sem ficha: {s}' for s in lug if s and s not in com_ficha]
         if not p.get('vivo') and not any(lug):
             sem_lugar.append(f'{p["pos"]} {p["nome"]}')
     if lugares and sem_lugar:  # o Mapa só lê os campos de lugar, não o texto da história
         avisos.append(f'sem lugar no nascimento, na morte e nos fatos, ficam fora do Mapa ({len(sem_lugar)}): ' + '; '.join(sem_lugar[:15]) + (f' e mais {len(sem_lugar) - 15}' if len(sem_lugar) > 15 else ''))
     for x in [y for p in pessoas for k in DENTRO for z in p.get(k) or [] for y in cada(z)] + [y for x in parentes for y in cada(x)]:
         avisos += [f'{x["nome"]}: documento citado não existe: {s}' for s in lista(x.get('docs')) if s not in slugs]
-        avisos += [f'{x["nome"]}: lugar sem ficha: {s}' for s in ((x.get(k) or {}).get('lugar') for k in ('nasc', 'morte', 'casamento')) if s and s not in ls]
+        avisos += [f'{x["nome"]}: lugar sem ficha: {s}' for s in ((x.get(k) or {}).get('lugar') for k in ('nasc', 'morte', 'casamento')) if s and s not in com_ficha]
     for d in docs:
-        if d.get('lugar') and d['lugar'] not in ls:
+        if d.get('lugar') and d['lugar'] not in com_ficha:
             avisos.append(f'{d["slug"]}: lugar sem ficha: {d["lugar"]}')
         for x in d['papeis']:
             if x.get('pos') and x['pos'] not in vistos:

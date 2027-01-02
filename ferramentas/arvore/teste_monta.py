@@ -1388,6 +1388,14 @@ class DadosRuins(Base):
         self.assertNotIn('Rita Curió', aviso[0])
         self.assertNotIn('Clara', aviso[0])
 
+    def test_lugar_sem_latitude_tem_um_aviso_so(self):
+        nasc = {'texto': '1850, na Vila do Ipê', 'ano': 1850, 'lugar': 'ipe'}
+        self.grava(pessoas={'pessoas': [{'pos': 1, 'nome': 'Clara Sabiá', 'vivo': True}, *({'pos': q, 'nome': n, 'anos': '1850 a 1900', 'nasc': nasc} for q, n in ((2, 'Bento Jatobá'), (3, 'Rita Curió')))]},
+                   lugares={'lugares': [{'slug': 'ipe', 'nome': 'Vila do Ipê', 'regiao': '', 'lat': None, 'lon': None}]})
+        _, d, avisos, conta = self.monta()
+        self.assertEqual((conta['lugares'], d['lugares']), (0, []))
+        self.assertEqual([a for a in avisos if 'lugar' in a], ['lugares sem latitude e longitude, ficam fora do Mapa (1): Vila do Ipê'])
+
     def test_sem_lugares_nao_avisa_do_mapa(self):
         self.grava(pessoas={'pessoas': [{'pos': 1, 'nome': 'Clara Sabiá', 'vivo': True}, {'pos': 2, 'nome': 'Bento Jatobá', 'anos': '1850 a 1900'}]})
         self.assertNotIn('fora do Mapa', '\n'.join(self.monta()[2]))
