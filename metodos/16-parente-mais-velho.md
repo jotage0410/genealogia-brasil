@@ -74,6 +74,19 @@ Cada resultado volta para o lado da frase: **confirmado**, **não bate** ou **se
 - Lembrança e papel discordam? Guarde os dois. Pode ser outra pessoa com o mesmo nome.
 - De gente viva, guarde só o que a família quis contar. Ninguém vivo vira alvo de busca.
 
+## Porta fechada: quem não sabe e quem não quer falar
+Serve para não cansar nem magoar um parente com a mesma pergunta, e para a pesquisa não parar quando ele não pode responder.
+
+1. Ponha cada pergunta na tabela "Situação de cada pergunta", de `minha-familia/PERGUNTAS.md`, com o dia.
+2. Ao lado, escreva **quem mais pode saber**. Uma segunda pessoa basta.
+3. Respondeu "não sei", não quis falar ou ficou desconfortável? Mude a situação na hora, **na tabela**. Aviso solto no meio das notas ninguém acha depois.
+4. Antes de sugerir outra pergunta, olhe três coisas: o que já foi conversado com essa pessoa, as portas fechadas e se a pergunta pode doer. Vale também para quem seria consultado por meio de outro parente.
+5. Porta fechada? Vá à segunda pessoa, ou ao papel que responde a mesma coisa.
+
+Exemplo inventado: a pergunta "quem eram os pais de Simão Jatobá?" foi para tia Zilda, que não sabe. Na tabela fica "não sabe", com o dia, e ao lado "primo Caetano". Um mês depois, ninguém volta à tia Zilda: a pergunta vai para Caetano.
+
+*Engana* de dois jeitos. "Agora não posso" não é porta fechada: fica como "feita". E quem não sabe uma coisa pode saber outra: a porta é da pergunta, e não da pessoa, a não ser que ela peça para não falar do assunto. Visto em dezembro de 2026, numa pesquisa: uma pergunta quase foi para um parente que não podia responder. A família já tinha avisado, mas o aviso estava nas notas, e não na tabela.
+
 ## Conte de volta
 Leve o achado para quem lembrou, com a foto do documento. É justo, e puxa a próxima lembrança.
 

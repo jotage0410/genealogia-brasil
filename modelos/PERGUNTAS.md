@@ -20,3 +20,10 @@ Cada frase vira uma busca. Onde cruzar: `metodos/16-parente-mais-velho.md`.
 
 | Dia | Quem | O que disse, com as palavras dela | Onde cruzar | Resultado: confirmado, não bate ou sem papel ainda |
 |---|---|---|---|---|
+
+## Situação de cada pergunta
+
+Olhe aqui antes de sugerir uma pergunta. **Não sabe** e **não quer falar** fecham a porta: a essa pessoa não se pergunta de novo. Tente quem mais pode saber.
+
+| Pergunta | Para quem | Quem mais pode saber | Situação: a fazer, feita, respondida, não sabe ou não quer falar | Dia |
+|---|---|---|---|---|

@@ -18,6 +18,8 @@ Vale mais de um. Cada lado da família tem o seu, e às vezes quem lembra não �
 
 ## 2. Monte as perguntas
 
+Antes, olhe "Situação de cada pergunta" em `minha-familia/PERGUNTAS.md`. Não sugira de novo o que a pessoa já disse que não sabe ou que não quer contar.
+
 Leia o dossiê e veja que nome destravaria mais gente. Escreva de três a cinco, prontas para mandar por mensagem ou áudio (`modelos/PERGUNTAS.md`). `python3 ferramentas/perguntas.py --lado mae` já dá um rascunho, tirado do que falta na árvore.
 
 - **Aberta primeiro, sem dar a resposta.** "Como se chamavam os pais da sua mãe?" e não "o pai dela era o José?".
@@ -37,6 +39,7 @@ Sugira mostrar a árvore ou uma foto e perguntar quem falta. Um nome puxa outro.
 3. A segunda lembrança contradiz a primeira? Guarde as duas e desenhe cada hipótese.
 4. Duas pessoas disseram o mesmo sem combinar? Fica mais forte.
 5. Parente vivo citado não vira alvo de busca.
+6. "Não sei" ou "não quero falar"? Mude a situação na tabela na hora, e passe para quem mais pode saber.
 
 ## 4. Cruze no mesmo dia
 
