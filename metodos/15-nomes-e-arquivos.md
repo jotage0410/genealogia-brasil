@@ -26,6 +26,7 @@ Vivos não entram. A lista vai para cada agente e cada busca.
 - **Grafia**: Teresa, Thereza, Theresa. O escrivão escrevia de ouvido.
 - **Abreviação**: M.el (Manoel), Ant.º (Antônio), Fran.co (Francisco), Joaq.m (Joaquim), M.ª (Maria), J.e (José). E de sobrenome: Ferr.ª (Ferreira), Nogr.ª (Nogueira), Guim.es (Guimarães). Copie com o ponto e a maiúscula: é assim que o `nomes.py` reconhece o sobrenome.
 - **De casada e de solteira**: o sobrenome do marido entra no fim, ou no lugar do dela. A mesma mulher está com um nome no próprio casamento e com outro no óbito e nos papéis dos filhos. Guarde os dois em `outras_formas`, com a palavra ao lado: `Rita Curió Jatobá (de casada)`. Hoje o homem também pode mudar. `nomes.py formas` mostra como ficaria o nome depois do casamento e antes dele.
+- **Sobrenome junto ou separado**: Villas Boas e Villasboas, Casa Nova e Casanova, Castello Branco, Monte Negro, Corte Real, Bom Fim, d'Orta e Dorta, d'Utra e Dutra. O `nomes.py` já trata como um só. Na busca de um site, tente das duas formas. *Engana:* Casa Nova e Bonfim também são lugares. Dica de [rafaelss95](https://github.com/rafaelss95).
 - **Devoção**: "Maria de Jesus" num papel, "Maria da Conceição" no outro. Mesma mulher.
 - **Só o primeiro nome**: mãe no batismo, escravizado no inventário, criança.
 - **Sobrenome que muda** entre irmãos, ou que o filho pega do avô ou do padrinho.
