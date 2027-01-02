@@ -1553,6 +1553,22 @@ As Regias Patentes de 20 de junho de 1837 aprovaram o Regulamento dos registros 
 
 **Quando engana.** O Vêneto, o Friuli e o Trentino **não** eram Reino da Sardenha: para eles a regra antiga continua valendo. A Lombardia só passou para a Sardenha em 1859, tarde demais para a série. E a dupla via de 1838 a 1865 tem o formato do livro de igreja, não o do registro civil de 1866: procure **por paróquia dentro do comune**, não por "nascimentos" do município inteiro. O comune também pode ter perdido a cópia dele, sem que isso signifique que a da igreja se perdeu.
 
+### Itália: vale de Susa (Turim), que livro de igreja pedir
+Serve para família do alto vale de Susa, na divisa com a França, quando o FamilySearch só tem o registro civil de 1866 em diante. O [arquivo da diocese de Susa](https://www.centroculturalediocesano.it/archivio-storico-diocesano/) publica, em PDF e de graça, o inventário dos arquivos das paróquias, livro por livro. Nos dois que lemos, os livros começam em 1638 e em 1643.
+
+1. Abra a página e procure, na lista, **Fondo della Parrocchia** com o nome da aldeia.
+2. Abra o inventário e vá a **Registri parrocchiali**.
+3. Ache o livro que cobre o ano e anote os dois números da esquerda: **faldone** (a pasta) e **fascicolo** (o livro).
+4. Leia a nota embaixo do livro. Ela avisa quando um pedaço se perdeu e diz a língua: muitos são em francês.
+5. Leia a **Introduzione archivistica**: ela diz onde o arquivo está guardado, que pode ser a casa paroquial e não a diocese.
+6. Escreva ao arquivo com esses números e pergunte a quem cabe o pedido. O endereço, o formulário e a lista do que mandar estão na mesma página. Para pedir de longe, eles querem um documento de identidade: quem preenche e manda é a pessoa.
+
+Exemplo inventado: Bento Jatobello nasceu em 1822 numa aldeia do vale. O inventário mostra um livro de batismos de 1815 a 1826, faldone 2, fascicolo 10. O pedido vai com esses números, o nome dos pais e a data.
+
+*Engana* porque o inventário não tem foto dos livros nem índice de quem foi batizado: ele diz que o livro existe, não que a pessoa está nele. A aldeia pode ter sido comune próprio, e hoje ser parte de outro.
+
+Testado em 02/01/2027: lemos dois inventários e a página do arquivo. **Não fizemos nenhum pedido**, e não sabemos quanto demora.
+
 ### Itália: Lombardia, onde está o registro antes de 1866
 Na Lombardia, o registro civil italiano começa em 1º de janeiro de 1866. Antes disso, o registro passou por duas fases:
 
