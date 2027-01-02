@@ -561,6 +561,18 @@ A [Biblioteca Digital da Unesp](https://bibdig.biblioteca.unesp.br) tem o jornal
 
 Testado de 28/12/2026 a 01/01/2027: a busca pelo título trouxe 5.642 resultados, do começo de 1961 a 31/12/1983. Achamos proclamas e convites de missa de pessoas que conhecíamos por outros papéis. Não conferimos se falta alguma edição. Dica de [julioy1](https://github.com/julioy1).
 
+### Cartas ao Morgado de Mateus: o resumo de cada pedido, de 1765 a 1775
+O governador de São Paulo guardou as cartas e os pedidos que recebeu: a mulher que quer o marido solto, o capitão que presta contas, o morador que reclama do vizinho. A Torre do Tombo publicou o resumo de boa parte, um por um. Grátis e sem login.
+
+1. No [Digitarq](https://digitarq.arquivos.pt), busque "Morgado de Mateus" com o nome da vila ou com o sobrenome.
+2. Abra os resultados chamados "Morgado Mateus Microfilme", como o [19](https://digitarq.arquivos.pt/documentDetails/681f1301002c441c9064687873553913). A descrição é longa: use Ctrl+F.
+3. Anote o resumo, a data e a cota, que costuma começar com "I-30".
+4. Os originais estão na Biblioteca Nacional, no Rio. Peça pela cota.
+
+Exemplo inventado: "Requerimento de Rita Curió, pedindo a libertação de seu marido, Bento Jatobá. Itu, 1767". Você ganha o casal, a vila e o ano.
+
+*Engana:* não há imagem ali, só o resumo. Nos primeiros microfilmes, a descrição é do livro inteiro, sem nomes. Há muito homônimo, e quase nunca se dizem os pais. Testado em 01/01/2027: lemos as descrições dos 27 microfilmes. O pedido à Biblioteca Nacional, não testamos. Dica de [rafaelss95](https://github.com/rafaelss95).
+
 ### Piracicaba: notas de falecimento e um dicionário de moradores
 Serve para subir uma geração a partir de quem morreu há pouco, sem esperar a certidão. Os três sites são grátis e abrem sem login.
 
