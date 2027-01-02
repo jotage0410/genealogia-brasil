@@ -759,6 +759,28 @@ Em 28/12/2026, o catálogo do FamilySearch só tinha livros de cartório dessas 
 
 Lemos as páginas e o catálogo em 28/12/2026 e mandamos um pedido por e-mail à paróquia. Ainda não sabemos da resposta. Dica de [rckmath](https://github.com/rckmath).
 
+### Casa Branca, Palmeiras e Tambaú: de quem era a fazenda do batismo
+Serve quando o papel só diz o nome da fazenda. A [dissertação de Rodrigo Fontanari](https://repositorio.unesp.br/server/api/core/bitstreams/f118986d-4487-44ac-9990-6bd97bb70188/content) (UNESP, 2011), sobre crédito e café de 1874 a 1914, resume hipotecas, penhores e vendas. Traz o dono, a fazenda, o ano, o tamanho, as casas de colonos, o número de pessoas escravizadas, e o livro e o número no Registro de Imóveis de Casa Branca.
+
+1. Abra o PDF e procure o nome da fazenda. Teste também o do dono.
+2. Leia a nota de rodapé: ela dá o livro e o número.
+3. Com isso, peça a certidão ao Registro de Imóveis, ou procure o inventário do dono.
+
+Exemplo inventado: Rita Curió nasceu na "fazenda Ipê", em 1931. O texto diz que em 1883 a Ipê era de Gaspar Jatobá, hipoteca nº 12.
+
+*Engana* porque nome de fazenda se repete, os anos podem estar longe do seu papel, e o texto só traz exemplos. Os nomes das pessoas escravizadas quase nunca aparecem. Testado em 31/12/2026: a fazenda de um batismo de 1931 estava lá, em 1883 e em 1886. Não pedimos certidão. Dica de [rckmath](https://github.com/rckmath).
+
+### Atibaia: a lista de sepultados na imprensa oficial
+Serve para achar a data e a sepultura de quem foi enterrado na terra, em cemitério municipal. A [Imprensa Oficial de Atibaia](https://prefeitura.atibaia.sp.gov.br/imprensa/pesquisar.php) tem busca por texto de 2002 em diante e publica editais com nome, número da sepultura e data.
+
+1. Busque o nome entre aspas, com e sem acento.
+2. Não veio? Busque `inumados nas` ou `restos mortais` e leia as listas do ano.
+3. Com a data, peça a certidão ao cartório.
+
+Exemplo inventado: "Bento Jatobá" dá zero. A lista de 2017 traz "BENTO JATOBÁ, sepultura 150, 12/03/2014".
+
+*Engana* porque não traz pais nem idade, faltam edições, e não entram jazigo de família nem cemitério particular. Nome partido em duas linhas não aparece na busca. A lista cita o responsável, que pode estar vivo: não copie. Testado em 29/12/2026, em listas de 2016, 2017 e 2018. Dica de [rckmath](https://github.com/rckmath).
+
 ### Piracicaba: o livro com cadeado e o Arquivo Diocesano
 
 Serve para achar batismo, casamento ou óbito de igreja em Piracicaba quando o livro não abre de casa no FamilySearch.

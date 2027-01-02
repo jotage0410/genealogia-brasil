@@ -194,6 +194,17 @@ No interior, surgiram depois Pesqueira (**1918**), Garanhuns (**1918**), Nazaré
 
 Para essa época, vá aos processos da Inquisição e às [habilitações da Ordem de Cristo](lista.md#portugal). Exemplo inventado: a genealogia diz que Bento Jatobá morreu em 1614, "livro velho da Sé". O livro não aparece, mas ele pode ser testemunha nas visitações de 1593 a 1595. *Engana:* o livro pode estar em outro lugar. Não perguntei ao arquivo. Dica de [luancavalcanti11](https://github.com/luancavalcanti11), na issue [610](https://github.com/jotage0410/genealogia-brasil/issues/610).
 
+### Paulista: os livros antigos estão em "Maranguape"
+Serve para quem tem família de Paulista, Janga, Paratibe, Conceição ou Maria Farinha. A freguesia era **Nossa Senhora dos Prazeres de Maranguape**, e é com esse nome que os livros aparecem no [catálogo do FamilySearch](https://www.familysearch.org/pt/search/catalog/koha:1192647): batismos de 1827 a 1890 e casamentos de 1809 a 1893, nos filmes 004687841 e 004687842. Abrem de casa, com conta grátis.
+
+1. Abra a busca por [texto completo](https://www.familysearch.org/pt/search/full-text).
+2. Escreva o nome menos comum da família com `+` na frente e ponha o número do filme no campo do grupo de imagens.
+3. Repita com o nome do pai. Leia sempre a imagem.
+
+Exemplo inventado: Bento Jatobá nasceu no Janga em 1870. Por "Paulista" não vem nada. No filme 004687841, `+Jatobá` traz o batismo, com os pais "moradores no Janga".
+
+*Engana* porque os casamentos de 1861 a 1893 (item 12) aparecem no site como "óbitos", e porque a máquina troca nomes: "Paulina" virou "Bulasia", e "Paulista" virou "Paulina". Não confunda com Maranguape do Ceará. Testado em 30/12/2026, com um registro já conhecido, que veio. Dica de [rckmath](https://github.com/rckmath).
+
 ## Agreste: lugares que mudaram de nome
 
 Quem procura pelo nome de hoje perde o registro antigo. Datas das fichas do IBGE, lidas em 28/12/2026.

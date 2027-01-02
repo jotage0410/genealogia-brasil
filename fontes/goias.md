@@ -107,7 +107,7 @@ Exemplo inventado: Bento Jatobá nasceu em Goiânia em 1950. Pergunte na 1ª e n
 Serve para separar pessoas de mesmo nome e ganhar uma geração antes de pagar certidão. A [consulta da prefeitura](https://www10.goiania.go.gov.br/sisobweb/) cobre os cemitérios públicos da cidade e mostra nome, mãe, nascimento, óbito e cemitério. Grátis, sem login.
 
 1. Em **Nome Inumado**, comece pelo **primeiro nome**. A busca só casa o começo do que está escrito.
-2. **Nome da Mãe** e **Cemitério** são opcionais. Só com a mãe, o site exige o cemitério.
+2. **Nome da Mãe** e **Cemitério** são opcionais. Só com a mãe, o site exige o cemitério. **Deixe o cemitério em branco** quando a morte foi até 2016: o motivo está logo abaixo.
 3. Clique em **Pesquisar** e espere alguns segundos. Passou de 50? O site pede para melhorar a pesquisa: escreva mais um pedaço do nome.
 4. Abra a ficha. Ela pode trazer também o pai, a data do sepultamento e o número da sepultura.
 5. Compare rua, quadra e número de quem tem os mesmos pais: sepultura repetida costuma ser o túmulo da família.
@@ -121,6 +121,18 @@ Exemplo inventado: a família lembra que Bento Jatobá morreu em Goiânia nos an
 - Cemitério particular e outra cidade não aparecem.
 
 Testado em 29/12/2026: um primeiro nome comum passou de 50 linhas; um sobrenome comum só trouxe quem tem essa palavra no começo do nome; e um registro que já conhecíamos, com a mãe preenchida, não voltou na busca pela mãe.
+
+**Escolher o cemitério esconde quem morreu até 2016.** O site junta duas bases, e a última coluna da tabela, sem título, diz qual: **1** é a nova, de 2017 em diante; **2** é a antiga. Com um cemitério escolhido, só a nova responde. Como a busca só pela mãe obriga a escolher cemitério, ela não acha morte antiga.
+1. Escreva o nome da pessoa e deixe o cemitério em branco.
+2. Leia a coluna da mãe na própria tabela. Ela costuma vir preenchida do fim dos anos 1990 em diante.
+3. Use a busca pela mãe só para óbitos de 2017 em diante, nos sete cemitérios, um por um.
+4. Veja também o cemitério "Interior": é quem foi sepultado em outra cidade.
+
+**O registro antigo não traz a mãe, mas traz o que falta para pedir a certidão.** Abra a ficha: ela tem a data do sepultamento, o **cartório** ("2.ZONA", "3.ZONA", ou o nome da cidade, quando é de fora) e a **sepultura**. Dois irmãos sepultados com mais de vinte anos de diferença estavam na mesma quadra e no mesmo número: é o túmulo da família.
+
+Exemplo inventado: "BENTO JATOBA", de 1979, vem sem mãe, com "2.ZONA" e sepultura 1500. Uma irmã, de 2003, tem pai e mãe escritos e a mesma sepultura. Agora dá para pedir o óbito de Bento à 2ª Zona.
+
+*Engana* porque a busca que dá zero **não limpa a tela**: a tabela anterior continua ali e parece a resposta. Sepultura igual é pista forte, e não prova. A base antiga tem buracos: uma pessoa com lápide dos anos 1970 não está nela. Testado em 01 e 02/01/2027: o mesmo nome deu zero com o cemitério escolhido e veio com ele em branco. Dica de [rckmath](https://github.com/rckmath).
 
 **Os livros estão no FamilySearch, mas fechados.** O catálogo tem as folhas de sepultamento dos cemitérios municipais, [de 1958 a 2016](https://www.familysearch.org/pt/search/catalog/olib:4114720), e as do Cemitério Santana, [de 1994 a 2015](https://www.familysearch.org/pt/search/catalog/olib:2813277). Ache o dia na consulta da prefeitura e anote o filme daquele período: ajuda no pedido à prefeitura. Testado em 29/12/2026, com conta: os quatro filmes que tentamos, de 1962, 1995 e 2003, tinham cadeado. Não sabemos se abrem num Centro FamilySearch.
 

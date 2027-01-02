@@ -223,6 +223,27 @@ Exemplo inventado: na letra B de 1905 está "Bento, Simão Jatobá e Rita Curió
 
 *Engana* porque quem não tem pai no registro aparece só com a mãe, e o número da imagem não é o da folha. O título diz 1921, mas a letra que li vai até 1923. Algumas imagens têm cadeado. Não estar no índice não prova que não houve batismo. Quem nasceu de 1917 em diante e não tem óbito conta como vivo: não copie. Testado em 01/01/2027: li uma letra inteira, de 1904 a 1923, e um batismo estava na folha indicada.
 
+### Itabaiana: registro civil de 1879 a 1932 e batismos de 1835 a 1843
+**Cartório.** Serve para achar pais e avós de quem nasceu em Itabaiana de 1879 em diante. Está no [catálogo do FamilySearch](https://www.familysearch.org/pt/search/catalog/472622):
+
+| Livros | Filme |
+|---|---|
+| Nascimentos, 1879 a 1893 | 008107186 |
+| Nascimentos, 1893 a 1916 | 008160607 |
+| Nascimentos, 1916 a 1928 | 008160608 |
+| Nascimentos, 1928 a 1931; casamentos, 1879 a 1924 | 008160609 |
+| Casamentos, 1924 a 1932; óbitos, 1879 a 1900 e 1921 a 1931 | 008160619 |
+
+1. Entre na conta grátis e abra a busca de Registros. No campo do número do filme, ponha um dos quatro primeiros.
+2. Procure pelo nome da criança, do pai ou da mãe. O índice abre de casa.
+3. Anote o filme, o item e a imagem, e veja a página num Centro FamilySearch: de casa ela tem cadeado.
+
+**Igreja, mais antigo.** Os batismos de 1835 a 1841 (filme 005537355) e de 1841 a 1843 (005537356) respondem à busca por [texto completo](https://www.familysearch.org/pt/search/full-text). Escreva o nome com `+` na frente e ponha o filme no campo do grupo de imagens.
+
+Exemplo inventado: Rita Curió nasceu em 1895. No filme 008160607, a busca por "Rita", com o pai "Bento", mostra a imagem. No centro, a página diz os quatro avós.
+
+*Engana* porque o último rolo não tem índice, o primeiro começa com casamentos de Riachão, de 1923, e nos batismos antigos o padre abrevia muito: zero ali não vale. Quem nasceu há menos de 110 anos e não tem óbito conta como vivo. Testado em 30 e 31/12/2026. Dica de [rckmath](https://github.com/rckmath).
+
 ### Ribeirópolis: era o Saco do Ribeiro, e a paróquia começa em 1936
 Ribeirópolis era um povoado de Itabaiana chamado **Saco do Ribeiro**. Virou distrito em 29/10/1927 e município em 18/12/1933, instalado em 01/01/1934 ([ficha do IBGE](https://biblioteca.ibge.gov.br/visualizacao/dtb/sergipe/ribeiropolis.pdf)). Serve para saber em que cidade procurar cada época.
 
