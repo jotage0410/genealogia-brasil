@@ -485,6 +485,25 @@ O mesmo caminho serve para outros livros do FamilySearch que tenham essa aba.
 
 *Engana* porque a lista pula registros e erra datas. Há registro lançado fora de ordem, com mais de um ano de atraso. Se o nome não está na lista, olhe a imagem antes de passar. Testado em 30/12/2026, nas imagens 24 a 37: apareceram dois óbitos que a busca por nome não mostrava, e os dois foram lidos na imagem. Dica de [bruschu](https://github.com/bruschu).
 
+### Capela de Santana: livros do cartório de 1922 a 1974 com o título "Esteio"
+No FamilySearch, a lista de livros chama de "Esteio" o [filme 004200081](https://www.familysearch.org/pt/records/images/search-results?page=1&pageSize=100&imageGroupNumbers=004200081). Dentro estão os livros do cartório de Capela de Santana, antigo Sant'Ana do Rio dos Sinos, que era distrito de São Sebastião do Caí. Conta grátis.
+
+| O quê | Anos | Itens |
+|---|---|---|
+| Nascimentos | 1922 a 1929 | 2 e 3 |
+| Casamentos | 1922 a 1952 | 5 a 9 |
+| Óbitos | 1923 a 1974 | 10 a 14 |
+
+Serve para quem procurou por "Capela de Santana" ou "Caí" e concluiu que não havia livro. Os óbitos dessa época costumam dar o nome dos filhos.
+
+1. Abra o filme com a conta aberta e escolha o item do período.
+2. Nos itens 6, 7, 11, 12 e 13, o começo do livro tem um índice pelo primeiro nome. Ache a letra e anote a folha.
+3. Some cerca de 30 ao número da folha para chegar perto da imagem.
+
+Exemplo inventado: o óbito de Bento Jatobá, de 1950. Abra o item 12, procure a letra B no índice e vá à folha anotada. A folha 46 desse livro está na imagem 75.
+
+*Engana* porque as páginas abertas não tinham texto transcrito: zero na busca de texto não quer dizer que a pessoa não está ali. As primeiras imagens podem ter cadeado; pule para a 3. Nos casamentos, o índice segue o nome do noivo. Testado em 01/01/2027: os índices dos itens 6, 7, 11, 12 e 13 e várias folhas, lidos na imagem. O item 1, óbitos de 2001 e 2002, não foi aberto.
+
 ### Santa Cruz do Sul: batismos que dizem os quatro avós
 Serve para colono alemão que não aparece no livro da aldeia de origem. O batismo do filho, feito aqui, pode dar o nome dos avós que ficaram na Alemanha.
 
