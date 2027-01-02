@@ -181,6 +181,18 @@ A [certidão narrativa de óbito da Emlurb](https://conecta.recife.pe.gov.br/ser
 
 **O que testei, em 01/01/2027:** procurei nomes e lugares nas listas, sem ler linha a linha, e li as páginas e os posts. **Não pedi nenhum documento.** Não achei escrito se a pesquisa ou a cópia são grátis, nem se pode fotografar: pergunte.
 
+### Catálogo de microfilmes de registros civis da Fundaj
+
+O [catálogo de microfilmes da Fundação Joaquim Nabuco](https://www.gov.br/fundaj/pt-br/composicao/dimeca/acervo/catalogomicrofilmes.pdf) descreve cópias de livros civis de Pernambuco. Ele ajuda a identificar um rolo para consulta quando já se sabe o município ou distrito, o tipo de registro e o período.
+
+1. No PDF, use **Ctrl+F** para buscar o município, o distrito ou a freguesia. Confira se a seção é de registro civil e se o item descreve nascimento, casamento ou óbito.
+2. Anote a caixa (por exemplo, o código que começa com **RC-**), o número da ficha, o item e as datas na linha que descreve o livro.
+3. Com essa referência, confirme com o setor de microfilmes do Centro de Estudos da História Brasileira (Cehibra), no Recife, se é possível consultar o volume e quais são as condições. Ao abrir a cópia, confira o termo de abertura e compare o local, o tipo de registro e as datas.
+
+**Exemplo inventado.** Bento Jatobá procura um casamento civil em Pernambuco em 1915. Busca pelo distrito, localiza a faixa que inclui o ano e guarda a caixa, a ficha e o item. Com esses dados, localiza o rolo e confere no termo de abertura se tem o livro certo.
+
+**Conferência em 01/01/2027.** Comparei a descrição de itens de dois distritos do Recife e confirmei os códigos das caixas e as faixas dos livros no PDF. Não consultei rolos nem solicitei cópias. O número do item pode recomeçar em outra caixa. O cabeçalho geral nem sempre acompanha as datas de cada livro. A presença no catálogo não confirma a disponibilidade atual do rolo ou do leitor. O portal pode pedir verificação de acesso.
+
 ## Igreja
 
 A Diocese de Olinda foi criada em **1676** (mesmo ano do Rio de Janeiro) e cobriu durante séculos Pernambuco, Alagoas, Paraíba, Rio Grande do Norte e Ceará (até os desmembramentos de Fortaleza em 1854, Paraíba em 1892 e Maceió em 1900). Em 1918 passou a **Arquidiocese de Olinda e Recife** ([arquidioceseolindarecife.org](https://www.arquidioceseolindarecife.org), endereço abriu em 27/12/2026).
