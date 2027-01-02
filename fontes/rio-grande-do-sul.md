@@ -180,6 +180,15 @@ Exemplo inventado: Bento Jatobá, de 11 anos, não aparece como chefe de famíli
 
 *Engana:* muita folha está sem idade e sem país. Os nomes foram aportuguesados: Paul virou Paulo, e Georg, Jorge. O dia é o do registro na colônia, não o da saída da Europa. Não vi índice por nome, e as outras imagens não foram lidas. Testado em 28/12/2026: os nomes de uma carta de passageiros de janeiro de 1826 voltaram nas folhas do dia 15. Dica de [bruschu](https://github.com/bruschu), no [PR 179](https://github.com/jotage0410/genealogia-brasil/pull/179).
 
+**A última coluna pode dizer com quem o filho casou.** Em alguns nomes, alguém voltou à lista anos depois e anotou em "Observações" o casamento, às vezes com o dia, ou o ano da morte. Serve para achar os pais de uma mulher que só aparece com o nome de casada.
+
+1. Ache a folha da família pelo dia da chegada e aproxime a última coluna. A letra é pequena.
+2. Compare a idade da filha na chegada com a idade dela no óbito ou no casamento.
+
+Exemplo inventado: Rita, de 6 anos, está na casa de Bento Jatobá, com "casou com Carlos Ipê" ao lado. O óbito de Rita Ipê não diz os pais, mas a idade bate.
+
+*Engana* porque muitas linhas estão em branco, e a data pode estar espremida entre duas linhas e ser do irmão. Confira com o nascimento do primeiro filho. Testado em 01/01/2027, na imagem 21 (chegada de 31 de dezembro de 1825): três filhos da mesma família tinham o casamento anotado.
+
 ### Colonos de São Leopoldo em 1848, casa por casa
 Mostra a família inteira muito antes do registro civil, com quem veio da Europa e quem nasceu no Brasil.
 
