@@ -2271,6 +2271,27 @@ Serve quando a lista de chegada traz uma família holandesa e, no meio dela, uma
 
 Testado em 30/12/2026, com uma família: o segundo casamento, o nascimento da criança e o óbito do pai apareceram, e foram lidos na imagem. A busca com `&` também foi testada com dois sobrenomes comuns. Dica de [Avila237](https://github.com/Avila237).
 
+### Suécia: o visor do Riksarkivet ficou preto? O mesmo livro está em filme no FamilySearch
+
+Os livros de igreja suecos que o Riksarkivet (Arquivo Nacional da Suécia) mostra no botão "Bild" (batismo, casamento, óbito, rol de família) também foram microfilmados. Esses filmes estão no FamilySearch, com imagem aberta em casa. Use este caminho quando o visor do Riksarkivet abrir todo preto, em qualquer navegador, ou quando o endereço da imagem der erro 403. Sem ele, a pesquisa para no batismo do imigrante.
+
+1. No [Riksarkivet](https://sok.riksarkivet.se), anote a paróquia, a série e os anos do livro. "C:2 (1861-1884)", por exemplo, é o livro de nascimentos e batismos (*Födelse- och dopböcker*).
+2. No FamilySearch, abra **Pesquisa > Catálogo** e busque por **palavra-chave** o nome da paróquia como o catálogo escreve: "Sankt Nikolai", e não "S:t Nikolai".
+3. Abra o título **"Kyrkoböcker"** da paróquia. Na lista de filmes, procure *Födde* (nascidos), *Vigde* (casados), *Döde* (mortos) ou *Husförhörslängd* (rol de família), com os anos.
+4. Clique na câmera do filme. Um filme junta vários livros ("item"): ache o começo do seu pelo título na página.
+5. No livro de batismos, cada ano começa com o cabeçalho "18__ Års Födelse- och Dop-bok". Digite um número de imagem, leia o ano e vá ajustando. Numa paróquia pequena dos anos 1860, um ano ocupa duas ou três imagens.
+6. Leia a linha inteira: número, nascimento, batismo, nome, pais, idade da mãe e padrinhos. Filho de mãe solteira costuma vir numa linha sem número, só com o nome da mãe.
+
+**Exemplo inventado:** o óbito brasileiro diz que "Bento Jatobá" nasceu em 1868 em Sankt Nikolai. No Riksarkivet, o visor fica preto. No catálogo do FamilySearch, "Sankt Nikolai" leva a Kyrkoböcker > "Födde 1861-1884", item 3 do filme. O ano de 1868 está nas imagens 380 a 382, e o Bento é o nº 12, nascido em maio, filho de "pigan Rita Curiósdotter" (a criada Rita).
+
+**Testado em 02/01/2027:** o visor do Riksarkivet ficou preto em dois navegadores, e o servidor de imagens deu 403. O mesmo livro abriu no FamilySearch, e o batismo apareceu em menos de dez imagens, lido na imagem.
+
+**Engana:**
+- A coleção indexada de batismos suecos do FamilySearch pode dar zero com o registro no filme. Leia o filme.
+- Muitos filmes param em 1899, e livros mais novos podem estar com imagem restrita.
+- Paróquia nova pode ter nascido de outra. O catálogo avisa ("separada de ... em 1856"). Antes disso, procure na paróquia-mãe.
+- Quem saiu do país está no livro de mudanças (*Utflyttningslängd*) da **última** paróquia onde morou, e não na de nascimento.
+
 ### Polônia: do índice ao livro
 Se a busca pelo nome não trouxer nada, procure a paróquia. O índice de nomes pode cobrir menos anos que as imagens. Para a mesma vila, confira a religião e a época antes de escolher o livro.
 
