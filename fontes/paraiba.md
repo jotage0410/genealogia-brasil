@@ -176,6 +176,17 @@ O [filme 004016089](https://www.familysearch.org/pt/search/full-text/results?q.g
 
 Exemplo inventado: "Rita Curió" traz os batismos de três filhos, e o pai aparece com dois sobrenomes. *Engana* porque a folha é escura e a máquina troca muito, e o padre que batiza pode ter o mesmo nome do pai. Testado em 30/12/2026, com conta grátis: as imagens abriram em casa, e três assentos foram lidos na imagem. Dica de [IgorCifer](https://github.com/IgorCifer).
 
+### Sousa e a região de Uiraúna: casamentos de 1866 a 1886, que parecem fechados
+
+Os casamentos da freguesia de Sousa de 1866 a 1886 estão no [filme 004016088](https://www.familysearch.org/pt/search/film/004016088?i=124), do FamilySearch. É o item 3 do filme, com 157 imagens e transcrição automática. Entram também os feitos em capelas e altares da região de Uiraúna, então Belém. O assento diz os pais dos dois noivos e se eram parentes. Serve para os anos de antes do cartório.
+
+1. Não entre pela [coleção católica da Paraíba](https://www.familysearch.org/search/collection/2177286): por ela o livro abre na capa, que tem cadeado e mostra "Imagem com restrição".
+2. Abra o filme pelo número, com conta grátis, e vá a uma folha depois da capa.
+3. Para ver a transcrição, acrescente `view=fullText` ao endereço da folha.
+4. Ache a folha pela data, folheando, e leia o assento na imagem.
+
+Exemplo inventado: Bento Jatobá e Rita Curió tiveram o primeiro filho em 1878, batizado no Belém. O casamento deles está algumas folhas antes, em 1876, e diz os quatro pais. *Engana* porque o visor chama o livro de "Batismos 1867-1886", mas são casamentos. A letra fica fraca em 1873, e a máquina erra muitos nomes: "Quixaba" saiu "Baixaba". Há assentos fora de ordem. Testado em 01/01/2027, com conta grátis: folhas de 1872 a 1875, da imagem 53 em diante, e um casamento de 1873 lido na imagem. Dica de [IgorCifer](https://github.com/IgorCifer).
+
 ### Piancó e Coremas: qual filme abrir, e o livro que está fechado
 Serve para ir direto ao livro certo, sem depender da busca por nome. Abra a [lista de Piancó](https://www.familysearch.org/pt/records/images/search-results?page=1&place=3053287), com conta grátis, e escolha pelo filme.
 
