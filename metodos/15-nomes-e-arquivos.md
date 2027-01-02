@@ -47,6 +47,19 @@ Muita família escolhia o nome do filho no calendário da parede, pelo santo do 
 
 *Engana:* o nome pode vir do dia do batismo, de promessa, do padrinho ou da avó. É **pista** para procurar, e nunca vira data na ficha. Testado em 30/12/2026: bateu na única pessoa com data provada que conferi.
 
+### "Da Hora", "da Ascensão": a festa que muda de dia também vira nome
+Nem todo segundo nome é sobrenome. A quinta-feira da Ascensão, 39 dias depois da Páscoa, era chamada de "dia da Hora", e quem nascia nela podia ser batizado "da Hora" ou "da Ascensão". Serve para não procurar avós com um sobrenome que nunca existiu, e para achar o dia quando só se sabe o ano.
+
+1. O segundo nome parece festa? Veja as festas daquele ano: `python3 ferramentas/datas.py festa 1901`.
+2. Sabe o dia do nascimento? Compare.
+3. Não sabe? Comece o livro de nascimentos por aquele dia, e o de batismos dali para a frente.
+4. Olhe os irmãos, sobretudo os gêmeos: um pode ser "da Hora" e o outro "da Ascensão".
+5. Bateu? Anote que o nome é do dia, e procure os pais pelo sobrenome deles.
+
+Exemplo inventado: Bento da Hora Jatobá nasceu em 1901. A Ascensão caiu em 16 de maio. O registro está lá, e os pais são Jatobá, sem "da Hora".
+
+*Engana:* na geração seguinte, "da Hora" pode já ter virado sobrenome. E o nome pode ser homenagem a um parente. É **pista**, e só o registro dá a data. Testado em 01/01/2027: em dois casos da Bahia, do fim do século 19 e do começo do 20, o dia bateu, e nenhum dos pais tinha o nome. O livro de costumes de [Teófilo Braga](https://archive.org/details/opovoportuguezn00braggoog), de 1885, registra "Quinta feira da Hora" no Porto. Dica de [rafaelss95](https://github.com/rafaelss95).
+
 ## Apareceu alguém: é da família?
 Do mais forte para o mais fraco:
 1. nome e cônjuge, ou nome e pais, no mesmo papel;
