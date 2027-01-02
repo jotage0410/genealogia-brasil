@@ -99,6 +99,19 @@ minha-familia/
 - **Nada se apaga.** Repetido vai para a lista, e quem decide é a pessoa.
 - **Guarde de onde veio**: link, livro, folha, ou quem mandou e quando.
 
+## Assunto difícil: inteiro nas notas, com cuidado fora delas
+Crime, violência, escravidão, abandono, causa da morte. Serve para não perder a pista e, ao mesmo tempo, não machucar ninguém. Vale só para quem já morreu: de gente viva não se pesquisa nada disso.
+
+1. **Nas notas, escreva tudo o que o papel diz**, com as palavras dele, no dossiê ou na proposta do ramo. Não troque por "assunto delicado" nem por "omitido": o lugar, a data, a testemunha e o parente citado estão ali.
+2. **O nível mede só a prova.** Não desça a nota porque o assunto é pesado, nem suba porque a história é boa. Suspeita fica escrita como suspeita.
+3. **Conte à pessoa que pesquisa**, com calma e com a fonte, sem esperar que ela pergunte.
+4. **Fora das notas, quem decide é ela.** Antes de pôr na página da árvore, no livro, no FamilySearch ou numa mensagem, pergunte. Sem resposta, fica de fora.
+5. **O fato continua na árvore.** Morte, casamento e filho entram sempre. O que espera o sim é a circunstância.
+
+Exemplo inventado: um jornal de 1890 conta que Simão Jatobá foi preso em Cedro, na casa do cunhado, Gaspar Ipê. Na nota entra a notícia inteira: ela dá o cunhado e a cidade, que nenhum outro papel dava. Na página da família, Simão aparece com as datas e os filhos, e a prisão espera a decisão de quem pesquisa.
+
+*Engana:* notícia de jornal é a versão de um lado, e o preso pode ser outro com o mesmo nome. A pasta da família também pode ser lida por outra pessoa: veja com quem ela está dividida. Visto numa pesquisa, em 2026: um assunto desses ficou como pista fraca porque ninguém o comparou com os papéis de casa. Comparado, o lugar bateu, e a pista subiu. A ligação ainda não está provada.
+
 ## Cópia de segurança
 
 O git ignora `minha-familia/`, e é assim que tem que ser. Só que, se o disco quebrar ou um texto for apagado sem querer, não há de onde trazer. Por isso, no começo de cada rodada:
