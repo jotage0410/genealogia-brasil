@@ -21,6 +21,25 @@ O caminho até um antepassado vale o que vale o passo mais fraco dele. Para ver 
 
 **Prova por dedução.** Um assento chama Ana de "filha" de João. Outro chama a mesma Ana de "irmã" de Tomé. João **pode** ser o pai de Tomé, mas os dois podem ser irmãos só por parte de mãe. Exemplo inventado: Ana Curió é filha de João Curió e Rita Sabiá. João morreu, Rita casou com Simão Jatobá e teve Tomé. Ana é irmã de Tomé, e João não é o pai dele. A mesma dúvida vale para a mãe. Anote como hipótese e procure um papel que diga quem são os pais de Tomé. Correção de [pjfpl-prog](https://github.com/pjfpl-prog), no [PR 647](https://github.com/jotage0410/genealogia-brasil/pull/647).
 
+## O que cada afirmação traz junto
+Serve para quem lê depois, você inclusive, saber o que foi lido e o que foi suposto. Vale para o dossiê, a proposta, o arquivo de cada time e a resposta na conversa.
+
+| O que se afirma | O que vem ao lado |
+|---|---|
+| Fato lido em papel | Link ou arquivo, número da imagem e o trecho copiado como está |
+| Lembrança de parente | Quem contou, o dia e a frase, com o "acho" |
+| Dedução | Os papéis usados, o trecho de cada um e o raciocínio, em uma frase |
+| "Não achei" | Onde procurou, com que palavras, que anos, e o [teste de que o livro responde](#o-zero) |
+| Conta ou número | Os dados da conta, para outro refazer |
+
+- **Não leu? Escreva "não li".** Não sabe, "não sei". Isso não é falha. Falha é completar.
+- **Citar um relatório não é citar o papel.** Abra o papel, ou escreva "segundo a proposta do ramo Curió, papel não conferido".
+- **Afirmação antiga sem nada ao lado não se apaga.** Marque "falta apontar" e confira quando passar por ela.
+
+Exemplo inventado. Fraco: "Bento era filho de Simão". Bom: "Bento era filho de Simão: casamento de 1875, imagem 42, 'filho legítimo de Simão Jatobá', lido na imagem".
+
+*Engana:* apontar o papel não garante que a leitura está certa, nem que é a mesma pessoa. Isso é com os níveis acima e com o roteiro `conferir`. Visto em dezembro de 2026, numa pesquisa: uma mensagem lida às pressas virou ligação errada na árvore, e o erro só apareceu quando quem tinha escrito a mensagem corrigiu.
+
 ## Armadilhas que encontramos de verdade
 1. **Padrinho confundido com pai.** O índice lista todo mundo do batismo. E o contrário: no óbito tardio, quem declara pode dar os padrinhos como pais. Leia a margem e o batismo ([caminho 180](01-caminhos.md)).
 2. **Batismo do afilhado anexado ao filho.** Criança com o mesmo nome, e o casal da família como padrinhos.
