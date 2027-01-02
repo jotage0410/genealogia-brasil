@@ -585,6 +585,7 @@ O zero pode ser de coisas diferentes. Escolha o teste:
 | A máquina leu o texto? | [Maria](#o-teste-da-maria-a-máquina-leu-este-livro-e-até-que-ano), num livro, e [Silva](#texto-completo-uma-cidade-só-pelo-endereço-e-o-teste-do-silva), numa cidade |
 | O nome pode ter sido mal lido, ou o livro não aparece na lista? | [o filme inteiro em texto](#o-filme-inteiro-em-texto-com-a-lista-dos-livros) |
 | O livro daquele ano chegou a ser filmado? | [os livros da paróquia em ordem](#o-livro-daquele-ano-foi-filmado-ponha-os-livros-da-paróquia-em-ordem) |
+| O batismo foi escrito no livro de outra igreja? | [a paróquia vizinha](#o-batismo-foi-aqui-mas-o-assento-está-no-livro-da-paróquia-vizinha) |
 | O livro tem páginas com cadeado? | [compare os dois totais](#livro-que-parece-aberto) |
 | Falta parte do filme, ou há outra filmagem? | [a parte fora da lista](#o-zero-é-falso-a-parte-do-filme-que-você-quer-não-está-na-lista) e [a outra cópia](#folha-que-falta-procure-a-outra-cópia) |
 
@@ -674,6 +675,22 @@ Serve para achar o buraco entre um livro e outro, antes de gastar horas procuran
 **Exemplo inventado:** Rita Curió casou por volta de 1850, e a lista da paróquia pula de 1801 para 1872. Não adianta continuar ali.
 
 *Engana* porque a lista repete os títulos errados do catálogo, e livro com o nome de outra cidade não aparece nela. Confira também [pelo número do filme](../fontes/maranhao.md#são-luís-século-18-casamentos-da-catedral-guardados-como-rosário). Testado em 01/01/2027, com conta grátis, na Catedral de São Luís: a lista não tem casamentos entre fevereiro de 1801 e agosto de 1872. Dica de [victorfontenelleadv](https://github.com/victorfontenelleadv), na issue [1395](https://github.com/jotage0410/genealogia-brasil/issues/1395).
+
+### O batismo foi aqui, mas o assento está no livro da paróquia vizinha
+Serve quando a família morava perto de uma igreja, o livro dela cobre a data, e o batismo de um dos filhos não está lá. Duas coisas podem ter acontecido:
+- os pais moravam no território de outra paróquia, e o padre mandou o assento para lá;
+- o vigário da outra paróquia veio batizar na capela, e escreveu tudo no livro dele.
+
+1. Leia os batismos dos **irmãos** e anote onde os pais moravam. Picada, rincão e costa de rio podiam ser de outra paróquia.
+2. No livro daqui, leia também as linhas soltas **entre** os assentos e na margem. O padre podia deixar um recado curto, com o nome da criança e a paróquia para onde mandou o assento. O recado pode estar no batismo de um irmão, anos depois.
+3. Não há recado? Veja no [método 19](19-toponimia-e-desmembramentos.md) quando a paróquia foi criada. Antes disso, o livro é o da paróquia de onde ela saiu. As vizinhas aparecem em [Lugares ao redor](#imagens-os-lugares-ao-redor).
+4. Abra o livro de batismos da outra paróquia e [folheie pela data](#folhear-um-livro), do nascimento até uns seis meses depois. Olhe o alto da folha e a margem: o padre podia escrever ali o nome da capela e juntar os batismos da viagem.
+5. Achou um batismo da sua capela? Leia as folhas de antes e de depois, uma a uma. Irmãos, primos e vizinhos costumam estar juntos.
+6. Espere o sobrenome escrito de outro jeito: quem ouviu foi outro padre. Confira pelos pais, pelos padrinhos e pelo dia do nascimento.
+
+**Exemplo inventado:** Bento Jatobá nasceu na Picada do Curió, e o livro da Vila do Ipê, a igreja mais perto, não tem o batismo dele. No mesmo livro, três anos depois, há uma linha entre dois assentos: "Rita, da Picada do Curió, mandou-se o assento para Porto do Sabiá". O batismo de Bento está no livro de Porto do Sabiá, com "na Capella do Ipê baptizei" e o sobrenome Jotobar.
+
+*Engana* de três jeitos. O recado vale para aquela criança, e não prova que os irmãos foram para o mesmo livro. O índice do site mostra a cidade do livro, e não a da capela: parece que a família se mudou. E nome igual no livro vizinho pode ser outra criança. Testado em 01/01/2027, na imagem, em dois livros do interior do Rio Grande do Sul: um batismo da década de 1860, feito na capela, não estava no livro dela e estava no da paróquia vizinha, com o dia do nascimento que a família já tinha. O recado do padre, num livro posterior, foi o que apontou a paróquia certa.
 
 ### Antes de anotar o zero: esse tipo de registro existe no índice daquele lugar?
 Serve antes de escrever "não achei o nascimento de fulano em tal cidade". O índice de uma cidade pode ter
